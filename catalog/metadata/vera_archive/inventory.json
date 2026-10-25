@@ -1,0 +1,1024 @@
+{
+  "archives": [
+    {
+      "bytecode": 212,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1752,
+      "corrupt": false,
+      "distinct_python": 170,
+      "entries": 435,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/VERA_FULL_REVIEWED_SCRIPT_BUNDLE.zip",
+      "pdfs": 0,
+      "python": 210,
+      "stub_python": 118,
+      "texts": 8,
+      "tree_signature": "3548038573e6dbd5"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 2440,
+      "corrupt": false,
+      "distinct_python": 165,
+      "entries": 230,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/VProadmap.zip",
+      "pdfs": 5,
+      "python": 206,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "30879d222e456282"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-1.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-2.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-3.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-4.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 3180,
+      "corrupt": false,
+      "distinct_python": 16,
+      "entries": 17,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/vera_live_v4.5.zip",
+      "pdfs": 0,
+      "python": 16,
+      "stub_python": 1,
+      "texts": 1,
+      "tree_signature": "c4fb499dc3b44b13"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 3770,
+      "corrupt": false,
+      "distinct_python": 16,
+      "entries": 17,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/vera_live_v4.6.zip",
+      "pdfs": 0,
+      "python": 16,
+      "stub_python": 1,
+      "texts": 1,
+      "tree_signature": "c4fb499dc3b44b13"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 4064,
+      "corrupt": false,
+      "distinct_python": 16,
+      "entries": 17,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/vera_live_v4.7.zip",
+      "pdfs": 0,
+      "python": 16,
+      "stub_python": 1,
+      "texts": 1,
+      "tree_signature": "c4fb499dc3b44b13"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 878,
+      "corrupt": false,
+      "distinct_python": 24,
+      "entries": 40,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/vera_reviewed_scripts_to_attention.zip",
+      "pdfs": 0,
+      "python": 40,
+      "stub_python": 18,
+      "texts": 0,
+      "tree_signature": "51171e603f3575a2"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 0,
+      "corrupt": false,
+      "distinct_python": 0,
+      "entries": 75,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/VERA.zip",
+      "pdfs": 0,
+      "python": 0,
+      "stub_python": 0,
+      "texts": 75,
+      "tree_signature": "3583d46979c3ef52"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 0,
+      "corrupt": false,
+      "distinct_python": 0,
+      "entries": 75,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/VPmodules.zip",
+      "pdfs": 0,
+      "python": 0,
+      "stub_python": 0,
+      "texts": 75,
+      "tree_signature": "e40fca202fb619c6"
+    },
+    {
+      "bytecode": 221,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 4515,
+      "corrupt": false,
+      "distinct_python": 175,
+      "entries": 701,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/VeraBishopadvancedwork.zip",
+      "pdfs": 22,
+      "python": 418,
+      "stub_python": 236,
+      "texts": 19,
+      "tree_signature": "51c7d0c98ac60335"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 1937,
+      "corrupt": false,
+      "distinct_python": 15,
+      "entries": 30,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/codex.zip",
+      "pdfs": 0,
+      "python": 15,
+      "stub_python": 1,
+      "texts": 11,
+      "tree_signature": "739aff03c2413410"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 2227,
+      "corrupt": false,
+      "distinct_python": 173,
+      "entries": 226,
+      "error": null,
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/kernel.zip",
+      "pdfs": 0,
+      "python": 213,
+      "stub_python": 117,
+      "texts": 8,
+      "tree_signature": "e20484906c11df56"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 0,
+      "corrupt": true,
+      "distinct_python": 0,
+      "entries": 0,
+      "error": "BadZipFile: File is not a zip file",
+      "model_files": 0,
+      "path": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/reviewed.zip",
+      "pdfs": 0,
+      "python": 0,
+      "stub_python": 0,
+      "texts": 0,
+      "tree_signature": null
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 24328,
+      "corrupt": false,
+      "distinct_python": 278,
+      "entries": 1074,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/StitchReaperOS_Workspace_2026-10-24.zip",
+      "pdfs": 22,
+      "python": 759,
+      "stub_python": 378,
+      "texts": 221,
+      "tree_signature": "1c978e6cec3cb02d"
+    },
+    {
+      "bytecode": 212,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1752,
+      "corrupt": false,
+      "distinct_python": 170,
+      "entries": 435,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/advanced/VERA_FULL_REVIEWED_SCRIPT_BUNDLE.zip",
+      "pdfs": 0,
+      "python": 210,
+      "stub_python": 118,
+      "texts": 8,
+      "tree_signature": "3548038573e6dbd5"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 2440,
+      "corrupt": false,
+      "distinct_python": 165,
+      "entries": 230,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/advanced/VProadmap.zip",
+      "pdfs": 5,
+      "python": 206,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "30879d222e456282"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-1.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-2.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-3.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-4.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 3180,
+      "corrupt": false,
+      "distinct_python": 16,
+      "entries": 17,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/advanced/vera_live_v4.5.zip",
+      "pdfs": 0,
+      "python": 16,
+      "stub_python": 1,
+      "texts": 1,
+      "tree_signature": "c4fb499dc3b44b13"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 3770,
+      "corrupt": false,
+      "distinct_python": 16,
+      "entries": 17,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/advanced/vera_live_v4.6.zip",
+      "pdfs": 0,
+      "python": 16,
+      "stub_python": 1,
+      "texts": 1,
+      "tree_signature": "c4fb499dc3b44b13"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 4064,
+      "corrupt": false,
+      "distinct_python": 16,
+      "entries": 17,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/advanced/vera_live_v4.7.zip",
+      "pdfs": 0,
+      "python": 16,
+      "stub_python": 1,
+      "texts": 1,
+      "tree_signature": "c4fb499dc3b44b13"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 878,
+      "corrupt": false,
+      "distinct_python": 24,
+      "entries": 40,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/advanced/vera_reviewed_scripts_to_attention.zip",
+      "pdfs": 0,
+      "python": 40,
+      "stub_python": 18,
+      "texts": 0,
+      "tree_signature": "51171e603f3575a2"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 0,
+      "corrupt": false,
+      "distinct_python": 0,
+      "entries": 75,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/zips/VERA.zip",
+      "pdfs": 0,
+      "python": 0,
+      "stub_python": 0,
+      "texts": 75,
+      "tree_signature": "3583d46979c3ef52"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 0,
+      "corrupt": false,
+      "distinct_python": 0,
+      "entries": 75,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/zips/VPmodules.zip",
+      "pdfs": 0,
+      "python": 0,
+      "stub_python": 0,
+      "texts": 75,
+      "tree_signature": "e40fca202fb619c6"
+    },
+    {
+      "bytecode": 221,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 4515,
+      "corrupt": false,
+      "distinct_python": 175,
+      "entries": 701,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/zips/VeraBishopadvancedwork.zip",
+      "pdfs": 22,
+      "python": 418,
+      "stub_python": 236,
+      "texts": 19,
+      "tree_signature": "51c7d0c98ac60335"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 1937,
+      "corrupt": false,
+      "distinct_python": 15,
+      "entries": 30,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/zips/codex.zip",
+      "pdfs": 0,
+      "python": 15,
+      "stub_python": 1,
+      "texts": 11,
+      "tree_signature": "739aff03c2413410"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 2227,
+      "corrupt": false,
+      "distinct_python": 173,
+      "entries": 226,
+      "error": null,
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/zips/kernel.zip",
+      "pdfs": 0,
+      "python": 213,
+      "stub_python": 117,
+      "texts": 8,
+      "tree_signature": "e20484906c11df56"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 0,
+      "corrupt": true,
+      "distinct_python": 0,
+      "entries": 0,
+      "error": "BadZipFile: File is not a zip file",
+      "model_files": 0,
+      "path": "v0.4.0/vera_src/zips/reviewed.zip",
+      "pdfs": 0,
+      "python": 0,
+      "stub_python": 0,
+      "texts": 0,
+      "tree_signature": null
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 24328,
+      "corrupt": false,
+      "distinct_python": 278,
+      "entries": 1074,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/StitchReaperOS_Workspace_2026-10-24.zip",
+      "pdfs": 22,
+      "python": 759,
+      "stub_python": 378,
+      "texts": 221,
+      "tree_signature": "1c978e6cec3cb02d"
+    },
+    {
+      "bytecode": 212,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1752,
+      "corrupt": false,
+      "distinct_python": 170,
+      "entries": 435,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/advanced/VERA_FULL_REVIEWED_SCRIPT_BUNDLE.zip",
+      "pdfs": 0,
+      "python": 210,
+      "stub_python": 118,
+      "texts": 8,
+      "tree_signature": "3548038573e6dbd5"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 2440,
+      "corrupt": false,
+      "distinct_python": 165,
+      "entries": 230,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/advanced/VProadmap.zip",
+      "pdfs": 5,
+      "python": 206,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "30879d222e456282"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-1.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-2.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-3.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-4.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 9,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 1003,
+      "corrupt": false,
+      "distinct_python": 163,
+      "entries": 222,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold.zip",
+      "pdfs": 0,
+      "python": 203,
+      "stub_python": 118,
+      "texts": 5,
+      "tree_signature": "eb4b9135bdeb11b9"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 3180,
+      "corrupt": false,
+      "distinct_python": 16,
+      "entries": 17,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/advanced/vera_live_v4.5.zip",
+      "pdfs": 0,
+      "python": 16,
+      "stub_python": 1,
+      "texts": 1,
+      "tree_signature": "c4fb499dc3b44b13"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 3770,
+      "corrupt": false,
+      "distinct_python": 16,
+      "entries": 17,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/advanced/vera_live_v4.6.zip",
+      "pdfs": 0,
+      "python": 16,
+      "stub_python": 1,
+      "texts": 1,
+      "tree_signature": "c4fb499dc3b44b13"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 4064,
+      "corrupt": false,
+      "distinct_python": 16,
+      "entries": 17,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/advanced/vera_live_v4.7.zip",
+      "pdfs": 0,
+      "python": 16,
+      "stub_python": 1,
+      "texts": 1,
+      "tree_signature": "c4fb499dc3b44b13"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 878,
+      "corrupt": false,
+      "distinct_python": 24,
+      "entries": 40,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/advanced/vera_reviewed_scripts_to_attention.zip",
+      "pdfs": 0,
+      "python": 40,
+      "stub_python": 18,
+      "texts": 0,
+      "tree_signature": "51171e603f3575a2"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 0,
+      "corrupt": false,
+      "distinct_python": 0,
+      "entries": 75,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/zips/VERA.zip",
+      "pdfs": 0,
+      "python": 0,
+      "stub_python": 0,
+      "texts": 75,
+      "tree_signature": "3583d46979c3ef52"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 0,
+      "corrupt": false,
+      "distinct_python": 0,
+      "entries": 75,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/zips/VPmodules.zip",
+      "pdfs": 0,
+      "python": 0,
+      "stub_python": 0,
+      "texts": 75,
+      "tree_signature": "e40fca202fb619c6"
+    },
+    {
+      "bytecode": 221,
+      "bytecode_versions": [
+        "3.13"
+      ],
+      "code_lines": 4515,
+      "corrupt": false,
+      "distinct_python": 175,
+      "entries": 701,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/zips/VeraBishopadvancedwork.zip",
+      "pdfs": 22,
+      "python": 418,
+      "stub_python": 236,
+      "texts": 19,
+      "tree_signature": "51c7d0c98ac60335"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 1937,
+      "corrupt": false,
+      "distinct_python": 15,
+      "entries": 30,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/zips/codex.zip",
+      "pdfs": 0,
+      "python": 15,
+      "stub_python": 1,
+      "texts": 11,
+      "tree_signature": "739aff03c2413410"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 2227,
+      "corrupt": false,
+      "distinct_python": 173,
+      "entries": 226,
+      "error": null,
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/zips/kernel.zip",
+      "pdfs": 0,
+      "python": 213,
+      "stub_python": 117,
+      "texts": 8,
+      "tree_signature": "e20484906c11df56"
+    },
+    {
+      "bytecode": 0,
+      "bytecode_versions": [],
+      "code_lines": 0,
+      "corrupt": true,
+      "distinct_python": 0,
+      "entries": 0,
+      "error": "BadZipFile: File is not a zip file",
+      "model_files": 0,
+      "path": "v5.2.0/vera_src/zips/reviewed.zip",
+      "pdfs": 0,
+      "python": 0,
+      "stub_python": 0,
+      "texts": 0,
+      "tree_signature": null
+    }
+  ],
+  "archives_corrupt": [
+    ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/reviewed.zip",
+    "v0.4.0/vera_src/zips/reviewed.zip",
+    "v5.2.0/vera_src/zips/reviewed.zip"
+  ],
+  "archives_readable": 50,
+  "archives_total": 53,
+  "bytecode_total": 1461,
+  "code_lines_total": 137990,
+  "distinct_python": 317,
+  "distinct_trees": 11,
+  "duplicate_trees": [
+    {
+      "archives": [
+        "v0.4.0/StitchReaperOS_Workspace_2026-10-24.zip",
+        "v5.2.0/StitchReaperOS_Workspace_2026-10-24.zip"
+      ],
+      "signature": "1c978e6cec3cb02d"
+    },
+    {
+      "archives": [
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/VProadmap.zip",
+        "v0.4.0/vera_src/advanced/VProadmap.zip",
+        "v5.2.0/vera_src/advanced/VProadmap.zip"
+      ],
+      "signature": "30879d222e456282"
+    },
+    {
+      "archives": [
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/VERA_FULL_REVIEWED_SCRIPT_BUNDLE.zip",
+        "v0.4.0/vera_src/advanced/VERA_FULL_REVIEWED_SCRIPT_BUNDLE.zip",
+        "v5.2.0/vera_src/advanced/VERA_FULL_REVIEWED_SCRIPT_BUNDLE.zip"
+      ],
+      "signature": "3548038573e6dbd5"
+    },
+    {
+      "archives": [
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/VERA.zip",
+        "v0.4.0/vera_src/zips/VERA.zip",
+        "v5.2.0/vera_src/zips/VERA.zip"
+      ],
+      "signature": "3583d46979c3ef52"
+    },
+    {
+      "archives": [
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/vera_reviewed_scripts_to_attention.zip",
+        "v0.4.0/vera_src/advanced/vera_reviewed_scripts_to_attention.zip",
+        "v5.2.0/vera_src/advanced/vera_reviewed_scripts_to_attention.zip"
+      ],
+      "signature": "51171e603f3575a2"
+    },
+    {
+      "archives": [
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/VeraBishopadvancedwork.zip",
+        "v0.4.0/vera_src/zips/VeraBishopadvancedwork.zip",
+        "v5.2.0/vera_src/zips/VeraBishopadvancedwork.zip"
+      ],
+      "signature": "51c7d0c98ac60335"
+    },
+    {
+      "archives": [
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/codex.zip",
+        "v0.4.0/vera_src/zips/codex.zip",
+        "v5.2.0/vera_src/zips/codex.zip"
+      ],
+      "signature": "739aff03c2413410"
+    },
+    {
+      "archives": [
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/vera_live_v4.5.zip",
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/vera_live_v4.6.zip",
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/vera_live_v4.7.zip",
+        "v0.4.0/vera_src/advanced/vera_live_v4.5.zip",
+        "v0.4.0/vera_src/advanced/vera_live_v4.6.zip",
+        "v0.4.0/vera_src/advanced/vera_live_v4.7.zip",
+        "v5.2.0/vera_src/advanced/vera_live_v4.5.zip",
+        "v5.2.0/vera_src/advanced/vera_live_v4.6.zip",
+        "v5.2.0/vera_src/advanced/vera_live_v4.7.zip"
+      ],
+      "signature": "c4fb499dc3b44b13"
+    },
+    {
+      "archives": [
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/kernel.zip",
+        "v0.4.0/vera_src/zips/kernel.zip",
+        "v5.2.0/vera_src/zips/kernel.zip"
+      ],
+      "signature": "e20484906c11df56"
+    },
+    {
+      "archives": [
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/VPmodules.zip",
+        "v0.4.0/vera_src/zips/VPmodules.zip",
+        "v5.2.0/vera_src/zips/VPmodules.zip"
+      ],
+      "signature": "e40fca202fb619c6"
+    },
+    {
+      "archives": [
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-1.zip",
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-2.zip",
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-3.zip",
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-4.zip",
+        ".archive-staging/StitchReaperOS_2026-10-24/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold.zip",
+        "v0.4.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-1.zip",
+        "v0.4.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-2.zip",
+        "v0.4.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-3.zip",
+        "v0.4.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-4.zip",
+        "v0.4.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold.zip",
+        "v5.2.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-1.zip",
+        "v5.2.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-2.zip",
+        "v5.2.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-3.zip",
+        "v5.2.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-4.zip",
+        "v5.2.0/vera_src/advanced/Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold.zip"
+      ],
+      "signature": "eb4b9135bdeb11b9"
+    }
+  ],
+  "duplication_factor": 25.28,
+  "generated_by": "scripts/vera_archive_inventory.py",
+  "model_files_total": 0,
+  "python_entries": 8013,
+  "schema": 1,
+  "stub_python": 4359
+}
