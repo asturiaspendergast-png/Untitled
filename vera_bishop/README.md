@@ -4,7 +4,7 @@ One runnable system instead of ninety-one folders. Vera perceives through five
 senses, keeps a memory she cannot silently rewrite, decides one thing per tick,
 moves an avatar to do it, and answers you at a StitchRIP prompt.
 
-Working copy **5.2.2** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
+Working copy **5.2.3** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
 frozen release of 2026-10-24 and stays byte-identical for diffing.
 
 ```
@@ -13,7 +13,7 @@ python -m vera_bishop.leaves.terminal_demo --ticks 20  # watch her think
 python -m vera_bishop.leaves.stitchrip                 # talk to her in StitchRIP
 python -m vera_bishop.limbs.godot_server --ticks 300   # drive the Godot avatar
 python -m vera_bishop.tools.godot_live_check           # prove the avatar moved
-python -m unittest discover -s vera_bishop/tests -t .  # 115 tests
+python -m unittest discover -s vera_bishop/tests -t .  # 123 tests
 
 The Godot project is `limbs/godot_project/` — open it in Godot 4.3+ and press
 Play. Start `godot_server` first: the bridge connects once, in `_ready`.
@@ -114,8 +114,13 @@ The port fixed a real defect: the archived version conserved activation exactly
 and never collected cells under the quiet threshold, so a seeded concept could
 never fade. Half the loss now leaks out and quiet cells are emptied each tick.
 
-It does not decide anything yet. It answers "what is she still thinking about"
-and puts the answer where a decision could later read it.
+Attention reads it, not just the report: at the start of every tick
+`Attention.select` takes `totals()` and multiplies each percept's score by a gain
+capped at 1.25×. Because the read happens before the tick seeds the field, the
+influence only runs backwards — a tick cannot reward the attention it just
+produced. Gains are scaled against the strongest concept and ignored entirely
+below activation 0.5, so a faded thought stops pulling and a strong new percept
+still wins. `vera status` prints the tilt; `vera hold kettle 10` seeds one.
 
 ## Magic codex
 

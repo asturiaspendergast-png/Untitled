@@ -75,6 +75,18 @@ class TestStitchRipBinding(unittest.TestCase):
         self.assertEqual(status, 0)
         self.assertIn("kettle is warm", text)
 
+    def test_hold_sets_the_tilt_and_the_next_tick_reads_it(self):
+        status, text = self.run_line("vera hold kettle 10")
+        self.assertEqual(status, 0)
+        self.assertIn("holding 'kettle'", text)
+        self.assertIn("1.25×", text)
+        status, text = self.run_line("vera tick 1")
+        self.assertEqual(status, 0)
+        status, text = self.run_line("vera status")
+        self.assertEqual(status, 0)
+        self.assertIn("tilt", text)
+        self.assertIn("kettle×1.25", text)
+
     def test_look_and_mood_answer_from_state(self):
         status, text = self.run_line("vera look")
         self.assertEqual(status, 0)

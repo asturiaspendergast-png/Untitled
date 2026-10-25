@@ -3,6 +3,41 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.3 — 2026-10-25 · the lattice steers attention
+
+5.2.2 built the field; nothing read it. This is the read.
+
+**Changed**
+
+* `Attention.select` takes the lattice's `totals()` as `residual` and multiplies
+  each percept's score by at most 1.25×. Two factors keep it honest:
+  **relative** scaling against the strongest concept (the first attempt gave the
+  full allowance to anything above a fixed weight, so after three ticks every
+  attended label sat at 1.25× — a no-op), and an **absolute floor** (below 0.5
+  the field is ignored entirely, so a faded thought stops influencing).
+* The loop reads the field *before* it seeds this tick, so the influence only
+  runs backwards. A tick cannot reward the attention it just produced.
+* `TickReport.mobius["lattice"]["bias"]` carries `read_tick`, `offered` and
+  `applied`; `state()["lattice"]["bias"]` carries the last applied map.
+  `vera status` prints the tilt and `vera hold <concept> [weight]` seeds one
+  deliberately so it can be inspected from the shell.
+* `tests/test_lattice.py` grew to 21 tests; the proof tests are named below.
+
+**Proof of the four properties**
+
+* influence — `test_held_concept_shifts_the_next_tick_attention`: a kettle held
+  at 10 is absent from the control tick's attention and present in the seeded
+  tick's, with `applied["kettle"] == 1.25`.
+* boundedness — `test_a_strong_new_percept_still_wins` (unit: fire 0.95 beats a
+  1.25×-boosted lamp 0.30) and
+  `test_a_strong_competing_percept_still_wins_in_the_loop` (cat still leads).
+* replay — `test_replay_is_identical_with_bias`: two runs of the same four-tick
+  sequence with the same seed produce identical attention, intent and gains.
+* fade — `test_unreinforced_concept_fades_and_stops_biasing`: after 80 ticks an
+  unreinforced "ghost" is at 0 activation and no longer in `offered`.
+
+**Verified:** 123 tests, OK. StitchReaperOS 391, unchanged.
+
 ## 5.2.2 — 2026-10-25 · the thought lattice
 
 The one piece of the archived build the living tree never had. Ported from
@@ -30,6 +65,9 @@ a lattice that could not forget. Half the loss now leaks and quiet cells are
 emptied each tick, so an unreinforced thought actually fades.
 
 **Not yet**
+
+*(Superseded by 5.2.3: attention now reads this field. It still is not the full
+subconscious loop — see below.)*
 
 It does not decide anything, and it is not the full subconscious loop: the
 archived `subconscious_loop.py` also ran cognitive regions and Markov daydreams

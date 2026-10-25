@@ -120,7 +120,12 @@ class VeraLoop:
         self.bus.publish("perception", {"count": len(percepts.percepts), "tick": tick}, source="big_five")
 
         bias = self.personality.bias()
-        focus = self.attention.select(percepts.percepts, bias)
+        # What she was still thinking about at the end of the previous tick. Read
+        # before this tick seeds the lattice, so the influence always runs
+        # backwards (memory of attention) and never forwards (rewarding itself).
+        residual = self.lattice.totals()
+        offered = self.attention.residual_gains(residual)
+        focus = self.attention.select(percepts.percepts, bias, residual=residual)
         self.bus.publish("attention", {"focus": [p.label for p in focus], "rejected": self.attention.last_rejected},
                          source="attention")
 
@@ -145,8 +150,9 @@ class VeraLoop:
         life = self.life.step()
 
         # Residual attention: seed what was attended, diffuse once, and read what
-        # is still pulling. It does not decide anything this tick; it is the
-        # background channel the archived build kept on a thread, made ordered.
+        # is still pulling. The read above already tilted this tick's attention;
+        # this half is what the next tick will read. The archived build kept the
+        # loop on a thread; here it is ordered, one tick, no timer.
         self.lattice.seed_many((p.label, p.salience) for p in focus)
         self.lattice.tick()
         residual_concept, residual_weight = self.lattice.dominant()
@@ -240,7 +246,10 @@ class VeraLoop:
             mobius={**verdict.to_dict(), "life": life, "lesson": lesson,
                     "lattice": {"dominant": residual_concept,
                                 "weight": residual_weight,
-                                "active": self.lattice.active(5)}},
+                                "active": self.lattice.active(5),
+                                "bias": {"read_tick": tick - 1,
+                                         "offered": offered,
+                                         "applied": dict(self.attention.last_residual_gains)}}},
             body=self.body,
             notes=notes + [f"skipped:{k}" for k in percepts.skipped],
             elapsed_ms=(time.perf_counter() - started) * 1000.0,
@@ -273,7 +282,8 @@ class VeraLoop:
                      "activity": round(self.life.activity, 3)},
             "lattice": {"tick": self.lattice.tick_count,
                         "dominant": self.lattice.dominant()[0],
-                        "active": self.lattice.active(5)},
+                        "active": self.lattice.active(5),
+                        "bias": dict(self.attention.last_residual_gains)},
             "memory_count": self.memory.count(),
             "reliability": dict(self.reinforcement.reliability),
             "verdict": self.last_verdict.to_dict() if self.last_verdict else None,

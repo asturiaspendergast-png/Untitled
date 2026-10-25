@@ -98,6 +98,12 @@ rewritten, with three changes that are law-driven (deterministic, synchronous,
 bounded) and one real defect fixed: the archived diffusion conserved activation
 exactly, so a thought could never fade.
 
+Since **5.2.3** it is no longer write-only: `Attention.select` reads `totals()`
+before each tick and applies a gain capped at 1.25×, scaled against the strongest
+concept and ignored below activation 0.5. A held concept can move a percept into
+attention, but a clearly more salient percept still wins, and a faded concept
+stops influencing.
+
 Still in the archive, listed so it is not mistaken for done:
 
 * `subconscious_loop.py` — the threaded driver and the self-study/daydream loops.

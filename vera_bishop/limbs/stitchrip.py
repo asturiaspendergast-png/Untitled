@@ -38,6 +38,7 @@ vera status              the same, said plainly
 vera tick [n]            run n ticks (default 1) and report the last
 vera look                what she perceives right now, in her own words
 vera mood                OCEAN, Plutchik, relationship
+vera hold <concept> [w]  keep a concept in mind (default weight 5); shows the tilt
 vera recall <query>      search her codex; prints ids and snippets
 vera why                 why she did the last thing, and the Möbius verdict
 vera note <text>         write a note to her codex, verbatim
@@ -68,6 +69,8 @@ class VeraSession:
         loop = self.loop
         body = loop.body
         thinking, weight = loop.lattice.dominant()
+        tilt = loop.attention.last_residual_gains
+        tilt_text = ", ".join(f"{label}×{gain:.2f}" for label, gain in sorted(tilt.items())) or "(none yet)"
         return "\n".join((
             f"{loop.identity.name} — {loop.identity.role}",
             f"  voice     {loop.identity.voice}, register "
@@ -76,8 +79,16 @@ class VeraSession:
             f"  body      x={body.x:5.2f} y={body.y:5.2f} pose={body.pose} energy={body.energy:4.2f}",
             f"  mood      {loop.personality.mood} (valence {loop.personality.valence:+.2f})",
             f"  thinking  {thinking or '(quiet)'}" + (f" {weight:.2f}" if thinking else ""),
+            f"  tilt      {tilt_text}",
             f"  memory    {loop.memory.count()} records in {self.home}",
         ))
+
+    def hold(self, concept: str, weight: float = 5.0) -> str:
+        """Seed a concept deliberately, so the tilt can be seen and tested."""
+        self.loop.lattice.seed(concept, weight)
+        activation = self.loop.lattice.activation(concept)
+        return (f"holding {concept!r} at {activation:.2f} — read before the next tick, "
+                f"tilt capped at 1.25×")
 
     def tick(self, count: int = 1) -> str:
         loop = self.loop
@@ -210,6 +221,19 @@ def cmd_vera(shell: Any, args: list[str], stdin: str | None) -> int:
         return 0
     if sub == "mood":
         shell.write(session.mood())
+        return 0
+    if sub == "hold":
+        if not rest:
+            shell.fail("vera: hold wants a concept to keep in mind")
+            return 2
+        weight = 5.0
+        if len(rest) > 1:
+            try:
+                weight = float(rest[1])
+            except ValueError:
+                shell.fail(f"vera: hold wants a number, not {rest[1]!r}")
+                return 2
+        shell.write(session.hold(rest[0], weight))
         return 0
     if sub == "recall":
         query = " ".join(rest).strip()

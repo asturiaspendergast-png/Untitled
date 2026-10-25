@@ -20,6 +20,12 @@ Three things changed in the port, and each is a law rather than a preference:
 What it is *not*: a neural network, a language model, or a claim that she thinks
 in cellular automata. It is a cheap residual-activation field: what was attended
 recently, how strongly it is still pulling, and what has faded out.
+
+It is not write-only. At the start of every tick `Attention.select` reads
+`totals()` and uses each label's activation as a bounded multiplier (at most
+1.25, see `branches/cognition/attention.py`), so a held concept tilts what she
+notices next — and loses to anything clearly more salient. The tick report carries
+both the gains the field offered and the ones actually applied.
 """
 from __future__ import annotations
 

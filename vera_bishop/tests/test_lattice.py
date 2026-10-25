@@ -5,6 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from vera_bishop.bark.contracts import Percept, SenseName
+from vera_bishop.branches.cognition.attention import Attention
 from vera_bishop.branches.cognition.lattice import MAX_SIZE, MAX_WEIGHT, ThoughtLattice
 from vera_bishop.branches.memory.codex_bridge import CodexBridge
 from vera_bishop.sandbox.world import default_world
@@ -114,6 +116,106 @@ class TestLatticeInTheTick(unittest.TestCase):
         state = self.vera.state()
         self.assertEqual(state["lattice"]["tick"], 2)
         self.assertIn("active", state["lattice"])
+
+
+class TestAttentionReadsTheField(unittest.TestCase):
+    """Unit-level: the multiplier is bounded, and it is what moves a percept."""
+
+    def test_gain_scales_with_activation_and_is_hard_capped(self):
+        attention = Attention()
+        self.assertEqual(attention.residual_gains({}), {})
+        # A faint field is ignored outright, not given a token nudge.
+        self.assertEqual(attention.residual_gains({"cat": 0.2}), {})
+        self.assertAlmostEqual(attention.residual_gains({"cat": 0.5})["cat"], 1.25)
+        # Relative: the strongest concept gets the allowance, the rest less.
+        ranked = attention.residual_gains({"cat": 2.0, "lamp": 1.0})
+        self.assertAlmostEqual(ranked["cat"], 1.25)
+        self.assertAlmostEqual(ranked["lamp"], 1.125)
+        # Asking for an enormous weight does not buy an enormous gain.
+        self.assertAlmostEqual(attention.residual_gains({"cat": 1e6, "lamp": 1.0})["cat"], 1.25)
+        # The ceiling cannot be raised past 50% by construction.
+        self.assertLessEqual(Attention(residual_gain=99.0).residual_gain, 0.5)
+
+    def test_a_tie_is_broken_by_the_field(self):
+        attention = Attention(capacity=1)
+        cat = Percept(SenseName.SIGHT, "cat", salience=0.30)
+        lamp = Percept(SenseName.SIGHT, "lamp", salience=0.34)
+        self.assertEqual(attention.select([cat, lamp])[0].label, "lamp")
+        chosen = attention.select([cat, lamp], residual={"cat": 5.0})
+        self.assertEqual(chosen[0].label, "cat")
+        self.assertEqual(attention.last_residual_gains, {"cat": 1.25})
+
+    def test_a_strong_new_percept_still_wins(self):
+        attention = Attention(capacity=1)
+        held = Percept(SenseName.SIGHT, "lamp", salience=0.30)
+        loud = Percept(SenseName.SIGHT, "fire", salience=0.95)
+        chosen = attention.select([held, loud], residual={"lamp": 10.0})
+        self.assertEqual(chosen[0].label, "fire", "the lattice must not veto the room")
+
+
+class TestLatticeSteersTheNextTick(unittest.TestCase):
+    """Loop-level: the field is read before it is seeded, and it shows in the report."""
+
+    def _loop(self) -> VeraLoop:
+        home = tempfile.TemporaryDirectory()
+        self.addCleanup(home.cleanup)
+        return VeraLoop(default_world(), CodexBridge(home.name))
+
+    def test_held_concept_shifts_the_next_tick_attention(self):
+        control = self._loop()
+        seeded = self._loop()
+        seeded.lattice.seed("kettle", 10.0)
+
+        cold = control.tick()
+        warm = seeded.tick()
+
+        self.assertNotIn("kettle", cold.attention, "baseline must not already attend the kettle")
+        self.assertIn("kettle", warm.attention, "a held concept must be able to enter attention")
+        bias = warm.mobius["lattice"]["bias"]
+        self.assertEqual(bias["read_tick"], 0)
+        self.assertEqual(bias["applied"]["kettle"], 1.25)
+        self.assertIn("kettle", bias["offered"])
+        # Observable from state as well, not only from the report.
+        self.assertEqual(seeded.state()["lattice"]["bias"].get("kettle"), 1.25)
+
+    def test_a_strong_competing_percept_still_wins_in_the_loop(self):
+        seeded = self._loop()
+        seeded.lattice.seed("kettle", 10.0)
+        report = seeded.tick()
+        self.assertEqual(report.attention[0], "cat", "the salient cat must still lead")
+        self.assertLess(report.attention.index("cat"), report.attention.index("kettle"))
+
+    def test_replay_is_identical_with_bias(self):
+        def transcript() -> list[tuple]:
+            vera = self._loop()
+            vera.lattice.seed("kettle", 10.0)
+            out = []
+            for _ in range(4):
+                report = vera.tick()
+                out.append((
+                    tuple(report.attention),
+                    report.intent.action.value,
+                    report.intent.target,
+                    tuple(report.mobius["lattice"]["active"]),
+                    tuple(sorted(report.mobius["lattice"]["bias"]["applied"].items())),
+                ))
+            return out
+
+        self.assertEqual(transcript(), transcript())
+
+    def test_unreinforced_concept_fades_and_stops_biasing(self):
+        vera = self._loop()
+        vera.lattice.seed("ghost", 10.0)
+        first = vera.tick()
+        self.assertGreater(first.mobius["lattice"]["bias"]["offered"].get("ghost", 1.0), 1.0)
+
+        report = first
+        for _ in range(80):
+            report = vera.tick()
+
+        self.assertEqual(vera.lattice.activation("ghost"), 0.0, "an unreinforced concept must decay away")
+        self.assertNotIn("ghost", report.mobius["lattice"]["bias"]["offered"])
+        self.assertNotIn("ghost", vera.state()["lattice"]["bias"])
 
 
 if __name__ == "__main__":

@@ -48,7 +48,7 @@ vera_bishop/
 │   └── world.py              World · MapGraph · LifeGrid · default_world()
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    115 tests
+└── tests/                    123 tests
 ```
 
 ## One tick, in order
