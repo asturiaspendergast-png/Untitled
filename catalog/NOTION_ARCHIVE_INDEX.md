@@ -14,13 +14,50 @@ Reconciliation and failure log: **[NOTION_MIGRATION_REPORT.md](NOTION_MIGRATION_
 | | Count |
 |---|---|
 | Distinct pages catalogued | 196 (186 A1 + 10 A2) |
-| Migrated to `NOTION CONTENT` and re-download verified | **5** |
-| Catalogue-only, not yet copied | 191 |
+| Migrated to `NOTION CONTENT` | **26** |
+| — of those, re-download byte-verified | 11 |
+| — of those, carrying authored prose (rest are empty-bodied DB rows) | 4 |
+| Remaining backlog | 170 |
 | Failed to fetch | 1 — `3d4b95cd-bef8-8115-b5b7-f3bfe5944e6e` (404) |
+| Failed because the export clipped | 2 — `3ffb95cd-bef8-8149-a506-ca9b5cee9c57`, `3d3b95cd-bef8-8071-8f6f-c8db334b1661` |
+
+Drive child count is 27 = 26 migrated files + `_PIPELINE_PROBE.md`. Manifest rows with a `drive_id`: 26. Both reconcile exactly.
 
 **The 196 is a floor, not a total.** Paginated search returned 221 slots containing only 196 distinct IDs: one entire 25-slot window repeated verbatim, and a cursor did not resume where the previous pass ended. The sort key (`last_edited_time`) has large blocks of byte-identical timestamps, so cursor pagination is unstable and may skip as well as repeat. Do not quote a Notion page total until the databases are enumerated directly.
 
-**Best next target:** database `72c45c63-1f8e-4ac4-86cc-4ddc97fba042` (Vera module archive) claims 210 modules; only ~25 surfaced through search. It likely accounts for most of the unseen pages.
+**The "210 modules" suspicion is falsified.** `NOTION_QUERY_DATABASE` on `72c45c63-1f8e-4ac4-86cc-4ddc97fba042` returned `has_more: false` at `page_size: 50`, so that database holds **at most 50 rows**, not 210. The 210 is the canonical script numbering in Vera's recovery ledger, not a row count. No large hidden backlog sits behind it.
+
+A total page count still cannot be proven: query payloads clip on full property objects (no field selection is available), so the direct-query ID set could not be fully read. 196 remains a floor.
+
+## 0.1 Pages migrated 2026-10-25 (turn 2)
+
+IDs, titles and counts only — full text lives in Drive. `body` shows whether the Notion page actually had content.
+
+| File | Page ID | Title | Body | Bytes | Re-verified |
+|---|---|---|---|---|---|
+| 006 | `3d5b95cd-…-8162-9869-fcac26137e28` | DEP-001 | empty (DB row) | 944 | yes |
+| 007 | `3d5b95cd-…-813a-a993-f8497039880f` | DEP-002 | empty (DB row) | 851 | — |
+| 008 | `3d5b95cd-…-8188-8b53-c7faca3a126a` | DEP-003 | empty (DB row) | 851 | — |
+| 009 | `3d5b95cd-…-81a3-862c-e20d9f38a67f` | DEP-004 | empty (DB row) | 851 | — |
+| 010 | `3d5b95cd-…-814c-9fc7-d857b06ea298` | DEP-005 | empty (DB row) | 851 | — |
+| 011 | `3d5b95cd-…-8162-a1e9-d4d8cc7fa361` | DEP-006 | empty (DB row) | 851 | — |
+| 012 | `3d5b95cd-…-81f8-978c-e7280ce52347` | DEP-007 | empty (DB row) | 851 | — |
+| 013 | `3d5b95cd-…-81fd-906d-ec589bb27c68` | DEP-008 | empty (DB row) | 851 | — |
+| 014 | `3c9b95cd-…-81ad-80da-e774cdf3a094` | THE THOMAS COMPENDIUM | 6,031 chars | 9,472 | yes |
+| 015 | `3ffb95cd-…-810b-bf29-fd5d71319a1e` | 211 — Runtime Lifecycle Kernel | empty + 7 properties captured | 1,467 | yes |
+| 016 | `3e8921ce-…-80a0-91c9-f2785c3900ad` | HACKERS DELIGHT compendium row (A2) | empty (properties not expanded) | 1,516 | — |
+| 017 | `3d5b95cd-…-8109-9169-c24102fbc3ce` | QAZ Assessment Catalog Pilot v1 | 2,876 chars | 3,572 | yes |
+| 018 | `3d5b95cd-…-81ce-b1d1-d807153a034a` | QAZ Method Catalog Pilot v1 | 3,527 chars | 3,742 | yes |
+| 019 | `3d5b95cd-…-816d-b466-f0953f4cf967` | SYN-L001-001 | empty (DB row) | 845 | — |
+| 020 | `3d5b95cd-…-814d-a659-df5016fe20e8` | SYN-L001-002 | empty (DB row) | 845 | — |
+| 021 | `3d5b95cd-…-812b-a251-f9eefcc7ff1a` | SYN-L001-003 | empty (DB row) | 845 | yes |
+| 022 | `3d5b95cd-…-81bd-82aa-d908f183f8cc` | SYN-L001-004 | empty (DB row) | 845 | — |
+| 023 | `3d5b95cd-…-8116-b1e4-f06356cb0197` | SYN-L001-005 | empty (DB row) | 845 | — |
+| 024 | `3d5b95cd-…-814d-8f20-f74e8c78506c` | SYN-L001-006 | empty (DB row) | 845 | — |
+| 025 | `3d5b95cd-…-818b-a552-d4cd838d1b49` | SYN-L001-007 | empty (DB row) | 845 | — |
+| 026 | `3d5b95cd-…-81a8-954d-da1d51d6e676` | SYN-L001-008 | empty (DB row) | 845 | — |
+
+**Read this table before trusting the count.** 21 of the 26 migrated pages have empty bodies. The four with authored prose are `001`, `002`, `003`, `014`, `017`, `018` — `014`/`017`/`018` from this turn. Stub files are honest stubs (`empty: true` in front-matter), not real content.
 
 **Still uncopied but high value:** the QAZ engine specs, the Thomas Compendium sections 01–34, the Vera 001–210 module ledger, and the three built curriculum unit nodes (00–02).
 
