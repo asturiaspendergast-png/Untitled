@@ -3,6 +3,105 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.5 — 2026-10-25 · nine of the eleven recovered modules actually run
+
+5.2.4 recovered text that parsed. This makes as much of it as possible import
+and compute — and stops, deliberately, where continuing would mean inventing
+Vera's missing organs.
+
+**The dependency surface, measured before anything was written**
+
+Every import in all eleven files was enumerated with `ast`. The result was
+smaller than expected: the recovered modules import only the standard library
+(`time`, `math`, `hashlib`, `json`, `pathlib`, `os`, `tempfile`, `dataclasses`,
+`enum`, `typing`) plus **one** internal name — `core.learning.experience`, from
+consolidation. So the compatibility package is six `__init__.py` markers and
+nothing else. No event bus, no config record, no clock was needed: none of the
+recovered code imports one.
+
+**What runs**
+
+| Module | State |
+|---|---|
+| 099 integration test | imports; **0 of 17** checks pass |
+| 100 milestone | imports; verdict `not_ready` |
+| 101 coordinator | accepts a signal: 0.8 × 0.5 × 0.1 = **0.04** |
+| 102 experience | excluded, truncated |
+| 103 consolidation | **blocked** — see below |
+| 104 reinforcement | EMA state: 0.004, and 0.19 / −0.19 across the threshold |
+| 105 adaptation | 0.5 × 0.5 × 0.1 = **0.025** |
+| 106 association | 1 evidence, strength 0.77 |
+| 107 checkpoints | round trip verified |
+| 108 contradictions | `OPEN`, 1 open conflict |
+| 109 entity identity | `Tom` → `person:tom`, `RESOLVED` |
+
+**Why 103 cannot run, and why nothing was substituted**
+
+`consolidation` imports `Experience`, `ExperienceBuffer` and `ExperienceStatus`
+from `core.learning.experience`. That module exists on disk and is truncated, so
+the import does not raise `ImportError` — it raises **`SyntaxError:` unterminated
+triple-quoted string literal (line 1097)**, which the module's `except
+ImportError` cannot catch. No other copy of `ExperienceBuffer` exists in any of
+the fifty archives. Supplying one would be writing module 102, so it is a
+declared gap instead.
+
+**Why the cognition modules were not stubbed**
+
+Modules 068–079 were never recovered. `kernel.zip` carries 3–41 line skeletons
+for them that raise `NotImplementedError`. Importing those would make module
+099's eleven import checks pass while the foundation stayed absent — the exact
+failure its own docstring forbids ("A missing module is a structural failure,
+not an optional feature"). Module 099 therefore reports **17 total, 0 passed, 17
+failed**, and module 100 reports `not_ready` with `module_imports: fail` and
+`integration_tests: fail`. Both numbers are the honest state of the archive.
+
+**Added**
+
+* `archive_extract/vera_core_v1/core/…__init__.py` and `tests/…__init__.py` —
+  package markers only. Recovered files remain byte-identical; the runner
+  re-hashes all eleven on every run and would fail if one changed.
+* `vera_bishop/tools/recovery_smoke.py` — imports each module, asserts its
+  public names, runs one real behaviour per module with fixed inputs, records
+  module 099's own summary and module 100's verdict, and writes `SMOKE.json`.
+  `ok` means *nothing undeclared*, not *everything exists*.
+* Twelve gaps are declared with module number, needed symbols and the module
+  that is blocked by them.
+
+**Proof**
+
+* `test_nine_modules_import_with_their_public_names`,
+  `test_consolidation_is_blocked_by_the_truncated_module_not_skipped`,
+  `test_every_blocked_import_is_declared`.
+* `test_the_absent_cognition_modules_were_not_stubbed` — asserts
+  `core.cognition.attention` still raises `ModuleNotFoundError`.
+* `test_the_coordinator_accepts_and_moves_the_target`,
+  `test_the_coordinators_weight_drives_reinforcement`,
+  `test_polarity_is_reachable_in_both_directions`,
+  `test_the_other_modules_compute_their_documented_values`.
+* `test_counts_are_the_real_ones` (0/17),
+  `test_the_recovered_test_file_is_not_edited_to_pass`.
+* `test_every_recovered_file_matches_its_recorded_sha256`,
+  `test_module_102_is_still_marked_truncated`,
+  `test_two_builds_render_identically`, `test_check_mode_agrees_with_the_written_report`.
+
+**Behaviour found while proving it**
+
+Two expectations were wrong and the code was right: reinforcement polarity is a
+strict `> 0.10` test, so a net of exactly 0.10 is still `NEUTRAL`; and the state
+is an exponential moving average, so two full-strength signals reach 0.19, not
+0.20. Both are now asserted at their real values.
+
+**Verified:** 158 tests, OK (142 before, +16). StitchReaperOS 391, unchanged.
+`qaz_academy validate` 0 errors / 0 warnings. Manifest 35 nodes, none broken.
+`recovery_smoke --check` exits 0 and two runs render byte-identically.
+
+**Limits.** Consolidation cannot run until module 102 is complete, and module
+102 cannot be completed from this archive. The eleven cognition modules are
+absent, so the cognitive pathway module 099 describes is unverified end to end.
+Nothing here is imported by `vera_bishop`: this is a quarantine that runs, not
+an integration.
+
+
 ## 5.2.4 — 2026-10-25 · the bridge is a record now, and the missing modules are out
 
 Two items the roadmap had carried as "never done": Bridge Trace Contract v0, and

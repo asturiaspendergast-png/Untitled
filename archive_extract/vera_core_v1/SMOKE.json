@@ -1,0 +1,235 @@
+{
+  "assertion_failures": [],
+  "behaviour": {
+    "adaptation": {
+      "value": 0.025
+    },
+    "association": {
+      "evidence": 1,
+      "strength": 0.77,
+      "type": "CO_OCCURRENCE"
+    },
+    "checkpoints": {
+      "latest_matches": true,
+      "roundtrip": true,
+      "state": {
+        "kettle": 0.04
+      }
+    },
+    "contradictions": {
+      "open": 1,
+      "reason": "value_changed",
+      "status": "OPEN"
+    },
+    "coordinator": {
+      "applied_weight": 0.04,
+      "records": 1,
+      "status": "ACCEPTED",
+      "target_value": 0.04
+    },
+    "entity_identity": {
+      "confidence": 0.95,
+      "entity_id": "person:tom",
+      "status": "RESOLVED"
+    },
+    "milestone": {
+      "passed": false,
+      "requirements": {
+        "integration_test_layer": "pass",
+        "integration_tests": "fail",
+        "module_imports": "fail",
+        "required_modules": "pass"
+      },
+      "status": "not_ready"
+    },
+    "module_099": {
+      "failed": 17,
+      "failures": [
+        "Failed",
+        "ModuleNotFoundError"
+      ],
+      "passed": 0,
+      "success": false,
+      "total": 17
+    },
+    "reinforcement": {
+      "net_value": 0.004,
+      "polarity": "NEUTRAL",
+      "signal_count": 1,
+      "thresholds": {
+        "fire": {
+          "net": 0.19,
+          "polarity": "POSITIVE"
+        },
+        "ice": {
+          "net": -0.19,
+          "polarity": "NEGATIVE"
+        },
+        "kettle": {
+          "net": 0.004,
+          "polarity": "NEUTRAL"
+        }
+      }
+    }
+  },
+  "blocked": [
+    "core.learning.consolidation"
+  ],
+  "excluded": [
+    "core.learning.experience"
+  ],
+  "files": {
+    "checked": 11,
+    "mismatched": [],
+    "missing": [],
+    "unedited": true
+  },
+  "gaps": {
+    "core.cognition.attention": {
+      "blocks": [],
+      "module": 69,
+      "symbols": [],
+      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+    },
+    "core.cognition.causal": {
+      "blocks": [],
+      "module": 70,
+      "symbols": [
+        "CausalModel",
+        "CausalEvidence",
+        "CausalRelationship",
+        "CausalGraph",
+        "CausalStatus",
+        "TemporalRelation",
+        "EvidencePolarity"
+      ],
+      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+    },
+    "core.cognition.cellular_memory": {
+      "blocks": [],
+      "module": 71,
+      "symbols": [],
+      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+    },
+    "core.cognition.concepts": {
+      "blocks": [],
+      "module": 72,
+      "symbols": [],
+      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+    },
+    "core.cognition.hypotheses": {
+      "blocks": [],
+      "module": 73,
+      "symbols": [],
+      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+    },
+    "core.cognition.metacognition": {
+      "blocks": [],
+      "module": 74,
+      "symbols": [],
+      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+    },
+    "core.cognition.planning": {
+      "blocks": [],
+      "module": 75,
+      "symbols": [],
+      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+    },
+    "core.cognition.prediction": {
+      "blocks": [],
+      "module": 76,
+      "symbols": [],
+      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+    },
+    "core.cognition.reasoning": {
+      "blocks": [],
+      "module": 77,
+      "symbols": [],
+      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+    },
+    "core.cognition.thought_lattice_adapter": {
+      "blocks": [],
+      "module": 78,
+      "symbols": [],
+      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+    },
+    "core.cognition.working_memory": {
+      "blocks": [],
+      "module": 79,
+      "symbols": [],
+      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+    },
+    "core.learning.experience": {
+      "blocks": [
+        "core.learning.consolidation"
+      ],
+      "module": 102,
+      "symbols": [
+        "Experience",
+        "ExperienceBuffer",
+        "ExperienceStatus"
+      ],
+      "why": "the only surviving copy is truncated — one closing triple quote is missing in all ten copies, so importing it raises SyntaxError"
+    }
+  },
+  "generated_by": "vera_bishop/tools/recovery_smoke.py",
+  "imported": 9,
+  "imported_modules": [
+    "core.cognition.milestone",
+    "core.learning.adaptation",
+    "core.learning.association",
+    "core.learning.coordinator",
+    "core.learning.reinforcement",
+    "core.memory.checkpoints",
+    "core.memory.contradictions",
+    "core.memory.entity_identity",
+    "tests.cognition.test_cognitive_integration"
+  ],
+  "imports": {
+    "core.cognition.milestone": {
+      "detail": "9 public names",
+      "status": "ok"
+    },
+    "core.learning.adaptation": {
+      "detail": "7 public names",
+      "status": "ok"
+    },
+    "core.learning.association": {
+      "detail": "7 public names",
+      "status": "ok"
+    },
+    "core.learning.consolidation": {
+      "detail": "SyntaxError: unterminated triple-quoted string literal (detected at line 1097)",
+      "status": "blocked"
+    },
+    "core.learning.coordinator": {
+      "detail": "6 public names",
+      "status": "ok"
+    },
+    "core.learning.experience": {
+      "detail": "truncated; not imported",
+      "status": "excluded"
+    },
+    "core.learning.reinforcement": {
+      "detail": "7 public names",
+      "status": "ok"
+    },
+    "core.memory.checkpoints": {
+      "detail": "5 public names",
+      "status": "ok"
+    },
+    "core.memory.contradictions": {
+      "detail": "5 public names",
+      "status": "ok"
+    },
+    "core.memory.entity_identity": {
+      "detail": "8 public names",
+      "status": "ok"
+    },
+    "tests.cognition.test_cognitive_integration": {
+      "detail": "5 public names",
+      "status": "ok"
+    }
+  },
+  "ok": true
+}

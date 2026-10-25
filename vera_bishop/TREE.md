@@ -87,6 +87,7 @@ today; right column is where it goes under `STITCHREAPEROS/08_VERA_BISHOP`.
 | `VERA_BISHOP_BUILD_211_RUNTIME_KERNEL.zip` | `10_LIVING_TREE/trunk/` | `app/runtime.py` became `trunk/kernel.py` |
 | `Vera_Bishop_Long_Horizon...Starter_Scaffold.zip` | `06_reference_legacy/` | 203 files, 1,167 lines total — it is a naming plan, not code |
 | `VERA.zip` (VP 2–73) | `01_core_engine/source_history/` | the real 2 MB of memory/cognition/learning modules, unchanged |
+| `VERA.zip` modules 099–109 (`VP (5)…(25).txt`) | `archive_extract/vera_core_v1/` | recovered text, now importable: 9 of 10 parseable modules run, proven by `tools/recovery_smoke.py` |
 | `VeraBishopadvancedwork.zip` | `06_reference_legacy/` | the future-skeleton plus the PDFs it was drawn from |
 | `01_core_engine/` (brain, memory, personality_v5, GUI) | stays | verified working baseline, still the reference implementation |
 | `VBProject/01…19_LIVE_*` | stays under `VBProject/` | version history; not merged, and not pretended to be |
@@ -95,6 +96,28 @@ today; right column is where it goes under `STITCHREAPEROS/08_VERA_BISHOP`.
 | `Art and apk/*.glb` (dozens of hair/outfit meshes) | `04_art_assets/avatar/wardrobe/` | wardrobe variants, not separate characters |
 | `terminal_vera/` | `02_shell_terminal/` | terminal limb |
 | `BookStorage`, `BOOKS`, `book_and_novels`, `storage` | `05_docs_planning/books/` | four names, one thing — see `BOOK_STORAGE_CANON.md` |
+
+## The recovered core, and what of it runs
+
+`archive_extract/vera_core_v1/` holds eleven modules that existed only as
+fenced text. They are byte-identical to the recovery (checked by sha256 on
+every run); the only additions are package markers, because the archive had no
+package structure at all.
+
+| Module | State |
+|---|---|
+| 099 integration test | imports; 0/17 checks pass, all for the same reason |
+| 100 milestone | imports; verdict `not_ready`, correctly |
+| 101 coordinator | imports and runs: 0.8 × 0.5 confidence × 0.1 rate → 0.04 |
+| 102 experience | **truncated** — one closing `"""` missing in all ten copies |
+| 103 consolidation | blocked: its import of 102 raises `SyntaxError` |
+| 104–106 reinforcement, adaptation, association | import and run |
+| 107–109 checkpoints, contradictions, identity | import and run |
+
+The eleven `core.cognition.*` modules (068–079) were never recovered. They are
+left absent, not stubbed: a stub would make module 099 pass while hiding that
+the cognitive foundation is missing. `tools/recovery_smoke.py` names all twelve
+gaps and exits 0 only when nothing is undeclared.
 
 ## The four rules the loop enforces
 
