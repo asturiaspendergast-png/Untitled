@@ -137,6 +137,7 @@ qaz_academy/
 ├── site/index.html            # offline explorer and language-art studio
 ├── model.py                   # dataclasses and validator
 ├── catalog.py                 # loader and search
+├── retrieval.py               # passage retrieval over lesson bodies, with citations
 ├── sitegen.py                 # self-contained HTML generator
 ├── docsgen.py                 # catalog Markdown generator
 └── tests/                     # integrity, CLI, site and math-bridge tests
@@ -155,6 +156,28 @@ python -m unittest discover -s qaz_academy/tests -t .
 
 `data/academy.json` is tracked so the site and tests do not depend on the build scripts at runtime.
 The build is deterministic apart from the release date and the generated site timestamp-free output.
+
+## Finding the passage that answers a question
+
+`qaz_academy.model.search` searches lesson *metadata*. `qaz_academy.retrieval` searches the
+lesson **bodies**, one H2 section at a time, and returns a citation for every hit:
+
+```bash
+python scripts/qaz_retrieval.py "how do I add fractions with different denominators" --top 3
+python scripts/qaz_retrieval.py "off by one" --track programming --json
+python scripts/qaz_retrieval_eval.py --diagnostics   # measured recall, dev/test split
+```
+
+Citations look like `qaz_academy/lessons/mathematics/MATH-L0-04-02.md#L22-L29` and the tests
+assert that the cited lines contain exactly the passage returned, so a citation cannot drift
+from its text.
+
+Measured on the 30-question gold set (`tests/data/qaz_retrieval_gold.json`): the right lesson
+comes first for **88 %** of directly-worded questions and **46 %** of paraphrased ones. That
+gap is vocabulary, not ranking — the packs say *regrouping* where a learner says *borrowing*.
+No score threshold is used to abstain, because the hit and miss score ranges overlap; that
+measurement and the reasoning are in
+[`../catalog/BLOB_INDEX_PLAN.md`](../catalog/BLOB_INDEX_PLAN.md), Phase 3.
 
 ## What is not claimed
 

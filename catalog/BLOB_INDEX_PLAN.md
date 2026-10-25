@@ -244,6 +244,10 @@ The gate for adding an adapter at all: **it must beat the same base with prompt 
 on a held-out set of real lessons.** If it does not, it is not shipped. "It feels more
 specialised" is not evidence.
 
+Option C has since been built and measured against a 30-question gold set — 88 % of
+directly-worded questions return the right lesson first, 46 % of paraphrased ones do. The
+table and the two rejected mechanisms are in §10 Phase 3.
+
 ---
 
 ## 5. Vera: five regions, integrated
@@ -453,10 +457,49 @@ different `fp` and is labelled as such.
 Qwen2.5-0.5B-Instruct, Q4_K_M, llama.cpp. Measure tok/s, peak RSS, joules/task on the actual
 machine. Gate: numbers recorded with the exact config, reproducible twice.
 
-**Phase 3 — Retrieval over the 360 lesson packs.**
-Small embedding model over authored content, with citations. Gate: on 30 real QAZ questions,
-retrieval-augmented answers beat the base alone on a blind teacher review. If not, stop and
-fix retrieval before adding any adapter.
+**Phase 3 — Retrieval over the 360 lesson packs.** *(built and measured 2026-10-25)*
+Passage retrieval over authored content, with citations. Built as `qaz_academy/retrieval.py`
+(BM25F over 4,680 H2 sections, line-accurate citations) and measured with
+`scripts/qaz_retrieval_eval.py` on a 30-question gold set split 20 dev / 10 test.
+Gate: on 30 real QAZ questions, retrieval-augmented answers beat the base alone on a blind
+teacher review. If not, stop and fix retrieval before adding any adapter.
+
+Measured retrieval, before any model is involved:
+
+| | R@1 | R@5 | R@10 | MRR |
+|---|---|---|---|---|
+| all 30 | 70 % | 77 % | 87 % | 0.737 |
+| dev (20) | 70 % | 75 % | 90 % | 0.745 |
+| test (10) | 70 % | 80 % | 80 % | 0.720 |
+| direct wording (17) | **88 %** | 88 % | **100 %** | 0.897 |
+| paraphrase (13) | **46 %** | 62 % | 69 % | 0.526 |
+
+The split is stable, so this is not a fitted number. The gap is not a ranking bug: it is
+vocabulary. The corpus says *regrouping*; the learner says *borrowing*, and only 4 of 360
+packs contain the word at all. Where wording matches, retrieval is essentially solved.
+
+Two things were tried and one was removed rather than shipped:
+
+- **coverage weighting** (score × share of the query's information matched) — kept. It is
+  what stops a passage winning on one common word; the right passage for "regrouping
+  exchange one unit for ten" scores 24.1 against 7.6 for second place.
+- **score-threshold abstention** ("say I don't know when unsure") — built, measured, deleted.
+  Hits scored 5.23–23.67 and misses 5.40–11.77; coverage 38–100 % vs 39–61 %; margin z 2.06–9.27
+  vs 4.02–6.47. The bands overlap, so any cut-off would reject good answers as often as bad
+  ones while *looking* like a safety guarantee. It also let "how do I change a car tyre"
+  through at 7.4. Recorded, not papered over.
+
+Consequence for the architecture: the next move is **not** an embedding model by default.
+Recall is 100 % on direct wording, so a dense retriever buys the paraphrase half only —
+worth it if 46 % is unacceptable, and the honest test is to add one and re-measure this table.
+The cheaper alternative is a reviewed synonym layer for the vocabulary the curriculum already
+standardises (borrow → regroup, carry → regroup), which costs no download and stays auditable.
+
+The model-facing half of the gate is `scripts/qaz_retrieval_ab.py`: it asks the same question
+with and without retrieved context, shuffles the two answers, and writes a blind sheet plus a
+separate key. It needs an OpenAI-compatible local server and refuses to invent answers without
+one, so **the gate stays UNEVALUATED until that run happens** — recall is not a substitute for
+a teacher's judgement.
 
 **Phase 4 — Track adapters, if earned.**
 Four adapters, only for tracks where Phase 3 left a measurable gap. Gate: adapter beats

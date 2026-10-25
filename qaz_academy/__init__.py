@@ -12,6 +12,14 @@ from .model import (
     SCIENCE_STRANDS,
 )
 from .catalog import CATALOG_PATH, DATA_ROOT, PACKAGE_ROOT, load_catalog, load_raw
+from .retrieval import (
+    Chunk,
+    Result,
+    Retriever,
+    format_results,
+    load_corpus,
+    search,
+)
 
 __all__ = [
     "Academy",
@@ -28,6 +36,12 @@ __all__ = [
     "PACKAGE_ROOT",
     "load_catalog",
     "load_raw",
+    "Chunk",
+    "Result",
+    "Retriever",
+    "format_results",
+    "load_corpus",
+    "search",
 ]
 
 __version__ = "5.2.0"

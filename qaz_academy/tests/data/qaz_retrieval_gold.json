@@ -1,0 +1,277 @@
+{
+  "version": "1.0",
+  "compiled": "2026-10-25",
+  "note": "Thirty questions in learner voice, each with the lesson that answers it. Two splits: 'dev' is for changing the scorer, 'test' is reported once and not tuned against. 'paraphrase' marks questions whose key term does not appear in the gold lesson, which is where lexical retrieval is expected to fail.",
+  "questions": [
+    {
+      "id": "M01",
+      "split": "dev",
+      "track": "mathematics",
+      "question": "why does borrowing work when subtracting",
+      "gold": ["MATH-L0-02-02"],
+      "paraphrase": true,
+      "why": "The corpus calls it regrouping; 'borrow' appears in only four lessons."
+    },
+    {
+      "id": "M02",
+      "split": "dev",
+      "track": "mathematics",
+      "question": "how do I add fractions with different denominators",
+      "gold": ["MATH-L0-04-02"],
+      "paraphrase": false,
+      "why": "Direct vocabulary match on denominators and fractions."
+    },
+    {
+      "id": "M03",
+      "split": "dev",
+      "track": "mathematics",
+      "question": "what is the difference between a ratio and a unit rate",
+      "gold": ["MATH-L1-01-01"],
+      "paraphrase": false,
+      "why": "Ratios and Unit Rates is the lesson title."
+    },
+    {
+      "id": "M04",
+      "split": "test",
+      "track": "mathematics",
+      "question": "how do I find the slope between two points",
+      "gold": ["MATH-L1-04-02"],
+      "paraphrase": false,
+      "why": "Slope and Intercept."
+    },
+    {
+      "id": "M05",
+      "split": "dev",
+      "track": "mathematics",
+      "question": "how can I tell whether a triangle has a right angle",
+      "gold": ["MATH-L2-02-01"],
+      "paraphrase": true,
+      "why": "The lesson is about the theorem and its converse; 'right angle' is the learner's phrasing."
+    },
+    {
+      "id": "M06",
+      "split": "dev",
+      "track": "mathematics",
+      "question": "what does the discriminant tell me about the number of solutions",
+      "gold": ["MATH-L3-01-03"],
+      "paraphrase": false,
+      "why": "The Discriminant and Models."
+    },
+    {
+      "id": "M07",
+      "split": "test",
+      "track": "mathematics",
+      "question": "how do I find the area under a curve",
+      "gold": ["MATH-L4-02-02"],
+      "paraphrase": true,
+      "why": "Definite Integrals and Area; 'area under a curve' is the informal phrasing."
+    },
+    {
+      "id": "M08",
+      "split": "test",
+      "track": "mathematics",
+      "question": "why can some questions never be answered by a program",
+      "gold": ["MATH-L5-08-03"],
+      "paraphrase": true,
+      "why": "Computability, Halting and Goedel, asked without any of those words."
+    },
+    {
+      "id": "P01",
+      "split": "dev",
+      "track": "programming",
+      "question": "my while loop runs forever, how do I find the mistake",
+      "gold": ["PROG-L1-01-03"],
+      "paraphrase": true,
+      "why": "Loops and Accumulators; 'forever' not 'infinite'."
+    },
+    {
+      "id": "P02",
+      "split": "dev",
+      "track": "programming",
+      "question": "what is the difference between a list and a tuple",
+      "gold": ["PROG-L1-02-02"],
+      "paraphrase": false,
+      "why": "Lists, Tuples and Dictionaries."
+    },
+    {
+      "id": "P03",
+      "split": "dev",
+      "track": "programming",
+      "question": "how do I read a file and make sure it gets closed",
+      "gold": ["PROG-L1-03-01"],
+      "paraphrase": true,
+      "why": "Isolated File I/O; the learner describes the context-manager guarantee."
+    },
+    {
+      "id": "P04",
+      "split": "test",
+      "track": "programming",
+      "question": "what is a trace table used for",
+      "gold": ["PROG-L0-01-02"],
+      "paraphrase": false,
+      "why": "Pseudocode and Trace Tables."
+    },
+    {
+      "id": "P05",
+      "split": "dev",
+      "track": "programming",
+      "question": "when should I use composition instead of inheritance",
+      "gold": ["PROG-L2-02-02"],
+      "paraphrase": false,
+      "why": "Composition over Inheritance."
+    },
+    {
+      "id": "P06",
+      "split": "test",
+      "track": "programming",
+      "question": "how do I work out how the running time grows as the input gets bigger",
+      "gold": ["PROG-L2-01-03"],
+      "paraphrase": true,
+      "why": "Complexity from Loops, asked without the word complexity."
+    },
+    {
+      "id": "P07",
+      "split": "dev",
+      "track": "programming",
+      "question": "what does an assertion protect against",
+      "gold": ["PROG-L1-04-01"],
+      "paraphrase": false,
+      "why": "Assertions and Boundaries."
+    },
+    {
+      "id": "P08",
+      "split": "test",
+      "track": "programming",
+      "question": "how do I turn my script into a command line tool",
+      "gold": ["PROG-L1-04-03"],
+      "paraphrase": true,
+      "why": "CLI Mini-Project."
+    },
+    {
+      "id": "S01",
+      "split": "dev",
+      "track": "science",
+      "question": "what happens to the particles when a solid melts",
+      "gold": ["SCI-L0-03-02"],
+      "paraphrase": false,
+      "why": "Changes of State."
+    },
+    {
+      "id": "S02",
+      "split": "dev",
+      "track": "science",
+      "question": "how does pollination work",
+      "gold": ["SCI-L1-03-02"],
+      "paraphrase": false,
+      "why": "Pollination and Dispersal."
+    },
+    {
+      "id": "S03",
+      "split": "dev",
+      "track": "science",
+      "question": "what is the difference between weather and climate",
+      "gold": ["SCI-L1-04-03"],
+      "paraphrase": false,
+      "why": "Weather vs Climate."
+    },
+    {
+      "id": "S04",
+      "split": "test",
+      "track": "science",
+      "question": "why do shadows change length during the day",
+      "gold": ["SCI-L1-02-02"],
+      "paraphrase": true,
+      "why": "Light and Shadows; the causal question is not the lesson title."
+    },
+    {
+      "id": "S05",
+      "split": "dev",
+      "track": "science",
+      "question": "why must the number of atoms be the same before and after a reaction",
+      "gold": ["SCI-L2-02-03"],
+      "paraphrase": true,
+      "why": "Reactions and Conservation, asked as a why."
+    },
+    {
+      "id": "S06",
+      "split": "test",
+      "track": "science",
+      "question": "what evidence supports natural selection",
+      "gold": ["SCI-L3-03-03"],
+      "paraphrase": false,
+      "why": "Natural Selection."
+    },
+    {
+      "id": "S07",
+      "split": "test",
+      "track": "science",
+      "question": "how do we know the universe is expanding",
+      "gold": ["SCI-L5-10-02"],
+      "paraphrase": true,
+      "why": "Cosmology: Expansion, CMB and the Dark Sector."
+    },
+    {
+      "id": "S08",
+      "split": "dev",
+      "track": "science",
+      "question": "why does entropy always increase",
+      "gold": ["SCI-L5-11-01"],
+      "paraphrase": false,
+      "why": "Entropy, Temperature and the Second Law."
+    },
+    {
+      "id": "L01",
+      "split": "dev",
+      "track": "languages",
+      "question": "how do I help a child hear the first sound in a word",
+      "gold": ["LANG-L0-01-01"],
+      "paraphrase": false,
+      "why": "Hear the First Sound."
+    },
+    {
+      "id": "L02",
+      "split": "dev",
+      "track": "languages",
+      "question": "what is a morpheme",
+      "gold": ["LANG-L1-05-01"],
+      "paraphrase": false,
+      "why": "Morphemes Before Letters."
+    },
+    {
+      "id": "L03",
+      "split": "dev",
+      "track": "languages",
+      "question": "how do I find the main idea of a paragraph",
+      "gold": ["LANG-L1-01-02"],
+      "paraphrase": false,
+      "why": "Main Idea and Details."
+    },
+    {
+      "id": "L04",
+      "split": "dev",
+      "track": "languages",
+      "question": "how do I write a topic sentence",
+      "gold": ["LANG-L1-03-01"],
+      "paraphrase": false,
+      "why": "The Topic Sentence Promise."
+    },
+    {
+      "id": "L05",
+      "split": "dev",
+      "track": "languages",
+      "question": "when do I double the final consonant before adding a suffix",
+      "gold": ["LANG-L1-05-02"],
+      "paraphrase": true,
+      "why": "Suffix Rules and Word Sums."
+    },
+    {
+      "id": "L06",
+      "split": "test",
+      "track": "languages",
+      "question": "how do I use a source without plagiarising",
+      "gold": ["LANG-L3-01-03"],
+      "paraphrase": true,
+      "why": "Synthesis and paraphrase; the word plagiarising is not the lesson title."
+    }
+  ]
+}
