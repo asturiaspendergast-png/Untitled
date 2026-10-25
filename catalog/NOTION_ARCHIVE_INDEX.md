@@ -1,8 +1,28 @@
 # NOTION ARCHIVE INDEX
 
-**Workspaces:** `notion_unform-nobody` (primary corpus) · `notion_mighty-purga` (9 pages, near-empty)
+**Workspaces:** `notion_unform-nobody` (primary corpus, 186 distinct pages seen) · `notion_mighty-purga` (10 pages, template-only — no authored content)
 **Landing folder in Drive:** `NOTION CONTENT` — `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt`
 **Write path:** verified. `GOOGLEDRIVE_CREATE_FILE_FROM_TEXT` produced `_PIPELINE_PROBE.md` (`1DEKVkagLxcIZ3FBe5M9Y9NfnOMAkRnBV`) inside that folder.
+
+---
+
+## 0. Migration status — 2026-10-25
+
+Per-page inventory: **[NOTION_MIGRATION_MANIFEST.csv](NOTION_MIGRATION_MANIFEST.csv)** (196 distinct page IDs, one row each).
+Reconciliation and failure log: **[NOTION_MIGRATION_REPORT.md](NOTION_MIGRATION_REPORT.md)**.
+
+| | Count |
+|---|---|
+| Distinct pages catalogued | 196 (186 A1 + 10 A2) |
+| Migrated to `NOTION CONTENT` and re-download verified | **5** |
+| Catalogue-only, not yet copied | 191 |
+| Failed to fetch | 1 — `3d4b95cd-bef8-8115-b5b7-f3bfe5944e6e` (404) |
+
+**The 196 is a floor, not a total.** Paginated search returned 221 slots containing only 196 distinct IDs: one entire 25-slot window repeated verbatim, and a cursor did not resume where the previous pass ended. The sort key (`last_edited_time`) has large blocks of byte-identical timestamps, so cursor pagination is unstable and may skip as well as repeat. Do not quote a Notion page total until the databases are enumerated directly.
+
+**Best next target:** database `72c45c63-1f8e-4ac4-86cc-4ddc97fba042` (Vera module archive) claims 210 modules; only ~25 surfaced through search. It likely accounts for most of the unseen pages.
+
+**Still uncopied but high value:** the QAZ engine specs, the Thomas Compendium sections 01–34, the Vera 001–210 module ledger, and the three built curriculum unit nodes (00–02).
 
 > **Correction to the prior pass.** `drive_organization/MISSION_PASS_2.md` §5.1 concluded that new files cannot be uploaded to Drive and that only a pre-staged download could be written. That is no longer true and was probably never fully true: `CREATE_FILE_FROM_TEXT` writes up to 10 MB of text directly into a named folder. The `UPLOAD_FILE` path genuinely still fails for local files (tested — "file does not exist in storage"), but text creation works. The consequence is that Markdown, CSV and JSON can be migrated into Drive directly; binaries cannot.
 

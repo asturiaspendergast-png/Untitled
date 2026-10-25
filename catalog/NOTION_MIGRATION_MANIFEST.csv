@@ -1,0 +1,197 @@
+seq,account,page_id,title,parent,status
+1,A1,3c9b95cd-bef8-8010-ba44-cb7e73322043,Set custom reminders,db:3c9b95cd-bef8-809e-9cd8-c2c6bff191ac,DEFERRED
+2,A1,3c9b95cd-bef8-8024-9ad5-ee7fabe9d5c3,See finished items in the Done view,db:3c9b95cd-bef8-809e-9cd8-c2c6bff191ac,DEFERRED
+3,A1,3c9b95cd-bef8-8046-98b5-dcda270ad24b,Click this text to see more details,db:3c9b95cd-bef8-809e-9cd8-c2c6bff191ac,DEFERRED
+4,A1,3c9b95cd-bef8-8099-b3c5-e2a0bc78417b,Click the due date below to change it,db:3c9b95cd-bef8-809e-9cd8-c2c6bff191ac,DEFERRED
+5,A1,3c9b95cd-bef8-80bb-9e65-dfdcc35424a3,Click me to learn to hide checked items,db:3c9b95cd-bef8-809e-9cd8-c2c6bff191ac,DEFERRED
+6,A1,3c9b95cd-bef8-80cc-af2c-dfa4c762e99e,Click the blue button to add a task,db:3c9b95cd-bef8-809e-9cd8-c2c6bff191ac,DEFERRED
+7,A1,3c9b95cd-bef8-80eb-8fff-f45e25f36916,Check the box to mark items as done,db:3c9b95cd-bef8-809e-9cd8-c2c6bff191ac,DEFERRED
+8,A1,81db95cd-bef8-83ce-9f6e-013bc646f095,Vera Bishop,db:d3db95cd-bef8-82df-b0d8-014512d331ec,DEFERRED
+9,A1,3c9b95cd-bef8-811f-9f5b-d66cca2ab098,"Section 30 — Functional Analysis, Operator Algebras & Infinite-Dimensional Spaces",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+10,A1,3c9b95cd-bef8-8133-8b3a-c203a8a63cb2,"Section 28 — Commutative Algebra, Rings, Ideals & Schemes",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+11,A1,3c9b95cd-bef8-81a4-bcac-d89ca8da6d97,"Section 29 — Algebraic Geometry, Varieties & Sheaf Theory",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+12,A1,3c9b95cd-bef8-81c0-b543-eb1c80e29031,"Section 27 — Homological Algebra, Derived Categories & Spectral Machinery",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+13,A1,3c9b95cd-bef8-8125-a351-db3455d9e88e,Section 31 — Measure Theory & Lebesgue Integration,3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+14,A1,3c9b95cd-bef8-8138-9a00-f8d4d7f12a9c,"Section 33 — Numerical Analysis, Approximation & Scientific Computing",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+15,A1,3c9b95cd-bef8-815a-8d0e-c1b46e18a8b9,"Section 32 — Partial Differential Equations, Distribution Theory & Green Functions",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+16,A1,3c9b95cd-bef8-8190-8d7d-cd2e48d19796,"Section 34 — Optimization, Variational Calculus & Optimal Control",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+17,A1,3cab95cd-bef8-8108-bb8b-c3e16a29fc74,002 core/config/capabilities.py,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+18,A1,3cab95cd-bef8-812a-b3ab-df9fcd70b0cd,103 consolidation engine,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+19,A1,3cab95cd-bef8-816f-98b8-d698f315139e,099 cognitive integration tests,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+20,A1,3cab95cd-bef8-8177-a7f3-c0ceff6b45df,104 reinforcement engine,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+21,A1,3cab95cd-bef8-818f-bac6-d85d8149548b,003 core/config/loader.py,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+22,A1,3cab95cd-bef8-8194-b7c4-fa9cfaf012e6,106 association learning engine,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+23,A1,3cab95cd-bef8-81a3-acc0-d3505d954386,001 core/config/__init__.py,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+24,A1,3cab95cd-bef8-81ab-820c-d28f20f28ffd,105 adaptation engine,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+25,A1,3cab95cd-bef8-81ac-bf52-e0c39684d9ba,070 core/cognition/causal.py,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+26,A1,3cab95cd-bef8-81b4-9e61-c9c2c027f641,004 core/config/schema.py,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+27,A1,3cab95cd-bef8-81ea-a66c-f3df6f9363a5,005 core/events/__init__.py,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+28,A1,3cab95cd-bef8-81ec-86da-f87b73b63845,110 subconscious consolidator,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+29,A1,3cab95cd-bef8-81ed-b541-fbd497db75c6,100 Cognitive Core milestone,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+30,A1,3cab95cd-bef8-81f6-9567-c1eb1e1bb28a,101 learning coordinator,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+31,A1,3cab95cd-bef8-81fa-8c55-c0cd0e01bb63,102 experience buffer,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+32,A1,3cab95cd-bef8-81d6-80bd-c249cfbf20dd,VERA BISHOP — Master Recovery Ledger v1.1,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,DEFERRED
+33,A1,3cab95cd-bef8-81b0-9ae9-dd3129f84a0d,Module 001 — core/config/__init__.py — Archive Record,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,DEFERRED
+34,A1,3d3b95cd-bef8-80f0-95af-dd3e7343d49d,(untitled),3d3b95cd-bef8-8071-8f6f-c8db334b1661,DEFERRED
+35,A1,3d3b95cd-bef8-8005-8ccf-d8f34793024d,(untitled),3d3b95cd-bef8-80f5-896a-de6c5fb40748,DEFERRED
+36,A1,3d3b95cd-bef8-8034-b45f-e7d7fb84dd5b,(untitled),3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+37,A1,3d3b95cd-bef8-8148-bcc1-c6a03ae05e7e,Master Hierarchy v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+38,A1,3d4b95cd-bef8-812d-a0fd-eff153ee7293,Master Hierarchy v1.1 — Expanded Framework,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+39,A1,3d4b95cd-bef8-8199-b7b4-cc62efed3eec,Master Architecture v2 — Multi-Dimensional QAZ,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+40,A1,3d4b95cd-bef8-81a3-94e5-fc10578d23b2,Four Catalog Architecture — QAZ Data Model,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+41,A1,3d4b95cd-bef8-8118-a13a-e8d49f4b2e8e,Controlled Node Specification v1 — QAZ Learning Unit,3d4b95cd-bef8-8199-b7b4-cc62efed3eec,DEFERRED
+42,A1,3d4b95cd-bef8-81f8-b680-cf3f35e701f0,Prerequisite & Dependency Graph Specification v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+43,A1,3d4b95cd-bef8-813c-a218-d932dbdf8b3d,Assessment & Mastery Specification v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+44,A1,3d4b95cd-bef8-81af-b786-f7405659b35b,Roadmap Generation Specification v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+45,A1,3d4b95cd-bef8-814d-b279-e225f0401f2d,Learner State Schema v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+46,A1,3d4b95cd-bef8-8185-a37c-f803e6c264fa,AI Collaboration & Review Protocol v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+47,A1,3d4b95cd-bef8-81d9-be23-fa1a1af86fcf,"Pilot Curriculum Graph v1 — Mathematics, Computing & Language",3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+48,A1,3d4b95cd-bef8-8131-ac23-c3e9e7b3cc43,Governance & Curriculum Evolution Specification v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+49,A1,3d4b95cd-bef8-815f-9ccf-cf1bfeb713fc,QAZ Implementation Roadmap v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+50,A1,3d4b95cd-bef8-81c0-bac8-f6acde03af29,Data & Analytics Model v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+51,A1,3d4b95cd-bef8-81e6-8537-d68ac275489f,B-Prior Knowledge,db:3ba0686f-893a-40d7-b6de-18056571440e,DEFERRED
+52,A1,3d4b95cd-bef8-81f7-9d16-cda592b2b0c7,F-Workload Constraint,db:3ba0686f-893a-40d7-b6de-18056571440e,DEFERRED
+53,A1,3d5b95cd-bef8-8162-9869-fcac26137e28,DEP-001,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+54,A1,3d5b95cd-bef8-813a-a993-f8497039880f,DEP-002,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+55,A1,3d5b95cd-bef8-8188-8b53-c7faca3a126a,DEP-003,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+56,A1,3d5b95cd-bef8-81a3-862c-e20d9f38a67f,DEP-004,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+57,A1,3d5b95cd-bef8-814c-9fc7-d857b06ea298,DEP-005,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+58,A1,3d5b95cd-bef8-8162-a1e9-d4d8cc7fa361,DEP-006,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+59,A1,3d5b95cd-bef8-81f8-978c-e7280ce52347,DEP-007,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+60,A1,3d5b95cd-bef8-812d-8144-c7e55b0e91f8,DEP-009,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+61,A1,3d5b95cd-bef8-81ae-91ac-edd9880551c1,DEP-010,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+62,A1,3d5b95cd-bef8-81fd-906d-ec589bb27c68,DEP-008,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+63,A1,3d5b95cd-bef8-813c-a741-dbffb36d3ae2,DEP-013,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+64,A1,3d5b95cd-bef8-81bb-b33d-cdb1786c9264,DEP-012,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+65,A1,3d5b95cd-bef8-81d2-9efd-e8e01966e790,DEP-011,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+66,A1,3d5b95cd-bef8-81e4-ba6c-f386c6618459,DEP-014,db:ec16a140-7bf6-4f0e-9945-181b6c0bb0f6,DEFERRED
+67,A1,3d4b95cd-bef8-8165-aed7-ebd28b3dca28,QAZ Pilot Dataset & Decision-Engine Test v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+68,A1,3d5b95cd-bef8-81fc-9b3c-fb17e2c883d5,Graph Traversal Test v1 — Results,3d5b95cd-bef8-8193-a4bf-de1170f9adf5,DEFERRED
+69,A1,3d5b95cd-bef8-8193-a4bf-de1170f9adf5,QAZ Graph Traversal Test v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+70,A1,3d5b95cd-bef8-8113-8d1b-ff0c55629a91,QAZ Eligibility Rule Test Suite v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+71,A1,3d5b95cd-bef8-8113-bba6-f28e0e3e2db2,QAZ Graph Traversal & Eligibility Specification v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+72,A1,3d5b95cd-bef8-81af-b9fb-d34dbd87fa68,QAZ Roadmap Generation Engine v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+73,A1,3d5b95cd-bef8-81f8-b5dd-f11172533f16,QAZ Roadmap Engine Pilot Results v1,3d5b95cd-bef8-81af-b9fb-d34dbd87fa68,DEFERRED
+74,A1,3d5b95cd-bef8-81f7-b26b-edbea84fa6be,QAZ Roadmap to Method to Assessment Integration v1,3d5b95cd-bef8-81af-b9fb-d34dbd87fa68,DEFERRED
+75,A1,3d5b95cd-bef8-811b-af94-f933e89af23e,QAZ Method Record Data Model v1,3d5b95cd-bef8-81af-b9fb-d34dbd87fa68,DEFERRED
+76,A1,3d5b95cd-bef8-81eb-b7f4-f268475ee159,QAZ Assessment Record Data Model v1,3d5b95cd-bef8-81af-b9fb-d34dbd87fa68,DEFERRED
+77,A1,3d5b95cd-bef8-814a-b147-d6db5b9a5859,QAZ Event History & Learning Evidence Ledger v1 — Specification,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+78,A1,3d5b95cd-bef8-8121-8888-d52472f098bf,TEST-A-001,db:8e05e4a6-458d-4926-b28f-45ab196e733d,DEFERRED
+79,A1,3d5b95cd-bef8-8150-9b6f-f6ae32489d1b,TEST-E-001,db:8e05e4a6-458d-4926-b28f-45ab196e733d,DEFERRED
+80,A1,3d5b95cd-bef8-81df-b8e9-eed7e859b6d0,QAZ Event-Sourced Learner State Engine v1 — Specification,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+81,A1,3d5b95cd-bef8-8166-b4e0-f91d365759e1,QAZ State Projection Test Suite v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+82,A1,3d4b95cd-bef8-8131-b026-c8daa07682d1,Method & Evidence Record Specification v1,block:3d5b95cd-bef8-80db-b0a9-f18d36c15c3b,DEFERRED
+83,A1,3d5b95cd-bef8-813d-9a75-ea02587ef037,QAZ Reference State Projection Implementation v1,3d3b95cd-bef8-814d-9870-d20f46459299,MIGRATED
+84,A1,3d5b95cd-bef8-819e-ad2b-c8b7426ce909,"QAZ Reference State Projection Implementation v1 (second page, same title)",3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+85,A1,3d5b95cd-bef8-8170-b31b-d1dee6793ad9,QAZ Cross-Database Linkage & Telemetry Specification v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+86,A1,3d5b95cd-bef8-8116-b1e4-f06356cb0197,SYN-L001-005,db:8e05e4a6-458d-4926-b28f-45ab196e733d,DEFERRED
+87,A1,3d5b95cd-bef8-812b-a251-f9eefcc7ff1a,SYN-L001-003,db:8e05e4a6-458d-4926-b28f-45ab196e733d,DEFERRED
+88,A1,3d5b95cd-bef8-814d-8f20-f74e8c78506c,SYN-L001-006,db:8e05e4a6-458d-4926-b28f-45ab196e733d,DEFERRED
+89,A1,3d5b95cd-bef8-814d-a659-df5016fe20e8,SYN-L001-002,db:8e05e4a6-458d-4926-b28f-45ab196e733d,DEFERRED
+90,A1,3d5b95cd-bef8-816d-b466-f0953f4cf967,SYN-L001-001,db:8e05e4a6-458d-4926-b28f-45ab196e733d,DEFERRED
+91,A1,3d5b95cd-bef8-818b-a552-d4cd838d1b49,SYN-L001-007,db:8e05e4a6-458d-4926-b28f-45ab196e733d,DEFERRED
+92,A1,3d5b95cd-bef8-81a8-954d-da1d51d6e676,SYN-L001-008,db:8e05e4a6-458d-4926-b28f-45ab196e733d,DEFERRED
+93,A1,3d5b95cd-bef8-81bd-82aa-d908f183f8cc,SYN-L001-004,db:8e05e4a6-458d-4926-b28f-45ab196e733d,DEFERRED
+94,A1,3d5b95cd-bef8-81d3-96af-ee71187f44c4,QAZ End-to-End Synthetic Learner Journey & Cross-Database Integration Test v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+95,A1,3d5b95cd-bef8-8197-aca1-f95943dcad32,QAZ Negative-Path Integration Suite v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+96,A1,3d5b95cd-bef8-8153-b664-c22ea59a0e27,QAZ Integration Contract & Schema Validation v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+97,A1,3dcb95cd-bef8-81fe-9e2f-e9bc26dcfad8,"QAZ Integration Contract & Schema Validation v1 (second page, same title)",3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+98,A1,3dcb95cd-bef8-81bb-ba53-c78fcd611d27,QAZ Contract Validation Harness v1 — Results,3dcb95cd-bef8-81fe-9e2f-e9bc26dcfad8,DEFERRED
+99,A1,3dcb95cd-bef8-8131-8088-d3b9c9baf8fb,Module 002 — core/config/capabilities.py — Archive Record,3cab95cd-bef8-81d6-80bd-c249cfbf20dd,DEFERRED
+100,A1,3dcb95cd-bef8-8151-983a-f9ae19ce6361,Module 003 — core/config/loader.py — Archive Record,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,DEFERRED
+101,A1,3dcb95cd-bef8-81a4-8f79-f81303925b07,Module 004 — core/config/schema.py — Archive Record,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,DEFERRED
+102,A1,3d4b95cd-bef8-8115-b5b7-f3bfe5944e6e,Scheduling & Workload Model v1,3d3b95cd-bef8-814d-9870-d20f46459299,FAILED_FETCH_404
+103,A1,3e5b95cd-bef8-812a-8b4e-d616016fcfc2,QAZ Canonical Schema Registry & Version Compatibility Matrix v1 — Expanded Architecture,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+104,A1,3e5b95cd-bef8-81d5-bd35-c079782a7ed3,QAZ Full Category Expansion Taxonomy v1,3e5b95cd-bef8-812a-8b4e-d616016fcfc2,DEFERRED
+105,A1,3ebb95cd-bef8-81d2-81d9-d6e9ff01abb0,Phase 4 Pilot Node — Order of Operations (PEMDAS),3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+106,A1,3ebb95cd-bef8-8125-9b4a-d4f3893141b3,Phase 4 Pilot Node — Solving Linear Equations (Algebra),3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+107,A1,3ecb95cd-bef8-814c-b229-cbb11ac52e44,Phase 4 Pilot Node — The Pythagorean Theorem (Geometry),3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+108,A1,3ecb95cd-bef8-81db-9bd4-ca2348acf3e6,Phase 4 Pilot Node — Square Roots & Radicals,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+109,A1,3edb95cd-bef8-81c7-81cc-d5305e472bbc,Phase 4 Pilot Node — Introduction to Functions (Precalculus),3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+110,A1,3edb95cd-bef8-8132-ac30-db8f973439b6,Phase 4 Pilot Node — Circles: Area (Geometry),3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+111,A1,3edb95cd-bef8-819f-a5a2-f14b4ea2eef2,Phase 4 Pilot Node — Angle Relationships (Geometry),3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+112,A1,3edb95cd-bef8-81dc-b5ce-de00df8ee693,Phase 4 Pilot Node — Cylinder Volume (Geometry),3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+113,A1,3edb95cd-bef8-81e4-a403-df0dd5c7f59a,Phase 4 Pilot Node — Rectangles: Area & Perimeter (Geometry),3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+114,A1,3edb95cd-bef8-817c-a5de-d9f55829ce77,Phase 4 Pilot Node — Polygon Interior Angles (Geometry),3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+115,A1,3f1b95cd-bef8-81ee-a36c-e48625584cef,Phase 4 Pilot Node — Quadratic Equations: Pure Quadratics (Algebra),3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+116,A1,3f2b95cd-bef8-818f-ac22-d2807a84b3f7,Phase 4 Pilot Node — Prime Factorization (Arithmetic),3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+117,A1,3f6b95cd-bef8-8133-bc4f-ecc69f9a9133,QAZ Recursive Ontology & Taxonomy Specification v1,3e5b95cd-bef8-81d5-bd35-c079782a7ed3,DEFERRED
+118,A1,3f6b95cd-bef8-8152-8f97-fee021f71793,"QAZ Ontology Boundaries, Record Contracts & Governance v1",3f6b95cd-bef8-8133-bc4f-ecc69f9a9133,DEFERRED
+119,A1,3f6b95cd-bef8-81fe-b1ab-d463f2de69fe,QAZ Canonical Field & Relationship Registry v1,3f6b95cd-bef8-8152-8f97-fee021f71793,DEFERRED
+120,A1,3f6b95cd-bef8-8124-9261-fc8af28f6253,QAZ Executable Registry & Validator v1,3f6b95cd-bef8-81fe-b1ab-d463f2de69fe,DEFERRED
+121,A1,3f6b95cd-bef8-815b-9e5f-ef200c4743c9,QAZ Registry v1.1 — Typed References & Cross-Domain Pilot,3f6b95cd-bef8-8124-9261-fc8af28f6253,DEFERRED
+122,A1,3f6b95cd-bef8-8168-9fba-df9b13699dd4,QAZ Reference & Provenance Governance Layer v1.2,3f6b95cd-bef8-815b-9e5f-ef200c4743c9,DEFERRED
+123,A1,3f6b95cd-bef8-8152-8896-e09d32f013f5,Unit 00 Node — Barebones Linux Build and Terminal Literacy,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+124,A1,3f6b95cd-bef8-81f6-b20f-f1db5e8a6ccb,QAZ Governance Service & Safe Migration Framework v1.3,3f6b95cd-bef8-8168-9fba-df9b13699dd4,DEFERRED
+125,A1,3f6b95cd-bef8-813b-9fea-fc7d293397dc,"QAZ Transactional Persistence, File Management & Storage Permissions v1.4",3f6b95cd-bef8-81f6-b20f-f1db5e8a6ccb,DEFERRED
+126,A1,3f6b95cd-bef8-81bb-bba3-e30c489f8c76,Unit 01 Node — Shell Foundations and System Hardening,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+127,A1,3f6b95cd-bef8-8164-8f5d-ce8eeb3aad79,"QAZ Authenticated Storage, Privacy & Backup Framework v1.5",3f6b95cd-bef8-813b-9fea-fc7d293397dc,DEFERRED
+128,A1,3f6b95cd-bef8-8121-ae7f-f1339f2b6208,"QAZ Key Lifecycle, Streaming Backup & Android Adapter Contracts v1.6",3f6b95cd-bef8-8164-8f5d-ce8eeb3aad79,DEFERRED
+129,A1,3f6b95cd-bef8-812b-94c6-ff7ed83679a5,"QAZ Key Recovery, Anti-Rollback & Storage Permissions v1.7",3f6b95cd-bef8-8121-ae7f-f1339f2b6208,DEFERRED
+130,A1,3f6b95cd-bef8-811e-9b23-f384401dc3f2,"QAZ Source Intake, Curriculum Normalization & Crosswalk v1.8",3f6b95cd-bef8-812b-94c6-ff7ed83679a5,DEFERRED
+131,A1,3f6b95cd-bef8-811b-8fc4-e5e92d5b5b4a,QAZ Master Hierarchy Reconstruction & Explorer v1.9,3f6b95cd-bef8-811e-9b23-f384401dc3f2,DEFERRED
+132,A1,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,QAZ Computing & IT Domain I Deep Expansion v2.0,3f6b95cd-bef8-811b-8fc4-e5e92d5b5b4a,DEFERRED
+133,A1,3f6b95cd-bef8-81f6-98f5-fb6373273e65,QAZ Computing & IT Curriculum Build v2.1,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED
+134,A1,3f6b95cd-bef8-812b-b65a-cda678f45ce2,QAZ CI-01 Foundations Complete Lesson Pack v2.2,3f6b95cd-bef8-81f6-98f5-fb6373273e65,DEFERRED
+135,A1,3f6b95cd-bef8-814b-9093-cd58f7d1d3f2,QAZ CI-02 Programming Complete Lesson Pack v2.3,3f6b95cd-bef8-812b-b65a-cda678f45ce2,DEFERRED
+136,A1,3f6b95cd-bef8-8153-b621-f088ed9b7169,QAZ CI-02 Programming v2.3 Independent Review & Remediation v2.4,3f6b95cd-bef8-814b-9093-cd58f7d1d3f2,DEFERRED
+137,A1,3f6b95cd-bef8-81d1-b594-d344dfd13d67,QAZ CI-03 Languages Complete Lesson Pack v2.4,3f6b95cd-bef8-814b-9093-cd58f7d1d3f2,DEFERRED
+138,A1,3f7b95cd-bef8-8116-a483-df31f7a7a351,QAZ Domain I — First Five Branches Status & Next Gates v2.6.0,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED
+139,A1,3f7b95cd-bef8-8135-876e-c1ea59d42120,QAZ CI-05 Databases & Information Systems Candidate Pack v2.6.0,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED
+140,A1,3f7b95cd-bef8-81c7-b705-d8f2ab7ac5b3,"Section 07 — Sets, Infinity, Cardinality & Foundations of Set Theory [v2.0]",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+141,A1,3f7b95cd-bef8-8153-826f-f6ed52f8d266,QAZ Domain I — First Six Branches Status & Next Gates v2.7.0,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED
+142,A1,3f7b95cd-bef8-81a6-a3b1-ee27409c5cde,QAZ CI-06 Networking & Distributed Systems Candidate Pack v2.7.0,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED
+143,A1,3f7b95cd-bef8-819a-8071-fe026f3ccb3c,"Section 08 — Functions, Mappings & Transformations [v2.0]",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+144,A1,3f7b95cd-bef8-8177-a37a-c289a9b84ee9,Section 09 — Calculus & Differential Notation [v2.0],3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+145,A1,3f7b95cd-bef8-81d3-b4e4-ff3903db5e75,"Section 10 — Logic, Proof & Foundations [v2.0]",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+146,A1,3f7b95cd-bef8-81e1-bc66-e53ea7791e5f,Section 11 — Algebra & Algebraic Structures [v2.0],3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+147,A1,3f7b95cd-bef8-81b0-9268-d320591363de,"Section 12 — Geometry, Topology & Spatial Notation [v2.0]",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+148,A1,3f7b95cd-bef8-8149-99c7-ea6f0628c53d,"Section 14 — Linear Algebra, Tensors & Multidimensional Notation [v2.0]",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+149,A1,3f7b95cd-bef8-8179-94d8-f334c563e358,Section 06 — Variables & Mathematical Alphabets [v2.0],3c9b95cd-bef8-81a7-a79f-ee7688e62bdc,DEFERRED
+150,A1,3c9b95cd-bef8-8120-a63f-efdb8996e7f6,Section 01 — Foundations [RECONSTRUCTION],3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+151,A1,3f7b95cd-bef8-81d3-ad6d-ec76e9a7e045,"Section 15 — Probability, Statistics & Stochastic Notation [v2.0]",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+152,A1,3f7b95cd-bef8-8132-95b5-c593ae21e56a,Section 13 — Number Theory & Arithmetic Structures [v2.0],3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+153,A1,3f7b95cd-bef8-8178-b211-cf12385746bf,Section 16 — Differential Equations & Dynamical Systems [v2.0],3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+154,A1,3ffb95cd-bef8-8130-a839-fcdf50ccc04b,Publication & Integrity Audit — Sections 01-16 — 2026-10-20,3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED
+155,A1,3ffb95cd-bef8-810b-bf29-fd5d71319a1e,211 — Runtime Lifecycle Kernel,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED
+156,A1,3cab95cd-bef8-81fe-b51f-cf0abf73af6b,Vera Bishop — Source Recovery & Roadmap Ledger,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,MIGRATED
+157,A1,3ffb95cd-bef8-81a7-8887-ec5c690fd33a,Build 211 — Runtime Lifecycle Kernel — Implementation Record,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,DEFERRED
+158,A1,3ffb95cd-bef8-819c-99eb-d16c644666f1,Vera Bishop — Complete Documentation & Source Code Archive,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,DEFERRED
+159,A1,3ffb95cd-bef8-8149-a506-ca9b5cee9c57,Vera Bishop — Historical Versions & Archive Source Exports,3ffb95cd-bef8-819c-99eb-d16c644666f1,DEFERRED
+160,A1,3ffb95cd-bef8-8131-ad77-e8d8aa546d9b,"Vera Bishop — Continuity Kernel, Cognitive Cycles & Mana/Spell Architecture v0.2",3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,DEFERRED
+161,A1,401b95cd-bef8-81cd-99f4-e838d56c7eff,QAZ CI-06 Networking & Distributed Systems Candidate Pack v2.7.2,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED
+162,A1,401b95cd-bef8-81f9-a4b4-cd0909565c25,QAZ Domain I — First Six Branches Status & Next Gates v2.7.2,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED
+163,A1,401b95cd-bef8-8157-ad89-cfade9d452e0,QAZ CI-07 Cybersecurity & Digital Safety Candidate Pack v2.8.0,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED
+164,A1,401b95cd-bef8-8104-a51c-cdc29aecda3d,QAZ Domain I — First Seven Branches Status & Next Gates v2.8.0,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED
+165,A1,401b95cd-bef8-8106-b2df-e29152b45e9f,QAZ CI-08 Web & Application Development Candidate Pack v2.9.0,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED
+166,A1,401b95cd-bef8-81ec-88ed-de96c0de933f,QAZ Domain I — First Eight Branches Status & Next Gates v2.9.0,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED
+167,A1,401b95cd-bef8-8111-8244-c234592f3784,"Unit 02 Node — Reconnaissance, Scanning and Enumeration",3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED
+168,A1,401b95cd-bef8-81b8-93ee-cbd552617749,Vera Bishop Interactive Console — Build 1.1.0 Runtime Integration,3ffb95cd-bef8-819c-99eb-d16c644666f1,DEFERRED
+169,A1,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,Vera Bishop — Long-Horizon Cognitive Platform,db:d3220ff8-c9bb-4a59-8fbb-9794f5b4fc08,DEFERRED
+170,A1,3c9b95cd-bef8-8009-abdf-f5b869e6c50c,Welcome to Notion!,workspace,DEFERRED
+171,A1,3c9b95cd-bef8-801d-92f3-d8412610dae0,(untitled),workspace,DEFERRED
+172,A1,3c9b95cd-bef8-80e9-88e1-dfd9d4ac91d6,To Do List,workspace,DEFERRED
+173,A1,3c9b95cd-bef8-8181-a4ca-e875618ccf8c,Section 26 — Category Theory & Functorial Mathematics,workspace,DEFERRED
+174,A1,3c9b95cd-bef8-8194-8df2-ff5ed8cc0636,Section 03 — Operations & Arithmetic [RECONSTRUCTION],workspace,DEFERRED
+175,A1,3c9b95cd-bef8-81a1-bde5-cb86c7ea0b74,Section 02 — Numbers [RECONSTRUCTION],workspace,DEFERRED
+176,A1,3c9b95cd-bef8-81a7-a79f-ee7688e62bdc,Section 06 — Variables & Mathematical Alphabets [RECONSTRUCTION],workspace,DEFERRED
+177,A1,3c9b95cd-bef8-81ad-80da-e774cdf3a094,THE THOMAS COMPENDIUM — Global Bibliography & Field Manual,workspace,DEFERRED
+178,A1,3c9b95cd-bef8-81b9-bdb5-ed7d9fd5d3ad,Section 05 — Structural Notation [RECONSTRUCTION],workspace,DEFERRED
+179,A1,3c9b95cd-bef8-81d5-b988-f9071f25004d,Section 25 — Algebraic Topology & Homotopy Theory,workspace,DEFERRED
+180,A1,3c9b95cd-bef8-81ed-8995-c922567cae3d,"Section 04 — Relations, Equality & Inequality [RECONSTRUCTION]",workspace,DEFERRED
+181,A1,3d3b95cd-bef8-8071-8f6f-c8db334b1661,Tommy — Core Identity & Knowledge Mission,workspace,OVERSIZE_DEFERRED
+182,A1,3d3b95cd-bef8-80f5-896a-de6c5fb40748,Tommy — Core Identity & Knowledge Mission (1),workspace,DEFERRED
+183,A1,3d5b95cd-bef8-8109-9169-c24102fbc3ce,QAZ Assessment Catalog Pilot v1,workspace,DEFERRED
+184,A1,3d5b95cd-bef8-81af-a955-f78e4b1375e3,QAZ Roadmap to Method to Assessment Integration v1 (workspace copy),workspace,DEFERRED
+185,A1,3d5b95cd-bef8-81ce-b1d1-d807153a034a,QAZ Method Catalog Pilot v1,workspace,DEFERRED
+186,A1,3d3b95cd-bef8-814d-9870-d20f46459299,Bishop: Project QAZ,workspace,MIGRATED
+187,A2,3e8921ce-b069-8012-8fad-c94ca24b6fc4,Click the blue button to add a task,db:3e8921ce-b069-8080-957b-e979e0073761,DEFERRED
+188,A2,3e8921ce-b069-806d-9bca-d15de3ac18fc,Click the due date below to change it,db:3e8921ce-b069-8080-957b-e979e0073761,DEFERRED
+189,A2,3e8921ce-b069-8071-b79e-c72c3880f1a5,Check the box to mark items as done,db:3e8921ce-b069-8080-957b-e979e0073761,DEFERRED
+190,A2,3e8921ce-b069-8084-800a-fd1e1dae1c32,Click this text to see more details,db:3e8921ce-b069-8080-957b-e979e0073761,DEFERRED
+191,A2,3e8921ce-b069-8085-815c-cfd94976f596,Click me to learn to hide checked items,db:3e8921ce-b069-8080-957b-e979e0073761,DEFERRED
+192,A2,3e8921ce-b069-808b-8c57-e4e8cf27d517,See finished items in the Done view,db:3e8921ce-b069-8080-957b-e979e0073761,DEFERRED
+193,A2,81d921ce-b069-83ce-9f6e-013bc646f095,Vera Bishop,db:d3d921ce-b069-82df-b0d8-014512d331ec,DEFERRED_EMPTY_BODY
+194,A2,3e8921ce-b069-80a0-91c9-f2785c3900ad,HACKERS DELIGHT — The Ultimate Hacker's Single Source Compendium — Thomas R Gilbert II — StitchReaper,db:3e8921ce-b069-8036-9104-d693bc374c18,DEFERRED_PROPERTIES_ONLY
+195,A2,3e8921ce-b069-809f-a18a-c40a31a6308f,To Do List,workspace,MIGRATED
+196,A2,3e8921ce-b069-80e4-8113-f66a154f7a7e,Welcome to Notion!,workspace,MIGRATED
