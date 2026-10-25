@@ -23,7 +23,7 @@ Turn 3 (2026-10-25) added eight **substantive** pages — Sections 27–34 of th
 | Failed to fetch | 1 — `3d4b95cd-bef8-8115-b5b7-f3bfe5944e6e` (404) |
 | Failed because the export clipped | 2 — `3ffb95cd-bef8-8149-a506-ca9b5cee9c57`, `3d3b95cd-bef8-8071-8f6f-c8db334b1661` |
 
-Drive child count is 27 = 26 migrated files + `_PIPELINE_PROBE.md`. Manifest rows with a `drive_id`: 26. Both reconcile exactly.
+Drive child count is **35 = 34 migrated files + `_PIPELINE_PROBE.md`**. Manifest rows with a `drive_id`: **34**. Both reconcile exactly.
 
 **The 196 is a floor, not a total.** Paginated search returned 221 slots containing only 196 distinct IDs: one entire 25-slot window repeated verbatim, and a cursor did not resume where the previous pass ended. The sort key (`last_edited_time`) has large blocks of byte-identical timestamps, so cursor pagination is unstable and may skip as well as repeat. Do not quote a Notion page total until the databases are enumerated directly.
 

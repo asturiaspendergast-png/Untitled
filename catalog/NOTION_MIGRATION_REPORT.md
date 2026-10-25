@@ -130,7 +130,7 @@ Search pagination over `last_edited_time` remains unstable: 221 returned slots c
 
 ---
 
-## 5. Remaining backlog — 170 pages
+## 5. Remaining backlog — 170 pages as of turn 2 (now 162, see §8)
 
 Breakdown by what a future pass should do:
 
