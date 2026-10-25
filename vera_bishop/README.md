@@ -2,18 +2,28 @@
 
 One runnable system instead of ninety-one folders. Vera perceives through five
 senses, keeps a memory she cannot silently rewrite, decides one thing per tick,
-and moves an avatar to do it.
+moves an avatar to do it, and answers you at a StitchRIP prompt.
+
+Working copy **5.2.1** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
+frozen release of 2026-10-24 and stays byte-identical for diffing.
 
 ```
-python -m vera_bishop.leaves.headless --ticks 60     # prove the loop runs
-python -m vera_bishop.leaves.terminal_demo --ticks 20 # watch her think
-python -m vera_bishop.limbs.godot_server --ticks 300  # drive the Godot avatar
-python -m vera_bishop.tools.godot_live_check          # prove the avatar moved
-python -m unittest discover -s vera_bishop/tests -t . # 70 tests
+python -m vera_bishop.leaves.headless --ticks 60       # prove the loop runs
+python -m vera_bishop.leaves.terminal_demo --ticks 20  # watch her think
+python -m vera_bishop.leaves.stitchrip                 # talk to her in StitchRIP
+python -m vera_bishop.limbs.godot_server --ticks 300   # drive the Godot avatar
+python -m vera_bishop.tools.godot_live_check           # prove the avatar moved
+python -m unittest discover -s vera_bishop/tests -t .  # 100 tests
 
 The Godot project is `limbs/godot_project/` — open it in Godot 4.3+ and press
 Play. Start `godot_server` first: the bridge connects once, in `_ready`.
 ```
+
+At the StitchRIP prompt: `vera status`, `vera tick 3`, `vera look`, `vera mood`,
+`vera recall kettle`, `vera why`, `vera note <text>`, `vera help`. Her codex is
+the storage behind it, so `vera note` writes a real record and `vera recall`
+reads it back. StitchReaperOS must be importable for the shell; the rest of the
+tree runs without it.
 
 Standard library only. No model download, no API key, no account, no network
 except one loopback socket to the renderer.
@@ -25,11 +35,11 @@ verifies that every named part exists and imports.
 
 | Layer | What it is | Why it exists |
 |---|---|---|
-| **root** | identity, laws, manifest | the only place allowed to say who she is or what she refuses |
+| **root** | identity, register, laws, manifest | the only place allowed to say who she is, how she sounds, or what she refuses |
 | **bark** | contracts, ports, errors | the boundary every branch must speak through |
 | **trunk** | bus, kernel, loop | lifecycle and the one ordered tick |
 | **branches** | perception, cognition, memory, affect, learning, expression, action | seven subsystems, each with one job |
-| **limbs** | Godot bridge, terminal, Android probe | adapters to bodies and hosts |
+| **limbs** | Godot bridge, terminal, StitchRIP builtin, Android probe | adapters to bodies and hosts |
 | **leaves** | runnable entry points | the things you actually type |
 | **sandbox** | world, map graph, life grid | the environment that makes it testable |
 
@@ -73,6 +83,24 @@ circuit against the previous tick's evidence:
 
 The dual is also computed every tick and reported in the verdict, as a
 refutation view. It does not decide the status, and the code says why.
+
+## The register
+
+Her Irish voice was v1's weak point: nine fixed lines in `voice.py`, one per
+mood, appended whatever she was saying. It is now `root/brogue.py`, four layers
+of identity rather than a table in the expression branch:
+
+* **heritage** — `identity.voice` decides whether the register is on at all;
+* **lexicon** — Hiberno-English words with glosses and the moods they belong to
+  (`grand` means *fine*, never *large*; `banjaxed` only when something is);
+* **syntax** — tags, openers and intensifiers, e.g. `very` → `mighty`;
+* **restraint** — one tag and one intensifier, never inside a quotation, never
+  on a question, never on a sentence that reports a threat.
+
+The v1 lines survive character for character as the seed-0 tag for each mood, so
+what she used to say is still what she says at seed 0. The threat veto reads the
+appraisal's `threat` value, not a keyword list — the first draft vetoed the word
+`kettle` and made her sound wrong about an ordinary room.
 
 ## Magic codex
 
@@ -147,3 +175,9 @@ cannot be checked is a wish.
 * **The old 210-script archive is not merged in.** Those modules (memory store,
   retrieval, contradictions, semantics, planning, prediction, metacognition) are
   large and real, and wiring them in is the next engineering pass — not a rename.
+* **No C++ side of the terminal bridge.** StitchRIP is Python; a C++ host would
+  bind through the same one-command surface (`vera` builtin), but none exists in
+  the tree yet.
+* **The Android folder is a capability probe, not a phone.** `limbs/android.py`
+  reports what a Termux host can do; the virtual-phone storage model is written
+  down in the hierarchy map, not implemented as a mountable filesystem.

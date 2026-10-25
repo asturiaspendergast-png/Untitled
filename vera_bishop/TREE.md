@@ -4,6 +4,7 @@
 vera_bishop/
 ├── root/                     the ground she grows from
 │   ├── identity.py           who she is — name, voice, appearance, values
+│   ├── brogue.py             the register: heritage · lexicon · syntax · restraint
 │   ├── laws.py               seven invariants, each with a test
 │   └── manifest.py           every layer, and a verifier that imports them all
 │
@@ -35,17 +36,19 @@ vera_bishop/
 │   │   ├── vera_bridge.gd    the Godot half — moves the character
 │   │   └── vera_probe.gd     demo-only observer, prints what happened
 │   ├── terminal.py           fixed-width body read-out
+│   ├── stitchrip.py          the `vera` builtin inside the StitchRIP shell
 │   └── android.py            honest capability probe for Termux/APK
 │
 ├── leaves/                   the things you type
 │   ├── headless.py           run N ticks, print, optionally dump JSON
-│   └── terminal_demo.py      watch her think
+│   ├── terminal_demo.py      watch her think
+│   └── stitchrip.py          boot StitchRIP with her attached
 │
 ├── sandbox/                  the environment
 │   └── world.py              World · MapGraph · LifeGrid · default_world()
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    58 tests
+└── tests/                    100 tests
 ```
 
 ## One tick, in order
@@ -61,7 +64,7 @@ appraise                 threat, social, novelty, pleasantness — distance-weig
       ↓
 personality.update       OCEAN-modulated Plutchik, valence/energy, relationship
       ↓
-executive.decide         ONE intent, with a reason string
+executive.decide         ONE intent, with a reason string (register colours the words)
       ↓
 avatar.execute           kinematics + protocol frame
       ↓

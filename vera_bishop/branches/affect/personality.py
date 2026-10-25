@@ -16,6 +16,7 @@ import math
 from dataclasses import dataclass, field
 
 from ...bark.errors import DataContractError
+from ...root.brogue import BROGUE
 
 PLUTCHIK = ("joy", "trust", "fear", "surprise", "sadness", "disgust", "anger", "anticipation")
 
@@ -176,18 +177,13 @@ class Personality:
 
     # ---------------------------------------------------------------- voice
     def flavor(self) -> str:
-        """A short Irish-voiced tag. Never contradicts the mood."""
-        return {
-            "alarmed": "— steady now.",
-            "annoyed": "— right, that's enough of that.",
-            "happy": "— isn't that grand.",
-            "content": "— this is grand altogether.",
-            "affectionate": "— you're good to me, you know.",
-            "curious": "— go on, then.",
-            "playful": "— sure look at us.",
-            "sad": "— ah, never mind.",
-            "neutral": "",
-        }.get(self.mood, "")
+        """The register's tag for the current mood.
+
+        This used to be a second copy of the voice table, which is how the two
+        drifted apart. The affect layer now asks the same register voice.py uses,
+        so a mood cannot sound one way in her mood field and another in her speech.
+        """
+        return BROGUE.tag(self.mood)
 
     def to_dict(self) -> dict:
         return {

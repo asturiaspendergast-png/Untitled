@@ -1,29 +1,28 @@
 """Expression — voice.
 
 Vera's speech is built from what she actually perceived and how she actually
-feels, plus her Irish voice. It never states a fact she has no evidence for:
-if the only thing she knows is that something is new, she says that.
+feels. It never states a fact she has no evidence for: if the only thing she
+knows is that something is new, she says that.
+
+The accent is no longer a dictionary in this file. It is `root/brogue.py`, the
+layered register that belongs with identity, and this module asks it to colour a
+finished sentence. v1's nine tags are preserved there verbatim, so the words she
+used to say are still hers; what changed is that the register can now respond to
+mood, evidence and restraint instead of appending one fixed line.
 """
 from __future__ import annotations
 
 from ...bark.contracts import Intent, PerceptSet
-
-IRISH_TAGS = {
-    "alarmed": "Steady now.",
-    "annoyed": "Right, that's enough.",
-    "happy": "Isn't that grand.",
-    "affectionate": "You're good to me.",
-    "curious": "Go on, then.",
-    "playful": "Sure look at us.",
-    "sad": "Ah, never mind.",
-    "neutral": "",
-}
+from ...root.brogue import BROGUE, Brogue
 
 
 class Voice:
-    def __init__(self, *, accent: str = "Irish", max_words: int = 26) -> None:
+    def __init__(self, *, accent: str = "Irish", max_words: int = 26,
+                 register: Brogue | None = None, seed: int = 0) -> None:
         self.accent = accent
         self.max_words = max_words
+        self.register = register or (BROGUE if accent.strip().lower() == "irish" else Brogue(heritage=accent))
+        self.seed = seed
 
     def _trim(self, text: str) -> str:
         words = text.split()
@@ -60,7 +59,11 @@ class Voice:
         text = intent.parameters.get("text") if intent.parameters else None
         if not text:
             text = self.describe(percepts, affect)
-        tag = IRISH_TAGS.get(mood, "")
-        if tag and tag not in text:
-            text = f"{text} {tag}"
-        return self._trim(text)
+        # Threat comes from the appraisal vector, so the register yields to
+        # evidence about the room rather than to a keyword in the sentence.
+        threat = float(affect.get("threat", 0.0) or 0.0)
+        return self._trim(self.register.colour(text, mood, seed=self.seed, threat=threat))
+
+    def flavour(self, mood: str) -> str:
+        """The register's closing tag on its own, for callers that only want it."""
+        return self.register.tag(mood, seed=self.seed)

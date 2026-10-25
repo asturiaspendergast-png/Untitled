@@ -20,6 +20,7 @@ class Node:
 
 TREE: tuple[Node, ...] = (
     Node("root", "root.identity", "who she is; the only layer allowed to state identity"),
+    Node("root", "root.brogue", "the register she speaks in: heritage, lexicon, syntax, restraint"),
     Node("root", "root.laws", "the invariants the runtime enforces on itself"),
     Node("root", "root.manifest", "this file; verifies the tree"),
     Node("bark", "bark.contracts", "data every branch exchanges"),
@@ -40,7 +41,7 @@ TREE: tuple[Node, ...] = (
     Node("branch:cognition", "branches.cognition.mobius", "logic gates and two-traversal verification"),
     Node("branch:memory", "branches.memory.codex_bridge", "port onto the vendored Codex engine"),
     Node("branch:memory", "branches.memory.working", "bounded working memory and eviction"),
-    Node("branch:affect", "branches.affect.personality", "OCEAN, Plutchik, relationship, Irish voice"),
+    Node("branch:affect", "branches.affect.personality", "OCEAN, Plutchik, relationship; asks root for the register"),
     Node("branch:learning", "branches.learning.reinforcement", "prediction error -> reliability"),
     Node("branch:expression", "branches.expression.avatar", "accepted intent -> movement + protocol frame"),
     Node("branch:expression", "branches.expression.voice", "what she says, and what she refuses to claim"),
@@ -50,6 +51,7 @@ TREE: tuple[Node, ...] = (
     Node("limbs", "limbs.godot_server", "runs the loop and pushes frames to Godot"),
     Node("limbs", "limbs.terminal", "ANSI body-state view for a terminal session"),
     Node("limbs", "limbs.android", "capability probe for the APK / Termux host"),
+    Node("limbs", "limbs.stitchrip", "the `vera` builtin inside the StitchRIP shell"),
 )
 
 

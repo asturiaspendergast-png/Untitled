@@ -3,7 +3,7 @@
 **Compiled:** 2026-10-25
 **Account:** `asturiaspendergast@gmail.com` (connected handle `googledrive_tarau-torous`)
 **Notion:** two workspaces, both displayed as *Vera Bishop's Space* — `notion_unform-nobody` (primary corpus) and `notion_mighty-purga` (9 pages, near-empty)
-**Companion files:** [`metadata/`](metadata/) (per-area machine-readable records), [BOOKS_AND_NOVELS_RATING_INDEX.md](BOOKS_AND_NOVELS_RATING_INDEX.md), [NOTION_ARCHIVE_INDEX.md](NOTION_ARCHIVE_INDEX.md), [CHATGPT_HTML_CLASSIFICATION.md](CHATGPT_HTML_CLASSIFICATION.md), [GROK_WORKSPACE_CONVERSION_PLAN.md](GROK_WORKSPACE_CONVERSION_PLAN.md), [PASS_LEDGER_AND_COVERAGE.md](PASS_LEDGER_AND_COVERAGE.md)
+**Companion files:** [`metadata/`](metadata/) (per-area machine-readable records), [BOOKS_AND_NOVELS_RATING_INDEX.md](BOOKS_AND_NOVELS_RATING_INDEX.md), [NOTION_ARCHIVE_INDEX.md](NOTION_ARCHIVE_INDEX.md), [CHATGPT_HTML_CLASSIFICATION.md](CHATGPT_HTML_CLASSIFICATION.md), [GROK_WORKSPACE_CONVERSION_PLAN.md](GROK_WORKSPACE_CONVERSION_PLAN.md), [PASS_LEDGER_AND_COVERAGE.md](PASS_LEDGER_AND_COVERAGE.md), [RATIFICATION_2026-10-25.md](RATIFICATION_2026-10-25.md) (repo build status + master checklist; overrides this index for *code* questions)
 
 ---
 
@@ -268,6 +268,16 @@ size-confirmed only** — the ChatGPT export set, the web scaffold, `wizard of w
 QAZ/Vera duplicate mission, were not fetched, and are left exactly as recorded. `Vera_Forge_0.3` was
 hashed (`e42ee8b6…` on all three) and its two suffixed copies are in `QUARANTINE` — see the Vera
 consolidation ledger.
+
+---
+
+## 9b. Repo build status is not a Drive question
+
+This catalog describes **where records live**. It says nothing about whether the
+code runs. That is [RATIFICATION_2026-10-25.md](RATIFICATION_2026-10-25.md): the
+six workstreams, what is built, what is written-only, the master checklist, and
+the current Vera version (5.2.1). Where the two disagree, the ratification wins
+for code and this file wins for Drive records.
 
 ---
 

@@ -1,7 +1,7 @@
 # QAZ / StitchReaperOS — Master Roadmap and Integration Plan
 
 **Version:** 1.0 · **Date:** 2026-10-25 · **Owner:** Thomas R. Gilbert II (StitchReaper)
-**Repository:** `asturiaspendergast-png/Untitled` · **Current tip:** `aa3ddf4`
+**Repository:** `asturiaspendergast-png/Untitled` · **Current tip:** `c2da651` (2026-10-25; the Vera 5.2.1 patch and this roadmap's ratification land after it — see `git log -1`)
 **Supersedes:** the separate Kat master index/roadmap, the QAZ 3.0 roadmap, and the Notion implementation roadmap *as navigation documents only*. Those remain the source of truth for their own detail; this document is the map across all of them.
 
 ---
@@ -347,3 +347,4 @@ These are **not** done and must not be reported as done:
 | Date | Change |
 | --- | --- |
 | 2026-10-25 | v1.0 — first integrated roadmap across Drive, Notion and GitHub; 12 gaps, 50 small todos, 25 major todos, sequencing and review gates. |
+| 2026-10-25 | Ratification pass: [`catalog/RATIFICATION_2026-10-25.md`](catalog/RATIFICATION_2026-10-25.md) replaces this document as the build-status authority and carries the 63-task master checklist. Vera ships 5.2.1 (layered register, StitchRIP `vera` builtin); root `stitchreaperos/` restored from the frozen copy after being found source-less. `v5.3.0` still means the next whole-repo snapshot — the Vera patch does not take that number. |
