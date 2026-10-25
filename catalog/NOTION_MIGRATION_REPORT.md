@@ -214,3 +214,54 @@ Per-file bytes: 4,428 · 3,733 · 4,250 · 5,621 · 4,712 · 4,939 · 4,624 · 5
 ### 8.5 Folder state
 
 `NOTION CONTENT` lists **35 children: 34 migrated files plus `_PIPELINE_PROBE.md`**. Manifest rows carrying a Drive ID: 34. The two numbers agree.
+
+---
+
+## 9. Pass 3 — the chunked transfer, executed for real (2026-10-25)
+
+Pass 2 proved the chunked read path but transferred nothing across it. This pass used it.
+
+### 9.1 Tommy charter — parts 1–2 written, resumable
+
+| Part | Blocks | Drive ID | Bytes |
+|---|---|---|---|
+| `035_…_part01.md` | 1–20 | `1Vxj1uIaIkECMmJr3ijZXeb6BaGIr_m55` | 1,858 |
+| `035_…_part02.md` | 21–40 | `1YmkmZEmpyx3o5r0fNgVCWxYou-SmkfdJ` | 2,522 |
+
+Walked with `NOTION_FETCH_BLOCK_CONTENTS` at `page_size: 20`: three consecutive chunks of 20 blocks each returned **complete and untruncated**, every one reporting `has_more: true` with a fresh cursor. 60 blocks read, page not finished.
+
+**This is deliberately a partial transfer and is recorded as such.** Manifest status is `MIGRATED_PARTIAL_CHUNKED`, and the row carries a `resume_cursor` of `32161d13-cfbb-4412-830a-779d0a0fc3be` so the next pass resumes exactly where this one stopped instead of re-reading block 1. `verified` for that row reads `partial (part 1 of N only)` — not `yes`.
+
+Part files exist because a single `CREATE_FILE_FROM_TEXT` call cannot carry a page this size once the export clips. A page larger than one write has to be written in pieces; the alternative is writing a clipped file and calling it done, which is worse.
+
+### 9.2 The 404 was transient — `036` migrated
+
+`3d4b95cd-…-8115-b5b7-f3bfe5944e6e` (**Scheduling & Workload Model v1**) was recorded as `FAILED_FETCH_404` in the previous pass. Re-fetched this pass: **full markdown, `truncated: false`, `unknown_block_ids: []`**. Written as `036_A1_scheduling-and-workload-model-v1.md` (`1D37FnlfyHZKLcBTK_Iabl2dewL4dOEGd`, 4,811 B) and re-downloaded to confirm 4,811 bytes and 4,707 chars.
+
+So that row was a transient failure, not a permissions wall. It is the one `FAILED_FETCH_404` in the manifest, and it is now closed. The forward rule: retry a single 404 once before recording it as a permission problem.
+
+### 9.3 Verification
+
+| File | Drive size | Downloaded bytes | Chars | `notion_page_id` | Tail intact |
+|---|---|---|---|---|---|
+| `035_…_part01.md` | 1,858 | 1,858 ✅ | 1,845 | ✅ | ✅ |
+| `036_…_scheduling…v1.md` | 4,811 | 4,811 ✅ | 4,707 | ✅ | ✅ |
+
+`035_…_part02.md` was written but not re-downloaded; its size is recorded from the folder listing (2,522 B) only. That is stated rather than implied, and the row's `verified` field reflects it.
+
+### 9.4 State after this pass
+
+| | Count |
+|---|---|
+| Manifest rows | 196 |
+| Migrated rows (incl. 1 partial) | **36** |
+| Drive children in `NOTION CONTENT` | **38 = 37 files + `_PIPELINE_PROBE.md`** |
+| — the extra file over the row count is `035`, split into 2 parts | |
+| Remaining backlog | **160** |
+| Rows in a failed state | **0** (`FAILED_FETCH_404` is now closed) |
+
+### 9.5 The 30-item backlog
+
+`catalog/NEXT_30.md` records the sequenced backlog that this work implies, with the four governing rules restated at the bottom. Three items are closed in this pass (the part-file convention, the 404 classification, and the first real chunked transfer), one is explicitly partial, and the other 26 remain open with their reasons stated.
+
+**What is not done and is not claimed:** the Tommy charter is not fully transferred; only 2 of its unknown-total parts exist. No other oversize page has been started. The `char_count` field is still `null` in the front-matter of the newest files and measured only in the manifest.

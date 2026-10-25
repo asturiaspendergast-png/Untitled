@@ -14,16 +14,18 @@ Reconciliation and failure log: **[NOTION_MIGRATION_REPORT.md](NOTION_MIGRATION_
 | | Count |
 |---|---|
 | Distinct pages catalogued | 196 (186 A1 + 10 A2) |
-| Migrated to `NOTION CONTENT` | **34** |
-| — of those, re-download byte-verified | 19 |
-| — of those, carrying authored prose (rest are empty-bodied DB rows) | 14 |
-| Remaining backlog | 162 |
+| Migrated to `NOTION CONTENT` | **36** (35 complete + 1 partial) |
+| — of those, re-download byte-verified | 21 |
+| — of those, carrying authored prose (rest are empty-bodied DB rows) | 16 |
+| Remaining backlog | **160** |
 
 Turn 3 (2026-10-25) added eight **substantive** pages — Sections 27–34 of the mathematics notation corpus, `027`–`034`. They are the first migrated pages that are real content rather than stubs: each has a mission statement, numbered notation entries, a symbol-collision table and a 17–29 entry master index. All eight re-downloaded byte-exact (see report §8.3).
 | Failed to fetch | 1 — `3d4b95cd-bef8-8115-b5b7-f3bfe5944e6e` (404) |
 | Failed because the export clipped | 2 — `3ffb95cd-bef8-8149-a506-ca9b5cee9c57`, `3d3b95cd-bef8-8071-8f6f-c8db334b1661` |
 
-Drive child count is **35 = 34 migrated files + `_PIPELINE_PROBE.md`**. Manifest rows with a `drive_id`: **34**. Both reconcile exactly.
+Drive child count is **38 = 37 files + `_PIPELINE_PROBE.md`**. Manifest rows with a `drive_id`: **36**. The two differ by one because `035` (the Tommy charter) is split across two part files, and they reconcile exactly once that is accounted for.
+
+**Pass 3 (2026-10-25):** the chunked transfer ran for real. Tommy charter parts 1–2 (`035`, blocks 1–40 of an unfinished page) are written with a stored `resume_cursor`; `036` Scheduling & Workload Model was recovered from a transient 404 and verified. Zero rows remain in a failed state. Report §9 has the numbers.
 
 **The 196 is a floor, not a total.** Paginated search returned 221 slots containing only 196 distinct IDs: one entire 25-slot window repeated verbatim, and a cursor did not resume where the previous pass ended. The sort key (`last_edited_time`) has large blocks of byte-identical timestamps, so cursor pagination is unstable and may skip as well as repeat. Do not quote a Notion page total until the databases are enumerated directly.
 
