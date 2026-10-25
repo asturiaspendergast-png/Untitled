@@ -16,6 +16,12 @@
         "kettle": 0.04
       }
     },
+    "consolidation": {
+      "qualified": 1,
+      "reason": "REPLAY_SUPPORTED",
+      "score": 0.6,
+      "status": "QUALIFIED"
+    },
     "contradictions": {
       "open": 1,
       "reason": "value_changed",
@@ -31,6 +37,13 @@
       "confidence": 0.95,
       "entity_id": "person:tom",
       "status": "RESOLVED"
+    },
+    "experience": {
+      "buffer_size": 1,
+      "by_target": 1,
+      "experience_id": "exp-00000001",
+      "replay_count": 1,
+      "weighted_priority": 0.5
     },
     "milestone": {
       "passed": false,
@@ -52,6 +65,26 @@
       "success": false,
       "total": 17
     },
+    "module_self_tests": {
+      "consolidation": {
+        "candidate_bounded": true,
+        "candidate_created": true,
+        "candidate_qualified": true,
+        "commit": true,
+        "committed_state": true,
+        "experience_created": true,
+        "qualified_retrieval": true,
+        "round_trip": true
+      },
+      "experience": {
+        "accepted_record_inserted": true,
+        "buffer_size": true,
+        "consolidation": true,
+        "replay": true,
+        "round_trip": true,
+        "target_lookup": true
+      }
+    },
     "reinforcement": {
       "net_value": 0.004,
       "polarity": "NEUTRAL",
@@ -72,28 +105,32 @@
       }
     }
   },
-  "blocked": [
-    "core.learning.consolidation"
-  ],
-  "excluded": [
-    "core.learning.experience"
-  ],
+  "blocked": [],
   "files": {
     "checked": 11,
     "mismatched": [],
     "missing": [],
+    "repaired": [
+      "core/learning/experience.py"
+    ],
     "unedited": true
   },
   "gaps": {
     "core.cognition.attention": {
-      "blocks": [],
+      "blocks": [
+        "tests.cognition.test_cognitive_integration"
+      ],
       "module": 69,
+      "placeholder_lines": 23,
       "symbols": [],
-      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+      "why": "never recovered: the archive holds only a 23-line placeholder, so it is left absent rather than stubbed"
     },
     "core.cognition.causal": {
-      "blocks": [],
+      "blocks": [
+        "tests.cognition.test_cognitive_integration"
+      ],
       "module": 70,
+      "placeholder_lines": 4,
       "symbols": [
         "CausalModel",
         "CausalEvidence",
@@ -103,82 +140,99 @@
         "TemporalRelation",
         "EvidencePolarity"
       ],
-      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+      "why": "never recovered: the archive holds a 4-line placeholder whose relate() returns strength 0.0, against a module 099 contract needing seven types, observe(), to_dict/from_dict and infer_temporal_relation()"
     },
     "core.cognition.cellular_memory": {
-      "blocks": [],
+      "blocks": [
+        "tests.cognition.test_cognitive_integration"
+      ],
       "module": 71,
+      "placeholder_lines": 46,
       "symbols": [],
-      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+      "why": "never recovered: the archive holds only a 46-line placeholder, so it is left absent rather than stubbed"
     },
     "core.cognition.concepts": {
-      "blocks": [],
+      "blocks": [
+        "tests.cognition.test_cognitive_integration"
+      ],
       "module": 72,
+      "placeholder_lines": 18,
       "symbols": [],
-      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+      "why": "never recovered: the archive holds only a 18-line placeholder, so it is left absent rather than stubbed"
     },
     "core.cognition.hypotheses": {
-      "blocks": [],
+      "blocks": [
+        "tests.cognition.test_cognitive_integration"
+      ],
       "module": 73,
+      "placeholder_lines": 16,
       "symbols": [],
-      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+      "why": "never recovered: the archive holds only a 16-line placeholder, so it is left absent rather than stubbed"
     },
     "core.cognition.metacognition": {
-      "blocks": [],
+      "blocks": [
+        "tests.cognition.test_cognitive_integration"
+      ],
       "module": 74,
+      "placeholder_lines": 9,
       "symbols": [],
-      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+      "why": "never recovered: the archive holds only a 9-line placeholder, so it is left absent rather than stubbed"
     },
     "core.cognition.planning": {
-      "blocks": [],
+      "blocks": [
+        "tests.cognition.test_cognitive_integration"
+      ],
       "module": 75,
+      "placeholder_lines": 11,
       "symbols": [],
-      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+      "why": "never recovered: the archive holds only a 11-line placeholder, so it is left absent rather than stubbed"
     },
     "core.cognition.prediction": {
-      "blocks": [],
+      "blocks": [
+        "tests.cognition.test_cognitive_integration"
+      ],
       "module": 76,
+      "placeholder_lines": 4,
       "symbols": [],
-      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+      "why": "never recovered: the archive holds only a 4-line placeholder, so it is left absent rather than stubbed"
     },
     "core.cognition.reasoning": {
-      "blocks": [],
+      "blocks": [
+        "tests.cognition.test_cognitive_integration"
+      ],
       "module": 77,
+      "placeholder_lines": 5,
       "symbols": [],
-      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+      "why": "never recovered: the archive holds only a 5-line placeholder, so it is left absent rather than stubbed"
     },
     "core.cognition.thought_lattice_adapter": {
-      "blocks": [],
+      "blocks": [
+        "tests.cognition.test_cognitive_integration"
+      ],
       "module": 78,
+      "placeholder_lines": 11,
       "symbols": [],
-      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
+      "why": "never recovered: the archive holds only a 11-line placeholder, so it is left absent rather than stubbed"
     },
     "core.cognition.working_memory": {
-      "blocks": [],
-      "module": 79,
-      "symbols": [],
-      "why": "module was never recovered: it exists only as a 3-41 line kernel skeleton that raises NotImplementedError, so it is left absent rather than stubbed"
-    },
-    "core.learning.experience": {
       "blocks": [
-        "core.learning.consolidation"
+        "tests.cognition.test_cognitive_integration"
       ],
-      "module": 102,
-      "symbols": [
-        "Experience",
-        "ExperienceBuffer",
-        "ExperienceStatus"
-      ],
-      "why": "the only surviving copy is truncated — one closing triple quote is missing in all ten copies, so importing it raises SyntaxError"
+      "module": 79,
+      "placeholder_lines": 33,
+      "symbols": [],
+      "why": "never recovered: the archive holds only a 33-line placeholder, so it is left absent rather than stubbed"
     }
   },
   "generated_by": "vera_bishop/tools/recovery_smoke.py",
-  "imported": 9,
+  "imported": 11,
   "imported_modules": [
     "core.cognition.milestone",
     "core.learning.adaptation",
     "core.learning.association",
+    "core.learning.consolidation",
     "core.learning.coordinator",
+    "core.learning.experience",
     "core.learning.reinforcement",
     "core.memory.checkpoints",
     "core.memory.contradictions",
@@ -199,16 +253,16 @@
       "status": "ok"
     },
     "core.learning.consolidation": {
-      "detail": "SyntaxError: unterminated triple-quoted string literal (detected at line 1097)",
-      "status": "blocked"
+      "detail": "6 public names",
+      "status": "ok"
     },
     "core.learning.coordinator": {
       "detail": "6 public names",
       "status": "ok"
     },
     "core.learning.experience": {
-      "detail": "truncated; not imported",
-      "status": "excluded"
+      "detail": "5 public names",
+      "status": "ok"
     },
     "core.learning.reinforcement": {
       "detail": "7 public names",

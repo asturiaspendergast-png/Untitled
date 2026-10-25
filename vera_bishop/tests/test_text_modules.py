@@ -53,7 +53,8 @@ class ExtractionCase(unittest.TestCase):
 class TestSelection(ExtractionCase):
     def test_prefers_a_copy_that_parses_over_a_longer_broken_one(self):
         good = module_text(901, "core/learning/alpha.py")
-        broken = module_text(901, "core/learning/alpha.py", lines=80) + '"""\n'
+        # Genuinely cut off inside a docstring: no trailing quote to strip.
+        broken = module_text(901, "core/learning/alpha.py", lines=80) + '"""never closed\n'
         self.archive("a.zip", {"x.txt": self.fenced(good)})
         self.archive("b.zip", {"y.txt": self.fenced(broken)})
 
@@ -65,7 +66,7 @@ class TestSelection(ExtractionCase):
         self.assertFalse(record["truncated"])
 
     def test_a_module_with_no_parsing_copy_is_reported_truncated(self):
-        broken = module_text(902, "core/learning/beta.py") + '"""\n'
+        broken = module_text(902, "core/learning/beta.py") + '"""never closed\n'
         self.archive("a.zip", {"x.txt": self.fenced(broken)})
 
         files, doc = self.build()
@@ -74,6 +75,22 @@ class TestSelection(ExtractionCase):
         self.assertFalse(record["parses"])
         self.assertTrue(record["truncated"])
         self.assertEqual(doc["truncated"], [902])
+        self.assertNotIn("repaired", record)
+
+    def test_a_trailing_fence_quote_is_repaired_and_recorded(self):
+        """Module 102's defect: complete code plus one appended quote."""
+        body = module_text(907, "core/learning/eta.py", lines=60)
+        self.archive("a.zip", {"x.txt": self.fenced(body + '"""\n')})
+
+        files, doc = self.build()
+        record = doc["modules"][0]
+        self.assertEqual(files["core/learning/eta.py"], body)
+        self.assertTrue(record["parses"])
+        self.assertFalse(record["truncated"])
+        self.assertIn("fence artifact", record["repaired"])
+        # Both digests are kept: what was written, and what was pasted.
+        self.assertEqual(len(record["sha256"]), 64)
+        self.assertNotEqual(record["sha256"], record["sha256_recovered"])
 
     def test_an_unfenced_paste_is_still_recovered(self):
         """Modules 107-109 were saved as raw text, with no fence at all."""

@@ -3,21 +3,28 @@
 `archive_extract/vera_core_v1` was recovered text: it parsed, but nothing ran.
 This tool answers the next question honestly, one module at a time:
 
-* does the file still hash to what PROVENANCE.json recorded (unedited)?
+* does the file still hash to what PROVENANCE.json recorded?
 * does it import, and does it expose the classes it claims?
 * does it compute something real, deterministically?
 * where it cannot, which named symbol is missing, and who needs it?
 
 The rule that keeps this honest: **a gap is declared, never filled.** Modules
-068-079 (`core.cognition.*`) were never recovered, and module 102
-(`core.learning.experience`) is truncated. Supplying stubs for either would turn
-an integration check green while hiding the loss, which is the exact failure
-module 099's own docstring warns against. So they appear in `GAPS`, and any
-module that needs one is reported `blocked` with the reason — not skipped.
+068-079 (`core.cognition.*`) were never recovered — the archive holds 4-46 line
+placeholders that return `None` or `0.0` — so they appear in `GAPS` and module
+099's import checks fail for that stated reason. Supplying stubs would turn an
+integration check green while hiding the loss, which is the failure module 099's
+own docstring warns against.
 
-`ok` means: every recovered module is accounted for (imported, or blocked by a
-declared gap), every import has its expected symbols, and every behaviour
-assertion holds. It does not mean the cognitive core is complete, and the
+Module 102 is no longer a gap. It was never cut off mid-body: every one of the
+ten copies was byte-identical, and the only defect was one stray closing triple
+quote appended after the code — the paste's own fence quote. Removing it was
+provable rather than inferential, so `text_modules.repair()` does it and records
+both digests. The module's author-written `self_test()` then passes 6/6, which
+is what licenses the claim that nothing is missing.
+
+`ok` means: every recovered file is accounted for, every import has its expected
+symbols, every behaviour assertion holds, and every module that cannot run names
+the gap that stops it. It does not mean the cognitive core is complete, and the
 report says so in `module_099` and `milestone`.
 
 Usage:
@@ -72,6 +79,14 @@ EXPECTED: dict[str, tuple[str, ...]] = {
         "LearningCoordinator", "LearningEvent", "LearningRecord",
         "LearningSignalType", "LearningDisposition", "LearningStatus",
     ),
+    "core.learning.experience": (
+        "Experience", "ExperienceBuffer", "ExperienceBridge", "ExperienceStatus",
+        "self_test",
+    ),
+    "core.learning.consolidation": (
+        "ConsolidationEngine", "ConsolidationPipeline", "ConsolidationCandidate",
+        "ConsolidationReason", "ConsolidationStatus", "self_test",
+    ),
     "core.learning.reinforcement": (
         "ReinforcementEngine", "ReinforcementSignal", "ReinforcementState",
         "ReinforcementPolarity", "ReinforcementSource", "ReinforcementStatus",
@@ -104,33 +119,42 @@ EXPECTED: dict[str, tuple[str, ...]] = {
 
 #: What is missing, why, and who cannot import without it. A gap here is a
 #: statement of fact about the archive, not a to-do list with a stub attached.
+#: Every entry was checked against the kernel zip: the file is present, and it
+#: is a placeholder that returns a constant.
 GAPS: dict[str, dict] = {
-    "core.learning.experience": {
-        "module": 102,
-        "symbols": ["Experience", "ExperienceBuffer", "ExperienceStatus"],
-        "why": ("the only surviving copy is truncated — one closing triple quote "
-                "is missing in all ten copies, so importing it raises SyntaxError"),
-        "blocks": ["core.learning.consolidation"],
+    "core.cognition.causal": {
+        "module": 70,
+        "symbols": ["CausalModel", "CausalEvidence", "CausalRelationship", "CausalGraph",
+                    "CausalStatus", "TemporalRelation", "EvidencePolarity"],
+        "why": ("never recovered: the archive holds a 4-line placeholder whose "
+                "relate() returns strength 0.0, against a module 099 contract "
+                "needing seven types, observe(), to_dict/from_dict and "
+                "infer_temporal_relation()"),
+        "placeholder_lines": 4,
+        "blocks": ["tests.cognition.test_cognitive_integration"],
     },
 }
-for _number, _name in (
-    (69, "attention"), (70, "causal"), (71, "cellular_memory"), (72, "concepts"),
-    (73, "hypotheses"), (74, "metacognition"), (75, "planning"), (76, "prediction"),
-    (77, "reasoning"), (78, "thought_lattice_adapter"), (79, "working_memory"),
+for _number, _name, _lines in (
+    (69, "attention", 23),
+    (71, "cellular_memory", 46),
+    (72, "concepts", 18),
+    (73, "hypotheses", 16),
+    (74, "metacognition", 9),
+    (75, "planning", 11),
+    (76, "prediction", 4),
+    (77, "reasoning", 5),
+    (78, "thought_lattice_adapter", 11),
+    (79, "working_memory", 33),
 ):
     _dotted = f"core.cognition.{_name}"
     GAPS[_dotted] = {
         "module": _number,
-        "symbols": (["CausalModel", "CausalEvidence", "CausalRelationship", "CausalGraph",
-                     "CausalStatus", "TemporalRelation", "EvidencePolarity"]
-                    if _name == "causal" else []),
-        "why": ("module was never recovered: it exists only as a 3-41 line kernel "
-                "skeleton that raises NotImplementedError, so it is left absent "
-                "rather than stubbed"),
-        "blocks": [],
+        "symbols": [],
+        "why": (f"never recovered: the archive holds only a {_lines}-line "
+                "placeholder, so it is left absent rather than stubbed"),
+        "placeholder_lines": _lines,
+        "blocks": ["tests.cognition.test_cognitive_integration"],
     }
-
-TRUNCATED = 102
 
 
 @contextlib.contextmanager
@@ -151,7 +175,7 @@ def _digest(path: Path) -> str:
 
 def check_files(provenance: dict) -> dict:
     """Every recovered file must still hash to what the recovery recorded."""
-    checked, mismatched, missing = 0, [], []
+    checked, mismatched, missing, repaired = 0, [], [], []
     for record in provenance["modules"]:
         path = RECOVERED / record["path"]
         if not path.exists():
@@ -160,7 +184,10 @@ def check_files(provenance: dict) -> dict:
         checked += 1
         if _digest(path) != record["sha256"]:
             mismatched.append(record["path"])
+        if record.get("repaired"):
+            repaired.append(record["path"])
     return {"checked": checked, "mismatched": mismatched, "missing": missing,
+            "repaired": repaired,
             "unedited": not mismatched and not missing}
 
 
@@ -186,7 +213,7 @@ def exercise() -> dict:
     """
     from core.cognition import milestone as M
     from core.learning import adaptation as A, association as S, coordinator as C
-    from core.learning import reinforcement as R
+    from core.learning import consolidation as N, experience as X, reinforcement as R
     from core.memory import checkpoints as P, contradictions as K, entity_identity as E
     from tests.cognition import test_cognitive_integration as T
 
@@ -207,11 +234,41 @@ def exercise() -> dict:
         "records": len(coord.records()),
     }
 
+    # experience [102] -> consolidation [103] — the accepted record crosses into
+    # the buffer, is replayed, and qualifies. weighted_priority is the mean of
+    # priority 1.0, importance 1.0 and relevance 1.0, so 0.5 is the arithmetic
+    # answer, not a coincidence. The id is a counter (`exp-0000`), so it is
+    # stable across runs and safe to record.
+    buffer = X.ExperienceBuffer(max_experiences=8, max_replay_batch=4)
+    experience = buffer.add_record(record, priority=1.0, importance=1.0, relevance=1.0)
+    experience.mark_replayed()
+    engine = N.ConsolidationEngine(
+        max_candidates=8, minimum_replay_count=1, minimum_score=0.50,
+    )
+    candidate = engine.evaluate(experience)
+    out["experience"] = {
+        "experience_id": experience.experience_id,
+        "weighted_priority": round(experience.weighted_priority, 9),
+        "replay_count": experience.replay_count,
+        "buffer_size": len(buffer.all(include_discarded=True)),
+        "by_target": len(buffer.by_target("kettle")),
+    }
+    out["consolidation"] = {
+        "status": candidate.status.name,
+        "score": round(candidate.score, 9),
+        "reason": candidate.reason.name,
+        "qualified": len(engine.qualified()),
+    }
+    out["module_self_tests"] = {
+        "experience": X.self_test(),
+        "consolidation": N.self_test(),
+    }
+
     # reinforcement [104] — the coordinator's accepted weight becomes the signal.
     # 0.04 * confidence 1.0 * learning rate 0.1 = 0.004, which is below the
     # engine's 0.10 polarity threshold: quiet evidence is not a verdict.
-    engine = R.ReinforcementEngine(learning_rate=0.10)
-    engine.emit(
+    engine_r = R.ReinforcementEngine(learning_rate=0.10)
+    engine_r.emit(
         "kettle", record.applied_weight, confidence=1.0,
         source=R.ReinforcementSource.PREDICTION, timestamp=1000.0,
     )
@@ -220,9 +277,9 @@ def exercise() -> dict:
     # exponential moving average, so the second signal gives
     # 0.1 * (1 - 0.1) + 0.1 = 0.19, which does cross it.
     for _ in range(2):
-        engine.emit("fire", 1.0, confidence=1.0, timestamp=1000.0)
-        engine.emit("ice", -1.0, confidence=1.0, timestamp=1000.0)
-    states = {name: engine.get_state(name) for name in ("kettle", "fire", "ice")}
+        engine_r.emit("fire", 1.0, confidence=1.0, timestamp=1000.0)
+        engine_r.emit("ice", -1.0, confidence=1.0, timestamp=1000.0)
+    states = {name: engine_r.get_state(name) for name in ("kettle", "fire", "ice")}
     out["reinforcement"] = {
         "net_value": round(states["kettle"].net_value, 9),
         "signal_count": states["kettle"].signal_count,
@@ -315,6 +372,36 @@ def expectations_hold(behaviour: dict) -> list[str]:
     if coord["status"] != "ACCEPTED":
         failures.append(f"coordinator status {coord['status']} != ACCEPTED")
 
+    exp = behaviour["experience"]
+    # A zero-padded counter, so a fresh buffer always starts at 00000001.
+    if exp["experience_id"] != "exp-00000001":
+        failures.append(f"experience id {exp['experience_id']} != exp-00000001")
+    if exp["weighted_priority"] != 0.5:
+        failures.append(f"experience weighted_priority {exp['weighted_priority']} != 0.5")
+    if exp["replay_count"] != 1:
+        failures.append(f"experience replay_count {exp['replay_count']} != 1")
+    if exp["buffer_size"] != 1:
+        failures.append(f"experience buffer_size {exp['buffer_size']} != 1")
+    if exp["by_target"] != 1:
+        failures.append(f"experience by_target {exp['by_target']} != 1")
+
+    cons = behaviour["consolidation"]
+    # 0.6 = the engine's replay-supported score for one full-priority,
+    # once-replayed experience at a 0.50 floor.
+    if cons["score"] != 0.6:
+        failures.append(f"consolidation score {cons['score']} != 0.6")
+    if cons["status"] != "QUALIFIED":
+        failures.append(f"consolidation status {cons['status']} != QUALIFIED")
+    if cons["reason"] != "REPLAY_SUPPORTED":
+        failures.append(f"consolidation reason {cons['reason']} != REPLAY_SUPPORTED")
+    if cons["qualified"] != 1:
+        failures.append(f"consolidation qualified {cons['qualified']} != 1")
+
+    for name, results in behaviour["module_self_tests"].items():
+        if not all(results.values()):
+            failed = sorted(k for k, v in results.items() if not v)
+            failures.append(f"{name} self_test failed: {failed}")
+
     reinf = behaviour["reinforcement"]
     if reinf["net_value"] != 0.004:
         failures.append(f"reinforcement net_value {reinf['net_value']} != 0.004")
@@ -356,9 +443,6 @@ def build() -> dict:
     imports: dict[str, dict] = {}
     with _importable():
         for number, dotted in sorted(MODULES.items()):
-            if number == TRUNCATED:
-                imports[dotted] = {"status": "excluded", "detail": "truncated; not imported"}
-                continue
             imports[dotted] = try_import(dotted)
         behaviour = exercise()
 
@@ -383,7 +467,6 @@ def build() -> dict:
         "imported": len(imported),
         "imported_modules": imported,
         "blocked": blocked,
-        "excluded": [MODULES[TRUNCATED]],
         "gaps": GAPS,
         "behaviour": behaviour,
         "assertion_failures": failures,
@@ -398,8 +481,10 @@ def render(report: dict) -> str:
 def summarise(report: dict, out=sys.stdout) -> None:
     files = report["files"]
     print(f"recovered files   : {files['checked']} hashed, "
-          f"{'unedited' if files['unedited'] else 'MODIFIED'}", file=out)
-    print(f"imported          : {report['imported']} of {len(MODULES) - 1} attemptable", file=out)
+          f"{'unedited' if files['unedited'] else 'MODIFIED'}"
+          + (f", repaired: {', '.join(files['repaired'])}" if files["repaired"] else ""),
+          file=out)
+    print(f"imported          : {report['imported']} of {len(MODULES)} recovered", file=out)
     for name in report["imported_modules"]:
         print(f"  ok      {name}", file=out)
     for name in report["blocked"]:
@@ -408,13 +493,19 @@ def summarise(report: dict, out=sys.stdout) -> None:
             causes.append(name)
         reason = report["gaps"][causes[0]]["why"] if causes else "NO DECLARED GAP"
         print(f"  blocked {name}  <- {', '.join(causes) or 'undeclared'}: {reason}", file=out)
-    print(f"  excluded {report['excluded'][0]} (truncated, never imported)", file=out)
 
     print("", file=out)
     b = report["behaviour"]
     print("behaviour", file=out)
     print(f"  coordinator   accepted {b['coordinator']['status']} "
           f"weight {b['coordinator']['applied_weight']} target {b['coordinator']['target_value']}", file=out)
+    print(f"  experience    {b['experience']['experience_id']} "
+          f"priority {b['experience']['weighted_priority']} "
+          f"replays {b['experience']['replay_count']}", file=out)
+    print(f"  consolidation {b['consolidation']['status']} "
+          f"score {b['consolidation']['score']} {b['consolidation']['reason']}", file=out)
+    for name, results in sorted(b["module_self_tests"].items()):
+        print(f"  self_test     {name}: {sum(results.values())}/{len(results)}", file=out)
     print(f"  reinforcement net {b['reinforcement']['net_value']} "
           f"signals {b['reinforcement']['signal_count']} {b['reinforcement']['polarity']}", file=out)
     for name, entry in sorted(b["reinforcement"]["thresholds"].items()):
@@ -434,7 +525,7 @@ def summarise(report: dict, out=sys.stdout) -> None:
 
     print("", file=out)
     print(f"gaps declared     : {len(report['gaps'])} "
-          f"(module 102 + eleven cognition modules never recovered)", file=out)
+          f"(the eleven unrecovered cognitive modules)", file=out)
     if report["assertion_failures"]:
         print("FAILURES", file=out)
         for line in report["assertion_failures"]:

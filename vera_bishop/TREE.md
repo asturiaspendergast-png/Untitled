@@ -87,7 +87,7 @@ today; right column is where it goes under `STITCHREAPEROS/08_VERA_BISHOP`.
 | `VERA_BISHOP_BUILD_211_RUNTIME_KERNEL.zip` | `10_LIVING_TREE/trunk/` | `app/runtime.py` became `trunk/kernel.py` |
 | `Vera_Bishop_Long_Horizon...Starter_Scaffold.zip` | `06_reference_legacy/` | 203 files, 1,167 lines total — it is a naming plan, not code |
 | `VERA.zip` (VP 2–73) | `01_core_engine/source_history/` | the real 2 MB of memory/cognition/learning modules, unchanged |
-| `VERA.zip` modules 099–109 (`VP (5)…(25).txt`) | `archive_extract/vera_core_v1/` | recovered text, now importable: 9 of 10 parseable modules run, proven by `tools/recovery_smoke.py` |
+| `VERA.zip` modules 099–109 (`VP (5)…(25).txt`) | `archive_extract/vera_core_v1/` | recovered text, now importable: all 11 modules run, proven by `tools/recovery_smoke.py` |
 | `VeraBishopadvancedwork.zip` | `06_reference_legacy/` | the future-skeleton plus the PDFs it was drawn from |
 | `01_core_engine/` (brain, memory, personality_v5, GUI) | stays | verified working baseline, still the reference implementation |
 | `VBProject/01…19_LIVE_*` | stays under `VBProject/` | version history; not merged, and not pretended to be |
@@ -100,24 +100,39 @@ today; right column is where it goes under `STITCHREAPEROS/08_VERA_BISHOP`.
 ## The recovered core, and what of it runs
 
 `archive_extract/vera_core_v1/` holds eleven modules that existed only as
-fenced text. They are byte-identical to the recovery (checked by sha256 on
-every run); the only additions are package markers, because the archive had no
-package structure at all.
+fenced text. They match the recorded sha256 on every run; the only additions are
+package markers, because the archive had no package structure at all.
 
 | Module | State |
 |---|---|
 | 099 integration test | imports; 0/17 checks pass, all for the same reason |
 | 100 milestone | imports; verdict `not_ready`, correctly |
 | 101 coordinator | imports and runs: 0.8 × 0.5 confidence × 0.1 rate → 0.04 |
-| 102 experience | **truncated** — one closing `"""` missing in all ten copies |
-| 103 consolidation | blocked: its import of 102 raises `SyntaxError` |
+| 102 experience | runs; `exp-00000001`, priority 0.5, self-test 6/6 |
+| 103 consolidation | runs; `QUALIFIED` 0.6 `REPLAY_SUPPORTED`, self-test 8/8 |
 | 104–106 reinforcement, adaptation, association | import and run |
 | 107–109 checkpoints, contradictions, identity | import and run |
 
-The eleven `core.cognition.*` modules (068–079) were never recovered. They are
-left absent, not stubbed: a stub would make module 099 pass while hiding that
-the cognitive foundation is missing. `tools/recovery_smoke.py` names all twelve
-gaps and exits 0 only when nothing is undeclared.
+Module 102 is the one entry `PROVENANCE.json` marks `repaired`, and the repair is
+a rule rather than an edit: the paste appended one closing `"""` after the last
+line of code, and `text_modules.repair()` strips it only when stripping is what
+proves it stray — the body must fail to compile, its last line must be exactly
+that quote, and removing it must make the body compile. A module genuinely cut
+open fails the third test and stays `truncated`. Both digests are kept
+(`sha256_recovered` for the paste, `sha256` for what was written).
+
+The eleven `core.cognition.*` modules (068–079) were never recovered. The archive
+holds 4–46 line placeholders that return `None` or `0.0`; `attention.py` at 116
+lines is the single real implementation among them, and it is deliberately not
+inserted, because seeding one of eleven would make module 099's import checks
+partly green for reasons unrelated to the recovery. They are left absent, not
+stubbed. `tools/recovery_smoke.py` names all eleven gaps and exits 0 only when
+nothing is undeclared.
+
+`deliverables/drive/VERA_CORE_PROVENANCE_2026-10-25.md` records where else the
+originals were looked for and what was found: the archives (placeholders), Notion
+(an intent register with empty page bodies and no rows at all for 071–079), and
+GitHub (empty `Vera-Bishop` and `StitchReaperOS`, plus mirrors of this tree).
 
 ## The four rules the loop enforces
 

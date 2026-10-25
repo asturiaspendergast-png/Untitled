@@ -2,15 +2,24 @@
 
 These tests defend the property that matters more than a green runner: the
 recovery is not allowed to become a stub. `core.cognition.*` must stay absent
-(eleven modules were never recovered), module 102 must stay excluded, and every
-blocked import must be declared in the gap table rather than silently skipped.
+(eleven modules were never recovered beyond placeholders), and every blocked
+import must be declared in the gap table rather than silently skipped.
+
+They also pin the one repair the recovery is allowed to make. Module 102 was
+never cut off mid-body — all ten copies were byte-identical and one stray
+closing triple quote had been appended after the code. `text_modules.repair()`
+removes it only when removing it is what proves it stray: the body must not
+parse, the last line must be exactly that quote, and deleting it must make the
+body parse. A genuinely truncated module fails that last test and stays marked.
 """
 from __future__ import annotations
 
 import importlib
+import json
 import unittest
 
 from vera_bishop.tools import recovery_smoke as smoke
+from vera_bishop.tools import text_modules
 
 
 class TestRecoveredFilesAreUntouched(unittest.TestCase):
@@ -20,30 +29,64 @@ class TestRecoveredFilesAreUntouched(unittest.TestCase):
         self.assertEqual(report["files"]["checked"], 11)
         self.assertEqual(report["files"]["mismatched"], [])
 
-    def test_module_102_is_still_marked_truncated(self):
-        provenance = smoke.json.loads(smoke.PROVENANCE.read_text(encoding="utf-8"))
+    def test_module_102_is_no_longer_marked_truncated(self):
+        provenance = json.loads(smoke.PROVENANCE.read_text(encoding="utf-8"))
         truncated = {m["module"] for m in provenance["modules"] if m["truncated"]}
-        self.assertEqual(truncated, {102})
-        self.assertEqual(smoke.TRUNCATED, 102)
+        self.assertEqual(truncated, set())
+
+    def test_the_only_repair_is_102_and_it_keeps_the_paste_digest(self):
+        provenance = json.loads(smoke.PROVENANCE.read_text(encoding="utf-8"))
+        repaired = [m for m in provenance["modules"] if m.get("repaired")]
+        self.assertEqual([m["module"] for m in repaired], [102])
+        record = repaired[0]
+        # The paste digest is preserved, so the edit is auditable rather than
+        # destructive, and it is provably not the digest of what was written.
+        self.assertEqual(
+            record["sha256_recovered"],
+            "6210be2548d10c34bb8a5c02168d2030bf0a179f88a4da1f0447ffc8e2ed9330",
+        )
+        self.assertNotEqual(record["sha256"], record["sha256_recovered"])
+        self.assertIn("fence artifact", record["repaired"])
+
+
+class TestTheRepairRule(unittest.TestCase):
+    """The repair must never invent the end of a module."""
+
+    def test_a_real_placeholder_body_is_left_alone(self):
+        # Cut off mid-docstring: no trailing quote, nothing to strip.
+        body = 'def f():\n    """\n    this module was cut off here\n'
+        self.assertEqual(text_modules.repair(body, "x.py"), (body, None))
+
+    def test_a_quote_that_shares_a_line_with_code_is_left_alone(self):
+        body = 'X = 1\ny = """oops\n'
+        self.assertEqual(text_modules.repair(body, "x.py"), (body, None))
+
+    def test_a_trailing_artifact_on_a_complete_body_is_removed(self):
+        body = 'X = 1\n' + text_modules.ARTIFACT + "\n"
+        repaired, note = text_modules.repair(body, "x.py")
+        self.assertEqual(repaired, "X = 1\n")
+        self.assertIn("fence artifact", note)
+
+    def test_an_already_valid_body_is_not_touched(self):
+        body = '"""Doc."""\nX = 1\n'
+        self.assertEqual(text_modules.repair(body, "x.py"), (body, None))
 
 
 class TestWhatImports(unittest.TestCase):
     def setUp(self):
         self.report = smoke.build()
 
-    def test_nine_modules_import_with_their_public_names(self):
-        self.assertEqual(self.report["imported"], 9, self.report["imported_modules"])
-        self.assertEqual(self.report["blocked"], ["core.learning.consolidation"])
-        self.assertEqual(self.report["excluded"], ["core.learning.experience"])
+    def test_all_eleven_recovered_modules_import_with_their_public_names(self):
+        self.assertEqual(self.report["imported"], 11, self.report["imported_modules"])
+        self.assertEqual(self.report["blocked"], [])
+        self.assertIn("core.learning.experience", self.report["imported_modules"])
+        self.assertIn("core.learning.consolidation", self.report["imported_modules"])
 
-    def test_consolidation_is_blocked_by_the_truncated_module_not_skipped(self):
-        detail = self.report["imports"]["core.learning.consolidation"]["detail"]
-        self.assertIn("SyntaxError", detail)
-        self.assertIn("core.learning.experience", self.report["gaps"])
-        self.assertIn(
-            "core.learning.consolidation",
-            self.report["gaps"]["core.learning.experience"]["blocks"],
-        )
+    def test_consolidation_now_imports_the_experience_module_for_real(self):
+        with smoke._importable():
+            consolidation = importlib.import_module("core.learning.consolidation")
+            experience = importlib.import_module("core.learning.experience")
+            self.assertIs(consolidation.ExperienceBuffer, experience.ExperienceBuffer)
 
     def test_every_blocked_import_is_declared(self):
         declared = set(self.report["gaps"]) | {
@@ -60,10 +103,15 @@ class TestWhatImports(unittest.TestCase):
                 with self.assertRaises(ModuleNotFoundError):
                     importlib.import_module(name)
 
-    def test_twelve_gaps_are_declared(self):
-        self.assertEqual(len(self.report["gaps"]), 12)
+    def test_eleven_gaps_are_declared_each_with_a_placeholder_line_count(self):
+        self.assertEqual(len(self.report["gaps"]), 11)
         self.assertIn("core.cognition.causal", self.report["gaps"])
-        self.assertEqual(self.report["gaps"]["core.cognition.causal"]["module"], 70)
+        causal = self.report["gaps"]["core.cognition.causal"]
+        self.assertEqual(causal["module"], 70)
+        self.assertEqual(causal["placeholder_lines"], 4)
+        self.assertEqual(len(causal["symbols"]), 7)
+        for gap in self.report["gaps"].values():
+            self.assertGreater(gap["placeholder_lines"], 0)
 
 
 class TestWhatComputes(unittest.TestCase):
@@ -76,6 +124,29 @@ class TestWhatComputes(unittest.TestCase):
         self.assertEqual(coord["applied_weight"], 0.04)  # 0.8 * 0.5 * 0.1
         self.assertEqual(coord["target_value"], 0.04)
         self.assertEqual(coord["records"], 1)
+
+    def test_the_experience_buffer_takes_the_accepted_record(self):
+        exp = self.behaviour["experience"]
+        self.assertEqual(exp["experience_id"], "exp-00000001")
+        self.assertEqual(exp["weighted_priority"], 0.5)  # mean of 1.0, 1.0, 1.0
+        self.assertEqual(exp["replay_count"], 1)
+        self.assertEqual(exp["buffer_size"], 1)
+        self.assertEqual(exp["by_target"], 1)
+
+    def test_consolidation_qualifies_the_replayed_experience(self):
+        cons = self.behaviour["consolidation"]
+        self.assertEqual(cons["status"], "QUALIFIED")
+        self.assertEqual(cons["score"], 0.6)
+        self.assertEqual(cons["reason"], "REPLAY_SUPPORTED")
+        self.assertEqual(cons["qualified"], 1)
+
+    def test_the_recovered_modules_pass_their_own_self_tests(self):
+        results = self.behaviour["module_self_tests"]
+        self.assertEqual(set(results), {"experience", "consolidation"})
+        self.assertEqual(sum(results["experience"].values()), 6)
+        self.assertEqual(len(results["experience"]), 6)
+        self.assertEqual(sum(results["consolidation"].values()), 8)
+        self.assertEqual(len(results["consolidation"]), 8)
 
     def test_the_coordinators_weight_drives_reinforcement(self):
         reinf = self.behaviour["reinforcement"]
@@ -108,7 +179,11 @@ class TestModule099IsReportedNotFixed(unittest.TestCase):
         self.assertEqual(summary["passed"], 0)
         self.assertEqual(summary["failed"], 17)
         self.assertFalse(summary["success"])
-        self.assertIn("ModuleNotFoundError", summary["failures"])
+        # The learning modules now exist, so every remaining failure is the same
+        # fact: the eleven cognitive modules are absent. Eleven import checks and
+        # five causal checks raise ModuleNotFoundError; the sixteenth is the
+        # cross-module check, which reports "Failed: <names>" instead.
+        self.assertEqual(summary["failures"], ["Failed", "ModuleNotFoundError"])
 
     def test_the_recovered_test_file_is_not_edited_to_pass(self):
         source = (smoke.RECOVERED / "tests/cognition/test_cognitive_integration.py").read_text(

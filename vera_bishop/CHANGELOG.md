@@ -3,6 +3,99 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.6 — 2026-10-25 · module 102 was never truncated, and all eleven run
+
+5.2.5 recorded 102 as cut off mid-file. It was not. This corrects the record,
+recovers the module without writing a line of it, and answers where the
+originals of the missing cognitive modules actually are.
+
+**The finding**
+
+All ten copies of module 102 are **byte-identical** — one `sha256`, not ten
+variants. "Ten copies" was two files (`VERA/VP (19).txt`,
+`VERA/New Text Document (10).txt`) seen through five archive snapshots.
+Chunk-stitching was therefore never available: there was nothing longer to
+stitch from.
+
+What made it look truncated was one **stray closing triple quote** appended
+*after* the last line of code — the paste's own fence quote. The body ends with
+its SECTION 8 self-test intact and balanced. Removing that single line makes the
+whole 1,096-line module compile, and its author's `self_test()` then passes
+**6/6** (`accepted_record_inserted`, `buffer_size`, `target_lookup`, `replay`,
+`consolidation`, `round_trip`).
+
+**The repair is a rule, not an edit**
+
+`text_modules.repair()` removes a trailing quote only when all three hold: the
+body does not parse as it stands, its final line is exactly `"""`, and deleting
+it makes the body parse. A body cut off inside a docstring fails the third test
+and stays marked truncated. `select()` now judges copies by what would actually
+be written, so a long repairable copy is no longer beaten by a short one that
+happened to parse as pasted. Both digests are kept — `sha256_recovered`
+(`6210be25…`, the paste) and `sha256` (`c7d3e6e6…`, what was written) — so the
+transformation is auditable rather than destructive.
+
+**What runs now**
+
+All **eleven** recovered modules import. Module 103 is no longer blocked, and
+the path the mission named is live end to end:
+
+| Step | Real value |
+|---|---|
+| 101 coordinator | 0.8 × 0.5 × 0.1 = **0.04** applied, target 0.04 |
+| 102 experience | `exp-00000001`, weighted priority **0.5** (mean of 1.0/1.0/1.0) |
+| 103 consolidation | **QUALIFIED**, score **0.6**, `REPLAY_SUPPORTED` |
+| 102 self-test | **6/6** |
+| 103 self-test | **8/8** |
+
+**Module 099 is unchanged, and that is the point.** 17 total, **0 passed, 17
+failed** — eleven import checks and five causal checks raise
+`ModuleNotFoundError`, and the cross-module check reports the same eleven names.
+The recovered test file is still unedited; a test asserts its assertion count.
+
+**Where the originals are, checked rather than recalled**
+
+* **Archives** — `core/cognition/*.py` exist as real files in `kernel.zip` and
+  `vera/core/`. Eleven of them are **4–46 line placeholders** that return `None`
+or `0.0` (`causal.py` is four lines; module 099 needs seven types, `observe()`,
+  a serialiser and `infer_temporal_relation()`). One is real: `attention.py`,
+  116 lines with a scoring formula and bounded selection — noted as a candidate,
+  **not** inserted, because seeding one module of eleven would make module 099's
+  import checks partly green for reasons unrelated to the recovery.
+* **Notion** — a module register (001–070, 099–109) exists. Module 070 `causal`
+  is filed as "Expanded" with a description of exactly the missing contract, but
+  its page body is **empty**: the register records intent, not code. Modules
+  071–079 have **no rows at all** — the numbering jumps 070 → 099.
+* **GitHub** — eight repositories, all owned by the account. `Vera-Bishop` and
+  `StitchReaperOS` are **empty** (size 0). `Untitled` and `TEST1` are mirrors of
+  this workspace, so they carry the same modules and no more. The four forks
+  (`triton`, `konsole`, `terminator`, `mempalace`) are reference material under
+  their own licences and are not imported anywhere in this repository.
+
+No third-party code was copied, read into, or adapted. The forks stay references:
+where their ideas are useful, the implementation here is written independently.
+
+**Added**
+
+* `text_modules.repair()` and the guarded repair rule, with `select()` judging
+  repaired bodies.
+* `deliverables/drive/VERA_CORE_PROVENANCE_2026-10-25.md` — the three-source
+  search, with what was found in each and what it does and does not establish.
+* Six new recovery assertions (`test_a_trailing_fence_quote_is_repaired_and_recorded`,
+  the coordinator→experience→consolidation chain, both self-tests, the repair rule).
+
+**Verified:** 167 tests, OK (158 before, +9). StitchReaperOS 391, OK.
+`qaz_academy validate` 0 errors / 0 warnings. Manifest 35 nodes, none broken.
+`text_modules --check` and `recovery_smoke --check` both exit 0; two smoke runs
+render byte-identically.
+
+**Limits.** The cognitive pathway is still unverified end to end: eleven
+placeholders are not eleven modules. Module 099's 0/17 is the correct reading of
+that, and it will stay 0 until `causal.py` in particular is authored — against
+the Notion contract, as an original implementation, not by filling in a stub.
+Nothing under `archive_extract/` is imported by `vera_bishop`.
+
+
 ## 5.2.5 — 2026-10-25 · nine of the eleven recovered modules actually run
 
 5.2.4 recovered text that parsed. This makes as much of it as possible import

@@ -45,18 +45,21 @@
       "truncated": false
     },
     {
-      "bytes": 27175,
+      "bytes": 27171,
       "copies_found": 10,
-      "copies_parsing": 0,
-      "lines": 1098,
+      "copies_parsing": 10,
+      "lines": 1097,
       "module": 102,
-      "parse_error": "unterminated triple-quoted string literal (detected at line 1097) (line 1097)",
-      "parses": false,
+      "notes_recovered": 1098,
+      "parse_error": null,
+      "parses": true,
       "path": "core/learning/experience.py",
-      "sha256": "6210be2548d10c34bb8a5c02168d2030bf0a179f88a4da1f0447ffc8e2ed9330",
+      "repaired": "trailing fence artifact removed: the paste appended one closing triple quote on line 1097; without it the body compiles",
+      "sha256": "c7d3e6e6bbad512fcbaf3242d7fa2ed7740de6c796bf313f92bcc4f59dc13d2a",
+      "sha256_recovered": "6210be2548d10c34bb8a5c02168d2030bf0a179f88a4da1f0447ffc8e2ed9330",
       "source_entry": "VERA/VP (19).txt",
       "source_zip": ".archive-staging/StitchReaperOS_2026-10-24/vera_src/zips/VERA.zip",
-      "truncated": true
+      "truncated": false
     },
     {
       "bytes": 32467,
@@ -158,9 +161,7 @@
     }
   ],
   "note": "Recovered from fenced text only. Quarantined: not imported by vera_bishop, and not proof that the code is correct.",
-  "parsing": 10,
-  "total_lines": 14860,
-  "truncated": [
-    102
-  ]
+  "parsing": 11,
+  "total_lines": 14859,
+  "truncated": []
 }
