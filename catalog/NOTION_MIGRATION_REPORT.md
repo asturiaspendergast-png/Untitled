@@ -21,7 +21,7 @@ Manifest rows with a `drive_id`: 26. Manifest rows whose status starts `MIGRATED
 
 Status distribution across the 196 rows: `DEFERRED` 166 · `MIGRATED_EMPTY` 17 · `MIGRATED` 8 · `MIGRATED_EMPTY_WITH_PROPERTIES` 1 · `FAILED_FETCH_404` 1 · `FAILED_OVERSIZE_TRUNCATED` 1 · `OVERSIZE_DEFERRED` 1 · `DEFERRED_EMPTY_BODY` 1.
 
-Of the 26 migrated pages, only **4 carry authored prose**. The other 22 have empty page bodies — their content lives in database properties. This is stated plainly because "26 files migrated" would otherwise imply far more prose than exists.
+Of the 26 migrated pages, **18 have no body at all** (`empty: true`; their content lives in database properties). Of the remaining 8, one (`004`) is only an embedded database block and one (`005`) is Notion's own onboarding template, not the owner's writing. **Six carry the owner's authored prose: `001`, `002`, `003`, `014`, `017`, `018`.** This is stated up front because "26 files migrated" would otherwise imply far more prose than exists.
 
 ---
 

@@ -57,7 +57,7 @@ IDs, titles and counts only — full text lives in Drive. `body` shows whether t
 | 025 | `3d5b95cd-…-818b-a552-d4cd838d1b49` | SYN-L001-007 | empty (DB row) | 845 | — |
 | 026 | `3d5b95cd-…-81a8-954d-da1d51d6e676` | SYN-L001-008 | empty (DB row) | 845 | — |
 
-**Read this table before trusting the count.** 21 of the 26 migrated pages have empty bodies. The four with authored prose are `001`, `002`, `003`, `014`, `017`, `018` — `014`/`017`/`018` from this turn. Stub files are honest stubs (`empty: true` in front-matter), not real content.
+**Read this table before trusting the count.** 18 of the 26 migrated pages have no body at all. Of the other 8, `004` is only an embedded database block and `005` is Notion's own onboarding template. **Six carry the owner's authored prose: `001`, `002`, `003`, `014`, `017`, `018`** — the last three from this turn. Stub files are honest stubs (`empty: true` in front-matter), not real content.
 
 **Still uncopied but high value:** the QAZ engine specs, the Thomas Compendium sections 01–34, the Vera 001–210 module ledger, and the three built curriculum unit nodes (00–02).
 
