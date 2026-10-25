@@ -505,9 +505,60 @@ a teacher's judgement.
 Four adapters, only for tracks where Phase 3 left a measurable gap. Gate: adapter beats
 prompt+RAG on the held-out set, and its joules/task are not worse.
 
-**Phase 5 — Vera's router and services.**
-Rules-based router, SymPy and a sandbox as tools, one typed workspace. Gate: a task that
-needs math produces a *verified* answer, and the router's decisions are logged and readable.
+**Phase 5 — Vera's router and services.** *(built and verified 2026-10-25)*
+Rules-based router, deterministic tools, one typed workspace. Gate: a task that needs math
+produces a *verified* answer, and the router's decisions are logged and readable.
+
+Built: `branches/action/router.py` (ordered rules, each recording why it fired),
+`branches/action/front.py` (router → tool → workspace), `bark/workspace.py` (typed,
+append-only, provenance mandatory), and `limbs/tools/{arithmetic,algebra,units,curriculum}.py`.
+The existing retriever is reused rather than forked: `tools/curriculum.py` calls
+`qaz_academy.retrieval` and nothing else indexes lessons.
+
+What "verified" means per tool, which is the only claim worth making:
+
+| Tool | The check, and what would fail it |
+|---|---|
+| arithmetic | exact `Fraction` arithmetic vs a 50-digit `Decimal` path (tolerance 1e-30 relative), plus the inverse operation returning the original operand. An implementation error in either path, or wrong algebra, fails. |
+| units | identical dimension vectors, plus a forward-and-back round-trip within 1e-12. A mistyped factor or a division where a multiplication belonged fails. |
+| algebra | every solution substituted back into the original equation must leave residue exactly 0. A dropped or spurious root fails. SymPy is optional; without it this route reports `unavailable`. |
+| curriculum | nothing — citations resolve to real lines (Phase 3 tests), but relevance is a reader's judgement, so it is reported `unverified`, not verified. |
+
+Gate status, both halves:
+
+- **verified math answer** — met. `python -m unittest vera_bishop.tests.test_services.TestFrontGate`
+  asserts that `what is 7/8 + 3/8` reaches the workspace as `1.25` with verification
+  `VERIFIED` and a named check. `python -m vera_bishop.leaves.ask "what is 7/8 + 3/8"`
+  shows it.
+- **readable decisions** — met. `python -m vera_bishop.leaves.ask "12 km/h to m/s"` prints
+  the route, the rule, the reason, the confidence, the check and the citation. Every decision
+  is also written into the workspace, so it survives the terminal.
+
+Reproduce the whole phase:
+
+```bash
+python -m unittest discover -s vera_bishop/tests -t .          # 226 tests, 5 skipped
+python -m unittest vera_bishop.tests.test_services.TestFrontGate -v
+python -m vera_bishop.leaves.ask "12 km/h to m/s"
+python -m vera_bishop.leaves.ask "2 kg to m"                   # refused: M^1 vs L^1
+python -m vera_bishop.leaves.ask "20 c to f"                   # refused: affine units
+```
+
+The 5 skips are the SymPy-dependent algebra tests. They run when SymPy is importable
+(`pip install sympy`, then the same command reports 1 skip), and they are skipped rather than
+faked when it is not — the other three tools are standard library only.
+
+**Not built, and not pretended:** the sandbox. `Route.CODE` returns `unavailable` because this
+environment has no isolation boundary worth trusting (no containers, ~3 GB RAM), and a
+half-sandbox that people might rely on is worse than an honest refusal. `Route.DIRECT` also
+returns `unavailable`: there is no model loaded here, so nothing is invented to fill the gap.
+
+**Negative result worth keeping:** the first version validated arithmetic with `ast.walk`,
+which also yields the *operator* nodes (`ast.Add`), so every expression containing an operator
+was rejected as "not arithmetic". `what is 7/8 + 3/8` was silently routed to the curriculum
+tool and answered with lesson citations. It was found by asking the CLI a real question rather
+than by asking the tool whether it worked, which is the argument for end-to-end checks over
+unit checks of the happy path.
 
 **Phase 6 — Vision, separately.**
 CLIP/SigLIP embeddings + SAM 2 + captioning, each licence-checked before download. Gate: the

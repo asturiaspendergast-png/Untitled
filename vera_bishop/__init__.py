@@ -4,19 +4,28 @@
     bark      the contracts and ports that cross every branch
     trunk     lifecycle, event bus, and the perception-action tick
     branches  perception, cognition, memory, affect, learning, expression, action
-    limbs     adapters: Godot avatar bridge, terminal, Android host
+    limbs     adapters: Godot avatar bridge, terminal, Android host, tools
     leaves    runnable entry points
     sandbox   the world, the map graph and the life grid
 
-Everything below is standard library. Nothing here calls out to a network.
+Everything below is standard library, with one optional exception: the symbolic
+arithmetic tool (``limbs/tools/algebra.py``) uses SymPy when it is installed and
+reports ``unavailable`` when it is not. Nothing here calls out to a network.
+
+The ``front`` — router, deterministic tools, one typed workspace — is what sits
+in front of a language model. See ``leaves/ask.py``.
 """
 from __future__ import annotations
 
 from .bark.contracts import (
     ActionType, ActionResult, BodyState, Intent, IntentStatus, Percept,
-    PerceptSet, SenseName, TickReport,
+    PerceptSet, Provenance, Route, RouteDecision, SenseName, TickReport,
+    ToolOutcome, ToolStatus, Verification,
 )
+from .bark.workspace import Workspace
 from .branches.action.executive import Executive
+from .branches.action.front import Front
+from .branches.action.router import Router
 from .branches.affect.personality import Personality
 from .branches.cognition.mobius import ClaimStatus, Gate, GateOp, MobiusCircuit, Verdict, threat_circuit
 from .branches.expression.avatar import AvatarController
@@ -38,6 +47,8 @@ __all__ = [
     "Personality", "SenseName", "TREE", "TickReport", "Verdict", "VeraIdentity",
     "VeraKernel", "VeraLoop", "Voice", "World", "__version__", "build", "default_world",
     "threat_circuit", "verify",
+    "Front", "Router", "Workspace", "Provenance", "Route", "RouteDecision",
+    "ToolOutcome", "ToolStatus", "Verification",
 ]
 
 

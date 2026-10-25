@@ -10,6 +10,8 @@ vera_bishop/
 │
 ├── bark/                     the boundary
 │   ├── contracts.py          Percept, PerceptSet, Intent, ActionResult, BodyState, TickReport
+│   │                         + Provenance, ToolOutcome, RouteDecision, WorkspaceEntry
+│   ├── workspace.py          one typed, append-only workspace; provenance is mandatory
 │   ├── ports.py              SensePort, WorldPort, MemoryPort, ActuatorPort, ExpressionPort
 │   └── errors.py             typed failures
 │
@@ -26,7 +28,7 @@ vera_bishop/
 │   ├── affect/               personality.py  (OCEAN · Plutchik · relationship · Irish voice)
 │   ├── learning/             reinforcement.py
 │   ├── expression/           avatar.py  voice.py
-│   └── action/               executive.py
+│   └── action/               executive.py  router.py  front.py
 │
 ├── limbs/                    adapters to bodies and hosts
 │   ├── godot_bridge.py       TCP server, newline JSON, loopback only
@@ -38,10 +40,16 @@ vera_bishop/
 │   │   └── vera_probe.gd     demo-only observer, prints what happened
 │   ├── terminal.py           fixed-width body read-out
 │   ├── stitchrip.py          the `vera` builtin inside the StitchRIP shell
-│   └── android.py            honest capability probe for Termux/APK
+│   ├── android.py            honest capability probe for Termux/APK
+│   └── tools/                deterministic services, each with its own check
+│       ├── arithmetic.py     exact rationals, cross-checked against 50-digit decimal
+│       ├── algebra.py        sympy solve + substitution; unavailable without sympy
+│       ├── units.py          dimensional analysis with a round-trip check
+│       └── curriculum.py     the one qaz_academy retriever, with citations
 │
 ├── leaves/                   the things you type
 │   ├── headless.py           run N ticks, print, optionally dump JSON
+│   ├── ask.py                route one request, print the decision and the answer
 │   ├── terminal_demo.py      watch her think
 │   └── stitchrip.py          boot StitchRIP with her attached
 │
@@ -49,7 +57,7 @@ vera_bishop/
 │   └── world.py              World · MapGraph · LifeGrid · default_world()
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    123 tests
+└── tests/                    226 tests
 ```
 
 ## One tick, in order

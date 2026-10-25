@@ -171,6 +171,41 @@ Game of Life seeded by what she attended to; churn is a visible measure of how
 much new information is being absorbed. It is telemetry, labelled as telemetry —
 not a claim that she thinks in cellular automata.
 
+## The front — router, tools, one workspace
+
+Before a question reaches a model, `branches/action/router.py` decides whether it
+should reach one at all. Arithmetic, unit conversion, one-unknown algebra and
+"which lesson covers this" all have deterministic answers, and a model doing them
+is slow, costs energy, and is sometimes wrong in a fluent way.
+
+```bash
+python -m vera_bishop.leaves.ask "what is 7/8 + 3/8"      # arithmetic
+python -m vera_bishop.leaves.ask "12 km/h to m/s"          # dimensional analysis
+python -m vera_bishop.leaves.ask "solve 2x + 3 = 11"       # needs sympy
+python -m vera_bishop.leaves.ask "which lesson teaches place value"
+```
+
+The rules are ordered, and the order is the design: units before arithmetic
+(`12 km to m` contains digits but is not an expression), symbolic before
+arithmetic (`3x = 12` contains numbers but is not one either), code before
+curriculum, curriculum before the fallback. Every decision records which rule
+fired, why, and at what confidence, and `Router.log()` prints them.
+
+**Verification is the point, and it is specific.** Each tool states what was
+checked, not merely that the answer looks right:
+
+| Tool | What "verified" means there |
+|---|---|
+| arithmetic | exact `Fraction` arithmetic agrees with a 50-digit `Decimal` path, and the inverse operation returns the original operand |
+| units | the two dimensions are identical, and converting back returns the input exactly |
+| algebra | every solution, substituted back into the equation, leaves residue exactly 0 |
+| curriculum | *nothing* — citations resolve to real lines, but relevance is a reader's judgement, so it is reported `unverified` |
+
+`bark/workspace.py` holds the whole journey — request, decision, computation,
+answer — and enforces two rules rather than trusting callers: no entry without
+provenance, and no `verified` entry without a stated check. A refusal is written
+as a note, never as an answer, so "no" cannot quietly become "0".
+
 ## Laws, and why they are in the code
 
 `root/laws.py` lists seven invariants. Each has a check in `tests/test_laws.py`,
@@ -184,8 +219,17 @@ cannot be checked is a wish.
   sandbox world. `limbs/android.py` reports what a Termux host can actually do
   rather than pretending. A real sensor implements `SensePort` and nothing else
   changes.
-* **No LLM.** Language is template-driven from actual percepts and mood. That is
-  intentional (it cannot hallucinate), but it is not conversation.
+* **No LLM, and no sandbox.** Language is template-driven from actual percepts
+  and mood. That is intentional (it cannot hallucinate), but it is not
+  conversation — so the router's `direct` route returns `unavailable` instead of
+  inventing prose, and its `code` route refuses because nothing here can execute
+  code safely. Both refusals are recorded in the workspace.
+* **Symbolic algebra needs SymPy.** `limbs/tools/algebra.py` imports it when
+  present and reports `unavailable` when absent; the other tools are standard
+  library only. The dependency is optional and is not vendored.
+* **Temperature conversion is refused, not approximated.** Celsius and
+  Fahrenheit are affine, not multiplicative, and this converter only does
+  factors. It says so rather than being plausibly wrong by 273.15.
 * **The Godot side is a placeholder rig, not the RPG.** `limbs/godot_project`
   has been run under Godot 4.3 headless (`tools/godot_live_check.py`): the body
   moves, conditions switch, the subtitle updates and arrivals return. What it

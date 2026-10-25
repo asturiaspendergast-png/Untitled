@@ -212,3 +212,150 @@ class TickReport:
             f"| act={act} | ok={self.result.ok if self.result else '-'} "
             f"| writes={self.memory_writes} | {self.elapsed_ms:.1f}ms"
         )
+
+
+# ---------------------------------------------------------------------------
+# Services — the layer in front of a model
+#
+# A model is the wrong tool for arithmetic, unit conversion and "which lesson
+# says this". Those are deterministic, and deterministic work should be
+# checkable. These three types are the only shapes allowed to carry such a
+# result across a branch, so that every answer can say where it came from and
+# whether anything checked it.
+# ---------------------------------------------------------------------------
+
+
+class Verification(str, Enum):
+    """How much is known about a value's correctness.
+
+    ``VERIFIED`` means an independent method agreed, not merely that code ran.
+    ``UNVERIFIED`` means it was produced once and nobody checked it. The
+    distinction is the whole point: an unverified answer is a hypothesis.
+    """
+
+    VERIFIED = "verified"
+    UNVERIFIED = "unverified"
+    UNAVAILABLE = "unavailable"
+
+
+class Route(str, Enum):
+    """Where a request is sent. One of these, chosen by rule, never by a model."""
+
+    ARITHMETIC = "arithmetic"
+    SYMBOLIC = "symbolic"
+    UNITS = "units"
+    CURRICULUM = "curriculum"
+    CODE = "code"
+    DIRECT = "direct"
+
+
+class ToolStatus(str, Enum):
+    OK = "ok"
+    REFUSED = "refused"
+    UNAVAILABLE = "unavailable"
+    ERROR = "error"
+
+
+@dataclass(frozen=True)
+class Provenance:
+    """Where a value came from, how it was made, and what checked it.
+
+    ``method`` and ``verification`` are separate fields on purpose. A tool can
+    have used an exact method and still be unverified (nobody re-derived it), or
+    a noisy method that was checked by a second route. Collapsing them would let
+    "we used a careful method" pass for "we checked the answer".
+    """
+
+    source: str
+    method: str
+    verification: Verification = Verification.UNVERIFIED
+    detail: str = ""
+    citations: tuple[str, ...] = ()
+    elapsed_ms: float = 0.0
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "source": self.source,
+            "method": self.method,
+            "verification": self.verification.value,
+            "detail": self.detail,
+            "citations": list(self.citations),
+            "elapsed_ms": round(self.elapsed_ms, 3),
+        }
+
+
+@dataclass
+class ToolOutcome:
+    """What a deterministic tool returned, always with its provenance."""
+
+    status: ToolStatus
+    value: Any = None
+    detail: str = ""
+    provenance: Provenance = field(
+        default_factory=lambda: Provenance(source="unknown", method="unknown")
+    )
+
+    @property
+    def ok(self) -> bool:
+        return self.status is ToolStatus.OK
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "status": self.status.value,
+            "value": self.value,
+            "detail": self.detail,
+            "provenance": self.provenance.to_dict(),
+        }
+
+
+@dataclass
+class RouteDecision:
+    """One routing decision, with the rule that made it and why.
+
+    A decision that cannot be read is not auditable, so ``rule`` and ``reason``
+    are required rather than optional.
+    """
+
+    route: Route
+    rule: str
+    reason: str
+    confidence: float = 0.5
+    request: str = ""
+    decision_id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "decision_id": self.decision_id,
+            "route": self.route.value,
+            "rule": self.rule,
+            "reason": self.reason,
+            "confidence": round(self.confidence, 3),
+            "request": self.request,
+        }
+
+    def __str__(self) -> str:
+        return f"{self.route.value:<11} <- {self.rule}: {self.reason}"
+
+
+@dataclass
+class WorkspaceEntry:
+    """One typed thing in the shared workspace. Provenance is not optional."""
+
+    kind: str
+    content: str
+    value: Any = None
+    provenance: Provenance = field(
+        default_factory=lambda: Provenance(source="unknown", method="unknown")
+    )
+    entry_id: str = field(default_factory=lambda: uuid.uuid4().hex[:12])
+    timestamp: float = field(default_factory=time.time)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "entry_id": self.entry_id,
+            "kind": self.kind,
+            "content": self.content,
+            "value": self.value,
+            "provenance": self.provenance.to_dict(),
+            "timestamp": round(self.timestamp, 3),
+        }
