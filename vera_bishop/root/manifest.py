@@ -39,6 +39,7 @@ TREE: tuple[Node, ...] = (
     Node("branch:cognition", "branches.cognition.attention", "bounded selection; nothing unselected can act"),
     Node("branch:cognition", "branches.cognition.appraisal", "what a percept means to her"),
     Node("branch:cognition", "branches.cognition.mobius", "logic gates and two-traversal verification"),
+    Node("branch:cognition", "branches.cognition.lattice", "residual activation: what is still being thought about"),
     Node("branch:memory", "branches.memory.codex_bridge", "port onto the vendored Codex engine"),
     Node("branch:memory", "branches.memory.working", "bounded working memory and eviction"),
     Node("branch:affect", "branches.affect.personality", "OCEAN, Plutchik, relationship; asks root for the register"),

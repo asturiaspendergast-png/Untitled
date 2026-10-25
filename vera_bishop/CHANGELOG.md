@@ -3,6 +3,40 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.2 — 2026-10-25 · the thought lattice
+
+The one piece of the archived build the living tree never had. Ported from
+`Base/01_core_engine/core/thought_lattice.py` (Drive md5 `d907af18…`), not
+rewritten from the idea.
+
+**Added**
+
+* `branches/cognition/lattice.py` — a residual-activation field: concepts are
+  seeded where attention landed, decay by 8% a tick, and diffuse into weaker
+  neighbours on a torus. It is the archived algorithm with three changes, each a
+  law: deterministic placement (SHA-256 slot, not `random`), synchronous (no
+  daemon thread, so a tick stays replayable), bounded (size ≤ 32, weight ≤ 10).
+  `tests/test_lattice.py` (14).
+* The loop seeds it from the attended percepts, ticks it once, holds the dominant
+  concept in working memory and reports it in `TickReport.mobius["lattice"]` and
+  `state()["lattice"]`.
+
+**Fixed in the port, found by test**
+
+The archived diffusion conserved activation exactly: it handed the whole 8% loss
+to eight neighbours and never collected cells under the quiet threshold, so a
+seeded concept left a ring of 0.01-weight cells that kept it dominant forever —
+a lattice that could not forget. Half the loss now leaks and quiet cells are
+emptied each tick, so an unreinforced thought actually fades.
+
+**Not yet**
+
+It does not decide anything, and it is not the full subconscious loop: the
+archived `subconscious_loop.py` also ran cognitive regions and Markov daydreams
+on a thread. Those remain in the archive and in checklist V12.
+
+**Verified:** 115 tests, OK.
+
 ## 5.2.1 — 2026-10-25 · the register and the terminal
 
 This is the first version where she can be spoken to inside StitchRIP and answer

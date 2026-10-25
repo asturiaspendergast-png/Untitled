@@ -192,9 +192,13 @@ would have added a second competing root to fix a limit we are 90 levels away fr
 
 ## 9. What is still blocking "fully developed"
 
-1. **`08_VERA_BISHOP/core/` is in the trash** (`1hALnuAfGvOXcJOKymdMN3pcA9hwkkbUh`). The Drive
-   build therefore cannot run as a unit. Either restore it, or accept that Drive's role is
-   archive-only and develop from the repo.
+1. ~~**`08_VERA_BISHOP/core/` is in the trash** (`1hALnuAfGvOXcJOKymdMN3pcA9hwkkbUh`).~~ **Resolved
+   2026-10-25:** the folder was restored, and it is **empty** — the parent build was already
+   incomplete when archived. The complete core (22 entries, including `thought_lattice.py`)
+   was never lost; it is `Base/01_core_engine/core`. Nothing needs restoring, and the full core
+   is deliberately not copied into the old build. See
+   [DRIVE_CORE_RESTORE_2026-10-25.md](DRIVE_CORE_RESTORE_2026-10-25.md). Drive's role for Vera is
+   archive-only; the repo is the codebase.
 2. **The APK set does not exist where it is supposed to.** `01_ANDROID_HOST/apk_projects` and
    `apk_builds` are both **empty**. The build material is still in `Art and apk`
    (`1lRoOIxLBWLZFCpKly0j6RuIXRuvOTwGX`): ~40 `.glb` meshes and an 81.8 MB project zip whose
@@ -203,7 +207,8 @@ would have added a second competing root to fix a limit we are 90 levels away fr
 3. **16 Grok zips, ≈1.46 GB, no manifest.** Two are exactly the same size (31,829,854 B), and
    `grok-workspace-4.zip` exists twice at different sizes (158,452,740 and 14,150,702) — same
    name, different content. They are archives of a workspace, not a Vera lineage.
-4. **`test_loop` cannot finish in budget** (§7).
+4. ~~**`test_loop` cannot finish in budget** (§7).~~ **Resolved:** the full Vera suite runs 114
+   tests in ~13 s and passes.
 5. **VBStruct vs scaffolding VB** is still the unresolved R-01 decision, and `VBStruct` now has
    two parallel copies of its own environment set.
 
@@ -213,10 +218,13 @@ would have added a second competing root to fix a limit we are 90 levels away fr
 
 1. ~~Confirm the canonical tree~~ — **done**: the living tree is restored as the root working copy,
    and the Drive build is archive-only until its `core/` question is answered.
-2. **Restore `core/` from the trash**, or declare the Drive build archive-only.
+2. ~~**Restore `core/` from the trash**, or declare the Drive build archive-only.~~ **Answered by
+   the restore:** the folder is empty, the core was never lost, and Drive is archive-only for Vera.
+   See [DRIVE_CORE_RESTORE_2026-10-25.md](DRIVE_CORE_RESTORE_2026-10-25.md).
 3. **`VBStruct` or `scaffolding VB`** — one must lose; both are kept until told.
 4. What to do with the **16 Grok zips** (≈1.46 GB): archive, quarantine, or keep as active reference.
 5. Whether `02_shell_terminal`, `03_game_world`, `04_art_assets` should leave `08_VERA_BISHOP`
    for `06_STITCH_SHELL` / `10_RPG` / the art area.
 
-Until 1 and 2 are answered, "fully developed" has no single codebase to develop.
+With 1 and 2 settled, "fully developed" has one codebase to develop: `vera_bishop/` in the repo
+(at 5.2.2). The remaining decisions in this list are about Drive structure, not about code.

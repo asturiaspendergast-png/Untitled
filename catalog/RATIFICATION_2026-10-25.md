@@ -16,7 +16,7 @@ assets on disk. Nothing was moved on Drive in this pass.
 
 ---
 
-## 1. The Vera settlement — 5.2.1
+## 1. The Vera settlement — 5.2.1 → 5.2.2
 
 Two things were true at the start of this pass, and both matter:
 
@@ -33,7 +33,7 @@ Two things were true at the start of this pass, and both matter:
    copy was restored from `v5.2.0/stitchreaperos/` (verified identical, 391 tests
    green at root) before anything was bound to it.
 
-**Built this pass (version 5.2.1, `vera_bishop/VERSION`)**
+**Built this pass (5.2.1, then 5.2.2 with the lattice; `vera_bishop/VERSION`)**
 
 | Change | Where | Evidence |
 |---|---|---|
@@ -88,7 +88,7 @@ Statuses are **built** (runs, tested), **partial** (exists, incomplete), **absen
 
 | Set | Status | What exists | What is not there |
 |---|---|---|---|
-| **Vera Bishop** | **built → partial** | 100 tests; five senses, Möbius, codex, avatar, laws, register, StitchRIP builtin | C++ bridge, real sensors, LLM, APK rebuild, real RPG rig, 210-script archive merge, virtual-phone filesystem |
+| **Vera Bishop** | **built → partial** | 115 tests; five senses, Möbius, thought lattice, codex, avatar, laws, register, StitchRIP builtin | C++ bridge, real sensors, LLM, APK rebuild, real RPG rig, most of the 210-script archive, virtual-phone filesystem |
 | **StitchRIP terminal** | **built** | 34 modules, 391 tests; registry, history, aliases, VFS, caps, pager, bootchain, audit | game-panel integration; C++ host; `vera` is a plugin, not a default builtin |
 | **StitchReaperOS shell / RPG base** | **partial** | terminal layer only; no desktop, dock, physics, login | G7 game layer entirely; 20-layer `os/` scaffold not imported |
 | **Android / phone** | **absent as a phone** | `limbs/android.py` capability probe; Drive `01_ANDROID_HOST` with empty `apk_projects`, `apk_builds` | mountable phone storage, APK build, termux bridge, `BOOKS_AND_NOVELS` wired to Vera |
@@ -105,10 +105,11 @@ no filesystem**. Both are named in the mission and both are only prose today.
 | Record | Was | Now |
 |---|---|---|
 | Root `stitchreaperos/` | 0 tracked files, `__pycache__` only, imports as an empty namespace | restored from `v5.2.0`, identical, 391 tests green |
-| `vera_bishop/TREE.md` | "58 tests" (stale) | 100 tests |
+| `vera_bishop/TREE.md` | "58 tests" (stale) | 115 tests |
 | `vera_bishop/TREE.md` | test count and tree missing the register/terminal | updated |
 | `MASTER_ROADMAP.md` tip | `aa3ddf4` | superseded; see §7 |
-| `catalog/VERA_BISHOP_CONSOLIDATION.md` §9.4 | "`test_loop` cannot finish in budget" | the suite now finishes in ~11 s, 100 tests OK; the old budget note no longer applies |
+| `catalog/VERA_BISHOP_CONSOLIDATION.md` §9.4 | "`test_loop` cannot finish in budget" | the suite now finishes in ~13 s, 115 tests OK; the old budget note no longer applies |
+| `08_VERA_BISHOP/core/` in the trash | open blocker; Drive build not runnable | **closed** — restored, and proved empty; the complete core is `Base/01_core_engine/core` (22 entries). See [DRIVE_CORE_RESTORE_2026-10-25.md](DRIVE_CORE_RESTORE_2026-10-25.md) |
 
 ---
 
@@ -179,12 +180,14 @@ place rather than rewriting the list.
 - [x] V04 StitchRIP binding with read/write memory
 - [x] V05 Session leaf, codex as shell home
 - [x] V06 Manifest knows the new limbs
-- [x] V07 Version + changelog, 100 tests
+- [x] V07 Version + changelog, 115 tests
 - [ ] V08 C++ side of the bridge (same `vera` surface; none exists)
 - [ ] V09 Virtual-phone filesystem: mount `storage/vera` as internal storage
 - [ ] V10 Real sensor port (`SensePort`) for camera/mic/accelerometer
 - [ ] V11 APK rebuild against the current tree (81.8 MB project, build unidentified)
-- [ ] V12 Archive merge: classify the 210 old scripts, drop duplicates, port the rest
+- [x] V12 ThoughtLattice ported from the archive, deterministic and bounded (5.2.2)
+- [ ] V13 Archive merge: classify the 210 old scripts, drop duplicates, port the rest
+      (the subconscious loop, cognitive regions, personality_v5 are next)
 
 ### T — StitchRIP terminal (6)
 
@@ -261,7 +264,7 @@ place rather than rewriting the list.
 - [ ] H07 Decide QAZ Studio Archives UI location
 - [ ] H08 Decide `03_LEGACY_UNVERIFIED` folders
 
-**Total: 63 tracked tasks (7 done) + 360 lesson reviews = 423 items.**
+**Total: 64 tracked tasks (8 done) + 360 lesson reviews = 424 items.**
 
 ### About the 43,000 / 79,000 / 127,700 figures
 
@@ -283,8 +286,10 @@ the backlog is how the project stalls.
 
 Carried forward from `VERA_BISHOP_CONSOLIDATION.md` §10, still open:
 
-1. **`08_VERA_BISHOP/core/` is still in the Drive trash.** Restore it, or declare
-   the Drive build archive-only. Until then Drive cannot run as a unit.
+1. ~~**`08_VERA_BISHOP/core/` is still in the Drive trash.**~~ **Closed** — restored
+   empty; the complete core was never lost (`Base/01_core_engine/core`). The
+   recommendation is the second option it offered: Drive is archive-only for
+   Vera, the repo is the codebase. See §3 and the restore record.
 2. **`VBStruct` or `scaffolding VB`** — one must lose; both are kept.
 3. **The 16 Grok zips** (≈1.46 GB): archive, quarantine, or active reference.
 4. **Should `02_shell_terminal`, `03_game_world`, `04_art_assets` leave

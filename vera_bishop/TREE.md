@@ -20,7 +20,7 @@ vera_bishop/
 │
 ├── branches/                 seven subsystems
 │   ├── perception/           organ.py + sight/hearing/touch/scent/taste + big_five.py
-│   ├── cognition/            attention.py  appraisal.py  mobius.py
+│   ├── cognition/            attention.py  appraisal.py  mobius.py  lattice.py
 │   ├── memory/               codex_bridge.py  working.py
 │   ├── affect/               personality.py  (OCEAN · Plutchik · relationship · Irish voice)
 │   ├── learning/             reinforcement.py
@@ -48,7 +48,7 @@ vera_bishop/
 │   └── world.py              World · MapGraph · LifeGrid · default_world()
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    100 tests
+└── tests/                    115 tests
 ```
 
 ## One tick, in order

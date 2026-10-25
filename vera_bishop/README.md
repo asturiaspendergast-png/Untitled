@@ -4,7 +4,7 @@ One runnable system instead of ninety-one folders. Vera perceives through five
 senses, keeps a memory she cannot silently rewrite, decides one thing per tick,
 moves an avatar to do it, and answers you at a StitchRIP prompt.
 
-Working copy **5.2.1** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
+Working copy **5.2.2** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
 frozen release of 2026-10-24 and stays byte-identical for diffing.
 
 ```
@@ -13,7 +13,7 @@ python -m vera_bishop.leaves.terminal_demo --ticks 20  # watch her think
 python -m vera_bishop.leaves.stitchrip                 # talk to her in StitchRIP
 python -m vera_bishop.limbs.godot_server --ticks 300   # drive the Godot avatar
 python -m vera_bishop.tools.godot_live_check           # prove the avatar moved
-python -m unittest discover -s vera_bishop/tests -t .  # 100 tests
+python -m unittest discover -s vera_bishop/tests -t .  # 115 tests
 
 The Godot project is `limbs/godot_project/` — open it in Godot 4.3+ and press
 Play. Start `godot_server` first: the bridge connects once, in `_ready`.
@@ -102,6 +102,21 @@ what she used to say is still what she says at seed 0. The threat veto reads the
 appraisal's `threat` value, not a keyword list — the first draft vetoed the word
 `kettle` and made her sound wrong about an ordinary room.
 
+## The lattice
+
+`branches/cognition/lattice.py` is the archived ThoughtLattice, ported rather
+than reimagined: a 24×24 torus where attended concepts are seeded by a hash of
+their own name, decay 8% a tick and diffuse into weaker neighbours. It is
+deterministic (no `random`), synchronous (no daemon thread) and bounded (size ≤
+32, weight ≤ 10), because a background channel is attention and Law L5 applies.
+
+The port fixed a real defect: the archived version conserved activation exactly
+and never collected cells under the quiet threshold, so a seeded concept could
+never fade. Half the loss now leaks out and quiet cells are emptied each tick.
+
+It does not decide anything yet. It answers "what is she still thinking about"
+and puts the answer where a decision could later read it.
+
 ## Magic codex
 
 `branches/memory/codex_bridge.py` is a thin port onto the vendored
@@ -175,6 +190,8 @@ cannot be checked is a wish.
 * **The old 210-script archive is not merged in.** Those modules (memory store,
   retrieval, contradictions, semantics, planning, prediction, metacognition) are
   large and real, and wiring them in is the next engineering pass — not a rename.
+  The lattice is the first one ported; the subconscious loop and cognitive
+  regions are next.
 * **No C++ side of the terminal bridge.** StitchRIP is Python; a C++ host would
   bind through the same one-command surface (`vera` builtin), but none exists in
   the tree yet.

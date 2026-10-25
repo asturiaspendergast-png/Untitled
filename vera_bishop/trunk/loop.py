@@ -21,6 +21,7 @@ from ..branches.action.executive import Executive
 from ..branches.affect.personality import Personality
 from ..branches.cognition.appraisal import appraise
 from ..branches.cognition.attention import Attention
+from ..branches.cognition.lattice import ThoughtLattice
 from ..branches.cognition.mobius import ClaimStatus, MobiusCircuit, threat_circuit
 from ..branches.expression.avatar import AvatarController
 from ..branches.expression.voice import Voice
@@ -73,6 +74,10 @@ class VeraLoop:
         self.working = WorkingMemory()
         self.reinforcement = Reinforcement()
         self.life = LifeGrid()
+        # The residual-activation field: what was attended, and what is still
+        # pulling. Cheap enough to tick every time, synchronous so a tick stays
+        # replayable (see branches/cognition/lattice.py).
+        self.lattice = ThoughtLattice()
         self.percept_writes_per_tick = percept_writes_per_tick
 
         self.tick_count = 0
@@ -138,6 +143,16 @@ class VeraLoop:
         # The life grid absorbs what was attended to: a visible trace of load.
         self.life.absorb([p.label for p in focus])
         life = self.life.step()
+
+        # Residual attention: seed what was attended, diffuse once, and read what
+        # is still pulling. It does not decide anything this tick; it is the
+        # background channel the archived build kept on a thread, made ordered.
+        self.lattice.seed_many((p.label, p.salience) for p in focus)
+        self.lattice.tick()
+        residual_concept, residual_weight = self.lattice.dominant()
+        if residual_concept:
+            self.working.hold("residual_thought", residual_concept,
+                              weight=min(1.0, residual_weight / 10.0), tick=tick)
 
         query = (percepts.dominant.label if percepts.dominant else "") or "room"
         hits = self.memory.recall(query, limit=3)
@@ -222,7 +237,10 @@ class VeraLoop:
             result=result,
             appraisal=appraisal,
             memory_writes=writes,
-            mobius={**verdict.to_dict(), "life": life, "lesson": lesson},
+            mobius={**verdict.to_dict(), "life": life, "lesson": lesson,
+                    "lattice": {"dominant": residual_concept,
+                                "weight": residual_weight,
+                                "active": self.lattice.active(5)}},
             body=self.body,
             notes=notes + [f"skipped:{k}" for k in percepts.skipped],
             elapsed_ms=(time.perf_counter() - started) * 1000.0,
@@ -253,6 +271,9 @@ class VeraLoop:
             "working_memory": self.working.snapshot(),
             "life": {"generation": self.life.generation, "alive": len(self.life.cells),
                      "activity": round(self.life.activity, 3)},
+            "lattice": {"tick": self.lattice.tick_count,
+                        "dominant": self.lattice.dominant()[0],
+                        "active": self.lattice.active(5)},
             "memory_count": self.memory.count(),
             "reliability": dict(self.reinforcement.reliability),
             "verdict": self.last_verdict.to_dict() if self.last_verdict else None,

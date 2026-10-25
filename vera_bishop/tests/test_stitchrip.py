@@ -53,6 +53,13 @@ class TestStitchRipBinding(unittest.TestCase):
         self.assertIn("Vera Bishop", text)
         self.assertIn("tick", text)
 
+    def test_status_shows_what_she_is_thinking_about(self):
+        self.run_line("vera tick 2")
+        status, text = self.run_line("vera status")
+        self.assertEqual(status, 0)
+        self.assertIn("thinking", text)
+        self.assertNotIn("(quiet)", text)
+
     def test_tick_runs_the_loop(self):
         status, text = self.run_line("vera tick 2")
         self.assertEqual(status, 0)

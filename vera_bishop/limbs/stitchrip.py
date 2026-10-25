@@ -67,6 +67,7 @@ class VeraSession:
     def status(self) -> str:
         loop = self.loop
         body = loop.body
+        thinking, weight = loop.lattice.dominant()
         return "\n".join((
             f"{loop.identity.name} — {loop.identity.role}",
             f"  voice     {loop.identity.voice}, register "
@@ -74,6 +75,7 @@ class VeraSession:
             f"  tick      {loop.tick_count}",
             f"  body      x={body.x:5.2f} y={body.y:5.2f} pose={body.pose} energy={body.energy:4.2f}",
             f"  mood      {loop.personality.mood} (valence {loop.personality.valence:+.2f})",
+            f"  thinking  {thinking or '(quiet)'}" + (f" {weight:.2f}" if thinking else ""),
             f"  memory    {loop.memory.count()} records in {self.home}",
         ))
 
