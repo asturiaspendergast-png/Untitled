@@ -72,7 +72,8 @@ Two errors in the previous turn's summary are corrected here and in
   the same pass and not carried into the summary, so the running totals were stale.
   The finished page is 19 parts / 35,148 bytes / 372 blocks.
 - **File-vs-row gap.** The gap was written as five when 035 had six parts. With 19 parts the gap
-  is **18** (see the report's count table).
+  attributable to 035 is **18**; across the whole folder it is 21, because `037` now spans four part
+  files. See the report's count table for the current figures.
 
 ## An error made and corrected within this turn
 

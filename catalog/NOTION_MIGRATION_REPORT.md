@@ -21,17 +21,17 @@ recomputed here and in §11.3.
 | Rows re-downloaded and byte-verified | **21** | `verified = yes` |
 | Rows still `FAILED_*` | **0** | |
 | Remaining backlog | **159** | 196 − 37 |
-| Content files in `NOTION CONTENT` | **55** | folder listing, `trashed = false` |
-| Children incl. `_PIPELINE_PROBE.md` | **56** | folder listing |
+| Content files in `NOTION CONTENT` | **58** | 55 from the full folder listing + 3 `037` parts added after |
+| Children incl. `_PIPELINE_PROBE.md` | **59** | 58 + the probe |
 
 Manifest rows with a `drive_id`: 37. Manifest rows whose status starts `MIGRATED`: 37. **Those
 reconcile exactly.** Drive content files: 55 — which does not equal 37, and the difference is
 explained below rather than left to look like 18 unseen pages.
 
-**The file-to-row gap is 18, and it is entirely pages split across part files.** Page `035` is
-spread across 19 part files (1 row + 18 extra); `037` has 1 so far (0 extra). 55 = 37 + 18. Any
-reconciliation that compares raw file counts to row counts without subtracting the extra parts of
-split pages will report 18 phantom pages.
+**The file-to-row gap is 21, and it is entirely pages split across part files.** Page `035` is
+spread across 19 part files (1 row + 18 extra); `037` across 4 so far (1 row + 3 extra).
+58 = 37 + 21. Any reconciliation that compares raw file counts to row counts without subtracting the
+extra parts of split pages will report 21 phantom pages.
 
 Status distribution across the 196 rows: `DEFERRED` 158 · `MIGRATED` 18 · `MIGRATED_EMPTY` 17 ·
 `MIGRATED_EMPTY_WITH_PROPERTIES` 1 · `MIGRATED_PARTIAL_CHUNKED` 1 · `DEFERRED_EMPTY_BODY` 1.
@@ -317,7 +317,7 @@ The honest reason it stopped: the page is longer than this pass had headroom for
 
 The Historical Versions page `3ffb95cd-…-8149-a506-ca9b5cee9c57` was tagged `FAILED_OVERSIZE_TRUNCATED` after its single-call markdown export clipped mid-S3-URL. **That diagnosis was too pessimistic.** At `page_size: 10` the block walk returned **complete, untruncated JSON** on the first attempt, with a live cursor.
 
-It is now `MIGRATED_PARTIAL_CHUNKED` with `037_A1_vera-bishop-historical-versions_part01.md` (`1o0EUFr118dgYSRAaiyRyI7s5uN2-uadK`, 2,467 B, blocks 1–10) and `resume_cursor: 8450c154-375c-4bed-9adc-c0b90b1dae28`. The page's own integrity rules — that each archive bundle is a distinct historical version and must not be flattened — are preserved in part 1 verbatim.
+It is now `MIGRATED_PARTIAL_CHUNKED` with `037_A1_vera-bishop-historical-versions_part01.md` (`1o0EUFr118dgYSRAaiyRyI7s5uN2-uadK`, 2,467 B, blocks 1–10) and `resume_cursor: 8450c154-375c-4bed-9adc-c0b90b1dae28` *(state as of this pass — since advanced to four parts, see §11.6)*. The page's own integrity rules — that each archive bundle is a distinct historical version and must not be flattened — are preserved in part 1 verbatim.
 
 There are now **zero rows carrying a `FAILED_*` tag**. The forward rule this pass establishes: an export that clips is a signal to change the read size, not a verdict that the page is unreadable.
 
@@ -390,11 +390,11 @@ appear exactly once across the corpus, with 48 `###` subheadings and no near-emp
 | Rows re-download byte-verified | **21** | `verified = yes` |
 | Rows still `FAILED_*` | **0** | |
 | Remaining backlog | **159** | 196 − 37 |
-| Content files in `NOTION CONTENT` | **55** | folder listing, `trashed = false` |
-| Children incl. `_PIPELINE_PROBE.md` | **56** | folder listing |
+| Content files in `NOTION CONTENT` | **58** | 55 from the full folder listing + 3 `037` parts added after |
+| Children incl. `_PIPELINE_PROBE.md` | **59** | 58 + the probe |
 
-**Gap of 18, fully attributed.** 55 files hold 37 rows because `035` occupies 19 files (18 extra)
-and `037` occupies 1 (0 extra): 55 = 37 + 18. The gap is a property of split pages, not of unrecorded
+**Gap of 21, fully attributed.** 58 files hold 37 rows because `035` occupies 19 files (18 extra)
+and `037` occupies 4 (3 extra): 58 = 37 + 21. The gap is a property of split pages, not of unrecorded
 pages.
 
 ### 11.4 Corrections to what was previously reported
@@ -418,9 +418,11 @@ failed check 4 of §11.2, which is why that check exists.
 
 ### 11.6 Still not done
 
-- **`037` — Vera Bishop, Historical Versions & Archive Source Exports** remains
-  `MIGRATED_PARTIAL_CHUNKED`: 1 part (blocks 1–10), `resume_cursor: 8450c154-375c-4bed-9adc-c0b90b1dae28`.
-  It reads cleanly at `page_size: 10`; it simply has not been walked to the end.
+- **`037` — Vera Bishop, Historical Versions & Archive Source Exports** was advanced in this pass from
+  1 part to **4 parts (blocks 1–40, 7,752 B)** and remains `MIGRATED_PARTIAL_CHUNKED` with
+  `resume_cursor: 8ac64768-b1c4-477b-ae23-61439e6535ea`. It reads cleanly at `page_size: 10`; it has
+  not yet been walked to the end. Its attachment blocks carry hourly-expiring signed URLs, recorded
+  by filename + block id rather than pasted in (a stored signature would be dead within the hour).
 - The terminal block of `035` is a **child page with an empty title**
   (`3d3b95cd-bef8-80f0-95af-dd3e7343d49d`). Its content is outside this page's block walk and was not
   followed; `part19` says so in place.
