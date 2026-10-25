@@ -26,6 +26,7 @@ from typing import Any
 
 from ..branches.memory.codex_bridge import CodexBridge
 from ..sandbox.world import default_world
+from ..trunk.bridge import Bridge
 from ..trunk.loop import VeraLoop
 
 #: Her codex doubles as her internal storage on the virtual phone. Same path the
@@ -42,6 +43,8 @@ vera hold <concept> [w]  keep a concept in mind (default weight 5); shows the ti
 vera recall <query>      search her codex; prints ids and snippets
 vera why                 why she did the last thing, and the Möbius verdict
 vera note <text>         write a note to her codex, verbatim
+vera audit [n]           the last n crossings and their trace ids
+vera trace <id>          one crossing, in full (works after a restart)
 vera help                this list"""
 
 
@@ -51,6 +54,25 @@ class VeraSession:
     def __init__(self, home: str | Path | None = None) -> None:
         self.home = Path(home).expanduser() if home else DEFAULT_HOME
         self._loop: VeraLoop | None = None
+        # Every verb the shell can run crosses here, so the crossing is a
+        # record rather than a convention. The tick source is lazy: reading it
+        # must never be the reason she boots.
+        self.bridge = Bridge(
+            self.home / "bridge",
+            tick_source=lambda: self._loop.tick_count if self._loop else 0,
+        )
+        for verb, handler, summary in (
+            ("status", lambda: self.status(), "her state in one screen"),
+            ("tick", lambda count=1: self.tick(int(count)), "run n ticks and report the last"),
+            ("look", lambda: self.look(), "what she perceives right now"),
+            ("mood", lambda: self.mood(), "OCEAN, Plutchik, relationship"),
+            ("hold", lambda concept, weight=5.0: self.hold(concept, float(weight)),
+             "seed a concept in the lattice"),
+            ("recall", lambda query: self.recall(query), "search her codex"),
+            ("why", lambda: self.why(), "why she did the last thing"),
+            ("note", lambda text: self.note(text), "write a note to the codex"),
+        ):
+            self.bridge.register(verb, handler, summary=summary)
 
     # ------------------------------------------------------------------ setup
     @property
@@ -170,6 +192,25 @@ class VeraSession:
         from ..root.brogue import VERSION
         return VERSION
 
+    # ------------------------------------------------------------- the trace
+    def audit(self, count: int = 10) -> str:
+        records = self.bridge.audit(count)
+        if not records:
+            return "no crossings yet; every vera verb writes one."
+        lines = [f"{len(records)} trace(s), newest first ({self.bridge.log_path}):"]
+        for record in records:
+            lines.append(
+                f"  {record['trace_id']}  tick {record['tick']:<4} {record['status']:<7} "
+                f"{record['verb']:<7} {record['elapsed_ms']:>7.2f}ms  {record['result'][:44]}"
+            )
+        return "\n".join(lines)
+
+    def trace(self, trace_id: str) -> str:
+        record = self.bridge.trace(trace_id)
+        if record is None:
+            return f"no trace {trace_id!r} in this session or on disk."
+        return "\n".join(f"  {key:<10} {value!r}" for key, value in record.items())
+
 
 # ---------------------------------------------------------------- shell builtin
 def attach(shell: Any, home: str | Path | None = None) -> VeraSession:
@@ -194,6 +235,22 @@ def _home_for(shell: Any) -> Path:
     return DEFAULT_HOME
 
 
+def _through(shell: Any, session: VeraSession, verb: str, **kwargs: Any) -> int:
+    """Run one verb through the bridge and show which trace it produced.
+
+    The trace line is printed on every path, including failure, because the
+    point of the contract is that the shell and the core agree on what
+    happened — not that the happy path looks tidy.
+    """
+    result = session.bridge.call(verb, **kwargs)
+    shell.write(result.text)
+    shell.write(f"  trace   {result.trace.trace_id} {result.trace.status} "
+                f"{result.trace.elapsed_ms:.2f}ms")
+    if result.trace.status == "refused":
+        return 2
+    return 0 if result.ok else 1
+
+
 def cmd_vera(shell: Any, args: list[str], stdin: str | None) -> int:
     session = getattr(shell, "vera", None) or attach(shell, _home_for(shell))
     if not args:
@@ -204,8 +261,7 @@ def cmd_vera(shell: Any, args: list[str], stdin: str | None) -> int:
         shell.write(USAGE)
         return 0
     if sub == "status":
-        shell.write(session.status())
-        return 0
+        return _through(shell, session, "status")
     if sub == "tick":
         count = 1
         if rest:
@@ -214,14 +270,11 @@ def cmd_vera(shell: Any, args: list[str], stdin: str | None) -> int:
             except ValueError:
                 shell.fail(f"vera: tick wants a number, not {rest[0]!r}")
                 return 2
-        shell.write(session.tick(count))
-        return 0
+        return _through(shell, session, "tick", count=count)
     if sub == "look":
-        shell.write(session.look())
-        return 0
+        return _through(shell, session, "look")
     if sub == "mood":
-        shell.write(session.mood())
-        return 0
+        return _through(shell, session, "mood")
     if sub == "hold":
         if not rest:
             shell.fail("vera: hold wants a concept to keep in mind")
@@ -233,24 +286,36 @@ def cmd_vera(shell: Any, args: list[str], stdin: str | None) -> int:
             except ValueError:
                 shell.fail(f"vera: hold wants a number, not {rest[1]!r}")
                 return 2
-        shell.write(session.hold(rest[0], weight))
-        return 0
+        return _through(shell, session, "hold", concept=rest[0], weight=weight)
     if sub == "recall":
         query = " ".join(rest).strip()
         if not query:
             shell.fail("vera: recall wants words to search for")
             return 2
-        shell.write(session.recall(query))
-        return 0
+        return _through(shell, session, "recall", query=query)
     if sub == "why":
-        shell.write(session.why())
-        return 0
+        return _through(shell, session, "why")
     if sub == "note":
         text = " ".join(rest).strip() or (stdin or "").strip()
         if not text:
             shell.fail("vera: note wants something to write down")
             return 2
-        shell.write(session.note(text))
+        return _through(shell, session, "note", text=text)
+    if sub == "audit":
+        count = 10
+        if rest:
+            try:
+                count = int(rest[0])
+            except ValueError:
+                shell.fail(f"vera: audit wants a number, not {rest[0]!r}")
+                return 2
+        shell.write(session.audit(count))
+        return 0
+    if sub == "trace":
+        if not rest:
+            shell.fail("vera: trace wants a trace id, e.g. vera trace t0001")
+            return 2
+        shell.write(session.trace(rest[0]))
         return 0
 
     shell.fail(f"vera: unknown subcommand {sub!r}")
@@ -268,8 +333,8 @@ def register() -> bool:
         return True
     command_module.command(
         "vera",
-        summary="talk to Vera Bishop: status, tick, look, mood, recall, why, note",
-        usage="vera [status|tick N|look|mood|recall Q|why|note TEXT|help]",
+        summary="talk to Vera Bishop: status, tick, look, mood, recall, why, note, audit",
+        usage="vera [status|tick N|look|mood|recall Q|why|note TEXT|audit N|trace ID|help]",
         group="vera",
         detail=USAGE,
     )(cmd_vera)

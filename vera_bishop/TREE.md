@@ -16,7 +16,8 @@ vera_bishop/
 ├── trunk/                    the spine
 │   ├── bus.py                synchronous, replayable events
 │   ├── kernel.py             lifecycle: ordered start, reverse stop, rollback
-│   └── loop.py               THE TICK
+│   ├── loop.py               THE TICK
+│   └── bridge.py             Bridge Trace v0: one verb, one auditable crossing
 │
 ├── branches/                 seven subsystems
 │   ├── perception/           organ.py + sight/hearing/touch/scent/taste + big_five.py

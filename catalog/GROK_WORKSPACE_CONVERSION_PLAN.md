@@ -78,6 +78,37 @@ For each archive:
 
 Without that rule the repo ends up with two half-correct implementations, which is worse than one complete one.
 
+### 5.1 The ten languages, and what each is allowed to do
+
+**Decided 2026-10-25: five core, five support.** A language earns its place by
+owning a boundary, never by being popular. Ten languages is ten *boundaries*,
+not ten Veras — Python remains the reference for every behaviour, and no other
+language may grow a second copy of a decision.
+
+Core five:
+
+| Language | Owns | Rule |
+|---|---|---|
+| **Python 3** | every behaviour, the reference implementation | the only place a cognitive rule is written |
+| **Rust** | the hot loops — lattice diffusion, field step, gate evaluation | adopted per-call only after a measurement shows Python is the bottleneck; PyO3, optional wheel, pure-Python fallback stays |
+| **TypeScript** | the shell/UI boundary and the Godot-facing bridge client | no cognition; rendering and transport |
+| **C** | native embedding and the Godot GDExtension | a binding, not a brain |
+| **SQL** | the codex query surface — read models, audits | read side only; the codex engine remains the write path |
+
+Support five, each fixing a place the core is weakest:
+
+| Language | Owns | Rule |
+|---|---|---|
+| **GDScript** | the Godot scene and avatar glue | already present in `limbs/godot_project`; never holds state Vera must remember |
+| **GLSL** | rendering the cellular field, if it is drawn | display only; the authoritative field is Python |
+| **Bash** | build and verification glue | no behaviour, no state |
+| **Kotlin** | the Android/Termux host shell | capability probe and lifecycle only |
+| **C++** | only what an upstream dependency forces (Godot internals) | never a second implementation of a Vera subsystem |
+
+The rule for admitting an eleventh language is the same one that admitted these
+ten: name the boundary it owns, name the test that fails without it, and show
+that the reference implementation cannot serve that boundary.
+
 ---
 
 ## 6. Step 4 — verification gate

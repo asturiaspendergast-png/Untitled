@@ -122,6 +122,37 @@ class TestStitchRipBinding(unittest.TestCase):
         self.assertEqual(status, 0)
         self.assertIn("Vera Bishop", text)
 
+    def test_a_verb_crosses_the_shell_and_can_be_audited_from_it(self):
+        """M15's exit test: Shell -> Python -> Shell, with the same trace at both ends."""
+        status, text = self.run_line("vera status")
+        self.assertEqual(status, 0)
+        self.assertIn("trace", text)
+        ids = [w for w in text.split() if w.startswith("t") and w[1:].isdigit()]
+        self.assertTrue(ids, f"no trace id in the shell's answer: {text!r}")
+        trace_id = ids[0]
+
+        # The session was installed on <tmp>/codex, so the bridge log lives
+        # directly under it — one home, not a home inside a home.
+        log = Path(self.tmp.name) / "codex" / "bridge" / "trace.jsonl"
+        self.assertTrue(log.exists(), "the crossing left no durable record")
+        self.assertIn(trace_id, log.read_text())
+
+        status, audit = self.run_line("vera audit 5")
+        self.assertEqual(status, 0)
+        self.assertIn(trace_id, audit)
+        self.assertIn("status", audit)
+
+        status, detail = self.run_line(f"vera trace {trace_id}")
+        self.assertEqual(status, 0)
+        self.assertIn("contract", detail)
+        self.assertIn("bridge-trace/v0", detail)
+
+    def test_tick_records_where_it_left_her(self):
+        self.run_line("vera tick 3")
+        status, audit = self.run_line("vera audit 1")
+        self.assertEqual(status, 0)
+        self.assertIn("tick 3", audit)
+
     def test_no_network_and_no_subprocess_in_the_limb(self):
         source = Path(stitchrip.__file__).read_text(encoding="utf-8")
         for forbidden in ("import socket", "import requests", "import urllib",

@@ -37,7 +37,7 @@ verifies that every named part exists and imports.
 |---|---|---|
 | **root** | identity, register, laws, manifest | the only place allowed to say who she is, how she sounds, or what she refuses |
 | **bark** | contracts, ports, errors | the boundary every branch must speak through |
-| **trunk** | bus, kernel, loop | lifecycle and the one ordered tick |
+| **trunk** | bus, kernel, loop, bridge | lifecycle, the one ordered tick, and the audited crossing to the shell |
 | **branches** | perception, cognition, memory, affect, learning, expression, action | seven subsystems, each with one job |
 | **limbs** | Godot bridge, terminal, StitchRIP builtin, Android probe | adapters to bodies and hosts |
 | **leaves** | runnable entry points | the things you actually type |

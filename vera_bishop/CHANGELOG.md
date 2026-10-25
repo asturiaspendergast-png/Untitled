@@ -3,6 +3,85 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.4 — 2026-10-25 · the bridge is a record now, and the missing modules are out
+
+Two items the roadmap had carried as "never done": Bridge Trace Contract v0, and
+any knowledge of what the recovered archives actually contain.
+
+**Recovered — modules 99–109**
+
+* Eleven modules (`core/cognition/milestone.py`, `core/learning/{coordinator,
+  experience,consolidation,reinforcement,adaptation,association}.py`,
+  `core/memory/{checkpoints,contradictions,entity_identity}.py`, plus an
+  integration test) existed **only** as fenced text inside `VERA.zip` and
+  `VPmodules.zip`, in files named `New Text Document (n).txt`.
+* `vera_bishop/tools/text_modules.py` recovers them into
+  `archive_extract/vera_core_v1/` with `PROVENANCE.json`: 14,860 lines, 10 of 11
+  parsing clean. Selection prefers a copy that compiles, then the longest, then
+  archive order, so the output does not depend on the filesystem.
+* **Module 102 is truncated in all ten copies** — one `"""` is missing, so it is
+  recorded as `truncated: true` rather than repaired by guessing.
+* Quarantine is deliberate: nothing under `archive_extract/` is imported by
+  `vera_bishop`. The code was written against a tree that no longer exists.
+
+**Implemented — Bridge Trace Contract v0 (`trunk/bridge.py`)**
+
+* One verb, one trace. `Bridge.call()` records the verb, clipped args, status,
+  resulting tick, clipped result and elapsed time; refusals and handler
+  exceptions are recorded with equal weight, because an audit of successes only
+  is a press release.
+* Traces append to `<home>/bridge/trace.jsonl`, bounded at 2,000 and trimmed to
+  the newest half. No thread writes it, no timer flushes it, no network is
+  involved.
+* `trace_id` is a counter (`t0001`), not a uuid, so two runs of the same session
+  produce the same ids; a restart continues from the highest id **on disk**, so
+  trimming can never cause an id to be reused.
+* The shell reads the record back: `vera audit [n]` and `vera trace <id>`. Every
+  `vera` verb now prints the id of its own crossing.
+* `audit()` reads the log rather than the in-memory list. The first version read
+  memory only, so a second session on the same home printed "no crossings yet"
+  while `trace` found the record on disk — the transcript below caught it, and
+  `test_audit_survives_a_restart` now holds it.
+* Layering holds: the trunk knows nothing about StitchRIP. The limb registers
+  handlers; the trunk supplies the contract.
+
+**Proof**
+
+* `test_a_verb_round_trips_and_leaves_exactly_one_trace` — one call, one record,
+  and the disk record matches the returned trace.
+* `test_a_refused_verb_is_recorded_too`, `test_a_failing_handler_is_recorded_with_its_cause`.
+* `test_the_log_is_trimmed_and_ids_never_repeat` — 9 calls under a cap of 4,
+  reopen, next id is `t0010`.
+* `test_audit_survives_a_restart` — a fresh session audits the previous session's
+  crossings.
+* `test_a_restart_continues_the_counter_and_keeps_the_old_trace`.
+* `test_a_verb_crosses_the_shell_and_can_be_audited_from_it` — M15's exit test:
+  Shell → Python → Shell, same `trace_id` at both ends, `bridge-trace/v0`.
+* `test_prefers_a_copy_that_parses_over_a_longer_broken_one`,
+  `test_a_module_with_no_parsing_copy_is_reported_truncated`,
+  `test_an_unfenced_paste_is_still_recovered`,
+  `test_check_mode_agrees_with_a_fresh_write`.
+
+**Supersedes**
+
+* `MASTER_ROADMAP.md` M15 and G8's "Bridge Trace Contract v0 — specified only,
+  never implemented": implemented here, one side of the crossing at least. The
+  Godot side still speaks its own frames, so this is v0 of the contract, not of
+  every transport.
+* The standing impression that the archive holds "over 70 scattered scripts":
+  `scripts/vera_archive_inventory.py --check` reports 8,013 python entries,
+  **317 distinct files**, 25.3× duplication, 11 distinct trees, 3 corrupt copies
+  of `reviewed.zip`, and **zero** model files.
+
+**Verified:** 142 tests, OK (123 before: +11 bridge, +6 extraction, +2 shell
+round-trip). StitchReaperOS 391, unchanged. `qaz_academy validate` 0 errors /
+0 warnings. Manifest 35 nodes, none broken.
+
+**Limits.** Module 102 is unrecoverable from this archive. The recovered modules
+are not integrated and will not be until a boundary needs them. `vera audit`
+itself is not traced — reading the log should not write to it.
+
+
 ## 5.2.3 — 2026-10-25 · the lattice steers attention
 
 5.2.2 built the field; nothing read it. This is the read.

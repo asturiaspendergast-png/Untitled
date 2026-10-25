@@ -29,6 +29,7 @@ TREE: tuple[Node, ...] = (
     Node("trunk", "trunk.bus", "synchronous, replayable event bus"),
     Node("trunk", "trunk.kernel", "lifecycle: ordered start, reverse stop, rollback"),
     Node("trunk", "trunk.loop", "the perception-action tick"),
+    Node("trunk", "trunk.bridge", "bridge trace contract v0: one verb, one auditable crossing"),
     Node("branch:perception", "branches.perception.organ", "the four-phase sense pipeline"),
     Node("branch:perception", "branches.perception.sight", "modality: sight"),
     Node("branch:perception", "branches.perception.hearing", "modality: hearing"),
