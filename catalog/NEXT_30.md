@@ -15,8 +15,8 @@ transfer runs on block children at `page_size` 5–20 with `next_cursor`.
 
 | # | Item | Status |
 |---|---|---|
-| 1 | Transfer **Tommy — Core Identity & Knowledge Mission** (`3d3b95cd-…-8071-8f6f-c8db334b1661`) chunk by chunk | **PARTIAL — parts 1–2 written (blocks 1–40), resume at cursor `32161d13-cfbb-4412-830a-779d0a0fc3be`** |
-| 2 | Transfer **Vera Bishop — Historical Versions & Archive Source** (`3ffb95cd-…-8149-a506-ca9b5cee9c57`) | OPEN |
+| 1 | Transfer **Tommy — Core Identity & Knowledge Mission** (`3d3b95cd-…-8071-8f6f-c8db334b1661`) chunk by chunk | **PARTIAL — parts 1–6 written (blocks 1–120, 12,749 B), resume at cursor `eac9ebe2-1abd-48b1-b395-4060c7522923`** |
+| 2 | Transfer **Vera Bishop — Historical Versions & Archive Source** (`3ffb95cd-…-8149-a506-ca9b5cee9c57`) | **PARTIAL — part 1 (blocks 1–10) written; walks fine at `page_size: 10`; resume cursor `8450c154-375c-4bed-9adc-c0b90b1dae28`** |
 | 3 | Transfer **Vera Complete Documentation archive** and **Build 211 Implementation Record** | OPEN |
 | 4 | Define the part-file convention `NNN_A1_<slug>_partNN.md` and the `PARTIAL` manifest status with a resumable `next_cursor` column | **DONE** — convention in use; manifest has `parts` + `resume_cursor` columns |
 
@@ -26,7 +26,7 @@ transfer runs on block children at `page_size` 5–20 with `next_cursor`.
 |---|---|---|
 | 5 | Classify `3d4b95cd-…-8115-b5b7-f3bfe5944e6e` (**Scheduling & Workload Model**) — currently `FAILED_FETCH_404` | **DONE** — the 404 was transient; re-fetched clean and migrated as `036` (4,811 B, verified) |
 | 6 | Write `81d921ce-…` (**Vera Bishop**, A2, empty body) as an honest stub | OPEN |
-| 7 | Resolve the `OVERSIZE_DEFERRED` row so no row sits in a non-actionable status | OPEN |
+| 7 | Resolve any row sitting in a non-actionable status | **NO `FAILED_*` ROWS REMAIN** — `FAILED_FETCH_404` and `FAILED_OVERSIZE_TRUNCATED` are both closed |
 
 ## C. Remaining Notion corpus (162 rows)
 

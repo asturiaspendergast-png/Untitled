@@ -157,7 +157,7 @@ seq,account,page_id,title,parent,status,drive_file,drive_id,block_count,chars,ve
 156,A1,3cab95cd-bef8-81fe-b51f-cf0abf73af6b,Vera Bishop — Source Recovery & Roadmap Ledger,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,MIGRATED,002_A1_vera-bishop-source-recovery-roadmap-ledger.md,1I5AQ5y9BHon9y1y7vhX1UcBnMlTZpiaF,unknown,11396,yes,,
 157,A1,3ffb95cd-bef8-81a7-8887-ec5c690fd33a,Build 211 — Runtime Lifecycle Kernel — Implementation Record,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,DEFERRED,,,,,,,
 158,A1,3ffb95cd-bef8-819c-99eb-d16c644666f1,Vera Bishop — Complete Documentation & Source Code Archive,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,DEFERRED,,,,,,,
-159,A1,3ffb95cd-bef8-8149-a506-ca9b5cee9c57,Vera Bishop — Historical Versions & Archive Source Exports,3ffb95cd-bef8-819c-99eb-d16c644666f1,FAILED_OVERSIZE_TRUNCATED,,,,,,,
+159,A1,3ffb95cd-bef8-8149-a506-ca9b5cee9c57,Vera Bishop — Historical Versions & Archive Source Exports,3ffb95cd-bef8-819c-99eb-d16c644666f1,MIGRATED_PARTIAL_CHUNKED,037_A1_vera-bishop-historical-versions_part01.md,1o0EUFr118dgYSRAaiyRyI7s5uN2-uadK,"10 walked, more remain (has_more true)",,no (partial page),1 (blocks 1-10 of unfinished page),8450c154-375c-4bed-9adc-c0b90b1dae28
 160,A1,3ffb95cd-bef8-8131-ad77-e8d8aa546d9b,"Vera Bishop — Continuity Kernel, Cognitive Cycles & Mana/Spell Architecture v0.2",3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,DEFERRED,,,,,,,
 161,A1,401b95cd-bef8-81cd-99f4-e838d56c7eff,QAZ CI-06 Networking & Distributed Systems Candidate Pack v2.7.2,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED,,,,,,,
 162,A1,401b95cd-bef8-81f9-a4b4-cd0909565c25,QAZ Domain I — First Six Branches Status & Next Gates v2.7.2,3f6b95cd-bef8-8186-af7f-efd9e4dd30ec,DEFERRED,,,,,,,
@@ -179,7 +179,7 @@ seq,account,page_id,title,parent,status,drive_file,drive_id,block_count,chars,ve
 178,A1,3c9b95cd-bef8-81b9-bdb5-ed7d9fd5d3ad,Section 05 — Structural Notation [RECONSTRUCTION],workspace,DEFERRED,,,,,,,
 179,A1,3c9b95cd-bef8-81d5-b988-f9071f25004d,Section 25 — Algebraic Topology & Homotopy Theory,workspace,DEFERRED,,,,,,,
 180,A1,3c9b95cd-bef8-81ed-8995-c922567cae3d,"Section 04 — Relations, Equality & Inequality [RECONSTRUCTION]",workspace,DEFERRED,,,,,,,
-181,A1,3d3b95cd-bef8-8071-8f6f-c8db334b1661,Tommy — Core Identity & Knowledge Mission,workspace,MIGRATED_PARTIAL_CHUNKED,035_A1_tommy-core-identity-knowledge-mission_part01.md,1Vxj1uIaIkECMmJr3ijZXeb6BaGIr_m55,"60+ walked, more remain",1845,partial (part 1 of N only),2 of N (blocks 1-40); part02 id 1YmkmZEmpyx3o5r0fNgVCWxYou-SmkfdJ,32161d13-cfbb-4412-830a-779d0a0fc3be
+181,A1,3d3b95cd-bef8-8071-8f6f-c8db334b1661,Tommy — Core Identity & Knowledge Mission,workspace,MIGRATED_PARTIAL_CHUNKED,035_A1_tommy-core-identity-knowledge-mission_part01.md,1Vxj1uIaIkECMmJr3ijZXeb6BaGIr_m55,"120 walked, more remain (has_more true)",1845,no (partial page),6 (blocks 1-120 of unfinished page),eac9ebe2-1abd-48b1-b395-4060c7522923
 182,A1,3d3b95cd-bef8-80f5-896a-de6c5fb40748,Tommy — Core Identity & Knowledge Mission (1),workspace,DEFERRED,,,,,,,
 183,A1,3d5b95cd-bef8-8109-9169-c24102fbc3ce,QAZ Assessment Catalog Pilot v1,workspace,MIGRATED,017_A1_qaz-assessment-catalog-pilot-v1.md,1jVtnGqJR_cGWN_Z58cqYXz6HtlfloAut,unknown,2876,yes,,
 184,A1,3d5b95cd-bef8-81af-a955-f78e4b1375e3,QAZ Roadmap to Method to Assessment Integration v1 (workspace copy),workspace,DEFERRED,,,,,,,

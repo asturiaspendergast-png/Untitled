@@ -266,3 +266,57 @@ So that row was a transient failure, not a permissions wall. It is the one `FAIL
 `catalog/NEXT_30.md` records the sequenced backlog that this work implies, with the four governing rules restated at the bottom. Three items are closed in this pass (the part-file convention, the 404 classification, and the first real chunked transfer), one is explicitly partial, and the other 26 remain open with their reasons stated.
 
 **What is not done and is not claimed:** the Tommy charter is not fully transferred; only 2 of its unknown-total parts exist. No other oversize page has been started. The `char_count` field is still `null` in the front-matter of the newest files and measured only in the manifest.
+
+---
+
+## 10. Pass 4 — chunked transfer extended, both oversize rows now carry content (2026-10-25)
+
+### 10.1 Row 035 — six parts, still NOT finished
+
+Resumed at the stored cursor and continued in 20-block chunks. Four more parts were written:
+
+| Part | Blocks | Drive ID | Bytes |
+|---|---|---|---|
+| `part01` | 1–20 | `1Vxj1uIaIkECMmJr3ijZXeb6BaGIr_m55` | 1,858 |
+| `part02` | 21–40 | `1YmkmZEmpyx3o5r0fNgVCWxYou-SmkfdJ` | 2,522 |
+| `part03` | 41–60 | `1Swcc5LtMc9noxELbTEVwhwK_19OMYxBT` | 2,678 |
+| `part04` | 61–80 | `1Dq6WUjykxwEnfFcCj2hme9zXdHDH5Uh5` | 1,895 |
+| `part05` | 81–100 | `1svHd3nSRdOfAK6GaHoowcteeQkyONIf0` | 2,057 |
+| `part06` | 101–120 | `1Keok9fD_0d6eh09xFVDAjAQmnqeYc0z-` | 1,739 |
+| **total** | **120 blocks** | | **12,749** |
+
+Every chunk returned `has_more: true` and **none was truncated** at `page_size: 20`. No chunk had to be re-requested.
+
+**The page is not finished, and the row is not `MIGRATED`.** At block 120 the walk was still inside §6 (Standard Work Cycle), in "Phase B — Inspect", with §7 and later sections unread. Status stays `MIGRATED_PARTIAL_CHUNKED`; `parts` reads `6 (blocks 1-120 of unfinished page)`; `resume_cursor` is `eac9ebe2-1abd-48b1-b395-4060c7522923`. A later pass resumes at block 121 for the cost of one call — blocks 1–120 never need re-reading.
+
+The honest reason it stopped: the page is longer than this pass had headroom for. That is a scheduling limit, not a tooling or permission limit, and it is recorded as a cursor rather than as a completed migration.
+
+### 10.2 `FAILED_OVERSIZE_TRUNCATED` is gone — and the failure was misdiagnosed
+
+The Historical Versions page `3ffb95cd-…-8149-a506-ca9b5cee9c57` was tagged `FAILED_OVERSIZE_TRUNCATED` after its single-call markdown export clipped mid-S3-URL. **That diagnosis was too pessimistic.** At `page_size: 10` the block walk returned **complete, untruncated JSON** on the first attempt, with a live cursor.
+
+It is now `MIGRATED_PARTIAL_CHUNKED` with `037_A1_vera-bishop-historical-versions_part01.md` (`1o0EUFr118dgYSRAaiyRyI7s5uN2-uadK`, 2,467 B, blocks 1–10) and `resume_cursor: 8450c154-375c-4bed-9adc-c0b90b1dae28`. The page's own integrity rules — that each archive bundle is a distinct historical version and must not be flattened — are preserved in part 1 verbatim.
+
+There are now **zero rows carrying a `FAILED_*` tag**. The forward rule this pass establishes: an export that clips is a signal to change the read size, not a verdict that the page is unreadable.
+
+### 10.3 Counts, recomputed from the manifest and the folder listing
+
+| Quantity | Value | Source |
+|---|---|---|
+| Manifest rows | 196 | CSV row count |
+| Migrated rows | **37** | status starts `MIGRATED` |
+| — complete | 35 | |
+| — partial (chunked, resumable) | 2 | `035`, `037` |
+| Rows re-download byte-verified | 20 | `verified = yes` |
+| Rows still `FAILED_*` | **0** | |
+| Remaining backlog | **159** | 196 − 37 |
+| Content files in `NOTION CONTENT` | **42** | folder listing |
+| Children incl. `_PIPELINE_PROBE.md` | **43** | folder listing |
+
+**The file-count gap is now five, not one.** 42 files hold 37 rows because page `035` is spread across six part files: 42 = 37 + 5. Any future reconciliation must subtract the extra parts of split pages before comparing files to rows, or the count will look like five phantom pages.
+
+### 10.4 What was actually verified, and what was not
+
+- **All six `035` parts and `037` part 1 exist and are non-empty**, confirmed by reading the folder listing back from Drive with per-file byte sizes (the table in §10.1). Byte total 12,749 for `035`.
+- **Content was re-downloaded and compared** for `036` (4,811 B) and `035` part 1 (1,858 B) in the previous pass. **Parts 03–06 and `037` part 1 were confirmed by Drive metadata (name + non-zero size), not by re-downloading their bytes.** That is a weaker check and is stated as such rather than folded into a "verified" total.
+- `char_count` remains `null` in the front-matter of every part file; the measured char counts live in the manifest.
