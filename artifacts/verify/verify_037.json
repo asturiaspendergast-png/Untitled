@@ -1,0 +1,96 @@
+{
+  "parts": [
+    {
+      "part": 1,
+      "bytes": 2467,
+      "drive_size": 2467,
+      "size_ok": true,
+      "utf8": true,
+      "sha256": "b662d74de01a0b97e35bb031ca9c0bfae2d48d36bc47f4b23db815c25de52110",
+      "start": 1,
+      "end": 10,
+      "next_cursor": "8450c154-375c-4bed-9adc-c0b90b1dae28",
+      "final": false,
+      "chars": 2463,
+      "path": "/workspace/chats/8c34f76425c3fa75a3290502/artifacts/verify/downloaded/037_part01.md"
+    },
+    {
+      "part": 2,
+      "bytes": 1852,
+      "drive_size": 1852,
+      "size_ok": true,
+      "utf8": true,
+      "sha256": "19c2e41b2ae2fdd4dd9c4ee3bc5aa3e89e279936412bcf18c7aa563c6f6524d6",
+      "start": 11,
+      "end": 20,
+      "next_cursor": "d155024f-2f06-4c9c-99c3-0ddb8fd4ee06",
+      "final": false,
+      "chars": 1832,
+      "path": "/workspace/chats/8c34f76425c3fa75a3290502/artifacts/verify/downloaded/037_part02.md"
+    },
+    {
+      "part": 3,
+      "bytes": 1795,
+      "drive_size": 1795,
+      "size_ok": true,
+      "utf8": true,
+      "sha256": "400a2178e4ee8a1f6948ff9b30b2359ecf944c316a7c3d76d43183fadbe4ec5d",
+      "start": 21,
+      "end": 30,
+      "next_cursor": "099c8f41-b9bd-42dd-8bde-e53c9f2fcd88",
+      "final": false,
+      "chars": 1777,
+      "path": "/workspace/chats/8c34f76425c3fa75a3290502/artifacts/verify/downloaded/037_part03.md"
+    },
+    {
+      "part": 4,
+      "bytes": 1638,
+      "drive_size": 1638,
+      "size_ok": true,
+      "utf8": true,
+      "sha256": "436471d5383dd12f93029712d828b06fbb2c7b33283b2fa93450e883a641e935",
+      "start": 31,
+      "end": 40,
+      "next_cursor": "8ac64768-b1c4-477b-ae23-61439e6535ea",
+      "final": false,
+      "chars": 1620,
+      "path": "/workspace/chats/8c34f76425c3fa75a3290502/artifacts/verify/downloaded/037_part04.md"
+    },
+    {
+      "part": 5,
+      "bytes": 1666,
+      "drive_size": 1666,
+      "size_ok": true,
+      "utf8": true,
+      "sha256": "d391c07dc0c54c2fb10a1175d7602e780b9b6768f9412ab81ca8e34ef91eea10",
+      "start": 41,
+      "end": 50,
+      "next_cursor": "90619fd0-9c46-4461-a559-625d76b6024c",
+      "final": false,
+      "chars": 1660,
+      "path": "/workspace/chats/8c34f76425c3fa75a3290502/artifacts/verify/downloaded/037_part05.md"
+    },
+    {
+      "part": 6,
+      "bytes": 1709,
+      "drive_size": 1709,
+      "size_ok": true,
+      "utf8": true,
+      "sha256": "07f00ab54ccd46015b9a22e72c774819dc9dc0d5c21970300acfbfafa888d611",
+      "start": 51,
+      "end": 58,
+      "next_cursor": "null",
+      "final": true,
+      "chars": 1703,
+      "path": "/workspace/chats/8c34f76425c3fa75a3290502/artifacts/verify/downloaded/037_part06.md"
+    }
+  ],
+  "total_bytes": 11127,
+  "total_chars": 11055,
+  "blocks": 58,
+  "covered": [
+    1,
+    58
+  ],
+  "failures": []
+}

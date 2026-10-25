@@ -14,17 +14,17 @@ Reconciliation and failure log: **[NOTION_MIGRATION_REPORT.md](NOTION_MIGRATION_
 | | Count |
 |---|---|
 | Distinct pages catalogued | 196 (186 A1 + 10 A2) |
-| Migrated to `NOTION CONTENT` | **37** (36 complete + 1 partial) |
-| — of those, re-download byte-verified | 21 |
+| Migrated to `NOTION CONTENT` | **37** (37 complete, none partial) |
+| — of those, re-download byte-verified | 22 |
 | — of those, carrying authored prose (rest are empty-bodied DB rows) | not re-audited this pass — see report §0 |
 | Remaining backlog | **159** |
 | Rows in a failed state | **0** |
 
 Turn 3 (2026-10-25) added eight **substantive** pages — Sections 27–34 of the mathematics notation corpus, `027`–`034`. They are the first migrated pages that are real content rather than stubs: each has a mission statement, numbered notation entries, a symbol-collision table and a 17–29 entry master index. All eight re-downloaded byte-exact (see report §8.3).
 
-Drive child count is **59 = 58 files + `_PIPELINE_PROBE.md`**. Manifest rows with a `drive_id`: **37**. They differ by **21** because `035` (the Tommy charter) is split across **19** part files (1 row + 18 extra) and `037` across 4 so far (1 row + 3 extra): 58 = 37 + 21. Subtract the extra parts of split pages before comparing files to rows, or the count will read as 18 phantom pages. Re-derive both numbers after any transfer; do not carry them forward by hand.
+Drive child count is **61 = 60 files + `_PIPELINE_PROBE.md`**. Manifest rows with a `drive_id`: **37**. They differ by **23** because `035` (the Tommy charter) is split across **19** part files (1 row + 18 extra) and `037` (Historical Versions) across **6** (1 row + 5 extra): 60 = 37 + 23. Subtract the extra parts of split pages before comparing files to rows, or the count will read as 23 phantom pages. Re-derive both numbers after any transfer; do not carry them forward by hand.
 
-**Pass 3 (2026-10-25):** the chunked transfer ran for real. Tommy charter parts 1–2 (`035`, blocks 1–40 of an unfinished page) are written with a stored `resume_cursor`; `036` Scheduling & Workload Model was recovered from a transient 404 and verified. **Pass 4:** `035` extended to six parts covering blocks 1–120. Historical Versions was reclassified out of `FAILED_OVERSIZE_TRUNCATED` — the page walks fine at `page_size: 10` — and now has part 1 written. **Pass 5:** `035` walked to exhaustion and **finished** — 19 parts, blocks 1–372, 35,148 bytes, `status=MIGRATED`, `resume_cursor` cleared; all 19 parts re-downloaded and size-matched (report §11, [NOTION_035_VERIFICATION.md](NOTION_035_VERIFICATION.md)). **Zero rows carry a `FAILED_*` tag.** Report §0 and §11 carry the current counts.
+**Pass 3 (2026-10-25):** the chunked transfer ran for real. Tommy charter parts 1–2 (`035`, blocks 1–40 of an unfinished page) are written with a stored `resume_cursor`; `036` Scheduling & Workload Model was recovered from a transient 404 and verified. **Pass 4:** `035` extended to six parts covering blocks 1–120. Historical Versions was reclassified out of `FAILED_OVERSIZE_TRUNCATED` — the page walks fine at `page_size: 10` — and now has part 1 written. **Pass 5:** `035` walked to exhaustion and **finished** — 19 parts, blocks 1–372, 35,148 bytes, `status=MIGRATED`, `resume_cursor` cleared; all 19 parts re-downloaded and size-matched (report §11, [NOTION_035_VERIFICATION.md](NOTION_035_VERIFICATION.md)). **Pass 6:** `037` Historical Versions walked to exhaustion and **finished** — 6 parts, blocks 1–58, 11,127 bytes, `MIGRATED`, cursor cleared, all six parts re-downloaded and size-matched; its twelve attachment URLs are stored as filename + block id, never as expiring signatures (report §12, [NOTION_037_VERIFICATION.md](NOTION_037_VERIFICATION.md)). **No page is mid-transfer. Zero rows carry a `FAILED_*` tag.** Report §0 and §12 carry the current counts.
 
 **The 196 is a floor, not a total.** Paginated search returned 221 slots containing only 196 distinct IDs: one entire 25-slot window repeated verbatim, and a cursor did not resume where the previous pass ended. The sort key (`last_edited_time`) has large blocks of byte-identical timestamps, so cursor pagination is unstable and may skip as well as repeat. Do not quote a Notion page total until the databases are enumerated directly.
 

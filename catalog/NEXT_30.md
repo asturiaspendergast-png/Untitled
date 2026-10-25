@@ -21,13 +21,13 @@ Grouped by what unblocks the most downstream work, not by size.
 
 ## A. Oversize Notion transfer (the chunked path)
 
-The path is proven; the transfers are not. `NOTION_GET_PAGE_MARKDOWN` has no line range, so
-transfer runs on block children at `page_size` 5–20 with `next_cursor`.
+The path is proven **and both known oversize pages are transferred**. `NOTION_GET_PAGE_MARKDOWN` has
+no line range, so transfer runs on block children at `page_size` 5–20 with `next_cursor`.
 
 | # | Item | Status |
 |---|---|---|
 | 1 | Transfer **Tommy — Core Identity & Knowledge Mission** (`3d3b95cd-…-8071-8f6f-c8db334b1661`) chunk by chunk | **DONE** — walked to exhaustion: 19 parts, blocks 1–372, **35,148 B**, `status=MIGRATED`, cursor cleared; all 19 parts re-downloaded and size-matched (report §11) |
-| 2 | Transfer **Vera Bishop — Historical Versions & Archive Source** (`3ffb95cd-…-8149-a506-ca9b5cee9c57`) | **PARTIAL — parts 1–4 written (blocks 1–40, 7,752 B); walks fine at `page_size: 10`; resume cursor `8ac64768-b1c4-477b-ae23-61439e6535ea`** |
+| 2 | Transfer **Vera Bishop — Historical Versions & Archive Source** (`3ffb95cd-…-8149-a506-ca9b5cee9c57`) | **DONE** — walked to exhaustion: 6 parts, blocks 1–58, **11,127 B**, `status=MIGRATED`, cursor cleared; all 6 parts re-downloaded and size-matched (report §12) |
 | 3 | Transfer **Vera Complete Documentation archive** and **Build 211 Implementation Record** | OPEN |
 | 4 | Define the part-file convention `NNN_A1_<slug>_partNN.md` and the `PARTIAL` manifest status with a resumable `next_cursor` column | **DONE** — convention in use; manifest has `parts` + `resume_cursor` columns |
 
