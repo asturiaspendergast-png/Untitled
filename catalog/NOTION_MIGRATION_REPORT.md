@@ -87,6 +87,14 @@ All exported with `NOTION_GET_PAGE_MARKDOWN`; every one reported `truncated:fals
 
 Each file carries YAML front-matter: `notion_page_id`, `notion_account`, `title`, `parent_chain`, `last_edited`, `source_url`, `render_method`, `truncated`, `unknown_block_ids`, `block_count`, `child_page_ids`, `char_count`, and `empty: true` where applicable. Files `006`–`013`, `019`–`026` and `016` state in-line that the body is empty **and** that the row's data sits in database properties — nothing was invented to fill them.
 
+**On `block_count` — read this before trusting the column.** The column is exact only where the page is empty (`0`, confirmed by the empty body): those are `006`–`013`, `015`, `016`, `019`–`026`. It is **not** exact anywhere else. `NOTION_FETCH_BLOCK_CONTENTS` truncates its response inside this integration, so the block objects cannot be counted reliably; what the calls did prove is the shape:
+
+- `014` (Thomas Compendium) returned 100 blocks with `has_more: true` — recorded as `>=100`, and a further reason that page is treated as multi-chunk material.
+- `017` and `018` each returned `has_more: false` within one 100-block page, so they are `<=100` but the exact number was not captured — recorded as `unknown`.
+- `001`–`005` were fetched last turn and never block-walked — `unknown`.
+
+`char_count` / `chars` is the measure of record for content size. Treating `block_count` as proof of completeness would be exactly the kind of claim this migration is trying not to make.
+
 ### 2.1 Verification — 6/6 byte-exact
 
 Folder listed with `GOOGLEDRIVE_FIND_FILE`; six files re-downloaded via `GOOGLEDRIVE_DOWNLOAD_FILE`, fetched from the returned staging URL, and compared:

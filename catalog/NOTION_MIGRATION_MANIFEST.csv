@@ -81,7 +81,7 @@ seq,account,page_id,title,parent,status,drive_file,drive_id,block_count,chars,ve
 80,A1,3d5b95cd-bef8-81df-b8e9-eed7e859b6d0,QAZ Event-Sourced Learner State Engine v1 — Specification,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED,,,,,
 81,A1,3d5b95cd-bef8-8166-b4e0-f91d365759e1,QAZ State Projection Test Suite v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED,,,,,
 82,A1,3d4b95cd-bef8-8131-b026-c8daa07682d1,Method & Evidence Record Specification v1,block:3d5b95cd-bef8-80db-b0a9-f18d36c15c3b,DEFERRED,,,,,
-83,A1,3d5b95cd-bef8-813d-9a75-ea02587ef037,QAZ Reference State Projection Implementation v1,3d3b95cd-bef8-814d-9870-d20f46459299,MIGRATED,003_A1_qaz-reference-state-projection-implementation-v1.md,1n6eFrL_ZjrOv5CiDofAqGXxpusS3y6Uu,,2467,yes
+83,A1,3d5b95cd-bef8-813d-9a75-ea02587ef037,QAZ Reference State Projection Implementation v1,3d3b95cd-bef8-814d-9870-d20f46459299,MIGRATED,003_A1_qaz-reference-state-projection-implementation-v1.md,1n6eFrL_ZjrOv5CiDofAqGXxpusS3y6Uu,unknown,2467,yes
 84,A1,3d5b95cd-bef8-819e-ad2b-c8b7426ce909,"QAZ Reference State Projection Implementation v1 (second page, same title)",3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED,,,,,
 85,A1,3d5b95cd-bef8-8170-b31b-d1dee6793ad9,QAZ Cross-Database Linkage & Telemetry Specification v1,3d3b95cd-bef8-814d-9870-d20f46459299,DEFERRED,,,,,
 86,A1,3d5b95cd-bef8-8116-b1e4-f06356cb0197,SYN-L001-005,db:8e05e4a6-458d-4926-b28f-45ab196e733d,MIGRATED_EMPTY,023_A1_syn-l001-005.md,1Srl3giMN1GloWE99PTNYr0Zk9QF5vm9M,0,0,not_rechecked
@@ -154,7 +154,7 @@ seq,account,page_id,title,parent,status,drive_file,drive_id,block_count,chars,ve
 153,A1,3f7b95cd-bef8-8178-b211-cf12385746bf,Section 16 — Differential Equations & Dynamical Systems [v2.0],3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED,,,,,
 154,A1,3ffb95cd-bef8-8130-a839-fcdf50ccc04b,Publication & Integrity Audit — Sections 01-16 — 2026-10-20,3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED,,,,,
 155,A1,3ffb95cd-bef8-810b-bf29-fd5d71319a1e,211 — Runtime Lifecycle Kernel,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,MIGRATED_EMPTY_WITH_PROPERTIES,015_A1_211-runtime-lifecycle-kernel.md,123alKF9BTPJ3EZ1wYfkgD6hp7NawVatk,0,0,yes
-156,A1,3cab95cd-bef8-81fe-b51f-cf0abf73af6b,Vera Bishop — Source Recovery & Roadmap Ledger,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,MIGRATED,002_A1_vera-bishop-source-recovery-roadmap-ledger.md,1I5AQ5y9BHon9y1y7vhX1UcBnMlTZpiaF,,11396,yes
+156,A1,3cab95cd-bef8-81fe-b51f-cf0abf73af6b,Vera Bishop — Source Recovery & Roadmap Ledger,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,MIGRATED,002_A1_vera-bishop-source-recovery-roadmap-ledger.md,1I5AQ5y9BHon9y1y7vhX1UcBnMlTZpiaF,unknown,11396,yes
 157,A1,3ffb95cd-bef8-81a7-8887-ec5c690fd33a,Build 211 — Runtime Lifecycle Kernel — Implementation Record,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,DEFERRED,,,,,
 158,A1,3ffb95cd-bef8-819c-99eb-d16c644666f1,Vera Bishop — Complete Documentation & Source Code Archive,3cab95cd-bef8-81c0-a0c2-cdffee27c0c1,DEFERRED,,,,,
 159,A1,3ffb95cd-bef8-8149-a506-ca9b5cee9c57,Vera Bishop — Historical Versions & Archive Source Exports,3ffb95cd-bef8-819c-99eb-d16c644666f1,FAILED_OVERSIZE_TRUNCATED,,,,,
@@ -175,16 +175,16 @@ seq,account,page_id,title,parent,status,drive_file,drive_id,block_count,chars,ve
 174,A1,3c9b95cd-bef8-8194-8df2-ff5ed8cc0636,Section 03 — Operations & Arithmetic [RECONSTRUCTION],workspace,DEFERRED,,,,,
 175,A1,3c9b95cd-bef8-81a1-bde5-cb86c7ea0b74,Section 02 — Numbers [RECONSTRUCTION],workspace,DEFERRED,,,,,
 176,A1,3c9b95cd-bef8-81a7-a79f-ee7688e62bdc,Section 06 — Variables & Mathematical Alphabets [RECONSTRUCTION],workspace,DEFERRED,,,,,
-177,A1,3c9b95cd-bef8-81ad-80da-e774cdf3a094,THE THOMAS COMPENDIUM — Global Bibliography & Field Manual,workspace,MIGRATED,014_A1_the-thomas-compendium.md,1IExbOYdTDfI26_BfNGIUNsq5_qW6XDk3,0,6031,yes
+177,A1,3c9b95cd-bef8-81ad-80da-e774cdf3a094,THE THOMAS COMPENDIUM — Global Bibliography & Field Manual,workspace,MIGRATED,014_A1_the-thomas-compendium.md,1IExbOYdTDfI26_BfNGIUNsq5_qW6XDk3,>=100,6031,yes
 178,A1,3c9b95cd-bef8-81b9-bdb5-ed7d9fd5d3ad,Section 05 — Structural Notation [RECONSTRUCTION],workspace,DEFERRED,,,,,
 179,A1,3c9b95cd-bef8-81d5-b988-f9071f25004d,Section 25 — Algebraic Topology & Homotopy Theory,workspace,DEFERRED,,,,,
 180,A1,3c9b95cd-bef8-81ed-8995-c922567cae3d,"Section 04 — Relations, Equality & Inequality [RECONSTRUCTION]",workspace,DEFERRED,,,,,
 181,A1,3d3b95cd-bef8-8071-8f6f-c8db334b1661,Tommy — Core Identity & Knowledge Mission,workspace,OVERSIZE_DEFERRED,,,,,
 182,A1,3d3b95cd-bef8-80f5-896a-de6c5fb40748,Tommy — Core Identity & Knowledge Mission (1),workspace,DEFERRED,,,,,
-183,A1,3d5b95cd-bef8-8109-9169-c24102fbc3ce,QAZ Assessment Catalog Pilot v1,workspace,MIGRATED,017_A1_qaz-assessment-catalog-pilot-v1.md,1jVtnGqJR_cGWN_Z58cqYXz6HtlfloAut,0,2876,yes
+183,A1,3d5b95cd-bef8-8109-9169-c24102fbc3ce,QAZ Assessment Catalog Pilot v1,workspace,MIGRATED,017_A1_qaz-assessment-catalog-pilot-v1.md,1jVtnGqJR_cGWN_Z58cqYXz6HtlfloAut,unknown,2876,yes
 184,A1,3d5b95cd-bef8-81af-a955-f78e4b1375e3,QAZ Roadmap to Method to Assessment Integration v1 (workspace copy),workspace,DEFERRED,,,,,
-185,A1,3d5b95cd-bef8-81ce-b1d1-d807153a034a,QAZ Method Catalog Pilot v1,workspace,MIGRATED,018_A1_qaz-method-catalog-pilot-v1.md,10NMGAJt0CSXUWOPjnugbMlyEPcOk2bjm,0,3527,yes
-186,A1,3d3b95cd-bef8-814d-9870-d20f46459299,Bishop: Project QAZ,workspace,MIGRATED,001_A1_bishop-project-qaz.md,1LZlJNusHW8fTe6rIE-wD7w1JAZH0s42j,,18895,yes
+185,A1,3d5b95cd-bef8-81ce-b1d1-d807153a034a,QAZ Method Catalog Pilot v1,workspace,MIGRATED,018_A1_qaz-method-catalog-pilot-v1.md,10NMGAJt0CSXUWOPjnugbMlyEPcOk2bjm,unknown,3527,yes
+186,A1,3d3b95cd-bef8-814d-9870-d20f46459299,Bishop: Project QAZ,workspace,MIGRATED,001_A1_bishop-project-qaz.md,1LZlJNusHW8fTe6rIE-wD7w1JAZH0s42j,unknown,18895,yes
 187,A2,3e8921ce-b069-8012-8fad-c94ca24b6fc4,Click the blue button to add a task,db:3e8921ce-b069-8080-957b-e979e0073761,DEFERRED,,,,,
 188,A2,3e8921ce-b069-806d-9bca-d15de3ac18fc,Click the due date below to change it,db:3e8921ce-b069-8080-957b-e979e0073761,DEFERRED,,,,,
 189,A2,3e8921ce-b069-8071-b79e-c72c3880f1a5,Check the box to mark items as done,db:3e8921ce-b069-8080-957b-e979e0073761,DEFERRED,,,,,
@@ -193,5 +193,5 @@ seq,account,page_id,title,parent,status,drive_file,drive_id,block_count,chars,ve
 192,A2,3e8921ce-b069-808b-8c57-e4e8cf27d517,See finished items in the Done view,db:3e8921ce-b069-8080-957b-e979e0073761,DEFERRED,,,,,
 193,A2,81d921ce-b069-83ce-9f6e-013bc646f095,Vera Bishop,db:d3d921ce-b069-82df-b0d8-014512d331ec,DEFERRED_EMPTY_BODY,,,,,
 194,A2,3e8921ce-b069-80a0-91c9-f2785c3900ad,HACKERS DELIGHT — The Ultimate Hacker's Single Source Compendium — Thomas R Gilbert II — StitchReaper,db:3e8921ce-b069-8036-9104-d693bc374c18,MIGRATED_EMPTY,016_A2_hackers-delight-compendium-row.md,1vH93P9Ecw_hLkDx8MBqiWmISfuzwPfgl,0,0,not_rechecked
-195,A2,3e8921ce-b069-809f-a18a-c40a31a6308f,To Do List,workspace,MIGRATED,004_A2_to-do-list.md,1bssuQCJMS8D5-Mxz2U1YieKVRsytWEyh,,889,yes
-196,A2,3e8921ce-b069-80e4-8113-f66a154f7a7e,Welcome to Notion!,workspace,MIGRATED,005_A2_welcome-to-notion.md,1pL12w1QV8Rs7QQ2Dtr7MhrAfzaWua1SJ,,1413,yes
+195,A2,3e8921ce-b069-809f-a18a-c40a31a6308f,To Do List,workspace,MIGRATED,004_A2_to-do-list.md,1bssuQCJMS8D5-Mxz2U1YieKVRsytWEyh,unknown,889,yes
+196,A2,3e8921ce-b069-80e4-8113-f66a154f7a7e,Welcome to Notion!,workspace,MIGRATED,005_A2_welcome-to-notion.md,1pL12w1QV8Rs7QQ2Dtr7MhrAfzaWua1SJ,unknown,1413,yes
