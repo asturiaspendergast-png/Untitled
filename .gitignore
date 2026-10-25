@@ -7,3 +7,6 @@ htmlcov/
 .archive-staging/
 .DS_Store
 node_modules/
+
+# downloaded Drive content (manuscript metadata, not for publication)
+drive_dl/

@@ -1,0 +1,182 @@
+{
+  "generated": "2026-10-25",
+  "account": "asturiaspendergast@gmail.com",
+  "areas": [
+    {
+      "slug": "00_drive_root",
+      "title": "Drive root",
+      "drive_id": "0ADKv04mh3N7eUk9PVA",
+      "status": "ENUMERATED",
+      "entries": 6,
+      "kind": "mixed",
+      "children": [
+        { "name": "STITCHREAPER OS HIERARCHY", "id": "1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-", "kind": "folder", "status": "MAPPED" },
+        { "name": "Kat", "id": "1tCdeufqnaypt3DIbn4n747VRlsazAKPN", "kind": "folder", "status": "MAPPED" },
+        { "name": "Base", "id": "1JLL0P60JK1GZX9PpcMeK6xB6t2dFuqoV", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "BOOK_NOVEL", "id": "1fiWbhcOgyqeGcUYut1zN7mYjYi0qM8jw", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "NOTION CONTENT", "id": "1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt", "kind": "folder", "status": "CREATED_2026-10-25" },
+        { "name": "Constitutional Brief- The State of Tennessee v", "id": "1V8ANaPPbOpFBdh19A_GEPVEqBOhnzMTe2-loqheMtEI", "kind": "gdoc", "status": "ENUMERATED" }
+      ],
+      "notes": "Personal/legal document is out of scope and untouched. NOTION CONTENT is the only folder added to root this pass.",
+      "next": "Decide R-02 (Base) and R-07 (novel consolidation) before any further moving."
+    },
+    {
+      "slug": "01_book_novel",
+      "title": "BOOK_NOVEL — manuscript spine",
+      "drive_id": "1fiWbhcOgyqeGcUYut1zN7mYjYi0qM8jw",
+      "status": "ENUMERATED",
+      "entries": 5,
+      "kind": "folder",
+      "children": [
+        { "name": "00_INDEX_AND_LOGS", "id": "1quKrp6uUjg973lYWA0SlJPKclYHrj85K", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "01_SOURCE_VERSIONS", "id": "1nkRfDSl34w5Msh72UKpBDxOVg_4UYRNK", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "02_CHAPTERS", "id": "177QcnNKd7GFpIFYOsvm3ZA9Um2-6eO2s", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "03_RECONSTRUCTION", "id": "1hdXLf5nh_wL4BZyGpWqKN8Pu6-WTUHxb", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "04_REVIEW_REQUIRED", "id": "1BgvfoqPkimKjk7pWsR0pvLOtJh9WELN2", "kind": "folder", "status": "ENUMERATED" }
+      ],
+      "notes": "Discoveries_Log.md (8,208 B) holds ten dated entries; the log is the collection's memory and must stay with the manuscripts.",
+      "next": "Move the 25-title collection and three origin buckets under this spine once R-07 is decided."
+    },
+    {
+      "slug": "02_novel_collection",
+      "title": "Novel collection (25 titles)",
+      "drive_id": "1FaRtASEMjOtQgAe8c9IkSbGI-0mcw_D8",
+      "status": "ENUMERATED",
+      "entries": 25,
+      "kind": "folder",
+      "children": [
+        { "name": "Janus the jinx", "id": "1o4Xk65OMWL1gT4Oed8XFvNUZ_Hj_koYi", "kind": "title", "status": "UNSCREENED" },
+        { "name": "Loki the bounty's gate", "id": "1tDQT6CZ-h6kh1yhZPU9wWdHS5Gawz9q9", "kind": "title", "status": "UNSCREENED" },
+        { "name": "Enola Newton And The Celestial Seven", "id": "11XT771mlwXQhDs8ktRu9uIHdYHQ6co1m", "kind": "title", "status": "UNSCREENED" },
+        { "name": "The Desire of A Destiny's Promise", "id": "19MTLoQIprq3V5OAjh6fLBMucIdUR9f--", "kind": "title", "status": "UNSCREENED" },
+        { "name": "The Jaded Empress", "id": "1C1WOk6AyiUAs9Pmcdi-5qd_h7K4TaG7k", "kind": "title", "status": "UNSCREENED" },
+        { "name": "Harlequin vs Pan The Fairy Wars", "id": "1j-3hf4t9O4NClP1HXuKQK6HQGwLqW7oX", "kind": "title", "status": "UNSCREENED" }
+      ],
+      "notes": "Full 25-row table is in BOOKS_AND_NOVELS_RATING_INDEX.md §3. Each title shares one shape: 00_Master_Plan_Roadmap.md (190-540 B stub), 01_Characters.md, NN_Chapter_*.md. The roadmap stubs are placeholders, not plans.",
+      "next": "Run scripts/screen_manuscript.py per title; replace the roadmap stubs with real plans."
+    },
+    {
+      "slug": "03_saga_origin_layers",
+      "title": "Saga and origin layers",
+      "drive_id": null,
+      "status": "ENUMERATED",
+      "entries": 10,
+      "kind": "spread",
+      "children": [
+        { "name": "00_Pre-Catalog_Origin_Materials (Dracula)", "id": "12EsiN5eoNf4MjVnDh06Jtj8y2rwYgz0X", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "00_Pre-Catalog_Origin_Materials (Lume)", "id": "19UuKjRPfM7r0IFaadgzAXOl_vmEtCc45", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "Source_Materials_RRK_branch", "id": "14ASC55tJCQEe3aLVodnTrY3trA8EIXEM", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "00_Lume_I_TheFailedBattle_WizardsLament", "id": "16-eRnYIXZvfZWiEujEUjN2y2aDlUQxcg", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "Juniper's Breeze", "id": "1MwzGHLJJgdsQtBdumE5-pTs2zJGmN_Eu", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "Session / amendment records", "id": "1K-_tLfVjhMybR_pVZm_FBc1_a9dxo484", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "06_reference_legacy", "id": "1gNNJH8e6C5wXdd1riPX--3ywNSQeD7TC", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "06_Elaborated_Novelization", "id": "18JOwN-Ekkj0Vk9KoHJOKJAp95DWtzY5i", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "Symphony of Time (unrelated)", "id": "1iuoP3MsNWOJJq_zjQY9FHIKgdl5Q4Qtp", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "Twilight The King Of Knight (proto-vault)", "id": "1-2ZrLt7f3laU47ENxgBhmOqZXVguA4LF", "kind": "folder", "status": "MAPPED" }
+      ],
+      "notes": "Twilight The King Of Knight is the highest-risk asset in the Drive: an un-migrated 2023 vault holding all six Lume books plus 15 standalone stories, whose own parent (1QRagwNQIgTUvNyrBAuvFrhXA3hJCo1lb) has never been identified.",
+      "next": "Identify the parent of the proto-vault; complete the migration it never received."
+    },
+    {
+      "slug": "04_chatgpt_html",
+      "title": "ChatGPT HTML exports",
+      "drive_id": "1vEKXq4qlkFiV8aJUINKp9SSQDeNdKY2_",
+      "status": "ENUMERATED",
+      "entries": 3,
+      "kind": "spread",
+      "children": [
+        { "name": "Found some book novels", "id": "1vEKXq4qlkFiV8aJUINKp9SSQDeNdKY2_", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "Possible books a thesis materials", "id": "1fRa1OePG5RTE_SWq2d8Dny1LspYRcSO1", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "unnamed third copy", "id": "1OL9_k8_nybqQMumwWCXdAvlCDb2m2O_e", "kind": "folder", "status": "ENUMERATED" }
+      ],
+      "notes": "The same export set exists three times, confirmed by byte-identical sizes. Four distinct content kinds share the .html extension: chat exports, a web-tutorial scaffold, project front-ends, product artifacts.",
+      "next": "Classify by kind (not by title); keep one copy of each and mark the other two as duplicates."
+    },
+    {
+      "slug": "05_qaz_academy",
+      "title": "QAZ Academy",
+      "drive_id": "1sb-sxxkvBUU0qUIdAdfbOprzNxYKGLLs",
+      "status": "ENUMERATED",
+      "entries": 6,
+      "kind": "folder",
+      "children": [
+        { "name": "01_CURRICULUM", "id": "1jfeAWDrhUtChrTDMV_VrW8MFM8jWRkWb", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "02_ASSESSMENTS", "id": "1eEvlTATGVfZt_uWDT-sHp34j5BfTrf0C", "kind": "folder", "status": "EMPTY_INTENTIONAL" },
+        { "name": "03_MATHEMATICS_ENGINE", "id": "1tOI1MrQn7yuZ9Hp6cJ5Lr7Dhs0eeoZol", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "04_LANGUAGES", "id": "1-p-IZojOtZF384-UqGenLCG-IQKDf4w5", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "05_PROGRAMMING", "id": "1M-dqh7Nnljpuu6qGAf-26qa3ZFVeozGM", "kind": "folder", "status": "EMPTY_INTENTIONAL" },
+        { "name": "06_REVIEW_REQUIRED", "id": "15SaaKU2jdAyLtPp4TKgifzOtiwKKf5Nh", "kind": "folder", "status": "ENUMERATED" }
+      ],
+      "notes": "02_ASSESSMENTS and 05_PROGRAMMING are empty by design (no content exists; fabricating it would violate the charter). 03_MATHEMATICS_ENGINE contains an 11-byte broken v2_with_domain_descriptions.html kept deliberately rather than deleted.",
+      "next": "Upload the repo-built v1.8 dictionary and v3 generator; they exist locally but never reached Drive."
+    },
+    {
+      "slug": "06_stitchreaper_os",
+      "title": "StitchReaper OS hierarchy",
+      "drive_id": "1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-",
+      "status": "MAPPED",
+      "entries": 20,
+      "kind": "scaffold",
+      "children": [
+        { "name": "MASTER_INDEX.md (living)", "id": "1MV3We6Jnktsf_ah97JgmQF5b6YAyf_1i", "kind": "md", "status": "ENUMERATED" },
+        { "name": "00_CONTROL", "id": null, "kind": "layer", "status": "MAPPED" },
+        { "name": "10_LIVING_TREE", "id": "10cOlqCO15oLCfDVRf_cwap36kEm5qZnu", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "17_DOCUMENTATION", "id": "1wE38hfr0wGhuXFazWmDvOg2i1fDkubY_", "kind": "folder", "status": "MAPPED" },
+        { "name": "19_LEGACY_AND_ARCHIVE", "id": "1uAJlM4HYKaCx1tX21zLQA4lSKxfdGz8t", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "20_QAZ_ACADEMY", "id": "1sb-sxxkvBUU0qUIdAdfbOprzNxYKGLLs", "kind": "folder", "status": "ENUMERATED" }
+      ],
+      "notes": "Target architecture, not built software — stated in MASTER_INDEX.md and still true. 10_LIVING_TREE (00_root, 01_trunk, 02_bark, 03_branches b1_perception..b7_action, 04_limbs, 05_leaves, 06_sandbox, 07_tests, 08_vendor_veracodex) expresses the same Vera metaphor already implemented in vera_bishop/ on GitHub. The two have never been cross-linked.",
+      "next": "Link 10_LIVING_TREE to vera_bishop/; populate 17_DOCUMENTATION from the repo."
+    },
+    {
+      "slug": "07_legacy_archive",
+      "title": "Legacy, archives and quarantine",
+      "drive_id": "1JLL0P60JK1GZX9PpcMeK6xB6t2dFuqoV",
+      "status": "ENUMERATED",
+      "entries": 38,
+      "kind": "folder",
+      "children": [
+        { "name": "Base", "id": "1JLL0P60JK1GZX9PpcMeK6xB6t2dFuqoV", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "large_dumps", "id": "1OfSr5WbA6qjm-ntamn3hpdh7_24janjb", "kind": "folder", "status": "NOT_ENUMERATED" },
+        { "name": "QUARANTINE", "id": "1Z4UPjRjxMD4HXZLgjruwlkq5hC7m85DF", "kind": "folder", "status": "MAPPED" },
+        { "name": "duplicates_superseded", "id": "18UMj74BeJIjOh6M3em_WmMwOY6h3SXuP", "kind": "folder", "status": "NOT_ENUMERATED" },
+        { "name": "Art and apk", "id": "1lRoOIxLBWLZFCpKly0j6RuIXRuvOTwGX", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "rectified arcane rpg", "id": "1gPOG-imSttIG4Dxb6A8qp_Q4LBBRjASp", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "Grok workspaces sets reference", "id": "1uS87iqApLKa6RKk0QbShvnw1WdHMWb1r", "kind": "folder", "status": "MAPPED" },
+        { "name": "chatGPT_Thomas R Gilbert II (alchamystic)", "id": "1Ze_Qk1hUXooWH2WozUIseo1Hl2_IPBwf", "kind": "folder", "status": "MAPPED" }
+      ],
+      "notes": "large_dumps holds fixing.zip (39.4 MB) and a content-hash-named 8.3 MB zip, both unopened. Art and apk holds ~40 .glb hair meshes plus an 81.8 MB project zip whose current build has never been identified.",
+      "next": "Inventory large_dumps before anything is built on top of it; identify the current ArcaneWardrobeRPG zip."
+    },
+    {
+      "slug": "08_notion",
+      "title": "Notion workspaces",
+      "drive_id": "1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt",
+      "status": "MAPPED",
+      "entries": 2,
+      "kind": "external",
+      "children": [
+        { "name": "notion_unform-nobody (primary)", "id": "3d3b95cd-bef8-814d-9870-d20f46459299", "kind": "workspace", "status": "MAPPED" },
+        { "name": "notion_mighty-purga", "id": "3e8921ce-b069-80a0-91c9-f2785c3900ad", "kind": "workspace", "status": "ENUMERATED" }
+      ],
+      "notes": "Primary corpus: QAZ hub linking ~60 child pages + 6 databases + a 26-page mathematics series. Notion holds the entire learning-engine data model; Drive holds none of it. Write path into Drive verified 2026-10-25.",
+      "next": "Lift the specification layer (21 pages) then the state/event layer (11 pages), per NOTION_ARCHIVE_INDEX.md §6."
+    },
+    {
+      "slug": "09_books_ratings",
+      "title": "Books and novels — rating index",
+      "drive_id": null,
+      "status": "ENUMERATED",
+      "entries": 4,
+      "kind": "index",
+      "children": [
+        { "name": "heart of Dracula", "id": "12EsiN5eoNf4MjVnDh06Jtj8y2rwYgz0X", "kind": "title", "status": "RATED_R" },
+        { "name": "Lume I / Knight of the King of Twilight", "id": "16-eRnYIXZvfZWiEujEUjN2y2aDlUQxcg", "kind": "title", "status": "RATED_PG13" },
+        { "name": "Juniper's Breeze", "id": "1MwzGHLJJgdsQtBdumE5-pTs2zJGmN_Eu", "kind": "title", "status": "RATED_PG13" },
+        { "name": "Dracula origin materials", "id": "12EsiN5eoNf4MjVnDh06Jtj8y2rwYgz0X", "kind": "title", "status": "NOT_RATED" }
+      ],
+      "notes": "Two-axis model (S sexual explicitness, V violence) with coordinates instead of quotations. 3 titles rated from direct evidence, 25 UNSCREENED, 6 loose Docs untracked. False-flag rules in the index prevent container-level and title-level over-rating.",
+      "next": "Run the screener across the 25 collection titles; resolve REVIEW-0017 and REVIEW-0018."
+    }
+  ]
+}

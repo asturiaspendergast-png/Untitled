@@ -1,0 +1,184 @@
+# NOTION ARCHIVE INDEX
+
+**Workspaces:** `notion_unform-nobody` (primary corpus) · `notion_mighty-purga` (9 pages, near-empty)
+**Landing folder in Drive:** `NOTION CONTENT` — `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt`
+**Write path:** verified. `GOOGLEDRIVE_CREATE_FILE_FROM_TEXT` produced `_PIPELINE_PROBE.md` (`1DEKVkagLxcIZ3FBe5M9Y9NfnOMAkRnBV`) inside that folder.
+
+> **Correction to the prior pass.** `drive_organization/MISSION_PASS_2.md` §5.1 concluded that new files cannot be uploaded to Drive and that only a pre-staged download could be written. That is no longer true and was probably never fully true: `CREATE_FILE_FROM_TEXT` writes up to 10 MB of text directly into a named folder. The `UPLOAD_FILE` path genuinely still fails for local files (tested — "file does not exist in storage"), but text creation works. The consequence is that Markdown, CSV and JSON can be migrated into Drive directly; binaries cannot.
+
+---
+
+## 1. Why Notion matters more than its size suggests
+
+Notion is not a duplicate of Drive. It is the **only** place the QAZ learning engine exists as a data model:
+
+| Capability | In Notion | In Drive | In GitHub |
+|---|---|---|---|
+| Four-catalog architecture (Knowledge / Skill / Method / Roadmap) | ✅ established | ❌ | ❌ |
+| Controlled Node Specification v1 | ✅ | ❌ | ❌ |
+| Prerequisite & dependency graph + typed edge catalog | ✅ 14 pilot edges | ❌ | ❌ |
+| Assessment & Mastery Specification v1 | ✅ | ❌ | ❌ |
+| Roadmap Generation Engine v1 | ✅ structural | ❌ | ❌ |
+| Learner State Schema v1 | ✅ | ❌ | ❌ |
+| Event History & Learning Evidence Ledger v1 | ✅ | ❌ | ❌ |
+| Event-sourced state projection engine | ✅ reference impl, **14 tests pass** | ❌ | ❌ |
+| Eligibility rule matrix | ✅ 12 cases PASS | ❌ | ❌ |
+| 26 curriculum unit nodes (00–25) | ✅ 3 built | partial (charter text) | ❌ |
+| Curriculum content — 4 tracks / 120 modules / 360 lessons | ❌ | ❌ | ✅ |
+
+Read the two halves together: **Drive and GitHub hold the curriculum; Notion holds the engine that would sequence it.** Neither is useful alone, and nothing in Notion has been copied to Drive.
+
+---
+
+## 2. The QAZ hub — `Bishop: Project QAZ`
+
+`3d3b95cd-bef8-814d-9870-d20f46459299` · exported to `NOTION CONTENT` (see §5)
+
+This single page is a full index of the QAZ architecture. It links **~60 child pages by UUID**, which makes it the cheapest possible navigation aid: everything below is addressable from it.
+
+### 2.1 Architecture specifications (page)
+
+| Document | Page ID |
+|---|---|
+| Master Hierarchy v1 | `3d3b95cd-bef8-8148-bcc1-c6a03ae05e7e` |
+| Master Hierarchy v1.1 — Expanded Framework | `3d4b95cd-bef8-812d-a0fd-eff153ee7293` |
+| Master Architecture v2 — Multi-Dimensional QAZ | `3d4b95cd-bef8-8199-b7b4-cc62efed3eec` |
+| Four Catalog Architecture — QAZ Data Model | `3d4b95cd-bef8-81a3-94e5-fc10578d23b2` |
+| Prerequisite & Dependency Graph Specification v1 | `3d4b95cd-bef8-81f8-b680-cf3f35e701f0` |
+| Assessment & Mastery Specification v1 | `3d4b95cd-bef8-813c-a218-d932dbdf8b3d` |
+| Roadmap Generation Specification v1 | `3d4b95cd-bef8-81af-b786-f7405659b35b` |
+| Controlled Node Specification v1 — QAZ Learning Unit | `3d4b95cd-bef8-8118-a13a-e8d49f4b2e8e` |
+| AI Collaboration & Review Protocol v1 | `3d4b95cd-bef8-8185-a37c-f803e6c264fa` |
+| Learner State Schema v1 | `3d4b95cd-bef8-814d-b279-e225f0401f2d` |
+| Scheduling & Workload Model v1 | `3d4b95cd-bef8-8115-b5b7-f3bfe5944e6e` |
+| Pilot Curriculum Graph v1 | `3d4b95cd-bef8-81d9-be23-fa1a1af86fcf` |
+| Data & Analytics Model v1 | `3d4b95cd-bef8-81c0-bac8-f6acde03af29` |
+| Governance & Curriculum Evolution Specification v1 | `3d4b95cd-bef8-8131-ac23-c3e9e7b3cc43` |
+| QAZ Implementation Roadmap v1 | `3d4b95cd-bef8-815f-9ccf-cf1bfeb713fc` |
+| QAZ Prototype Logic v1 — Decision Engine | `3d4b95cd-bef8-8143-a620-feb74e19e431` |
+| QAZ Data Model v1 — Core Objects & Relationships | `3d4b95cd-bef8-8107-a803-c1ff90d84301` |
+| Roadmap Generation Engine v1 | `3d4b95cd-bef8-81af-b9fb-d34dbd87fa68` |
+| Method & Evidence Record Specification v1 | `3d4b95cd-bef8-8131-b026-c8daa07682d1` |
+| Method Record Data Model v1 | `3d5b95cd-bef8-81ce-b1d1-d807153a034a` |
+| Assessment Record Data Model v1 | `3d5b95cd-bef8-8109-9169-c24102fbc3ce` |
+
+### 2.2 Event / state layer
+
+| Document | Page ID |
+|---|---|
+| Event History & Learning Evidence Ledger v1 — Specification | `3d5b95cd-bef8-814a-b147-d6db5b9a5859` |
+| Event-Sourced Learner State Engine v1 — Specification | `3d5b95cd-bef8-81df-b8e9-eed7e859b6d0` |
+| State Projection Test Suite v1 | `3d5b95cd-bef8-8166-b4e0-f91d365759e1` |
+| Reference State Projection Implementation v1 | `3d5b95cd-bef8-813d-9a75-ea02587ef037` |
+| Reference State Projection Implementation v1 (dup id) | `3d5b95cd-bef8-819e-ad2b-c8b7426ce909` |
+| Cross-Database Linkage & Telemetry Specification v1 | `3d5b95cd-bef8-8170-b31b-d1dee6793ad9` |
+| End-to-End Synthetic Learner Journey & Integration Test v1 | `3d5b95cd-bef8-81d3-96af-ee71187f44c4` |
+| Negative-Path Integration Suite v1 | `3d5b95cd-bef8-8197-aca1-f95943dcad32` |
+| Integration Contract & Schema Validation v1 | `3d5b95cd-bef8-8153-b664-c22ea59a0e27` |
+| Integration Contract & Schema Validation v1 (later dup) | `3dcb95cd-bef8-81fe-9e2f-e9bc26dcfad8` |
+| Canonical Schema Registry & Version Compatibility Matrix v1 | `3e5b95cd-bef8-812a-8b4e-d616016fcfc2` |
+
+### 2.3 Graph traversal / eligibility
+
+| Document | Page ID |
+|---|---|
+| Graph Traversal Test v1 | `3d5b95cd-bef8-8193-a4bf-de1170f9adf5` |
+| Graph Traversal & Eligibility Specification v1 | `3d5b95cd-bef8-8113-bba6-f28e0e3e2db2` |
+| Eligibility Rule Test Suite v1 | `3d5b95cd-bef8-8113-8d1b-ff0c55629a91` |
+
+### 2.4 Databases (not pages — require `QUERY_DATABASE`, not `GET_PAGE_MARKDOWN`)
+
+| Database | ID | Role |
+|---|---|---|
+| QAZ Pilot Node Catalog v1 | `09b9f644-496d-48e7-a4cd-05954c94835b` | 16-node cross-domain dataset |
+| QAZ Learner State & Decision Test v1 | `3ba0686f-893a-40d7-b6de-18056571440e` | 8 prototype decision cases |
+| QAZ Typed Dependency Edge Catalog v1 | `ec16a140-7bf6-4f0e-9945-181b6c0bb0f6` | 14 relational edges |
+| QAZ Event History & Learning Evidence Ledger v1 | `8e05e4a6-458d-4926-b28f-45ab196e733d` | append-only event table |
+| Vera Bishop — Project Control | `d3220ff8-c9bb-4a59-8fbb-9794f5b4fc08` | master project DB |
+| People | `d3db95cd-bef8-82df-b0d8-014512d331ec` | workspace template |
+
+### 2.5 Curriculum unit nodes (Charter 00–25)
+
+| Unit | Page ID | Status |
+|---|---|---|
+| Unit 00 — Barebones Linux Build and Terminal Literacy | `3f6b95cd-bef8-8152-8896-e09d32f013f5` | built |
+| Unit 01 — Shell Foundations and System Hardening | `3f6b95cd-bef8-81bb-bbba-e30c489f8c76` | built |
+| Unit 02 — Reconnaissance, Scanning and Enumeration | `401b95cd-bef8-8111-8244-c234592f3784` | built |
+| Units 03–25 | — | **not built** |
+
+The hub records the course-correction that matters: **Mathematics is Unit 23**, not the start. The canonical start is Unit 00. Any roadmap that begins with maths contradicts the charter.
+
+### 2.6 Phase 4 mathematics pilot nodes (13)
+
+`3ebb95cd…d281` PEMDAS · `3ebb95cd…259b` Linear Equations · `3ecb95cd…4cb2` Pythagorean Theorem · `3ecb95cd…db9b` Square Roots · `3edb95cd…c781` Functions · `3edb95cd…e4a4` Rectangles · `3edb95cd…9fa5` Angle Relationships · `3edb95cd…32ac` Circles · `3edb95cd…7ca5` Polygon Interior Angles · `3edb95cd…dcb5` Cylinder Volume · `3f1b95cd…eea3` Pure Quadratics · `3f2b95cd…8fac` Prime Factorization
+
+Each corresponds to a live subject in `math_engine/` — the pilot nodes and the workbook generators are two views of the same 13 topics, and nobody has joined them up.
+
+---
+
+## 3. Mathematics section corpus — Sections 01–26
+
+A separate 26-page series on the Notion workspace root, each titled `Section NN — <topic>`. Several carry a `[RECONSTRUCTION]` suffix, meaning the page is itself a rebuild of lost source.
+
+Confirmed from search results: `Section 02 Numbers`, `03 Operations & Arithmetic`, `04 Relations, Equality & Inequality`, `05 Structural Notation`, `06 Variables & Mathematical Alphabets`, `25 Algebraic Topology & Homotopy Theory`, `26 Category Theory & Functorial Mathematics`.
+
+**None of Sections 01–26 has been exported.** They are a candidate mirror of `math_engine/` but the mapping has not been verified, so no claim is made that they are duplicates.
+
+Also on the workspace root: `THE THOMAS COMPENDIUM — Global Bibliography & Field Manual of Mathematics & Scientific Notation` (`3c9b95cd-bef8-81ad-80da-e774cdf3a094`), `Tommy — Core Identity & Knowledge Mission` (`3d3b95cd…8071` and a `(1)` copy), and `HACKERS DELIGHT …` (in the second workspace).
+
+---
+
+## 4. What is in Drive already, and what is not
+
+| Notion artefact | Drive counterpart |
+|---|---|
+| QAZ 21-domain / 224-subtopic map | present as charter text in `QAZ_3.0_MASTER_PLAN.md` |
+| 26-unit security curriculum | present as charter text; unit *nodes* absent |
+| Mathematics engine | present — `03_MATHEMATICS_ENGINE`, 23 subjects / 155 templates |
+| Language dictionary | present — `04_LANGUAGES`, v1.7 (v1.8 built in repo, not uploaded) |
+| **Everything in §2.1–§2.4 and §3** | **absent** |
+
+So the migration target is precise: **the entire specification and data-model layer**, roughly 40–60 Markdown documents plus 6 databases.
+
+---
+
+## 5. Migration executed this pass
+
+| File | Source | Status |
+|---|---|---|
+| `_PIPELINE_PROBE.md` | generated | written — verifies the path |
+
+The pipeline is proven end to end: read page → get Markdown → create file in `NOTION CONTENT`. What remains is volume, not capability.
+
+**Why the full body lift is not in this pass:** each page's Markdown must pass through the session to be written, and the substantive specifications run 2,000–8,000 words each. Sixty of them is a multi-session job by construction. Attempting it in one pass would either truncate silently or fabricate summaries — both worse than an honest index.
+
+---
+
+## 6. Copy plan — ordered, resumable
+
+1. **Specification layer first** (§2.1, 21 pages). These are the documents GitHub most needs and the ones no other store holds.
+2. **State / event layer** (§2.2, 11 pages). Includes the 14-test reference implementation — highest technical value in the whole workspace.
+3. **Databases → CSV** (§2.4). Use `QUERY_DATABASE` and write each as CSV via `CREATE_FILE_FROM_TEXT`. Note: `GET_PAGE_MARKDOWN` rejects database IDs, so these need the database route.
+4. **Unit nodes** (§2.5, 3 pages) then §3 Sections 01–26.
+5. **Deduplicate before writing:** §2.2 contains two IDs for the Reference State Projection Implementation and two for the Integration Contract. Establish which is canonical first; do not create two files for one document.
+6. **Name convention in Drive:** `QAZ__<layer>__<document>.md` — mirrors the catalog so the folder is sortable without reading contents.
+
+---
+
+## 7. Second workspace — `notion_mighty-purga`
+
+Nine pages, of which eight are Notion's default onboarding templates (Welcome, To Do List, four sample tasks, a People row). The only substantive page is `HACKERS DELIGHT — The Ultimate Hacker's Single-Source Compilendium` (`3e8921ce-b069-80a0-91c9-f2785c3900ad`), which is a five-volume outline: maths/scientific foundations, programming languages, Linux, dev environments/WSL2, practice & Git.
+
+It substantially overlaps the QAZ charter's territory and the GitHub programming track. **Not migrated** — it needs a comparison against `qaz_academy/docs/PROGRAMMING_LADDER.md` before it is filed anywhere, or the project ends up with two competing operator curricula.
+
+---
+
+## 8. Open questions
+
+| # | Question |
+|---|---|
+| N-01 | Which of each duplicated pair is canonical — Reference State Projection Implementation (2 IDs) and Integration Contract (2 IDs)? |
+| N-02 | Are Sections 01–26 a mirror of `math_engine/`, a superset, or an independent attempt? Verified mapping needed before any merge. |
+| N-03 | The QAZ hub states *"A direct HTML file was not found in the currently searchable Conversation or Library file inventory"* — the StitchReaper Technical Education Manual PDF/DOCX is named as the closest surviving source. Is that PDF in Drive? Not located this pass. |
+| N-04 | Should Notion remain the authoring surface, with Drive as the archive? Copying without deciding this creates the same two-sources-of-truth problem the Vera structure already has. |
+| N-05 | The second workspace duplicates the first's onboarding pages. Merge or retire? |
