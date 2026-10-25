@@ -1,0 +1,149 @@
+# Vera Bishop — the tree
+
+One runnable system instead of ninety-one folders. Vera perceives through five
+senses, keeps a memory she cannot silently rewrite, decides one thing per tick,
+and moves an avatar to do it.
+
+```
+python -m vera_bishop.leaves.headless --ticks 60     # prove the loop runs
+python -m vera_bishop.leaves.terminal_demo --ticks 20 # watch her think
+python -m vera_bishop.limbs.godot_server --ticks 300  # drive the Godot avatar
+python -m vera_bishop.tools.godot_live_check          # prove the avatar moved
+python -m unittest discover -s vera_bishop/tests -t . # 70 tests
+
+The Godot project is `limbs/godot_project/` — open it in Godot 4.3+ and press
+Play. Start `godot_server` first: the bridge connects once, in `_ready`.
+```
+
+Standard library only. No model download, no API key, no account, no network
+except one loopback socket to the renderer.
+
+## What the tree means
+
+The tree is not decoration; it is the import graph, and `root/manifest.py`
+verifies that every named part exists and imports.
+
+| Layer | What it is | Why it exists |
+|---|---|---|
+| **root** | identity, laws, manifest | the only place allowed to say who she is or what she refuses |
+| **bark** | contracts, ports, errors | the boundary every branch must speak through |
+| **trunk** | bus, kernel, loop | lifecycle and the one ordered tick |
+| **branches** | perception, cognition, memory, affect, learning, expression, action | seven subsystems, each with one job |
+| **limbs** | Godot bridge, terminal, Android probe | adapters to bodies and hosts |
+| **leaves** | runnable entry points | the things you actually type |
+| **sandbox** | world, map graph, life grid | the environment that makes it testable |
+
+Read `TREE.md` for the full diagram and for where every Drive asset belongs.
+
+## The five senses are one organ
+
+`Sight`, `Hearing`, `Touch`, `Scent` and `Taste` are five files with the same
+four phases — **transduce → normalize → attend → encode** — and different
+numbers inside. That is exactly what you described: similar scripts, different
+processing steps per modality.
+
+* Sight keeps spatial coordinates, so it is what gives the avatar somewhere to
+  look. Its salience weights contrast over brightness: a dim moving edge beats a
+  bright flat wall.
+* Hearing is the only temporal one; it separates a voice from a noise before
+  encoding, because a voice routes to speech rather than to navigation.
+* Touch repeats the normalize phase so sustained pressure can be told from a
+  brief brush. Its phase trace is longer, deliberately.
+* Scent drops spatial and spends attention on concentration and persistence: a
+  smell that is weakening is *fading*, and the trend is in the percept.
+* Taste must be invited. It transduces nothing unless something is in her mouth.
+
+`big_five.py` fuses them and isolates failures: if one sense raises, its
+percepts are dropped and the reason is recorded, and the other four carry on.
+
+## Möbius logic
+
+`branches/cognition/mobius.py` runs a claim round the strip twice.
+
+A Boolean operator's dual is `F*(x) = ¬F(¬x)`. AND↔OR, NAND↔NOR — but XOR↔XNOR,
+not XOR. Two traversals return the original gate (`DUALS[DUALS[op]] == op`), so
+the circuit's shape is invariant and the only thing that can differ between
+passes is the evidence she carries. So the return pass re-evaluates the same
+circuit against the previous tick's evidence:
+
+* both agree → **verified**
+* no prior evidence → **provisional**
+* they disagree → **conflicted**, which is written to the codex as an unresolved
+  contradiction and is never allowed to drive an action
+
+The dual is also computed every tick and reported in the verdict, as a
+refutation view. It does not decide the status, and the code says why.
+
+## Magic codex
+
+`branches/memory/codex_bridge.py` is a thin port onto the vendored
+`veracodex` engine (Tom's own Codex Möbius 0.1.0, 12/12 of its tests still
+passing). Every percept and action is written verbatim with provenance. Nothing
+is summarised, promoted, or overwritten. Contradictions are stored as
+contradictions.
+
+That is deliberate: the codex already solved persistence, revisions, hashing,
+provenance, budgets and conflict handling. Reimplementing it would be how the
+project got lost the first time.
+
+## Avatar
+
+`branches/expression/avatar.py` turns an accepted MOVE intent into a kinematic
+step and a protocol frame. `limbs/godot_bridge.py` puts frames on
+`127.0.0.1:8765` as newline-delimited JSON. `limbs/godot_project/vera_bridge.gd`
+runs inside Godot, reads them, and moves the character, replying with its
+position so Vera can confirm arrival.
+
+Yes: she can move it, and it has been observed. `limbs/godot_project/main.tscn`
+holds a `CharacterBody3D` avatar, an `AnimationPlayer` with seven placeholder
+animations named exactly `idle walk talk look reach drink rest`, an
+`AnimationTree` state machine that declares those seven as advance conditions,
+a `Label` in group `vera_subtitle`, and the bridge attached with
+`character_path` resolving to the avatar. Two layers prove it:
+
+* `tests/test_godot_scene.py` checks the wiring without an engine: every
+  NodePath resolves, every condition the bridge sets is declared, every
+  animation exists, and the receiver accepts all seven ops Python can emit.
+* `tools/godot_live_check.py` runs the real project headless against the Python
+  server. Its transcript asserts a moved body, changed pose conditions, a
+  subtitle built from percepts, and arrivals returning to Python. It looks for
+  the engine on `PATH`, in `GODOT_BIN`, or under `~/godot-tools`.
+
+`tests/test_avatar.py` still walks her to the cat in the sandbox, and
+`tests/test_godot_bridge.py` asserts the frames cross a real socket.
+
+Mapping note: the sandbox is 2-D (x, y), Godot is 3-D, so her `y` becomes
+Godot's `z`. `WORLD_SCALE` in the GDScript is the only place to change that.
+
+## The map and the life grid
+
+`MapGraph` is the door graph: it is how she knows a room exists before she is in
+it, and fleeing uses it rather than reversing into a wall. `LifeGrid` is Conway's
+Game of Life seeded by what she attended to; churn is a visible measure of how
+much new information is being absorbed. It is telemetry, labelled as telemetry —
+not a claim that she thinks in cellular automata.
+
+## Laws, and why they are in the code
+
+`root/laws.py` lists seven invariants. Each has a check in `tests/test_laws.py`,
+including an AST scan proving no branch imports a network client. A law that
+cannot be checked is a wish.
+
+## What is honestly not done
+
+* **No real sensors.** The camera, microphone, accelerometer and chemical
+  sensors in the original skeleton are still stubs; the five organs read the
+  sandbox world. `limbs/android.py` reports what a Termux host can actually do
+  rather than pretending. A real sensor implements `SensePort` and nothing else
+  changes.
+* **No LLM.** Language is template-driven from actual percepts and mood. That is
+  intentional (it cannot hallucinate), but it is not conversation.
+* **The Godot side is a placeholder rig, not the RPG.** `limbs/godot_project`
+  has been run under Godot 4.3 headless (`tools/godot_live_check.py`): the body
+  moves, conditions switch, the subtitle updates and arrivals return. What it
+  does not yet contain is the ArcaneWardrobeRPG character, its meshes and its
+  seven real animations — those are asset work, and the condition names are
+  already fixed by the bridge.
+* **The old 210-script archive is not merged in.** Those modules (memory store,
+  retrieval, contradictions, semantics, planning, prediction, metacognition) are
+  large and real, and wiring them in is the next engineering pass — not a rename.

@@ -7,7 +7,7 @@ slug: 06_stitchreaper_os
 title: StitchReaper OS hierarchy
 drive_id: 1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-
 status: MAPPED
-entries_recorded: 6
+entries_recorded: 7
 entries_total: 20
 kind: scaffold
 area: 7 of 10
@@ -22,21 +22,22 @@ catalog_built: 2026-10-25
 |---|---|---|---|
 | MASTER_INDEX.md (living) | `1MV3We6Jnktsf_ah97JgmQF5b6YAyf_1i` | md | `ENUMERATED` |
 | 00_CONTROL | `—` | layer | `MAPPED` |
-| 10_LIVING_TREE | `10cOlqCO15oLCfDVRf_cwap36kEm5qZnu` | folder | `ENUMERATED` — now at `08_VERA_BISHOP/02_LIVING_TREE/` |
+| 08_VERA_BISHOP | `1k0yG6e8x0dD7xm1hmCAXMybOfhb5imDP` | layer | `RESTRUCTURED_2026-10-25` |
+| 10_LIVING_TREE | `10cOlqCO15oLCfDVRf_cwap36kEm5qZnu` | folder | `ENUMERATED` |
 | 17_DOCUMENTATION | `1wE38hfr0wGhuXFazWmDvOg2i1fDkubY_` | folder | `MAPPED` |
 | 19_LEGACY_AND_ARCHIVE | `1uAJlM4HYKaCx1tX21zLQA4lSKxfdGz8t` | folder | `ENUMERATED` |
 | 20_QAZ_ACADEMY | `1sb-sxxkvBUU0qUIdAdfbOprzNxYKGLLs` | folder | `ENUMERATED` |
 
-> 14 further entries in this area are known to exist but are not individually recorded here. The area total is authoritative; this table is partial by construction, not by omission.
+> 13 further entries in this area are known to exist but are not individually recorded here. The area total is authoritative; this table is partial by construction, not by omission.
 
 ## Notes
 
-Target architecture, not built software — stated in MASTER_INDEX.md and still true. 10_LIVING_TREE (00_root, 01_trunk, 02_bark, 03_branches b1_perception..b7_action, 04_limbs, 05_leaves, 06_sandbox, 07_tests, 08_vendor_veracodex) mirrors the living tree implemented in code. That code is `v5.2.0/vera_bishop/` in this repo, 81 files, byte-identical to `v0.4.0/vera_bishop/`; it is the canonical source and the Drive tree is its mirror. On 2026-10-25 `08_VERA_BISHOP` was reduced from 48 loose entries to five buckets — see [VERA_BISHOP_CONSOLIDATION.md](../../VERA_BISHOP_CONSOLIDATION.md).
+Target architecture, not built software — stated in MASTER_INDEX.md and still true. 08_VERA_BISHOP now holds five buckets (00_DRIVE_BUILD_2026-09-29, 01_VP_SOURCE_MIGRATION, 02_LIVING_TREE, 03_LEGACY_UNVERIFIED, 04_QUARANTINE_NONFUNCTIONAL); its core/ is in the trash and apk_projects/apk_builds are empty. 10_LIVING_TREE mirrors v5.2.0/vera_bishop/ in the repo, which is canonical and byte-identical to v0.4.0/vera_bishop/.
 
 ## Next action
 
-Open `03_LEGACY_UNVERIFIED` one folder at a time and classify it (gap register D5); route `02_shell_terminal`, `03_game_world` and `04_art_assets` to their own layers if they are not Vera material. Populate 17_DOCUMENTATION from the repo.
+Classify 03_LEGACY_UNVERIFIED folder by folder (gap register D5); populate 17_DOCUMENTATION from the repo.
 
 ---
 
-Part of the [master index catalog](../../00_MASTER_INDEX.md). The catalog pass itself moved nothing; the 2026-10-25 Vera pass moved `08_VERA_BISHOP`'s children into five buckets, logged in [VERA_BISHOP_CONSOLIDATION.md](../../VERA_BISHOP_CONSOLIDATION.md).
+Part of the [master index catalog](../../00_MASTER_INDEX.md). Nothing in this area was moved, renamed, merged or deleted by the catalog pass.

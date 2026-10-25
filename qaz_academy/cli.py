@@ -1,0 +1,169 @@
+"""Command-line interface for the QAZ Academy catalog."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from .catalog import CATALOG_PATH, format_stats, issues, load_catalog
+from .docsgen import build_docs
+from .model import Academy, CurriculumError
+from .sitegen import build as build_site
+
+
+def _academy(args: argparse.Namespace) -> Academy:
+    return load_catalog(args.catalog)
+
+
+def cmd_stats(args: argparse.Namespace) -> int:
+    academy = _academy(args)
+    print(format_stats(academy))
+    return 0
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    academy = _academy(args)
+    found = issues(academy)
+    errors = [issue for issue in found if issue.severity == "error"]
+    warnings = [issue for issue in found if issue.severity == "warning"]
+    for issue in found:
+        print(issue)
+    print(f"\n{len(errors)} error(s), {len(warnings)} warning(s)")
+    return 1 if errors else 0
+
+
+def cmd_search(args: argparse.Namespace) -> int:
+    academy = _academy(args)
+    results = academy.search(args.query, track=args.track, level=args.level)
+    if not results:
+        print("no matches")
+        return 1
+    for result in results[: args.limit]:
+        print(f"{result['id']}  [{result['level']}]  {result['title']}")
+        print(f"    {result['track_title']} · {result['module_title']}")
+        print(f"    {result['focus']}")
+    if len(results) > args.limit:
+        print(f"\n... {len(results) - args.limit} more; raise --limit to see them")
+    return 0
+
+
+def cmd_show(args: argparse.Namespace) -> int:
+    academy = _academy(args)
+    try:
+        lesson = academy.lesson_map()[args.lesson]
+        module = academy.module_for(args.lesson)
+        track = academy.track_for(args.lesson)
+    except KeyError:
+        print(f"unknown lesson: {args.lesson}", file=sys.stderr)
+        return 2
+    print(f"{lesson.id} — {lesson.title}")
+    print(f"{track.title} · {module.level} · {module.title} · {lesson.minutes} minutes · {lesson.status}")
+    print()
+    print(f"WHAT   {lesson.focus}")
+    print(f"DO     {lesson.task}")
+    print(f"PROVE  {lesson.evidence}")
+    print()
+    print("PREREQUISITES")
+    if lesson.prereqs:
+        for prereq in lesson.prereqs:
+            parent = academy.lesson_map().get(prereq)
+            print(f"  {prereq}  {parent.title if parent else '(missing)'}")
+    else:
+        print("  entry point")
+    print()
+    print("MODULE LAB")
+    print(f"  {module.lab}")
+    print("ACCEPTANCE")
+    print(f"  {module.assessment}")
+    if lesson.code:
+        print("\nCODE\n" + lesson.code)
+    if lesson.deep_markdown and args.full:
+        print("\nFULL PACK\n")
+        print(lesson.deep_markdown)
+    elif lesson.deep_markdown:
+        print(f"\nFull pack available at: {lesson.deep} (use --full)")
+    return 0
+
+
+def cmd_build(args: argparse.Namespace) -> int:
+    academy = _academy(args)
+    site = build_site(academy, args.site)
+    docs = build_docs(academy, args.docs)
+    print(f"site: {site}")
+    print(f"docs: {len(docs)} files in {Path(args.docs) if args.docs else 'default'}")
+    return 0
+
+
+def cmd_export(args: argparse.Namespace) -> int:
+    academy = _academy(args)
+    destination = Path(args.output)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    if args.format == "json":
+        destination.write_text(
+            json.dumps(academy.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    else:
+        lines = [f"# {academy.title} {academy.version}", "", academy.description, ""]
+        for track in academy.tracks:
+            lines += [f"## {track.title}", "", track.description, ""]
+            for module in track.modules:
+                lines += [f"### {module.id} — {module.title}", "", module.big_idea, ""]
+                for lesson in module.lessons:
+                    lines += [f"- **{lesson.id} — {lesson.title}** ({lesson.minutes} min)", f"  - {lesson.focus}"]
+        destination.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    print(destination)
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="qaz-academy",
+        description="QAZ Academy v5 catalog: validate, search, inspect, export and build.",
+    )
+    parser.add_argument("--catalog", type=Path, default=CATALOG_PATH, help="alternate academy.json")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    stats = sub.add_parser("stats", help="show release totals")
+    stats.set_defaults(func=cmd_stats)
+
+    validate = sub.add_parser("validate", help="validate prerequisite graph and lesson specifications")
+    validate.set_defaults(func=cmd_validate)
+
+    search = sub.add_parser("search", help="search titles, focus, tasks and engine tags")
+    search.add_argument("query")
+    search.add_argument("--track", choices=["languages", "programming", "mathematics", "science"])
+    search.add_argument("--level", choices=["L0", "L1", "L2", "L3", "L4", "L5"])
+    search.add_argument("--limit", type=int, default=12)
+    search.set_defaults(func=cmd_search)
+
+    show = sub.add_parser("show", help="show one lesson specification and its prerequisites")
+    show.add_argument("lesson")
+    show.add_argument("--full", action="store_true", help="print the embedded full QAZ lesson pack")
+    show.set_defaults(func=cmd_show)
+
+    build = sub.add_parser("build", help="generate the offline explorer and catalog docs")
+    build.add_argument("--site", type=Path, default=None)
+    build.add_argument("--docs", type=Path, default=None)
+    build.set_defaults(func=cmd_build)
+
+    export = sub.add_parser("export", help="export the catalog as JSON or Markdown")
+    export.add_argument("output")
+    export.add_argument("--format", choices=["json", "markdown"], default="json")
+    export.set_defaults(func=cmd_export)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.func(args))
+    except CurriculumError as exc:
+        print(f"qaz-academy: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

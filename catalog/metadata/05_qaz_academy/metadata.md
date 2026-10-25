@@ -7,8 +7,8 @@ slug: 05_qaz_academy
 title: QAZ Academy
 drive_id: 1sb-sxxkvBUU0qUIdAdfbOprzNxYKGLLs
 status: ENUMERATED
-entries_recorded: 6
-entries_total: 6
+entries_recorded: 8
+entries_total: 8
 kind: folder
 area: 6 of 10
 catalog_built: 2026-10-25
@@ -24,16 +24,18 @@ catalog_built: 2026-10-25
 | 02_ASSESSMENTS | `1eEvlTATGVfZt_uWDT-sHp34j5BfTrf0C` | folder | `EMPTY_INTENTIONAL` |
 | 03_MATHEMATICS_ENGINE | `1tOI1MrQn7yuZ9Hp6cJ5Lr7Dhs0eeoZol` | folder | `ENUMERATED` |
 | 04_LANGUAGES | `1-p-IZojOtZF384-UqGenLCG-IQKDf4w5` | folder | `ENUMERATED` |
-| 05_PROGRAMMING | `1M-dqh7Nnljpuu6qGAf-26qa3ZFVeozGM` | folder | `EMPTY_INTENTIONAL` |
+| 05_PROGRAMMING | `1M-dqh7Nnljpuu6qGAf-26qa3ZFVeozGM` | folder | `ENUMERATED` |
 | 06_REVIEW_REQUIRED | `15SaaKU2jdAyLtPp4TKgifzOtiwKKf5Nh` | folder | `ENUMERATED` |
+| QAZ html project (incomplete) | `1Afmm7Oljn3B4rPPaNwhIjSvfmlYCu4IG` | folder | `ENUMERATED` |
+| Reference materials and log records | `1Fag5YMZk-UEpl8yiNfm1S4XTbVWfyn87` | folder | `ENUMERATED` |
 
 ## Notes
 
-02_ASSESSMENTS and 05_PROGRAMMING are empty by design (no content exists; fabricating it would violate the charter). 03_MATHEMATICS_ENGINE contains an 11-byte broken v2_with_domain_descriptions.html kept deliberately rather than deleted.
+02_ASSESSMENTS is empty by design (no content exists; fabricating it would violate the charter). The 2026-10-25 pass lifted the six layers out of the QAZ/ -> 'QAZ Academy ' wrappers so they are direct children, retired both empty wrappers to 19_LEGACY_AND_ARCHIVE, and moved the QAZ html project and Reference materials up beside them. No QAZ artifact sits at the Drive root. The runnable academy is the repo working copy at qaz_academy/ (395 files, 4 tracks, 120 modules, 360 lessons, validate 0 errors), restored from v5.2.0/ with its generators in scripts/qaz_*.py.
 
 ## Next action
 
-Upload the repo-built v1.8 dictionary and v3 generator; they exist locally but never reached Drive.
+Hash the QAZ_CHARTER PDF/ZIP copies before collapsing them; decide where the VBStruct/Shell/StitchReaperOS_dev Studio Archives UI belongs.
 
 ---
 

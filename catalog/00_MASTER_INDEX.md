@@ -153,14 +153,26 @@ The HTML splits into four distinct kinds, which is why "separate by context and 
 
 | Area | ID | Status | Note |
 |---|---|---|---|
-| `20_QAZ_ACADEMY` | `1sb-sxxkvBUU0qUIdAdfbOprzNxYKGLLs` | `ENUMERATED` | 6-layer scaffold built 2026-10-24 |
+| `20_QAZ_ACADEMY` | `1sb-sxxkvBUU0qUIdAdfbOprzNxYKGLLs` | `ENUMERATED` | **8 direct children** — see below. The old `QAZ/` → `QAZ Academy /` wrappers were collapsed on 2026-10-25 and retired, empty, to `19_LEGACY_AND_ARCHIVE` |
 | `01_CURRICULUM` | `1jfeAWDrhUtChrTDMV_VrW8MFM8jWRkWb` | `ENUMERATED` | `QAZ_PERSONA_PRODUCT_BOUNDARIES.md` |
 | `02_ASSESSMENTS` | `1eEvlTATGVfZt_uWDT-sHp34j5BfTrf0C` | `ENUMERATED` | **intentionally empty** |
 | `03_MATHEMATICS_ENGINE` | `1tOI1MrQn7yuZ9Hp6cJ5Lr7Dhs0eeoZol` | `ENUMERATED` | workbook generator + a broken 11-byte `v2_with_domain_descriptions.html` |
 | `04_LANGUAGES` | `1-p-IZojOtZF384-UqGenLCG-IQKDf4w5` | `ENUMERATED` | contains `Languages` `1JlxEKGihOBb4c7Gc34JA3Sl8PCzlki4s` — dictionary v1.7 (9 files) |
-| `05_PROGRAMMING` | `1M-dqh7Nnljpuu6qGAf-26qa3ZFVeozGM` | `ENUMERATED` | no course content produced yet |
+| `05_PROGRAMMING` | `1M-dqh7Nnljpuu6qGAf-26qa3ZFVeozGM` | `ENUMERATED` | holds `Programming/` with `QAZ_3.0_MASTER_PLAN.md` (50 KB), the roadmap, the course checkpoint HTML and `previous_versions/` |
 | `06_REVIEW_REQUIRED` | `15SaaKU2jdAyLtPp4TKgifzOtiwKKf5Nh` | `ENUMERATED` | — |
-| `STITCHREAPER OS HIERARCHY/QAZ` | `1tEeEeyE…` | `MAPPED` | see §7 |
+| `QAZ html project (incomplete)` | `1Afmm7Oljn3B4rPPaNwhIjSvfmlYCu4IG` | `ENUMERATED` | compendium, handover, Studio Archives explorer, `Mathematics/` with six `QAZ_Mathematics_Reference.md` revisions |
+| `Reference materials and log records` | `1Fag5YMZk-UEpl8yiNfm1S4XTbVWfyn87` | `ENUMERATED` | `REFERENCE_INDEX.md` |
+
+**No QAZ artifact is at the Drive root.** QAZ also exists outside this folder, deliberately: the Kat
+addenda, four Notion QAZ pages in `NOTION CONTENT`, the charter set in `00_SOURCE_CHARTER`, the Studio
+Archives UI under `VBStruct/Shell/StitchReaperOS_dev`, and the retired empty `QAZ folder` in
+`19_LEGACY_AND_ARCHIVE`. Every one is listed with its path in
+[QAZ_AND_SCRIPT_MIGRATION.md](QAZ_AND_SCRIPT_MIGRATION.md).
+
+The runnable academy lives in this repo, not in Drive: `qaz_academy/` at the repo root (395 files,
+`python -m qaz_academy stats` → 4 tracks · 120 modules · 360 lessons; `validate` → 0 errors) with its
+generators in `scripts/qaz_*.py`. Both were restored on 2026-10-25 from `v5.2.0/`, which is the
+frozen release; the root is the working copy.
 
 ---
 
@@ -171,7 +183,6 @@ The HTML splits into four distinct kinds, which is why "separate by context and 
 ```
 STITCHREAPER OS HIERARCHY/         1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-
 ├── MASTER_INDEX.md                1MV3We6Jnktsf_ah97JgmQF5b6YAyf_1i  (10,792 B, living)
-├── QAZ/                           QAZ Academy · QAZ html project (incomplete) · Reference materials
 └── StitchReaperguildOS/
     ├── 00_CONTROL/                17 sub-layers 00_CHARTER … 16_MANIFESTS
     ├── 01_ANDROID_HOST/           apk_projects · apk_builds · storage/BOOKS_AND_NOVELS
@@ -181,7 +192,8 @@ STITCHREAPER OS HIERARCHY/         1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-
     │                              · 03_LEGACY_UNVERIFIED · 04_QUARANTINE_NONFUNCTIONAL
     ├── 09_DEVELOPMENT/            language_dictionary_packs
     ├── 17_DOCUMENTATION/          architecture · api_reference · user_guides · developer_guides · changelog
-    └── 19_LEGACY_AND_ARCHIVE/     experiments/ricehybrid · vera_related · large_dumps · misc · …
+    ├── 19_LEGACY_AND_ARCHIVE/     experiments/ricehybrid · vera_related · large_dumps · misc · …
+    └── 20_QAZ_ACADEMY/            01_CURRICULUM … 06_REVIEW_REQUIRED · QAZ html project · Reference materials
 ```
 
 `08_VERA_BISHOP` was reorganised on 2026-10-25 from 48 loose entries into those five buckets, and

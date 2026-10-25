@@ -1,0 +1,168 @@
+# QAZ Academy v5.2
+
+**One academy. Four tracks. One prerequisite graph. A paper trail for every claim.**
+
+QAZ Academy is the education arm of the QAZ system: a curriculum that treats knowledge as
+something a learner must reconstruct, practise, verify and archive — not a list of videos to
+finish. v5 turns the scattered QAZ records into a single, testable catalog.
+
+```text
+4 tracks      120 modules      360 lessons      357.8 learner hours
+360 full QAZ-standard lesson packs
+47 source records
+36 editable language-art cards
+0 external web dependencies in the explorer
+```
+
+The catalog is **authored**, not yet subject-specialist **reviewed**. Every lesson is a
+review candidate until a specialist checks the claims, runs the examples in the declared
+runtime and pilots the assessment. The distinction is deliberate and is enforced in the
+status vocabulary.
+
+## Quick start
+
+```bash
+# totals and per-track counts
+python -m qaz_academy stats
+
+# validate IDs, levels, prerequisites, cycles, source IDs and lesson fields
+python -m qaz_academy validate
+
+# find a lesson
+python -m qaz_academy search "counterclaim"
+python -m qaz_academy search "quantum" --track science --level L5
+
+# inspect one lesson and its prerequisite closure
+python -m qaz_academy show MATH-L4-01-03
+python -m qaz_academy show MATH-L4-01-03 --full
+
+# regenerate the offline explorer and catalog docs
+python -m qaz_academy build
+
+# export the whole academy
+python -m qaz_academy export qaz_academy_export.json
+```
+
+Open [`site/index.html`](site/index.html) directly in a browser. It is a single file: curriculum,
+search, progress, full lesson packs, sources, provenance and the language-art studio all work
+offline. Progress and art cards live in `localStorage`; the studio exports them as JSON.
+
+## Tracks
+
+| Track | Levels | What it covers |
+|---|---|---|
+| **Languages** | L0–L5 | Language arts, spelling and morphology, composition, poetry, drama/media literacy, literature, world languages, linguistics, translation and computational language |
+| **Programming** | L0–L5 | Computational thinking, Python, software engineering, C/memory, Linux, Git, concurrency, networks, security, cryptography, reverse engineering, Windows/Android/kernel, architecture, cloud, performance/reliability, embedded/safety-critical systems, algorithms, compilers, distributed systems, AI, forensics and game/simulation systems |
+| **Mathematics** | L0–L5 | Place value through algebra, geometry, trigonometry, calculus, linear algebra, probability/statistics, differential equations, discrete proof, numerical optimisation, real/complex analysis, abstract algebra, number theory, topology, mathematical logic, computability and stochastic processes |
+| **Science** | L0–L5 | Observation, measurement and reproducibility, physics, chemistry, biology and Earth/space at every level, through quantum mechanics, quantum field theory, the Standard Model, general relativity, condensed matter, quantum technology, astrophysics, multi-messenger astronomy, statistical physics and complexity |
+
+Languages and Programming are deliberately **separate**. The Notion CI-03 pack mixed natural
+language learning with language-runtime labels; v5 resolves that ambiguity instead of copying it.
+Natural-language lessons use `LANG-*`; programming lessons use `PROG-*`.
+
+## The QAZ standard
+
+The 13-part lesson standard is preserved from the QAZ 3.0 charter:
+
+1. Identity and prerequisite check
+2. What the learner will be able to do
+3. Why the capability matters
+4. How the system works
+5. Worked example
+6. Terminology and reference sheet
+7. Guided laboratory
+8. Assignment
+9. Acceptance test
+10. Troubleshooting
+11. Mentor log
+12. Bibliography
+13. Archive and next dependency
+
+Every lesson in the catalog has a **specification**: focus, task, evidence, duration and
+prerequisites. Every lesson also carries a **full pack** with all 13 sections. Thirty-one packs
+are hand-authored flagship lessons; the rest are generated from the lesson specification,
+module laboratory, assessment and source registry, then marked as authored candidates rather
+than specialist-reviewed prose. v5.2 adds authored `why`, `example` and terminology fields for
+the 45 new lessons so their generated packs are specific rather than generic.
+
+## Mastery, not completion
+
+The catalog uses the Notion/QAZ mastery scale **M0 Exposure → M11 Innovation**. A checked box
+is not mastery. A mastery claim needs a product, a verification test and a short defence. See
+[`docs/ASSESSMENT_AND_MASTERY.md`](docs/ASSESSMENT_AND_MASTERY.md).
+
+## Language-art policy
+
+The language-art cards are **editable learner blocks**. No image generation is required. The
+frame is a blank grid; the learner draws, annotates or replaces it, then saves the card. Bilingual
+forms are source-checked candidates, not native-speaker verification. Audio is deliberately out
+of scope for v5 and is the last layer to add.
+
+## Mathematics engine
+
+The existing `math_engine/` workbook generator and placement test are not replaced. v5:
+
+- maps all 87 mathematics lessons to at least one placement skill or workbook subject in
+  [`math_engine/src/qaz_math_bridge.json`](../math_engine/src/qaz_math_bridge.json);
+- adds a comprehensive reference expansion to [`math_engine/src/reference.md`](../math_engine/src/reference.md);
+- adds a v3 workbook generator with 33 subjects and 218 templates, covering place value,
+  fractions, percentages, algebra, geometry, trigonometry, calculus, integrals, probability,
+  statistics, linear algebra, discrete mathematics, number theory, analysis, complex numbers,
+  differential equations, numerical methods, optimisation, proof and mathematical logic;
+- publishes a machine-readable [`workbook_catalog.json`](../math_engine/src/workbook_catalog.json)
+  and two audit harnesses (`audit_v3.js`, `audit_v3_semantics.js`) that regenerate and check
+  every template;
+- keeps the original generator intact so existing worksheets still run.
+
+## Sources and provenance
+
+The catalog was reconciled against these records, whose locators are preserved in
+[`docs/catalog/SOURCES.md`](docs/catalog/SOURCES.md):
+
+- Google Drive `QAZ`, `QAZ Academy`, `03_MATHEMATICS_ENGINE`, `04_LANGUAGES`, `05_PROGRAMMING`
+- `QAZ_3.0_MASTER_PLAN.md` and `QAZ_3.0_MASTER_ROADMAP.md`
+- Notion `Bishop: Project QAZ`, CI-02 v2.3, the CI-02 v2.4 review and CI-03 v2.4
+- the local visual-dictionary pilot and mathematics engine
+
+Drive and Notion are **source records**, not publishing targets. v5 does not overwrite them.
+See [`docs/MIGRATION_V5.md`](docs/MIGRATION_V5.md) for the full mapping.
+
+## Repository layout
+
+```text
+qaz_academy/
+├── data/academy.json          # the catalog (generated, tracked, validated)
+├── lessons/                   # 360 full QAZ-standard lesson packs (31 hand-authored)
+├── docs/                      # charter, assessment, governance, migration, catalog
+├── site/index.html            # offline explorer and language-art studio
+├── model.py                   # dataclasses and validator
+├── catalog.py                 # loader and search
+├── sitegen.py                 # self-contained HTML generator
+├── docsgen.py                 # catalog Markdown generator
+└── tests/                     # integrity, CLI, site and math-bridge tests
+```
+
+## Rebuilding the catalog
+
+The authored content lives in `scripts/`:
+
+```bash
+python scripts/write_deep_lessons.py   # regenerate the 31 hand-authored flagship packs
+python scripts/build_qaz_data.py       # generate the remaining packs, academy.json + math bridge
+python -m qaz_academy build            # regenerate site and catalog docs
+python -m unittest discover -s qaz_academy/tests -t .
+```
+
+`data/academy.json` is tracked so the site and tests do not depend on the build scripts at runtime.
+The build is deterministic apart from the release date and the generated site timestamp-free output.
+
+## What is not claimed
+
+- No claim of proven learning gains; this is curriculum architecture and authored content.
+- No claim that every scientific or mathematical statement is current frontier consensus.
+- No native-speaker verification of bilingual forms.
+- No audio, no generated images and no external tracking.
+- No replacement of the original QAZ Drive or Notion records.
+
+The next real gate is review: subject specialists, learner pilots, runtime execution and rubric
+calibration. The catalog is built to make that review possible without rewriting it.

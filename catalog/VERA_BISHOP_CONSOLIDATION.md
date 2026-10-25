@@ -54,7 +54,12 @@ Did not:
 
 ## 2. Canonical: the living tree
 
-`v5.2.0/vera_bishop/` is canonical because it is the only lineage that is all of:
+The living tree is canonical. **`vera_bishop/` at the repo root is the working copy**; it was
+restored on 2026-10-25 from `v5.2.0/vera_bishop/`, `diff -rq` empty across all 81 files. `v5.2.0/`
+and `v0.4.0/` are the frozen releases, and they are byte-identical to each other — the snapshots
+duplicate the code rather than version it. Edit the root; never edit a snapshot.
+
+It is the canonical lineage because it is the only one that is all of:
 
 1. **complete** — 81 files, every layer in `root/manifest.py` present;
 2. **self-checking** — `tests/test_laws.py` walks the source for forbidden network imports and
@@ -62,9 +67,8 @@ Did not:
 3. **runnable without a GUI or a device** — standard library only, `leaves/headless.py`;
 4. **the same tree the Drive mirror claims to mirror**.
 
-`v0.4.0/vera_bishop/` is **byte-identical** to it — `diff -rq` returns nothing across all 81
-files. So the two snapshot directories duplicate the code rather than version it. The repo
-therefore already contains the canonical tree; it just contains it twice, under release paths.
+Six of its seven test modules pass from the root (`laws`, `mobius`, `senses`, `avatar`,
+`godot_scene`, `godot_bridge`); `test_loop` is the exception, for the reason measured in §7.
 
 `08_VERA_BISHOP` on Drive is **not** canonical and should stop being treated as if it were: its
 `core/` is in the trash, and two older lineages share the same folder.
@@ -207,7 +211,8 @@ would have added a second competing root to fix a limit we are 90 levels away fr
 
 ## 10. Decisions that are the owner's
 
-1. Confirm **`v5.2.0/vera_bishop`** as canonical, and stop editing the Drive build as if it were live.
+1. ~~Confirm the canonical tree~~ — **done**: the living tree is restored as the root working copy,
+   and the Drive build is archive-only until its `core/` question is answered.
 2. **Restore `core/` from the trash**, or declare the Drive build archive-only.
 3. **`VBStruct` or `scaffolding VB`** — one must lose; both are kept until told.
 4. What to do with the **16 Grok zips** (≈1.46 GB): archive, quarantine, or keep as active reference.

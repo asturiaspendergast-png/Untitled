@@ -1,0 +1,100 @@
+# The tree, and where everything goes
+
+```
+vera_bishop/
+├── root/                     the ground she grows from
+│   ├── identity.py           who she is — name, voice, appearance, values
+│   ├── laws.py               seven invariants, each with a test
+│   └── manifest.py           every layer, and a verifier that imports them all
+│
+├── bark/                     the boundary
+│   ├── contracts.py          Percept, PerceptSet, Intent, ActionResult, BodyState, TickReport
+│   ├── ports.py              SensePort, WorldPort, MemoryPort, ActuatorPort, ExpressionPort
+│   └── errors.py             typed failures
+│
+├── trunk/                    the spine
+│   ├── bus.py                synchronous, replayable events
+│   ├── kernel.py             lifecycle: ordered start, reverse stop, rollback
+│   └── loop.py               THE TICK
+│
+├── branches/                 seven subsystems
+│   ├── perception/           organ.py + sight/hearing/touch/scent/taste + big_five.py
+│   ├── cognition/            attention.py  appraisal.py  mobius.py
+│   ├── memory/               codex_bridge.py  working.py
+│   ├── affect/               personality.py  (OCEAN · Plutchik · relationship · Irish voice)
+│   ├── learning/             reinforcement.py
+│   ├── expression/           avatar.py  voice.py
+│   └── action/               executive.py
+│
+├── limbs/                    adapters to bodies and hosts
+│   ├── godot_bridge.py       TCP server, newline JSON, loopback only
+│   ├── godot_server.py       runs the loop and pushes frames
+│   ├── godot_project/        the Godot body (open in Godot 4, press Play)
+│   │   ├── project.godot     main_scene = res://main.tscn
+│   │   ├── main.tscn         CharacterBody3D + AnimationTree + subtitle Label
+│   │   ├── vera_bridge.gd    the Godot half — moves the character
+│   │   └── vera_probe.gd     demo-only observer, prints what happened
+│   ├── terminal.py           fixed-width body read-out
+│   └── android.py            honest capability probe for Termux/APK
+│
+├── leaves/                   the things you type
+│   ├── headless.py           run N ticks, print, optionally dump JSON
+│   └── terminal_demo.py      watch her think
+│
+├── sandbox/                  the environment
+│   └── world.py              World · MapGraph · LifeGrid · default_world()
+│
+├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
+└── tests/                    58 tests
+```
+
+## One tick, in order
+
+```
+senses.perceive          five organs, four phases each, failures isolated
+      ↓
+attention.select         bounded; unselected percepts cannot cause action
+      ↓
+circuit.verify           forward on now, return on the last tick → verified/provisional/conflicted
+      ↓
+appraise                 threat, social, novelty, pleasantness — distance-weighted, habituated
+      ↓
+personality.update       OCEAN-modulated Plutchik, valence/energy, relationship
+      ↓
+executive.decide         ONE intent, with a reason string
+      ↓
+avatar.execute           kinematics + protocol frame
+      ↓
+reinforcement.observe    prediction error → reliability for (action, verdict)
+      ↓
+codex.remember           percepts, action, conflicts — verbatim, with provenance
+      ↓
+life.step                the processing trace advances
+```
+
+## Where each Drive asset belongs
+
+This is the mapping the migration follows. Left column is where the file is
+today; right column is where it goes under `STITCHREAPEROS/08_VERA_BISHOP`.
+
+| Drive asset | Destination | Why |
+|---|---|---|
+| `Vera_Bishop_Codex_Mobius_0.1.0.zip` | `10_LIVING_TREE/vendor/veracodex/` | it is already the memory engine; keep it as a vendored package |
+| `VERA_BISHOP_BUILD_211_RUNTIME_KERNEL.zip` | `10_LIVING_TREE/trunk/` | `app/runtime.py` became `trunk/kernel.py` |
+| `Vera_Bishop_Long_Horizon...Starter_Scaffold.zip` | `06_reference_legacy/` | 203 files, 1,167 lines total — it is a naming plan, not code |
+| `VERA.zip` (VP 2–73) | `01_core_engine/source_history/` | the real 2 MB of memory/cognition/learning modules, unchanged |
+| `VeraBishopadvancedwork.zip` | `06_reference_legacy/` | the future-skeleton plus the PDFs it was drawn from |
+| `01_core_engine/` (brain, memory, personality_v5, GUI) | stays | verified working baseline, still the reference implementation |
+| `VBProject/01…19_LIVE_*` | stays under `VBProject/` | version history; not merged, and not pretended to be |
+| `VBtree/` | `10_LIVING_TREE/` | it was an empty folder holding the tree idea; the tree now lives here |
+| `Art and apk/ArcaneWardrobeRPG-Full-Project-v0.7.0.zip` | `04_art_assets/avatar/` | the body; `vera_bridge.gd` goes beside it |
+| `Art and apk/*.glb` (dozens of hair/outfit meshes) | `04_art_assets/avatar/wardrobe/` | wardrobe variants, not separate characters |
+| `terminal_vera/` | `02_shell_terminal/` | terminal limb |
+| `BookStorage`, `BOOKS`, `book_and_novels`, `storage` | `05_docs_planning/books/` | four names, one thing — see `BOOK_STORAGE_CANON.md` |
+
+## The four rules the loop enforces
+
+1. No percept without a phase trace.
+2. No action without an accepted intent.
+3. No verified claim from one traversal.
+4. No memory write that rewrites the original record.

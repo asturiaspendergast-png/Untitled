@@ -97,18 +97,20 @@
       "title": "QAZ Academy",
       "drive_id": "1sb-sxxkvBUU0qUIdAdfbOprzNxYKGLLs",
       "status": "ENUMERATED",
-      "entries": 6,
+      "entries": 8,
       "kind": "folder",
       "children": [
         { "name": "01_CURRICULUM", "id": "1jfeAWDrhUtChrTDMV_VrW8MFM8jWRkWb", "kind": "folder", "status": "ENUMERATED" },
         { "name": "02_ASSESSMENTS", "id": "1eEvlTATGVfZt_uWDT-sHp34j5BfTrf0C", "kind": "folder", "status": "EMPTY_INTENTIONAL" },
         { "name": "03_MATHEMATICS_ENGINE", "id": "1tOI1MrQn7yuZ9Hp6cJ5Lr7Dhs0eeoZol", "kind": "folder", "status": "ENUMERATED" },
         { "name": "04_LANGUAGES", "id": "1-p-IZojOtZF384-UqGenLCG-IQKDf4w5", "kind": "folder", "status": "ENUMERATED" },
-        { "name": "05_PROGRAMMING", "id": "1M-dqh7Nnljpuu6qGAf-26qa3ZFVeozGM", "kind": "folder", "status": "EMPTY_INTENTIONAL" },
-        { "name": "06_REVIEW_REQUIRED", "id": "15SaaKU2jdAyLtPp4TKgifzOtiwKKf5Nh", "kind": "folder", "status": "ENUMERATED" }
+        { "name": "05_PROGRAMMING", "id": "1M-dqh7Nnljpuu6qGAf-26qa3ZFVeozGM", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "06_REVIEW_REQUIRED", "id": "15SaaKU2jdAyLtPp4TKgifzOtiwKKf5Nh", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "QAZ html project (incomplete)", "id": "1Afmm7Oljn3B4rPPaNwhIjSvfmlYCu4IG", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "Reference materials and log records", "id": "1Fag5YMZk-UEpl8yiNfm1S4XTbVWfyn87", "kind": "folder", "status": "ENUMERATED" }
       ],
-      "notes": "02_ASSESSMENTS and 05_PROGRAMMING are empty by design (no content exists; fabricating it would violate the charter). 03_MATHEMATICS_ENGINE contains an 11-byte broken v2_with_domain_descriptions.html kept deliberately rather than deleted.",
-      "next": "Upload the repo-built v1.8 dictionary and v3 generator; they exist locally but never reached Drive."
+      "notes": "02_ASSESSMENTS is empty by design (no content exists; fabricating it would violate the charter). The 2026-10-25 pass lifted the six layers out of the QAZ/ -> 'QAZ Academy ' wrappers so they are direct children, retired both empty wrappers to 19_LEGACY_AND_ARCHIVE, and moved the QAZ html project and Reference materials up beside them. No QAZ artifact sits at the Drive root. The runnable academy is the repo working copy at qaz_academy/ (395 files, 4 tracks, 120 modules, 360 lessons, validate 0 errors), restored from v5.2.0/ with its generators in scripts/qaz_*.py.",
+      "next": "Hash the QAZ_CHARTER PDF/ZIP copies before collapsing them; decide where the VBStruct/Shell/StitchReaperOS_dev Studio Archives UI belongs."
     },
     {
       "slug": "06_stitchreaper_os",
