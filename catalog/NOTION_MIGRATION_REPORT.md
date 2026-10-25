@@ -8,20 +8,42 @@
 
 ## 0. Headline numbers
 
-| Measure | This turn | Cumulative |
+Reflects the latest pass (§11). The per-pass sections (§9, §10) keep the numbers they were written
+with, because they record what was true at the time; where a figure has since moved, the movement is
+recomputed here and in §11.3.
+
+| Measure | Value | Source |
 |---|---|---|
-| Distinct Notion page IDs catalogued | 196 (unchanged) | 196 |
-| Pages written to Drive | **21** | **26** |
-| Drive children in `NOTION CONTENT` | — | **27** = 26 files + `_PIPELINE_PROBE.md` |
-| Files re-downloaded and byte-matched | **6** | 11 |
-| Pages refused because the export clipped | 1 | 2 |
-| Remaining backlog | — | **170** |
+| Distinct Notion page IDs catalogued | **196** | CSV row count |
+| Migrated rows | **37** | status starts `MIGRATED` |
+| — complete | **36** | `MIGRATED`, `MIGRATED_EMPTY`, `MIGRATED_EMPTY_WITH_PROPERTIES` |
+| — partial (chunked, resumable) | **1** | `037` |
+| Rows re-downloaded and byte-verified | **21** | `verified = yes` |
+| Rows still `FAILED_*` | **0** | |
+| Remaining backlog | **159** | 196 − 37 |
+| Content files in `NOTION CONTENT` | **55** | folder listing, `trashed = false` |
+| Children incl. `_PIPELINE_PROBE.md` | **56** | folder listing |
 
-Manifest rows with a `drive_id`: 26. Manifest rows whose status starts `MIGRATED`: 26. Drive files excluding the probe: 26. **All four reconcile exactly.**
+Manifest rows with a `drive_id`: 37. Manifest rows whose status starts `MIGRATED`: 37. **Those
+reconcile exactly.** Drive content files: 55 — which does not equal 37, and the difference is
+explained below rather than left to look like 18 unseen pages.
 
-Status distribution across the 196 rows: `DEFERRED` 166 · `MIGRATED_EMPTY` 17 · `MIGRATED` 8 · `MIGRATED_EMPTY_WITH_PROPERTIES` 1 · `FAILED_FETCH_404` 1 · `FAILED_OVERSIZE_TRUNCATED` 1 · `OVERSIZE_DEFERRED` 1 · `DEFERRED_EMPTY_BODY` 1.
+**The file-to-row gap is 18, and it is entirely pages split across part files.** Page `035` is
+spread across 19 part files (1 row + 18 extra); `037` has 1 so far (0 extra). 55 = 37 + 18. Any
+reconciliation that compares raw file counts to row counts without subtracting the extra parts of
+split pages will report 18 phantom pages.
 
-Of the 26 migrated pages, **18 have no body at all** (`empty: true`; their content lives in database properties). Of the remaining 8, one (`004`) is only an embedded database block and one (`005`) is Notion's own onboarding template, not the owner's writing. **Six carry the owner's authored prose: `001`, `002`, `003`, `014`, `017`, `018`.** This is stated up front because "26 files migrated" would otherwise imply far more prose than exists.
+Status distribution across the 196 rows: `DEFERRED` 158 · `MIGRATED` 18 · `MIGRATED_EMPTY` 17 ·
+`MIGRATED_EMPTY_WITH_PROPERTIES` 1 · `MIGRATED_PARTIAL_CHUNKED` 1 · `DEFERRED_EMPTY_BODY` 1.
+Sum: 196.
+
+**On how much prose this represents.** At the 26-page stage this report recorded: 18 pages with no
+body at all (`empty: true`, data in properties), `004` only an embedded database block, `005`
+Notion's own onboarding template, and six pages carrying authored prose (`001`, `002`, `003`, `014`,
+`017`, `018`). Since then `027`–`034` (Thomas Compendium sections), `036` and `035` (the Tommy
+charter — 19 parts, §11) have been added. **No re-audit of body composition across all 37 rows has
+been done, so no current count of "pages with prose" is offered here** — the earlier six is not
+restated as if it still covered the whole set.
 
 ---
 
@@ -315,8 +337,90 @@ There are now **zero rows carrying a `FAILED_*` tag**. The forward rule this pas
 
 **The file-count gap is now five, not one.** 42 files hold 37 rows because page `035` is spread across six part files: 42 = 37 + 5. Any future reconciliation must subtract the extra parts of split pages before comparing files to rows, or the count will look like five phantom pages.
 
+> **Superseded by §11.3.** These figures were exact for this pass. After the charter was finished the
+> same recomputation gives 55 content files, a gap of **18**, 36 complete rows, 1 partial row and 21
+> byte-verified rows. The backlog (159) is unchanged.
+
 ### 10.4 What was actually verified, and what was not
 
 - **All six `035` parts and `037` part 1 exist and are non-empty**, confirmed by reading the folder listing back from Drive with per-file byte sizes (the table in §10.1). Byte total 12,749 for `035`.
 - **Content was re-downloaded and compared** for `036` (4,811 B) and `035` part 1 (1,858 B) in the previous pass. **Parts 03–06 and `037` part 1 were confirmed by Drive metadata (name + non-zero size), not by re-downloading their bytes.** That is a weaker check and is stated as such rather than folded into a "verified" total.
 - `char_count` remains `null` in the front-matter of every part file; the measured char counts live in the manifest.
+## 11. Pass 5 — row 035 finished to `MIGRATED`, all 19 parts byte-verified (2026-10-25)
+
+### 11.1 What changed
+
+The walk resumed exactly at `eac9ebe2-1abd-48b1-b395-4060c7522923` (block 121) and ran to exhaustion
+rather than stopping for headroom. The page ends at **block 372** with `has_more: false` and
+`next_cursor: null`.
+
+- Parts 07–12 (blocks 121–240) were already on Drive from the immediately preceding walk.
+- This pass wrote **parts 13–19**, covering blocks 241–372.
+- `page_size: 40` was tried once and the response clipped, so it was re-requested at 20 for the same
+  range. No clipped chunk was written.
+
+### 11.2 Verification — 19/19 re-downloaded, not merely listed
+
+Every part was re-downloaded through `GOOGLEDRIVE_DOWNLOAD_FILE` and checked on four axes: byte
+length against Drive's reported `size`, UTF-8 validity, front-matter consistency (`part` vs filename,
+`blocks_in_part` vs range arithmetic), and chain continuity (ranges contiguous from 1; non-null
+`next_cursor` on every part but the last; `final_part: true` on the last).
+
+| Measure | Value |
+|---|---|
+| Parts | **19** |
+| Blocks | **1–372 (372)** |
+| Total bytes | **35,148** |
+| Characters (front-matter included) | **35,017** |
+| Parts whose downloaded size matches Drive | **19 / 19** |
+| Failures | **0** |
+
+Per-part sizes and SHA-256 digests are in
+[NOTION_035_VERIFICATION.md](NOTION_035_VERIFICATION.md). Content completeness: sections 1–16 each
+appear exactly once across the corpus, with 48 `###` subheadings and no near-empty body.
+
+### 11.3 Counts, recomputed from the manifest and the folder listing
+
+| Quantity | Value | Source |
+|---|---|---|
+| Manifest rows | 196 | CSV row count |
+| Migrated rows | **37** | status starts `MIGRATED` |
+| — complete | **36** | `MIGRATED` 18 + `MIGRATED_EMPTY` 17 + `MIGRATED_EMPTY_WITH_PROPERTIES` 1 |
+| — partial (chunked, resumable) | **1** | `037` only |
+| Rows re-download byte-verified | **21** | `verified = yes` |
+| Rows still `FAILED_*` | **0** | |
+| Remaining backlog | **159** | 196 − 37 |
+| Content files in `NOTION CONTENT` | **55** | folder listing, `trashed = false` |
+| Children incl. `_PIPELINE_PROBE.md` | **56** | folder listing |
+
+**Gap of 18, fully attributed.** 55 files hold 37 rows because `035` occupies 19 files (18 extra)
+and `037` occupies 1 (0 extra): 55 = 37 + 18. The gap is a property of split pages, not of unrecorded
+pages.
+
+### 11.4 Corrections to what was previously reported
+
+Stated plainly, because three earlier figures were wrong or stale:
+
+1. **"Six parts, 12,749 bytes, blocks 1–120."** Accurate for those parts, but it was carried as if it
+   were the whole page. The finished page is **19 parts, 35,148 bytes, 372 blocks**.
+2. **"The file-count gap is five."** Correct when `035` had six parts. With 19 parts it is **18**.
+3. **§0 previously read "26 pages written / 27 children / backlog 170".** That was stale: at commit
+   `ce12544` the manifest already showed 37 migrated rows, 42 files and a backlog of 159. §0 now
+   carries the recomputed table above.
+
+### 11.5 An error made inside this pass, and how it was caught
+
+Blocks 341–360 were fetched but not written before the terminal chunk (361–372) was written and named
+`part18`. That left a twenty-block hole and an off-by-one part number. Checking range contiguity
+before declaring the row complete caught it: `part18` was overwritten in place with blocks 341–360
+(`GOOGLEDRIVE_EDIT_FILE`, same file ID) and the terminal chunk became `part19`. The gap would have
+failed check 4 of §11.2, which is why that check exists.
+
+### 11.6 Still not done
+
+- **`037` — Vera Bishop, Historical Versions & Archive Source Exports** remains
+  `MIGRATED_PARTIAL_CHUNKED`: 1 part (blocks 1–10), `resume_cursor: 8450c154-375c-4bed-9adc-c0b90b1dae28`.
+  It reads cleanly at `page_size: 10`; it simply has not been walked to the end.
+- The terminal block of `035` is a **child page with an empty title**
+  (`3d3b95cd-bef8-80f0-95af-dd3e7343d49d`). Its content is outside this page's block walk and was not
+  followed; `part19` says so in place.

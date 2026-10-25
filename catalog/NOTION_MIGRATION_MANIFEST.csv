@@ -179,7 +179,7 @@ seq,account,page_id,title,parent,status,drive_file,drive_id,block_count,chars,ve
 178,A1,3c9b95cd-bef8-81b9-bdb5-ed7d9fd5d3ad,Section 05 — Structural Notation [RECONSTRUCTION],workspace,DEFERRED,,,,,,,
 179,A1,3c9b95cd-bef8-81d5-b988-f9071f25004d,Section 25 — Algebraic Topology & Homotopy Theory,workspace,DEFERRED,,,,,,,
 180,A1,3c9b95cd-bef8-81ed-8995-c922567cae3d,"Section 04 — Relations, Equality & Inequality [RECONSTRUCTION]",workspace,DEFERRED,,,,,,,
-181,A1,3d3b95cd-bef8-8071-8f6f-c8db334b1661,Tommy — Core Identity & Knowledge Mission,workspace,MIGRATED_PARTIAL_CHUNKED,035_A1_tommy-core-identity-knowledge-mission_part01.md,1Vxj1uIaIkECMmJr3ijZXeb6BaGIr_m55,"120 walked, more remain (has_more true)",1845,no (partial page),6 (blocks 1-120 of unfinished page),eac9ebe2-1abd-48b1-b395-4060c7522923
+181,A1,3d3b95cd-bef8-8071-8f6f-c8db334b1661,Tommy — Core Identity & Knowledge Mission,workspace,MIGRATED,035_A1_tommy-core-identity-knowledge-mission_part01.md,1Vxj1uIaIkECMmJr3ijZXeb6BaGIr_m55,372,35017,yes,19,
 182,A1,3d3b95cd-bef8-80f5-896a-de6c5fb40748,Tommy — Core Identity & Knowledge Mission (1),workspace,DEFERRED,,,,,,,
 183,A1,3d5b95cd-bef8-8109-9169-c24102fbc3ce,QAZ Assessment Catalog Pilot v1,workspace,MIGRATED,017_A1_qaz-assessment-catalog-pilot-v1.md,1jVtnGqJR_cGWN_Z58cqYXz6HtlfloAut,unknown,2876,yes,,
 184,A1,3d5b95cd-bef8-81af-a955-f78e4b1375e3,QAZ Roadmap to Method to Assessment Integration v1 (workspace copy),workspace,DEFERRED,,,,,,,

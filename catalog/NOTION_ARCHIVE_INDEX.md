@@ -14,18 +14,17 @@ Reconciliation and failure log: **[NOTION_MIGRATION_REPORT.md](NOTION_MIGRATION_
 | | Count |
 |---|---|
 | Distinct pages catalogued | 196 (186 A1 + 10 A2) |
-| Migrated to `NOTION CONTENT` | **37** (35 complete + 2 partial) |
-| — of those, re-download byte-verified | 20 |
-| — of those, carrying authored prose (rest are empty-bodied DB rows) | 16 |
+| Migrated to `NOTION CONTENT` | **37** (36 complete + 1 partial) |
+| — of those, re-download byte-verified | 21 |
+| — of those, carrying authored prose (rest are empty-bodied DB rows) | not re-audited this pass — see report §0 |
 | Remaining backlog | **159** |
+| Rows in a failed state | **0** |
 
 Turn 3 (2026-10-25) added eight **substantive** pages — Sections 27–34 of the mathematics notation corpus, `027`–`034`. They are the first migrated pages that are real content rather than stubs: each has a mission statement, numbered notation entries, a symbol-collision table and a 17–29 entry master index. All eight re-downloaded byte-exact (see report §8.3).
-| Failed to fetch | 1 — `3d4b95cd-bef8-8115-b5b7-f3bfe5944e6e` (404) |
-| Failed because the export clipped | 2 — `3ffb95cd-bef8-8149-a506-ca9b5cee9c57`, `3d3b95cd-bef8-8071-8f6f-c8db334b1661` |
 
-Drive child count is **43 = 42 files + `_PIPELINE_PROBE.md`**. Manifest rows with a `drive_id`: **37**. They differ by **five** because `035` (the Tommy charter) is split across six part files: 42 = 37 + 5. Subtract the extra parts of split pages before comparing files to rows.
+Drive child count is **56 = 55 files + `_PIPELINE_PROBE.md`**. Manifest rows with a `drive_id`: **37**. They differ by **18** because `035` (the Tommy charter) is split across **19** part files (1 row + 18 extra) and `037` across 1 (0 extra): 55 = 37 + 18. Subtract the extra parts of split pages before comparing files to rows, or the count will read as 18 phantom pages. Re-derive both numbers after any transfer; do not carry them forward by hand.
 
-**Pass 3 (2026-10-25):** the chunked transfer ran for real. Tommy charter parts 1–2 (`035`, blocks 1–40 of an unfinished page) are written with a stored `resume_cursor`; `036` Scheduling & Workload Model was recovered from a transient 404 and verified. **Pass 4:** `035` extended to six parts covering blocks 1–120 (still unfinished, resume cursor `eac9ebe2-…`). Historical Versions was reclassified out of `FAILED_OVERSIZE_TRUNCATED` — the page walks fine at `page_size: 10` — and now has part 1 written. **Zero rows carry a `FAILED_*` tag.** Report §10 has the numbers.
+**Pass 3 (2026-10-25):** the chunked transfer ran for real. Tommy charter parts 1–2 (`035`, blocks 1–40 of an unfinished page) are written with a stored `resume_cursor`; `036` Scheduling & Workload Model was recovered from a transient 404 and verified. **Pass 4:** `035` extended to six parts covering blocks 1–120. Historical Versions was reclassified out of `FAILED_OVERSIZE_TRUNCATED` — the page walks fine at `page_size: 10` — and now has part 1 written. **Pass 5:** `035` walked to exhaustion and **finished** — 19 parts, blocks 1–372, 35,148 bytes, `status=MIGRATED`, `resume_cursor` cleared; all 19 parts re-downloaded and size-matched (report §11, [NOTION_035_VERIFICATION.md](NOTION_035_VERIFICATION.md)). **Zero rows carry a `FAILED_*` tag.** Report §0 and §11 carry the current counts.
 
 **The 196 is a floor, not a total.** Paginated search returned 221 slots containing only 196 distinct IDs: one entire 25-slot window repeated verbatim, and a cursor did not resume where the previous pass ended. The sort key (`last_edited_time`) has large blocks of byte-identical timestamps, so cursor pagination is unstable and may skip as well as repeat. Do not quote a Notion page total until the databases are enumerated directly.
 
@@ -61,7 +60,7 @@ IDs, titles and counts only — full text lives in Drive. `body` shows whether t
 | 025 | `3d5b95cd-…-818b-a552-d4cd838d1b49` | SYN-L001-007 | empty (DB row) | 845 | — |
 | 026 | `3d5b95cd-…-81a8-954d-da1d51d6e676` | SYN-L001-008 | empty (DB row) | 845 | — |
 
-**Read this table before trusting the count.** 18 of the 26 migrated pages have no body at all. Of the other 8, `004` is only an embedded database block and `005` is Notion's own onboarding template. **Six carry the owner's authored prose: `001`, `002`, `003`, `014`, `017`, `018`** — the last three from this turn. Stub files are honest stubs (`empty: true` in front-matter), not real content.
+**Read this table before trusting the count.** 18 of the migrated rows have no body at all. Of the rest, `004` is only an embedded database block and `005` is Notion's own onboarding template. **This table covers the first 26 pages only**; the six pages it identifies as carrying authored prose are `001`, `002`, `003`, `014`, `017`, `018`. Later passes added `027`–`034`, `036` and `035` (19 parts), so the six is a historical figure for this table's scope, not a current total. Stub files are honest stubs (`empty: true` in front-matter), not real content.
 
 ### Turn 3 — Sections 27–34, `027`–`034`
 
@@ -78,7 +77,7 @@ IDs, titles and counts only — full text lives in Drive. `body` shows whether t
 
 **Still uncopied but high value:** the QAZ engine specs (`Master Hierarchy`, `Four Catalog Architecture`, the Specification series), the Thomas Compendium sections 01–26, the Vera 001–210 module ledger, and the three built curriculum unit nodes (00–02).
 
-**Oversize transfer is specified but not executed.** `NOTION_GET_PAGE_MARKDOWN` has no line-range parameter, so the chunked approach runs on block children at `page_size` 5–20 with `next_cursor` — proven against `014` (100 blocks clipped, 5 did not) and the Tommy charter (20 blocks returned complete with a live cursor). No oversize page has yet been carried across that path; report §8.4 states this as an open job, not a completed one.
+**Oversize transfer is now executed, not just specified.** `NOTION_GET_PAGE_MARKDOWN` has no line-range parameter, so the chunked approach runs on block children at `page_size` 5–20 with `next_cursor`. It was proven against `014` (100 blocks clipped, 5 did not) and then actually carried out on the Tommy charter: **19 parts, 372 blocks, 35,148 bytes, finished and byte-verified** (report §11). The remaining oversize job is `037` Historical Versions, which reads cleanly at `page_size: 10` and stands at 1 part with cursor `8450c154-375c-4bed-9adc-c0b90b1dae28`.
 
 > **Correction to the prior pass.** `drive_organization/MISSION_PASS_2.md` §5.1 concluded that new files cannot be uploaded to Drive and that only a pre-staged download could be written. That is no longer true and was probably never fully true: `CREATE_FILE_FROM_TEXT` writes up to 10 MB of text directly into a named folder. The `UPLOAD_FILE` path genuinely still fails for local files (tested — "file does not exist in storage"), but text creation works. The consequence is that Markdown, CSV and JSON can be migrated into Drive directly; binaries cannot.
 

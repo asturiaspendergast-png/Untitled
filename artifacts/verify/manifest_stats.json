@@ -1,0 +1,19 @@
+{
+  "rows": 196,
+  "migrated_rows": 37,
+  "complete_rows": 36,
+  "partial_rows": 1,
+  "verified_yes": 21,
+  "verified_partial_note": 1,
+  "not_rechecked": 15,
+  "failed_rows": 0,
+  "backlog": 159,
+  "status": {
+    "DEFERRED": 158,
+    "MIGRATED": 18,
+    "MIGRATED_EMPTY": 17,
+    "MIGRATED_EMPTY_WITH_PROPERTIES": 1,
+    "MIGRATED_PARTIAL_CHUNKED": 1,
+    "DEFERRED_EMPTY_BODY": 1
+  }
+}

@@ -4,7 +4,18 @@
 `drive_organization/REVIEW_QUEUE.md`, and the outstanding work named in the mission.
 
 Status key: `DONE` verified this repo/pass · `OPEN` not started · `BLOCKED` needs a decision or
-a permission the tools do not have.
+a permission the tools do not have · `AWAITING USER DECISION` the owner must choose before work can
+proceed.
+
+## Awaiting the user (do not resolve unilaterally)
+
+Two items are the owner's call, not the agent's. They are flagged in place below and no work has been
+done on either:
+
+- **R/XXX rating aggressiveness** (section E, items 21–25) — how aggressively the screener should flag
+  borderline material, and therefore how large the false-flag register will be.
+- **The seven Notion onboarding/template pages** (item 13) — whether they count as corpus to migrate,
+  or as workspace furniture to exclude explicitly.
 
 Grouped by what unblocks the most downstream work, not by size.
 
@@ -15,7 +26,7 @@ transfer runs on block children at `page_size` 5–20 with `next_cursor`.
 
 | # | Item | Status |
 |---|---|---|
-| 1 | Transfer **Tommy — Core Identity & Knowledge Mission** (`3d3b95cd-…-8071-8f6f-c8db334b1661`) chunk by chunk | **PARTIAL — parts 1–6 written (blocks 1–120, 12,749 B), resume at cursor `eac9ebe2-1abd-48b1-b395-4060c7522923`** |
+| 1 | Transfer **Tommy — Core Identity & Knowledge Mission** (`3d3b95cd-…-8071-8f6f-c8db334b1661`) chunk by chunk | **DONE** — walked to exhaustion: 19 parts, blocks 1–372, **35,148 B**, `status=MIGRATED`, cursor cleared; all 19 parts re-downloaded and size-matched (report §11) |
 | 2 | Transfer **Vera Bishop — Historical Versions & Archive Source** (`3ffb95cd-…-8149-a506-ca9b5cee9c57`) | **PARTIAL — part 1 (blocks 1–10) written; walks fine at `page_size: 10`; resume cursor `8450c154-375c-4bed-9adc-c0b90b1dae28`** |
 | 3 | Transfer **Vera Complete Documentation archive** and **Build 211 Implementation Record** | OPEN |
 | 4 | Define the part-file convention `NNN_A1_<slug>_partNN.md` and the `PARTIAL` manifest status with a resumable `next_cursor` column | **DONE** — convention in use; manifest has `parts` + `resume_cursor` columns |
@@ -28,7 +39,10 @@ transfer runs on block children at `page_size` 5–20 with `next_cursor`.
 | 6 | Write `81d921ce-…` (**Vera Bishop**, A2, empty body) as an honest stub | OPEN |
 | 7 | Resolve any row sitting in a non-actionable status | **NO `FAILED_*` ROWS REMAIN** — `FAILED_FETCH_404` and `FAILED_OVERSIZE_TRUNCATED` are both closed |
 
-## C. Remaining Notion corpus (162 rows)
+## C. Remaining Notion corpus (159 rows)
+
+> Backlog recomputed from the manifest at the end of the last pass: 196 − 37 migrated = **159**.
+> This heading previously said 162; the figure is derived, not remembered.
 
 | # | Item | Status |
 |---|---|---|
@@ -37,7 +51,7 @@ transfer runs on block children at `page_size` 5–20 with `next_cursor`.
 | 10 | Migrate the **QAZ Specification series** (Master Hierarchy, Architecture, Four Catalog, the twelve `… Specification v1` pages) | OPEN |
 | 11 | Migrate the **Vera Master Recovery Ledger v1.1** and the module archive records | OPEN |
 | 12 | Migrate the three **curriculum unit nodes** (00–02) | OPEN |
-| 13 | Migrate the seven Notion onboarding/template pages, or decide explicitly to exclude them as non-corpus | OPEN |
+| 13 | Migrate the seven Notion onboarding/template pages, or decide explicitly to exclude them as non-corpus | **AWAITING USER DECISION** — corpus or furniture; untouched |
 | 14 | Settle the **corpus boundary**: page the QAZ hub's child blocks to exhaustion and state M, the intersection, and the true backlog | OPEN |
 
 ## D. Drive organisation and the master index
@@ -61,7 +75,7 @@ rewrite and not removal.
 | 21 | Locate and list every original manuscript file by title with its Drive ID and size | OPEN |
 | 22 | Record per-work status honestly: complete / partial / fragment / reconstruction | OPEN |
 | 23 | Define the rating index record: `work → page → line range → rating → reason`, so edits can be made by citation without the text leaving Drive | OPEN |
-| 24 | Run the coordinate screener over candidate manuscripts and record hits **as coordinates only** — no manuscript prose in the repo | OPEN |
+| 24 | Run the coordinate screener over candidate manuscripts and record hits **as coordinates only** — no manuscript prose in the repo | **AWAITING USER DECISION** — depends on the rating-aggressiveness choice; untouched |
 | 25 | Build the **false-flag register**: entries the screener marked that are not actually sexual or explicit, with the reason for the override | OPEN |
 
 ## F. The rest of the material
