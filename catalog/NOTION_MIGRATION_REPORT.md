@@ -23,7 +23,7 @@ What this pass *did* deliver is the thing that has been missing across previous 
 | Account 1 (`notion_unform-nobody`) — slots returned by paginated search | 211 |
 | Account 2 (`notion_mighty-purga`) — slots returned | 10 |
 | **Total slots returned** | **221** |
-| Duplicate slots (same page ID returned in two windows) | 35 |
+| Duplicate slots (same page ID returned in two windows) | 25 |
 | **Distinct page IDs** | **186 + 10 = 196** |
 | Migrated and verified | 5 |
 | Catalogue-only (deferred) | 191 |
