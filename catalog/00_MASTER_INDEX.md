@@ -35,13 +35,19 @@ A note on the earlier passes: `drive_organization/` (2026-10-24) organised the a
 | `STITCHREAPER OS HIERARCHY` | folder | `1wTWRBX7DRs1yWT52OYOYEw64SZ01s5t-` | `MAPPED` | 20-layer OS scaffold + QAZ + living `MASTER_INDEX.md` |
 | `Kat` | folder | `1tCdeufqnaypt3DIbn4n747VRlsazAKPN` | `MAPPED` | meta-catalog / session hub; `KAT_MASTER_HIERARCHY_CATALOG.md` |
 | `Base` | folder | `1JLL0P60JK1GZX9PpcMeK6xB6t2dFuqoV` | `ENUMERATED` (38 entries, prior pass) | legacy root dump |
-| `BOOK_NOVEL` | folder | `1fiWbhcOgyqeGcUYut1zN7mYjYi0qM8jw` | `ENUMERATED` | novel work; 5 sub-layers built 2026-10-24 |
+| `00_MASTER_CATALOG` | folder | `1sKSTVX8P5dOvAPaEpNKLLKFoklMGI9ea` | `MAPPED` | catalog entry point added after this pass |
 | `Constitutional Brief- The State of Tennessee v` | Google Doc | `1V8ANaPPbOpFBdh19A_GEPVEqBOhnzMTe2-loqheMtEI` | `ENUMERATED` | personal/legal — never touched |
 | **`NOTION CONTENT`** | folder | `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt` | **created this pass** | landing folder for Notion material absent from Drive |
 
+`BOOK_NOVEL` is **no longer a root folder**. It was moved into the Android host, which is where
+Vera's storage belongs: `01_ANDROID_HOST/storage/BOOKS_AND_NOVELS/BOOK_NOVEL`. Root holds six
+entries, listed above.
+
 ---
 
-## 2. `BOOK_NOVEL` — the manuscript spine
+## 2. `BOOK_NOVEL` — the manuscript spine (inside the Android host)
+
+**Path:** `STITCHREAPER OS HIERARCHY/StitchReaperguildOS/01_ANDROID_HOST/storage/BOOKS_AND_NOVELS/BOOK_NOVEL`
 
 `ENUMERATED`. Five layers, created 2026-10-24:
 
@@ -168,16 +174,29 @@ STITCHREAPER OS HIERARCHY/         1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-
 ├── QAZ/                           QAZ Academy · QAZ html project (incomplete) · Reference materials
 └── StitchReaperguildOS/
     ├── 00_CONTROL/                17 sub-layers 00_CHARTER … 16_MANIFESTS
-    ├── 01_ANDROID_HOST/           apk_projects · apk_builds
+    ├── 01_ANDROID_HOST/           apk_projects · apk_builds · storage/BOOKS_AND_NOVELS
     ├── 02_SHELL_TERMINAL/         terminal_upstream_research
     ├── 06_STITCH_SHELL/
+    ├── 08_VERA_BISHOP/            00_DRIVE_BUILD · 01_VP_SOURCE_MIGRATION · 02_LIVING_TREE
+    │                              · 03_LEGACY_UNVERIFIED · 04_QUARANTINE_NONFUNCTIONAL
     ├── 09_DEVELOPMENT/            language_dictionary_packs
-    ├── 10_LIVING_TREE/            Vera's tree metaphor — see below
     ├── 17_DOCUMENTATION/          architecture · api_reference · user_guides · developer_guides · changelog
     └── 19_LEGACY_AND_ARCHIVE/     experiments/ricehybrid · vera_related · large_dumps · misc · …
 ```
 
-`10_LIVING_TREE` (`10cOlqCO15oLCfDVRf_cwap36kEm5qZnu`) is worth calling out because it is the only place in the Drive where the Vera cognitive model is expressed as a **directory tree**: `00_root`, `01_trunk`, `02_bark`, `03_branches` (`b1_perception` … `b7_action`), `04_limbs`, `05_leaves`, `06_sandbox`, `07_tests`, `08_vendor_veracodex`, `10_LIVING_TREE_source_archive`. Compare with `vera_bishop/` in the GitHub repo, which uses `root/laws.py`, `trunk/loop.py`, `branches/…` — **the same metaphor, already implemented in code.** Linking these two is free value and hasn't been done.
+`08_VERA_BISHOP` was reorganised on 2026-10-25 from 48 loose entries into those five buckets, and
+`10_LIVING_TREE` now sits inside it as `02_LIVING_TREE`. The move table, the lineages it separates
+and everything still unresolved are in [VERA_BISHOP_CONSOLIDATION.md](VERA_BISHOP_CONSOLIDATION.md).
+Two things that document settles: the Drive build's `core/` is in the trash, and
+`apk_projects` / `apk_builds` are empty.
+
+`02_LIVING_TREE/10_LIVING_TREE` (`10cOlqCO15oLCfDVRf_cwap36kEm5qZnu`) remains the only place in the
+Drive where the Vera cognitive model is expressed as a **directory tree**: `00_root`, `01_trunk`,
+`02_bark`, `03_branches` (`b1_perception` … `b7_action`), `04_limbs`, `05_leaves`, `06_sandbox`,
+`07_tests`, `08_vendor_veracodex`, `10_LIVING_TREE_source_archive`. It mirrors
+**`v5.2.0/vera_bishop/` in this repo** — 81 files, `root/laws.py`, `trunk/loop.py`,
+`branches/…` — which `diff -rq` shows is byte-identical to `v0.4.0/vera_bishop/`. That tree is the
+canonical code; the Drive copy is a mirror, not a second source.
 
 ---
 

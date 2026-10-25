@@ -120,13 +120,14 @@
       "children": [
         { "name": "MASTER_INDEX.md (living)", "id": "1MV3We6Jnktsf_ah97JgmQF5b6YAyf_1i", "kind": "md", "status": "ENUMERATED" },
         { "name": "00_CONTROL", "id": null, "kind": "layer", "status": "MAPPED" },
-        { "name": "10_LIVING_TREE", "id": "10cOlqCO15oLCfDVRf_cwap36kEm5qZnu", "kind": "folder", "status": "ENUMERATED" },
+        { "name": "08_VERA_BISHOP", "id": "1k0yG6e8x0dD7xm1hmCAXMybOfhb5imDP", "kind": "layer", "status": "RESTRUCTURED_2026-10-25" },
+        { "name": "10_LIVING_TREE", "id": "10cOlqCO15oLCfDVRf_cwap36kEm5qZnu", "kind": "folder", "status": "ENUMERATED", "path": "08_VERA_BISHOP/02_LIVING_TREE" },
         { "name": "17_DOCUMENTATION", "id": "1wE38hfr0wGhuXFazWmDvOg2i1fDkubY_", "kind": "folder", "status": "MAPPED" },
         { "name": "19_LEGACY_AND_ARCHIVE", "id": "1uAJlM4HYKaCx1tX21zLQA4lSKxfdGz8t", "kind": "folder", "status": "ENUMERATED" },
         { "name": "20_QAZ_ACADEMY", "id": "1sb-sxxkvBUU0qUIdAdfbOprzNxYKGLLs", "kind": "folder", "status": "ENUMERATED" }
       ],
-      "notes": "Target architecture, not built software — stated in MASTER_INDEX.md and still true. 10_LIVING_TREE (00_root, 01_trunk, 02_bark, 03_branches b1_perception..b7_action, 04_limbs, 05_leaves, 06_sandbox, 07_tests, 08_vendor_veracodex) expresses the same Vera metaphor already implemented in vera_bishop/ on GitHub. The two have never been cross-linked.",
-      "next": "Link 10_LIVING_TREE to vera_bishop/; populate 17_DOCUMENTATION from the repo."
+      "notes": "Target architecture, not built software — stated in MASTER_INDEX.md and still true. 08_VERA_BISHOP now holds five buckets (00_DRIVE_BUILD_2026-09-29, 01_VP_SOURCE_MIGRATION, 02_LIVING_TREE, 03_LEGACY_UNVERIFIED, 04_QUARANTINE_NONFUNCTIONAL); its core/ is in the trash and apk_projects/apk_builds are empty. 10_LIVING_TREE mirrors v5.2.0/vera_bishop/ in the repo, which is canonical and byte-identical to v0.4.0/vera_bishop/.",
+      "next": "Classify 03_LEGACY_UNVERIFIED folder by folder (gap register D5); populate 17_DOCUMENTATION from the repo."
     },
     {
       "slug": "07_legacy_archive",
