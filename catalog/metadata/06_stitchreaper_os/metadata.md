@@ -32,11 +32,11 @@ catalog_built: 2026-10-25
 
 ## Notes
 
-Target architecture, not built software — stated in MASTER_INDEX.md and still true. 08_VERA_BISHOP now holds five buckets (00_DRIVE_BUILD_2026-09-29, 01_VP_SOURCE_MIGRATION, 02_LIVING_TREE, 03_LEGACY_UNVERIFIED, 04_QUARANTINE_NONFUNCTIONAL); its core/ is in the trash and apk_projects/apk_builds are empty. 10_LIVING_TREE mirrors v5.2.0/vera_bishop/ in the repo, which is canonical and byte-identical to v0.4.0/vera_bishop/.
+Target architecture, not built software — stated in MASTER_INDEX.md and still true. 08_VERA_BISHOP now holds five buckets (00_DRIVE_BUILD_2026-09-29, 01_VP_SOURCE_MIGRATION, 02_LIVING_TREE, 03_LEGACY_UNVERIFIED, 04_QUARANTINE_NONFUNCTIONAL); its legacy core engine (core/, 1iUysR8…) is not trashed and apk_projects/apk_builds are empty. VBStruct's two parallel six-folder environment trees were compared on 2026-10-25, not assumed: the first is empty at every level, the second carries Shell/StitchReaperOS_dev, Shell/GROK log, three Python files plus vera_core/, and Developer/tools + Developer/quarantine. They share folder names and no files, so nothing was collapsed. 10_LIVING_TREE mirrors v5.2.0/vera_bishop/ in the repo, which is canonical and byte-identical to v0.4.0/vera_bishop/.
 
 ## Next action
 
-Classify 03_LEGACY_UNVERIFIED folder by folder (gap register D5); populate 17_DOCUMENTATION from the repo.
+Decide where the VBStruct/Shell/StitchReaperOS_dev Studio Archives UI belongs; classify 03_LEGACY_UNVERIFIED folder by folder (gap register D5); populate 17_DOCUMENTATION from the repo.
 
 ---
 

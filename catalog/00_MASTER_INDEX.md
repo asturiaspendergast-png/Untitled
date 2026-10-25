@@ -174,6 +174,19 @@ The runnable academy lives in this repo, not in Drive: `qaz_academy/` at the rep
 generators in `scripts/qaz_*.py`. Both were restored on 2026-10-25 from `v5.2.0/`, which is the
 frozen release; the root is the working copy.
 
+**Duplicate groups: closed by per-file hash.** The charter set is byte-identical per format
+(PDF `27dd8c22…` / `97060e04…` ×5, ZIP `6663b13e…` / `91d59402…` ×4, MD `9f338d80…` ×1), as is the
+roadmap triad (`022ab9bb…` ×3, `3da3cdfb…` ×4, `e5054324…` ×2). Every file in those groups was
+fetched on its own signed URL — never a reused link — and hashed locally; local md5 matched Drive's
+md5 for **40 of 40** fetched files, so each sha256 is computed from bytes confirmed twice.
+`00_SOURCE_CHARTER` holds one canonical copy of each of the six formats. Eighteen surplus copies sit
+in quarantine: 9 in `00_SOURCE_CHARTER/duplicates_superseded` (3 charter + 6 roadmap) and 9 in
+`19_LEGACY_AND_ARCHIVE/QUARANTINE/duplicates_superseded` (4 charter + 5 Vera modules). Nothing was
+deleted. The six `QAZ_Mathematics_Reference.md` files under
+`QAZ html project (incomplete)/Mathematics` have six different hashes and remain six revisions; the
+two `QAZ_CHARTER_AND_VERA_RECONCILIATION_FINDINGS.md` copies differ at 9,739 vs 9,674 B and are two
+revisions, not a pair. Per-file records: [QAZ_AND_SCRIPT_MIGRATION.md](QAZ_AND_SCRIPT_MIGRATION.md) §5.
+
 ---
 
 ## 7. StitchReaper OS scaffold
@@ -243,6 +256,18 @@ canonical code; the Drive copy is a mirror, not a second source.
 | `00_BOOK_MASTER_LOG.md` | `1A6_oZc0…` (7,490), `1J_55VgYW…` (6,287), `1EHZKOCh…` (11,072) | **different sizes = different books** | *not* duplicates |
 
 **Nothing in this registry has been deleted, merged or moved.** Size-equality is evidence, not proof; only a hash pass can promote `EXACT_DUPLICATE` to verified.
+
+That hash pass has now been run for everything this mission covered — the charter archive, the roadmap
+triad, the nine-file Vera module set, the four `Base/01_core_engine` twins and the two
+`QAZ_CHARTER_AND_VERA_RECONCILIATION_FINDINGS.md` copies. Those rows are no longer size-only: their
+per-file md5 + sha256, and the verdict for each, are in
+[QAZ_AND_SCRIPT_MIGRATION.md](QAZ_AND_SCRIPT_MIGRATION.md) §5.2. (The two `KAT_ADDENDUM_4` files are
+settled by different names, sizes and md5s rather than by fetch.) The **rest of this table is still
+size-confirmed only** — the ChatGPT export set, the web scaffold, `wizard of war`, the
+`WORKSPACE5_HIERARCHY_REFERENCE` pair and the `Vera / Dense / Here's-the-plan` triplet are outside the
+QAZ/Vera duplicate mission, were not fetched, and are left exactly as recorded. `Vera_Forge_0.3` was
+hashed (`e42ee8b6…` on all three) and its two suffixed copies are in `QUARANTINE` — see the Vera
+consolidation ledger.
 
 ---
 

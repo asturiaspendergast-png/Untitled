@@ -31,11 +31,11 @@ catalog_built: 2026-10-25
 
 ## Notes
 
-02_ASSESSMENTS is empty by design (no content exists; fabricating it would violate the charter). The 2026-10-25 pass lifted the six layers out of the QAZ/ -> 'QAZ Academy ' wrappers so they are direct children, retired both empty wrappers to 19_LEGACY_AND_ARCHIVE, and moved the QAZ html project and Reference materials up beside them. No QAZ artifact sits at the Drive root. The runnable academy is the repo working copy at qaz_academy/ (395 files, 4 tracks, 120 modules, 360 lessons, validate 0 errors), restored from v5.2.0/ with its generators in scripts/qaz_*.py.
+02_ASSESSMENTS is empty by design (no content exists; fabricating it would violate the charter). The 2026-10-25 pass lifted the six layers out of the QAZ/ -> 'QAZ Academy ' wrappers so they are direct children, retired both empty wrappers to 19_LEGACY_AND_ARCHIVE, and moved the QAZ html project and Reference materials up beside them. No QAZ artifact sits at the Drive root. The runnable academy is the repo working copy at qaz_academy/ (395 files, 4 tracks, 120 modules, 360 lessons, validate 0 errors), restored from v5.2.0/ with its generators in scripts/qaz_*.py. Duplicate audit 2026-10-25 (per-file hash proof, ledger §5): every file in every group was fetched on its own signed URL and hashed locally — 40 of 40 local md5s matched Drive's md5. QAZ_CHARTER PDF md5 27dd8c22363f248251b17c30050ca5c5 / sha256 97060e04… (5 copies), ZIP 6663b13e6687ade6c7398c65ec40f937 / 91d59402… (4), MD 9f338d805850ad1729c1903e8d8d412f / 6917abe2… (1); MASTER_PLAN_ROADMAP-QAZ_CHARTER md 022ab9bb… / 93d389a9… (3), pdf 3da3cdfb… / 55164081… (4), zip e5054324… / 07549517… (2). One canonical of each format is now in 00_SOURCE_CHARTER; 18 surplus copies sit in quarantine (9 in 00_SOURCE_CHARTER/duplicates_superseded = 3 charter + 6 roadmap; 9 in QUARANTINE/duplicates_superseded = 4 charter + 5 Vera modules), 9 of them moved by this mission; 0 deleted. The six QAZ_Mathematics_Reference.md files under QAZ html project/Mathematics have six different hashes — revisions, kept.
 
 ## Next action
 
-Hash the QAZ_CHARTER PDF/ZIP copies before collapsing them; decide where the VBStruct/Shell/StitchReaperOS_dev Studio Archives UI belongs.
+Decide where the VBStruct/Shell/StitchReaperOS_dev Studio Archives UI belongs; classify 03_LEGACY_UNVERIFIED folder by folder (gap register D5).
 
 ---
 
