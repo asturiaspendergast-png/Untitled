@@ -7,14 +7,14 @@ seq,account,page_id,title,parent,status,drive_file,drive_id,block_count,chars,ve
 6,A1,3c9b95cd-bef8-80cc-af2c-dfa4c762e99e,Click the blue button to add a task,db:3c9b95cd-bef8-809e-9cd8-c2c6bff191ac,DEFERRED,,,,,
 7,A1,3c9b95cd-bef8-80eb-8fff-f45e25f36916,Check the box to mark items as done,db:3c9b95cd-bef8-809e-9cd8-c2c6bff191ac,DEFERRED,,,,,
 8,A1,81db95cd-bef8-83ce-9f6e-013bc646f095,Vera Bishop,db:d3db95cd-bef8-82df-b0d8-014512d331ec,DEFERRED,,,,,
-9,A1,3c9b95cd-bef8-811f-9f5b-d66cca2ab098,"Section 30 — Functional Analysis, Operator Algebras & Infinite-Dimensional Spaces",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED,,,,,
-10,A1,3c9b95cd-bef8-8133-8b3a-c203a8a63cb2,"Section 28 — Commutative Algebra, Rings, Ideals & Schemes",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED,,,,,
-11,A1,3c9b95cd-bef8-81a4-bcac-d89ca8da6d97,"Section 29 — Algebraic Geometry, Varieties & Sheaf Theory",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED,,,,,
-12,A1,3c9b95cd-bef8-81c0-b543-eb1c80e29031,"Section 27 — Homological Algebra, Derived Categories & Spectral Machinery",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED,,,,,
-13,A1,3c9b95cd-bef8-8125-a351-db3455d9e88e,Section 31 — Measure Theory & Lebesgue Integration,3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED,,,,,
-14,A1,3c9b95cd-bef8-8138-9a00-f8d4d7f12a9c,"Section 33 — Numerical Analysis, Approximation & Scientific Computing",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED,,,,,
-15,A1,3c9b95cd-bef8-815a-8d0e-c1b46e18a8b9,"Section 32 — Partial Differential Equations, Distribution Theory & Green Functions",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED,,,,,
-16,A1,3c9b95cd-bef8-8190-8d7d-cd2e48d19796,"Section 34 — Optimization, Variational Calculus & Optimal Control",3c9b95cd-bef8-81ad-80da-e774cdf3a094,DEFERRED,,,,,
+9,A1,3c9b95cd-bef8-811f-9f5b-d66cca2ab098,"Section 30 — Functional Analysis, Operator Algebras & Infinite-Dimensional Spaces",3c9b95cd-bef8-81ad-80da-e774cdf3a094,MIGRATED,030_A1_section-30-functional-analysis.md,1POHRPBocdgYIootU8TbvLfW3y3kXG9bO,unknown,5563,yes
+10,A1,3c9b95cd-bef8-8133-8b3a-c203a8a63cb2,"Section 28 — Commutative Algebra, Rings, Ideals & Schemes",3c9b95cd-bef8-81ad-80da-e774cdf3a094,MIGRATED,028_A1_section-28-commutative-algebra.md,1EMria0xnt3S1plOJLn5EKHZ79oAQPGx8,unknown,3689,yes
+11,A1,3c9b95cd-bef8-81a4-bcac-d89ca8da6d97,"Section 29 — Algebraic Geometry, Varieties & Sheaf Theory",3c9b95cd-bef8-81ad-80da-e774cdf3a094,MIGRATED,029_A1_section-29-algebraic-geometry.md,16PY60RYxZdeNZ1HnP-uCFGQ-Sv04axtb,unknown,4195,yes
+12,A1,3c9b95cd-bef8-81c0-b543-eb1c80e29031,"Section 27 — Homological Algebra, Derived Categories & Spectral Machinery",3c9b95cd-bef8-81ad-80da-e774cdf3a094,MIGRATED,027_A1_section-27-homological-algebra.md,1zVw0p17SarnazlUm1N3Ed4YsCkFD9khf,unknown,4382,yes
+13,A1,3c9b95cd-bef8-8125-a351-db3455d9e88e,Section 31 — Measure Theory & Lebesgue Integration,3c9b95cd-bef8-81ad-80da-e774cdf3a094,MIGRATED,031_A1_section-31-measure-theory.md,1LeOlH_iXyJAZkb41GwUxztpRhW_QrKCp,unknown,4656,yes
+14,A1,3c9b95cd-bef8-8138-9a00-f8d4d7f12a9c,"Section 33 — Numerical Analysis, Approximation & Scientific Computing",3c9b95cd-bef8-81ad-80da-e774cdf3a094,MIGRATED,033_A1_section-33-numerical-analysis.md,18jqkGjbWy7k_X7b7-teCNeHNMZ3x2VUG,unknown,4570,yes
+15,A1,3c9b95cd-bef8-815a-8d0e-c1b46e18a8b9,"Section 32 — Partial Differential Equations, Distribution Theory & Green Functions",3c9b95cd-bef8-81ad-80da-e774cdf3a094,MIGRATED,032_A1_section-32-partial-differential-equations.md,1EyDUbhreNKJ3FURiM_Ul5qeSoySKTf2B,unknown,4885,yes
+16,A1,3c9b95cd-bef8-8190-8d7d-cd2e48d19796,"Section 34 — Optimization, Variational Calculus & Optimal Control",3c9b95cd-bef8-81ad-80da-e774cdf3a094,MIGRATED,034_A1_section-34-optimization-and-optimal-control.md,1v0Fdb0TdO0TH6IJkOJZ1gVdmf1i2_bNb,unknown,4971,yes
 17,A1,3cab95cd-bef8-8108-bb8b-c3e16a29fc74,002 core/config/capabilities.py,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED,,,,,
 18,A1,3cab95cd-bef8-812a-b3ab-df9fcd70b0cd,103 consolidation engine,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED,,,,,
 19,A1,3cab95cd-bef8-816f-98b8-d698f315139e,099 cognitive integration tests,db:72c45c63-1f8e-4ac4-86cc-4ddc97fba042,DEFERRED,,,,,

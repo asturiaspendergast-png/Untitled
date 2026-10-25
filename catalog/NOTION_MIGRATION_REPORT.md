@@ -156,3 +156,61 @@ Blocked by size until block-walking is implemented: *Historical Versions*, *Tomm
 ## 7. Rating discipline (unchanged, nothing done this turn)
 
 No manuscript prose was fetched, rated, or indexed in this turn, so no rating work was required and none was performed. The established separation stands: repo artefacts carry IDs, titles and counts only — **no extracted Notion prose is committed here**; the four pages with authored text live only in Drive. When manuscript pages are migrated, `S0–S4` sexual explicitness and `V0–V4` violence stay independent axes with line/page coordinates instead of quoted passages, so a horror scene cannot be mislabelled as erotica.
+
+---
+
+## 8. Pass 2 — eight notation pages and the chunking workaround (2026-10-25)
+
+### 8.1 The line-chunking idea — where it applies and where it cannot
+
+`NOTION_GET_PAGE_MARKDOWN` accepts only `page_id` and `include_transcript`. There is **no offset or line-range parameter**, so "copy lines 1–43, then continue from 44" cannot be done at the markdown-export level. It *can* be done one layer down, at block children, and that is what the probe confirms.
+
+The blocker is **payload size, not block count**:
+
+| Probe | Request | Result |
+|---|---|---|
+| `014` Thomas Compendium | `page_size: 100` | clipped — "result too large" |
+| `014` Thomas Compendium | `page_size: 5` | **complete, untruncated**, `has_more: true`, cursor returned |
+| Tommy charter `3d3b95cd-…-8071-…` | `page_size: 20` | **complete, untruncated**, `has_more: true`, `next_cursor: 3aab393f-9160-4ccf-b56d-3c4d1c17adea` |
+
+So the working recipe is: walk at `page_size` 5–20, follow `next_cursor`, render each chunk to Markdown, and write the chunks as numbered parts. The mechanism is now proven against two real oversize pages. What is **not** done is carrying a whole oversize page across it — see §8.4.
+
+### 8.2 Eight Section pages migrated
+
+All fetched with `NOTION_GET_PAGE_MARKDOWN`; every one returned `truncated: false` and `unknown_block_ids: []`. This batch is the mathematics notation corpus, Sections 27–34.
+
+| File | Drive ID | Bytes | Chars |
+|---|---|---|---|
+| `027_A1_section-27-homological-algebra.md` | `1zVw0p17SarnazlUm1N3Ed4YsCkFD9khf` | 4,428 | 4,382 |
+| `028_A1_section-28-commutative-algebra.md` | `1EMria0xnt3S1plOJLn5EKHZ79oAQPGx8` | 3,733 | 3,689 |
+| `029_A1_section-29-algebraic-geometry.md` | `16PY60RYxZdeNZ1HnP-uCFGQ-Sv04axtb` | 4,250 | 4,195 |
+| `030_A1_section-30-functional-analysis.md` | `1POHRPBocdgYIootU8TbvLfW3y3kXG9bO` | 5,621 | 5,563 |
+| `031_A1_section-31-measure-theory.md` | `1LeOlH_iXyJAZkb41GwUxztpRhW_QrKCp` | 4,712 | 4,656 |
+| `032_A1_section-32-partial-differential-equations.md` | `1EyDUbhreNKJ3FURiM_Ul5qeSoySKTf2B` | 4,939 | 4,885 |
+| `033_A1_section-33-numerical-analysis.md` | `18jqkGjbWy7k_X7b7-teCNeHNMZ3x2VUG` | 4,624 | 4,570 |
+| `034_A1_section-34-optimization-and-optimal-control.md` | `1v0Fdb0TdO0TH6IJkOJZ1gVdmf1i2_bNb` | 5,029 | 4,971 |
+
+These are the **first genuinely substantive pages** in the migration. Unlike the stubs, each carries authored content: a mission statement, numbered notation entries, a worldwide-convention note, a symbol-collision table, and a master index of 17–29 catalog numbers. All eight were written as `MIGRATED`, not empty.
+
+### 8.3 Verification — 8/8 byte-exact
+
+Every one of the eight was re-downloaded from Drive and checked three ways:
+
+| Check | Result |
+|---|---|
+| Downloaded bytes == Drive-reported `size` | **8/8** |
+| Front-matter `notion_page_id` matches the source page | **8/8** |
+| Terminal master-index token present in the last 400 chars (proves no truncation on write) | **8/8** |
+
+Per-file bytes: 4,428 · 3,733 · 4,250 · 5,621 · 4,712 · 4,939 · 4,624 · 5,029 — each identical on both sides.
+
+### 8.4 What is still not done
+
+- **No oversize page has been fully transferred yet.** The recipe in §8.1 is proven; the transcription across it is not. This is the honest blocker, not a permission or tooling one.
+- **170 → 162 rows remain unmigrated**: 158 `DEFERRED`, 1 `DEFERRED_EMPTY_BODY`, 1 `FAILED_FETCH_404` (page not shared with the integration), 1 `FAILED_OVERSIZE_TRUNCATED`, 1 `OVERSIZE_DEFERRED`.
+- **`char_count` is `null` in this batch's front-matter.** It cannot be self-measured while writing, so it is measured on download and recorded in the manifest instead of guessed. `block_count` is `unknown` for all eight: they were never block-walked.
+- **`030` carries a render anomaly.** The involution in §30.19 appears in Notion's own export as the escaped sequence `\$amapsto a\^\*\$`. It is reproduced verbatim with an in-file note; it was not "fixed", because correcting it would be editing the source rather than migrating it.
+
+### 8.5 Folder state
+
+`NOTION CONTENT` lists **35 children: 34 migrated files plus `_PIPELINE_PROBE.md`**. Manifest rows carrying a Drive ID: 34. The two numbers agree.

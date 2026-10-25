@@ -14,10 +14,12 @@ Reconciliation and failure log: **[NOTION_MIGRATION_REPORT.md](NOTION_MIGRATION_
 | | Count |
 |---|---|
 | Distinct pages catalogued | 196 (186 A1 + 10 A2) |
-| Migrated to `NOTION CONTENT` | **26** |
-| — of those, re-download byte-verified | 11 |
-| — of those, carrying authored prose (rest are empty-bodied DB rows) | 4 |
-| Remaining backlog | 170 |
+| Migrated to `NOTION CONTENT` | **34** |
+| — of those, re-download byte-verified | 19 |
+| — of those, carrying authored prose (rest are empty-bodied DB rows) | 14 |
+| Remaining backlog | 162 |
+
+Turn 3 (2026-10-25) added eight **substantive** pages — Sections 27–34 of the mathematics notation corpus, `027`–`034`. They are the first migrated pages that are real content rather than stubs: each has a mission statement, numbered notation entries, a symbol-collision table and a 17–29 entry master index. All eight re-downloaded byte-exact (see report §8.3).
 | Failed to fetch | 1 — `3d4b95cd-bef8-8115-b5b7-f3bfe5944e6e` (404) |
 | Failed because the export clipped | 2 — `3ffb95cd-bef8-8149-a506-ca9b5cee9c57`, `3d3b95cd-bef8-8071-8f6f-c8db334b1661` |
 
@@ -59,7 +61,22 @@ IDs, titles and counts only — full text lives in Drive. `body` shows whether t
 
 **Read this table before trusting the count.** 18 of the 26 migrated pages have no body at all. Of the other 8, `004` is only an embedded database block and `005` is Notion's own onboarding template. **Six carry the owner's authored prose: `001`, `002`, `003`, `014`, `017`, `018`** — the last three from this turn. Stub files are honest stubs (`empty: true` in front-matter), not real content.
 
-**Still uncopied but high value:** the QAZ engine specs, the Thomas Compendium sections 01–34, the Vera 001–210 module ledger, and the three built curriculum unit nodes (00–02).
+### Turn 3 — Sections 27–34, `027`–`034`
+
+| # | Notion page | Title | Body | Chars | Verified |
+|---|---|---|---|---|---|
+| 027 | `3c9b95cd-…-81c0-…` | Section 27 — Homological Algebra, Derived Categories & Spectral Machinery | full | 4,382 | yes |
+| 028 | `3c9b95cd-…-8133-…` | Section 28 — Commutative Algebra, Rings, Ideals & Schemes | full | 3,689 | yes |
+| 029 | `3c9b95cd-…-81a4-…` | Section 29 — Algebraic Geometry, Varieties & Sheaf Theory | full | 4,195 | yes |
+| 030 | `3c9b95cd-…-811f-…` | Section 30 — Functional Analysis, Operator Algebras & ∞-dim Spaces | full (1 render anomaly) | 5,563 | yes |
+| 031 | `3c9b95cd-…-8125-…` | Section 31 — Measure Theory & Lebesgue Integration | full | 4,656 | yes |
+| 032 | `3c9b95cd-…-815a-…` | Section 32 — PDEs, Distribution Theory & Green Functions | full | 4,885 | yes |
+| 033 | `3c9b95cd-…-8138-…` | Section 33 — Numerical Analysis & Scientific Computing | full | 4,570 | yes |
+| 034 | `3c9b95cd-…-8190-…` | Section 34 — Optimization, Variational Calculus & Optimal Control | full | 4,971 | yes |
+
+**Still uncopied but high value:** the QAZ engine specs (`Master Hierarchy`, `Four Catalog Architecture`, the Specification series), the Thomas Compendium sections 01–26, the Vera 001–210 module ledger, and the three built curriculum unit nodes (00–02).
+
+**Oversize transfer is specified but not executed.** `NOTION_GET_PAGE_MARKDOWN` has no line-range parameter, so the chunked approach runs on block children at `page_size` 5–20 with `next_cursor` — proven against `014` (100 blocks clipped, 5 did not) and the Tommy charter (20 blocks returned complete with a live cursor). No oversize page has yet been carried across that path; report §8.4 states this as an open job, not a completed one.
 
 > **Correction to the prior pass.** `drive_organization/MISSION_PASS_2.md` §5.1 concluded that new files cannot be uploaded to Drive and that only a pre-staged download could be written. That is no longer true and was probably never fully true: `CREATE_FILE_FROM_TEXT` writes up to 10 MB of text directly into a named folder. The `UPLOAD_FILE` path genuinely still fails for local files (tested — "file does not exist in storage"), but text creation works. The consequence is that Markdown, CSV and JSON can be migrated into Drive directly; binaries cannot.
 
