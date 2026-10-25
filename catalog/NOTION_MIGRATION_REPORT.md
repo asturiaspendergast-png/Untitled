@@ -258,7 +258,8 @@ So that row was a transient failure, not a permissions wall. It is the one `FAIL
 | Drive children in `NOTION CONTENT` | **38 = 37 files + `_PIPELINE_PROBE.md`** |
 | — the extra file over the row count is `035`, split into 2 parts | |
 | Remaining backlog | **160** |
-| Rows in a failed state | **0** (`FAILED_FETCH_404` is now closed) |
+| Rows in a *fetch*-failure state | **0** — the sole `FAILED_FETCH_404` is closed |
+| Rows still flagged non-actionable | **1** — `FAILED_OVERSIZE_TRUNCATED` (Historical Versions), needs the same chunked treatment |
 
 ### 9.5 The 30-item backlog
 

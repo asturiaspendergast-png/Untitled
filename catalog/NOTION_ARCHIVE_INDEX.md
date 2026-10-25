@@ -15,7 +15,7 @@ Reconciliation and failure log: **[NOTION_MIGRATION_REPORT.md](NOTION_MIGRATION_
 |---|---|
 | Distinct pages catalogued | 196 (186 A1 + 10 A2) |
 | Migrated to `NOTION CONTENT` | **36** (35 complete + 1 partial) |
-| — of those, re-download byte-verified | 21 |
+| — of those, re-download byte-verified | 20 |
 | — of those, carrying authored prose (rest are empty-bodied DB rows) | 16 |
 | Remaining backlog | **160** |
 
@@ -25,7 +25,7 @@ Turn 3 (2026-10-25) added eight **substantive** pages — Sections 27–34 of th
 
 Drive child count is **38 = 37 files + `_PIPELINE_PROBE.md`**. Manifest rows with a `drive_id`: **36**. The two differ by one because `035` (the Tommy charter) is split across two part files, and they reconcile exactly once that is accounted for.
 
-**Pass 3 (2026-10-25):** the chunked transfer ran for real. Tommy charter parts 1–2 (`035`, blocks 1–40 of an unfinished page) are written with a stored `resume_cursor`; `036` Scheduling & Workload Model was recovered from a transient 404 and verified. Zero rows remain in a failed state. Report §9 has the numbers.
+**Pass 3 (2026-10-25):** the chunked transfer ran for real. Tommy charter parts 1–2 (`035`, blocks 1–40 of an unfinished page) are written with a stored `resume_cursor`; `036` Scheduling & Workload Model was recovered from a transient 404 and verified. The only `FAILED_FETCH_404` is now closed; one row remains `FAILED_OVERSIZE_TRUNCATED` (Historical Versions) and awaits the same chunked treatment. Report §9 has the numbers.
 
 **The 196 is a floor, not a total.** Paginated search returned 221 slots containing only 196 distinct IDs: one entire 25-slot window repeated verbatim, and a cursor did not resume where the previous pass ended. The sort key (`last_edited_time`) has large blocks of byte-identical timestamps, so cursor pagination is unstable and may skip as well as repeat. Do not quote a Notion page total until the databases are enumerated directly.
 
