@@ -66,8 +66,9 @@ restart. The test count went 235 → 247.
 |---|---|
 | `Vera Bishop Brain.zip` (60 KB) | **Scaffold, not source.** 210 files, only 13 non-empty. Two "master" text files are generic Python/C++ syntax cheat-sheets. The only real content is a socket bridge sketch: Python holds short-term memory, C++ holds long-term, `memory_transfer.py` loops data across. That is the `backdoor.cpp` idea from `TOODO.txt`, and it is already superseded by the Codex. **Not merged.** |
 | `StitchReaperApp.zip` (7.8 KB) | Stub Android app: `MainActivity` + five empty fragments (game, terminal, file manager, lessons, settings). UI only, no logic. Kept as a layout reference. |
-| `ArcaneWardrobeRPG-*.zip` (14 variants, 13–81 MB) | **The wardrobe is present** and duplicated six ways. These are the real Godot/Android projects behind the avatar. Not opened in this pass: asset work, not code work. |
-| `Vera stuff.zip` (**5.2 GB**) | **Unread.** The Drive download tool refuses anything that large for its staging area, and the direct URL needs a browser login. Split it into parts under ~4 GB (or just the APKs) and it can be read the same way as the rest. |
+| `ArcaneWardrobeRPG-*.zip` (14 files, 8 distinct builds, 13–81 MB) | **The wardrobe is present, and it is the real one.** `ArcaneWardrobeRPG-Full-Project-v0.7.0` is `ArcaneWardrobeRPG-v7`: a Kotlin/Jetpack-Compose creator plus a Godot 4.7.2 gameplay slice, carrying **1,279 `.glb` modules** (638 selectable assets in the app, the same set mirrored under `godot_gameplay/assets/`), five body profiles, six glTF morph targets and a weighted skeleton. |
+| **No APK anywhere readable** | The project's own README says it plainly: *"a compiled APK is not included… No APK has been successfully compiled in this authoring workspace."* An Android CI workflow is present so GitHub Actions can build one. So the APK was never uploaded because it was never built — see §4, gap 8. |
+| `Vera stuff.zip` (**5.2 GB**) | **Unread.** The Drive download tool refuses anything that large for its staging area, and the direct URL needs a browser login. Split it into parts under ~4 GB and it can be read the same way as the rest. |
 
 Reference repos also arrived (`ChatGPT-main`, `cocos2d-x`, `espeak-ng`,
 `awesome-machine-learning`, `cryptography`, `conda`, `airflow`…). They are
@@ -88,7 +89,7 @@ asset or device only the owner can supply).
 | 5 | **The archive is not merged** (~210 scripts) | open | Register C: three passes, one per branch cluster. Only the thought lattice has been ported. |
 | 6 | **No real sensors** | blocked | Camera, microphone, accelerometer, chemical sensors. An organ implements `SensePort`; that boundary is already right. |
 | 7 | **No LLM / no conversation** | deliberate seam | Language is template-built from percepts, so it cannot hallucinate. `direct` and `code` routes refuse instead of inventing. |
-| 8 | **Real rig + APK** | blocked | The Godot side is a placeholder capsule that moves correctly. The wardrobe meshes and seven animations are asset work; the APK needs a Godot export. |
+| 8 | **Real rig + APK** | blocked, and smaller than it looked | Vera's bridge drives seven poses. The wardrobe rig ships **four clips — Idle, Walk, Run, Cast** — so `look`, `talk`, `reach`, `drink` and `rest` have no source animation to import yet. The meshes are its own README's "iterative blockout assets, not artist-finished sculpts". The APK has never been compiled. |
 | 9 | **No C++ terminal bridge** | open | StitchRIP is Python; a C++ host would bind through the same `vera` builtin. Not started, and not needed while the terminal is deferred. |
 
 ## 5. The next three passes, in order
@@ -111,9 +112,14 @@ source, and an abandonment rule. The executive consults them after survival and
 before exploration. This is the difference between a loop that reacts and an
 agent that is doing something.
 
-Blocked on the owner: the wardrobe rig and the Godot export (gap 8), real
-sensors (gap 6), and splitting `Vera stuff.zip` if it holds anything that is
-not already in the tree.
+Blocked on the owner: authoring the five missing animation clips or accepting
+four poses and a `look`/`talk`/`reach` fallback (gap 8); real sensors (gap 6);
+and splitting `Vera stuff.zip` if it holds anything not already in the tree.
+
+One compatibility note for gap 8: the wardrobe's Godot slice targets **4.7.2**,
+while Vera's placeholder rig targets **4.3**. The character should be imported
+into Vera's project rather than the other way round, because the bridge and the
+pose names live on Vera's side.
 
 ## 6. How to check any of this
 
