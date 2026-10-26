@@ -57,6 +57,27 @@ DEFAULT_TTL = 80
 #: Closed goals are history; open ones are never pruned.
 MAX_HISTORY = 64
 
+#: A goal derived from memory is a guess about what matters, so it gets a
+#: shorter window than a host's explicit intention: 40 ticks is long enough to
+#: cross the room and look, and short enough that a wrong guess gets out of the
+#: way. The subject then cools down for 120 ticks, so one summary cannot become
+#: a treadmill of identical intentions.
+DERIVED_TTL = 40
+DERIVE_COOLDOWN = 120
+
+#: Only a recent summary is worth acting on. A pattern last seen a hundred
+#: ticks ago describes who she was, not where she is.
+DERIVE_FRESHNESS = 60
+
+#: The consolidator's own support floor. A subject that did not qualify for a
+#: summary cannot qualify for a goal either.
+DERIVE_MIN_SUPPORT = 5
+
+#: Labels that are events or places of speech rather than things in the room.
+#: Deriving "go to warning" would be a category error, not an intention.
+SKIP_SUBJECTS = frozenset({"body", "memory", "warning", "contradiction",
+                           "surroundings", "someone", "room"})
+
 OPEN, DONE, ABANDONED = "open", "done", "abandoned"
 
 
@@ -151,6 +172,10 @@ class GoalLedger:
     last_tick: int = 0
     #: Summary of the last :meth:`advance`, for telemetry only.
     last: dict[str, Any] = field(default_factory=dict)
+    #: Subject -> tick it was last turned into a derived goal. This is part of
+    #: the state, not telemetry: a restart must not re-derive the same intention
+    #: immediately, and a lost goal write must not forget that it existed.
+    derived: dict[str, int] = field(default_factory=dict)
     #: Where the ledger lives between processes; not part of its state.
     path: str | None = field(default=None, repr=False, compare=False)
 
@@ -301,7 +326,9 @@ class GoalLedger:
                 self.complete(goal.goal_id, now)
                 completed.append(goal.goal_id)
                 continue
-            if pursued == goal.goal_id:
+            if pursued == goal.goal_id and goal.last_tick < now:
+                # Guarded by the clock so a tick replayed after a crash advances
+                # progress once, not twice.
                 goal.progress += 1
                 goal.last_tick = now
                 progressed.append(goal.goal_id)
@@ -329,6 +356,7 @@ class GoalLedger:
             "max_open": self.max_open,
             "ttl": self.ttl,
             "last": dict(self.last),
+            "derived": {subject: tick for subject, tick in sorted(self.derived.items())},
             "store": self.path,
         }
 
@@ -338,6 +366,8 @@ class GoalLedger:
             "max_open": self.max_open,
             "ttl": self.ttl,
             "last_tick": self.last_tick,
+            # Additive since format 1: older files simply have no derivations.
+            "derived": {subject: tick for subject, tick in sorted(self.derived.items())},
             "goals": [g.to_dict() for g in self.goals],
         }
 
@@ -350,6 +380,8 @@ class GoalLedger:
             max_open=int(data.get("max_open", 3)),
             ttl=int(data.get("ttl", DEFAULT_TTL)),
             last_tick=int(data.get("last_tick", 0)),
+            derived={str(subject): int(tick)
+                     for subject, tick in dict(data.get("derived", {})).items()},
             path=str(path) if path is not None else None,
         )
         seen: set[str] = set()
@@ -382,3 +414,102 @@ class GoalLedger:
             return cls(path=str(path), **kwargs)
         data = json.loads(path.read_text(encoding="utf-8"))
         return cls.from_dict(data, path=path)
+
+
+@dataclass
+class GoalDerivation:
+    """Turn a consolidated pattern into at most one intention at a time.
+
+    The gap this closes: consolidation wrote summaries and the executive could
+    use them (a familiar subject stopped being a destination), but nothing ever
+    *asked her to do* anything with a memory. A goal now comes from her own
+    history rather than only from a host.
+
+    The selection rule is deliberately small and total:
+
+    * only a summary with support at least :data:`DERIVE_MIN_SUPPORT`, last
+      seen within :data:`DERIVE_FRESHNESS` ticks, whose subject is visible now
+      — a goal that could not be pursued this tick is not yet an intention;
+    * never a subject already open, never an event label (``warning``,
+      ``memory``) and never a namespaced label (``room:window``); the ledger
+      only speaks in things in front of her;
+    * one per call (one tick), so consolidation cannot flood the ladder;
+    * the ledger's own ``max_open`` is the hard bound, and a subject cools down
+      for :data:`DERIVE_COOLDOWN` ticks after it has been used.
+
+    Deterministic: ties are broken by support, then recency, then name, and the
+    clock is the tick, never the wall.
+    """
+
+    cooldown: int = DERIVE_COOLDOWN
+    ttl: int = DERIVED_TTL
+    freshness: int = DERIVE_FRESHNESS
+    minimum_support: int = DERIVE_MIN_SUPPORT
+    last: dict[str, Any] = field(default_factory=dict)
+
+    def derive(
+        self,
+        ledger: GoalLedger,
+        summaries: Iterable[Any],
+        *,
+        tick: int,
+        visible: Mapping[str, tuple[float, float] | None],
+        position: tuple[float, float],
+    ) -> StandingGoal | None:
+        """Add one intention learned from memory, or explain why none was added."""
+        now = int(tick)
+        self.last = {"tick": now, "goal": None, "reason": ""}
+        if len(ledger.open_goals()) >= ledger.max_open:
+            self.last["reason"] = "ledger full"
+            return None
+
+        open_targets = {goal.target for goal in ledger.open_goals()}
+        best: tuple[tuple[int, int, str], Any] | None = None
+        for summary in summaries or ():
+            subject = str(getattr(summary, "subject", ""))
+            support = int(getattr(summary, "support", 0))
+            last_seen = int(getattr(summary, "last_tick", 0))
+            if not subject or subject in SKIP_SUBJECTS or ":" in subject:
+                continue
+            if subject in open_targets or subject not in visible:
+                continue
+            if support < self.minimum_support:
+                continue
+            if now - last_seen > self.freshness:
+                continue
+            if ledger.derived.get(subject, -(10 ** 9)) + self.cooldown > now:
+                continue
+            key = (-support, -last_seen, subject)
+            if best is None or key < best[0]:
+                best = (key, summary)
+
+        if best is None:
+            self.last["reason"] = "no qualifying summary"
+            return None
+
+        summary = best[1]
+        subject = str(summary.subject)
+        point = visible[subject]
+        action = "move" if point is not None and _distance(position, point) > REACH else "look"
+        goal = ledger.add(
+            f"check on {subject} (known from {int(summary.support)} sightings)",
+            source="consolidation",
+            action=action,
+            target=subject,
+            tick=now,
+            ttl=self.ttl,
+        )
+        if goal is None:
+            self.last["reason"] = "ledger refused the intention"
+            return None
+        ledger.derived[subject] = now
+        self.last = {
+            "tick": now,
+            "goal": goal.goal_id,
+            "subject": subject,
+            "action": action,
+            "support": int(summary.support),
+            "reason": (f"{subject} was consolidated from {int(summary.support)} "
+                       f"sightings and is visible; intention derived"),
+        }
+        return goal

@@ -14,8 +14,9 @@ way. These tests hold it to that:
   reinforcement gate or a causal demotion;
 * a goal survives a restart with its deadline and progress, and still steers
   the next tick;
-* with no goals the run is unchanged, which is the default and the reason
-  existing measurements still hold.
+* with derivation off and no goals the run is unchanged — the reactive
+  baseline a host can still ask for, now that a default run derives intentions
+  from consolidated memory (see ``test_goal_derivation.py``).
 
 The world is deliberately minimal: one visible object, out of reach, with no
 voice, food or rooms. That leaves the ladder's own "walk toward it" rule as the
@@ -285,8 +286,10 @@ class TestGoalsSteerTheLoop(GoalTestCase):
         self.assertEqual(vera.state()["goals"]["open"], [])
 
     def test_without_goals_the_run_is_unchanged(self):
-        first = self._loop(default_world())
-        second = self._loop(default_world())
+        # Derivation is on by default now; this pins the old reactive baseline
+        # for a host that turns it off, so the prior measurements still hold.
+        first = build(self._home(), world=default_world(), derive_goals=False)
+        second = build(self._home(), world=default_world(), derive_goals=False)
         stream_a, stream_b = [], []
         for _ in range(15):
             stream_a.append(self._stream(first.tick()))

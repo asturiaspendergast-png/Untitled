@@ -18,7 +18,7 @@ from ..bark.contracts import (
 )
 from ..bark.ports import MemoryPort
 from ..branches.action.executive import Executive
-from ..branches.action.goals import GoalLedger
+from ..branches.action.goals import GoalDerivation, GoalLedger
 from ..branches.affect.personality import Personality
 from ..branches.cognition.appraisal import appraise
 from ..branches.cognition.association import AssociationMemory
@@ -85,6 +85,8 @@ class VeraLoop:
         association: AssociationMemory | None = None,
         scaffold: ScaffoldCognition | None = None,
         goals: GoalLedger | None = None,
+        goal_derivation: GoalDerivation | None = None,
+        derive_goals: bool = True,
         body_store: BodyStore | None = None,
         executive: Executive | None = None,
         circuit: MobiusCircuit | None = None,
@@ -149,6 +151,12 @@ class VeraLoop:
         # default on purpose — a host seeds up to three goals, or the loop
         # correctly has nothing to pursue. Goals may only look or move.
         self.goals = goals if goals is not None else GoalLedger()
+        # Derivation turns consolidation into intentions. On by default: a
+        # default life should be driven partly by what she has already learned,
+        # not only by what is in front of her. ``derive_goals=False`` restores
+        # the purely reactive run for a host that wants the old baseline.
+        self.goal_derivation = goal_derivation if goal_derivation is not None else GoalDerivation()
+        self.derive_goals = bool(derive_goals)
         self.percept_writes_per_tick = percept_writes_per_tick
 
         # A committed tick is a tick that happened, even when the memory write
@@ -488,6 +496,23 @@ class VeraLoop:
             consolidation_report = self.consolidation.run(self.lifecycle, tick)
             writes += len(consolidation_report.summaries)
 
+        # A consolidated pattern becomes at most one intention for the *next*
+        # tick. Deriving here rather than at decision time keeps the executive's
+        # rule order untouched: memory proposes on one tick, the ladder acts on
+        # the next. Re-deriving every tick from the persisted summaries is also
+        # what makes a lost goal write self-healing instead of silent: if the
+        # save after the body commit is cut short, the goal is proposed again.
+        derived_goal = None
+        if self.derive_goals:
+            derived_goal = self.goal_derivation.derive(
+                self.goals,
+                self.consolidation.summaries if self.consolidation is not None else (),
+                tick=tick,
+                visible={_bare(p.label): p.spatial for p in percepts.percepts
+                         if p.sense is SenseName.SIGHT},
+                position=(self.body.x, self.body.y),
+            )
+
         self.body.energy = min(1.0, self.body.energy + 0.002)
         self.body.arousal = 0.6 * self.body.arousal + 0.4 * appraisal["arousal"]
         self.world.advance()
@@ -534,7 +559,10 @@ class VeraLoop:
                     "association": (self.association.snapshot()
                                     if self.association is not None else None),
                     "scaffold": scaffold_frame.to_dict(),
-                    "goals": self.goals.snapshot(),
+                    "goals": {**self.goals.snapshot(),
+                              "derived_now": (derived_goal.to_dict()
+                                              if derived_goal is not None else None),
+                              "derivation": dict(self.goal_derivation.last)},
                     "known": {"count": len(known), "subjects": sorted(known)[:8]}},
             body=self.body,
             notes=notes + [f"skipped:{k}" for k in percepts.skipped],

@@ -25,7 +25,7 @@ from .bark.contracts import (
 from .bark.workspace import Workspace
 from .branches.action.executive import Executive
 from .branches.action.front import Front
-from .branches.action.goals import GoalLedger, StandingGoal
+from .branches.action.goals import GoalDerivation, GoalLedger, StandingGoal
 from .branches.action.router import Router
 from .branches.affect.personality import Personality
 from .branches.cognition.association import AssociationMemory
@@ -65,11 +65,12 @@ __all__ = [
     "threat_circuit", "verify",
     "Front", "Router", "Workspace", "Provenance", "Route", "RouteDecision",
     "ToolOutcome", "ToolStatus", "Verification", "GoalLedger", "StandingGoal",
-    "BodyStore",
+    "BodyStore", "GoalDerivation",
 ]
 
 
-def build(home: str | None = None, *, world: World | None = None, identity: VeraIdentity = IDENTITY) -> VeraLoop:
+def build(home: str | None = None, *, world: World | None = None,
+          identity: VeraIdentity = IDENTITY, derive_goals: bool = True) -> VeraLoop:
     """Assemble a complete Vera: world, codex, five senses, one loop."""
     world = world or default_world()
     memory = CodexBridge(home)
@@ -94,4 +95,4 @@ def build(home: str | None = None, *, world: World | None = None, identity: Vera
                     consolidation=consolidation, reinforcement=reinforcement,
                     adaptation=adaptation, contradictions=contradictions,
                     association=association, scaffold=scaffold, goals=goals,
-                    body_store=body_store)
+                    body_store=body_store, derive_goals=derive_goals)
