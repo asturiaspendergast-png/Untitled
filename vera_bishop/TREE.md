@@ -27,7 +27,7 @@ vera_bishop/
 │   ├── memory/               codex_bridge.py  working.py  recollection.py
 │   ├── affect/               personality.py  (OCEAN · Plutchik · relationship · Irish voice)
 │   ├── learning/             reinforcement.py
-│   ├── expression/           avatar.py  voice.py
+│   ├── expression/           avatar.py  anatomy.py  face.py  rig.py  voice.py
 │   └── action/               executive.py  router.py  front.py
 │
 ├── limbs/                    adapters to bodies and hosts
@@ -35,9 +35,12 @@ vera_bishop/
 │   ├── godot_server.py       runs the loop and pushes frames
 │   ├── godot_project/        the Godot body (open in Godot 4, press Play)
 │   │   ├── project.godot     main_scene = res://main.tscn
-│   │   ├── main.tscn         CharacterBody3D + AnimationTree + subtitle Label
-│   │   ├── vera_bridge.gd    the Godot half — moves the character
-│   │   └── vera_probe.gd     demo-only observer, prints what happened
+│   │   ├── main.tscn         CharacterBody3D avatar + subtitle Label
+│   │   ├── main.gd           the room, the light, the camera
+│   │   ├── vera_avatar.gd    loads the rig, applies bones + face, owns physics
+│   │   ├── vera_bridge.gd    the Godot half — forwards the solved frame
+│   │   ├── vera_probe.gd     demo-only observer, prints what happened
+│   │   └── assets/characters/  wardrobe_sorceress_source.glb + vera_sorceress.glb (39 bones)
 │   ├── terminal.py           fixed-width body read-out
 │   ├── stitchrip.py          the `vera` builtin inside the StitchRIP shell
 │   ├── android.py            honest capability probe for Termux/APK
@@ -59,10 +62,12 @@ vera_bishop/
 ├── tools/                    harnesses that measure rather than promise
 │   ├── recovery_smoke.py     the recovered archive: what imports, what computes
 │   ├── router_eval.py        routing accuracy on the labelled set
-│   └── memory_probe.py       how often recall produces a cue, and moves her
+│   ├── memory_probe.py       how often recall produces a cue, and moves her
+│   ├── extend_rig.py         adds jaw/eye/brow/lip/finger bones; proves the bind
+│   └── verify_godot_rig.py   scene + rig contract, checked without Godot
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    235 tests
+└── tests/                    284 tests
 ```
 
 ## One tick, in order
@@ -80,7 +85,7 @@ personality.update       OCEAN-modulated Plutchik, valence/energy, relationship
       ↓
 executive.decide         ONE intent, with a reason string (register colours the words)
       ↓
-avatar.execute           kinematics + protocol frame
+avatar.execute           pose program → anatomy clamp → solved frame (bones + face)
       ↓
 reinforcement.observe    prediction error → reliability for (action, verdict)
       ↓

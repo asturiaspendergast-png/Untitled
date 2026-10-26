@@ -28,7 +28,10 @@ from .branches.action.front import Front
 from .branches.action.router import Router
 from .branches.affect.personality import Personality
 from .branches.cognition.mobius import ClaimStatus, Gate, GateOp, MobiusCircuit, Verdict, threat_circuit
+from .branches.expression.anatomy import Anatomy, Injury, JointType
 from .branches.expression.avatar import AvatarController
+from .branches.expression.face import AU, Expression, FaceDriver
+from .branches.expression.rig import Rig
 from .branches.expression.voice import Voice
 from .branches.memory.codex_bridge import CodexBridge
 from .root.identity import IDENTITY, VeraIdentity
@@ -41,6 +44,7 @@ from .trunk.loop import VeraLoop
 __version__ = "1.0.0"
 
 __all__ = [
+    "AU", "Anatomy", "Expression", "FaceDriver", "Injury", "JointType", "Rig",
     "ActionType", "ActionResult", "AvatarController", "BodyState", "ClaimStatus",
     "CodexBridge", "EventBus", "Executive", "Gate", "GateOp", "IDENTITY", "Intent",
     "IntentStatus", "LifeGrid", "MapGraph", "MobiusCircuit", "Percept", "PerceptSet",

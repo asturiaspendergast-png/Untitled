@@ -7,7 +7,7 @@ Every number here is reproducible from this tree; the command is given next to i
 
 ## 1. What runs today
 
-`python -m unittest discover -s vera_bishop/tests -t .` → **247 tests, OK, 5 skipped**
+`python -m unittest discover -s vera_bishop/tests -t .` → **284 tests, OK, 5 skipped**
 (16 test files). Runtime code is 10,244 lines of Python outside `tests/`; the
 vendored codex is included in that count and is itself unchanged.
 
@@ -21,10 +21,10 @@ vendored codex is included in that count and is itself unchanged.
 | `memory/` | codex_bridge, working, recollection | durable Codex store, bounded working memory, **recalled records → cues → movement** | `test_recollection.py`, `test_services.py` |
 | `affect/` | personality | OCEAN traits modulating Plutchik emotions, valence/energy, relationship | `test_loop.py`, `test_brogue.py` |
 | `learning/` | reinforcement | prediction error → reliability for `action@context` | `test_loop.py` |
-| `expression/` | avatar, voice | accepted intent → kinematic step + Godot frame; speech built from real percepts | `test_avatar.py`, `test_godot_bridge.py` |
+| `expression/` | avatar, anatomy, face, rig, voice | intent → pose program → anatomy clamp → solved frame (39 bones + 7 face bones); 58 joints with kinds, ranges, injury and healing | `test_body.py`, `test_avatar.py`, `test_godot_rig` |
 | `action/` | executive, router, front | one intent per tick with a reason; deterministic routing in front of a model | `test_services.py`, `test_tools.py` |
-| `limbs/` | godot bridge, terminal, android, stitchrip, tools | bodies and hosts; arithmetic/units/algebra/curriculum as checked tools | per-tool tests |
-| `tools/` | recovery_smoke, router_eval, memory_probe, godot_live_check | harnesses that measure rather than promise | run them |
+| `limbs/` | godot bridge, terminal, android, stitchrip, tools | bodies and hosts; the wardrobe rig extended to 39 bones; arithmetic/units/algebra/curriculum as checked tools | per-tool tests |
+| `tools/` | recovery_smoke, router_eval, memory_probe, extend_rig, verify_godot_rig, godot_live_check | harnesses that measure rather than promise | run them |
 
 ## 2. What changed today
 
@@ -58,7 +58,42 @@ One return trip in 200 ticks is honest and small, and the reason is the sandbox:
 things rarely leave it. The mechanism is exercised properly in
 `tests/test_recollection.py` (12 tests), which removes an object from the world
 and asserts she walks back to where she saw it, then proves the cue survives a
-restart. The test count went 235 → 247.
+restart.
+
+**A body with a face.** The Godot swap happened in the direction that was
+agreed: the wardrobe character was imported into Vera's project, not the other
+way round. The asset could not do what she needs — no jaw, eye, brow or finger
+bone — so seventeen bones were added by `tools/extend_rig.py` and the
+thirty-three affected meshes re-bound. Verified, not assumed:
+
+```bash
+python -m vera_bishop.tools.extend_rig \
+  --source vera_bishop/limbs/godot_project/assets/characters/wardrobe_sorceress_source.glb \
+  --check vera_bishop/limbs/godot_project/assets/characters/vera_sorceress.glb
+```
+
+```
+bind error 4.98e-07 m over 4010 vertices, 39 bones
+jaw isolation -0.0404 m (negative = upper lip still, lower lip moving)
+OK
+```
+
+Underneath it, `anatomy.py` gives her 58 joints in six mechanical kinds, with
+named axes and ranges; her own motor commands are clamped at a limit and
+reported, and only an impact can sprain, dislocate or fracture. A swelling knee
+narrows its arc, a dislocation locks until it is reduced after 8 ticks, a
+fracture holds at zero for 240. `face.py` drives 17 FACS units from her actual
+Plutchik state, her pain and the letters she is saying, with deterministic
+blinks. `rig.py` is the channel table between the two skeletons.
+
+The frames changed shape: protocol **v2** carries the solved body — 39 bone
+rotations and 7 face channels — and the Godot project no longer has an
+`AnimationPlayer` or an `AnimationTree` at all. The scene, the scripts and the
+asset are checked by `tools/verify_godot_rig.py`, which is what can run here.
+**What cannot**: there is no Godot binary in this workspace, so the scene has
+never been rendered. That is stated in the README rather than papered over.
+
+The test count went 235 → 247 (recollection) → **284** (body).
 
 ## 3. What the new uploads contained
 
@@ -89,7 +124,7 @@ asset or device only the owner can supply).
 | 5 | **The archive is not merged** (~210 scripts) | open | Register C: three passes, one per branch cluster. Only the thought lattice has been ported. |
 | 6 | **No real sensors** | blocked | Camera, microphone, accelerometer, chemical sensors. An organ implements `SensePort`; that boundary is already right. |
 | 7 | **No LLM / no conversation** | deliberate seam | Language is template-built from percepts, so it cannot hallucinate. `direct` and `code` routes refuse instead of inventing. |
-| 8 | **Real rig + APK** | blocked, and smaller than it looked | Vera's bridge drives seven poses. The wardrobe rig ships **four clips — Idle, Walk, Run, Cast** — so `look`, `talk`, `reach`, `drink` and `rest` have no source animation to import yet. The meshes are its own README's "iterative blockout assets, not artist-finished sculpts". The APK has never been compiled. |
+| 8 | **Rig, then APK** | rig **done**, APK still blocked | The missing clips no longer matter: poses are solved from her anatomy instead of imported, and the rig now has 39 bones including jaw, eyes, brows, lips and fingers. What remains is the APK — never compiled, and needing export templates plus a JDK/Android SDK. |
 | 9 | **No C++ terminal bridge** | open | StitchRIP is Python; a C++ host would bind through the same `vera` builtin. Not started, and not needed while the terminal is deferred. |
 
 ## 5. The next three passes, in order
@@ -112,21 +147,24 @@ source, and an abandonment rule. The executive consults them after survival and
 before exploration. This is the difference between a loop that reacts and an
 agent that is doing something.
 
-Blocked on the owner: authoring the five missing animation clips or accepting
-four poses and a `look`/`talk`/`reach` fallback (gap 8); real sensors (gap 6);
-and splitting `Vera stuff.zip` if it holds anything not already in the tree.
+Blocked on the owner: real sensors (gap 6); the APK build (gap 8, needs tooling
+only a real machine can install); and splitting `Vera stuff.zip` if it holds
+anything not already in the tree.
 
-One compatibility note for gap 8: the wardrobe's Godot slice targets **4.7.2**,
-while Vera's placeholder rig targets **4.3**. The character should be imported
-into Vera's project rather than the other way round, because the bridge and the
-pose names live on Vera's side.
+The five missing clips are no longer a blocker. That decision has been made by
+building past it: a pose is a motor program clamped by her anatomy, so the four
+shipped clips are unused. The wardrobe project targets Godot 4.7.2 and Vera's
+body targets 4.3; the character was imported into Vera's project, which is the
+direction that keeps the bridge and the pose names on her side.
 
 ## 6. How to check any of this
 
 ```bash
-python -m unittest discover -s vera_bishop/tests -t .     # 247 tests, OK, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .     # 284 tests, OK, 5 skipped
 python -m vera_bishop.leaves.headless --ticks 40          # watch her live
 python -m vera_bishop.tools.memory_probe --ticks 200      # recollection numbers
 python -m vera_bishop.tools.router_eval                   # routing accuracy
 python -m vera_bishop.tools.recovery_smoke                # recovered archive status
+python -m vera_bishop.tools.verify_godot_rig              # scene + rig contract
+python -m vera_bishop.tools.extend_rig --source <in.glb> --check <out.glb>   # bind proof
 ```

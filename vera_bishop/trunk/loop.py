@@ -148,6 +148,10 @@ class VeraLoop:
         )
         self._habituate(percepts.labels())
         bias = self.personality.update(appraisal)
+        # The body receives the mood before it is asked to move, so this tick's
+        # frame carries this tick's face rather than the previous one's.
+        if hasattr(self.avatar, "update_affect"):
+            self.avatar.update_affect(bias, dict(self.personality.emotions))
 
         # The life grid absorbs what was attended to: a visible trace of load.
         self.life.absorb([p.label for p in focus])

@@ -132,36 +132,58 @@ contradictions.
 
 That is deliberate: the codex already solved persistence, revisions, hashing,
 provenance, budgets and conflict handling. Reimplementing it would be how the
-project got lost the first time.
+project got lost the first time.## Avatar — the wardrobe body, with a face
 
-## Avatar
+Her body is the Arcane Wardrobe sorceress: 514 meshes, four clips, twenty-two
+bones. That rig can walk, turn, reach and sit, and it cannot open a jaw, move an
+eye, lift a brow or curl a finger — the mouth and eyes are welded to `Head`, and
+every finger is welded to `Hand_L`. So the asset was extended rather than
+faked. `tools/extend_rig.py` adds seventeen bones, re-binds the thirty-three
+parts that needed them, and proves the bind pose did not move: **4.98 × 10⁻⁷ m**
+of error over 4,010 re-bound vertices, with a 20° jaw rotation moving the lower
+lip 4.0 cm and the upper lip not at all.
 
-`branches/expression/avatar.py` turns an accepted MOVE intent into a kinematic
-step and a protocol frame. `limbs/godot_bridge.py` puts frames on
-`127.0.0.1:8765` as newline-delimited JSON. `limbs/godot_project/vera_bridge.gd`
-runs inside Godot, reads them, and moves the character, replying with its
-position so Vera can confirm arrival.
+That is possible because of how the model was generated: every mesh is 100%
+weighted to exactly one bone. A new bone at pivot *p* with global rest `T(p)` and
+inverse bind `T(-p)` is the identity at rest and a pure rotation about *p* when
+it moves — which is what the tool checks, instead of assuming.
 
-Yes: she can move it, and it has been observed. `limbs/godot_project/main.tscn`
-holds a `CharacterBody3D` avatar, an `AnimationPlayer` with seven placeholder
-animations named exactly `idle walk talk look reach drink rest`, an
-`AnimationTree` state machine that declares those seven as advance conditions,
-a `Label` in group `vera_subtitle`, and the bridge attached with
-`character_path` resolving to the avatar. Two layers prove it:
+| layer | what it does |
+|---|---|
+| `branches/expression/anatomy.py` | 58 joints in six mechanical kinds (hinge, pivot, ball-socket, saddle, condyloid, plane), each with named axes and ranges; sprain, dislocation, fracture, healing in ticks |
+| `branches/expression/face.py` | 17 FACS action units derived from Plutchik affect, valence, pain and her own words; deterministic blinking; jaw opening from the letters she is saying |
+| `branches/expression/rig.py` | the dictionary: joint axis → bone axis, plus the seven face bones; Z-up, so flexion is x, spread is y and twist is z |
+| `branches/expression/avatar.py` | pose program → anatomy clamp → solved frame: 39 bone rotations and seven face channels |
+| `limbs/godot_project/vera_avatar.gd` | applies the frame to the `Skeleton3D`; owns physics, not policy |
 
-* `tests/test_godot_scene.py` checks the wiring without an engine: every
-  NodePath resolves, every condition the bridge sets is declared, every
-  animation exists, and the receiver accepts all seven ops Python can emit.
-* `tools/godot_live_check.py` runs the real project headless against the Python
-  server. Its transcript asserts a moved body, changed pose conditions, a
-  subtitle built from percepts, and arrivals returning to Python. It looks for
-  the engine on `PATH`, in `GODOT_BIN`, or under `~/godot-tools`.
+Three rules hold the design together:
 
-`tests/test_avatar.py` still walks her to the cat in the sandbox, and
-`tests/test_godot_bridge.py` asserts the frames cross a real socket.
+* **Her own muscles cannot dislocate her.** A motor command is clamped at the
+  joint's limit and the excess is reported back as an excursion. Only
+  `injure()` — a fall, an impact — can sprain, dislocate or break a bone.
+* **Damage narrows the arc.** A grade-3 sprain keeps 30% of the range, a
+  dislocation locks the joint until it is reduced, a fracture holds it at zero
+  for 240 ticks. A swollen knee refuses to straighten, which is why a limp is
+  not animated: it is what the clamp produces.
+* **The renderer holds no motion.** There are no animation clips in the project
+  and no `AnimationTree`: the frame carries the body already solved, bone by
+  bone, so a clip cannot quietly overwrite what her anatomy just approved.
 
-Mapping note: the sandbox is 2-D (x, y), Godot is 3-D, so her `y` becomes
-Godot's `z`. `WORLD_SCALE` in the GDScript is the only place to change that.
+`tools/verify_godot_rig.py` is the check that can run without an engine: 39
+bones match the contract, the bind is unchanged, the jaw is isolated, every
+`res://` reference in the scene exists, and the bridge only calls methods the
+avatar defines. `tests/test_godot_scene.py` checks the same wiring through the
+scene file, and `tests/test_body.py` exercises all of it.
+
+**What has not been seen.** There is no Godot binary in this workspace, so the
+scene has never been rendered: the GDScript is checked statically, not run. Two
+honest limits follow from the asset. Blinking is an eye-and-lash squash, not a
+lid, because the model has no lid geometry. Fingers have one bone each, so the
+three joints of a digit fold together; `pip` and `dip` are recorded as
+intent-only in the anatomy report rather than pretended.
+
+Mapping note: the sandbox is 2-D (x, y), Godot is 3-D and Y-up, so her `y`
+becomes Godot's `z`, and the importer corrects the model's own Z-up.
 
 ## Memory that is used, not counted
 
@@ -258,6 +280,15 @@ cannot be checked is a wish.
 
 ## What is honestly not done
 
+* **No Godot run.** The project is checked statically, not rendered. Nothing in
+  this README claims a screenshot that was never taken.
+* **The face is approximate.** Blink is a scale on the eye bone; the brows and
+  lip corners translate by millimetres. There is no eyelid mesh, no tongue and
+  no jaw bone in the original asset — the jaw exists only because the extension
+  added it.
+* **No IK and no cloth.** Feet are placed by the skeleton, not planted on the
+  floor, and the cape and skirts are rigid parts. A bridge crossing the room
+  would pass through her sleeves.
 * **No real sensors.** The camera, microphone, accelerometer and chemical
   sensors in the original skeleton are still stubs; the five organs read the
   sandbox world. `limbs/android.py` reports what a Termux host can actually do
