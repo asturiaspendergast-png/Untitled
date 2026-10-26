@@ -3,6 +3,98 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.7 — 2026-10-26 · repetition became a claim, and the room can say no
+
+5.2.6 made every recovered module run. Running is not the same as being used:
+the Codex still stored `saw lamp` sixteen times without noticing it was the same
+lamp, nothing in the sandbox could refuse an action, and every lesson was
+rebuilt from neutral at launch. This pass closes those three gaps.
+
+**Consolidation is a projection, not a deletion**
+
+`branches/memory/consolidation.py` reads the life store every twelve ticks. A
+subject qualifies when it appears at least five times, across at least three
+ticks, with mean salience at or above 0.35 and a score at or above 0.5. The score
+is stated, not hidden: `0.6 × min(1, support / 10) + 0.4 × mean salience`. One
+`semantic` record is then written with the subject, the count, the tick window,
+and up to eight evidence ids. The originals stay byte-identical; evidence is
+consumed once, and `consolidation.json` makes a restart idempotent.
+
+The engine is a rewrite of recovered module 103, not a copy. The gate has the
+same shape; the timestamps do not, because 103 uses `time.time()` and a memory
+that moves with the wall clock cannot be replayed. The recovered module remains
+the reference and is still exercised by `tools/recovery_smoke.py`.
+
+Measured, 60 ticks, the command below:
+
+| Measure | Value |
+|---|---|
+| consolidation passes | 5 |
+| summaries | 11 |
+| source records cited | 147 |
+| summary bytes | 739 |
+| source bytes / summary byte | 7.32 |
+| mean support per summary | 13.36 |
+| sample | `repeatedly saw: lamp — 8 times between tick 46 and tick 53` |
+
+**The room can say no**
+
+`Thing` gained `heat`; `World.apply` returns a typed `Outcome` with a sentence,
+an energy delta, and at most one impact. The tea starts at 0.92 and burns on the
+first sip (8 J, energy −0.02); a burned cup is set down rather than deleted, and
+cools 0.005 per tick. The kettle is 0.92 hot to the touch. The knife is sharp:
+60 J to `wrist_r`, and the existing anatomy decides the grade — the measured run
+produced a **grade-1 sprain healing at tick 36**. Only the world calls
+`avatar.injure()`; her own motor commands are still clamped and can only be
+refused, never torn.
+
+`ActionResult` gained additive `harm` and `injuries` fields. An action that
+achieved its aim can now also have hurt, which is what makes the reinforcement
+signal truthful.
+
+**A lesson survives the process**
+
+`Reinforcement` saves to `reinforcement.json` with an atomic replace on every
+tick and is restored by `build()`. Consequences are learned about the *thing*,
+not only the action kind: `consume@tea` falls from 0.5 to **0.35** after the
+burn, and `touch@knife` to **0.3875**. The executive refuses an action whose
+specific estimate is below 0.4, so the cup is left alone even after it cools.
+From the same home, a new process starts at 0.35 and performs **0 consumes in 12
+ticks**.
+
+**Proof**
+
+```bash
+python -m vera_bishop.tools.consolidation_probe --ticks 60
+python -m unittest discover -s vera_bishop/tests -t .      # 343 tests, OK, 5 skipped
+GODOT_BIN=... python -m vera_bishop.tools.godot_live_check --ticks 120
+# PASS · 120 sent, 80 arrivals, 5 poses, moved 2.08, chest 2.6°, jaw 7.7°
+```
+
+**Bugs this pass found, and fixed**
+
+* `TOUCH` was unreachable: the executive never chose it, so a hot kettle and a
+  sharp knife could never be met. Rule 6a now reaches out once per subject.
+* The first burn carried `harm=0`, so it counted as a success and taught nothing.
+  A burn now carries 8 J of soft-tissue harm; it still names no joint, so the
+  anatomy records no sprain for a burned mouth.
+* The test double `AlwaysSpeak` did not accept the new `reliability` argument.
+  Its signature was extended; no assertion was changed.
+
+**Still not true**
+
+* The Codex still keeps every original. A summary is an index over evidence,
+  not a deletion, and the record count still grows with ticks.
+* Subjects are grouped by exact label, not by meaning. Two words for one thing
+  do not merge.
+* Adaptation, association, entity identity, checkpoints and contradictions are
+  still unwired; the eleven `core.cognition` modules (068–079) were never
+  recovered and are still absent rather than stubbed.
+* Goals are still unbuilt, so she reacts well and pursues nothing.
+* The Grok workspace archives are not in this workspace, and there is no JDK,
+  Kotlin compiler or Android SDK, so the Android host remains a probe rather
+  than a compiled Kotlin service.
+
 ## 5.2.6 — 2026-10-25 · module 102 was never truncated, and all eleven run
 
 5.2.5 recorded 102 as cut off mid-file. It was not. This corrects the record,

@@ -4,7 +4,7 @@ One runnable system instead of ninety-one folders. Vera perceives through five
 senses, keeps a memory she cannot silently rewrite, decides one thing per tick,
 moves an avatar to do it, and answers you at a StitchRIP prompt.
 
-Working copy **5.2.3** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
+Working copy **5.2.7** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
 frozen release of 2026-10-24 and stays byte-identical for diffing.
 
 ```
@@ -13,7 +13,7 @@ python -m vera_bishop.leaves.terminal_demo --ticks 20  # watch her think
 python -m vera_bishop.leaves.stitchrip                 # talk to her in StitchRIP
 python -m vera_bishop.limbs.godot_server --ticks 300   # drive the Godot avatar
 python -m vera_bishop.tools.godot_live_check           # prove the avatar moved
-python -m unittest discover -s vera_bishop/tests -t .  # 315 tests, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .  # 343 tests, 5 skipped
 
 The Godot project is `limbs/godot_project/` — open it in Godot 4.3+ and press
 Play. Start `godot_server` first: the bridge connects once, in `_ready`.
@@ -269,6 +269,45 @@ restored record keeps its level and anchor across a real process restart. Levels
 decay math, effort costs and the deliberate omissions are in
 [docs/MEMORY.md](docs/MEMORY.md).
 
+## Repetition becomes a claim, and the room can say no
+
+Two things were still missing after memory got an age. The Codex held every
+`saw lamp` record and could not say that the lamp keeps being there; and the
+sandbox could not refuse anything, so no action had a consequence to learn from.
+
+`branches/memory/consolidation.py` is the projection. When the same subject has
+been experienced at least five times, across at least three ticks, with mean
+salience at or above 0.35, one `semantic` record is written naming the subject,
+the count, the tick window and up to eight evidence ids. Originals are never
+edited or removed — this is an index over evidence, not a replacement for it.
+The gate is a rewrite of recovered module 103 with the wall clock removed; the
+recovered engine stays in `archive_extract/` as the reference and is exercised
+by `tools/recovery_smoke.py`.
+
+```bash
+python -m vera_bishop.tools.consolidation_probe --ticks 60
+# summaries 11 · sources cited 147 · summary bytes 739 · source/summary 7.32
+# sample 'repeatedly saw: lamp — 8 times between tick 46 and tick 53'
+```
+
+The room now answers back. Tea is hot enough to burn, the kettle is hot to the
+touch, and the knife cuts: a burn costs energy and is a failed outcome, a cut
+delivers 60 J to the wrist and the anatomy decides whether that is a sprain, a
+dislocation or a fracture. Only the world can injure her; her own motor commands
+are still clamped, never torn.
+
+The lesson is about the thing, not the action kind: `consume@tea` falls from 0.5
+to 0.35 after the first burn, she leaves the cup alone, and the estimate is saved
+to `reinforcement.json` on every tick. Restarted from the same home, she still
+refuses it — 0 consumes in 12 ticks. `touch@knife` falls to 0.3875 and the same
+route produces a real sprained wrist.
+
+```bash
+python -m vera_bishop.tools.consolidation_probe --ticks 60
+# hurt: consume tea 8 J (burn) · touch knife 60 J -> sprain wrist_r, heals tick 36
+# lesson consume@tea 0.35 · after restart 0.35, 0 consumes in 12 ticks
+```
+
 ## The map and the life grid
 
 `MapGraph` is the door graph: it is how she knows a room exists before she is in
@@ -333,8 +372,10 @@ cannot be checked is a wish.
 
 ## What is honestly not done
 
-* **No Godot run.** The project is checked statically, not rendered. Nothing in
-  this README claims a screenshot that was never taken.
+* **No rendered frame.** The project runs headless under Godot 4.3 and the
+  probe reads bones back out of the scene, but there is no display here, so
+  materials, lighting, shadows and cloth intersections are unverified. Nothing
+  in this README claims a screenshot that was never taken.
 * **The face is approximate.** Blink is a scale on the eye bone; the brows and
   lip corners translate by millimetres. There is no eyelid mesh, no tongue and
   no jaw bone in the original asset — the jaw exists only because the extension
@@ -367,11 +408,12 @@ cannot be checked is a wish.
   does not yet contain is the ArcaneWardrobeRPG character, its meshes and its
   seven real animations — those are asset work, and the condition names are
   already fixed by the bridge.
-* **The old 210-script archive is not merged in.** Those modules (memory store,
-  retrieval, contradictions, semantics, planning, prediction, metacognition) are
-  large and real, and wiring them in is the next engineering pass — not a rename.
-  The lattice is the first one ported; the subconscious loop and cognitive
-  regions are next.
+* **The older archive is only partly merged.** Consolidation is the first engine
+  rewritten from the recovered 100–109 core into the live loop; adaptation,
+  association, entity identity, checkpoints and contradictions remain unwired,
+  and the eleven `core.cognition` modules (068–079) were never recovered at all.
+  They are left absent rather than stubbed, because a stub would turn an
+  integration check green while hiding the loss.
 * **No C++ side of the terminal bridge.** StitchRIP is Python; a C++ host would
   bind through the same one-command surface (`vera` builtin), but none exists in
   the tree yet.

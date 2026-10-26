@@ -1,33 +1,64 @@
 # VERA BISHOP — what exists, what is missing, 2026-10-26
 
-Updated after the memory-lifecycle pass; recollection and body sections below are
-from the passes that preceded it. Every number here is reproducible from this
-tree; the command is given next to it.
+Updated after the consolidation-and-consequence pass; recollection, body and
+memory-lifecycle sections below are from the passes that preceded it. Every
+number here is reproducible from this tree; the command is given next to it.
 
 ---
 
 ## 1. What runs today
 
-`python -m unittest discover -s vera_bishop/tests -t .` → **315 tests, OK, 5 skipped**
-(18 test files). Runtime code is 10,244 lines of Python outside `tests/`; the
+`python -m unittest discover -s vera_bishop/tests -t .` → **343 tests, OK, 5 skipped**
+(20 test files). Runtime code is 14,136 lines of Python outside `tests/`; the
 vendored codex is included in that count and is itself unchanged.
 
 | Layer | Modules | What it actually does | Proof |
 |---|---|---|---|
 | `root/` | identity, brogue, laws, manifest | who she is, the voice register, seven invariants, a manifest that imports every layer | `test_laws.py`, `test_brogue.py` |
 | `bark/` | contracts, workspace, ports, errors | every value that crosses a branch is a typed contract; workspace refuses entries without provenance | `test_services.py` |
-| `trunk/` | loop, kernel, bus, bridge | one ordered tick: sense → attend → verify → appraise → decide → act → learn → remember | `test_loop.py` (150-tick run) |
+| `trunk/` | loop, kernel, bus, bridge | one ordered tick: sense → attend → verify → appraise → decide → act → learn → remember → consolidate | `test_loop.py` (150-tick run) |
 | `perception/` | 5 organs + `big_five` | sight, hearing, touch, scent, taste, four phases each, failures isolated | `test_senses.py` |
 | `cognition/` | attention, appraisal, mobius, lattice | bounded attention, distance-weighted appraisal, two-pass verification, residual activation | `test_mobius.py`, `test_lattice.py` |
-| `memory/` | codex_bridge, working, recollection, lifecycle | durable Codex store, bounded working memory, **recalled records → cues → movement**, and **decay → gist → trace → residue with rehearsal and force-recall** | `test_recollection.py`, `test_memory_lifecycle.py`, `test_services.py` |
+| `memory/` | codex_bridge, working, recollection, lifecycle, consolidation | durable Codex store, bounded working memory, **recalled records → cues → movement**, **decay → gist → trace → residue with rehearsal and force-recall**, and **repeated subjects → one semantic record with evidence ids** | `test_recollection.py`, `test_memory_lifecycle.py`, `test_consolidation.py` |
 | `affect/` | personality | OCEAN traits modulating Plutchik emotions, valence/energy, relationship | `test_loop.py`, `test_brogue.py` |
-| `learning/` | reinforcement | prediction error → reliability for `action@context` | `test_loop.py` |
+| `learning/` | reinforcement | prediction error → reliability for `action@context`; the estimate is written to disk and restored | `test_loop.py`, `test_consequences.py` |
 | `expression/` | avatar, anatomy, face, rig, voice | intent → pose program → anatomy clamp → solved frame (39 bones + 7 face bones); 58 joints with kinds, ranges, injury and healing | `test_body.py`, `test_avatar.py`, `test_godot_rig` |
-| `action/` | executive, router, front | one intent per tick with a reason; deterministic routing in front of a model | `test_services.py`, `test_tools.py` |
+| `action/` | executive, router, front | one intent per tick with a reason; refuses an act it has learned to regret; deterministic routing in front of a model | `test_services.py`, `test_tools.py`, `test_consequences.py` |
 | `limbs/` | godot bridge, terminal, android, stitchrip, tools | bodies and hosts; the wardrobe rig extended to 39 bones; arithmetic/units/algebra/curriculum as checked tools | per-tool tests |
-| `tools/` | recovery_smoke, router_eval, memory_probe, extend_rig, verify_godot_rig, godot_live_check | harnesses that measure rather than promise | run them |
+| `sandbox/` | world, map graph, life grid | rooms, objects, heat, sharp edges and substances; **the world, not her motor commands, is the only source of injury** | `test_consequences.py` |
+| `tools/` | recovery_smoke, router_eval, memory_probe, consolidation_probe, extend_rig, verify_godot_rig, godot_live_check | harnesses that measure rather than promise | run them |
 
 ## 2. What changed today
+
+**Repetition became a claim, and the room got consequences.** 5.2.7 added the
+missing projection over her life records and the first causes in the sandbox.
+
+- `branches/memory/consolidation.py` groups records by subject every twelve
+  ticks. Five experiences across three ticks, mean salience ≥ 0.35 and a score
+  ≥ 0.5 produce one `semantic` record citing up to eight evidence ids. The
+  originals are not edited or deleted; consumed ids are persisted, so a repeat
+  run and a restart are both idempotent;
+- `World.apply` now returns a typed `Outcome`. Hot tea burns (8 J, energy −0.02)
+  and stays in the cup to cool; the kettle is 0.92 hot; the knife delivers 60 J
+  to `wrist_r` and the anatomy grades the injury;
+- `Reinforcement` saves to `reinforcement.json` on every tick and `build()`
+  restores it. Specific lessons (`consume@tea`, `touch@knife`) steer the
+  executive; the general `action@verdict` estimate still learns alongside them.
+
+```bash
+python -m vera_bishop.tools.consolidation_probe --ticks 60
+```
+
+```
+ticks 60 · codex 0 -> 290 · life 183 records (5412 bytes)
+consolidation runs 5 · summaries 11 · sources 147 · summary bytes 739
+source/summary 7.32 · mean support 13.36
+sample 'repeatedly saw: lamp — 8 times between tick 46 and tick 53'
+hurt: tick 2 consume tea 8 J (burn) · tick 6 touch knife 60 J
+      sprain grade 1 of wrist_r (heals tick 36)
+lesson consume@tea 0.35 · touch@knife 0.3875
+after restart consume@tea 0.35, 0 consumes in 12 ticks
+```
 
 **Recollection.** The loop already recalled every tick and used `len(hits)`;
 the records themselves were discarded. Now:
@@ -180,39 +211,62 @@ asset or device only the owner can supply).
 
 | # | Gap | Status | Why it matters |
 |---|---|---|---|
-| 1 | **Consolidation** — the Codex log never compresses | half open | The lifecycle store now compresses its own ageing copies (25 → 18 → 13 → 6 bytes) and keeps nothing deleted. Verbatim Codex originals still accumulate at ~3 per tick by Law 4; clustering them into summaries with evidence ids is still unbuilt. |
-| 2 | **Lessons do not survive a restart** | open | `Reinforcement` is constructed fresh in `build()`; reliability is in memory only, while everything else persists. She relearns the same lesson every launch. |
-| 3 | **The sandbox has no consequences** | open | `CONSUME` and `TOUCH` return `ok=True` whether or not anything happened, and nothing hurts. A learner with no failure can only learn that everything works. |
+| 1 | **Consolidation** — the Codex log never compresses | **built as a projection** | Repeated subjects now become one `semantic` record with a support count, a tick window and evidence ids. The verbatim originals remain, by Law 4: the summary is an index, not a deletion, so the record count still grows. Grouping is by exact label, not meaning. |
+| 2 | **Lessons do not survive a restart** | **built** | `reinforcement.json` is written atomically every tick and restored by `build()`. A restored `consume@tea` = 0.35 produced 0 consumes in 12 ticks. |
+| 3 | **The sandbox has no consequences** | **built** | Hot tea burns, the kettle is hot to the touch, the knife cuts; the world names the impact and the anatomy grades it. The measured run produced one grade-1 wrist sprain. |
 | 4 | **No goals** | open | Each tick decides from scratch with a dwell-breaker for repetition. She reacts well and pursues nothing. |
-| 5 | **The archive is not merged** (~210 scripts) | open | Register C: three passes, one per branch cluster. Only the thought lattice has been ported. |
+| 5 | **The archive is not merged** (~210 scripts) | **partly** | Consolidation is the first engine rewritten from recovered 102/103 into the live loop. Adaptation, association, entity identity, checkpoints and contradictions remain unwired, and 068–079 were never recovered. |
 | 6 | **No real sensors** | blocked | Camera, microphone, accelerometer, chemical sensors. An organ implements `SensePort`; that boundary is already right. |
 | 7 | **No LLM / no conversation** | deliberate seam | Language is template-built from percepts, so it cannot hallucinate. `direct` and `code` routes refuse instead of inventing. |
 | 8 | **Rig, then APK** | rig **done**, APK still blocked | The missing clips no longer matter: poses are solved from her anatomy instead of imported, and the rig now has 39 bones including jaw, eyes, brows, lips and fingers. What remains is the APK — never compiled, and needing export templates plus a JDK/Android SDK. |
 | 9 | **No C++ terminal bridge** | open | StitchRIP is Python; a C++ host would bind through the same `vera` builtin. Not started, and not needed while the terminal is deferred. |
 
+### The recovered core: wired, rewritten, or still on the shelf
+
+| Module | State in the live tick |
+|---|---|
+| 101 coordinator | reference only; its weight arithmetic is checked by `recovery_smoke` |
+| 102 experience | the support/replay idea informs consolidation; the class is not imported |
+| 103 consolidation | **rewritten** as `branches/memory/consolidation.py`, with tick clocks instead of wall clocks |
+| 104 reinforcement | the tree's own `branches/learning/reinforcement.py` now persists; the recovered engine is reference only |
+| 105 adaptation | **not wired** |
+| 106 association | **not wired** |
+| 107 checkpoints | **not wired** |
+| 108 contradictions | **not wired** |
+| 109 entity identity | **not wired** |
+| 099–100 | run in `recovery_smoke`; still report 11 missing `core.cognition` modules |
+| 068–079 | **never recovered**; absent, not stubbed |
+
+This is the honest boundary of "all lost scripts". The recovered files all
+import and compute, but importing is not the same as being part of her
+behaviour. Only consolidation crossed that line this pass.
+
 ## 5. The next three passes, in order
 
-**Pass 1 — Codex consolidation.** The ageing half of gap 1 is built (lifecycle,
-rehearsal, force-recall). What remains is the log: cluster repeated `label:`
-records into one `semantic` summary with evidence ids and support count, never
-revising an original (Law 4), idempotent against a watermark. Deliverable: a
-compression ratio from a committed command, plus a test that a summary exists
-only when support ≥ 5 and that originals are untouched.
-
-**Pass 2 — Consequences, then persisted learning.** Give the world the ability
-to say no: hot kettle, sharp knife, bitter substance. Tag action records with
-`outcome:` and `room:`, then let recollection use them, and store
-`Reinforcement.reliability` in the Codex so a restart keeps the lesson. This is
-what makes passes 1 and today's recollection worth having.
-
-**Pass 3 — Goals.** One to three standing intentions with preconditions, a
+**Pass 1 — Goals.** One to three standing intentions with preconditions, a
 source, and an abandonment rule. The executive consults them after survival and
 before exploration. This is the difference between a loop that reacts and an
 agent that is doing something.
 
+**Pass 2 — The rest of the recovered core.** Adaptation (105), association
+(106), entity identity (109), checkpoints (107) and contradictions (108) are
+recovered and run in `recovery_smoke`, but none is wired into the tick. Each
+needs a thin adapter and a failure test; none needs a rewrite of the engine.
+The eleven `core.cognition` modules (068–079) are a different job: they were
+never recovered, and rebuilding them from module 099's contracts is a design
+pass, not an integration one.
+
+**Pass 3 — The Android host.** The Kotlin boundary is named in the conversion
+plan and the capability probe exists, but this workspace has no JDK, Kotlin
+compiler or Android SDK, so no Kotlin service can be compiled or verified here.
+A host protocol with a Python reference implementation is the next testable
+piece; the Kotlin port follows on a machine that can build it.
+
 Blocked on the owner: real sensors (gap 6); the APK build (gap 8, needs tooling
 only a real machine can install); and splitting `Vera stuff.zip` if it holds
-anything not already in the tree.
+anything not already in the tree. The Grok workspace archives (§3 of the
+conversion plan) are **not in this workspace**, so their contents could not be
+classified or converted this pass.
 
 The five missing clips are no longer a blocker. That decision has been made by
 building past it: a pose is a motor program clamped by her anatomy, so the four
@@ -223,8 +277,10 @@ direction that keeps the bridge and the pose names on her side.
 ## 6. How to check any of this
 
 ```bash
-python -m unittest discover -s vera_bishop/tests -t .     # 315 tests, OK, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .     # 343 tests, OK, 5 skipped
 python -m unittest vera_bishop.tests.test_memory_lifecycle -v   # 31 memory tests
+python -m unittest vera_bishop.tests.test_consolidation -v      # 12 consolidation tests
+python -m vera_bishop.tools.consolidation_probe --ticks 60      # summaries, burns, restored lesson
 python -m vera_bishop.leaves.headless --ticks 40          # watch her live
 python -m vera_bishop.tools.memory_demo                   # bytes, fidelity, force-recall
 python -m vera_bishop.tools.memory_probe --ticks 200      # recollection numbers

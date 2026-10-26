@@ -208,6 +208,41 @@ Telemetry is in three places:
 The lifecycle is also a declared node in `root/manifest.py`, so `verify()` imports
 it with everything else.
 
+## Consolidation: repetition becomes one claim
+
+The lifecycle store gives a memory an age; it does not reduce the number of
+things the Codex holds. `branches/memory/consolidation.py` does that second job
+without touching an original.
+
+Every twelve ticks the loop offers the life store to the consolidator. Records
+are grouped by their exact subject label, and a group becomes one `semantic`
+record when all four hold:
+
+* at least **5** experiences of that subject;
+* across at least **3** different ticks, so a crowded moment is not a pattern;
+* mean salience at or above **0.35**;
+* `score = 0.6 × min(1, support / 10) + 0.4 × mean salience` at or above **0.5**.
+
+The written record names the subject, the support count, the tick window and up
+to eight evidence ids. Its `verification` is `inferred`, not
+`direct_observation`: repetition supports a claim, it does not observe one. The
+originals are not edited, and no record is deleted — this is an index over
+evidence, not a replacement for it.
+
+The evidence ids are consumed once and the set is saved in
+`consolidation.json`, so running the same tick twice writes one summary, and a
+restart does not repeat it. A subject that has already been summarised can
+qualify again later from *new* records; the old ones are never counted twice.
+
+Measured with `python -m vera_bishop.tools.consolidation_probe --ticks 60`:
+183 life records produced 11 summaries covering 147 sources in 739 bytes
+(7.32 source bytes per summary byte, mean support 13.36). That is a projection
+ratio, not disk saved: the Codex still holds every original.
+
+The design is a rewrite of recovered module 103's gate with the wall clock
+removed. It deliberately does **not** do semantic clustering, summarisation by
+meaning, or deletion; those are named as limits below.
+
 ## What is deliberately not modelled
 
 * **No generative reconstruction.** Force-recall is a deterministic template over
@@ -227,9 +262,9 @@ it with everything else.
 * **No memory of inner states.** She remembers percepts, actions, utterances and
   injuries. A mood, an intention or a pain that never became a record is not
   remembered, even though `face.py` may have shown it.
-* **The Codex still grows.** This store compresses its own copy; the verbatim
-  originals are append-only by Law 4. Codex-log consolidation (clustering
-  repeated `label:` records into a summary) remains unbuilt.
+* **The Codex still grows.** Consolidation projects repeated subjects into a
+  summary, but the verbatim originals are append-only by Law 4 and the semantic
+  records accumulate too. No record count is ever reduced.
 * **No record-count bound.** Compression shrinks the text, not the table: every
   record keeps its id, timestamps and counters, so a very long run grows in
   record count even as each memory gets smaller. Pruning or archiving residues
@@ -243,7 +278,9 @@ it with everything else.
 
 ```bash
 python -m unittest vera_bishop.tests.test_memory_lifecycle -v   # 31 tests
+python -m unittest vera_bishop.tests.test_consolidation -v       # 12 tests
 python -m vera_bishop.tools.memory_demo                          # the tables above
-python -m unittest discover -s vera_bishop/tests -t .            # 315 tests, OK, 5 skipped
+python -m vera_bishop.tools.consolidation_probe --ticks 60       # repetition and consequences
+python -m unittest discover -s vera_bishop/tests -t .            # 343 tests, OK, 5 skipped
 python -m vera_bishop.tools.godot_live_check                     # body + memory, headless
 ```

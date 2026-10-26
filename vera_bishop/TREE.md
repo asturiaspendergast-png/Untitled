@@ -24,7 +24,7 @@ vera_bishop/
 ├── branches/                 seven subsystems
 │   ├── perception/           organ.py + sight/hearing/touch/scent/taste + big_five.py
 │   ├── cognition/            attention.py  appraisal.py  mobius.py  lattice.py
-│   ├── memory/               codex_bridge.py  working.py  recollection.py  lifecycle.py
+│   ├── memory/               codex_bridge.py  working.py  recollection.py  lifecycle.py  consolidation.py
 │   ├── affect/               personality.py  (OCEAN · Plutchik · relationship · Irish voice)
 │   ├── learning/             reinforcement.py
 │   ├── expression/           avatar.py  anatomy.py  face.py  rig.py  voice.py
@@ -64,11 +64,13 @@ vera_bishop/
 │   ├── router_eval.py        routing accuracy on the labelled set
 │   ├── memory_probe.py       how often recall produces a cue, and moves her
 │   ├── memory_demo.py        bytes, fidelity, rehearsal and force-recall numbers
+│   ├── consolidation_probe.py  repetition, summary bytes, burns and the restored lesson
 │   ├── extend_rig.py         adds jaw/eye/brow/lip/finger bones; proves the bind
-│   └── verify_godot_rig.py   scene + rig contract, checked without Godot
+│   ├── verify_godot_rig.py   scene + rig contract, checked without Godot
+│   └── godot_live_check.py   runs the real scene headless and reads the bones back
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    315 tests, 5 skipped
+└── tests/                    343 tests, 5 skipped
 ```
 
 ## One tick, in order
@@ -91,6 +93,8 @@ avatar.execute           pose program → anatomy clamp → solved frame (bones 
 reinforcement.observe    prediction error → reliability for (action, verdict)
       ↓
 codex.remember           percepts, action, conflicts — verbatim, with provenance
+      ↓
+consolidate              every 12 ticks: repeated subjects become one semantic claim
       ↓
 life.step                the processing trace advances
 ```

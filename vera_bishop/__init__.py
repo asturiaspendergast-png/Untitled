@@ -33,7 +33,9 @@ from .branches.expression.avatar import AvatarController
 from .branches.expression.face import AU, Expression, FaceDriver
 from .branches.expression.rig import Rig
 from .branches.expression.voice import Voice
+from .branches.learning.reinforcement import Reinforcement
 from .branches.memory.codex_bridge import CodexBridge
+from .branches.memory.consolidation import Consolidator, Summary
 from .branches.memory.lifecycle import LifeRecord, MemoryLifecycle, Recall, fidelity
 from .root.identity import IDENTITY, VeraIdentity
 from .root.manifest import TREE, verify
@@ -47,8 +49,8 @@ __version__ = "1.0.0"
 __all__ = [
     "AU", "Anatomy", "Expression", "FaceDriver", "Injury", "JointType", "Rig",
     "ActionType", "ActionResult", "AvatarController", "BodyState", "ClaimStatus",
-    "CodexBridge", "EventBus", "Executive", "Gate", "GateOp", "IDENTITY", "Intent",
-    "LifeRecord", "MemoryLifecycle", "Recall", "fidelity",
+    "CodexBridge", "Consolidator", "Summary", "EventBus", "Executive", "Gate", "GateOp", "IDENTITY", "Intent",
+    "LifeRecord", "MemoryLifecycle", "Recall", "Reinforcement", "fidelity",
     "IntentStatus", "LifeGrid", "MapGraph", "MobiusCircuit", "Percept", "PerceptSet",
     "Personality", "SenseName", "TREE", "TickReport", "Verdict", "VeraIdentity",
     "VeraKernel", "VeraLoop", "Voice", "World", "__version__", "build", "default_world",
@@ -63,4 +65,9 @@ def build(home: str | None = None, *, world: World | None = None, identity: Vera
     world = world or default_world()
     memory = CodexBridge(home)
     lifecycle = MemoryLifecycle.open(home)
-    return VeraLoop(world, memory, identity=identity, lifecycle=lifecycle)
+    # The two stores that outlive a process: what she can still recall, and
+    # what she has learned about what happens when she acts.
+    consolidation = Consolidator.open(home, memory)
+    reinforcement = Reinforcement.open(home)
+    return VeraLoop(world, memory, identity=identity, lifecycle=lifecycle,
+                    consolidation=consolidation, reinforcement=reinforcement)

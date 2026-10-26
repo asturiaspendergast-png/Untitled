@@ -34,6 +34,12 @@ class Executive:
         #: one return trip; without this she would pace between the same two
         #: points every time the thing stayed out of sight.
         self._returned: set[str] = set()
+        #: Subjects she has already reached out and touched. One contact is
+        #: enough to learn what a thing is like; repeating it is a habit.
+        self._touched: set[str] = set()
+        #: The live reliability table handed down by the loop. Read only; the
+        #: learning branch owns the estimates.
+        self._reliability_view: dict[str, float] = {}
         self.decisions: list[dict[str, Any]] = []
 
     # ---------------------------------------------------------------- utils
@@ -84,6 +90,10 @@ class Executive:
             return cue
         return None
 
+    def _reliability(self, action: ActionType, target: str, default: float = 0.5) -> float:
+        """What she has learned about this act on this thing, if anything."""
+        return self._reliability_view.get(f"{action.value}@{target}", default)
+
     def _next_room(self) -> tuple[str, tuple[float, float]] | None:
         if not self.rooms:
             return None
@@ -104,7 +114,9 @@ class Executive:
         memory_hits: int = 0,
         cues: Any = (),
         rehearsal: Any = None,
+        reliability: dict[str, float] | None = None,
     ) -> Intent:
+        self._reliability_view = reliability or {}
         energy = affect.get("energy", 1.0)
         caution = affect.get("caution", 0.4)
         curiosity = affect.get("curiosity", 0.5)
@@ -184,14 +196,43 @@ class Executive:
                 intent.parameters = {"x": target.spatial[0], "y": target.spatial[1]}
             return self._record(intent, tick)
 
-        # 6. Something consumable in reach.
+        # 6. Something consumable in reach. If the same thing has burned her
+        # before, the lesson is in the table and the cup is left alone: this is
+        # the one place where persisted learning changes what she does.
         for percept in percepts.percepts:
             if percept.sense.value == "taste":
                 name = percept.label.split(":", 1)[-1]
+                if self._reliability(ActionType.CONSUME, name) < 0.4:
+                    continue
                 return self._record(Intent(
                     ActionType.CONSUME, target=name,
                     reason=f"{name} is present and pleasant enough to take",
                     confidence=0.6,
+                ), tick)
+
+        # 6a. A visible thing within reach, not yet touched. Contact is how the
+        # world gets to say no — a hot kettle, a sharp edge — and it is the only
+        # action that can produce a real joint injury. One touch per subject;
+        # a thing she has learned to regret is not touched again.
+        if curiosity > 0.45:
+            for percept in attention:
+                if percept.sense.value != "sight" or percept.spatial is None:
+                    continue
+                name = percept.label.split(":", 1)[-1]
+                if name in self._touched:
+                    continue
+                distance = math.hypot(body_position[0] - percept.spatial[0],
+                                      body_position[1] - percept.spatial[1])
+                if distance > 0.9:
+                    continue
+                self._touched.add(name)
+                if self._reliability(ActionType.TOUCH, name) < 0.4:
+                    continue
+                return self._record(Intent(
+                    ActionType.TOUCH, target=name,
+                    parameters={"x": percept.spatial[0], "y": percept.spatial[1]},
+                    reason=f"{name} is within reach; contact is how she learns what it is",
+                    confidence=0.45,
                 ), tick)
 
         # 6b. Something she has seen before and cannot see now. This is memory

@@ -44,6 +44,7 @@ TREE: tuple[Node, ...] = (
     Node("branch:memory", "branches.memory.codex_bridge", "port onto the vendored Codex engine"),
     Node("branch:memory", "branches.memory.working", "bounded working memory and eviction"),
     Node("branch:memory", "branches.memory.lifecycle", "decay, compression, rehearsal and force-recall"),
+    Node("branch:memory", "branches.memory.consolidation", "repetition becomes one semantic claim with evidence ids"),
     Node("branch:affect", "branches.affect.personality", "OCEAN, Plutchik, relationship; asks root for the register"),
     Node("branch:learning", "branches.learning.reinforcement", "prediction error -> reliability"),
     Node("branch:expression", "branches.expression.avatar", "accepted intent -> movement + solved frame"),

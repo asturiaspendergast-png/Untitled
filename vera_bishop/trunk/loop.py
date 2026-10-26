@@ -26,6 +26,7 @@ from ..branches.cognition.mobius import ClaimStatus, MobiusCircuit, threat_circu
 from ..branches.expression.avatar import AvatarController
 from ..branches.expression.voice import Voice
 from ..branches.learning.reinforcement import Reinforcement
+from ..branches.memory.consolidation import Consolidator
 from ..branches.memory.lifecycle import MemoryLifecycle
 from ..branches.memory.recollection import Recollection
 from ..branches.memory.working import WorkingMemory
@@ -66,6 +67,8 @@ class VeraLoop:
         avatar: AvatarController | None = None,
         voice: Voice | None = None,
         lifecycle: MemoryLifecycle | None = None,
+        consolidation: Consolidator | None = None,
+        reinforcement: Reinforcement | None = None,
         executive: Executive | None = None,
         circuit: MobiusCircuit | None = None,
         body: BodyState | None = None,
@@ -93,8 +96,13 @@ class VeraLoop:
         # much of it is left. A restored store is authoritative about its own
         # clock, so a restart cannot make an old memory young again.
         self.lifecycle = lifecycle if lifecycle is not None else MemoryLifecycle()
+        # Consolidation is optional so a bare loop stays bare. When present it
+        # projects repeated life records into the Codex; it never edits one.
+        self.consolidation = consolidation
         self.working = WorkingMemory()
-        self.reinforcement = Reinforcement()
+        # A lesson that is rebuilt every launch is not a lesson. The caller may
+        # hand in a store loaded from disk; the loop persists it after each tick.
+        self.reinforcement = reinforcement if reinforcement is not None else Reinforcement()
         self.life = LifeGrid()
         # The residual-activation field: what was attended, and what is still
         # pulling. Cheap enough to tick every time, synchronous so a tick stays
@@ -248,6 +256,7 @@ class VeraLoop:
             memory_hits=len(hits),
             cues=cues,
             rehearsal=rehearsal_cue,
+            reliability=self.reinforcement.reliability,
         )
         intent.accept()
         if intent.action is ActionType.SPEAK and intent.target == "memory" and rehearsed is not None:
@@ -269,13 +278,30 @@ class VeraLoop:
         if intent.status is IntentStatus.ACCEPTED:
             result = self.avatar.execute(intent, self.body)
             intent.status = IntentStatus.EXECUTED if result.ok else IntentStatus.FAILED
+            # The world answers only the two actions that leave her body. Its
+            # answer is what can hurt: energy, and at most one joint impact.
+            outcome = self.world.apply(intent, self.body)
+            if outcome is not None:
+                if outcome.detail:
+                    result.detail = outcome.detail
+                self.body.energy = min(1.0, max(0.0, self.body.energy + outcome.energy_delta))
+                result.harm = outcome.harm
+                if outcome.harm > 0:
+                    if outcome.joint and hasattr(self.avatar, "injure"):
+                        for injury in self.avatar.injure(outcome.harm, joint=outcome.joint):
+                            result.injuries += (injury.describe(),)
+                    notes.append(f"hurt: {outcome.kind or 'impact'}"
+                                 + (f" on {outcome.joint}" if outcome.joint else ""))
             self.bus.publish("action", {"intent": intent.to_dict(), "result": result.to_dict()}, source="executive")
-            if intent.action in (ActionType.CONSUME, ActionType.TOUCH):
-                self.world.apply(intent, self.body)
 
         predicted = intent.confidence
-        actual = 1.0 if (result and result.ok) else 0.0
+        # An action that hurt her is not a success, whatever else it achieved.
+        actual = 1.0 if (result and result.ok and not result.harm) else 0.0
         lesson = self.reinforcement.observe(intent.action.value, verdict.status.value, predicted, actual)
+        # Consequences are learned about the *thing*, not only the action kind:
+        # "touch is risky" would make her timorous; "the kettle burns" is usable.
+        if result is not None and intent.target and intent.action in (ActionType.TOUCH, ActionType.CONSUME):
+            self.reinforcement.observe(intent.action.value, intent.target, predicted, actual)
 
         # ------------------------------------------------------- life writing
         # What she attends to and what she does about it become experiences with
@@ -338,6 +364,14 @@ class VeraLoop:
             )
             writes += 1
 
+        # Consolidation reads the life store, not the Codex: the life store is
+        # ordered by tick, so a summary can name a window and cite ids without
+        # scanning a database whose ordering is not part of its contract.
+        consolidation_report = None
+        if self.consolidation is not None and self.consolidation.due(tick):
+            consolidation_report = self.consolidation.run(self.lifecycle, tick)
+            writes += len(consolidation_report.summaries)
+
         self.body.energy = min(1.0, self.body.energy + 0.002)
         self.body.arousal = 0.6 * self.body.arousal + 0.4 * appraisal["arousal"]
         self.world.advance()
@@ -365,6 +399,11 @@ class VeraLoop:
                                    "rehearsed": rehearsed.to_dict() if rehearsed else None,
                                    "records": len(self.lifecycle),
                                    "levels": self.lifecycle.counts()},
+                               "consolidation": {
+                                   "stats": (self.consolidation.stats()
+                                             if self.consolidation is not None else None),
+                                   "last": (consolidation_report.to_dict()
+                                            if consolidation_report is not None else None)},
                                },
                     "lattice": {"dominant": residual_concept,
                                 "weight": residual_weight,
@@ -383,6 +422,8 @@ class VeraLoop:
         if self.lifecycle.path is not None:
             # A memory that only survives a clean shutdown is not persistence.
             self.lifecycle.save()
+        if self.reinforcement.path is not None:
+            self.reinforcement.save()
         return report
 
     # ----------------------------------------------------------------- bulk
@@ -411,6 +452,8 @@ class VeraLoop:
                         "bias": dict(self.attention.last_residual_gains)},
             "memory_count": self.memory.count(),
             "lifecycle": self.lifecycle.stats(),
+            "consolidation": (self.consolidation.stats()
+                              if self.consolidation is not None else None),
             "reliability": dict(self.reinforcement.reliability),
             "verdict": self.last_verdict.to_dict() if self.last_verdict else None,
         }
