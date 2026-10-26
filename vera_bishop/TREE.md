@@ -147,6 +147,7 @@ package markers, because the archive had no package structure at all.
 | 107 checkpoints | not imported: the loop already persists state; no observable effect to wire |
 | 108 contradictions | **rewritten** as `branches/cognition/contradiction.py`, open/close, persisted |
 | 109 entity identity | not imported: world labels are canonical, so alias resolution would do nothing |
+| 068–079 cognition scaffold | **present**, not imported: 069 `attention` is real, 068/070–079 are stubs; her live attention is a native rewrite |
 
 Module 102 is the one entry `PROVENANCE.json` marks `repaired`, and the repair is
 a rule rather than an edit: the paste appended one closing `"""` after the last
@@ -156,13 +157,14 @@ that quote, and removing it must make the body compile. A module genuinely cut
 open fails the third test and stays `truncated`. Both digests are kept
 (`sha256_recovered` for the paste, `sha256` for what was written).
 
-The eleven `core.cognition.*` modules (068–079) were never recovered. The archive
-holds 4–46 line placeholders that return `None` or `0.0`; `attention.py` at 116
-lines is the single real implementation among them, and it is deliberately not
-inserted, because seeding one of eleven would make module 099's import checks
-partly green for reasons unrelated to the recovery. They are left absent, not
-stubbed. `tools/recovery_smoke.py` names all eleven gaps and exits 0 only when
-nothing is undeclared.
+The eleven `core.cognition.*` modules (068–079) are present as canonical
+scaffold in `v5.2.0/vera_src` (re-confirmed byte-for-byte by the 2026-10-26
+Drive drop). The archive holds 0–45 line stubs that return `None` or `0.0`;
+`attention.py` at 115 lines is the single real implementation among them, and it
+is deliberately not inserted, because seeding one of eleven would make module
+099's import checks partly green for reasons unrelated to the recovery. They are
+not missing; they are unbuilt. `tools/recovery_smoke.py` names all eleven gaps
+and exits 0 only when nothing is undeclared.
 
 `deliverables/drive/VERA_CORE_PROVENANCE_2026-10-25.md` records where else the
 originals were looked for and what was found: the archives (placeholders), Notion

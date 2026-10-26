@@ -248,6 +248,7 @@ The test count went 235 → 247 (recollection) → **284** (body).
 | `ArcaneWardrobeRPG-*.zip` (14 files, 8 distinct builds, 13–81 MB) | **The wardrobe is present, and it is the real one.** `ArcaneWardrobeRPG-Full-Project-v0.7.0` is `ArcaneWardrobeRPG-v7`: a Kotlin/Jetpack-Compose creator plus a Godot 4.7.2 gameplay slice, carrying **1,279 `.glb` modules** (638 selectable assets in the app, the same set mirrored under `godot_gameplay/assets/`), five body profiles, six glTF morph targets and a weighted skeleton. |
 | **No APK anywhere readable** | The project's own README says it plainly: *"a compiled APK is not included… No APK has been successfully compiled in this authoring workspace."* An Android CI workflow is present so GitHub Actions can build one. So the APK was never uploaded because it was never built — see §4, gap 8. |
 | `Vera stuff.zip` (**5.2 GB**) | **Unread.** The Drive download tool refuses anything that large for its staging area, and the direct URL needs a browser login. Split it into parts under ~4 GB and it can be read the same way as the rest. |
+| `Random find` (populated 2026-10-26 06:02) | **No new source.** A 210-script archive and master document byte-identical to `v5.2.0/vera_src`, a Java/Chaquopy Android reference that embeds a separate Build 211 tree, and a root-only Vite workspace with no `src/`. The Android package's own import sweep and bridge tests pass here (1 + 5 tests); its Build 211 pytest suite and Gradle build were not run. See `catalog/INTAKE_2026-10-26_RANDOM_FIND.md`. |
 
 Reference repos also arrived (`ChatGPT-main`, `cocos2d-x`, `espeak-ng`,
 `awesome-machine-learning`, `cryptography`, `conda`, `airflow`…). They are
@@ -265,10 +266,10 @@ asset or device only the owner can supply).
 | 2 | **Lessons do not survive a restart** | **built** | `reinforcement.json` is written atomically every tick and restored by `build()`. A restored `consume@tea` = 0.35 produced 0 consumes in 12 ticks. |
 | 3 | **The sandbox has no consequences** | **built** | Hot tea burns, the kettle is hot to the touch, the knife cuts; the world names the impact and the anatomy grades it. The measured run produced one grade-1 wrist sprain. |
 | 4 | **No goals** | open | Each tick decides from scratch with a dwell-breaker for repetition. She reacts well and pursues nothing. |
-| 5 | **The archive is not merged** (~210 scripts) | **partly — four wired** | Consolidation (103), adaptation (105), association (106) and contradiction (108) are rewritten into the live loop with tests. Checkpoints (107) and entity identity (109) remain unwired for stated reasons, and 068–079 were never recovered. |
+| 5 | **The archive is not merged** (~210 scripts) | **partly — four wired** | Consolidation (103), adaptation (105), association (106) and contradiction (108) are rewritten into the live loop with tests. Checkpoints (107) and entity identity (109) remain unwired for stated reasons. 068–079 exist as canonical scaffold, not implementations (see the recovered-core table). |
 | 6 | **No real sensors** | blocked | Camera, microphone, accelerometer, chemical sensors. An organ implements `SensePort`; that boundary is already right. |
 | 7 | **No LLM / no conversation** | deliberate seam | Language is template-built from percepts, so it cannot hallucinate. `direct` and `code` routes refuse instead of inventing. |
-| 8 | **Rig, then APK** | rig **done**, APK still blocked | The missing clips no longer matter: poses are solved from her anatomy instead of imported, and the rig now has 39 bones including jaw, eyes, brows, lips and fingers. What remains is the APK — never compiled, and needing export templates plus a JDK/Android SDK. |
+| 8 | **Rig, then APK** | rig **done**, APK still blocked | The missing clips no longer matter: poses are solved from her anatomy instead of imported, and the rig now has 39 bones including jaw, eyes, brows, lips and fingers. What remains is the APK — never compiled, and needing export templates plus a JDK/Android SDK. A Chaquopy Android reference project arrived on 2026-10-26, but it embeds a separate Build 211 tree; its Gradle build was not run here. |
 | 9 | **No C++ terminal bridge** | open | StitchRIP is Python; a C++ host would bind through the same `vera` builtin. Not started, and not needed while the terminal is deferred. |
 
 ### The recovered core: wired, rewritten, or still on the shelf
@@ -284,8 +285,8 @@ asset or device only the owner can supply).
 | 107 checkpoints | **not wired, deliberately** — the loop already persists its state; a second snapshot has no observable effect |
 | 108 contradictions | **rewritten** as `branches/cognition/contradiction.py`: open on disagreement, close after two verified traversals, persisted |
 | 109 entity identity | **not wired, deliberately** — every label in this world is canonical, so alias resolution would change no decision |
-| 099–100 | run in `recovery_smoke`; still report 11 missing `core.cognition` modules |
-| 068–079 | **never recovered**; absent, not stubbed |
+| 099–100 | run in `recovery_smoke`; still report 11 missing `core.cognition` modules because the stubs are deliberately not inserted |
+| 068–079 | **present as canonical scaffold**, not implemented: 069 `attention` is real, 068 and 070–079 are 0–45-line stubs. They were recovered in the `v5.2.0/vera_src` archive all along and re-confirmed byte-for-byte by the 2026-10-26 Drive drop; they are not imported. |
 
 This is the honest boundary of "all lost scripts". The recovered files all
 import and compute, but importing is not the same as being part of her
@@ -305,9 +306,9 @@ entity identity (109) remain unwired, and both are waiting on a decision rather
 than an adapter: checkpoints duplicate state the loop already persists, and
 identity resolution has nothing to resolve while labels are canonical. Wiring
 them just to move a row in a table would be dishonest. The eleven
-`core.cognition` modules (068–079) are a different job: they were never
-recovered, and rebuilding them from module 099's contracts is a design pass,
-not an integration one.
+`core.cognition` modules (068–079) are a different job: they are recovered
+scaffold rather than lost code, and rebuilding them from module 099's contracts
+is a design pass, not an integration one.
 
 **Pass 3 — The Android host.** The Kotlin boundary is named in the conversion
 plan and the capability probe exists, but this workspace has no JDK, Kotlin

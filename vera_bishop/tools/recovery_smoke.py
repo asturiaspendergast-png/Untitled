@@ -525,7 +525,7 @@ def summarise(report: dict, out=sys.stdout) -> None:
 
     print("", file=out)
     print(f"gaps declared     : {len(report['gaps'])} "
-          f"(the eleven unrecovered cognitive modules)", file=out)
+          f"(the eleven cognitive scaffold modules, deliberately not inserted)", file=out)
     if report["assertion_failures"]:
         print("FAILURES", file=out)
         for line in report["assertion_failures"]:

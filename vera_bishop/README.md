@@ -456,10 +456,12 @@ cannot be checked is a wish.
   `GODOT_BIN`.
 * **The older archive is only partly merged.** Consolidation (103), adaptation
   (105), association (106) and contradictions (108) have been rewritten into the
-  live loop; checkpoints (107) and entity identity (109) remain unwired, and the
-  eleven `core.cognition` modules (068–079) were never recovered at all. They
-  are left absent rather than stubbed, because a stub would turn an integration
-  check green while hiding the loss.
+  live loop; checkpoints (107) and entity identity (109) remain unwired. The
+  eleven `core.cognition` modules (068–079) are not lost: they exist as the
+  canonical scaffold in `v5.2.0/vera_src`, but 069 `attention` is the only
+  substantive one and 068/070–079 are 0–45-line stubs. They are deliberately not
+  inserted, because a stub would turn an integration check green while adding no
+  capability; her live attention is a native rewrite without the wall clock.
 * **No C++ side of the terminal bridge.** StitchRIP is Python; a C++ host would
   bind through the same one-command surface (`vera` builtin), but none exists in
   the tree yet.
