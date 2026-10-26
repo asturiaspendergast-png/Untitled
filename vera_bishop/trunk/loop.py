@@ -125,9 +125,11 @@ class VeraLoop:
         # pulling. Cheap enough to tick every time, synchronous so a tick stays
         # replayable (see branches/cognition/lattice.py).
         self.lattice = ThoughtLattice()
-        # The recovered cognition scaffold (070–079), run once per tick as an
-        # advisory frame. It reads the same lattice and publishes telemetry; it
-        # does not choose an action, so wiring it cannot bypass the executive.
+        # The recovered cognition scaffold (070–079), run once per tick. It
+        # publishes an advisory frame, and it has one narrow steering channel:
+        # a harmful contact leaves causal evidence that lets it ask the
+        # executive to skip that exact candidate next time. It cannot add a
+        # candidate, and the signal decays on the tick clock.
         self.scaffold = ScaffoldCognition(lattice=self.lattice)
         self.percept_writes_per_tick = percept_writes_per_tick
 
@@ -271,6 +273,13 @@ class VeraLoop:
 
         known = self.known_subjects()
         associations = self.association.warnings() if self.association is not None else {}
+        # The only steering channel: active causal demotions for the candidates
+        # this tick could offer. Every percept is offered, not just the
+        # attended few, because the executive may reach for something the
+        # residual attention did not select. Computed before the decision and
+        # used only to skip a candidate the ladder already had.
+        scaffold_labels = [_bare(p.label) for p in (focus or percepts.percepts)]
+        suppressed = self.scaffold.suppressions(tick, percepts.labels())
         intent = self.executive.decide(
             tick=tick,
             percepts=percepts,
@@ -287,6 +296,7 @@ class VeraLoop:
             conflicts=(self.contradictions.claims()
                        if self.contradictions is not None else None),
             known=known,
+            suppressed=suppressed,
         )
         intent.accept()
         if intent.action is ActionType.SPEAK and intent.target == "memory" and rehearsed is not None:
@@ -350,10 +360,9 @@ class VeraLoop:
             self.association.observe_tick(tick, [_bare(intent.target)], kind)
 
         # The recovered cognition scaffold reads this tick's outcome and writes
-        # an advisory frame. Its plan and inference are telemetry: the executive
-        # has already chosen the action above, so nothing here can silently
-        # override it.
-        scaffold_labels = [_bare(p.label) for p in (focus or percepts.percepts)]
+        # its frame. Its plan and inference are telemetry; the demotion list is
+        # what actually reached the executive, and it is empty when no rule
+        # offered a suppressed candidate.
         scaffold_frame = self.scaffold.observe(
             tick,
             scaffold_labels,
@@ -365,6 +374,11 @@ class VeraLoop:
             intent=intent,
             harm=result.harm if result is not None else 0.0,
             threat=bool(evidence.get("obstacle_seen") or evidence.get("contact_sharp")),
+            suppression={
+                "offered": len(suppressed),
+                "demoted": list(self.executive.last_demotions),
+                "chosen": {"action": intent.action.value, "target": intent.target},
+            },
         )
 
         # ------------------------------------------------------- life writing

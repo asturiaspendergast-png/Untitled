@@ -7,7 +7,8 @@ publishes that frame on ``TickReport.mobius["scaffold"]`` and in ``state()``.
 
 Division of labour:
 
-* **causal** proposes and counts evidence for a ``subject -> outcome`` link;
+* **causal** proposes and counts evidence for a ``subject -> outcome`` link, and
+  separately for the one link that can *demote* a choice (see below);
 * **concepts** co-activates what was attended and spreads one hop;
 * **cellular_memory** holds a leaky spatial trace of the attended labels;
 * **working_memory** keeps the seven most active labels, on the tick clock;
@@ -18,9 +19,15 @@ Division of labour:
 * **reasoning** derives one conclusion from explicit rules;
 * **thought_lattice_adapter** reads the residual lattice through one surface.
 
-None of these chooses an action. The executive still does that, and the frame
-is telemetry plus advisory state. That is deliberate: an unverified cognitive
-module must not silently take the wheel.
+None of these chooses an action. The executive still does that. There is one
+narrow exception, and it is a demotion rather than a choice: a harmful contact
+leaves causal evidence ``"<action>:<subject> -> harm"``, and while that link is
+strong enough and young enough, :meth:`ScaffoldCognition.suppressions` reports
+a bounded ``suppress`` signal for that exact pair. The executive may skip that
+candidate, which makes it fall through to the next rule it already had. It can
+never add a candidate, and the signal decays with the tick clock so one bad
+touch does not veto an action forever. Everything else in this module remains
+advisory telemetry.
 """
 from __future__ import annotations
 
@@ -28,7 +35,7 @@ import zlib
 from dataclasses import dataclass
 from typing import Any, Iterable
 
-from .causal import CausalModel, CausalRelationship, EvidencePolarity
+from .causal import CausalModel, CausalRelationship, CausalStatus, EvidencePolarity
 from .cellular_memory import CognitiveCellField
 from .concepts import ConceptNetwork
 from .hypotheses import Hypothesis, HypothesisSet
@@ -38,6 +45,37 @@ from .prediction import Prediction, Predictor
 from .reasoning import Inference, Reasoner, default_rules
 from .thought_lattice_adapter import ThoughtLatticeAdapter
 from .working_memory import BoundedWorkingMemory, WorkingItem
+
+#: The effect name used for the one link that can demote a choice. It is a
+#: name, not a number: the negative valence is the word ``harm``, while the
+#: evidence for the link is ordinary support. That distinction is deliberate —
+#: "this action was followed by harm" is a positive claim about a bad event.
+HARM_EFFECT = "harm"
+
+#: How long (in ticks, from the last harmful observation) the demotion can
+#: apply. Long enough to outlive the executive's 20-tick warning cooldown —
+#: otherwise the warning would always arrive first and this channel would be
+#: silently irrelevant — and short enough that one mistake is not a life
+#: sentence (a single 8 J burn is demoted for 21 ticks, an 18 J burn for 24,
+#: a 60 J cut for 29 — all measured from the same arithmetic the tests assert).
+SUPPRESSION_WINDOW = 60
+
+#: The advisory strength below which the signal stops demoting. Strength is
+#: decayed linearly across the window, so this is also the age at which the
+#: link goes quiet: floor/window is the fraction of young life it keeps.
+SUPPRESSION_FLOOR = 0.25
+
+#: Minimum evidence for the link itself before it is allowed to demote. One
+#: observation is enough, which is the point: a burn teaches. The floors are
+#: low because a single confident observation computes to about 0.39 (8 J) to
+#: 0.49 (60 J); a higher floor would silently ignore the mildest burn.
+SUPPRESSION_MIN_STRENGTH = 0.25
+SUPPRESSION_MIN_CONFIDENCE = 0.35
+
+#: The only actions the world can refuse with harm. Movement in this sandbox
+#: has no injury path, so suppressing it would be an invented restriction with
+#: no evidence behind it.
+HARM_ACTIONS = ("touch", "consume")
 
 
 @dataclass(frozen=True)
@@ -55,6 +93,7 @@ class ScaffoldFrame:
     inference: dict[str, Any]
     causal: dict[str, Any] | None
     lattice: tuple[tuple[str, float], ...]
+    suppression: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -71,6 +110,7 @@ class ScaffoldFrame:
             "inference": self.inference,
             "causal": self.causal,
             "lattice": [list(item) for item in self.lattice],
+            "suppression": self.suppression,
         }
 
 
@@ -97,6 +137,7 @@ class ScaffoldCognition:
         self.lattice = ThoughtLatticeAdapter(lattice)
         self._plan: Plan | None = None
         self._last: ScaffoldFrame | None = None
+        self._last_tick = 0
 
     # -- helpers --------------------------------------------------------------
     def _slot(self, label: str) -> tuple[int, int]:
@@ -112,6 +153,101 @@ class ScaffoldCognition:
                 seen.append(text)
         return seen
 
+    @staticmethod
+    def _bare(label: str) -> str:
+        """``sight:kettle`` and ``kettle`` name the same subject."""
+        return str(label).split(":", 1)[-1].strip()
+
+    # -- the one steering channel --------------------------------------------
+    def _suppression_for(
+        self, action: str, subject: str, tick: int
+    ) -> tuple[dict[str, Any] | None, str]:
+        """The advisory signal for one candidate, or ``None`` and why not.
+
+        The link must (a) exist, (b) not be refuted, (c) be strong and confident
+        enough, and (d) be young enough on the tick clock. Strength decays
+        linearly to zero across :data:`SUPPRESSION_WINDOW`; the signal stops
+        demoting at :data:`SUPPRESSION_FLOOR`. Nothing here reads a clock or a
+        random source.
+        """
+        action = str(action).strip()
+        subject = self._bare(subject)
+        if not action or not subject:
+            return None, "empty action or subject"
+        relationship = self.causal.get(f"{action}:{subject}", HARM_EFFECT)
+        if relationship is None:
+            return None, "no harmful precedent"
+        if relationship.status is CausalStatus.REFUTED:
+            return None, "the link is refuted by contrary evidence"
+        if (relationship.strength < SUPPRESSION_MIN_STRENGTH
+                or relationship.confidence < SUPPRESSION_MIN_CONFIDENCE):
+            return None, "the link is not strong or confident enough"
+        if relationship.last_timestamp is None:
+            return None, "the link carries no dated evidence"
+        age = float(tick) - float(relationship.last_timestamp)
+        if age < 0.0:
+            return None, "the evidence is from the future"
+        if age >= SUPPRESSION_WINDOW:
+            return None, "the precedent is older than the window"
+        strength = relationship.strength * (1.0 - age / SUPPRESSION_WINDOW)
+        if strength < SUPPRESSION_FLOOR:
+            return None, "the signal has decayed below the floor"
+        expires = float(relationship.last_timestamp) + SUPPRESSION_WINDOW
+        return {
+            "signal": "suppress",
+            "action": action,
+            "subject": subject,
+            "reason": (
+                f"causal: {action} on {subject} was followed by harm "
+                f"{age:.0f} tick(s) ago "
+                f"({relationship.observations} observation(s), "
+                f"strength {relationship.strength:.2f}, "
+                f"decayed {strength:.2f})"
+            ),
+            "strength": round(strength, 4),
+            "link_strength": round(relationship.strength, 4),
+            "confidence": round(relationship.confidence, 4),
+            "observations": relationship.observations,
+            "age": age,
+            "expires_tick": expires,
+        }, "ok"
+
+    def suppressions(
+        self, tick: int, subjects: Iterable[str]
+    ) -> dict[tuple[str, str], dict[str, Any]]:
+        """Active demotions for the candidates a tick could offer.
+
+        Bounded by the number of subjects offered: at most
+        ``len(HARM_ACTIONS) * len(subjects)`` lookups, and only the candidates
+        that actually carry a decayed harmful precedent come back. This is a
+        filter over already-valid candidates, never a source of new ones.
+        """
+        out: dict[tuple[str, str], dict[str, Any]] = {}
+        for subject in self._normalise(self._bare(s) for s in subjects):
+            for action in HARM_ACTIONS:
+                signal, _why = self._suppression_for(action, subject, tick)
+                if signal is not None:
+                    out[(action, subject)] = signal
+        return out
+
+    def suppression_status(self, tick: int | None = None) -> dict[str, Any]:
+        """The current demotions, for ``state()``. Bounded by the link table."""
+        now = self._last_tick if tick is None else int(tick)
+        active: list[dict[str, Any]] = []
+        for relationship in self.causal.causes_of(HARM_EFFECT):
+            action, _, subject = relationship.cause.partition(":")
+            if action in HARM_ACTIONS and subject:
+                signal, _why = self._suppression_for(action, subject, now)
+                if signal is not None:
+                    active.append(signal)
+        return {
+            "active": active[:16],
+            "count": len(active),
+            "window": SUPPRESSION_WINDOW,
+            "floor": SUPPRESSION_FLOOR,
+            "last": self._last.suppression if self._last is not None else None,
+        }
+
     # -- the pass -------------------------------------------------------------
     def observe(
         self,
@@ -125,8 +261,10 @@ class ScaffoldCognition:
         intent: Any = None,
         harm: float = 0.0,
         threat: bool = False,
+        suppression: dict[str, Any] | None = None,
     ) -> ScaffoldFrame:
         tick = int(tick)
+        self._last_tick = tick
         names = self._normalise(labels)
         dominant = names[0] if names else None
 
@@ -177,6 +315,25 @@ class ScaffoldCognition:
                 timestamp=float(tick),
                 note=f"harm={harm:.3f}" if harm else "",
             )
+
+        # The one link that may demote a later candidate: the action *and* the
+        # subject, not the subject alone. "Touch is dangerous" would make her
+        # timorous; "touching this burned me" is usable and specific.
+        harm_link: dict[str, Any] | None = None
+        if harm > 0 and intent is not None:
+            action = getattr(getattr(intent, "action", None), "value", None)
+            subject = self._bare(getattr(intent, "target", "") or "")
+            if action in HARM_ACTIONS and subject:
+                observed = self.causal.observe(
+                    f"{action}:{subject}",
+                    HARM_EFFECT,
+                    polarity=EvidencePolarity.SUPPORTS,
+                    confidence=min(0.95, 0.55 + float(harm) / 100.0),
+                    source="tick:harm",
+                    timestamp=float(tick),
+                    note=f"harm={float(harm):.1f} {outcome or ''}".strip(),
+                )
+                harm_link = observed.to_dict()
 
         # One-step energy forecast. Observe first so the returned value is the
         # forecast for the *next* tick, not a restatement of this one.
@@ -237,6 +394,10 @@ class ScaffoldCognition:
             inference=inference.to_dict(),
             causal=relationship.to_dict() if relationship is not None else None,
             lattice=tuple(self.lattice.active(3)),
+            suppression=(dict(suppression, harm_link=harm_link)
+                         if suppression is not None
+                         else ({"demoted": [], "harm_link": harm_link}
+                               if harm_link is not None else None)),
         )
         self._last = frame
         return frame
@@ -252,6 +413,7 @@ class ScaffoldCognition:
             "hypotheses": len(self.hypotheses),
             "plan": (self._plan.to_dict() if self._plan is not None else None),
             "prediction": self.predictor.predict().to_dict(),
+            "suppression": self.suppression_status(),
             "last": self._last.to_dict() if self._last is not None else None,
         }
 

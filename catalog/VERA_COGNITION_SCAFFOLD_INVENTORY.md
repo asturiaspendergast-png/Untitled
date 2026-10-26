@@ -120,36 +120,64 @@ units; when omitted, the model advances its own integer clock. There is no
 | Package exports and number registry | `vera_bishop/branches/cognition/__init__.py:37` (`COGNITIVE_MODULES`), `:57` (`MODULE_EXPORTS`) |
 | Manifest nodes (import verification) | `vera_bishop/root/manifest.py` — `branches.cognition` through `branches.cognition.working_memory`, plus `branches.cognition.scaffold` |
 | Per-tick pass | `vera_bishop/branches/cognition/scaffold.py:77` (`ScaffoldCognition`), `:116` (`observe`), `:245` (`status`) |
+| Causal demotion | `scaffold.py:61` (`SUPPRESSION_WINDOW`), `:78` (`HARM_ACTIONS`), `:162` (`_suppression_for`), `:215` (`suppressions`), `:233` (`suppression_status`) |
+| Executive skip | `vera_bishop/branches/action/executive.py:116` (`_demoted`), applied at `:291` (`consume`) and `:314` (`touch`) |
 | Loop construction | `vera_bishop/trunk/loop.py:28` (import), `:131` (`self.scaffold = ScaffoldCognition(lattice=self.lattice)`) |
-| Loop tick call | `vera_bishop/trunk/loop.py:357` (`scaffold_frame = self.scaffold.observe(...)`) |
-| Tick telemetry | `vera_bishop/trunk/loop.py:484` (`TickReport.mobius["scaffold"]`) |
-| State telemetry | `vera_bishop/trunk/loop.py:553` (`state()["scaffold"]`) |
-| Tests | `vera_bishop/tests/test_cognition_scaffold.py` — 26 tests, including the import registry, manifest agreement, determinism, and four real ticks |
+| Candidate filter | `vera_bishop/trunk/loop.py:282` (`suppressions(tick, percepts.labels())`), passed at `:299` |
+| Loop tick call | `vera_bishop/trunk/loop.py:366` (`scaffold_frame = self.scaffold.observe(...)`) |
+| Tick telemetry | `vera_bishop/trunk/loop.py:498` (`TickReport.mobius["scaffold"]`) |
+| State telemetry | `vera_bishop/trunk/loop.py:567` (`state()["scaffold"]`) |
+| Tests | `vera_bishop/tests/test_cognition_scaffold.py` — 26 tests, including the import registry, manifest agreement, determinism, and four real ticks; `vera_bishop/tests/test_causal_suppression.py` — 5 tests for the one steering channel |
 
-The scaffold is **advisory**. It observes the tick after the executive has
-already chosen an action, and publishes a frame. It does not select an action,
-rewrite a claim, or bypass `MobiusCircuit`. The frame contains the dominant
-label, top concepts, field total, working labels, plan and current step, energy
-forecast, leading hypothesis, metacognitive verdict, rule inference, causal
-relationship (when the world answered) and the lattice's active concepts.
+The scaffold is **advisory except for one demotion**. It observes the tick after
+the executive has already chosen an action, and publishes a frame. It does not
+select an action, rewrite a claim, or bypass `MobiusCircuit`. The frame contains
+the dominant label, top concepts, field total, working labels, plan and current
+step, energy forecast, leading hypothesis, metacognitive verdict, rule
+inference, causal relationship (when the world answered) and the lattice's
+active concepts.
+
+**The one exception.** A harmful contact writes a second causal link, keyed by
+action and subject: `"<action>:<subject> -> harm"` (only `touch` and `consume`,
+the two actions this world can answer with injury). While that link is supported
+and young enough, `ScaffoldCognition.suppressions()` returns a bounded
+`suppress` signal for exactly that pair, and the executive may skip the
+candidate. Skipping is the whole mechanism: the ladder falls through to the
+next rule it already had, so no candidate is invented. The signal decays
+linearly across `SUPPRESSION_WINDOW = 60` ticks from the last harmful
+observation and stops demoting below `SUPPRESSION_FLOOR = 0.25`. Measured:
+8 J is demoted for 21 ticks, 18 J for 24, 60 J for 29; a second harmful
+observation restarts and lengthens the window. Contrary evidence (`opposes`)
+withdraws the signal. No wall clock, no randomness, nothing persisted.
+
+**Measured redundancy, recorded rather than hidden.** A first harmful contact
+also drives reinforcement's estimate for that pair to 0.3875 (touch) or 0.35
+(consume), below the executive's 0.4 contact gate. In the shipped default the
+loop therefore already refuses the repeat before the demotion is consulted, and
+`TickReport.mobius["scaffold"]["suppression"]["demoted"]` stays empty while
+`offered` is non-empty. The channel is the deciding reason only when that
+estimate is neutral; the loop-level test holds it neutral in both branches for
+that reason. This is one channel, not a general influence system.
 
 `state()["scaffold"]` additionally exposes counts, the current plan, the
-predictor's next forecast, and the last frame, so the pass can be inspected
-without reading a report list.
+predictor's next forecast, the active demotions (`suppression.active`, with
+expiry) and the last frame, so the pass can be inspected without reading a
+report list.
 
 ## 6. Verification
 
 ```bash
 python -m unittest vera_bishop.tests.test_cognition_scaffold -v   # 26 tests, OK
-python -m unittest discover -s vera_bishop/tests -t .             # 393 tests, OK (skipped=5)
+python -m unittest vera_bishop.tests.test_causal_suppression -v   # 5 tests, OK
+python -m unittest discover -s vera_bishop/tests -t .             # 398 tests, OK (skipped=5)
 python -m vera_bishop.tools.recovery_smoke --check                 # SMOKE.json is current
 ```
 
-Measured after the change: the full suite ran **393 tests in ~25 s, `OK
-(skipped=5)`**, zero failures — the previous 367 plus the 26 new ones. The
-five skips are the pre-existing ones. `recovery_smoke` still exits 0 and
-reports 11 archive gaps; its output now states that those describe the archive
-and that the live implementations are in `branches/cognition`.
+Measured after the channel: the full suite ran **398 tests, `OK (skipped=5)`**,
+zero failures — the previous 393 plus the 5 new ones. The five skips are the
+pre-existing ones. `recovery_smoke` still exits 0 and reports 11 archive gaps;
+its output states that those describe the archive and that the live
+implementations are in `branches/cognition`.
 
 A real four-tick loop run (temporary home, `default_world()`) produced a frame
 with `dominant='cat'`, six working labels, 256 field cells, forecast
@@ -171,6 +199,10 @@ telemetry from the real tick path, not a module self-test.
   sub-goals, no repair when a step fails.
 - **076 predicts one scalar.** In the loop it forecasts energy only.
 - **077 has no model calls.** It derives only from explicit `Rule` objects.
+- **The demotion is one pair at a time.** It names an action and a subject;
+  it does not generalise to "hot things" or to the action class, and it never
+  overrides a safety limit or a Möbius refusal. It is in-memory only, so a
+  restart re-learns by contact (the association warning persists; this does not).
 - **079 is not the trunk's `branches/memory/working.py`.** The trunk's older
   working memory still holds action results and evictions. Module 079 is the
   recovered v5 cognitive working memory, now tick-clocked and used inside the

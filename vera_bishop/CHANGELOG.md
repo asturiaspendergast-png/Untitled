@@ -3,6 +3,61 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.10 — 2026-10-26 · one recovered signal is allowed to change a choice
+
+5.2.9 ran the cognition scaffold as telemetry. It could describe a tick and
+change nothing. This pass gives it exactly one way to alter behaviour, and
+records where that way is redundant.
+
+**The channel.** A harmful contact writes a second causal link, keyed by action
+and subject — `touch:kettle -> harm`, `consume:tea -> harm` — alongside the
+existing subject-to-outcome link. While that link is supported and young enough,
+`ScaffoldCognition.suppressions()` returns a bounded `suppress` signal for that
+exact pair, with strength, age and an expiry tick. The executive may skip that
+candidate, and skipping is all it can do: the ladder falls through to the next
+rule it already had, so no action is invented. Only `touch` and `consume` are
+covered, because those are the only actions this world can answer with injury.
+
+**It decays.** Strength multiplies by `1 - age / 60` and the signal stops
+demoting below 0.25, so one bad touch is not a life sentence. Measured from the
+committed arithmetic: a single 8 J burn is demoted for 21 ticks, 18 J for 24,
+60 J for 29; a second harmful observation restarts and lengthens the window;
+opposing evidence withdraws it. No wall clock, no randomness, no new
+dependency.
+
+**Measured redundancy, kept in the record.** A first burn also drives
+reinforcement's estimate for that pair to 0.3875 (`touch`) or 0.35 (`consume`),
+below the executive's 0.4 contact gate. In the shipped default she therefore
+already refuses the repeat before the demotion is consulted: the frame reports
+the signal as `offered` and `demoted` stays empty. The channel decides only
+while that estimate is neutral, which is why the loop-level test holds it
+neutral in both branches — otherwise the test would prove reinforcement works,
+not that this channel does. That is stated in the test itself, not just here.
+
+**What proves it.** `vera_bishop/tests/test_causal_suppression.py` runs the real
+loop in a one-object room where touching the object burns her. Same scenario,
+same ticks, causal evidence the only difference: with the link she looks, with
+it cleared she touches and is burned again; the demoted branch's choice is
+exactly the one she takes when the candidate was never available; a signal on a
+subject no rule offers changes nothing; and with no repeated candidate a
+25-tick default-world run is unchanged, with zero demotions fired. Expiry,
+renewal and contrary evidence are tested on the clock directly.
+
+The one interface change outside the new code is a test stub: `AlwaysSpeak` in
+`tests/test_memory_lifecycle.py` now accepts the `suppressed` keyword the loop
+passes. It still always speaks.
+
+**Not done, deliberately.** No general influence framework, no new cognition
+module, no persistence for the causal model (a restart re-learns by contact),
+no suppression of movement, and no override of a safety limit or a Möbius
+refusal. The Android route is untouched.
+
+**Proof.** `python -m unittest discover -s vera_bishop/tests -t .` — 398 tests,
+`OK (skipped=5)`, 5 of them new. `python -m
+vera_bishop.tools.recovery_smoke --check` reports the archive audit current.
+`GODOT_BIN` is unset in this workspace, so no in-engine run was done; the change
+is inside the Python tick.
+
 ## 5.2.9 — 2026-10-26 · the cognition scaffold runs instead of sitting in a folder
 
 Modules 068 and 070–079 were recovered as placeholders. Three of them were

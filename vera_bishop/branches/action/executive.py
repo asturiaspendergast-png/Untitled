@@ -9,7 +9,7 @@ curiosity, curiosity before politeness, and never act on a conflicted claim.
 from __future__ import annotations
 
 import math
-from typing import Any, Iterable
+from typing import Any, Iterable, Mapping
 
 from ...bark.contracts import ActionType, Intent, Percept, PerceptSet
 from ..cognition.mobius import ClaimStatus, Verdict
@@ -52,6 +52,14 @@ class Executive:
         self._last_warned: dict[str, int] = {}
         self.warning_cooldown = 20
         self.decisions: list[dict[str, Any]] = []
+        #: Candidates the scaffold asked her to skip this tick, keyed by
+        #: ``(action, subject)``. Read-only input; it can only remove a
+        #: candidate the ladder was already about to offer.
+        self._suppressed: dict[tuple[str, str], dict[str, Any]] = {}
+        self._decision_tick = 0
+        #: Which of those were actually reached and skipped, for telemetry. A
+        #: suppression that no rule offered is not reported as having fired.
+        self.last_demotions: list[dict[str, Any]] = []
 
     # ---------------------------------------------------------------- utils
     @staticmethod
@@ -105,6 +113,22 @@ class Executive:
         """What she has learned about this act on this thing, if anything."""
         return self._reliability_view.get(f"{action.value}@{target}", default)
 
+    def _demoted(self, action: ActionType, target: str) -> bool:
+        """True when this exact candidate carries an active causal demotion.
+
+        Skipping it lets the ladder fall through to the next rule it already
+        had. Nothing is constructed here, so suppression cannot invent an
+        action; it can only remove one candidate from consideration.
+        """
+        signal = self._suppressed.get((action.value, self._bare(target)))
+        if signal is None:
+            return False
+        if len(self.last_demotions) < 8:
+            self.last_demotions.append(
+                {**signal, "observed_at": self._decision_tick}
+            )
+        return True
+
     @staticmethod
     def _bare(label: str) -> str:
         """``bitter:tea`` and ``sight:tea`` both name ``tea``."""
@@ -135,7 +159,11 @@ class Executive:
         associations: dict[str, str] | None = None,
         conflicts: Iterable[str] | None = None,
         known: Iterable[str] | None = None,
+        suppressed: Mapping[tuple[str, str], Mapping[str, Any]] | None = None,
     ) -> Intent:
+        self._decision_tick = int(tick)
+        self._suppressed = {key: dict(value) for key, value in (suppressed or {}).items()}
+        self.last_demotions = []
         self._reliability_view = reliability or {}
         self._exploration = float((adaptation or {}).get("exploration", 0.55))
         self._associations = dict(associations or {})
@@ -260,6 +288,8 @@ class Executive:
                 name = percept.label.split(":", 1)[-1]
                 if self._reliability(ActionType.CONSUME, name) < 0.4:
                     continue
+                if self._demoted(ActionType.CONSUME, name):
+                    continue
                 return self._record(Intent(
                     ActionType.CONSUME, target=name,
                     reason=f"{name} is present and pleasant enough to take",
@@ -280,6 +310,8 @@ class Executive:
                 distance = math.hypot(body_position[0] - percept.spatial[0],
                                       body_position[1] - percept.spatial[1])
                 if distance > 0.9:
+                    continue
+                if self._demoted(ActionType.TOUCH, name):
                     continue
                 self._touched.add(name)
                 if self._reliability(ActionType.TOUCH, name) < 0.4:

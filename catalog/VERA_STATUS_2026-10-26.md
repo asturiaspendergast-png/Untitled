@@ -266,7 +266,7 @@ asset or device only the owner can supply).
 | 2 | **Lessons do not survive a restart** | **built** | `reinforcement.json` is written atomically every tick and restored by `build()`. A restored `consume@tea` = 0.35 produced 0 consumes in 12 ticks. |
 | 3 | **The sandbox has no consequences** | **built** | Hot tea burns, the kettle is hot to the touch, the knife cuts; the world names the impact and the anatomy grades it. The measured run produced one grade-1 wrist sprain. |
 | 4 | **No goals** | open | Each tick decides from scratch with a dwell-breaker for repetition. She reacts well and pursues nothing. |
-| 5 | **The archive is not merged** (~210 scripts) | **partly — four engines, plus the cognition scaffold** | Consolidation (103), adaptation (105), association (106) and contradiction (108) are rewritten into the live loop with tests. 068 and 070–079 are now implemented and run once per tick as an advisory `ScaffoldCognition` frame; 069 was already real and is unchanged. Checkpoints (107) and entity identity (109) remain unwired for stated reasons. |
+| 5 | **The archive is not merged** (~210 scripts) | **partly — four engines, plus the cognition scaffold** | Consolidation (103), adaptation (105), association (106) and contradiction (108) are rewritten into the live loop with tests. 068 and 070–079 are implemented and run once per tick as a `ScaffoldCognition` frame; 069 was already real and is unchanged. One scaffold output now steers: a harmful contact demotes that exact action on that subject for up to 60 decaying ticks. Checkpoints (107) and entity identity (109) remain unwired for stated reasons. |
 | 6 | **No real sensors** | blocked | Camera, microphone, accelerometer, chemical sensors. An organ implements `SensePort`; that boundary is already right. |
 | 7 | **No LLM / no conversation** | deliberate seam | Language is template-built from percepts, so it cannot hallucinate. `direct` and `code` routes refuse instead of inventing. |
 | 8 | **Rig, then APK** | rig **done**, APK still blocked | The missing clips no longer matter: poses are solved from her anatomy instead of imported, and the rig now has 39 bones including jaw, eyes, brows, lips and fingers. What remains is the APK — never compiled, and needing export templates plus a JDK/Android SDK. A Chaquopy Android reference project arrived on 2026-10-26, but it embeds a separate Build 211 tree; its Gradle build was not run here. |
@@ -286,13 +286,15 @@ asset or device only the owner can supply).
 | 108 contradictions | **rewritten** as `branches/cognition/contradiction.py`: open on disagreement, close after two verified traversals, persisted |
 | 109 entity identity | **not wired, deliberately** — every label in this world is canonical, so alias resolution would change no decision |
 | 099–100 | run in `recovery_smoke`; still report the archive's 11 `core.cognition` placeholders because that tool measures `archive_extract/vera_core_v1`, not the live rewrite. The live package now has all eleven implemented. |
-| 068–079 | **implemented and wired in the live tree**: 069 `attention` was already real and is unchanged; 068 is a real package surface with `MODULE_EXPORTS`; 070–079 are completed in `branches/cognition/`. `ScaffoldCognition` runs them once per tick and publishes `TickReport.mobius["scaffold"]` and `state()["scaffold"]`. The archive copies remain the original placeholders. See `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`. |
+| 068–079 | **implemented and wired in the live tree**: 069 `attention` was already real and is unchanged; 068 is a real package surface with `MODULE_EXPORTS`; 070–079 are completed in `branches/cognition/`. `ScaffoldCognition` runs them once per tick and publishes `TickReport.mobius["scaffold"]` and `state()["scaffold"]`. Its one behavioural output is a decaying causal demotion of a harmful action on the subject that hurt her; in the default run reinforcement's own estimate usually refuses the repeat first. The archive copies remain the original placeholders. See `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`. |
 
 This is the honest boundary of "all lost scripts". The recovered files all
 import and compute, but importing is not the same as being part of her
 behaviour. Four engines now cross that line — 103, 105, 106 and 108 — each with
-a behavioural test through `VeraLoop.tick`. Checkpoints and identity are left on
-the shelf rather than wired to a counter.
+a behavioural test through `VeraLoop.tick`, and one scaffold signal crosses it in
+restricted form: the harmful-contact demotion, tested end to end in
+`tests/test_causal_suppression.py`. Checkpoints and identity are left on the
+shelf rather than wired to a counter.
 
 ## 5. The next three passes, in order
 
@@ -309,9 +311,11 @@ them just to move a row in a table would be dishonest. The eleven
 `core.cognition` modules (068–079) are no longer on that list: 069 was already
 real, and this pass implemented 068 and 070–079 and runs them through
 `ScaffoldCognition` once per tick, with telemetry in `TickReport.mobius` and
-`state()`. The next design question there is not whether to wire them but
-whether any of their advisory output should be allowed to influence a choice;
-that is deliberately not done yet.
+`state()`. One of their outputs now influences a choice, and only one: a harmful
+contact's causal link demotes that exact action on that subject for up to 60
+returning ticks. It is a filter over candidates the executive already had, it
+decays, it is in-memory, and it does not generalise. Nothing else from the
+scaffold steers.
 
 **Pass 3 — The Android host.** The Kotlin boundary is named in the conversion
 plan and the capability probe exists, but this workspace has no JDK, Kotlin

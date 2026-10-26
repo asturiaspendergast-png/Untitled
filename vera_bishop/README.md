@@ -461,10 +461,13 @@ cannot be checked is a wish.
   069 `attention` was already real and is unchanged, 068 is a package surface
   with an explicit number registry, and 070–079 are completed in
   `branches/cognition/`. `ScaffoldCognition` runs them once per tick and
-  publishes `TickReport.mobius["scaffold"]` and `state()["scaffold"]`. It is
-  advisory and does not choose an action; her live attention remains the native
-  rewrite without the wall clock. The archive copies are still the original
-  placeholders. See `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`.
+  publishes `TickReport.mobius["scaffold"]` and `state()["scaffold"]`. It does
+  not choose an action, with one restricted exception: a harmful contact leaves
+  causal evidence that lets it ask the executive to skip that exact action on
+  that exact subject next time, decaying over 60 ticks and never adding a
+  candidate. Her live attention remains the native rewrite without the wall
+  clock. The archive copies are still the original placeholders. See
+  `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`.
 * **No C++ side of the terminal bridge.** StitchRIP is Python; a C++ host would
   bind through the same one-command surface (`vera` builtin), but none exists in
   the tree yet.

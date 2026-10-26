@@ -147,7 +147,7 @@ package markers, because the archive had no package structure at all.
 | 107 checkpoints | not imported: the loop already persists state; no observable effect to wire |
 | 108 contradictions | **rewritten** as `branches/cognition/contradiction.py`, open/close, persisted |
 | 109 entity identity | not imported: world labels are canonical, so alias resolution would do nothing |
-| 068–079 cognition scaffold | **implemented and wired**: 069 `attention` was already real; 068/070–079 completed in `branches/cognition/`; `ScaffoldCognition` runs once per tick and publishes advisory telemetry |
+| 068–079 cognition scaffold | **implemented and wired**: 069 `attention` was already real; 068/070–079 completed in `branches/cognition/`; `ScaffoldCognition` runs once per tick and publishes telemetry, plus one decaying causal demotion of a harmful contact |
 
 Module 102 is the one entry `PROVENANCE.json` marks `repaired`, and the repair is
 a rule rather than an edit: the paste appended one closing `"""` after the last
@@ -165,10 +165,14 @@ unchanged, 068 is a real package surface with `MODULE_EXPORTS`, and 070–079 ar
 completed in `vera_bishop/branches/cognition/`. `ScaffoldCognition` runs one
 deterministic pass per tick, after the executive has chosen its action, and
 publishes `TickReport.mobius["scaffold"]` plus `state()["scaffold"]`. The frame
-is advisory: it does not select an action or bypass Möbius. The archive copies
-are untouched, so `tools/recovery_smoke.py` still reports the eleven archive
-placeholders while naming the live implementation in its output. The full
-inventory and the module-by-module limits are in
+is telemetry, not a choice, with one restricted exception: a harmful contact
+leaves a causal link keyed by action and subject, which demotes that exact
+candidate for up to 60 ticks (decaying, in-memory) and lets the ladder fall
+through to a rule it already had. It cannot add a candidate or bypass Möbius,
+and in the default run reinforcement's own estimate usually refuses the repeat
+first. The archive copies are untouched, so `tools/recovery_smoke.py` still
+reports the eleven archive placeholders while naming the live implementation in
+its output. The full inventory and the module-by-module limits are in
 `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`.
 
 `deliverables/drive/VERA_CORE_PROVENANCE_2026-10-25.md` records where else the
