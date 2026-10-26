@@ -26,6 +26,7 @@ from ..branches.cognition.mobius import ClaimStatus, MobiusCircuit, threat_circu
 from ..branches.expression.avatar import AvatarController
 from ..branches.expression.voice import Voice
 from ..branches.learning.reinforcement import Reinforcement
+from ..branches.memory.recollection import Recollection
 from ..branches.memory.working import WorkingMemory
 from ..branches.perception.big_five import BigFive
 from ..root.identity import IDENTITY, VeraIdentity
@@ -81,6 +82,9 @@ class VeraLoop:
         self.percept_writes_per_tick = percept_writes_per_tick
 
         self.tick_count = 0
+        #: Labels seen in the last few ticks. Used to ask memory the one question
+        #: worth asking: "what was here a moment ago that is not here now?"
+        self._recent_labels: list[str] = []
         self.exposure: dict[str, float] = {}
         self.reports: list[TickReport] = []
         self._previous_evidence: dict[str, bool] | None = None
@@ -160,8 +164,28 @@ class VeraLoop:
             self.working.hold("residual_thought", residual_concept,
                               weight=min(1.0, residual_weight / 10.0), tick=tick)
 
-        query = (percepts.dominant.label if percepts.dominant else "") or "room"
-        hits = self.memory.recall(query, limit=3)
+        # Ask memory about what she is still thinking about and what has left,
+        # not about what is standing in front of her: searching for a visible
+        # thing can only return records of a visible thing, which is a mirror,
+        # not a memory. Spatial records only, because a memory that cannot say
+        # where is not a place to walk back to.
+        present = set(percepts.labels())
+        departed = [label for label in reversed(self._recent_labels) if label not in present]
+        candidates = []
+        for candidate in ([residual_concept] + departed + [percepts.dominant.label if percepts.dominant else ""]):
+            if candidate and candidate not in candidates and candidate not in present:
+                candidates.append(candidate)
+            if len(candidates) >= 3:
+                break
+        hits: list[dict] = []
+        query = "room"
+        for candidate in candidates:
+            query = candidate
+            hits = self.memory.recall(candidate, limit=4, kind="spatial")
+            if hits:
+                break
+        recollection = Recollection.from_hits(hits)
+        cues = recollection.unseen(present)
 
         intent = self.executive.decide(
             tick=tick,
@@ -171,6 +195,7 @@ class VeraLoop:
             verdict=verdict,
             body_position=(self.body.x, self.body.y),
             memory_hits=len(hits),
+            cues=cues,
         )
         intent.accept()
 
@@ -232,6 +257,8 @@ class VeraLoop:
         self.body.arousal = 0.6 * self.body.arousal + 0.4 * appraisal["arousal"]
         self.world.advance()
 
+        self._recent_labels = (self._recent_labels + percepts.labels())[-24:]
+
         if any(not p.sense for p in percepts.percepts):  # pragma: no cover - defensive
             notes.append("percept with missing sense dropped")
 
@@ -244,6 +271,9 @@ class VeraLoop:
             appraisal=appraisal,
             memory_writes=writes,
             mobius={**verdict.to_dict(), "life": life, "lesson": lesson,
+                    "memory": {"query": query, "hits": len(hits),
+                               "cues": [cue.to_dict() for cue in cues[:4]],
+                               "used": intent.target if intent.reason.startswith("memory:") else ""},
                     "lattice": {"dominant": residual_concept,
                                 "weight": residual_weight,
                                 "active": self.lattice.active(5),

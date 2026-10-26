@@ -71,13 +71,19 @@ class CodexBridge:
             f"confidence={percept.confidence:.3f} novelty={percept.novelty:.3f} "
             f"spatial={percept.spatial}"
         )
+        # The label and the point are written as tags, not only as prose, so
+        # recollection can read them back without parsing this sentence. If the
+        # wording above ever changes, behaviour that depends on memory does not.
+        tags = [sense, "percept", f"label:{percept.label}"]
+        if percept.spatial is not None:
+            tags.append(f"at:{percept.spatial[0]:.2f},{percept.spatial[1]:.2f}")
         return self.remember(
             content=content,
             kind=KIND_FOR_SENSE.get(sense, "episodic"),
             source=f"sense:{sense}",
             confidence=percept.confidence,
             verification="direct_observation",
-            tags=[sense, "percept"],
+            tags=tags,
         )
 
     def remember_contradiction(self, claim: str, forward: bool, reverse: bool) -> str:
@@ -95,11 +101,19 @@ class CodexBridge:
         )
 
     # --------------------------------------------------------------- reads
-    def recall(self, query: str, limit: int = 5) -> list[dict[str, Any]]:
+    def recall(self, query: str, limit: int = 5, *, kind: str | None = None) -> list[dict[str, Any]]:
+        """Recall by text, optionally within one memory kind.
+
+        The kind filter is not decoration. Action notes and conflicts are
+        ``procedural``/``conflict`` records that quote the same words as the
+        percepts they followed, so an unfiltered search for "cat" returns a
+        memory of *looking at* the cat ahead of a memory of seeing it. Anything
+        that needs the sighting rather than the commentary has to ask for it.
+        """
         if not query.strip():
             return []
         try:
-            result = self.service.recall_memory(query=query, limit=limit, scope=self.scope)
+            result = self.service.recall_memory(query=query, limit=limit, scope=self.scope, kind=kind)
         except VeraCodexError:
             return []
         return result.get("results", [])

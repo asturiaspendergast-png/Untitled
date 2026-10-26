@@ -24,7 +24,7 @@ vera_bishop/
 ├── branches/                 seven subsystems
 │   ├── perception/           organ.py + sight/hearing/touch/scent/taste + big_five.py
 │   ├── cognition/            attention.py  appraisal.py  mobius.py  lattice.py
-│   ├── memory/               codex_bridge.py  working.py
+│   ├── memory/               codex_bridge.py  working.py  recollection.py
 │   ├── affect/               personality.py  (OCEAN · Plutchik · relationship · Irish voice)
 │   ├── learning/             reinforcement.py
 │   ├── expression/           avatar.py  voice.py
@@ -58,7 +58,8 @@ vera_bishop/
 │
 ├── tools/                    harnesses that measure rather than promise
 │   ├── recovery_smoke.py     the recovered archive: what imports, what computes
-│   └── router_eval.py        routing accuracy on the labelled set
+│   ├── router_eval.py        routing accuracy on the labelled set
+│   └── memory_probe.py       how often recall produces a cue, and moves her
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
 └── tests/                    235 tests

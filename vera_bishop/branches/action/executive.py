@@ -13,6 +13,7 @@ from typing import Any
 
 from ...bark.contracts import ActionType, Intent, Percept, PerceptSet
 from ..cognition.mobius import ClaimStatus, Verdict
+from ..memory.recollection import MemoryCue
 
 THREAT_WORDS = ("sharp", "fire", "smoke", "knife", "edge", "growl", "crash", "alarm", "danger")
 
@@ -29,6 +30,10 @@ class Executive:
         self._last_speaker = ""
         self._repeat: tuple[tuple[str, str], int] = (("", ""), 0)
         self._wander_index = 0
+        #: Subjects she has already walked back to. A remembered place is worth
+        #: one return trip; without this she would pace between the same two
+        #: points every time the thing stayed out of sight.
+        self._returned: set[str] = set()
         self.decisions: list[dict[str, Any]] = []
 
     # ---------------------------------------------------------------- utils
@@ -53,6 +58,32 @@ class Executive:
         """True when the same action on the same thing has repeated too often."""
         return self._repeat[0] == (action.value, target) and self._repeat[1] >= 3
 
+    def _remembered_place(
+        self,
+        cues: Any,
+        visible: set[str],
+        position: tuple[float, float],
+    ) -> MemoryCue | None:
+        """The best thing she remembers but cannot see, if a return trip is new.
+
+        A cue for something already underfoot is dropped and marked, because
+        walking to a place you are standing in is how a loop spins.
+        """
+        ranked = sorted(cues or (), key=lambda cue: (cue.sightings, cue.last_seen), reverse=True)
+        for cue in ranked:
+            if cue.subject in visible or cue.subject in self._returned:
+                continue
+            distance = math.hypot(position[0] - cue.point[0], position[1] - cue.point[1])
+            if distance <= 0.75:
+                self._returned.add(cue.subject)
+                continue
+            # One trip per subject, spent when it is used rather than on
+            # arrival: a thing that comes back into view before she gets there
+            # is not an absence, and should not leave the cue armed.
+            self._returned.add(cue.subject)
+            return cue
+        return None
+
     def _next_room(self) -> tuple[str, tuple[float, float]] | None:
         if not self.rooms:
             return None
@@ -71,6 +102,7 @@ class Executive:
         verdict: Verdict | None = None,
         body_position: tuple[float, float] = (0.0, 0.0),
         memory_hits: int = 0,
+        cues: Any = (),
     ) -> Intent:
         energy = affect.get("energy", 1.0)
         caution = affect.get("caution", 0.4)
@@ -143,6 +175,22 @@ class Executive:
                     reason=f"{name} is present and pleasant enough to take",
                     confidence=0.6,
                 ), tick)
+
+        # 6b. Something she has seen before and cannot see now. This is memory
+        # doing work rather than being counted: the cue carries a point she
+        # actually observed, and the reason says how many sightings support it.
+        visible_labels = {p.label for p in percepts.percepts}
+        cue = self._remembered_place(cues, visible_labels, body_position)
+        if cue is not None and curiosity > 0.3:
+            return self._record(Intent(
+                ActionType.MOVE,
+                target=cue.subject,
+                parameters={"x": cue.point[0], "y": cue.point[1]},
+                reason=(f"memory: last saw {cue.subject} at "
+                        f"({cue.point[0]:.1f}, {cue.point[1]:.1f}), "
+                        f"{cue.sightings} sighting(s)"),
+                confidence=min(0.55, 0.3 + 0.04 * cue.sightings),
+            ), tick)
 
         # 7. Nothing pressing: either approach something visible, or explore.
         visible = [p for p in attention if p.sense.value == "sight"]

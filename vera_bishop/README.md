@@ -163,6 +163,37 @@ a `Label` in group `vera_subtitle`, and the bridge attached with
 Mapping note: the sandbox is 2-D (x, y), Godot is 3-D, so her `y` becomes
 Godot's `z`. `WORLD_SCALE` in the GDScript is the only place to change that.
 
+## Memory that is used, not counted
+
+Until this pass the loop recalled memory every tick and used one thing from the
+result: `len(hits)`. The executive was told how many records matched and never
+what they said. `branches/memory/recollection.py` closes that: recalled records
+become typed cues, and a cue can move her.
+
+A record becomes a cue only if it carries the tags the bridge writes —
+`label:cat`, `at:3.10,2.00`. Prose is never parsed, so rewording a memory cannot
+change behaviour. Sightings are counted, the newest point wins, and confidence
+is capped at 0.8: frequency is evidence of frequency, not of truth.
+
+The question matters as much as the answer. Searching for the thing in front of
+her returns records of the thing in front of her — a mirror, not a memory. So
+the loop asks about the residual thought first, then about what has just left
+the room, and only then about what is visible. Spatial records only, because a
+memory that cannot say where is not a place to walk back to.
+
+A cue buys exactly one return trip, spent when it is used. Measured:
+
+```bash
+python -m vera_bishop.tools.memory_probe --ticks 200
+# ticks 200 · records 789 · recall calls 200 · with any hit 8
+# memory-guided moves 1   (tick 24, 'lamp', 4 sightings)
+```
+
+One return trip in two hundred ticks is the honest number, and the reason is
+in the sandbox: things rarely leave. Where the mechanism is actually exercised
+is `tests/test_recollection.py`, which removes an object from the world and
+asserts she walks to where it was, with the sighting count in her reason.
+
 ## The map and the life grid
 
 `MapGraph` is the door graph: it is how she knows a room exists before she is in
