@@ -103,6 +103,7 @@ class Executive:
         body_position: tuple[float, float] = (0.0, 0.0),
         memory_hits: int = 0,
         cues: Any = (),
+        rehearsal: Any = None,
     ) -> Intent:
         energy = affect.get("energy", 1.0)
         caution = affect.get("caution", 0.4)
@@ -153,6 +154,23 @@ class Executive:
                 parameters={"text": ""},
                 reason=f"heard {speaker}; answering is the useful act",
                 confidence=0.65,
+            ), tick)
+
+        # 4b. A memory that has lost detail is worth saying out loud. Rehearsal
+        # held inside her head is invisible; spoken, it is both a behaviour and
+        # evidence that the memory is doing work. Once per record per level —
+        # repeating the same half-remembered sentence is not rehearsal, it is a
+        # stuck loop.
+        if (rehearsal is not None and getattr(rehearsal, "level", 0) > 0
+                and (tick - self._last_spoke) > self.speech_cooldown):
+            self._last_spoke = tick
+            return self._record(Intent(
+                ActionType.SPEAK,
+                target="memory",
+                parameters={"text": ""},
+                reason=(f"memory: {rehearsal.level_name} of {rehearsal.content!r} "
+                        f"is thin; saying it rehearses it"),
+                confidence=0.5,
             ), tick)
 
         # 5. Something new and she is curious about it.

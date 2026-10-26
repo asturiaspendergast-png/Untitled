@@ -1,14 +1,15 @@
 # VERA BISHOP — what exists, what is missing, 2026-10-26
 
-Written after reading the two new uploads and building the recollection pass.
-Every number here is reproducible from this tree; the command is given next to it.
+Updated after the memory-lifecycle pass; recollection and body sections below are
+from the passes that preceded it. Every number here is reproducible from this
+tree; the command is given next to it.
 
 ---
 
 ## 1. What runs today
 
-`python -m unittest discover -s vera_bishop/tests -t .` → **284 tests, OK, 5 skipped**
-(16 test files). Runtime code is 10,244 lines of Python outside `tests/`; the
+`python -m unittest discover -s vera_bishop/tests -t .` → **315 tests, OK, 5 skipped**
+(18 test files). Runtime code is 10,244 lines of Python outside `tests/`; the
 vendored codex is included in that count and is itself unchanged.
 
 | Layer | Modules | What it actually does | Proof |
@@ -18,7 +19,7 @@ vendored codex is included in that count and is itself unchanged.
 | `trunk/` | loop, kernel, bus, bridge | one ordered tick: sense → attend → verify → appraise → decide → act → learn → remember | `test_loop.py` (150-tick run) |
 | `perception/` | 5 organs + `big_five` | sight, hearing, touch, scent, taste, four phases each, failures isolated | `test_senses.py` |
 | `cognition/` | attention, appraisal, mobius, lattice | bounded attention, distance-weighted appraisal, two-pass verification, residual activation | `test_mobius.py`, `test_lattice.py` |
-| `memory/` | codex_bridge, working, recollection | durable Codex store, bounded working memory, **recalled records → cues → movement** | `test_recollection.py`, `test_services.py` |
+| `memory/` | codex_bridge, working, recollection, lifecycle | durable Codex store, bounded working memory, **recalled records → cues → movement**, and **decay → gist → trace → residue with rehearsal and force-recall** | `test_recollection.py`, `test_memory_lifecycle.py`, `test_services.py` |
 | `affect/` | personality | OCEAN traits modulating Plutchik emotions, valence/energy, relationship | `test_loop.py`, `test_brogue.py` |
 | `learning/` | reinforcement | prediction error → reliability for `action@context` | `test_loop.py` |
 | `expression/` | avatar, anatomy, face, rig, voice | intent → pose program → anatomy clamp → solved frame (39 bones + 7 face bones); 58 joints with kinds, ranges, injury and healing | `test_body.py`, `test_avatar.py`, `test_godot_rig` |
@@ -59,6 +60,46 @@ things rarely leave it. The mechanism is exercised properly in
 `tests/test_recollection.py` (12 tests), which removes an object from the world
 and asserts she walks back to where she saw it, then proves the cue survives a
 restart.
+
+**Memory with an age.** The Codex keeps what happened; it never loses anything,
+so it cannot say what she can still bring back. `branches/memory/lifecycle.py`
+is a second, deliberately destructive store: a record is written whole, then
+compressed one-way through four levels as ticks pass. Each level holds strictly
+fewer bytes than the one above and the floor still names the event. Recalling is
+rehearsal and slows decay (the spacing effect); force-recall pays rising effort
+for a reconstruction that is close, never lossless, and gets worse with
+repetition. Same seed and tick sequence produce byte-identical output, and a
+process restart keeps both level and decay anchor.
+
+```bash
+python -m vera_bishop.tools.memory_demo
+```
+
+```
+verbatim   25 bytes  fidelity 1.000  saw cat — at (3.1, 2.0)
+gist       18 bytes  fidelity 0.912  saw cat (3.1, 2.0)
+trace      13 bytes  fidelity 0.826  saw cat 3 1 2
+residue     6 bytes  fidelity 0.213  cat|t0
+unrehearsed  trace 85.71 eff.age · rehearsed (×3)  verbatim 21.82 eff.age
+force recall  fidelity 0.455 → 0.440 → 0.213 at cost 2 → 3 → 4
+```
+
+The loop writes up to two attended percepts, actions, utterances and real energy
+losses per tick, rehearses the thinnest memory whose subject is in front of her,
+and — executive rule 4b — says a degraded memory out loud once per record per
+level. Voice carries what is left: `I remember it thin: saw cat 3 1 2.` The
+headless Godot run now reports the store on every pass:
+
+```
+subtitle  ... I remember it thin: saw cat 3 1 2. This.
+memory    686 records, levels {'verbatim': 154, 'gist': 342, 'trace': 186, 'residue': 4}
+PASS
+```
+
+The model, the decay math, the effort costs and the deliberate omissions are in
+`vera_bishop/docs/MEMORY.md`. 31 tests cover the rules, including the negative
+ones: nothing reaches zero presence, force-recall never reaches 1.0, and rehearsal
+never restores what compression dropped.
 
 **A body with a face.** The Godot swap happened in the direction that was
 agreed: the wardrobe character was imported into Vera's project, not the other
@@ -139,7 +180,7 @@ asset or device only the owner can supply).
 
 | # | Gap | Status | Why it matters |
 |---|---|---|---|
-| 1 | **Consolidation** — nothing ever compresses memory | open | 789 records in 200 ticks is ~4 per tick, unbounded. The 2024 brief says compress at five similar observations; that rule was never built. She will drown in her own log. |
+| 1 | **Consolidation** — the Codex log never compresses | half open | The lifecycle store now compresses its own ageing copies (25 → 18 → 13 → 6 bytes) and keeps nothing deleted. Verbatim Codex originals still accumulate at ~3 per tick by Law 4; clustering them into summaries with evidence ids is still unbuilt. |
 | 2 | **Lessons do not survive a restart** | open | `Reinforcement` is constructed fresh in `build()`; reliability is in memory only, while everything else persists. She relearns the same lesson every launch. |
 | 3 | **The sandbox has no consequences** | open | `CONSUME` and `TOUCH` return `ok=True` whether or not anything happened, and nothing hurts. A learner with no failure can only learn that everything works. |
 | 4 | **No goals** | open | Each tick decides from scratch with a dwell-breaker for repetition. She reacts well and pursues nothing. |
@@ -151,8 +192,8 @@ asset or device only the owner can supply).
 
 ## 5. The next three passes, in order
 
-**Pass 1 — Consolidation.** Written as the next engineering step because gap 1
-compounds: every tick makes the log less usable. Cluster repeated `label:`
+**Pass 1 — Codex consolidation.** The ageing half of gap 1 is built (lifecycle,
+rehearsal, force-recall). What remains is the log: cluster repeated `label:`
 records into one `semantic` summary with evidence ids and support count, never
 revising an original (Law 4), idempotent against a watermark. Deliverable: a
 compression ratio from a committed command, plus a test that a summary exists
@@ -182,8 +223,10 @@ direction that keeps the bridge and the pose names on her side.
 ## 6. How to check any of this
 
 ```bash
-python -m unittest discover -s vera_bishop/tests -t .     # 284 tests, OK, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .     # 315 tests, OK, 5 skipped
+python -m unittest vera_bishop.tests.test_memory_lifecycle -v   # 31 memory tests
 python -m vera_bishop.leaves.headless --ticks 40          # watch her live
+python -m vera_bishop.tools.memory_demo                   # bytes, fidelity, force-recall
 python -m vera_bishop.tools.memory_probe --ticks 200      # recollection numbers
 python -m vera_bishop.tools.router_eval                   # routing accuracy
 python -m vera_bishop.tools.recovery_smoke                # recovered archive status

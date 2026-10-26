@@ -26,6 +26,7 @@ from ..branches.cognition.mobius import ClaimStatus, MobiusCircuit, threat_circu
 from ..branches.expression.avatar import AvatarController
 from ..branches.expression.voice import Voice
 from ..branches.learning.reinforcement import Reinforcement
+from ..branches.memory.lifecycle import MemoryLifecycle
 from ..branches.memory.recollection import Recollection
 from ..branches.memory.working import WorkingMemory
 from ..branches.perception.big_five import BigFive
@@ -34,6 +35,20 @@ from ..sandbox.world import LifeGrid, World
 from .bus import EventBus
 
 THREAT_OBJECTS = {"knife", "shelf_edge", "kettle", "window_frame", "fire", "edge"}
+
+#: The verb a record is written with, per sense. A memory of hearing something
+#: and a memory of seeing it are not the same claim, even if they share a label.
+SENSE_VERBS = {
+    SenseName.SIGHT: "saw",
+    SenseName.HEARING: "heard",
+    SenseName.TOUCH: "felt",
+    SenseName.SCENT: "smelled",
+    SenseName.TASTE: "tasted",
+}
+
+
+def _place(point: tuple[float, float] | None) -> str:
+    return f"at ({point[0]:.1f}, {point[1]:.1f})" if point else ""
 
 
 class VeraLoop:
@@ -50,6 +65,7 @@ class VeraLoop:
         bus: EventBus | None = None,
         avatar: AvatarController | None = None,
         voice: Voice | None = None,
+        lifecycle: MemoryLifecycle | None = None,
         executive: Executive | None = None,
         circuit: MobiusCircuit | None = None,
         body: BodyState | None = None,
@@ -72,6 +88,11 @@ class VeraLoop:
             emit=lambda msg: self.bus.publish("avatar.intent", msg, source="avatar"),
         )
         self.voice = voice or Voice()
+        # The lifecycle store gives each experience an age. It is separate from
+        # the codex on purpose: the codex keeps what happened, this keeps how
+        # much of it is left. A restored store is authoritative about its own
+        # clock, so a restart cannot make an old memory young again.
+        self.lifecycle = lifecycle if lifecycle is not None else MemoryLifecycle()
         self.working = WorkingMemory()
         self.reinforcement = Reinforcement()
         self.life = LifeGrid()
@@ -81,10 +102,15 @@ class VeraLoop:
         self.lattice = ThoughtLattice()
         self.percept_writes_per_tick = percept_writes_per_tick
 
-        self.tick_count = 0
+        self.tick_count = self.lifecycle.tick
         #: Labels seen in the last few ticks. Used to ask memory the one question
         #: worth asking: "what was here a moment ago that is not here now?"
         self._recent_labels: list[str] = []
+        #: Degraded memories she has already said out loud, as (record id,
+        #: level). A record is worth saying once at a given level; after that
+        #: the sentence would be a loop rather than a rehearsal. Bounded, so a
+        #: long run cannot remember every sentence it ever said.
+        self._spoken_memories: set[tuple[str, int]] = set()
         self.exposure: dict[str, float] = {}
         self.reports: list[TickReport] = []
         self._previous_evidence: dict[str, bool] | None = None
@@ -120,6 +146,11 @@ class VeraLoop:
         tick = self.tick_count
         notes: list[str] = []
 
+        # Time passes before anything is perceived, so a memory written this
+        # tick is a tick younger than one written last tick. Compression is the
+        # only thing that never waits for an occasion.
+        compressed = self.lifecycle.pass_tick(tick)
+
         percepts = self.senses.perceive(tick)
         self.bus.publish("perception", {"count": len(percepts.percepts), "tick": tick}, source="big_five")
 
@@ -147,6 +178,7 @@ class VeraLoop:
             exposure=self.exposure,
         )
         self._habituate(percepts.labels())
+        energy_before = self.body.energy
         bias = self.personality.update(appraisal)
         # The body receives the mood before it is asked to move, so this tick's
         # frame carries this tick's face rather than the previous one's.
@@ -191,6 +223,21 @@ class VeraLoop:
         recollection = Recollection.from_hits(hits)
         cues = recollection.unseen(present)
 
+        # Rehearsal: seeing a thing again is a recall of what she remembers
+        # about it. The store chooses the thinnest memory whose subject is in
+        # front of her, and reading it does two things at once — it slows that
+        # memory's decay, and it hands voice something with an age in it.
+        rehearsed = None
+        rehearsal_cue = None
+        thinnest = self.lifecycle.topic(present)
+        if thinnest is not None:
+            rehearsed = self.lifecycle.recall(thinnest.record_id, tick=self.lifecycle.tick)
+            if rehearsed is not None:
+                self.working.hold("rehearsed_memory", rehearsed.content, weight=0.5, tick=tick)
+                if (rehearsed.level > 0
+                        and (rehearsed.record_id, rehearsed.level) not in self._spoken_memories):
+                    rehearsal_cue = rehearsed
+
         intent = self.executive.decide(
             tick=tick,
             percepts=percepts,
@@ -200,8 +247,13 @@ class VeraLoop:
             body_position=(self.body.x, self.body.y),
             memory_hits=len(hits),
             cues=cues,
+            rehearsal=rehearsal_cue,
         )
         intent.accept()
+        if intent.action is ActionType.SPEAK and intent.target == "memory" and rehearsed is not None:
+            if len(self._spoken_memories) >= 512:
+                self._spoken_memories.clear()
+            self._spoken_memories.add((rehearsed.record_id, rehearsed.level))
 
         # An accepted SPEAK leaves the executive with an empty text field: the
         # words are not the executive's job. Voice builds them from the percepts
@@ -210,7 +262,7 @@ class VeraLoop:
         if intent.action is ActionType.SPEAK:
             intent.parameters = dict(intent.parameters or {})
             intent.parameters["text"] = self.voice.say(
-                intent, percepts, appraisal, self.personality.mood
+                intent, percepts, appraisal, self.personality.mood, memory=rehearsed
             )
 
         result = None
@@ -224,6 +276,35 @@ class VeraLoop:
         predicted = intent.confidence
         actual = 1.0 if (result and result.ok) else 0.0
         lesson = self.reinforcement.observe(intent.action.value, verdict.status.value, predicted, actual)
+
+        # ------------------------------------------------------- life writing
+        # What she attends to and what she does about it become experiences with
+        # an age. Two percepts per tick rather than all of them: a memory that
+        # records everything equally is an index, not an impression.
+        store_tick = self.lifecycle.tick
+        experienced: list[tuple[str, str, str, str, float]] = []
+        for percept in focus[:2]:
+            social = percept.sense is SenseName.HEARING and percept.label.startswith("voice:")
+            experienced.append((
+                "social" if social else "percept",
+                percept.label,
+                SENSE_VERBS.get(percept.sense, "noticed"),
+                _place(percept.spatial),
+                percept.salience,
+            ))
+        if result is not None and result.detail:
+            experienced.append(("action", intent.target or intent.action.value,
+                                intent.action.value, result.detail, 0.55))
+        if intent.action is ActionType.SPEAK and (intent.parameters or {}).get("text"):
+            experienced.append(("utterance", intent.target or "someone", "said",
+                                str(intent.parameters["text"]), 0.6))
+        if energy_before - self.body.energy > 0.01:
+            experienced.append(("injury", "body", "lost energy",
+                                f"{energy_before:.2f} to {self.body.energy:.2f}", 0.9))
+        for kind, subject, verb, detail, salience in experienced:
+            self.lifecycle.write(kind=kind, subject=subject, verb=verb,
+                                 detail=detail, salience=salience, tick=store_tick)
+        lifecycle_writes = len(experienced)
 
         writes = 0
         for percept in percepts.top(self.percept_writes_per_tick):
@@ -277,7 +358,14 @@ class VeraLoop:
             mobius={**verdict.to_dict(), "life": life, "lesson": lesson,
                     "memory": {"query": query, "hits": len(hits),
                                "cues": [cue.to_dict() for cue in cues[:4]],
-                               "used": intent.target if intent.reason.startswith("memory:") else ""},
+                               "used": intent.target if intent.reason.startswith("memory:") else "",
+                               "lifecycle": {
+                                   "written": lifecycle_writes,
+                                   "compressed": len(compressed),
+                                   "rehearsed": rehearsed.to_dict() if rehearsed else None,
+                                   "records": len(self.lifecycle),
+                                   "levels": self.lifecycle.counts()},
+                               },
                     "lattice": {"dominant": residual_concept,
                                 "weight": residual_weight,
                                 "active": self.lattice.active(5),
@@ -292,6 +380,9 @@ class VeraLoop:
         if len(self.reports) > 200:
             self.reports = self.reports[-200:]
         self.bus.publish("tick.complete", {"tick": tick, "summary": report.summary()}, source="loop")
+        if self.lifecycle.path is not None:
+            # A memory that only survives a clean shutdown is not persistence.
+            self.lifecycle.save()
         return report
 
     # ----------------------------------------------------------------- bulk
@@ -319,6 +410,7 @@ class VeraLoop:
                         "active": self.lattice.active(5),
                         "bias": dict(self.attention.last_residual_gains)},
             "memory_count": self.memory.count(),
+            "lifecycle": self.lifecycle.stats(),
             "reliability": dict(self.reinforcement.reliability),
             "verdict": self.last_verdict.to_dict() if self.last_verdict else None,
         }

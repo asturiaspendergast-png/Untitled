@@ -54,11 +54,36 @@ class Voice:
         # every proper noun in the sentence.
         return self._trim(body[:1].upper() + body[1:] + ".")
 
+    @staticmethod
+    def _memory_clause(memory: object) -> str:
+        """What is left of a rehearsed memory, if it has lost anything.
+
+        A verbatim memory needs no clause: she already has it whole. Only a
+        degraded one says less than it used to, and it says so rather than
+        inventing the missing detail back. Passing ``None`` keeps the old
+        behaviour exactly, which is what every other caller does.
+        """
+        level = int(getattr(memory, "level", 0) or 0)
+        content = str(getattr(memory, "content", "") or "").strip()
+        if memory is None or level <= 0 or not content:
+            return ""
+        return f" I remember it thin: {content}."
+
     def say(self, intent: Intent, percepts: PerceptSet, affect: dict[str, float],
-            mood: str = "neutral") -> str:
+            mood: str = "neutral", memory: object | None = None) -> str:
         text = intent.parameters.get("text") if intent.parameters else None
         if not text:
             text = self.describe(percepts, affect)
+        clause = self._memory_clause(memory)
+        if clause:
+            # The memory is not an appendix that the word cap may cut off. Make
+            # room for it first, so what she has left of the past survives the
+            # sentence even when the sentence is short.
+            room = max(6, self.max_words - len(clause.split()))
+            words = text.split()
+            if len(words) > room:
+                text = " ".join(words[:room]).rstrip(".,;:") + "."
+            text = text.rstrip(".") + "." + clause
         # Threat comes from the appraisal vector, so the register yields to
         # evidence about the room rather than to a keyword in the sentence.
         threat = float(affect.get("threat", 0.0) or 0.0)

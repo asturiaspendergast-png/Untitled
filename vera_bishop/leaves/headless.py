@@ -43,8 +43,11 @@ def main(argv: list[str] | None = None) -> int:
 
     state = vera.state()
     print("\n--- state ---")
-    print(json.dumps({k: state[k] for k in ("tick", "body", "affect", "life", "memory_count")},
+    print(json.dumps({k: state[k] for k in ("tick", "body", "affect", "life", "memory_count",
+                                           "lifecycle")},
                      indent=2, ensure_ascii=False))
+    print(f"\nlifecycle: {len(vera.lifecycle)} records, aged into "
+          f"{vera.lifecycle.counts()}")
 
     if args.json:
         with open(args.json, "w", encoding="utf-8") as handle:

@@ -34,6 +34,7 @@ from .branches.expression.face import AU, Expression, FaceDriver
 from .branches.expression.rig import Rig
 from .branches.expression.voice import Voice
 from .branches.memory.codex_bridge import CodexBridge
+from .branches.memory.lifecycle import LifeRecord, MemoryLifecycle, Recall, fidelity
 from .root.identity import IDENTITY, VeraIdentity
 from .root.manifest import TREE, verify
 from .sandbox.world import LifeGrid, MapGraph, World, default_world
@@ -47,6 +48,7 @@ __all__ = [
     "AU", "Anatomy", "Expression", "FaceDriver", "Injury", "JointType", "Rig",
     "ActionType", "ActionResult", "AvatarController", "BodyState", "ClaimStatus",
     "CodexBridge", "EventBus", "Executive", "Gate", "GateOp", "IDENTITY", "Intent",
+    "LifeRecord", "MemoryLifecycle", "Recall", "fidelity",
     "IntentStatus", "LifeGrid", "MapGraph", "MobiusCircuit", "Percept", "PerceptSet",
     "Personality", "SenseName", "TREE", "TickReport", "Verdict", "VeraIdentity",
     "VeraKernel", "VeraLoop", "Voice", "World", "__version__", "build", "default_world",
@@ -60,4 +62,5 @@ def build(home: str | None = None, *, world: World | None = None, identity: Vera
     """Assemble a complete Vera: world, codex, five senses, one loop."""
     world = world or default_world()
     memory = CodexBridge(home)
-    return VeraLoop(world, memory, identity=identity)
+    lifecycle = MemoryLifecycle.open(home)
+    return VeraLoop(world, memory, identity=identity, lifecycle=lifecycle)

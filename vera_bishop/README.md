@@ -13,7 +13,7 @@ python -m vera_bishop.leaves.terminal_demo --ticks 20  # watch her think
 python -m vera_bishop.leaves.stitchrip                 # talk to her in StitchRIP
 python -m vera_bishop.limbs.godot_server --ticks 300   # drive the Godot avatar
 python -m vera_bishop.tools.godot_live_check           # prove the avatar moved
-python -m unittest discover -s vera_bishop/tests -t .  # 123 tests
+python -m unittest discover -s vera_bishop/tests -t .  # 315 tests, 5 skipped
 
 The Godot project is `limbs/godot_project/` — open it in Godot 4.3+ and press
 Play. Start `godot_server` first: the bridge connects once, in `_ready`.
@@ -230,6 +230,44 @@ One return trip in two hundred ticks is the honest number, and the reason is
 in the sandbox: things rarely leave. Where the mechanism is actually exercised
 is `tests/test_recollection.py`, which removes an object from the world and
 asserts she walks to where it was, with the sighting count in her reason.
+
+## Memory has an age
+
+The Codex keeps what happened, forever. It does not keep what she can still bring
+back, because it never loses anything. `branches/memory/lifecycle.py` is the
+second store: every experience is written whole, then decays with ticks through
+`verbatim → gist → trace → residue`. Each level stores strictly fewer bytes than
+the one above, compression is one-way, and the floor is a residue that still
+names the event (`cat|t0`). Nothing is ever deleted.
+
+```bash
+python -m vera_bishop.tools.memory_demo
+# verbatim   25 bytes  fidelity 1.000  'saw cat — at (3.1, 2.0)'
+# gist       18 bytes  fidelity 0.912  'saw cat (3.1, 2.0)'
+# trace      13 bytes  fidelity 0.826  'saw cat 3 1 2'
+# residue     6 bytes  fidelity 0.213  'cat|t0'
+```
+
+Recalling is rehearsal: it moves the decay anchor and adds resistance, so the
+same forty ticks cost effective age 21.6 after a first recall and 17.4 after a
+second. Two identical records left for 120 ticks end at `trace` unrehearsed and at
+`verbatim` after three recalls. Force-recall is the opposite kind of act: it
+tries to reconstruct the best sentence the stored material still permits, charges
+rising effort for it (2, 3, 4), and returns less each time — fidelity 0.455,
+0.440, 0.213 — because the missing tokens are not stored anywhere. It never
+writes the improvement back.
+
+The loop writes from attention, not from every percept, and rehearses the
+thinnest memory whose subject is in front of her. A memory that has lost detail
+becomes an action: if she has not said this record at this level, executive rule
+4b says it out loud, and voice carries what is left — `I remember it thin: saw
+cat 3 1 2.` That is rehearsal doing something visible rather than being counted.
+
+The store has no wall clock: same seed and tick sequence produce byte-identical
+recall. It saves to `memory_lifecycle.json` through an atomic replace, and a
+restored record keeps its level and anchor across a real process restart. Levels,
+decay math, effort costs and the deliberate omissions are in
+[docs/MEMORY.md](docs/MEMORY.md).
 
 ## The map and the life grid
 

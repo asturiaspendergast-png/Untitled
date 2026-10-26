@@ -178,6 +178,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"moved       {moved:.2f} units")
     print(f"subtitle    {subtitles[-1] if subtitles else '(never set)'}")
     print(f"bones       chest swing {_swing(chest):.1f} deg, jaw swing {_swing(jaw):.1f} deg")
+    print(f"memory      {len(vera.lifecycle)} records, levels {vera.lifecycle.counts()}")
 
     failures: list[str] = []
     if errors:
@@ -200,6 +201,8 @@ def main(argv: list[str] | None = None) -> int:
         failures.append("subtitle label never received text")
     if not arrivals:
         failures.append("no arrival report came back to Python")
+    if len(vera.lifecycle) == 0:
+        failures.append("the loop ran but wrote no memory lifecycle records")
 
     if failures:
         print("--- result ---")
