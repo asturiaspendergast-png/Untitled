@@ -56,8 +56,12 @@ vera_bishop/
 ├── sandbox/                  the environment
 │   └── world.py              World · MapGraph · LifeGrid · default_world()
 │
+├── tools/                    harnesses that measure rather than promise
+│   ├── recovery_smoke.py     the recovered archive: what imports, what computes
+│   └── router_eval.py        routing accuracy on the labelled set
+│
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    226 tests
+└── tests/                    235 tests
 ```
 
 ## One tick, in order

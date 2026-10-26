@@ -191,13 +191,26 @@ arithmetic (`3x = 12` contains numbers but is not one either), code before
 curriculum, curriculum before the fallback. Every decision records which rule
 fired, why, and at what confidence, and `Router.log()` prints them.
 
+How good are the rules? Measured, not assumed:
+
+```bash
+python3 vera_bishop/tools/router_eval.py --show-known-hard
+# core 20/20 (100%) · known-hard 0/4 (reported, not counted)
+```
+
+The failure is specific and worth knowing: the curriculum rule claims anything
+phrased as a question, so every misroute lands there — number words ("seven plus
+five"), percent-of phrasing, and off-topic questions like "what's the weather
+like". Four such cases are kept in `tests/data/routing_gold.json` with the reason
+each is expected to fail.
+
 **Verification is the point, and it is specific.** Each tool states what was
 checked, not merely that the answer looks right:
 
 | Tool | What "verified" means there |
 |---|---|
 | arithmetic | exact `Fraction` arithmetic agrees with a 50-digit `Decimal` path, and the inverse operation returns the original operand |
-| units | the two dimensions are identical, and converting back returns the input exactly |
+| units | the two dimensions are identical, converting back returns the input exactly, and — for temperature — the affine formula reproduces six published fixed points |
 | algebra | every solution, substituted back into the equation, leaves residue exactly 0 |
 | curriculum | *nothing* — citations resolve to real lines, but relevance is a reader's judgement, so it is reported `unverified` |
 
@@ -227,9 +240,12 @@ cannot be checked is a wish.
 * **Symbolic algebra needs SymPy.** `limbs/tools/algebra.py` imports it when
   present and reports `unavailable` when absent; the other tools are standard
   library only. The dependency is optional and is not vendored.
-* **Temperature conversion is refused, not approximated.** Celsius and
-  Fahrenheit are affine, not multiplicative, and this converter only does
-  factors. It says so rather than being plausibly wrong by 273.15.
+* **Temperature is checked against the world, not just against itself.**
+  Celsius and Fahrenheit are affine (`base = value·factor + offset`), so a
+  round-trip proves only that the two formulas are inverses; a consistently
+  wrong offset would pass it. The converter therefore also holds the formula
+  against published fixed points (0 °C = 32 °F, 100 °C = 212 °F, −40 °C = −40 °F,
+  0 °C = 273.15 K). `−40 °C = −40 °F` comes out with no residue at all.
 * **The Godot side is a placeholder rig, not the RPG.** `limbs/godot_project`
   has been run under Godot 4.3 headless (`tools/godot_live_check.py`): the body
   moves, conditions switch, the subtitle updates and arrivals return. What it

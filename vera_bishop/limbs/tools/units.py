@@ -12,13 +12,19 @@ means the tool can *check itself*:
 Both checks are reported in the outcome's provenance, so "verified" here means
 something specific rather than "the code ran".
 
-Temperature is refused on purpose. Celsius and Fahrenheit have *offsets*, so
-they are affine, not multiplicative; a converter that multiplies 20 °C by a
-factor is wrong by 273.15 and looks entirely plausible. Refusing is the honest
-answer until an affine path is written and tested.
+Temperature is affine, not multiplicative: Celsius and Fahrenheit have offsets,
+so ``base = value * factor + offset``. A converter that only multiplies is wrong
+by 273.15 and looks entirely plausible. Affine units therefore get a **different
+kind of check**, because the round-trip test proves less here than it does for
+lengths: forward-then-back only shows that the two formulas are inverses, and a
+consistently wrong offset would satisfy it. So temperature is additionally held
+against published fixed points (0 °C = 32 °F, 100 °C = 212 °F, −40 °C = −40 °F,
+0 °C = 273.15 K, ...). Those are facts about the world rather than facts about
+this code, which is what an oracle has to be.
 
 Factors are exact rationals (``Fraction``), not floats: a mile is exactly
-1609.344 m by definition, and 5/18 is exactly the km/h to m/s factor.
+1609.344 m by definition, 5/18 is exactly the km/h to m/s factor, and
+−40 °C = −40 °F comes out exactly zero-residue rather than near enough.
 """
 
 from __future__ import annotations
@@ -36,6 +42,17 @@ class Unit:
     symbol: str
     factor: Fraction  # value in base units
     dimensions: tuple[tuple[str, int], ...]  # sorted, e.g. (("L", 1), ("T", -1))
+    offset: Fraction = Fraction(0)  # base = value * factor + offset
+
+    @property
+    def affine(self) -> bool:
+        return self.offset != 0
+
+    def to_base(self, value: Fraction) -> Fraction:
+        return value * self.factor + self.offset
+
+    def from_base(self, base: Fraction) -> Fraction:
+        return (base - self.offset) / self.factor
 
     def dimension_text(self) -> str:
         if not self.dimensions:
@@ -50,8 +67,19 @@ def _dim(**kwargs: int) -> tuple[tuple[str, int], ...]:
 _UNITS: dict[str, Unit] = {}
 
 
-def _define(symbol: str, factor: str, aliases: tuple[str, ...], dimensions: tuple[tuple[str, int], ...]) -> None:
-    unit = Unit(symbol=symbol, factor=Fraction(factor), dimensions=dimensions)
+def _define(
+    symbol: str,
+    factor: str,
+    aliases: tuple[str, ...],
+    dimensions: tuple[tuple[str, int], ...],
+    offset: str = "0",
+) -> None:
+    unit = Unit(
+        symbol=symbol,
+        factor=Fraction(factor),
+        dimensions=dimensions,
+        offset=Fraction(offset),
+    )
     for alias in (symbol, *aliases):
         _UNITS[alias] = unit
 
@@ -93,8 +121,23 @@ _define("m/s", "1", ("mps", "meters/second", "metres/second", "meter/second"), _
 _define("km/h", "5/18", ("kmh", "kph", "kmph", "kilometers/hour", "kilometres/hour"), _dim(L=1, T=-1))
 _define("mph", "0.44704", ("mi/h", "miles/hour"), _dim(L=1, T=-1))
 
-_AFFINE = frozenset(
-    {"c", "f", "k", "°c", "°f", "degc", "degf", "celsius", "fahrenheit", "kelvin", "centigrade"}
+# temperature  (Θ, base kelvin)
+# K = C + 273.15, and K = (F - 32)*5/9 + 273.15, so Fahrenheit's offset is
+# 273.15 - 160/9 = 45967/180 exactly. Writing these as rationals keeps -40 °C
+# equal to -40 °F with no residue at all.
+_define("K", "1", ("k", "degk", "kelvin", "kelvins"), _dim(Θ=1))
+_define("°C", "1", ("c", "°c", "degc", "celsius", "centigrade"), _dim(Θ=1), offset="5463/20")
+_define("°F", "5/9", ("f", "°f", "degf", "fahrenheit"), _dim(Θ=1), offset="45967/180")
+
+# Published fixed points, used as an oracle the code cannot satisfy by being
+# self-consistently wrong. Each entry is (value and source unit, target, expected).
+_ANCHORS: tuple[tuple[str, str, str], ...] = (
+    ("0 c", "f", "32"),
+    ("100 c", "f", "212"),
+    ("-40 c", "f", "-40"),
+    ("0 c", "k", "273.15"),
+    ("32 f", "c", "0"),
+    ("273.15 k", "c", "0"),
 )
 
 # The leading ``[^\d]*?`` lets a conversational prefix through ("what is 12 km
@@ -140,11 +183,39 @@ def _lookup(token: str) -> Unit | None:
     return None
 
 
+def _to_base(value: Fraction, unit: Unit) -> Fraction:
+    return unit.to_base(value)
+
+
+def _from_base(base: Fraction, unit: Unit) -> Fraction:
+    return unit.from_base(base)
+
+
+def _conversion_failure() -> str:
+    """Check the temperature formula against published fixed points.
+
+    Returns a description of the first failure, or "" when all hold. Empty means
+    the formula agrees with the world at those points, not merely with itself.
+    """
+    for source_text, target_token, expected in _ANCHORS:
+        value_text, _, unit_token = source_text.partition(" ")
+        source = _lookup(_normalise_unit(unit_token))
+        target = _lookup(_normalise_unit(target_token))
+        if source is None or target is None:  # pragma: no cover - table is static
+            return f"anchor table refers to an unknown unit in {source_text!r}"
+        got = _from_base(_to_base(Fraction(value_text), source), target)
+        if got != Fraction(expected):
+            return (
+                f"fixed point {value_text} {source.symbol} should be {expected} "
+                f"{target.symbol} but the formula gave {got}"
+            )
+    return ""
+
+
 def _format(value: Fraction) -> str:
     if value.denominator == 1:
         return str(value.numerator)
-    text = f"{float(value):.12g}"
-    return text
+    return f"{float(value):.12g}"
 
 
 def convert(text: str) -> ToolOutcome:
@@ -172,14 +243,6 @@ def convert(text: str) -> ToolOutcome:
         )
     value, source_token, target_token = parsed
 
-    for token in (source_token, target_token):
-        if token in _AFFINE:
-            return refuse(
-                f"temperature units are affine, not multiplicative: {token!r} needs an "
-                "offset as well as a factor, so this converter refuses rather than be "
-                "plausibly wrong by 273.15"
-            )
-
     source = _lookup(source_token)
     target = _lookup(target_token)
     if source is None:
@@ -193,12 +256,12 @@ def convert(text: str) -> ToolOutcome:
             f"{target.dimension_text()}; dimensions must match"
         )
 
-    in_base = value * source.factor
-    result = in_base / target.factor
+    in_base = source.to_base(value)
+    result = target.from_base(in_base)
 
     # Independent check: go back the way we came. A factor typed wrong in one
     # direction, or a division where a multiplication belonged, fails here.
-    back = result * target.factor / source.factor
+    back = source.from_base(target.to_base(result))
     residual = abs(back - value)
     scale = max(Fraction(1), abs(value))
     if residual > scale * Fraction(1, 10**12):
@@ -218,6 +281,33 @@ def convert(text: str) -> ToolOutcome:
             ),
         )
 
+    # Affine units need an oracle that is not this file: a round-trip would pass
+    # with any consistently wrong offset. Published fixed points are that oracle.
+    checks = [
+        f"dimensions {source.dimension_text()} matched",
+        f"the round-trip returned {value} {source.symbol} exactly",
+    ]
+    affine_involved = source.affine or target.affine or "Θ" in dict(source.dimensions)
+    if affine_involved:
+        failure = _conversion_failure()
+        if failure:
+            return ToolOutcome(
+                status=ToolStatus.ERROR,
+                value=None,
+                detail=f"temperature formula failed a fixed point: {failure}",
+                provenance=Provenance(
+                    source="tool:units",
+                    method="exact-rational affine",
+                    verification=Verification.UNVERIFIED,
+                    detail=failure,
+                    elapsed_ms=(time.perf_counter() - started) * 1000.0,
+                ),
+            )
+        checks.append(
+            f"the affine formula reproduces {len(_ANCHORS)} published fixed points "
+            "(0 °C = 32 °F, 100 °C = 212 °F, −40 °C = −40 °F, 0 °C = 273.15 K)"
+        )
+
     display = _format(result)
     return ToolOutcome(
         status=ToolStatus.OK,
@@ -225,12 +315,9 @@ def convert(text: str) -> ToolOutcome:
         detail=f"{_format(value)} {source.symbol} = {display} {target.symbol}",
         provenance=Provenance(
             source="tool:units",
-            method="exact-rational factors",
+            method="exact-rational affine" if affine_involved else "exact-rational factors",
             verification=Verification.VERIFIED,
-            detail=(
-                f"dimensions {source.dimension_text()} matched and the round-trip "
-                f"returned {value} {source.symbol} exactly"
-            ),
+            detail="; ".join(checks),
             elapsed_ms=(time.perf_counter() - started) * 1000.0,
         ),
     )

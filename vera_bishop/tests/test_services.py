@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 
 from vera_bishop.bark.contracts import (
     Provenance,
@@ -10,7 +12,9 @@ from vera_bishop.bark.contracts import (
 from vera_bishop.bark.errors import DataContractError
 from vera_bishop.bark.workspace import Workspace
 from vera_bishop.branches.action.front import Front
-from vera_bishop.branches.action.router import Router, strip_lead_in
+from vera_bishop.branches.action.router import DEFAULT_RULES, Router, strip_lead_in
+
+GOLD = Path(__file__).resolve().parent / "data" / "routing_gold.json"
 
 
 class TestRouting(unittest.TestCase):
@@ -65,6 +69,57 @@ class TestRouting(unittest.TestCase):
     def test_strip_lead_in_leaves_the_expression(self):
         self.assertEqual(strip_lead_in("what is 2 + 2?"), "2 + 2")
         self.assertEqual(strip_lead_in("calculate 3 * 4"), "3 * 4")
+
+
+class TestRoutingAccuracy(unittest.TestCase):
+    """The labelled set, measured. Reproduce with vera_bishop/tools/router_eval.py."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cases = json.loads(GOLD.read_text(encoding="utf-8"))["cases"]
+        cls.router = Router()
+        cls.results = [
+            (case, cls.router.decide(case["text"]).route.value) for case in cls.cases
+        ]
+
+    def test_gold_set_is_well_formed(self):
+        self.assertGreaterEqual(len(self.cases), 20)
+        ids = [case["id"] for case in self.cases]
+        self.assertEqual(len(ids), len(set(ids)))
+        valid = {route.value for route in Route}
+        for case in self.cases:
+            with self.subTest(case=case["id"]):
+                self.assertIn(case["expected"], valid)
+                self.assertIsInstance(case["hard"], bool)
+                if case["hard"]:
+                    self.assertTrue(case.get("why"), "a known-hard case must say why")
+
+    def test_core_routing_does_not_regress(self):
+        core = [(case, route) for case, route in self.results if not case["hard"]]
+        correct = sum(1 for case, route in core if route == case["expected"])
+        accuracy = correct / len(core)
+        # Measured 100% on 2026-10-25; the floor allows one new case to be added
+        # without breaking the suite, while still catching a regression.
+        self.assertGreaterEqual(accuracy, 0.95, f"core routing accuracy {accuracy:.0%}")
+
+    def test_every_rule_fires_somewhere(self):
+        fired = {self.router.decide(case["text"]).rule for case in self.cases}
+        for rule in DEFAULT_RULES:
+            with self.subTest(rule=rule.name):
+                self.assertIn(rule.name, fired, "a rule that never fires is dead weight")
+
+    def test_misroutes_land_in_curriculum_not_silently_elsewhere(self):
+        # The documented weakness: the curriculum rule claims anything phrased as
+        # a question. If that changes, this test is where the change is noticed.
+        misses = [
+            (case, route)
+            for case, route in self.results
+            if case["hard"] and route != case["expected"]
+        ]
+        self.assertTrue(misses, "known-hard cases are expected to exist")
+        for case, route in misses:
+            with self.subTest(case=case["id"]):
+                self.assertEqual(route, "curriculum")
 
 
 class TestFrontGate(unittest.TestCase):

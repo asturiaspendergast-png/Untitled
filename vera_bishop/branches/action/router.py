@@ -84,7 +84,7 @@ def _match_units(text: str) -> str | None:
     if parsed is None:
         return None
     value, source, target = parsed
-    return f"{value} {source} -> {target}: a conversion, which has an exact factor"
+    return f"{value} {source} -> {target}: a conversion, which has an exact factor or offset"
 
 
 def _match_algebra(text: str) -> str | None:

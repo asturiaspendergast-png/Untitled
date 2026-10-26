@@ -521,6 +521,7 @@ What "verified" means per tool, which is the only claim worth making:
 |---|---|
 | arithmetic | exact `Fraction` arithmetic vs a 50-digit `Decimal` path (tolerance 1e-30 relative), plus the inverse operation returning the original operand. An implementation error in either path, or wrong algebra, fails. |
 | units | identical dimension vectors, plus a forward-and-back round-trip within 1e-12. A mistyped factor or a division where a multiplication belonged fails. |
+| units (temperature) | the same round-trip **plus** six published fixed points (0 °C = 32 °F, 100 °C = 212 °F, −40 °C = −40 °F, 0 °C = 273.15 K, 32 °F = 0 °C, 273.15 K = 0 °C). A round-trip alone cannot catch an offset that is consistently wrong, because both formulas would share it; the fixed points are facts about the world rather than about this code. |
 | algebra | every solution substituted back into the original equation must leave residue exactly 0. A dropped or spurious root fails. SymPy is optional; without it this route reports `unavailable`. |
 | curriculum | nothing — citations resolve to real lines (Phase 3 tests), but relevance is a reader's judgement, so it is reported `unverified`, not verified. |
 
@@ -552,6 +553,32 @@ faked when it is not — the other three tools are standard library only.
 environment has no isolation boundary worth trusting (no containers, ~3 GB RAM), and a
 half-sandbox that people might rely on is worse than an honest refusal. `Route.DIRECT` also
 returns `unavailable`: there is no model loaded here, so nothing is invented to fill the gap.
+
+**Follow-up completed 2026-10-25 — affine temperature.** The first version refused °C and °F
+outright, on the argument that an offset cannot be expressed as a factor. That refusal was
+correct but incomplete, so the path now exists: `base = value·factor + offset` with base
+kelvin, Kelvin at offset 0, Celsius at 273.15 and Fahrenheit at 45967/180 − 32·5/9, all as
+exact rationals. It needed a *different* check, which is the interesting part: a round-trip
+only proves the forward and inverse formulas are inverses, and a consistently wrong offset
+would satisfy it forever. So temperature conversions also assert six published fixed points.
+The anchor table immediately earned its keep — the first run failed every temperature
+conversion because `k` had never been registered as an alias for kelvin, which a round-trip
+check would have reported as a perfectly healthy 0 °C → 273.15 K.
+
+**Routing accuracy, measured.** The rules are surface-form, which the module docstring admits;
+that admission now has a number and a command:
+
+```bash
+python3 vera_bishop/tools/router_eval.py --show-known-hard
+# core 20/20 (100%) · known-hard 0/4 · every rule fires at least once
+```
+
+The four known-hard cases are kept in `vera_bishop/tests/data/routing_gold.json`, each with the
+reason it is expected to fail. All four misroute to **curriculum**, which is the structural
+weakness: that rule claims anything phrased as a question, so it is both the most useful rule
+and the sink for every misroute. Number words ("seven plus five"), percent-of phrasing and
+off-topic questions ("what's the weather like") all land there. Fixing that needs either a
+number-word front end or a topic boundary, and neither is written.
 
 **Negative result worth keeping:** the first version validated arithmetic with `ast.walk`,
 which also yields the *operator* nodes (`ast.Add`), so every expression containing an operator

@@ -106,10 +106,34 @@ class TestUnits(unittest.TestCase):
         self.assertIn("M^1", outcome.detail)
         self.assertIn("L^1", outcome.detail)
 
-    def test_temperature_is_refused_because_it_is_affine(self):
+    def test_temperature_uses_offsets_not_only_factors(self):
+        self.assertEqual(units("20 c to f").value, "68 °F")
+        self.assertEqual(units("0 c to f").value, "32 °F")
+        self.assertEqual(units("100 c to f").value, "212 °F")
+
+    def test_the_crossing_point_is_exact(self):
+        # -40 is where the two scales meet; a factor-only converter cannot hit it.
+        self.assertEqual(units("-40 c to f").value, "-40 °F")
+        self.assertEqual(units("-40 f to c").value, "-40 °C")
+
+    def test_kelvin_is_absolute(self):
+        self.assertEqual(units("0 c to k").value, "273.15 K")
+        self.assertEqual(units("0 k to c").value, "-273.15 °C")
+
+    def test_body_temperature_converts_exactly(self):
+        self.assertEqual(units("98.6 f to c").value, "37 °C")
+
+    def test_affine_conversion_states_its_oracle(self):
         outcome = units("20 c to f")
+        self.assertIs(outcome.provenance.verification, Verification.VERIFIED)
+        self.assertIn("fixed points", outcome.provenance.detail)
+        self.assertIn("round-trip", outcome.provenance.detail)
+
+    def test_temperature_cannot_be_converted_to_a_length(self):
+        outcome = units("20 c to m")
         self.assertIs(outcome.status, ToolStatus.REFUSED)
-        self.assertIn("affine", outcome.detail)
+        self.assertIn("Θ^1", outcome.detail)
+        self.assertIn("L^1", outcome.detail)
 
     def test_unknown_unit_is_refused(self):
         outcome = units("3 blorks to m")
