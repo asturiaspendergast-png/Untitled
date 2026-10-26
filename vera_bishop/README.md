@@ -465,8 +465,10 @@ cannot be checked is a wish.
   not choose an action, with one restricted exception: a harmful contact leaves
   causal evidence that lets it ask the executive to skip that exact action on
   that exact subject next time, decaying over 60 ticks and never adding a
-  candidate. Her live attention remains the native rewrite without the wall
-  clock. The archive copies are still the original placeholders. See
+  candidate. That lesson is written to `causal.json` every tick and restored by
+  `build()`, so a restart resumes its decay instead of re-learning it by being
+  burned again; a restart test proves the demotion still fires. Her live
+  attention remains the native rewrite without the wall clock. The archive copies are still the original placeholders. See
   `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`.
 * **No C++ side of the terminal bridge.** StitchRIP is Python; a C++ host would
   bind through the same one-command surface (`vera` builtin), but none exists in

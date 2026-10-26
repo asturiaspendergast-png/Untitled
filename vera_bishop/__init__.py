@@ -30,6 +30,7 @@ from .branches.affect.personality import Personality
 from .branches.cognition.association import AssociationMemory
 from .branches.cognition.contradiction import ContradictionLog
 from .branches.cognition.mobius import ClaimStatus, Gate, GateOp, MobiusCircuit, Verdict, threat_circuit
+from .branches.cognition.scaffold import ScaffoldCognition
 from .branches.expression.anatomy import Anatomy, Injury, JointType
 from .branches.expression.avatar import AvatarController
 from .branches.expression.face import AU, Expression, FaceDriver
@@ -56,8 +57,9 @@ __all__ = [
     "EventBus", "Executive", "Gate", "GateOp", "IDENTITY", "Intent",
     "LifeRecord", "MemoryLifecycle", "Recall", "Reinforcement", "fidelity",
     "IntentStatus", "LifeGrid", "MapGraph", "MobiusCircuit", "Percept", "PerceptSet",
-    "Personality", "SenseName", "TREE", "TickReport", "Verdict", "VeraIdentity",
-    "VeraKernel", "VeraLoop", "Voice", "World", "__version__", "build", "default_world",
+    "Personality", "ScaffoldCognition", "SenseName", "TREE", "TickReport", "Verdict",
+    "VeraIdentity", "VeraKernel", "VeraLoop", "Voice", "World", "__version__", "build",
+    "default_world",
     "threat_circuit", "verify",
     "Front", "Router", "Workspace", "Provenance", "Route", "RouteDecision",
     "ToolOutcome", "ToolStatus", "Verification",
@@ -76,7 +78,10 @@ def build(home: str | None = None, *, world: World | None = None, identity: Vera
     adaptation = Adaptation.open(home)
     contradictions = ContradictionLog.open_log(home)
     association = AssociationMemory.open(home)
+    # Causal lessons are the only scaffold state that outlives the process; a
+    # reopened scaffold is bound to the live lattice inside the loop.
+    scaffold = ScaffoldCognition.open(home)
     return VeraLoop(world, memory, identity=identity, lifecycle=lifecycle,
                     consolidation=consolidation, reinforcement=reinforcement,
                     adaptation=adaptation, contradictions=contradictions,
-                    association=association)
+                    association=association, scaffold=scaffold)

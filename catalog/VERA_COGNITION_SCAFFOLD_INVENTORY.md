@@ -119,15 +119,17 @@ units; when omitted, the model advances its own integer clock. There is no
 |---|---|
 | Package exports and number registry | `vera_bishop/branches/cognition/__init__.py:37` (`COGNITIVE_MODULES`), `:57` (`MODULE_EXPORTS`) |
 | Manifest nodes (import verification) | `vera_bishop/root/manifest.py` — `branches.cognition` through `branches.cognition.working_memory`, plus `branches.cognition.scaffold` |
-| Per-tick pass | `vera_bishop/branches/cognition/scaffold.py:77` (`ScaffoldCognition`), `:116` (`observe`), `:245` (`status`) |
-| Causal demotion | `scaffold.py:61` (`SUPPRESSION_WINDOW`), `:78` (`HARM_ACTIONS`), `:162` (`_suppression_for`), `:215` (`suppressions`), `:233` (`suppression_status`) |
+| Per-tick pass | `vera_bishop/branches/cognition/scaffold.py:118` (`ScaffoldCognition`), `:281` (`observe`), `:435` (`status`) |
+| Causal demotion | `scaffold.py:62` (`SUPPRESSION_WINDOW`), `:79` (`HARM_ACTIONS`), `:191` (`_suppression_for`), `:244` (`suppressions`), `:262` (`suppression_status`) |
+| Causal persistence | `vera_bishop/branches/cognition/causal.py:42` (`SAVE_NAME`), `:426` (`save`), `:445` (`open`); `scaffold.py:148` (`bind_lattice`), `:158` (`open`), `:167` (`save`) |
 | Executive skip | `vera_bishop/branches/action/executive.py:116` (`_demoted`), applied at `:291` (`consume`) and `:314` (`touch`) |
-| Loop construction | `vera_bishop/trunk/loop.py:28` (import), `:131` (`self.scaffold = ScaffoldCognition(lattice=self.lattice)`) |
-| Candidate filter | `vera_bishop/trunk/loop.py:282` (`suppressions(tick, percepts.labels())`), passed at `:299` |
-| Loop tick call | `vera_bishop/trunk/loop.py:366` (`scaffold_frame = self.scaffold.observe(...)`) |
-| Tick telemetry | `vera_bishop/trunk/loop.py:498` (`TickReport.mobius["scaffold"]`) |
-| State telemetry | `vera_bishop/trunk/loop.py:567` (`state()["scaffold"]`) |
-| Tests | `vera_bishop/tests/test_cognition_scaffold.py` — 26 tests, including the import registry, manifest agreement, determinism, and four real ticks; `vera_bishop/tests/test_causal_suppression.py` — 5 tests for the one steering channel |
+| Loop construction | `vera_bishop/trunk/loop.py:28` (import), `:136` (`self.scaffold = scaffold if scaffold is not None else ScaffoldCognition()`), `:137` (`bind_lattice`); `vera_bishop/__init__.py:83` (`ScaffoldCognition.open(home)`) |
+| Candidate filter | `vera_bishop/trunk/loop.py:286` (`suppressions(tick, percepts.labels())`), passed at `:303` |
+| Loop tick call | `vera_bishop/trunk/loop.py:370` (`scaffold_frame = self.scaffold.observe(...)`) |
+| Per-tick save | `vera_bishop/trunk/loop.py:519` (`self.scaffold.save()`) |
+| Tick telemetry | `vera_bishop/trunk/loop.py:502` (`TickReport.mobius["scaffold"]`) |
+| State telemetry | `vera_bishop/trunk/loop.py:574` (`state()["scaffold"]`, read at the loop's tick) |
+| Tests | `vera_bishop/tests/test_cognition_scaffold.py` — 26 tests, including the import registry, manifest agreement, determinism, and four real ticks; `vera_bishop/tests/test_causal_suppression.py` — 5 tests for the one steering channel; `vera_bishop/tests/test_causal_persistence.py` — 6 tests for the restart path |
 
 The scaffold is **advisory except for one demotion**. It observes the tick after
 the executive has already chosen an action, and publishes a frame. It does not
@@ -148,7 +150,18 @@ linearly across `SUPPRESSION_WINDOW = 60` ticks from the last harmful
 observation and stops demoting below `SUPPRESSION_FLOOR = 0.25`. Measured:
 8 J is demoted for 21 ticks, 18 J for 24, 60 J for 29; a second harmful
 observation restarts and lengthens the window. Contrary evidence (`opposes`)
-withdraws the signal. No wall clock, no randomness, nothing persisted.
+withdraws the signal. No wall clock and no randomness.
+
+**It survives a restart.** The causal model — relationships *and* the dated
+evidence behind them — is written to `causal.json` after every tick and reopened
+by `build()`. The scaffold's other state (concepts, cell field, working set,
+plan, hypotheses) is deliberately per-run: it is a reading of the current room,
+not a lesson. Because the evidence keeps its tick timestamps, the decay clock
+resumes where it stopped; `state()` reads the restore at the loop's current
+tick, so the demotion is visible before the first post-restart tick. A link
+learned at tick 10 from a harm = 18 J observation is still demoting at 34 and
+expired at 35, before or after a reopen. `reset()` clears the lessons but keeps
+the store address, so forgetting is not undone by the next launch.
 
 **Measured redundancy, recorded rather than hidden.** A first harmful contact
 also drives reinforcement's estimate for that pair to 0.3875 (touch) or 0.35
@@ -161,21 +174,26 @@ that reason. This is one channel, not a general influence system.
 
 `state()["scaffold"]` additionally exposes counts, the current plan, the
 predictor's next forecast, the active demotions (`suppression.active`, with
-expiry) and the last frame, so the pass can be inspected without reading a
-report list.
+expiry), the store address (`causal_store`) and the last frame, so the pass can
+be inspected without reading a report list.
 
 ## 6. Verification
 
 ```bash
 python -m unittest vera_bishop.tests.test_cognition_scaffold -v   # 26 tests, OK
 python -m unittest vera_bishop.tests.test_causal_suppression -v   # 5 tests, OK
-python -m unittest discover -s vera_bishop/tests -t .             # 398 tests, OK (skipped=5)
+python -m unittest vera_bishop.tests.test_causal_persistence -v    # 6 tests, OK
+python -m unittest discover -s vera_bishop/tests -t .             # 404 tests, OK (skipped=5)
 python -m vera_bishop.tools.recovery_smoke --check                 # SMOKE.json is current
 ```
 
-Measured after the channel: the full suite ran **398 tests, `OK (skipped=5)`**,
-zero failures — the previous 393 plus the 5 new ones. The five skips are the
-pre-existing ones. `recovery_smoke` still exits 0 and reports 11 archive gaps;
+Measured after persistence: the full suite ran **404 tests, `OK (skipped=5)`**,
+zero failures — the previous 398 plus the 6 new ones. The five skips are the
+pre-existing ones. The restart test's own measurement: two copies of one home,
+identical except that one lacks `causal.json`, both look at tick 3; at tick 4 the
+restored home publishes `suppress` for `touch:hearth_stone` and looks, while the
+twin touches the stone and takes 18 J again — with the action streams asserted
+equal up to that tick. `recovery_smoke` still exits 0 and reports 11 archive gaps;
 its output states that those describe the archive and that the live
 implementations are in `branches/cognition`.
 
@@ -201,8 +219,10 @@ telemetry from the real tick path, not a module self-test.
 - **077 has no model calls.** It derives only from explicit `Rule` objects.
 - **The demotion is one pair at a time.** It names an action and a subject;
   it does not generalise to "hot things" or to the action class, and it never
-  overrides a safety limit or a Möbius refusal. It is in-memory only, so a
-  restart re-learns by contact (the association warning persists; this does not).
+  overrides a safety limit or a Möbius refusal. Its evidence is persisted in
+  `causal.json`, so the decay clock survives a restart; a crash between the
+  lifecycle save and the causal save can replay one tick and record the same
+  burn twice, because evidence is not de-duplicated.
 - **079 is not the trunk's `branches/memory/working.py`.** The trunk's older
   working memory still holds action results and evictions. Module 079 is the
   recovered v5 cognitive working memory, now tick-clocked and used inside the

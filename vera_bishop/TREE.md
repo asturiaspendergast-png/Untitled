@@ -147,7 +147,7 @@ package markers, because the archive had no package structure at all.
 | 107 checkpoints | not imported: the loop already persists state; no observable effect to wire |
 | 108 contradictions | **rewritten** as `branches/cognition/contradiction.py`, open/close, persisted |
 | 109 entity identity | not imported: world labels are canonical, so alias resolution would do nothing |
-| 068–079 cognition scaffold | **implemented and wired**: 069 `attention` was already real; 068/070–079 completed in `branches/cognition/`; `ScaffoldCognition` runs once per tick and publishes telemetry, plus one decaying causal demotion of a harmful contact |
+| 068–079 cognition scaffold | **implemented and wired**: 069 `attention` was already real; 068/070–079 completed in `branches/cognition/`; `ScaffoldCognition` runs once per tick and publishes telemetry, plus one decaying causal demotion of a harmful contact, whose evidence is persisted in `causal.json` |
 
 Module 102 is the one entry `PROVENANCE.json` marks `repaired`, and the repair is
 a rule rather than an edit: the paste appended one closing `"""` after the last
@@ -167,8 +167,9 @@ deterministic pass per tick, after the executive has chosen its action, and
 publishes `TickReport.mobius["scaffold"]` plus `state()["scaffold"]`. The frame
 is telemetry, not a choice, with one restricted exception: a harmful contact
 leaves a causal link keyed by action and subject, which demotes that exact
-candidate for up to 60 ticks (decaying, in-memory) and lets the ladder fall
-through to a rule it already had. It cannot add a candidate or bypass Möbius,
+candidate for up to 60 ticks (decaying, persisted in `causal.json` and
+reopened by `build()`) and lets the ladder fall through to a rule it already
+had. It cannot add a candidate or bypass Möbius,
 and in the default run reinforcement's own estimate usually refuses the repeat
 first. The archive copies are untouched, so `tools/recovery_smoke.py` still
 reports the eleven archive placeholders while naming the live implementation in

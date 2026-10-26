@@ -314,8 +314,8 @@ real, and this pass implemented 068 and 070–079 and runs them through
 `state()`. One of their outputs now influences a choice, and only one: a harmful
 contact's causal link demotes that exact action on that subject for up to 60
 returning ticks. It is a filter over candidates the executive already had, it
-decays, it is in-memory, and it does not generalise. Nothing else from the
-scaffold steers.
+decays, its evidence is persisted in `causal.json` and reopened by `build()`,
+and it does not generalise. Nothing else from the scaffold steers.
 
 **Pass 3 — The Android host.** The Kotlin boundary is named in the conversion
 plan and the capability probe exists, but this workspace has no JDK, Kotlin

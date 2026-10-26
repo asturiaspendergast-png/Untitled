@@ -24,15 +24,17 @@ narrow exception, and it is a demotion rather than a choice: a harmful contact
 leaves causal evidence ``"<action>:<subject> -> harm"``, and while that link is
 strong enough and young enough, :meth:`ScaffoldCognition.suppressions` reports
 a bounded ``suppress`` signal for that exact pair. The executive may skip that
-candidate, which makes it fall through to the next rule it already had. It can
-never add a candidate, and the signal decays with the tick clock so one bad
-touch does not veto an action forever. Everything else in this module remains
-advisory telemetry.
+candidate, which makes it fall through to the next rule it already had. Itcan never add a candidate, and the signal decays with the tick clock so one bad
+touch does not veto an action forever. Unlike the rest of the frame, that
+evidence is written to ``causal.json`` after each tick and reopened by
+``build()``: the decay clock is the tick clock, so a restart resumes it instead
+of resetting it. Everything else in this module remains advisory telemetry.
 """
 from __future__ import annotations
 
 import zlib
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Iterable
 
 from .causal import CausalModel, CausalRelationship, CausalStatus, EvidencePolarity
@@ -124,11 +126,15 @@ class ScaffoldCognition:
         working_capacity: int = 7,
         field_size: int = 16,
         max_concepts: int = 128,
+        causal: CausalModel | None = None,
     ) -> None:
         self.concepts = ConceptNetwork(max_concepts=max_concepts)
         self.field = CognitiveCellField(field_size, field_size)
         self.working = BoundedWorkingMemory(working_capacity)
-        self.causal = CausalModel()
+        #: The only part of the scaffold that outlives a process: what she has
+        #: learned about what follows what. The field, concepts, working set,
+        #: plan and hypotheses are a reading of the current run, not a lesson.
+        self.causal = causal if causal is not None else CausalModel()
         self.predictor = Predictor()
         self.hypotheses = HypothesisSet()
         self.metacognition = MetaCognition()
@@ -138,6 +144,30 @@ class ScaffoldCognition:
         self._plan: Plan | None = None
         self._last: ScaffoldFrame | None = None
         self._last_tick = 0
+
+    # -- construction / persistence --------------------------------------------
+    def bind_lattice(self, lattice: Any) -> None:
+        """Attach the loop's live lattice, keeping restored causal knowledge.
+
+        A reopened scaffold is built without a lattice (the loop owns it), so
+        the trunk binds its lattice here rather than discarding the restored
+        model to construct a new engine.
+        """
+        self.lattice = ThoughtLatticeAdapter(lattice)
+
+    @classmethod
+    def open(cls, home: str | Path | None = None, **kwargs: Any) -> "ScaffoldCognition":
+        """A scaffold whose causal evidence survives a restart.
+
+        Everything else is deliberately per-run. Persisting the concept network
+        or the plan would make a restart replay an old attention rather than
+        look at the room she is in now.
+        """
+        return cls(causal=CausalModel.open(home), **kwargs)
+
+    def save(self) -> Path | None:
+        """Persist the causal model if it has a home; a no-op otherwise."""
+        return self.causal.save()
 
     # -- helpers --------------------------------------------------------------
     def _slot(self, label: str) -> tuple[int, int]:
@@ -403,24 +433,40 @@ class ScaffoldCognition:
         return frame
 
     # -- inspection -----------------------------------------------------------
-    def status(self) -> dict[str, Any]:
+    def status(self, tick: int | None = None) -> dict[str, Any]:
+        """Current state for ``state()``.
+
+        ``tick`` is the loop's clock when it is known, so a reopened engine
+        reports demotions against *now* instead of against the last tick this
+        process happened to run.
+        """
         return {
             "concepts": len(self.concepts),
             "field_cells": len(self.field),
             "field_total": round(self.field.total_activation, 6),
             "working": len(self.working),
             "causal_relationships": len(self.causal.relationships()),
+            #: The address this model is written to, or None for a bare loop.
+            #: A freshly opened home has an address before it has lessons.
+            "causal_store": self.causal.path,
             "hypotheses": len(self.hypotheses),
             "plan": (self._plan.to_dict() if self._plan is not None else None),
             "prediction": self.predictor.predict().to_dict(),
-            "suppression": self.suppression_status(),
+            "suppression": self.suppression_status(tick),
             "last": self._last.to_dict() if self._last is not None else None,
         }
 
     def reset(self) -> None:
+        """Forget the run *and* the causal lessons, keeping the store address.
+
+        The empty model keeps ``path`` so the next save overwrites the old
+        lessons. Dropping the path would let a restart resurrect links this
+        process just decided to forget.
+        """
         self.__init__(
             lattice=self.lattice.lattice,
             working_capacity=self.working.capacity,
             field_size=self.field.width,
             max_concepts=self.concepts.max_concepts,
+            causal=CausalModel(path=self.causal.path),
         )

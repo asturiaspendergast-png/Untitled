@@ -3,6 +3,50 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.11 — 2026-10-26 · the lesson outlives the process
+
+5.2.10's one steering channel forgot everything on exit: a restart re-learned
+`touch:kettle -> harm` only by being burned again. This pass gives the causal
+model a home, and proves the demotion still fires across a real restart.
+
+**What persists.** `CausalModel.save()` writes the whole model — every
+relationship and the dated evidence behind it — to `causal.json`, through a
+temporary file and `os.replace`. `CausalModel.open(home)` restores it without
+touching the timestamps, and `build()` hands the reopened model to
+`ScaffoldCognition`. Only the causal model is persisted: the concept network,
+cell field, working set, plan and hypotheses are a reading of the current run,
+not a lesson, and restoring them would make a restart replay old attention
+instead of looking at the room she is in now.
+
+**The clock is not reset.** Evidence keeps the tick numbers it was observed
+with, and the restored scaffold is queried at the loop's current tick
+(`state()` now passes it). Measured from the committed arithmetic: a link saved
+from a harm = 18 J observation at tick 10 is still demoting at tick 34 and has
+expired by 35, exactly as it would have before the restart.
+
+**What proves it.** `tests/test_causal_persistence.py` — 6 tests: the model
+round-trips with its evidence and source notes; save/load/save is byte-identical
+and leaves no `.tmp`; a future format version is refused rather than misread;
+decay resumes at tick 34 and is gone at 35 after a reopen; `reset()` forgets
+the lessons *and* keeps writing to the same address (dropping it would let a
+restart resurrect what was deliberately dropped); and a loop test where two
+copies of one home differ only by `causal.json`. In the measured run both look
+at tick 3; at tick 4 the restored home demotes `touch:hearth_stone` and looks
+while its twin touches the stone and takes 18 J again. The action streams are
+asserted equal up to the divergence, so the file is the only difference.
+
+**Limits.** Still one channel, still one pair at a time, still no suppression
+of movement. A crash between the lifecycle save and the causal save can replay
+one tick and record the same burn twice; evidence is not de-duplicated. The
+channel remains redundant with reinforcement's own 0.4 contact gate in the
+shipped default, as measured in 5.2.10; persistence does not change that.
+
+**Proof.** `python -m unittest discover -s vera_bishop/tests -t .` — 404 tests,
+`OK (skipped=5)`, 6 of them new. `python -m
+vera_bishop.tools.recovery_smoke --check` reports the archive audit current.
+`GODOT_BIN` is unset in this workspace, so no in-engine run was done; the change
+is inside the Python tick.
+
 ## 5.2.10 — 2026-10-26 · one recovered signal is allowed to change a choice
 
 5.2.9 ran the cognition scaffold as telemetry. It could describe a tick and
@@ -48,9 +92,9 @@ The one interface change outside the new code is a test stub: `AlwaysSpeak` in
 passes. It still always speaks.
 
 **Not done, deliberately.** No general influence framework, no new cognition
-module, no persistence for the causal model (a restart re-learns by contact),
-no suppression of movement, and no override of a safety limit or a Möbius
-refusal. The Android route is untouched.
+module, no persistence for the causal model at that time (a restart re-learned
+by contact; superseded in 5.2.11), no suppression of movement, and no override
+of a safety limit or a Möbius refusal. The Android route is untouched.
 
 **Proof.** `python -m unittest discover -s vera_bishop/tests -t .` — 398 tests,
 `OK (skipped=5)`, 5 of them new. `python -m

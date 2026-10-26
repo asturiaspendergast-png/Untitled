@@ -81,6 +81,7 @@ class VeraLoop:
         adaptation: Adaptation | None = None,
         contradictions: ContradictionLog | None = None,
         association: AssociationMemory | None = None,
+        scaffold: ScaffoldCognition | None = None,
         executive: Executive | None = None,
         circuit: MobiusCircuit | None = None,
         body: BodyState | None = None,
@@ -129,8 +130,11 @@ class VeraLoop:
         # publishes an advisory frame, and it has one narrow steering channel:
         # a harmful contact leaves causal evidence that lets it ask the
         # executive to skip that exact candidate next time. It cannot add a
-        # candidate, and the signal decays on the tick clock.
-        self.scaffold = ScaffoldCognition(lattice=self.lattice)
+        # candidate, and the signal decays on the tick clock. A caller may hand
+        # in a scaffold reopened from disk; the live lattice is bound to it so
+        # the frame still reads this run's residual activation.
+        self.scaffold = scaffold if scaffold is not None else ScaffoldCognition()
+        self.scaffold.bind_lattice(self.lattice)
         self.percept_writes_per_tick = percept_writes_per_tick
 
         self.tick_count = self.lifecycle.tick
@@ -510,6 +514,9 @@ class VeraLoop:
             self.lifecycle.save()
         if self.reinforcement.path is not None:
             self.reinforcement.save()
+        # The causal lessons are written on the same tick clock they were
+        # learned on, so a restart resumes their decay instead of resetting it.
+        self.scaffold.save()
         return report
 
     def known_subjects(self) -> set[str]:
@@ -564,7 +571,7 @@ class VeraLoop:
                                if self.contradictions is not None else None),
             "association": (self.association.snapshot()
                             if self.association is not None else None),
-            "scaffold": self.scaffold.status(),
+            "scaffold": self.scaffold.status(self.tick_count),
             "reliability": dict(self.reinforcement.reliability),
             "verdict": self.last_verdict.to_dict() if self.last_verdict else None,
         }

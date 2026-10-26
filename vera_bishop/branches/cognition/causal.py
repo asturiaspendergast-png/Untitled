@@ -20,14 +20,26 @@ to `SUPPORTED`, and opposing evidence can lower it to `CONTESTED` or `REFUTED`.
 There is no wall clock here. Callers supply timestamps in tick units; when they
 omit one, the model advances its own integer sequence. Two models fed the same
 sequence therefore produce byte-identical state.
+
+That state can survive a process: :meth:`CausalModel.save` writes the whole
+model — relationships and the dated evidence behind them — atomically, and
+:meth:`CausalModel.open` restores it without touching the timestamps. A link
+learned before a restart decays from where it was, not from zero.
 """
 from __future__ import annotations
 
+import json
+import os
 from dataclasses import dataclass, field
 from enum import Enum
+from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 VERSION = 1
+
+#: Where the model lives between processes. One file per home, like the other
+#: learned stores (``reinforcement.json``, ``association.json``).
+SAVE_NAME = "causal.json"
 
 
 def _clamp(value: float, low: float, high: float) -> float:
@@ -231,6 +243,7 @@ class CausalModel:
         *,
         max_relationships: int = 64,
         max_evidence_per_relationship: int = 32,
+        path: str | Path | None = None,
     ) -> None:
         if max_relationships < 1:
             raise ValueError("max_relationships must be >= 1")
@@ -241,6 +254,9 @@ class CausalModel:
         self._relationships: dict[tuple[str, str], CausalRelationship] = {}
         #: Monotonic sequence used when a caller does not supply a timestamp.
         self._clock = 0.0
+        #: Where the model is kept between processes. Not part of the model, so
+        #: it is not serialised and two models in different homes compare equal.
+        self.path = str(path) if path is not None else None
 
     # -- construction ----------------------------------------------------------
     def relate(
@@ -389,13 +405,15 @@ class CausalModel:
         }
 
     @classmethod
-    def from_dict(cls, data: Mapping[str, Any]) -> "CausalModel":
+    def from_dict(cls, data: Mapping[str, Any], *,
+                  path: str | Path | None = None) -> "CausalModel":
         version = int(data.get("version", VERSION))
         if version != VERSION:
             raise ValueError(f"unsupported causal model version: {version}")
         model = cls(
             max_relationships=int(data.get("max_relationships", 64)),
             max_evidence_per_relationship=int(data.get("max_evidence_per_relationship", 32)),
+            path=path,
         )
         model._clock = float(data.get("clock", 0.0))
         for item in data.get("relationships", []):
@@ -403,6 +421,41 @@ class CausalModel:
             model._relationships[(relationship.cause, relationship.effect)] = relationship
         model._enforce_capacity()
         return model
+
+    # -- persistence -----------------------------------------------------------
+    def save(self, path: str | Path | None = None) -> Path | None:
+        """Write the whole model, atomically, in a deterministic order.
+
+        Evidence *is* the model: a link restored without the observations that
+        produced it would be a preference wearing a citation. The temporary
+        file plus ``os.replace`` means a crash leaves either the old model or
+        the new one, never half of either.
+        """
+        target = Path(path) if path else (Path(self.path) if self.path else None)
+        if target is None:
+            return None
+        target.parent.mkdir(parents=True, exist_ok=True)
+        payload = json.dumps(self.to_dict(), indent=1, sort_keys=True, ensure_ascii=False)
+        temporary = target.with_name(target.name + ".tmp")
+        temporary.write_text(payload, encoding="utf-8")
+        os.replace(temporary, target)
+        return target
+
+    @classmethod
+    def open(cls, home: str | Path | None = None, **kwargs: Any) -> "CausalModel":
+        """Load the model from ``home`` if there is one, otherwise start empty.
+
+        The tick clock is not reset: evidence keeps the timestamps it was
+        observed with, so a link learned before a restart decays from where it
+        was rather than becoming young again.
+        """
+        if home is None:
+            return cls(**kwargs)
+        path = Path(home) / SAVE_NAME
+        if not path.is_file():
+            return cls(path=path, **kwargs)
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return cls.from_dict(data, path=path)
 
     # -- temporal helper -------------------------------------------------------
     @staticmethod
