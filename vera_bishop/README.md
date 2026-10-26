@@ -488,7 +488,8 @@ cannot be checked is a wish.
   `GODOT_BIN`.
 * **The older archive is only partly merged.** Consolidation (103), adaptation
   (105), association (106) and contradictions (108) have been rewritten into the
-  live loop; checkpoints (107) and entity identity (109) remain unwired. The
+  live loop; checkpoints (107) and entity identity (109) remain unwired, parked
+  by the owner on 2026-10-26 until a concrete behaviour is defined for one. The
   eleven `core.cognition` modules (068–079) are now implemented and wired:
   069 `attention` was already real and is unchanged, 068 is a package surface
   with an explicit number registry, and 070–079 are completed in

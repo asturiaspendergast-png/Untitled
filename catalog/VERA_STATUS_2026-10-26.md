@@ -294,7 +294,8 @@ behaviour. Four engines now cross that line — 103, 105, 106 and 108 — each w
 a behavioural test through `VeraLoop.tick`, and one scaffold signal crosses it in
 restricted form: the harmful-contact demotion, tested end to end in
 `tests/test_causal_suppression.py`. Checkpoints and identity are left on the
-shelf rather than wired to a counter.
+shelf rather than wired to a counter — the owner confirmed that decision on
+2026-10-26 (see Pass 2 below).
 
 ## 5. The passes, in order
 
@@ -315,7 +316,12 @@ invented here. Seventeen tests in `tests/test_goals.py`.
 entity identity (109) remain unwired, and both are waiting on a decision rather
 than an adapter: checkpoints duplicate state the loop already persists, and
 identity resolution has nothing to resolve while labels are canonical. Wiring
-them just to move a row in a table would be dishonest. The eleven
+them just to move a row in a table would be dishonest.
+
+**Parked by the owner on 2026-10-26.** Checkpoints (107) and entity identity
+(109) stay unwired until a concrete observable behaviour is defined for one of
+them. Re-opening this pass needs that definition, not an adapter; without it the
+pass remains closed rather than quietly implemented as telemetry. The eleven
 `core.cognition` modules (068–079) are no longer on that list: 069 was already
 real, and this pass implemented 068 and 070–079 and runs them through
 `ScaffoldCognition` once per tick, with telemetry in `TickReport.mobius` and
@@ -331,6 +337,11 @@ plan and the capability probe exists, but this workspace has no JDK, Kotlin
 compiler or Android SDK, so no Kotlin service can be compiled or verified here.
 A host protocol with a Python reference implementation is the next testable
 piece; the Kotlin port follows on a machine that can build it.
+
+The sequenced backlog that follows from this section is
+`catalog/VERA_PRIORITIES_2026-10-26.md`: body-state persistence first, goals
+derived from consolidation second, the QAZ adapter decision third, the Android
+host protocol fourth.
 
 Blocked on the owner: real sensors (gap 6); the APK build (gap 8, needs tooling
 only a real machine can install); and splitting `Vera stuff.zip` if it holds
