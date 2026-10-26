@@ -17,3 +17,8 @@ artifacts/verify/downloaded/
 artifacts/verify/parts.psv
 artifacts/verify/part*.md
 artifacts/verify/parts_037.psv
+
+# Split repositories for per-project work; each has its own remote.
+/split_repos/
+# Raw Drive intake stays in Drive; the record is catalog/INTAKE_2026-10-26_VERA_FILES.md.
+/intake/

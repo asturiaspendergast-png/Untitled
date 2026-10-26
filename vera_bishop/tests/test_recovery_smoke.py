@@ -21,7 +21,15 @@ import unittest
 from vera_bishop.tools import recovery_smoke as smoke
 from vera_bishop.tools import text_modules
 
+# The recovery corpus lives at the repository root (`archive_extract/`), which a
+# standalone checkout of the package does not carry. Skipping is the honest
+# outcome there: the recovery is not broken, the material is simply not shipped.
+NEEDS_ARCHIVE = unittest.skipUnless(
+    smoke.PROVENANCE.exists(), "archive_extract/ recovery corpus not present"
+)
 
+
+@NEEDS_ARCHIVE
 class TestRecoveredFilesAreUntouched(unittest.TestCase):
     def test_every_recovered_file_matches_its_recorded_sha256(self):
         report = smoke.build()
@@ -72,6 +80,7 @@ class TestTheRepairRule(unittest.TestCase):
         self.assertEqual(text_modules.repair(body, "x.py"), (body, None))
 
 
+@NEEDS_ARCHIVE
 class TestWhatImports(unittest.TestCase):
     def setUp(self):
         self.report = smoke.build()
@@ -114,6 +123,7 @@ class TestWhatImports(unittest.TestCase):
             self.assertGreater(gap["placeholder_lines"], 0)
 
 
+@NEEDS_ARCHIVE
 class TestWhatComputes(unittest.TestCase):
     def setUp(self):
         self.behaviour = smoke.build()["behaviour"]
@@ -172,6 +182,7 @@ class TestWhatComputes(unittest.TestCase):
         self.assertTrue(report["ok"])
 
 
+@NEEDS_ARCHIVE
 class TestModule099IsReportedNotFixed(unittest.TestCase):
     def test_counts_are_the_real_ones(self):
         summary = smoke.build()["behaviour"]["module_099"]
@@ -195,6 +206,7 @@ class TestModule099IsReportedNotFixed(unittest.TestCase):
         self.assertIn("self.record(\n                    f\"import:{module_name}\",\n                    False,", source)
 
 
+@NEEDS_ARCHIVE
 class TestDeterminism(unittest.TestCase):
     def test_two_builds_render_identically(self):
         first = smoke.render(smoke.build())

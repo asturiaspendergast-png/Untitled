@@ -17,6 +17,20 @@ from vera_bishop.branches.action.router import DEFAULT_RULES, Router, strip_lead
 GOLD = Path(__file__).resolve().parent / "data" / "routing_gold.json"
 
 
+def _corpus_installed() -> bool:
+    """The curriculum tool wraps `qaz_academy`; a bare checkout has no syllabus."""
+    try:
+        from qaz_academy.retrieval import load_corpus  # noqa: F401
+    except Exception:
+        return False
+    return True
+
+
+NEEDS_CORPUS = unittest.skipUnless(
+    _corpus_installed(), "qaz_academy syllabus corpus not installed"
+)
+
+
 class TestRouting(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -182,6 +196,7 @@ class TestFrontGate(unittest.TestCase):
         self.assertIsNone(self.front.workspace.answer())
         self.assertIn("not loaded", outcome.detail)
 
+    @NEEDS_CORPUS
     def test_curriculum_route_cites_and_does_not_claim_verification(self):
         outcome = self.front.handle("which lesson teaches place value")
         self.assertIs(outcome.status, ToolStatus.OK)
@@ -194,6 +209,7 @@ class TestFrontGate(unittest.TestCase):
         self.assertIsNotNone(answer)
         self.assertIs(answer.provenance.verification, Verification.UNVERIFIED)
 
+    @NEEDS_CORPUS
     def test_curriculum_miss_is_recorded_not_dropped(self):
         # A word the corpus has never seen, phrased as a question so the router
         # still sends it to the curriculum tool rather than to the model.
