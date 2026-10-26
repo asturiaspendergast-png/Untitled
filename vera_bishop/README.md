@@ -327,6 +327,16 @@ seed and tick sequence still replay to the same output.
   to act on the claim and says so. `contradictions.json` makes the refusal
   survive a restart.
 
+* **Body.** `body.json` is the tick's commit point: position, energy, pose, the
+  injury list with absolute heal ticks, and the actuator clock that drives
+  healing. `build()` restores it, so a restarted Vera wakes where she stopped
+  and keeps her limp; a fresh home keeps the old defaults and writes nothing
+  until its first tick. The save order in `tick()` is a crash contract — causal
+  evidence, then the body, then lifecycle/reinforcement/goals — so a crash can
+  lose a tick's memories but never its body or the evidence of what burned her.
+  `python -m vera_bishop.tools.body_probe` prints the restart and both crash
+  paths with their real numbers.
+
 Checkpoints (107) and entity identity (109) remain unwired on purpose: the loop
 already persists its state, and this world's labels are already canonical, so
 they would add books and no behaviour. They are listed as unwired rather than
@@ -502,9 +512,12 @@ cannot be checked is a wish.
   `build()`, so a restart resumes its decay instead of re-learning it by being
   burned again; a restart test proves the demotion still fires. Evidence is
   identified by channel, tick and direction, so replaying a tick after a reopen
-  is a no-op rather than a second burn. Her live attention remains the native
-  rewrite without the wall clock. The archive copies are still the original
-  placeholders. See `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`.
+  is a no-op rather than a second burn. The body is now committed after that
+  evidence and before the memory stores, so the evidence of a tick cannot be
+  lost while its body survives; see `branches/expression/body_store.py`. Her
+  live attention remains the native rewrite without the wall clock. The archive
+  copies are still the original placeholders. See
+  `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`.
 * **No C++ side of the terminal bridge.** StitchRIP is Python; a C++ host would
   bind through the same one-command surface (`vera` builtin), but none exists in
   the tree yet.

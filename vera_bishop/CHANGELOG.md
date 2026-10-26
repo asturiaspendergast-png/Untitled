@@ -3,6 +3,67 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.14 — 2026-10-26 · a body that survives the process
+
+Until now only her mind persisted. `build()` created `BodyState(x=1.0, y=1.0,
+energy=0.85)` and a fresh `Anatomy` on every launch, so a burn survived as
+evidence and as a lesson but not as a limp: a restarted Vera woke where she had
+never been, with a full battery and no scars. This pass makes the body a
+persisted fact and gives the tick a commit point.
+
+**`body.json`.** `branches/expression/body_store.py` holds `BodyStore`: the
+committed tick, the six body fields, the injury list with absolute heal ticks,
+and the actuator clock. Healing is scheduled against that clock, so restoring
+the injuries without it would leave a sprain waiting forever for a tick the new
+process has already passed. The write is a temporary file and one `os.replace`;
+format version 1 is refused rather than half-read.
+
+**The save order is a crash contract.** `VeraLoop.tick` now writes: (1) causal
+evidence, which is keyed by `(source, timestamp, polarity)` and de-duplicated;
+(2) the body commit; (3) lifecycle, reinforcement and goals. Reinforcement is
+deliberately *after* the commit, because it is a rate update rather than a fact
+about one tick and a replay must not apply it twice. A crash before (2) leaves
+the evidence on disk and re-runs the tick from the previous body; the replay may
+choose differently — habituation, the lattice and "recently seen" are per-run by
+design — but the record is neither lost nor doubled. A crash after (2) loses
+that tick's memories, never its body: the next launch adopts the committed tick
+instead of replaying it.
+
+**Measured.** `python -m vera_bishop.tools.body_probe --ticks 10`:
+
+```
+restart               ticks 11 -> resumed at 11
+  body before         {'x': 1.4727, 'y': 1.2629, 'energy': 0.81, 'pose': 'walk'}
+  body after          {'x': 1.4727, 'y': 1.2629, 'energy': 0.81, 'pose': 'walk'}
+  identical           True
+  pain                0.288 -> 0.288
+  sprain healed_at    tick 39  healed after restart: True
+crash after commit    settled 10  body 11  memory 10
+  resumed at          11  adopted commit=True  next tick 12
+crash before commit   burn tick 2  evidence on disk 1
+  replay              tick 2 speak  evidence 1
+  causal.json         88e392c1d0289634  unchanged by replay: True
+```
+
+Note the third scenario: the uncommitted tick is replayed and chooses `speak`
+rather than the `touch` that burned her in the first attempt. That is expected
+and is why the claim is about the record, not about reproducing the decision.
+
+**Proof.** `tests/test_body_persistence.py` (7 tests): position/energy/pose and
+the tick counter across `build(home)`; a fracture and a sprain restored with
+their schedules, the sprain healing on its original date after the restart; a
+fresh home keeping the defaults and writing nothing until the first tick;
+byte-identical repeat commits with no `.tmp` left; a newer format refused; and
+both crash paths above. Full suite: 433 tests, OK, 5 skipped. Fresh homes are
+unchanged apart from the file appearing after the first tick.
+
+**Limits.** The stores are still separate files, so a crash between the commit
+and the lifecycle write loses that tick's memory records; only the body, the
+tick clock and the causal evidence are ordered against each other. A single
+atomic multi-store commit is not implemented. `GODOT_BIN` is unset here, so no
+in-engine check ran: the Godot body receives the same frames as before and
+nothing in the bridge changed.
+
 ## 5.2.13 — 2026-10-26 · something to be doing
 
 Until now every rule in the executive reacted to the current tick. The agent

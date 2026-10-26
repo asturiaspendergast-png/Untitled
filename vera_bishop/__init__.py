@@ -34,6 +34,7 @@ from .branches.cognition.mobius import ClaimStatus, Gate, GateOp, MobiusCircuit,
 from .branches.cognition.scaffold import ScaffoldCognition
 from .branches.expression.anatomy import Anatomy, Injury, JointType
 from .branches.expression.avatar import AvatarController
+from .branches.expression.body_store import BodyStore
 from .branches.expression.face import AU, Expression, FaceDriver
 from .branches.expression.rig import Rig
 from .branches.expression.voice import Voice
@@ -64,6 +65,7 @@ __all__ = [
     "threat_circuit", "verify",
     "Front", "Router", "Workspace", "Provenance", "Route", "RouteDecision",
     "ToolOutcome", "ToolStatus", "Verification", "GoalLedger", "StandingGoal",
+    "BodyStore",
 ]
 
 
@@ -85,7 +87,11 @@ def build(home: str | None = None, *, world: World | None = None, identity: Vera
     # Standing intentions, with their deadlines, survive a restart too. They
     # start empty: a host seeds up to three, and the loop has none otherwise.
     goals = GoalLedger.open(home)
+    # The body's commit point: where she was, what she had left, what was broken.
+    # A body that resets on every launch is not a body.
+    body_store = BodyStore.open(home)
     return VeraLoop(world, memory, identity=identity, lifecycle=lifecycle,
                     consolidation=consolidation, reinforcement=reinforcement,
                     adaptation=adaptation, contradictions=contradictions,
-                    association=association, scaffold=scaffold, goals=goals)
+                    association=association, scaffold=scaffold, goals=goals,
+                    body_store=body_store)

@@ -1,6 +1,6 @@
 # VERA BISHOP — what exists, what is missing, 2026-10-26
 
-Updated after the three-engine wiring pass; recollection, body and
+Updated after the body-persistence pass (5.2.14); recollection, body and
 memory-lifecycle sections below are from the passes that preceded it. Every
 number here is reproducible from this tree; the command is given next to it.
 
@@ -8,9 +8,10 @@ number here is reproducible from this tree; the command is given next to it.
 
 ## 1. What runs today
 
-`python -m unittest discover -s vera_bishop/tests -t .` → **426 tests, OK, 5 skipped**
-(21 test files). Runtime code is 15,166 lines of Python outside `tests/`; the
-vendored codex is included in that count and is itself unchanged.
+`python -m unittest discover -s vera_bishop/tests -t .` → **433 tests, OK, 5 skipped**
+(22 test files). Runtime code is 18,830 lines of Python outside `tests/`
+(`find vera_bishop -name '*.py' -not -path '*/tests/*' | xargs wc -l`); that
+includes `tools/` and the vendored codex, which is itself unchanged.
 
 | Layer | Modules | What it actually does | Proof |
 |---|---|---|---|
@@ -339,9 +340,11 @@ A host protocol with a Python reference implementation is the next testable
 piece; the Kotlin port follows on a machine that can build it.
 
 The sequenced backlog that follows from this section is
-`catalog/VERA_PRIORITIES_2026-10-26.md`: body-state persistence first, goals
-derived from consolidation second, the QAZ adapter decision third, the Android
-host protocol fourth.
+`catalog/VERA_PRIORITIES_2026-10-26.md`. Its first item — body-state
+persistence — closed in 5.2.14 with `branches/expression/body_store.py` and
+`tools/body_probe.py`: position, energy, injuries and the healing clock survive
+a restart, and the tick's save order makes causal evidence a write-ahead record
+of the body commit. Goals derived from consolidation are next.
 
 Blocked on the owner: real sensors (gap 6); the APK build (gap 8, needs tooling
 only a real machine can install); and splitting `Vera stuff.zip` if it holds
@@ -358,11 +361,12 @@ direction that keeps the bridge and the pose names on her side.
 ## 6. How to check any of this
 
 ```bash
-python -m unittest discover -s vera_bishop/tests -t .     # 426 tests, OK, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .     # 433 tests, OK, 5 skipped
 python -m unittest vera_bishop.tests.test_memory_lifecycle -v   # 31 memory tests
 python -m unittest vera_bishop.tests.test_consolidation -v      # 12 consolidation tests
 python -m unittest vera_bishop.tests.test_wiring -v             # 24 wiring tests
 python -m vera_bishop.tools.consolidation_probe --ticks 60      # summaries, burns, restored lesson
+python -m vera_bishop.tools.body_probe --ticks 10               # body across restart, both crash windows
 python -m vera_bishop.tools.wiring_probe --ticks 40             # three engines, summary, restart
 python -m vera_bishop.leaves.headless --ticks 40          # watch her live
 python -m vera_bishop.tools.memory_demo                   # bytes, fidelity, force-recall

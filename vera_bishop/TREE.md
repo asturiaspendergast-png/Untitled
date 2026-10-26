@@ -28,7 +28,7 @@ vera_bishop/
 │   ├── memory/               codex_bridge.py  working.py  recollection.py  lifecycle.py  consolidation.py
 │   ├── affect/               personality.py  (OCEAN · Plutchik · relationship · Irish voice)
 │   ├── learning/             reinforcement.py  adaptation.py
-│   ├── expression/           avatar.py  anatomy.py  face.py  rig.py  voice.py
+│   ├── expression/           avatar.py  anatomy.py  body_store.py  face.py  rig.py  voice.py
 │   └── action/               executive.py  goals.py  router.py  front.py
 │
 ├── limbs/                    adapters to bodies and hosts
@@ -67,13 +67,14 @@ vera_bishop/
 │   ├── memory_demo.py        bytes, fidelity, rehearsal and force-recall numbers
 │   ├── consolidation_probe.py  repetition, summary bytes, burns and the restored lesson
 │   ├── goal_probe.py         a standing goal steering, closing, expiring, and surviving a restart
+│   ├── body_probe.py         the body across a restart, and both crash windows
 │   ├── wiring_probe.py       the three wired engines, the summary, and a restart
 │   ├── extend_rig.py         adds jaw/eye/brow/lip/finger bones; proves the bind
 │   ├── verify_godot_rig.py   scene + rig contract, checked without Godot
 │   └── godot_live_check.py   runs the real scene headless and reads the bones back
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    426 tests, 5 skipped
+└── tests/                    433 tests, 5 skipped
 ```
 
 ## One tick, in order

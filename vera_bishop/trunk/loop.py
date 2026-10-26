@@ -28,6 +28,7 @@ from ..branches.cognition.lattice import ThoughtLattice
 from ..branches.cognition.mobius import ClaimStatus, MobiusCircuit, threat_circuit
 from ..branches.cognition.scaffold import ScaffoldCognition
 from ..branches.expression.avatar import AvatarController
+from ..branches.expression.body_store import BodyStore
 from ..branches.expression.voice import Voice
 from ..branches.learning.adaptation import Adaptation
 from ..branches.learning.reinforcement import Reinforcement
@@ -84,6 +85,7 @@ class VeraLoop:
         association: AssociationMemory | None = None,
         scaffold: ScaffoldCognition | None = None,
         goals: GoalLedger | None = None,
+        body_store: BodyStore | None = None,
         executive: Executive | None = None,
         circuit: MobiusCircuit | None = None,
         body: BodyState | None = None,
@@ -105,6 +107,12 @@ class VeraLoop:
             locator=world.locate,
             emit=lambda msg: self.bus.publish("avatar.intent", msg, source="avatar"),
         )
+        # The body's own record, if a previous process left one. Applied only
+        # when the store actually read a file, so a fresh home keeps the
+        # defaults above and every existing fresh-home run is unchanged.
+        self.body_store = body_store
+        if self.body_store is not None:
+            self.body_store.restore(self.body, self.avatar.anatomy, self.avatar)
         self.voice = voice or Voice()
         # The lifecycle store gives each experience an age. It is separate from
         # the codex on purpose: the codex keeps what happened, this keeps how
@@ -143,6 +151,11 @@ class VeraLoop:
         self.goals = goals if goals is not None else GoalLedger()
         self.percept_writes_per_tick = percept_writes_per_tick
 
+        # A committed tick is a tick that happened, even when the memory write
+        # for it was lost in the crash. Adopt the body's clock rather than
+        # replaying work the world has already seen.
+        if self.body_store is not None and self.body_store.tick > self.lifecycle.tick:
+            self.lifecycle.tick = self.body_store.tick
         self.tick_count = self.lifecycle.tick
         #: Labels seen in the last few ticks. Used to ask memory the one question
         #: worth asking: "what was here a moment ago that is not here now?"
@@ -531,14 +544,28 @@ class VeraLoop:
         if len(self.reports) > 200:
             self.reports = self.reports[-200:]
         self.bus.publish("tick.complete", {"tick": tick, "summary": report.summary()}, source="loop")
+        # ------------------------------------------------------- commit order
+        # The order below is a crash contract, not tidiness (see
+        # branches/expression/body_store.py).
+        #
+        # 1. Causal evidence first: it is keyed by (source, timestamp, polarity)
+        #    and refuses a duplicate, so a tick replayed after a crash re-observes
+        #    its own burn as a no-op instead of losing it.
+        self.scaffold.save()
+        # 2. The body is the commit point. After this rename the tick happened:
+        #    a restart resumes from this body and this clock.
+        if self.body_store is not None:
+            self.body_store.commit(self.body, self.avatar.anatomy, tick,
+                                   actor_tick=self.avatar.tick)
+        # 3. Everything below can be lost in a crash without contradicting the
+        #    body. Reinforcement is deliberately after the commit: it is a rate
+        #    update, not a fact about one tick, and a replay must not apply it
+        #    twice.
         if self.lifecycle.path is not None:
             # A memory that only survives a clean shutdown is not persistence.
             self.lifecycle.save()
         if self.reinforcement.path is not None:
             self.reinforcement.save()
-        # The causal lessons are written on the same tick clock they were
-        # learned on, so a restart resumes their decay instead of resetting it.
-        self.scaffold.save()
         # An intention that only survives a clean shutdown is not standing.
         self.goals.save()
         return report

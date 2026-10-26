@@ -22,3 +22,6 @@ artifacts/verify/parts_037.psv
 /split_repos/
 # Raw Drive intake stays in Drive; the record is catalog/INTAKE_2026-10-26_VERA_FILES.md.
 /intake/
+
+# Snapshot staging: archives built from HEAD, never committed.
+/.upload/
