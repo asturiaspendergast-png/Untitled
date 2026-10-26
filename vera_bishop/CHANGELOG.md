@@ -3,6 +3,58 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.12 — 2026-10-26 · one tick, one observation
+
+5.2.11 recorded a replay hole in its own limits. Diagnosing it changed the
+shape of the fix, so both the finding and the guard are recorded here.
+
+**The diagnosis, corrected.** `VeraLoop.tick` saves in the order lifecycle →
+reinforcement → scaffold (`trunk/loop.py:514`, `:516`, `:519`). A crash between
+the first and last leaves `memory_lifecycle.json` at tick N while `causal.json`
+still holds N−1. On restart `tick_count` is the lifecycle tick, so the next
+tick is N+1: the burn at N is **lost**, not repeated. Reproduced on disk:
+lifecycle tick 2, causal timestamps `[]`, restart resumes at 2, no burn link and
+no demotion. So the shipped loop's window under-suppresses; it does not
+double-count.
+
+**Where the duplicate is real.** It needs the same observation presented to a
+model that already holds it: a caller replaying a tick against a reopened
+store, an in-process retry, or any future reordering of those three saves.
+Measured before the guard: observing the same harm = 18 J tick twice raised the
+link's support from 0.73 to 1.46, strength from 0.422 to 0.593, and the demotion
+from 24 to 34 ticks — one burn, ten extra ticks of caution.
+
+**The guard.** Evidence identity is `(source, timestamp, polarity)` — the
+channel that saw it, the tick it happened on, and which way it pointed.
+`CausalRelationship.add_evidence` returns `False` for an identity it already
+holds; `CausalModel.observe` then leaves the relationship untouched. A store
+written before the guard is repaired on open: `from_dict` keeps the first
+occurrence, drops the double-count from `observations` and recomputes the
+estimate. The on-disk schema is unchanged at version 1; no migration, and an
+unknown version is still refused. Support and opposition at the same tick are
+different observations and both survive.
+
+**Proof.** `tests/test_causal_persistence.py` — 11 tests, 5 of them new: the
+same tick twice equals one observation (same strength, same expiry at age 24,
+byte-identical `to_dict`); burn → save → reopen → re-observe → save produces
+byte-identical `causal.json` and no `.tmp`; a later burn at tick 40 is still
+recorded and lengthens the window; a file containing duplicate evidence is
+collapsed on open and stays stable on the next save; contrary evidence at the
+same tick is not mistaken for a replay. The loop-level restart divergence test
+from 5.2.11 passes unchanged.
+
+**Limits.** The crash window still loses one tick of causal evidence; the guard
+stops duplicates, it does not repair a missing observation. Evidence is capped
+at 32 entries per link, so an observation older than the retained window can be
+recorded again if replayed — the alternative is an unbounded ledger. The
+channel's redundancy with reinforcement's 0.4 contact gate is unchanged.
+
+**Proof totals.** `python -m unittest discover -s vera_bishop/tests -t .` —
+409 tests, `OK (skipped=5)`, exit 0. `python -m
+vera_bishop.tools.recovery_smoke --check` — archive audit current, exit 0.
+`GODOT_BIN` is unset, so no in-engine run was done; the change is inside the
+Python tick.
+
 ## 5.2.11 — 2026-10-26 · the lesson outlives the process
 
 5.2.10's one steering channel forgot everything on exit: a restart re-learned
@@ -36,8 +88,9 @@ while its twin touches the stone and takes 18 J again. The action streams are
 asserted equal up to the divergence, so the file is the only difference.
 
 **Limits.** Still one channel, still one pair at a time, still no suppression
-of movement. A crash between the lifecycle save and the causal save can replay
-one tick and record the same burn twice; evidence is not de-duplicated. The
+of movement. A crash between the lifecycle save and the causal save can drop
+one tick of causal evidence (the restart resumes past it), and a replayed
+observation would count twice (both corrected and guarded in 5.2.12). The
 channel remains redundant with reinforcement's own 0.4 contact gate in the
 shipped default, as measured in 5.2.10; persistence does not change that.
 

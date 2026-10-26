@@ -129,7 +129,7 @@ units; when omitted, the model advances its own integer clock. There is no
 | Per-tick save | `vera_bishop/trunk/loop.py:519` (`self.scaffold.save()`) |
 | Tick telemetry | `vera_bishop/trunk/loop.py:502` (`TickReport.mobius["scaffold"]`) |
 | State telemetry | `vera_bishop/trunk/loop.py:574` (`state()["scaffold"]`, read at the loop's tick) |
-| Tests | `vera_bishop/tests/test_cognition_scaffold.py` — 26 tests, including the import registry, manifest agreement, determinism, and four real ticks; `vera_bishop/tests/test_causal_suppression.py` — 5 tests for the one steering channel; `vera_bishop/tests/test_causal_persistence.py` — 6 tests for the restart path |
+| Tests | `vera_bishop/tests/test_cognition_scaffold.py` — 26 tests, including the import registry, manifest agreement, determinism, and four real ticks; `vera_bishop/tests/test_causal_suppression.py` — 5 tests for the one steering channel; `vera_bishop/tests/test_causal_persistence.py` — 11 tests for the restart and replay paths |
 
 The scaffold is **advisory except for one demotion**. It observes the tick after
 the executive has already chosen an action, and publishes a frame. It does not
@@ -156,8 +156,11 @@ withdraws the signal. No wall clock and no randomness.
 evidence behind them — is written to `causal.json` after every tick and reopened
 by `build()`. The scaffold's other state (concepts, cell field, working set,
 plan, hypotheses) is deliberately per-run: it is a reading of the current room,
-not a lesson. Because the evidence keeps its tick timestamps, the decay clock
-resumes where it stopped; `state()` reads the restore at the loop's current
+not a lesson. Evidence carries an identity — channel, tick and direction — and
+is accepted once, so replaying a tick after a reopen (or opening a store that
+already contains a duplicate) leaves one observation and one demotion window.
+Because the evidence keeps its tick timestamps, the decay clock resumes where
+it stopped; `state()` reads the restore at the loop's current
 tick, so the demotion is visible before the first post-restart tick. A link
 learned at tick 10 from a harm = 18 J observation is still demoting at 34 and
 expired at 35, before or after a reopen. `reset()` clears the lessons but keeps
@@ -182,14 +185,18 @@ be inspected without reading a report list.
 ```bash
 python -m unittest vera_bishop.tests.test_cognition_scaffold -v   # 26 tests, OK
 python -m unittest vera_bishop.tests.test_causal_suppression -v   # 5 tests, OK
-python -m unittest vera_bishop.tests.test_causal_persistence -v    # 6 tests, OK
-python -m unittest discover -s vera_bishop/tests -t .             # 404 tests, OK (skipped=5)
+python -m unittest vera_bishop.tests.test_causal_persistence -v    # 11 tests, OK
+python -m unittest discover -s vera_bishop/tests -t .             # 409 tests, OK (skipped=5)
 python -m vera_bishop.tools.recovery_smoke --check                 # SMOKE.json is current
 ```
 
-Measured after persistence: the full suite ran **404 tests, `OK (skipped=5)`**,
-zero failures — the previous 398 plus the 6 new ones. The five skips are the
-pre-existing ones. The restart test's own measurement: two copies of one home,
+Measured after the replay guard: the full suite ran **409 tests,
+`OK (skipped=5)`**, zero failures — the previous 404 plus the 5 new ones. The
+five skips are the pre-existing ones. The five new tests pin idempotent
+evidence: a repeated tick is one observation with the same strength and expiry;
+burn → save → reopen → re-observe → save is byte-identical with no `.tmp`; a
+later burn at tick 40 still counts; a store containing a duplicate is collapsed
+on open; and contrary evidence at the same tick is not mistaken for a replay. The restart test's own measurement: two copies of one home,
 identical except that one lacks `causal.json`, both look at tick 3; at tick 4 the
 restored home publishes `suppress` for `touch:hearth_stone` and looks, while the
 twin touches the stone and takes 18 J again — with the action streams asserted
@@ -220,9 +227,15 @@ telemetry from the real tick path, not a module self-test.
 - **The demotion is one pair at a time.** It names an action and a subject;
   it does not generalise to "hot things" or to the action class, and it never
   overrides a safety limit or a Möbius refusal. Its evidence is persisted in
-  `causal.json`, so the decay clock survives a restart; a crash between the
-  lifecycle save and the causal save can replay one tick and record the same
-  burn twice, because evidence is not de-duplicated.
+  `causal.json`, so the decay clock survives a restart. Recording is
+  idempotent: evidence identity is `(source, timestamp, polarity)`, so the same
+  tick observed twice (a replay, a reordered save, or a store written before
+  the guard) is one observation, not two, and a duplicate already on disk is
+  collapsed on open. A crash between the lifecycle save and the causal save
+  still loses that tick's evidence — the guard prevents double-counting, it
+  does not reconstruct a missing observation — and evidence is capped at 32
+  entries per link, so an observation older than the retained window can be
+  recorded again if replayed.
 - **079 is not the trunk's `branches/memory/working.py`.** The trunk's older
   working memory still holds action results and evictions. Module 079 is the
   recovered v5 cognitive working memory, now tick-clocked and used inside the

@@ -467,9 +467,11 @@ cannot be checked is a wish.
   that exact subject next time, decaying over 60 ticks and never adding a
   candidate. That lesson is written to `causal.json` every tick and restored by
   `build()`, so a restart resumes its decay instead of re-learning it by being
-  burned again; a restart test proves the demotion still fires. Her live
-  attention remains the native rewrite without the wall clock. The archive copies are still the original placeholders. See
-  `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`.
+  burned again; a restart test proves the demotion still fires. Evidence is
+  identified by channel, tick and direction, so replaying a tick after a reopen
+  is a no-op rather than a second burn. Her live attention remains the native
+  rewrite without the wall clock. The archive copies are still the original
+  placeholders. See `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`.
 * **No C++ side of the terminal bridge.** StitchRIP is Python; a C++ host would
   bind through the same one-command surface (`vera` builtin), but none exists in
   the tree yet.

@@ -228,5 +228,107 @@ class TestTheLoopStillDemotesAfterARestart(PersistenceTestCase):
             "the restored lesson became a permanent veto")
 
 
+class TestEvidenceIsIdempotent(PersistenceTestCase):
+    """A replayed observation is one observation, not two.
+
+    The distortion is measurable: a second copy of the same harm = 18 J
+    observation raises support from 0.73 to 1.46, strength from 0.422 to 0.593,
+    and stretches the demotion from 24 to 34 ticks for one burn. These tests pin
+    the single-observation result on the clock and on disk.
+    """
+
+    @staticmethod
+    def _observe(engine: ScaffoldCognition, tick: int = 10) -> None:
+        engine.observe(tick, ["kettle"], outcome="burn", harm=18.0,
+                       intent=touch_intent())
+
+    def test_the_same_tick_twice_is_one_observation(self):
+        once, twice = ScaffoldCognition(), ScaffoldCognition()
+        self._observe(once)
+        self._observe(twice)
+        self._observe(twice)
+
+        single = once.causal.get("touch:kettle", "harm")
+        repeated = twice.causal.get("touch:kettle", "harm")
+        self.assertEqual(len(repeated.evidence), 1)
+        self.assertEqual(repeated.observations, 1)
+        self.assertEqual(repeated.support, single.support)
+        self.assertEqual(repeated.strength, single.strength)
+        self.assertEqual(repeated.confidence, single.confidence)
+        self.assertEqual(repeated.first_timestamp, single.first_timestamp)
+        self.assertEqual(repeated.last_timestamp, single.last_timestamp)
+        self.assertEqual(twice.causal.to_dict(), once.causal.to_dict())
+
+        # The behaviour, not just the counter: the demotion still ends at the
+        # single-observation expiry (age 24), not at the inflated one (age 34).
+        self.assertTrue(twice.suppressions(34, ["kettle"]))
+        self.assertEqual(twice.suppressions(35, ["kettle"]), {})
+
+    def test_a_replayed_tick_leaves_the_file_byte_identical(self):
+        home = self._home()
+        engine = ScaffoldCognition.open(home)
+        self._observe(engine)
+        first = engine.save().read_bytes()
+
+        replayed = ScaffoldCognition.open(home)  # a fresh process reads the store
+        self._observe(replayed)                  # and the same tick arrives again
+        second = replayed.save().read_bytes()
+
+        self.assertEqual(first, second,
+                         "replaying a tick changed causal.json")
+        self.assertFalse((home / (SAVE_NAME + ".tmp")).exists())
+        self.assertEqual(len(replayed.causal.get("touch:kettle", "harm").evidence), 1)
+
+    def test_a_later_burn_is_still_a_new_observation(self):
+        engine = ScaffoldCognition()
+        self._observe(engine, tick=10)
+        self._observe(engine, tick=40)
+
+        link = engine.causal.get("touch:kettle", "harm")
+        self.assertEqual(len(link.evidence), 2, "a genuinely new burn was swallowed")
+        self.assertEqual(link.observations, 2)
+        self.assertGreater(link.strength, 0.5)
+        self.assertEqual(link.last_timestamp, 40.0)
+        self.assertTrue(engine.suppressions(74, ["kettle"]))
+        self.assertEqual(engine.suppressions(75, ["kettle"]), {})
+
+    def test_duplicate_evidence_already_in_a_store_is_collapsed_on_open(self):
+        home = self._home()
+        engine = ScaffoldCognition()
+        self._observe(engine)
+        link = engine.causal.get("touch:kettle", "harm")
+        single_strength = link.strength
+
+        # What a store written before the guard can contain: the same
+        # observation twice, with the inflated estimate that implies.
+        link.evidence.append(link.evidence[0])
+        link.observations = 2
+        link._recompute()
+        self.assertGreater(link.strength, single_strength)
+        (home / SAVE_NAME).write_text(json.dumps(engine.causal.to_dict()),
+                                      encoding="utf-8")
+
+        fixed = CausalModel.open(home).get("touch:kettle", "harm")
+        self.assertEqual(len(fixed.evidence), 1)
+        self.assertEqual(fixed.observations, 1)
+        self.assertAlmostEqual(fixed.strength, single_strength)
+
+        # The repair is written once and is stable on the next open.
+        CausalModel.open(home).save()
+        repaired = (home / SAVE_NAME).read_bytes()
+        CausalModel.open(home).save()
+        self.assertEqual(repaired, (home / SAVE_NAME).read_bytes())
+
+    def test_support_and_opposition_at_the_same_tick_are_not_duplicates(self):
+        model = CausalModel()
+        model.observe("touch:kettle", "harm", confidence=0.7,
+                      timestamp=10.0, source="tick:harm")
+        model.observe("touch:kettle", "harm", polarity="opposes", confidence=0.7,
+                      timestamp=10.0, source="tick:harm")
+        link = model.get("touch:kettle", "harm")
+        self.assertEqual(len(link.evidence), 2,
+                         "contrary evidence was discarded as a replay")
+
+
 if __name__ == "__main__":
     unittest.main()

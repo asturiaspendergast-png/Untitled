@@ -25,6 +25,11 @@ That state can survive a process: :meth:`CausalModel.save` writes the whole
 model — relationships and the dated evidence behind them — atomically, and
 :meth:`CausalModel.open` restores it without touching the timestamps. A link
 learned before a restart decays from where it was, not from zero.
+
+Recording is idempotent. The same observation — same channel, same tick, same
+direction — is accepted once, whether it arrives through :meth:`observe` or is
+already in a file being opened. A replayed tick therefore cannot inflate a
+link's support, its strength, or the length of the demotion window.
 """
 from __future__ import annotations
 
@@ -164,13 +169,34 @@ class CausalRelationship:
         return CausalStatus.SUPPORTED
 
     # -- mutation --------------------------------------------------------------
-    def add_evidence(self, evidence: CausalEvidence, *, max_evidence: int = 32) -> None:
-        """Append evidence, update the bounds, and recompute the estimate.
+    @staticmethod
+    def _evidence_key(evidence: CausalEvidence) -> tuple[str, float, EvidencePolarity]:
+        """The identity of one observation: channel, tick, and direction."""
+        return (evidence.source, evidence.timestamp, evidence.polarity)
+
+    def has_evidence(self, evidence: CausalEvidence) -> bool:
+        """Whether this exact observation is already recorded."""
+        return any(self._evidence_key(e) == self._evidence_key(evidence)
+                   for e in self.evidence)
+
+    def add_evidence(self, evidence: CausalEvidence, *, max_evidence: int = 32) -> bool:
+        """Append evidence unless it is a replay of an observation already held.
+
+        An observation is identified by ``(source, timestamp, polarity)``: the
+        channel that saw it, the tick it happened on, and which way it pointed.
+        Replaying a tick re-presents those three, so it is dropped rather than
+        counted twice — a duplicate would inflate support and lengthen the
+        demotion window for something that happened once. Returns ``True`` when
+        the evidence was new.
 
         ``max_evidence`` keeps a long-running model bounded. Old evidence is
         dropped first: a link is about what is currently believed, not an
-        unbounded log.
+        unbounded log. An observation older than the retained window can
+        therefore be recorded again if it is replayed; the window is 32
+        entries, and the alternative is an unbounded ledger.
         """
+        if self.has_evidence(evidence):
+            return False
         self.evidence.append(evidence)
         if len(self.evidence) > max(1, int(max_evidence)):
             self.evidence = self.evidence[-max(1, int(max_evidence)):]
@@ -184,6 +210,7 @@ class CausalRelationship:
             else max(self.last_timestamp, evidence.timestamp)
         )
         self._recompute()
+        return True
 
     def _recompute(self) -> None:
         support, oppose = self.support, self.opposition
@@ -320,8 +347,9 @@ class CausalModel:
             timestamp=stamp,
             note=note,
         )
-        relationship.add_evidence(evidence, max_evidence=self.max_evidence_per_relationship)
-        if temporal_relation is not None:
+        added = relationship.add_evidence(
+            evidence, max_evidence=self.max_evidence_per_relationship)
+        if added and temporal_relation is not None:
             relationship.temporal_relation = TemporalRelation(temporal_relation)
         return relationship
 
@@ -420,7 +448,36 @@ class CausalModel:
             relationship = CausalRelationship.from_dict(item)
             model._relationships[(relationship.cause, relationship.effect)] = relationship
         model._enforce_capacity()
+        model._dedupe_evidence()
         return model
+
+    def _dedupe_evidence(self) -> int:
+        """Collapse repeated observations in a model read from disk.
+
+        A store written before the replay guard, or by a caller that appended
+        the same tick twice, would otherwise overstate its links forever.
+        Keeping the first occurrence, dropping the double-count from
+        ``observations`` and recomputing makes the load idempotent: opening such
+        a store twice, or saving what was opened, no longer changes it.
+        """
+        dropped = 0
+        for relationship in self._relationships.values():
+            seen: set[tuple[str, float, EvidencePolarity]] = set()
+            kept: list[CausalEvidence] = []
+            for item in relationship.evidence:
+                key = (item.source, item.timestamp, item.polarity)
+                if key in seen:
+                    dropped += 1
+                    continue
+                seen.add(key)
+                kept.append(item)
+            if len(kept) != len(relationship.evidence):
+                removed = len(relationship.evidence) - len(kept)
+                relationship.evidence = kept
+                relationship.observations = max(len(kept),
+                                                relationship.observations - removed)
+                relationship._recompute()
+        return dropped
 
     # -- persistence -----------------------------------------------------------
     def save(self, path: str | Path | None = None) -> Path | None:
