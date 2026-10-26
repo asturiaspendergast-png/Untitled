@@ -388,10 +388,24 @@ python -m vera_bishop.tools.goal_probe
 # after restart {'open': 0, 'done': 2, 'abandoned': 1}
 ```
 
-The stock loop starts with an empty ledger on purpose: a host seeds up to three
-goals, and inventing her intentions for her is the decision this pass makes
-explicit rather than smuggles in. With no goals, a 15-tick run is unchanged by
-a test.
+A host may seed up to three goals, and since 5.2.15 she also derives one from
+her own consolidated memory: a summary with support 5 or more, seen in the last
+60 ticks and visible now, becomes "check on <subject>" — `look` in reach,
+`move` outside it. One per tick at most, the same three open slots, a 120-tick
+cooldown per subject, and never an event or room label. Derivation runs after
+consolidation, so memory proposes on one tick and the ladder acts on the next;
+it runs every tick, which is also how a lost `intentions.json` write is healed
+from the summaries that survived. `build(..., derive_goals=False)` restores the
+purely reactive run.
+
+```bash
+python -m vera_bishop.tools.goal_derivation_probe
+# first derived goal  move:lamp:12 from 10 sightings
+# first pursued       tick 13  move lamp
+# restart at 12       goal open, restored, pursued at ticks 15 and 17
+# lost goal write     re-derived at 13, pursued at 15 and 17
+# derivation off      2 summaries, 0 derived
+```
 
 ## The map and the life grid
 

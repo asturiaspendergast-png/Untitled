@@ -3,6 +3,80 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.15 — 2026-10-26 · intentions from her own history
+
+Consolidation wrote summaries and the executive used them passively — a
+familiar thing stopped being a destination — but nothing ever asked her to *do*
+anything with what she had learned. The ledger existed and stayed empty unless a
+host filled it, so a default run still reacted to the room instead of pursuing
+anything.
+
+**Derivation.** `GoalDerivation` in `branches/action/goals.py` turns a summary
+into at most one intention per tick. The rule is total and small: support at
+least 5 (the consolidator's own floor), last seen within 60 ticks, the subject
+visible **now**, never a subject already open, never an event label
+(`warning`, `memory`) or a namespaced one (`room:window`). Support wins ties,
+then recency, then name. A used subject cools down for 120 ticks; the ledger's
+three open slots are the hard bound. `look` when it is within reach, `move`
+when it is not.
+
+**On by default.** `build(..., derive_goals=True)` is the default; a host can
+pass `derive_goals=False` to get the purely reactive run the previous
+measurements were taken on. The derived goal is offered by rule 4d exactly like
+a host's, so it cannot reach past reinforcement's gate or a causal demotion.
+
+**Where it happens.** The loop derives after consolidation on the same tick,
+so memory proposes on tick N and the ladder acts on tick N+1. Deriving every
+tick from the persisted summaries is also the recovery path: goals are the last
+store in the commit order, so a crash between the body commit and
+`intentions.json` can lose the write — the next tick re-derives the intention
+from the summaries that survived. Progress increments are guarded by the tick,
+so a replay cannot double-count them.
+
+**Measured.** `python -m vera_bishop.tools.goal_derivation_probe --ticks 20`:
+
+```
+derive                2 summaries after 20 ticks
+  sample              [('cat', 9, 9), ('lamp', 10, 9)]
+  first derived goal   move:lamp:12
+                      action=move target=lamp
+  first pursued        tick 13  move lamp
+                      goal: check on lamp (known from 10 sightings) (source consolidation)
+  derived clock        {'cat': 13, 'lamp': 12}
+restart               resumed at 12  derived before 1 -> after 1
+  clock               {'lamp': 12}
+  restored             move:lamp:12       open      deadline 52
+  pursued              tick 15  move lamp
+  pursued              tick 17  move lamp
+lost goal write       derive tick 12  on disk ['move:lamp:12']
+  after restoring     0 derived goal(s) survive; re-derived at tick 13
+  re-derived+pursued   tick 15  move lamp
+  re-derived+pursued   tick 17  move lamp
+derivation off        2 summaries, 0 derived, counts {'open': 0, 'done': 0, 'abandoned': 0}
+```
+
+The restart was taken on the derive tick itself, so the restored goal is still
+open and the pursuit shown is genuinely after the reopen. The lost-write case
+is simulated by restoring the pre-derive `intentions.json` while the summaries
+and body stay on disk.
+
+**Proof.** `tests/test_goal_derivation.py` (11 tests): the selection rule, the
+one-per-tick bound, the ledger bound, stale/invisible/thin refusal, event and
+namespaced labels, cooldown expiry, a default run that forms and pursues a
+memory-sourced goal, the derivation-off control, restart persistence with the
+derivation clock, lost-write re-derivation, and replay-safe progress. Full
+suite: 444 tests, OK, 5 skipped. The reactive baseline test in
+`test_goals.py` now builds with `derive_goals=False`; its assertion is
+unchanged, only its scope.
+
+**Limits.** Derivation can only propose a subject that is visible on the tick
+it runs, because the ledger deliberately refuses coordinates it has not
+perceived; a memory of something out of sight waits instead of sending her to a
+remembered point. A derived goal occupies one of the three slots, so a host
+that seeds intentions later may find the ledger full. And a goal that is
+repeatedly derived and never completes still ends as `abandoned` at its
+deadline rather than becoming a permanent intention.
+
 ## 5.2.14 — 2026-10-26 · a body that survives the process
 
 Until now only her mind persisted. `build()` created `BodyState(x=1.0, y=1.0,

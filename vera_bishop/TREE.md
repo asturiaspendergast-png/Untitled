@@ -67,6 +67,7 @@ vera_bishop/
 │   ├── memory_demo.py        bytes, fidelity, rehearsal and force-recall numbers
 │   ├── consolidation_probe.py  repetition, summary bytes, burns and the restored lesson
 │   ├── goal_probe.py         a standing goal steering, closing, expiring, and surviving a restart
+│   ├── goal_derivation_probe.py  a goal derived from consolidation, across restart and a lost write
 │   ├── body_probe.py         the body across a restart, and both crash windows
 │   ├── wiring_probe.py       the three wired engines, the summary, and a restart
 │   ├── extend_rig.py         adds jaw/eye/brow/lip/finger bones; proves the bind
@@ -74,7 +75,7 @@ vera_bishop/
 │   └── godot_live_check.py   runs the real scene headless and reads the bones back
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    433 tests, 5 skipped
+└── tests/                    444 tests, 5 skipped
 ```
 
 ## One tick, in order

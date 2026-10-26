@@ -24,9 +24,10 @@ unblocked), **gated** (needs a measurement or a decision first), **blocked**
 | Standing goals: up to three, look/move only, preconditions, deadlines, persisted | done | `test_goals.py`, `goal_probe.py` |
 | Body: anatomy, joints, injury/healing, face, 39-bone rig, Godot bridge | done in Python and scene; engine run needs `GODOT_BIN` | `test_body.py`, `test_godot_rig.py` |
 | Body persistence: position, energy, pose, injuries and the healing clock survive a restart; the tick has a commit order | done | `test_body_persistence.py`, `body_probe.py` |
+| Intentions from consolidation: a default run derives one goal per tick from a summary, pursues it, keeps it across restarts and re-derives a lost write | done | `test_goal_derivation.py`, `goal_derivation_probe.py` |
 | QAZ Academy: 360 lesson packs, BM25F retrieval with line-accurate citations | done; Phase 4 gated | `qaz_academy` tests, `catalog/BLOB_INDEX_PLAN.md` §10 |
 
-The suite at this snapshot: **433 tests, OK, 5 skipped** (22 test files). No
+The suite at this snapshot: **444 tests, OK, 5 skipped** (23 test files). No
 runtime dependency outside the standard library.
 
 ## 2. What is not done
@@ -34,7 +35,7 @@ runtime dependency outside the standard library.
 | # | Item | State | Why it is not done | Nearest concrete step |
 |---|---|---|---|---|
 | 1 | **The tick's stores are separate files** | open | 5.2.14 orders them — causal evidence, then `body.json`, then lifecycle/reinforcement/goals — and proves a crash cannot lose the body or the evidence of a burn, but a crash between the body commit and the lifecycle write still loses that tick's memory records. | One atomic multi-store commit (a versioned state directory with a single rename) or a replayed write-ahead journal; it has to keep the existing `causal.json` byte-identity tests meaningful. |
-| 2 | **Goals are a capability, not a habit** | open | The ledger works, but the stock loop starts empty. Nothing in her own memory proposes an intention, so a default run still reacts rather than pursues. | Derive at most three goals from consolidated subjects (source `consolidation`), opt-in per host first, with a probe; decide later whether it becomes the default. |
+| 2 | **A goal cannot be about something out of sight** | gated by design | Derivation requires the subject to be visible on the tick it proposes, because the ledger refuses coordinates it has not perceived. A memory of a place she cannot see therefore waits instead of becoming a return trip; that is a deliberate boundary, not a bug. | Decide whether a remembered, previously perceived point may seed a move goal — the recollection cue already carries such a point, so the machinery exists; the question is whether a goal may trust a memory. |
 | 3 | **QAZ Phase 4 — track adapters** | gated | The Phase 3 measurement attributed the 46% paraphrase miss to corpus vocabulary, not ranking. An adapter is only worth building where it beats BM25F on the gold set, and the synonym-layer-versus-embeddings choice is still the owner's. | Choose synonym layer or embeddings; then measure the adapter against the committed gold set before building it. |
 | 4 | **Android host protocol** | gated | No JDK, Kotlin compiler or Android SDK here, so no Kotlin can be built or verified. Pass 3 names a Python reference implementation as the next testable piece. | Specify the host protocol and implement the Python reference against it; the Kotlin port follows on a machine with the toolchain. |
 | 5 | **Checkpoints (107), entity identity (109)** | parked by owner | The loop already persists its state; labels are canonical, so alias resolution changes no decision. Pass 2 is closed until a concrete observable behaviour exists. | Do not start without that definition. |
@@ -45,13 +46,14 @@ runtime dependency outside the standard library.
 
 ## 3. Recommended order
 
-1. **Goals from consolidation** — makes the newest capability part of a normal
-   life rather than a host-only demo. Opt-in first, because changing the default
-   would invalidate the current measured runs; a probe should show a goal born
-   from a summary and abandoned if it never becomes actionable.
-2. **Single atomic commit for the tick's stores** — the remaining half of the
-   crash story. It is correctness rather than capability, but it is small and
-   the measurement already exists (`body_probe.py`).
+1. **Single atomic commit for the tick's stores** — the remaining half of the
+   crash story, and now the smallest open item. It is correctness rather than
+   capability, and the measurement already exists (`body_probe.py` and
+   `goal_derivation_probe.py` both exercise the windows).
+2. **A move goal from a remembered place** — the only real limitation left in
+   derivation. Needs the owner's call on whether an intention may trust a
+   previously perceived point that is not visible now; the recollection cue
+   already carries one.
 3. **QAZ Phase 4 decision** — needs the owner: synonym layer or embeddings.
    Bring the Phase 3 numbers to that decision rather than building both.
 4. **Android host protocol** — the only Android work that can be verified here.

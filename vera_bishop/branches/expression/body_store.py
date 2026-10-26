@@ -13,21 +13,24 @@ means "tick N happened, and this is the body it left behind". The save order in
    polarity)`` and ``CausalModel.observe`` rejects a duplicate, so a replayed
    tick re-observes its own burn as a no-op instead of losing it.
 2. **``body.json``** is written second. The body is the only state a replay
-   cannot recompute from the other stores.
-3. **lifecycle, reinforcement and goals** are written last. Each may be lost in
-   a crash without contradicting the body: the memory of a tick can go missing,
-   but the body and the cause are already agreed. Reinforcement is deliberately
-   *after* the commit because it is a rate update, not a fact about a tick; a
-   replay must not apply it twice.
+   cannot recompute from the other stores.3. **lifecycle, reinforcement and goals** are written last. Each may be lost in
+a crash without contradicting the body: the memory of a tick can go missing,
+but the body and the cause are already agreed. Reinforcement is deliberately
+*after* the commit because it is a rate update, not a fact about a tick; a
+replay must not apply it twice. A lost goal write is recovered rather than
+dropped: ``GoalDerivation`` re-reads the persisted consolidation summaries on
+the next tick and proposes the intention again, and progress increments are
+guarded by the tick so a replay cannot count them twice.
 
 A crash between (1) and (2) leaves the evidence on disk and re-runs the tick
 from the previous body and the same clock. The replay is not guaranteed to make
 the same choice — habituation, the attention lattice and "recently seen" are
 deliberately per-run, and persisting them would make a restart repeat an old
 attention instead of looking at the room she is in now — but the surviving
-record is de-duplicated if the replay does repeat it, and cannot be lost. A
-crash between (2) and (3) loses that tick's memories but never its body, and
-the next launch adopts the committed tick rather than replaying it.
+record is de-duplicated if the replay does repeat it, and cannot be lost.A crash between (2) and (3) loses that tick's memories but never its body, and
+the next launch adopts the committed tick rather than replaying it. The one
+consequence that is not merely lost is a derived goal: the summaries survive in
+``consolidation.json``, so the goal is proposed again on the following tick.
 
 Format version 1 stores the tick, the six body fields and the injury list.
 Heal times are absolute tick numbers, so a restarted sprain keeps the schedule
