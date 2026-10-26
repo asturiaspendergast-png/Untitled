@@ -68,6 +68,7 @@ TREE: tuple[Node, ...] = (
     Node("branch:expression", "branches.expression.rig", "her joints -> the wardrobe bones, channel by channel"),
     Node("branch:expression", "branches.expression.voice", "what she says, and what she refuses to claim"),
     Node("branch:action", "branches.action.executive", "the single decision per tick"),
+    Node("branch:action", "branches.action.goals", "standing intentions: up to three, persisted, with deadlines"),
     Node("sandbox", "sandbox.world", "the room, the map graph and the life grid"),
     Node("limbs", "limbs.godot_bridge", "TCP JSON bridge to the ArcaneWardrobeRPG avatar"),
     Node("limbs", "limbs.godot_server", "runs the loop and pushes frames to Godot"),

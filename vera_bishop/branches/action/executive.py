@@ -14,6 +14,7 @@ from typing import Any, Iterable, Mapping
 from ...bark.contracts import ActionType, Intent, Percept, PerceptSet
 from ..cognition.mobius import ClaimStatus, Verdict
 from ..memory.recollection import MemoryCue
+from .goals import GoalLedger
 
 THREAT_WORDS = ("sharp", "fire", "smoke", "knife", "edge", "growl", "crash", "alarm", "danger")
 
@@ -160,6 +161,7 @@ class Executive:
         conflicts: Iterable[str] | None = None,
         known: Iterable[str] | None = None,
         suppressed: Mapping[tuple[str, str], Mapping[str, Any]] | None = None,
+        goals: GoalLedger | None = None,
     ) -> Intent:
         self._decision_tick = int(tick)
         self._suppressed = {key: dict(value) for key, value in (suppressed or {}).items()}
@@ -169,6 +171,12 @@ class Executive:
         self._associations = dict(associations or {})
         self._conflicts = {str(claim) for claim in (conflicts or ())}
         self._known = {str(subject) for subject in (known or ())}
+        #: Where each visible subject is, keyed by bare name, for goal lookups.
+        visible_points = {
+            self._bare(p.label): p.spatial
+            for p in percepts.percepts
+            if p.sense.value == "sight" and p.spatial is not None
+        }
         energy = affect.get("energy", 1.0)
         caution = affect.get("caution", 0.4)
         curiosity = affect.get("curiosity", 0.5)
@@ -267,6 +275,30 @@ class Executive:
                     parameters={"subject": name, "outcome": outcome},
                     reason=f"association: {name} is linked to {outcome}; warning before approach",
                     confidence=0.5,
+                ), tick)
+
+        # 4d. A standing intention that is due. This is the one rule that is
+        # not a reaction: it says what she is in the middle of doing. It sits
+        # after survival (1-3) and social obligations (4-4c), and before
+        # exploration (5 onward). The ledger offers only look and move, so an
+        # intention cannot reach past reinforcement's gate or a causal
+        # demotion. A goal whose preconditions fail is simply not offered.
+        if goals is not None:
+            goal = goals.due(tick, energy=energy, visible=visible_points,
+                             position=body_position)
+            if goal is not None:
+                point = visible_points.get(goal.target)
+                label = next((p.label for p in percepts.percepts
+                              if self._bare(p.label) == goal.target), goal.target)
+                parameters: dict[str, Any] = {"goal": goal.goal_id}
+                if point is not None:
+                    parameters.update({"x": point[0], "y": point[1]})
+                return self._record(Intent(
+                    ActionType.LOOK if goal.action == "look" else ActionType.MOVE,
+                    target=label,
+                    parameters=parameters,
+                    reason=f"goal: {goal.statement} (source {goal.source})",
+                    confidence=0.6 if goal.action == "look" else 0.5,
                 ), tick)
 
         # 5. Something new and she is curious about it.

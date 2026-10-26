@@ -13,7 +13,7 @@ python -m vera_bishop.leaves.terminal_demo --ticks 20  # watch her think
 python -m vera_bishop.leaves.stitchrip                 # talk to her in StitchRIP
 python -m vera_bishop.limbs.godot_server --ticks 300   # drive the Godot avatar
 python -m vera_bishop.tools.godot_live_check           # prove the avatar moved
-python -m unittest discover -s vera_bishop/tests -t .  # 367 tests, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .  # 426 tests, 5 skipped
 
 The Godot project is `limbs/godot_project/` — open it in Godot 4.3+ and press
 Play. Start `godot_server` first: the bridge connects once, in `_ready`.
@@ -350,6 +350,38 @@ python -m vera_bishop.tools.wiring_probe --ticks 40
 you watch is the assembled agent rather than a bare loop. The Godot headless
 check was not run this pass: `GODOT_BIN` is unset and no Godot binary is
 installed here.
+
+## She can be in the middle of something
+
+Every rule above reacts to the current tick. A standing goal is the exception:
+up to three intentions, each with a source, a precondition and a window,
+consulted after survival and social obligations and before exploration (rule 4d
+in the executive). A goal may only **look** or **move**. The ledger refuses any
+other action, including when it reads a stored file, so an intention can never
+reach past reinforcement's gate or the scaffold's causal demotion.
+
+A goal is due only while it is actionable: its subject must be visible (and,
+for a move goal, farther than 0.6 away), and her energy must be at least 0.25.
+Looking at the subject completes it; a move goal completes on arrival, however
+she got there. An intention that is neither is abandoned on the tick clock, and
+the record says so instead of disappearing. The ledger is written to
+`intentions.json` every tick and reopened by `build()`, with deadlines and
+progress intact.
+
+```bash
+python -m vera_bishop.tools.goal_probe
+# tick 1 look coin goal=look:coin:0 ... completed look:coin:0
+# tick 2 move coin goal=move:coin:0
+# tick 3 move coin goal=move:coin:0 ... completed move:coin:0
+# tick 4 touch coin — her own choice again
+# tick 6 abandoned look:ghost:3
+# after restart {'open': 0, 'done': 2, 'abandoned': 1}
+```
+
+The stock loop starts with an empty ledger on purpose: a host seeds up to three
+goals, and inventing her intentions for her is the decision this pass makes
+explicit rather than smuggles in. With no goals, a 15-tick run is unchanged by
+a test.
 
 ## The map and the life grid
 

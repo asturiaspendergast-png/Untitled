@@ -18,6 +18,7 @@ from ..bark.contracts import (
 )
 from ..bark.ports import MemoryPort
 from ..branches.action.executive import Executive
+from ..branches.action.goals import GoalLedger
 from ..branches.affect.personality import Personality
 from ..branches.cognition.appraisal import appraise
 from ..branches.cognition.association import AssociationMemory
@@ -82,6 +83,7 @@ class VeraLoop:
         contradictions: ContradictionLog | None = None,
         association: AssociationMemory | None = None,
         scaffold: ScaffoldCognition | None = None,
+        goals: GoalLedger | None = None,
         executive: Executive | None = None,
         circuit: MobiusCircuit | None = None,
         body: BodyState | None = None,
@@ -135,6 +137,10 @@ class VeraLoop:
         # the frame still reads this run's residual activation.
         self.scaffold = scaffold if scaffold is not None else ScaffoldCognition()
         self.scaffold.bind_lattice(self.lattice)
+        # The intention ledger: what she is in the middle of doing. Empty by
+        # default on purpose — a host seeds up to three goals, or the loop
+        # correctly has nothing to pursue. Goals may only look or move.
+        self.goals = goals if goals is not None else GoalLedger()
         self.percept_writes_per_tick = percept_writes_per_tick
 
         self.tick_count = self.lifecycle.tick
@@ -301,6 +307,7 @@ class VeraLoop:
                        if self.contradictions is not None else None),
             known=known,
             suppressed=suppressed,
+            goals=self.goals,
         )
         intent.accept()
         if intent.action is ActionType.SPEAK and intent.target == "memory" and rehearsed is not None:
@@ -362,6 +369,20 @@ class VeraLoop:
         if self.association is not None and outcome is not None and intent.target:
             kind = outcome.kind or ("failed" if result is None or not result.ok else "contact")
             self.association.observe_tick(tick, [_bare(intent.target)], kind)
+
+        # The intention ledger advances on the same clock it was written on.
+        # ``pursued`` is only set when the goal actually reached the body, so a
+        # rejected or failed intent does not count as progress. Completion and
+        # abandonment are decided here, once per tick, rather than in the
+        # executive, which only reads what is due.
+        self.goals.advance(
+            tick,
+            position=(self.body.x, self.body.y),
+            visible={_bare(p.label): p.spatial for p in percepts.percepts
+                     if p.sense is SenseName.SIGHT and p.spatial is not None},
+            pursued=((intent.parameters or {}).get("goal")
+                     if intent.status is IntentStatus.EXECUTED else None),
+        )
 
         # The recovered cognition scaffold reads this tick's outcome and writes
         # its frame. Its plan and inference are telemetry; the demotion list is
@@ -500,6 +521,7 @@ class VeraLoop:
                     "association": (self.association.snapshot()
                                     if self.association is not None else None),
                     "scaffold": scaffold_frame.to_dict(),
+                    "goals": self.goals.snapshot(),
                     "known": {"count": len(known), "subjects": sorted(known)[:8]}},
             body=self.body,
             notes=notes + [f"skipped:{k}" for k in percepts.skipped],
@@ -517,6 +539,8 @@ class VeraLoop:
         # The causal lessons are written on the same tick clock they were
         # learned on, so a restart resumes their decay instead of resetting it.
         self.scaffold.save()
+        # An intention that only survives a clean shutdown is not standing.
+        self.goals.save()
         return report
 
     def known_subjects(self) -> set[str]:
@@ -572,6 +596,7 @@ class VeraLoop:
             "association": (self.association.snapshot()
                             if self.association is not None else None),
             "scaffold": self.scaffold.status(self.tick_count),
+            "goals": self.goals.snapshot(),
             "reliability": dict(self.reinforcement.reliability),
             "verdict": self.last_verdict.to_dict() if self.last_verdict else None,
         }

@@ -309,6 +309,6 @@ python -m unittest vera_bishop.tests.test_consolidation -v       # 12 tests
 python -m vera_bishop.tools.memory_demo                          # the tables above
 python -m vera_bishop.tools.consolidation_probe --ticks 60       # repetition and consequences
 python -m vera_bishop.tools.wiring_probe --ticks 40              # the three wired engines + restart
-python -m unittest discover -s vera_bishop/tests -t .            # 367 tests, OK, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .            # 426 tests, OK, 5 skipped
 python -m vera_bishop.tools.godot_live_check                     # needs GODOT_BIN; not run this pass
 ```

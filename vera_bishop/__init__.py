@@ -25,6 +25,7 @@ from .bark.contracts import (
 from .bark.workspace import Workspace
 from .branches.action.executive import Executive
 from .branches.action.front import Front
+from .branches.action.goals import GoalLedger, StandingGoal
 from .branches.action.router import Router
 from .branches.affect.personality import Personality
 from .branches.cognition.association import AssociationMemory
@@ -62,7 +63,7 @@ __all__ = [
     "default_world",
     "threat_circuit", "verify",
     "Front", "Router", "Workspace", "Provenance", "Route", "RouteDecision",
-    "ToolOutcome", "ToolStatus", "Verification",
+    "ToolOutcome", "ToolStatus", "Verification", "GoalLedger", "StandingGoal",
 ]
 
 
@@ -81,7 +82,10 @@ def build(home: str | None = None, *, world: World | None = None, identity: Vera
     # Causal lessons are the only scaffold state that outlives the process; a
     # reopened scaffold is bound to the live lattice inside the loop.
     scaffold = ScaffoldCognition.open(home)
+    # Standing intentions, with their deadlines, survive a restart too. They
+    # start empty: a host seeds up to three, and the loop has none otherwise.
+    goals = GoalLedger.open(home)
     return VeraLoop(world, memory, identity=identity, lifecycle=lifecycle,
                     consolidation=consolidation, reinforcement=reinforcement,
                     adaptation=adaptation, contradictions=contradictions,
-                    association=association, scaffold=scaffold)
+                    association=association, scaffold=scaffold, goals=goals)

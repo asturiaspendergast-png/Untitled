@@ -3,6 +3,84 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.13 — 2026-10-26 · something to be doing
+
+Until now every rule in the executive reacted to the current tick. The agent
+could describe, learn and refuse, but it was never *in the middle of* anything.
+This pass adds standing goals: up to three intentions, each with a source, a
+precondition and a window, consulted after survival and social obligations and
+before exploration.
+
+**The ledger.** `branches/action/goals.py` holds `StandingGoal` and
+`GoalLedger`. A goal names one subject, one of two actions, where it came from
+and when it stops being worth pursuing. The identity is
+`action:target:created_tick`, so adding the same goal on the same tick is one
+intention and a replay cannot resurrect a finished one. A fourth open goal is
+refused rather than queued; closed history is bounded at 64 and open goals are
+never pruned.
+
+**Only look and move.** The ledger rejects any other action outright, including
+when reading a stored file. An intention can therefore never bypass
+reinforcement's reliability gate or the scaffold's causal demotion: those gates
+protect contact, and goals are not allowed to contact. This is a structural
+limit, not a convention.
+
+**Due means actionable.** A goal is offered to the executive only when energy is
+at least 0.25 (below that it waits; rule 1 still rests her below 0.2), its
+subject is visible, and — for a move goal — it is farther than 0.6 away. A
+`look` goal completes when it is actually looked at; a `move` goal completes on
+arrival, however she got there. A goal still open past its deadline is
+abandoned on the tick clock, and the record says so; nothing is silently
+dropped. Pursuit counts as progress for telemetry, but the window is fixed:
+a cheap intention that expired is re-added, not extended forever.
+
+**Where it sits.** Rule 4d in `executive.decide`, after exhaustion, conflict and
+threat (1–3) and after voice, rehearsal and warning (4–4c), before novelty and
+every exploration rule (5 onward). The loop advances the ledger after the body
+has acted, passing `pursued` only when the intent reached `EXECUTED`, so a
+rejected action is not progress. It is saved to `intentions.json` every tick
+and reopened by `build()` with deadlines and progress intact. Per-tick telemetry
+is `TickReport.mobius["goals"]`; state is `state()["goals"]`.
+
+**The stock loop starts empty.** A host seeds up to three intentions; inventing
+her purposes for her is the decision this pass was meant to make explicit, not
+to smuggle in. A test runs 15 ticks on two default worlds and asserts the
+action/utterance stream is unchanged with no goals.
+
+**What proves it.** `tests/test_goals.py` — 17 tests. The loop-level difference
+uses two identical homes and a room with one visible object out of reach: after
+the novelty look is spent, the goal branch looks at the coin because of the
+goal, while the control moves toward it — same tick, same world, the ledger the
+only difference. Restart: a move goal is still open with the same deadline,
+the next tick still cites it, and it closes on arrival. Abandonment: an
+unreachable look goal is refused at the deadline and never pursued. The dump:
+
+```
+python -m vera_bishop.tools.goal_probe
+ tick 1 look coin goal=look:coin:0 ... completed look:coin:0
+ tick 2 move coin goal=move:coin:0
+ tick 3 move coin goal=move:coin:0 ... completed move:coin:0
+ tick 4 touch coin — her own choice again
+ tick 6 abandoned look:ghost:3
+ after restart {'open': 0, 'done': 2, 'abandoned': 1}
+```
+
+One test stub changed: `AlwaysSpeak` in `tests/test_memory_lifecycle.py` now
+accepts the `goals` keyword the loop passes. It still always speaks; no
+assertion was weakened.
+
+**Limits.** Goals are subject-only: there is no room goal and no sub-goal, one
+goal is pursued per tick, and a goal needs the subject in view rather than a
+remembered coordinate. They start empty by default. Nothing here changes the
+reliability gate, the causal demotion or the exploration rules; it only gives
+the ladder something to do before curiosity speaks.
+
+**Proof.** `python -m unittest discover -s vera_bishop/tests -t .` — 426 tests,
+`OK (skipped=5)`, 17 of them new. `python -m
+vera_bishop.tools.recovery_smoke --check` reports the archive audit current.
+`GODOT_BIN` is unset, so no in-engine run was done; the change is inside the
+Python tick.
+
 ## 5.2.12 — 2026-10-26 · one tick, one observation
 
 5.2.11 recorded a replay hole in its own limits. Diagnosing it changed the

@@ -29,7 +29,7 @@ vera_bishop/
 │   ├── affect/               personality.py  (OCEAN · Plutchik · relationship · Irish voice)
 │   ├── learning/             reinforcement.py  adaptation.py
 │   ├── expression/           avatar.py  anatomy.py  face.py  rig.py  voice.py
-│   └── action/               executive.py  router.py  front.py
+│   └── action/               executive.py  goals.py  router.py  front.py
 │
 ├── limbs/                    adapters to bodies and hosts
 │   ├── godot_bridge.py       TCP server, newline JSON, loopback only
@@ -66,13 +66,14 @@ vera_bishop/
 │   ├── memory_probe.py       how often recall produces a cue, and moves her
 │   ├── memory_demo.py        bytes, fidelity, rehearsal and force-recall numbers
 │   ├── consolidation_probe.py  repetition, summary bytes, burns and the restored lesson
+│   ├── goal_probe.py         a standing goal steering, closing, expiring, and surviving a restart
 │   ├── wiring_probe.py       the three wired engines, the summary, and a restart
 │   ├── extend_rig.py         adds jaw/eye/brow/lip/finger bones; proves the bind
 │   ├── verify_godot_rig.py   scene + rig contract, checked without Godot
 │   └── godot_live_check.py   runs the real scene headless and reads the bones back
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    367 tests, 5 skipped
+└── tests/                    426 tests, 5 skipped
 ```
 
 ## One tick, in order
@@ -90,7 +91,7 @@ personality.update       OCEAN-modulated Plutchik, valence/energy, relationship
       ↓
 contradictions.observe   open a claim when the traversals disagree; close after two agreements
       ↓
-executive.decide         ONE intent: survival, no conflict, no known subject, warn, explore
+executive.decide         ONE intent: survival, no conflict, social, warning, goals, explore
       ↓
 avatar.execute           pose program → anatomy clamp → solved frame (bones + face)
       ↓
@@ -99,6 +100,8 @@ reinforcement.observe    prediction error → reliability for (action, verdict)
 adaptation.observe       harm lowers exploration; success raises it; one update per tick
       ↓
 association.observe      a contact outcome becomes subject → outcome, used for warnings
+      ↓
+goals.advance            looked → done, arrived → done, window closed → abandoned
       ↓
 codex.remember           percepts, action, conflicts — verbatim, with provenance
       ↓

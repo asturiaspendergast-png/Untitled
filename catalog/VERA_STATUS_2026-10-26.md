@@ -8,7 +8,7 @@ number here is reproducible from this tree; the command is given next to it.
 
 ## 1. What runs today
 
-`python -m unittest discover -s vera_bishop/tests -t .` → **367 tests, OK, 5 skipped**
+`python -m unittest discover -s vera_bishop/tests -t .` → **426 tests, OK, 5 skipped**
 (21 test files). Runtime code is 15,166 lines of Python outside `tests/`; the
 vendored codex is included in that count and is itself unchanged.
 
@@ -265,7 +265,7 @@ asset or device only the owner can supply).
 | 1 | **Consolidation** — the Codex log never compresses | **built as a projection** | Repeated subjects now become one `semantic` record with a support count, a tick window and evidence ids. The verbatim originals remain, by Law 4: the summary is an index, not a deletion, so the record count still grows. Grouping is by exact label, not meaning. |
 | 2 | **Lessons do not survive a restart** | **built** | `reinforcement.json` is written atomically every tick and restored by `build()`. A restored `consume@tea` = 0.35 produced 0 consumes in 12 ticks. |
 | 3 | **The sandbox has no consequences** | **built** | Hot tea burns, the kettle is hot to the touch, the knife cuts; the world names the impact and the anatomy grades it. The measured run produced one grade-1 wrist sprain. |
-| 4 | **No goals** | open | Each tick decides from scratch with a dwell-breaker for repetition. She reacts well and pursues nothing. |
+| 4 | **No goals** | **built** | `branches/action/goals.py` keeps up to three standing intentions, each with a source, preconditions, a statement and a deadline. Rule 4d consults them after survival and social obligations and before exploration; only `look` and `move` are allowed, so a goal cannot bypass the reliability gate or a causal demotion. Goals persist in `intentions.json`, complete on looking/arriving, and are abandoned on the tick clock. The stock loop starts empty; a host seeds intentions. |
 | 5 | **The archive is not merged** (~210 scripts) | **partly — four engines, plus the cognition scaffold** | Consolidation (103), adaptation (105), association (106) and contradiction (108) are rewritten into the live loop with tests. 068 and 070–079 are implemented and run once per tick as a `ScaffoldCognition` frame; 069 was already real and is unchanged. One scaffold output now steers: a harmful contact demotes that exact action on that subject for up to 60 decaying ticks. Checkpoints (107) and entity identity (109) remain unwired for stated reasons. |
 | 6 | **No real sensors** | blocked | Camera, microphone, accelerometer, chemical sensors. An organ implements `SensePort`; that boundary is already right. |
 | 7 | **No LLM / no conversation** | deliberate seam | Language is template-built from percepts, so it cannot hallucinate. `direct` and `code` routes refuse instead of inventing. |
@@ -296,12 +296,20 @@ restricted form: the harmful-contact demotion, tested end to end in
 `tests/test_causal_suppression.py`. Checkpoints and identity are left on the
 shelf rather than wired to a counter.
 
-## 5. The next three passes, in order
+## 5. The passes, in order
 
-**Pass 1 — Goals.** One to three standing intentions with preconditions, a
-source, and an abandonment rule. The executive consults them after survival and
-before exploration. This is the difference between a loop that reacts and an
-agent that is doing something.
+**Pass 1 — Goals — built (5.2.13).** One to three standing intentions with
+preconditions, a source and an abandonment rule, consulted by the executive
+after survival and social obligations and before exploration. The ledger is in
+`branches/action/goals.py`; only `look` and `move` are permitted, so a goal
+cannot reach past a learned safety gate. It persists in `intentions.json`,
+reports through `TickReport.mobius["goals"]` and `state()["goals"]`, and is
+demonstrated by `python -m vera_bishop.tools.goal_probe`: a look goal fires at
+tick 1, a move goal fires at ticks 2–3 and completes on arrival, tick 4 is her
+own choice again, an unreachable goal is abandoned at tick 6, and all three
+records reopen after a restart with their deadlines. The stock loop starts
+empty: the host decides what she is doing, which is the part that should not be
+invented here. Seventeen tests in `tests/test_goals.py`.
 
 **Pass 2 — The rest of the recovered core.** Only checkpoints (107) and
 entity identity (109) remain unwired, and both are waiting on a decision rather
@@ -339,7 +347,7 @@ direction that keeps the bridge and the pose names on her side.
 ## 6. How to check any of this
 
 ```bash
-python -m unittest discover -s vera_bishop/tests -t .     # 367 tests, OK, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .     # 426 tests, OK, 5 skipped
 python -m unittest vera_bishop.tests.test_memory_lifecycle -v   # 31 memory tests
 python -m unittest vera_bishop.tests.test_consolidation -v      # 12 consolidation tests
 python -m unittest vera_bishop.tests.test_wiring -v             # 24 wiring tests
