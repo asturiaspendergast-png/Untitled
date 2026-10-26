@@ -4,7 +4,7 @@ One runnable system instead of ninety-one folders. Vera perceives through five
 senses, keeps a memory she cannot silently rewrite, decides one thing per tick,
 moves an avatar to do it, and answers you at a StitchRIP prompt.
 
-Working copy **5.2.7** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
+Working copy **5.2.8** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
 frozen release of 2026-10-24 and stays byte-identical for diffing.
 
 ```
@@ -13,7 +13,7 @@ python -m vera_bishop.leaves.terminal_demo --ticks 20  # watch her think
 python -m vera_bishop.leaves.stitchrip                 # talk to her in StitchRIP
 python -m vera_bishop.limbs.godot_server --ticks 300   # drive the Godot avatar
 python -m vera_bishop.tools.godot_live_check           # prove the avatar moved
-python -m unittest discover -s vera_bishop/tests -t .  # 343 tests, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .  # 367 tests, 5 skipped
 
 The Godot project is `limbs/godot_project/` — open it in Godot 4.3+ and press
 Play. Start `godot_server` first: the bridge connects once, in `_ready`.
@@ -286,8 +286,8 @@ by `tools/recovery_smoke.py`.
 
 ```bash
 python -m vera_bishop.tools.consolidation_probe --ticks 60
-# summaries 11 · sources cited 147 · summary bytes 739 · source/summary 7.32
-# sample 'repeatedly saw: lamp — 8 times between tick 46 and tick 53'
+# summaries 18 · sources cited 151 · summary bytes 1137 · source/summary 5.63
+# sample 'repeatedly saw: lamp — 10 times between tick 46 and tick 57'
 ```
 
 The room now answers back. Tea is hot enough to burn, the kettle is hot to the
@@ -304,9 +304,52 @@ route produces a real sprained wrist.
 
 ```bash
 python -m vera_bishop.tools.consolidation_probe --ticks 60
-# hurt: consume tea 8 J (burn) · touch knife 60 J -> sprain wrist_r, heals tick 36
+# hurt: consume tea 8 J (burn) · touch kettle 18 J · touch knife 60 J -> sprain wrist_r, heals tick 39
 # lesson consume@tea 0.35 · after restart 0.35, 0 consumes in 12 ticks
 ```
+
+## Three more recovered behaviours, and a summary that steers
+
+Three of the five engines that were recovered but unwired are now part of the
+tick. None is imported: each keeps `time.time()` out of the loop, so the same
+seed and tick sequence still replay to the same output.
+
+* **Adaptation (105)** learns one parameter, `exploration`. Harm lowers it by
+  0.12 (another 0.06 at 30 J or more); success raises it by 0.002, a successful
+  contact by 0.02. Values stay in [0.05, 0.95], the duplicate tick does nothing,
+  and `adaptation.json` is replaced atomically.
+* **Association (106)** counts subject → outcome links. `tea → burn` is why she
+  warns before approaching; the executive says the warning, reinforcement
+  separately learns to avoid, and both can be true at once. Links are bounded,
+  duplicate ticks are ignored, and `association.json` is restored by `build()`.
+* **Contradictions (108)** holds a claim open when the forward and reverse
+  traversals disagree. Two verified traversals close it; until then she refuses
+  to act on the claim and says so. `contradictions.json` makes the refusal
+  survive a restart.
+
+Checkpoints (107) and entity identity (109) remain unwired on purpose: the loop
+already persists its state, and this world's labels are already canonical, so
+they would add books and no behaviour. They are listed as unwired rather than
+quietly counted as integrated.
+
+A consolidated summary now changes a choice: `known_subjects()` makes a familiar
+thing stop being a destination, so the same percept set can send her toward the
+stranger instead. This is tested against a real tick-12 summary, not a synthetic
+record.
+
+```bash
+python -m vera_bishop.tools.wiring_probe --ticks 40
+# adaptation 0.55 -> 0.24 (40 updates)
+# association links 5 {'tea': 'burn', 'kettle': 'burn', 'knife': 'cut'}
+# warnings 4 · summaries / known 9 / ['cat', 'knife', 'lamp'] (first used tick 13)
+# after restart: tick clock 48 · adaptation 0.24 -> 0.256 · 0 consumes in 8 ticks
+# forced Möbius disagreement: speak contradiction (open 1), then consume tea (closed 1)
+```
+
+`leaves/headless.py` and `limbs/godot_server.py` now use `build(home)`, so what
+you watch is the assembled agent rather than a bare loop. The Godot headless
+check was not run this pass: `GODOT_BIN` is unset and no Godot binary is
+installed here.
 
 ## The map and the life grid
 
@@ -402,18 +445,21 @@ cannot be checked is a wish.
   wrong offset would pass it. The converter therefore also holds the formula
   against published fixed points (0 °C = 32 °F, 100 °C = 212 °F, −40 °C = −40 °F,
   0 °C = 273.15 K). `−40 °C = −40 °F` comes out with no residue at all.
-* **The Godot side is a placeholder rig, not the RPG.** `limbs/godot_project`
-  has been run under Godot 4.3 headless (`tools/godot_live_check.py`): the body
-  moves, conditions switch, the subtitle updates and arrivals return. What it
-  does not yet contain is the ArcaneWardrobeRPG character, its meshes and its
-  seven real animations — those are asset work, and the condition names are
-  already fixed by the bridge.
-* **The older archive is only partly merged.** Consolidation is the first engine
-  rewritten from the recovered 100–109 core into the live loop; adaptation,
-  association, entity identity, checkpoints and contradictions remain unwired,
-  and the eleven `core.cognition` modules (068–079) were never recovered at all.
-  They are left absent rather than stubbed, because a stub would turn an
-  integration check green while hiding the loss.
+* **The Godot body is the wardrobe character, not a rendered proof.**
+  `limbs/godot_project` carries `vera_sorceress.glb` with the jaw, eye, brow,
+  lip and finger bones added by `tools/extend_rig.py`; the pose is solved from
+  her anatomy and 39 bone rotations cross the bridge. Godot 4.3 was run
+  headless against her loop in an earlier pass (motion, conditions, subtitle and
+  arrivals all returned), but no frame has been rendered: there is no display
+  here, so materials, lighting and cloth intersections are unverified. The
+  current pass could not repeat the live check because this environment has no
+  `GODOT_BIN`.
+* **The older archive is only partly merged.** Consolidation (103), adaptation
+  (105), association (106) and contradictions (108) have been rewritten into the
+  live loop; checkpoints (107) and entity identity (109) remain unwired, and the
+  eleven `core.cognition` modules (068–079) were never recovered at all. They
+  are left absent rather than stubbed, because a stub would turn an integration
+  check green while hiding the loss.
 * **No C++ side of the terminal bridge.** StitchRIP is Python; a C++ host would
   bind through the same one-command surface (`vera` builtin), but none exists in
   the tree yet.

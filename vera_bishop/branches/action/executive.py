@@ -9,7 +9,7 @@ curiosity, curiosity before politeness, and never act on a conflicted claim.
 from __future__ import annotations
 
 import math
-from typing import Any
+from typing import Any, Iterable
 
 from ...bark.contracts import ActionType, Intent, Percept, PerceptSet
 from ..cognition.mobius import ClaimStatus, Verdict
@@ -40,6 +40,17 @@ class Executive:
         #: The live reliability table handed down by the loop. Read only; the
         #: learning branch owns the estimates.
         self._reliability_view: dict[str, float] = {}
+        #: The learned exploration parameter. 0.55 is the unadapted default.
+        self._exploration = 0.55
+        #: Subject -> painful outcome, from the association branch.
+        self._associations: dict[str, str] = {}
+        #: Claims currently held open by the contradiction log.
+        self._conflicts: set[str] = set()
+        #: Subjects whose repetition has already been consolidated. A known
+        #: thing is not worth walking toward again just because it is visible.
+        self._known: set[str] = set()
+        self._last_warned: dict[str, int] = {}
+        self.warning_cooldown = 20
         self.decisions: list[dict[str, Any]] = []
 
     # ---------------------------------------------------------------- utils
@@ -94,6 +105,11 @@ class Executive:
         """What she has learned about this act on this thing, if anything."""
         return self._reliability_view.get(f"{action.value}@{target}", default)
 
+    @staticmethod
+    def _bare(label: str) -> str:
+        """``bitter:tea`` and ``sight:tea`` both name ``tea``."""
+        return str(label).split(":", 1)[-1]
+
     def _next_room(self) -> tuple[str, tuple[float, float]] | None:
         if not self.rooms:
             return None
@@ -115,8 +131,16 @@ class Executive:
         cues: Any = (),
         rehearsal: Any = None,
         reliability: dict[str, float] | None = None,
+        adaptation: dict[str, float] | None = None,
+        associations: dict[str, str] | None = None,
+        conflicts: Iterable[str] | None = None,
+        known: Iterable[str] | None = None,
     ) -> Intent:
         self._reliability_view = reliability or {}
+        self._exploration = float((adaptation or {}).get("exploration", 0.55))
+        self._associations = dict(associations or {})
+        self._conflicts = {str(claim) for claim in (conflicts or ())}
+        self._known = {str(subject) for subject in (known or ())}
         energy = affect.get("energy", 1.0)
         caution = affect.get("caution", 0.4)
         curiosity = affect.get("curiosity", 0.5)
@@ -127,8 +151,20 @@ class Executive:
             return self._record(Intent(ActionType.REST, reason=f"energy {energy:.2f} below floor",
                                        confidence=0.9), tick)
 
-        # 2. A conflicted claim is not actionable. Look again instead.
-        if verdict is not None and verdict.status is ClaimStatus.CONFLICTED:
+        # 2. A conflicted claim is not actionable. If the contradiction log has
+        # it open, say so rather than silently staring: a refusal is a behaviour
+        # the tick can be held to, and it is evidence that the log is doing work.
+        if verdict is not None and (verdict.status is ClaimStatus.CONFLICTED
+                                    or verdict.claim in self._conflicts):
+            if verdict.claim in self._conflicts:
+                return self._record(Intent(
+                    ActionType.SPEAK,
+                    target="contradiction",
+                    parameters={"claim": verdict.claim},
+                    reason=(f"claim {verdict.claim!r} is held open between traversals; "
+                            "refusing to act on it"),
+                    confidence=0.4,
+                ), tick)
             return self._record(Intent(
                 ActionType.LOOK,
                 target="surroundings",
@@ -185,6 +221,26 @@ class Executive:
                 confidence=0.5,
             ), tick)
 
+        # 4c. A thing with a painful history is worth naming before it is
+        # approached. Association is about the subject, not the action, so it
+        # can warn even when reinforcement has already learned to avoid it.
+        if self._associations:
+            for percept in attention:
+                name = self._bare(percept.label)
+                outcome = self._associations.get(name)
+                if not outcome:
+                    continue
+                if tick - self._last_warned.get(name, -999) <= self.warning_cooldown:
+                    continue
+                self._last_warned[name] = tick
+                return self._record(Intent(
+                    ActionType.SPEAK,
+                    target="warning",
+                    parameters={"subject": name, "outcome": outcome},
+                    reason=f"association: {name} is linked to {outcome}; warning before approach",
+                    confidence=0.5,
+                ), tick)
+
         # 5. Something new and she is curious about it.
         novel = [p for p in attention if p.novelty >= 0.6]
         if novel and curiosity > 0.35:
@@ -214,7 +270,7 @@ class Executive:
         # world gets to say no — a hot kettle, a sharp edge — and it is the only
         # action that can produce a real joint injury. One touch per subject;
         # a thing she has learned to regret is not touched again.
-        if curiosity > 0.45:
+        if curiosity > 0.45 and self._exploration >= 0.3:
             for percept in attention:
                 if percept.sense.value != "sight" or percept.spatial is None:
                     continue
@@ -252,7 +308,10 @@ class Executive:
             ), tick)
 
         # 7. Nothing pressing: either approach something visible, or explore.
-        visible = [p for p in attention if p.sense.value == "sight"]
+        # A subject already consolidated as familiar is not a destination; the
+        # summary is doing work here, not merely existing in the Codex.
+        visible = [p for p in attention
+                   if p.sense.value == "sight" and self._bare(p.label) not in self._known]
         if visible:
             target = max(visible, key=lambda p: p.salience)
             if target.spatial and self._stuck(ActionType.LOOK, target.label):
@@ -278,7 +337,7 @@ class Executive:
                         reason=f"already beside {target.label}; looking instead of walking",
                         confidence=0.5,
                     ), tick)
-                if curiosity > self.exploration_bias:
+                if curiosity * (0.4 + self._exploration) > self.exploration_bias:
                     return self._record(Intent(
                         ActionType.MOVE, target=target.label,
                         parameters={"x": target.spatial[0], "y": target.spatial[1]},

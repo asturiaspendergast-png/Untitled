@@ -347,7 +347,8 @@ class AlwaysSpeak(Executive):
 
     def decide(self, *, tick: int, percepts: PerceptSet, attention, affect,
                verdict=None, body_position=(0.0, 0.0), memory_hits: int = 0, cues=(),
-               rehearsal=None, reliability=None):
+               rehearsal=None, reliability=None, adaptation=None, associations=None,
+               conflicts=None, known=None):
         return Intent(ActionType.SPEAK, target="Tom", parameters={"text": ""},
                       reason="test: always speak", confidence=0.6)
 

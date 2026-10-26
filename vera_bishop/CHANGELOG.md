@@ -3,6 +3,103 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.8 — 2026-10-26 · three more recovered behaviours join the tick
+
+5.2.7 wired consolidation and made the room able to hurt her, but five engines
+were still "recovered but unwired", and a semantic summary sat in the Codex
+steering nothing. This pass wires the three that can change a decision without a
+wall clock — adaptation, association and contradiction — and makes one summary
+change what she does.
+
+**Adaptation (105) is a rewrite, not an import**
+
+`branches/learning/adaptation.py` keeps one bounded parameter, `exploration`,
+which the executive actually reads. Harm lowers it by 0.12, and by another 0.06
+when the impact is 30 J or more; an ordinary success raises it by 0.002 and a
+successful contact by 0.02; values stay inside [0.05, 0.95]. The recovered
+module 105 timestamps with `time.time()`, so it is not imported — a behaviour
+that moves with the wall clock cannot be replayed. The same tick is applied
+once. `adaptation.json` is replaced atomically and `build()` restores it.
+
+**Association (106) is a rewrite**
+
+`branches/cognition/association.py` counts subject → outcome links from actions
+that reached out of her body and got an answer. Duplicate ticks do nothing; at
+most 256 links are kept, and the weakest is evicted first. Painful outcomes
+(`burn`, `cut`, `bitter`) are what the executive is allowed to warn about, which
+is why she can warn while reinforcement separately learns to avoid. Links are
+saved to `association.json` and restored by `build()`.
+
+**Contradictions (108) is a rewrite**
+
+`branches/cognition/contradiction.py` holds a claim open after a forward and
+reverse traversal disagree. A repeated tick does not double-count; two verified
+traversals close it. The journal is written to `contradictions.json`. While a
+claim is open the executive refuses to act on it and says why — `I have clear
+two ways` — instead of silently looking at the room.
+
+**Checkpoints (107) and entity identity (109) stay unwired, deliberately.**
+The loop already persists its state and the checkpoint engine would only write a
+second copy with no observable effect. Entity identity resolves aliases
+("Tom", "Thomas", "the user"); this world's labels are already canonical, so
+wiring it would add a table and no behaviour. Neither is pretended to be
+integrated.
+
+**A consolidated summary now changes a choice**
+
+`known_subjects()` reads the subjects of consolidated semantic records. The
+executive will not walk toward a thing it has already made familiar, so a
+summary is a decision input, not a museum exhibit. The test builds a real loop,
+waits for the tick-12 summary, and shows the same percept set choosing the
+unfamiliar subject once `known` is supplied.
+
+**Entry points that run her live use the full assembly.** `leaves/headless.py`
+and `limbs/godot_server.py` now call `build(home)`, so the version watched on
+screen has memory, adaptation, association and contradictions, rather than a
+bare loop that happened to import.
+
+Measured, with the command that reproduces every line:
+
+```bash
+python -m vera_bishop.tools.wiring_probe --ticks 40
+```
+
+```
+normal run            40 ticks
+adaptation            0.55 -> 0.24 (40 updates)
+actions               {'consume': 1, 'look': 2, 'move': 28, 'speak': 5, 'touch': 4}
+association links     5 {'tea': 'burn', 'kettle': 'burn', 'knife': 'cut'}
+warnings              4
+  tick   3  'tea has burned me before; I will keep my distance.'
+  tick   6  'kettle has burned me before; I will keep my distance.'
+  tick  10  'knife has cut me before; I will keep my distance.'
+contradictions        open 0, closed 0 (none in this circuit)
+summaries / known     9 / ['cat', 'knife', 'lamp'] (first used at tick 13)
+lessons               {'consume@tea': 0.35, 'touch@knife': 0.3875}
+
+after restart
+tick clock            48
+adaptation            {'exploration': 0.24} -> {'exploration': 0.256}
+association           {'kettle': 'burn', 'knife': 'cut', 'tea': 'burn'} (5 -> 5 observations)
+open conflicts        0
+consume@tea           0.35 (0 attempts in 8 ticks)
+
+forced Möbius disagreement
+  tick 1  provisional speak    Tom           open 0 closed 0
+  tick 2  conflicted  speak    contradiction open 1 closed 0
+  tick 3  verified    speak    contradiction open 1 closed 0
+  tick 4  verified    consume  tea           open 0 closed 1
+```
+
+The association count staying at 5 after restart is honest: the eight resumed
+ticks contain no contact, so there is nothing new to link. The restored warning
+fires at tick 42 from the link learned before the restart, which is the
+behaviour that matters. The Godot headless check was **not run**: `GODOT_BIN` is
+unset and no Godot binary is installed in this environment.
+
+The suite went 343 → **367 tests** (24 new), and no existing test was weakened
+or deleted.
+
 ## 5.2.7 — 2026-10-26 · repetition became a claim, and the room can say no
 
 5.2.6 made every recovered module run. Running is not the same as being used:

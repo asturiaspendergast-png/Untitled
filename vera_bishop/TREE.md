@@ -24,9 +24,10 @@ vera_bishop/
 ├── branches/                 seven subsystems
 │   ├── perception/           organ.py + sight/hearing/touch/scent/taste + big_five.py
 │   ├── cognition/            attention.py  appraisal.py  mobius.py  lattice.py
+│   │                         contradiction.py  association.py
 │   ├── memory/               codex_bridge.py  working.py  recollection.py  lifecycle.py  consolidation.py
 │   ├── affect/               personality.py  (OCEAN · Plutchik · relationship · Irish voice)
-│   ├── learning/             reinforcement.py
+│   ├── learning/             reinforcement.py  adaptation.py
 │   ├── expression/           avatar.py  anatomy.py  face.py  rig.py  voice.py
 │   └── action/               executive.py  router.py  front.py
 │
@@ -65,12 +66,13 @@ vera_bishop/
 │   ├── memory_probe.py       how often recall produces a cue, and moves her
 │   ├── memory_demo.py        bytes, fidelity, rehearsal and force-recall numbers
 │   ├── consolidation_probe.py  repetition, summary bytes, burns and the restored lesson
+│   ├── wiring_probe.py       the three wired engines, the summary, and a restart
 │   ├── extend_rig.py         adds jaw/eye/brow/lip/finger bones; proves the bind
 │   ├── verify_godot_rig.py   scene + rig contract, checked without Godot
 │   └── godot_live_check.py   runs the real scene headless and reads the bones back
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    343 tests, 5 skipped
+└── tests/                    367 tests, 5 skipped
 ```
 
 ## One tick, in order
@@ -86,11 +88,17 @@ appraise                 threat, social, novelty, pleasantness — distance-weig
       ↓
 personality.update       OCEAN-modulated Plutchik, valence/energy, relationship
       ↓
-executive.decide         ONE intent, with a reason string (register colours the words)
+contradictions.observe   open a claim when the traversals disagree; close after two agreements
+      ↓
+executive.decide         ONE intent: survival, no conflict, no known subject, warn, explore
       ↓
 avatar.execute           pose program → anatomy clamp → solved frame (bones + face)
       ↓
 reinforcement.observe    prediction error → reliability for (action, verdict)
+      ↓
+adaptation.observe       harm lowers exploration; success raises it; one update per tick
+      ↓
+association.observe      a contact outcome becomes subject → outcome, used for warnings
       ↓
 codex.remember           percepts, action, conflicts — verbatim, with provenance
       ↓
@@ -130,11 +138,15 @@ package markers, because the archive had no package structure at all.
 |---|---|
 | 099 integration test | imports; 0/17 checks pass, all for the same reason |
 | 100 milestone | imports; verdict `not_ready`, correctly |
-| 101 coordinator | imports and runs: 0.8 × 0.5 confidence × 0.1 rate → 0.04 |
-| 102 experience | runs; `exp-00000001`, priority 0.5, self-test 6/6 |
-| 103 consolidation | runs; `QUALIFIED` 0.6 `REPLAY_SUPPORTED`, self-test 8/8 |
-| 104–106 reinforcement, adaptation, association | import and run |
-| 107–109 checkpoints, contradictions, identity | import and run |
+| 101 coordinator | imports and runs: 0.8 × 0.5 confidence × 0.1 rate → 0.04; reference only |
+| 102 experience | runs; `exp-00000001`, priority 0.5, self-test 6/6; informs consolidation, not imported |
+| 103 consolidation | **rewritten** as `branches/memory/consolidation.py`, tick clock, persisted |
+| 104 reinforcement | tree's own `branches/learning/reinforcement.py` persists; recovered engine is reference |
+| 105 adaptation | **rewritten** as `branches/learning/adaptation.py`, exploration only, persisted |
+| 106 association | **rewritten** as `branches/cognition/association.py`, subject → outcome, persisted |
+| 107 checkpoints | not imported: the loop already persists state; no observable effect to wire |
+| 108 contradictions | **rewritten** as `branches/cognition/contradiction.py`, open/close, persisted |
+| 109 entity identity | not imported: world labels are canonical, so alias resolution would do nothing |
 
 Module 102 is the one entry `PROVENANCE.json` marks `repaired`, and the repair is
 a rule rather than an edit: the paste appended one closing `"""` after the last

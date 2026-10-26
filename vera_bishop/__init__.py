@@ -27,12 +27,15 @@ from .branches.action.executive import Executive
 from .branches.action.front import Front
 from .branches.action.router import Router
 from .branches.affect.personality import Personality
+from .branches.cognition.association import AssociationMemory
+from .branches.cognition.contradiction import ContradictionLog
 from .branches.cognition.mobius import ClaimStatus, Gate, GateOp, MobiusCircuit, Verdict, threat_circuit
 from .branches.expression.anatomy import Anatomy, Injury, JointType
 from .branches.expression.avatar import AvatarController
 from .branches.expression.face import AU, Expression, FaceDriver
 from .branches.expression.rig import Rig
 from .branches.expression.voice import Voice
+from .branches.learning.adaptation import Adaptation
 from .branches.learning.reinforcement import Reinforcement
 from .branches.memory.codex_bridge import CodexBridge
 from .branches.memory.consolidation import Consolidator, Summary
@@ -49,7 +52,8 @@ __version__ = "1.0.0"
 __all__ = [
     "AU", "Anatomy", "Expression", "FaceDriver", "Injury", "JointType", "Rig",
     "ActionType", "ActionResult", "AvatarController", "BodyState", "ClaimStatus",
-    "CodexBridge", "Consolidator", "Summary", "EventBus", "Executive", "Gate", "GateOp", "IDENTITY", "Intent",
+    "Adaptation", "AssociationMemory", "CodexBridge", "Consolidator", "ContradictionLog", "Summary",
+    "EventBus", "Executive", "Gate", "GateOp", "IDENTITY", "Intent",
     "LifeRecord", "MemoryLifecycle", "Recall", "Reinforcement", "fidelity",
     "IntentStatus", "LifeGrid", "MapGraph", "MobiusCircuit", "Percept", "PerceptSet",
     "Personality", "SenseName", "TREE", "TickReport", "Verdict", "VeraIdentity",
@@ -69,5 +73,10 @@ def build(home: str | None = None, *, world: World | None = None, identity: Vera
     # what she has learned about what happens when she acts.
     consolidation = Consolidator.open(home, memory)
     reinforcement = Reinforcement.open(home)
+    adaptation = Adaptation.open(home)
+    contradictions = ContradictionLog.open_log(home)
+    association = AssociationMemory.open(home)
     return VeraLoop(world, memory, identity=identity, lifecycle=lifecycle,
-                    consolidation=consolidation, reinforcement=reinforcement)
+                    consolidation=consolidation, reinforcement=reinforcement,
+                    adaptation=adaptation, contradictions=contradictions,
+                    association=association)

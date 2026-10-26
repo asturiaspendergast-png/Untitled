@@ -235,13 +235,40 @@ restart does not repeat it. A subject that has already been summarised can
 qualify again later from *new* records; the old ones are never counted twice.
 
 Measured with `python -m vera_bishop.tools.consolidation_probe --ticks 60`:
-183 life records produced 11 summaries covering 147 sources in 739 bytes
-(7.32 source bytes per summary byte, mean support 13.36). That is a projection
+189 life records produced 18 summaries covering 151 sources in 1,137 bytes
+(5.63 source bytes per summary byte, mean support 8.39). That is a projection
 ratio, not disk saved: the Codex still holds every original.
 
 The design is a rewrite of recovered module 103's gate with the wall clock
 removed. It deliberately does **not** do semantic clustering, summarisation by
 meaning, or deletion; those are named as limits below.
+
+## Memory's neighbours: association and contradiction
+
+Two more recovered engines now read and write alongside memory. Neither changes
+the four-level model above; both keep state that must survive a restart.
+
+**Association (106)** is a bounded table of subject → outcome counts
+(`association.json`, 256 links maximum). It is written only when an action
+reached out of her body and the world answered, so it records what a thing did,
+not what she intended. `tea → burn` then lets the executive warn before she
+approaches, while reinforcement separately learns to avoid the act. The two
+signals are deliberately allowed to disagree: one is about the thing, the other
+about the action. A duplicate tick is ignored, so a replayed tick cannot inflate
+a count.
+
+**Contradiction (108)** is a journal of claims held open when the forward and
+reverse traversals disagree (`contradictions.json`). A repeated tick does not
+double-count; two verified traversals close it. While it is open, the executive
+refuses to act on the claim and says why instead of silently looking. This is
+not memory of the disagreement — the Codex already writes a `conflict` record —
+it is the standing decision not to act on an unresolved claim.
+
+Checkpoints (107) and entity identity (109) are not wired. The loop already
+persists its state, and this world's labels are canonical, so neither would
+change a decision. `wiring_probe.py` shows association carrying a warning across
+a restart and runs a forced contradiction through the real tick; the restart of
+an open conflict is covered by the build-restart test in `test_wiring.py`.
 
 ## What is deliberately not modelled
 
@@ -281,6 +308,7 @@ python -m unittest vera_bishop.tests.test_memory_lifecycle -v   # 31 tests
 python -m unittest vera_bishop.tests.test_consolidation -v       # 12 tests
 python -m vera_bishop.tools.memory_demo                          # the tables above
 python -m vera_bishop.tools.consolidation_probe --ticks 60       # repetition and consequences
-python -m unittest discover -s vera_bishop/tests -t .            # 343 tests, OK, 5 skipped
-python -m vera_bishop.tools.godot_live_check                     # body + memory, headless
+python -m vera_bishop.tools.wiring_probe --ticks 40              # the three wired engines + restart
+python -m unittest discover -s vera_bishop/tests -t .            # 367 tests, OK, 5 skipped
+python -m vera_bishop.tools.godot_live_check                     # needs GODOT_BIN; not run this pass
 ```

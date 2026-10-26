@@ -20,11 +20,14 @@ from ..bark.ports import MemoryPort
 from ..branches.action.executive import Executive
 from ..branches.affect.personality import Personality
 from ..branches.cognition.appraisal import appraise
+from ..branches.cognition.association import AssociationMemory
 from ..branches.cognition.attention import Attention
+from ..branches.cognition.contradiction import ContradictionLog
 from ..branches.cognition.lattice import ThoughtLattice
 from ..branches.cognition.mobius import ClaimStatus, MobiusCircuit, threat_circuit
 from ..branches.expression.avatar import AvatarController
 from ..branches.expression.voice import Voice
+from ..branches.learning.adaptation import Adaptation
 from ..branches.learning.reinforcement import Reinforcement
 from ..branches.memory.consolidation import Consolidator
 from ..branches.memory.lifecycle import MemoryLifecycle
@@ -52,6 +55,11 @@ def _place(point: tuple[float, float] | None) -> str:
     return f"at ({point[0]:.1f}, {point[1]:.1f})" if point else ""
 
 
+def _bare(label: str) -> str:
+    """``bitter:tea`` and ``sight:tea`` both name ``tea``."""
+    return str(label).split(":", 1)[-1]
+
+
 class VeraLoop:
     """One Vera, one world, one tick at a time."""
 
@@ -69,6 +77,9 @@ class VeraLoop:
         lifecycle: MemoryLifecycle | None = None,
         consolidation: Consolidator | None = None,
         reinforcement: Reinforcement | None = None,
+        adaptation: Adaptation | None = None,
+        contradictions: ContradictionLog | None = None,
+        association: AssociationMemory | None = None,
         executive: Executive | None = None,
         circuit: MobiusCircuit | None = None,
         body: BodyState | None = None,
@@ -103,6 +114,11 @@ class VeraLoop:
         # A lesson that is rebuilt every launch is not a lesson. The caller may
         # hand in a store loaded from disk; the loop persists it after each tick.
         self.reinforcement = reinforcement if reinforcement is not None else Reinforcement()
+        # The three recovered behaviours that are cheap enough to tick: what
+        # she learns to attempt, what she holds open, and what she expects.
+        self.adaptation = adaptation
+        self.contradictions = contradictions
+        self.association = association
         self.life = LifeGrid()
         # The residual-activation field: what was attended, and what is still
         # pulling. Cheap enough to tick every time, synchronous so a tick stays
@@ -176,6 +192,8 @@ class VeraLoop:
         verdict = self.circuit.verify(evidence, self._previous_evidence)
         self._previous_evidence = evidence
         self.last_verdict = verdict
+        if self.contradictions is not None:
+            self.contradictions.observe(verdict, tick)
         self.bus.publish("mobius", {"claim": verdict.claim, "status": verdict.status.value,
                                     "forward": verdict.forward, "reverse": verdict.reverse}, source="mobius")
 
@@ -246,6 +264,8 @@ class VeraLoop:
                         and (rehearsed.record_id, rehearsed.level) not in self._spoken_memories):
                     rehearsal_cue = rehearsed
 
+        known = self.known_subjects()
+        associations = self.association.warnings() if self.association is not None else {}
         intent = self.executive.decide(
             tick=tick,
             percepts=percepts,
@@ -257,6 +277,11 @@ class VeraLoop:
             cues=cues,
             rehearsal=rehearsal_cue,
             reliability=self.reinforcement.reliability,
+            adaptation=(self.adaptation.values() if self.adaptation is not None else None),
+            associations=associations,
+            conflicts=(self.contradictions.claims()
+                       if self.contradictions is not None else None),
+            known=known,
         )
         intent.accept()
         if intent.action is ActionType.SPEAK and intent.target == "memory" and rehearsed is not None:
@@ -275,6 +300,7 @@ class VeraLoop:
             )
 
         result = None
+        outcome = None
         if intent.status is IntentStatus.ACCEPTED:
             result = self.avatar.execute(intent, self.body)
             intent.status = IntentStatus.EXECUTED if result.ok else IntentStatus.FAILED
@@ -302,6 +328,21 @@ class VeraLoop:
         # "touch is risky" would make her timorous; "the kettle burns" is usable.
         if result is not None and intent.target and intent.action in (ActionType.TOUCH, ActionType.CONSUME):
             self.reinforcement.observe(intent.action.value, intent.target, predicted, actual)
+
+        # Adaptation reads the same outcome, on the tick's clock. It changes
+        # how far she will explore next, not what happened this tick.
+        if self.adaptation is not None:
+            self.adaptation.observe(
+                tick=tick,
+                harm=result.harm if result is not None else 0.0,
+                ok=bool(result is not None and result.ok),
+                novel=intent.action in (ActionType.TOUCH, ActionType.CONSUME),
+            )
+        # Association is about the subject: only an action that reached out of
+        # her body, and only when the world actually answered, makes a link.
+        if self.association is not None and outcome is not None and intent.target:
+            kind = outcome.kind or ("failed" if result is None or not result.ok else "contact")
+            self.association.observe_tick(tick, [_bare(intent.target)], kind)
 
         # ------------------------------------------------------- life writing
         # What she attends to and what she does about it become experiences with
@@ -410,7 +451,14 @@ class VeraLoop:
                                 "active": self.lattice.active(5),
                                 "bias": {"read_tick": tick - 1,
                                          "offered": offered,
-                                         "applied": dict(self.attention.last_residual_gains)}}},
+                                         "applied": dict(self.attention.last_residual_gains)}},
+                    "adaptation": (self.adaptation.snapshot()
+                                   if self.adaptation is not None else None),
+                    "contradictions": (self.contradictions.snapshot()
+                                       if self.contradictions is not None else None),
+                    "association": (self.association.snapshot()
+                                    if self.association is not None else None),
+                    "known": {"count": len(known), "subjects": sorted(known)[:8]}},
             body=self.body,
             notes=notes + [f"skipped:{k}" for k in percepts.skipped],
             elapsed_ms=(time.perf_counter() - started) * 1000.0,
@@ -425,6 +473,23 @@ class VeraLoop:
         if self.reinforcement.path is not None:
             self.reinforcement.save()
         return report
+
+    def known_subjects(self) -> set[str]:
+        """Things a consolidated summary has already made familiar.
+
+        Action labels (``warning``, ``room:window``) are memories too, but they
+        are not destinations. Only a subject that can stand in front of her is
+        allowed to make her stop treating it as new.
+        """
+        if self.consolidation is None:
+            return set()
+        skip = {"body", "someone", "memory", "warning", "contradiction"}
+        return {
+            summary.subject for summary in self.consolidation.summaries
+            if summary.subject
+            and not summary.subject.startswith("room:")
+            and summary.subject not in skip
+        }
 
     # ----------------------------------------------------------------- bulk
     def run(self, ticks: int, *, on_tick=None) -> list[TickReport]:
@@ -454,6 +519,13 @@ class VeraLoop:
             "lifecycle": self.lifecycle.stats(),
             "consolidation": (self.consolidation.stats()
                               if self.consolidation is not None else None),
+            "known_subjects": sorted(self.known_subjects()),
+            "adaptation": (self.adaptation.snapshot()
+                           if self.adaptation is not None else None),
+            "contradictions": (self.contradictions.snapshot()
+                               if self.contradictions is not None else None),
+            "association": (self.association.snapshot()
+                            if self.association is not None else None),
             "reliability": dict(self.reinforcement.reliability),
             "verdict": self.last_verdict.to_dict() if self.last_verdict else None,
         }

@@ -71,7 +71,19 @@ class Voice:
 
     def say(self, intent: Intent, percepts: PerceptSet, affect: dict[str, float],
             mood: str = "neutral", memory: object | None = None) -> str:
-        text = intent.parameters.get("text") if intent.parameters else None
+        params = intent.parameters or {}
+        if intent.target == "contradiction":
+            claim = str(params.get("claim") or "it")
+            text = (f"I have {claim} two ways. I will not act on it "
+                    "until the traversals agree.")
+        elif intent.target == "warning":
+            subject = str(params.get("subject") or "it")
+            outcome = str(params.get("outcome") or "hurt")
+            past = {"burn": "burned", "cut": "cut", "bitter": "tasted bitter to"}
+            text = (f"{subject} has {past.get(outcome, outcome)} me before; "
+                    "I will keep my distance.")
+        else:
+            text = params.get("text")
         if not text:
             text = self.describe(percepts, affect)
         clause = self._memory_clause(memory)
