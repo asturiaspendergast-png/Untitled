@@ -7,9 +7,12 @@ GL context. It starts the loopback bridge, launches the project headless,
 runs Vera for a few hundred ticks, then proves four things from observed state:
 
 * a CharacterBody3D that actually moved,
-* an animation pose condition that actually changed,
+* bones that actually changed angle — read back out of the Skeleton3D, so a
+  frame that arrived and did nothing cannot pass,
 * a subtitle label that actually received text,
 * arrival reports that actually came back to Python.
+
+It is the only check that runs the avatar rather than reading it.
 
 Exit code 0 means every assertion held. Exit code 2 means no Godot binary was
 found, and the message says exactly what to run once one is installed.
@@ -67,6 +70,15 @@ def _pos(line: str) -> tuple[float, float] | None:
     if not match:
         return None
     return float(match.group(1)), float(match.group(2))
+
+
+def _number(line: str, key: str) -> float | None:
+    match = re.search(rf"{key}=(-?[\d.]+)", line)
+    return float(match.group(1)) if match else None
+
+
+def _swing(values: list[float]) -> float:
+    return max(values) - min(values) if values else 0.0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -143,8 +155,11 @@ def main(argv: list[str] | None = None) -> int:
     positions = [p for p in (_pos(line) for line in output if line.startswith("PROBE pos=")) if p]
     subtitles = [line[len("PROBE_SUBTITLE "):].strip()
                  for line in output if line.startswith("PROBE_SUBTITLE ")]
-    conditions = [line for line in output if line.startswith("PROBE_CONDITIONS")]
     ready = [line for line in output if line.startswith("PROBE_READY")]
+    chest = [value for value in (_number(line, "chest") for line in output
+                                 if line.startswith("PROBE pos=")) if value is not None]
+    jaw = [value for value in (_number(line, "jaw") for line in output
+                               if line.startswith("PROBE pos=")) if value is not None]
     errors = [line for line in output if "SCRIPT ERROR" in line or "Parse Error" in line]
     arrivals = [reply for reply in bridge.received if reply.get("arrived")]
     ops = sorted({frame.get("op", "") for frame in bridge.sent})
@@ -162,19 +177,25 @@ def main(argv: list[str] | None = None) -> int:
     print(f"poses       {' -> '.join(poses_seen) if poses_seen else '(none)'}")
     print(f"moved       {moved:.2f} units")
     print(f"subtitle    {subtitles[-1] if subtitles else '(never set)'}")
-    print(f"conditions  {conditions[0] if conditions else '(never reported)'}")
+    print(f"bones       chest swing {_swing(chest):.1f} deg, jaw swing {_swing(jaw):.1f} deg")
 
     failures: list[str] = []
     if errors:
         failures.append(f"GDScript error: {errors[0]}")
     if not ready:
         failures.append("probe never reported ready (scene did not run)")
-    if not conditions or "false" in conditions[0]:
-        failures.append("one or more of the seven pose conditions is missing")
+    elif "bones=39" not in ready[0]:
+        failures.append(f"rig did not load all 39 bones: {ready[0]}")
+    elif "fallback=false" not in ready[0]:
+        failures.append(f"avatar fell back to the capsule: {ready[0]}")
     if len(set(poses_seen)) < 2:
         failures.append(f"pose never changed (saw {poses_seen or 'none'})")
     if moved < 0.5:
         failures.append(f"avatar did not move (moved {moved:.2f})")
+    if _swing(chest) < 0.3:
+        failures.append(f"chest bones never moved (swing {_swing(chest):.2f})")
+    if "speak" in ops and _swing(jaw) < 0.3:
+        failures.append(f"jaw never moved while she spoke (swing {_swing(jaw):.2f})")
     if not subtitles:
         failures.append("subtitle label never received text")
     if not arrivals:
@@ -190,9 +211,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     print("--- result ---")
-    print(f"PASS pose changed through {len(set(poses_seen))} poses, "
+    print(f"PASS {ready[0] if ready else ''}")
+    print(f"     pose changed through {len(set(poses_seen))} poses, "
           f"avatar moved {moved:.2f} units, subtitles {len(subtitles)}, "
-          f"arrivals {len(arrivals)}")
+          f"arrivals {len(arrivals)}, jaw moved {_swing(jaw):.1f} deg")
     return 0
 
 

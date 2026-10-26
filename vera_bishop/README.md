@@ -175,12 +175,27 @@ bones match the contract, the bind is unchanged, the jaw is isolated, every
 avatar defines. `tests/test_godot_scene.py` checks the same wiring through the
 scene file, and `tests/test_body.py` exercises all of it.
 
-**What has not been seen.** There is no Godot binary in this workspace, so the
-scene has never been rendered: the GDScript is checked statically, not run. Two
-honest limits follow from the asset. Blinking is an eye-and-lash squash, not a
-lid, because the model has no lid geometry. Fingers have one bone each, so the
-three joints of a digit fold together; `pip` and `dip` are recorded as
-intent-only in the anatomy report rather than pretended.
+It has been **run**, not just read. Godot 4.3 was installed in the workspace and
+the project driven headless against her real loop:
+
+```bash
+GODOT_BIN=/path/to/godot python -m vera_bishop.tools.godot_live_check --ticks 200
+# frames 200 sent, 141 replies, 141 arrivals · moved 1.95 units
+# poses look -> idle -> walk -> ... · subtitle from her own percepts
+# bones chest swing 1.2 deg, jaw swing 7.1 deg
+```
+
+Two asset defects were found that way and fixed in the tool, not worked around:
+the model had no normals and no UVs, so Godot's LOD and tangent generation
+errored on every one of 514 primitives. `extend_rig` now writes area-weighted
+normals and a planar UV set.
+
+**What has not been seen** is a rendered frame. There is no display or X server
+here, so material, lighting and shading are unverified; the engine ran with its
+dummy renderer. Two honest limits also follow from the asset: blinking is an
+eye-and-lash squash, not a lid, because the model has no lid geometry; and
+fingers have one bone each, so the three joints of a digit fold together —
+`pip` and `dip` are recorded as intent-only rather than pretended.
 
 Mapping note: the sandbox is 2-D (x, y), Godot is 3-D and Y-up, so her `y`
 becomes Godot's `z`, and the importer corrects the model's own Z-up.

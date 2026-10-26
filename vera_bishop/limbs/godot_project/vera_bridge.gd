@@ -31,6 +31,7 @@ var frames_received: int = 0
 var _peer := StreamPeerTCP.new()
 var _connected := false
 var _buffer := ""
+var _retry_in := 2.0
 # Deliberately untyped: the methods this calls (set_target, apply_frame, speak)
 # live on the avatar script, not on CharacterBody3D, and a statically typed
 # reference would refuse them at parse time.
@@ -48,6 +49,7 @@ func _ready() -> void:
 
 
 func connect_to_vera() -> void:
+	_peer = StreamPeerTCP.new()
 	var err := _peer.connect_to_host(host, port)
 	if err != OK:
 		push_warning("vera_bridge: could not connect to %s:%d (%s)" % [host, port, err])
@@ -55,9 +57,16 @@ func connect_to_vera() -> void:
 	_connected = true
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _connected:
 		_poll_socket()
+	else:
+		# Start order must not matter. If Godot is opened before the Python
+		# server, the first connect is refused; retry until it appears.
+		_retry_in -= delta
+		if _retry_in <= 0.0:
+			_retry_in = 2.0
+			connect_to_vera()
 
 
 func _poll_socket() -> void:

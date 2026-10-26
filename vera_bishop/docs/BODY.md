@@ -99,6 +99,12 @@ python -m vera_bishop.tools.extend_rig --source <source.glb> --check <extended.g
 # jaw isolation -0.0404 m (negative = upper lip still, lower lip moving)
 ```
 
+The model had no normals and no UVs, which Godot only reveals at import: LOD
+generation warned about non-finite normals and tangent generation failed on all
+514 primitives. The tool now writes area-weighted normals and a planar UV set,
+which brought the import to zero errors. A planar unwrap is enough here —
+nothing is textured — and it is stated in the tool rather than hidden.
+
 The check recomputes every re-bound vertex through
 `jointGlobal × inverseBind × v` and compares it with the original; a mistake in
 the parent chain or the matrix order shows up immediately as centimetres.
@@ -122,9 +128,12 @@ does nothing else. There is no animation clip in the project.
 
 ## What is missing
 
-* **No engine run.** No Godot binary here, so the scene is checked statically
-  (`tools/verify_godot_rig.py`) and never rendered. First thing to do on a
-  machine with Godot.
+* **No rendered frame.** The scene *has* been run headless under Godot 4.3 and
+  driven by her real loop (`tools/godot_live_check.py`: 200 frames, 141
+  arrivals, 1.95 units walked, jaw 7.1°). What has not happened is a frame with
+  pixels: there is no display here, so the dummy renderer ran and materials,
+  lighting and shading are unverified. First thing to do on a machine with a
+  screen — and the first time to check that the clothes do not intersect.
 * **No eyelids.** Blink is a scale on the eye bone; lashes squash with it.
 * **One bone per finger**, so MCP, PIP and DIP fold together. The anatomy report
   lists `pip_*` and `dip_*` as intent-only.

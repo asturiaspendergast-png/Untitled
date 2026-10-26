@@ -294,6 +294,107 @@ def pivot_for(bone: str, document: dict[str, Any], binary: bytearray,
     return centroid(points), "part centroid"
 
 
+def add_uvs(document: dict[str, Any], binary: bytearray) -> int:
+    """Add a planar TEXCOORD_0 so the importer can build tangents.
+
+    The model has no UVs at all. Nothing here is textured, so the coordinates
+    are not for sampling — they exist because Godot refuses to generate
+    tangents without them, and an import that logs 514 errors is an import
+    nobody reads. Planar (x, y) is enough: it has area on every face.
+    """
+    added = 0
+    for mesh in document["meshes"]:
+        for primitive in mesh["primitives"]:
+            attributes = primitive["attributes"]
+            if "TEXCOORD_0" in attributes or "POSITION" not in attributes:
+                continue
+            positions = accessor_data(document, binary, attributes["POSITION"])
+            xs = positions[0::3]
+            ys = positions[1::3]
+            span_x = (max(xs) - min(xs)) or 1.0
+            span_y = (max(ys) - min(ys)) or 1.0
+            uvs: list[float] = []
+            for vertex in range(len(positions) // 3):
+                uvs.append((xs[vertex] - min(xs)) / span_x)
+                uvs.append((ys[vertex] - min(ys)) / span_y)
+            binary += b"\x00" * (-len(binary) % 4)
+            offset = len(binary)
+            binary += struct.pack(f"<{len(uvs)}f", *uvs)
+            document.setdefault("bufferViews", []).append(
+                {"buffer": 0, "byteOffset": offset, "byteLength": len(uvs) * 4})
+            document.setdefault("accessors", []).append({
+                "bufferView": len(document["bufferViews"]) - 1,
+                "componentType": 5126,
+                "count": len(positions) // 3,
+                "type": "VEC2",
+            })
+            attributes["TEXCOORD_0"] = len(document["accessors"]) - 1
+            added += 1
+    return added
+
+
+def add_normals(document: dict[str, Any], binary: bytearray) -> int:
+    """Give every primitive a NORMAL attribute, area-weighted.
+
+    The model ships without normals. Godot will invent them, but it does so
+    while generating LODs and warns ``Ignoring face with non-finite normal`` on
+    degenerate triangles, which is the kind of asset defect that shows up later
+    as a black patch on a cheek. Writing real normals costs 47,000 cross
+    products and removes the guesswork.
+    """
+    added = 0
+    for mesh in document["meshes"]:
+        for primitive in mesh["primitives"]:
+            attributes = primitive["attributes"]
+            if "NORMAL" in attributes or "POSITION" not in attributes:
+                continue
+            positions = accessor_data(document, binary, attributes["POSITION"])
+            if "indices" in primitive:
+                indices = accessor_data(document, binary, primitive["indices"])
+            else:
+                indices = array.array("I", range(len(positions) // 3))
+            normals = [0.0] * len(positions)
+            for i in range(0, len(indices) - 2, 3):
+                a, b, c = indices[i], indices[i + 1], indices[i + 2]
+                ax, ay, az = (positions[a * 3], positions[a * 3 + 1], positions[a * 3 + 2])
+                bx, by, bz = (positions[b * 3], positions[b * 3 + 1], positions[b * 3 + 2])
+                cx, cy, cz = (positions[c * 3], positions[c * 3 + 1], positions[c * 3 + 2])
+                ux, uy, uz = bx - ax, by - ay, bz - az
+                vx, vy, vz = cx - ax, cy - ay, cz - az
+                nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+                for vertex in (a, b, c):
+                    normals[vertex * 3] += nx
+                    normals[vertex * 3 + 1] += ny
+                    normals[vertex * 3 + 2] += nz
+            for vertex in range(len(positions) // 3):
+                nx, ny, nz = (normals[vertex * 3], normals[vertex * 3 + 1],
+                              normals[vertex * 3 + 2])
+                length = math.sqrt(nx * nx + ny * ny + nz * nz)
+                if length < 1e-12:
+                    # A degenerate triangle has no normal; up is a better lie
+                    # than NaN, which is what the importer does with it.
+                    nx, ny, nz = 0.0, 0.0, 1.0
+                else:
+                    nx, ny, nz = nx / length, ny / length, nz / length
+                normals[vertex * 3] = nx
+                normals[vertex * 3 + 1] = ny
+                normals[vertex * 3 + 2] = nz
+            binary += b"\x00" * (-len(binary) % 4)
+            offset = len(binary)
+            binary += struct.pack(f"<{len(normals)}f", *normals)
+            document.setdefault("bufferViews", []).append(
+                {"buffer": 0, "byteOffset": offset, "byteLength": len(normals) * 4})
+            document.setdefault("accessors", []).append({
+                "bufferView": len(document["bufferViews"]) - 1,
+                "componentType": 5126,
+                "count": len(positions) // 3,
+                "type": "VEC3",
+            })
+            attributes["NORMAL"] = len(document["accessors"]) - 1
+            added += 1
+    return added
+
+
 # --------------------------------------------------------------------- surgery
 def extend(source: Path | str, out: Path | str) -> dict[str, Any]:
     document, binary = read_glb(source)
@@ -391,6 +492,8 @@ def extend(source: Path | str, out: Path | str) -> dict[str, Any]:
                     binary[start + vertex * 16:start + vertex * 16 + 16] = packed
                 rebound.append(part)
 
+    normals = add_normals(document, binary)
+    uvs = add_uvs(document, binary)
     document["buffers"][0]["byteLength"] = len(binary)
     size = write_glb(out, document, binary)
     return {
@@ -401,6 +504,8 @@ def extend(source: Path | str, out: Path | str) -> dict[str, Any]:
         "bones_after": len(skin["joints"]),
         "added": list(ADDED_BONES),
         "parts_rebound": len(rebound),
+        "normals_added": normals,
+        "uvs_added": uvs,
         "pivots": precision,
     }
 
@@ -555,7 +660,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=2))
     else:
         print(f"added {len(report['added'])} bones: {report['bones_before']} -> "
-              f"{report['bones_after']}, {report['parts_rebound']} parts re-bound")
+              f"{report['bones_after']}, {report['parts_rebound']} parts re-bound, "
+              f"{report['normals_added']} normals + {report['uvs_added']} UV sets added")
         for bone, reason in report["pivots"].items():
             print(f"  {bone:12s} {reason}")
         print(f"wrote {report['out']} ({report['bytes'] / 1e6:.2f} MB)")

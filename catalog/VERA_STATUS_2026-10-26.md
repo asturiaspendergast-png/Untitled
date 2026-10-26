@@ -88,10 +88,32 @@ blinks. `rig.py` is the channel table between the two skeletons.
 
 The frames changed shape: protocol **v2** carries the solved body — 39 bone
 rotations and 7 face channels — and the Godot project no longer has an
-`AnimationPlayer` or an `AnimationTree` at all. The scene, the scripts and the
-asset are checked by `tools/verify_godot_rig.py`, which is what can run here.
-**What cannot**: there is no Godot binary in this workspace, so the scene has
-never been rendered. That is stated in the README rather than papered over.
+`AnimationPlayer` or an `AnimationTree` at all.
+
+Godot 4.3 was then downloaded and the project actually run, headless, against
+her loop. Three defects came out of it that no static check could see: a parse
+error in the probe (`:=` on an untyped node), a bridge that never retried if
+Godot opened before the server, and an asset with no normals or UVs that made
+importer LOD and tangent generation fail on all 514 primitives. All three are
+fixed — the last in `extend_rig`, which now writes area-weighted normals and a
+planar UV set.
+
+```bash
+GODOT_BIN=/path/to/godot python -m vera_bishop.tools.godot_live_check --ticks 200
+```
+
+```
+frames 200 sent, 141 replies, 141 arrivals
+poses look -> idle -> look -> walk -> ... · moved 1.95 units
+subtitle  I can see the cat, I can see the lamp and I can see the window_frame.
+bones     chest swing 1.2 deg, jaw swing 7.1 deg
+PASS
+```
+
+That jaw number is the point: the probe reads the bone back out of the
+`Skeleton3D`, so the face is not just arriving in a packet. **What remains
+unseen** is a rendered frame — no display or X server here, so materials,
+lighting and cloth intersections are unverified. The README says so.
 
 The test count went 235 → 247 (recollection) → **284** (body).
 

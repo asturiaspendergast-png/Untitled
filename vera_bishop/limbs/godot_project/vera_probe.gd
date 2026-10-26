@@ -17,6 +17,7 @@ var _bridge: Variant
 var _label: Label
 var _elapsed := 0.0
 var _start := Vector3.ZERO
+var _have_start := false
 var _last_pose := ""
 var _last_subtitle := ""
 var _frames_at_last_report := 0
@@ -26,8 +27,6 @@ func _ready() -> void:
 	_avatar = get_node_or_null(avatar_path)
 	_bridge = get_node_or_null(bridge_path)
 	_label = get_tree().get_first_node_in_group("vera_subtitle") as Label
-	if _avatar != null:
-		_start = _avatar.position
 	var bones := 0
 	var fallback := true
 	if _avatar != null and _avatar.has_method("describe"):
@@ -43,6 +42,12 @@ func _process(delta: float) -> void:
 	if _elapsed < interval or _avatar == null:
 		return
 	_elapsed = 0.0
+	if not _have_start:
+		# Recorded on the first report, not in _ready: the world places her after
+		# the children are ready, so reading her position here would count the
+		# spawn offset as movement.
+		_start = _avatar.position
+		_have_start = true
 	var pose := ""
 	var travelling := false
 	var frames := 0
@@ -55,9 +60,20 @@ func _process(delta: float) -> void:
 	var subtitle := ""
 	if _label != null:
 		subtitle = _label.text
-	var moved := _avatar.position.distance_to(_start)
-	print("PROBE pos=%.2f,%.2f moved=%.2f pose=%s travelling=%s frames=%d subtitle=%s" % [
-		_avatar.position.x, _avatar.position.z, moved, pose, travelling, frames, subtitle])
+	var moved: float = _avatar.position.distance_to(_start)
+	# Read a bone back out of the skeleton: this is the proof that a frame did
+	# more than arrive, it changed her body.
+	var chest := 0.0
+	var jaw := 0.0
+	if _avatar.skeleton != null:
+		var chest_index: int = _avatar.skeleton.find_bone("Chest")
+		if chest_index >= 0:
+			chest = rad_to_deg(_avatar.skeleton.get_bone_pose_rotation(chest_index).get_euler().x)
+		var jaw_index: int = _avatar.skeleton.find_bone("Jaw")
+		if jaw_index >= 0:
+			jaw = rad_to_deg(_avatar.skeleton.get_bone_pose_rotation(jaw_index).get_euler().x)
+	print("PROBE pos=%.2f,%.2f moved=%.2f pose=%s travelling=%s frames=%d chest=%.1f jaw=%.1f subtitle=%s" % [
+		_avatar.position.x, _avatar.position.z, moved, pose, travelling, frames, chest, jaw, subtitle])
 	if pose != _last_pose:
 		print("PROBE_POSE %s -> %s" % [_last_pose, pose])
 		_last_pose = pose
