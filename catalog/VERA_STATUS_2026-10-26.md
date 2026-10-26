@@ -266,7 +266,7 @@ asset or device only the owner can supply).
 | 2 | **Lessons do not survive a restart** | **built** | `reinforcement.json` is written atomically every tick and restored by `build()`. A restored `consume@tea` = 0.35 produced 0 consumes in 12 ticks. |
 | 3 | **The sandbox has no consequences** | **built** | Hot tea burns, the kettle is hot to the touch, the knife cuts; the world names the impact and the anatomy grades it. The measured run produced one grade-1 wrist sprain. |
 | 4 | **No goals** | open | Each tick decides from scratch with a dwell-breaker for repetition. She reacts well and pursues nothing. |
-| 5 | **The archive is not merged** (~210 scripts) | **partly — four wired** | Consolidation (103), adaptation (105), association (106) and contradiction (108) are rewritten into the live loop with tests. Checkpoints (107) and entity identity (109) remain unwired for stated reasons. 068–079 exist as canonical scaffold, not implementations (see the recovered-core table). |
+| 5 | **The archive is not merged** (~210 scripts) | **partly — four engines, plus the cognition scaffold** | Consolidation (103), adaptation (105), association (106) and contradiction (108) are rewritten into the live loop with tests. 068 and 070–079 are now implemented and run once per tick as an advisory `ScaffoldCognition` frame; 069 was already real and is unchanged. Checkpoints (107) and entity identity (109) remain unwired for stated reasons. |
 | 6 | **No real sensors** | blocked | Camera, microphone, accelerometer, chemical sensors. An organ implements `SensePort`; that boundary is already right. |
 | 7 | **No LLM / no conversation** | deliberate seam | Language is template-built from percepts, so it cannot hallucinate. `direct` and `code` routes refuse instead of inventing. |
 | 8 | **Rig, then APK** | rig **done**, APK still blocked | The missing clips no longer matter: poses are solved from her anatomy instead of imported, and the rig now has 39 bones including jaw, eyes, brows, lips and fingers. What remains is the APK — never compiled, and needing export templates plus a JDK/Android SDK. A Chaquopy Android reference project arrived on 2026-10-26, but it embeds a separate Build 211 tree; its Gradle build was not run here. |
@@ -285,8 +285,8 @@ asset or device only the owner can supply).
 | 107 checkpoints | **not wired, deliberately** — the loop already persists its state; a second snapshot has no observable effect |
 | 108 contradictions | **rewritten** as `branches/cognition/contradiction.py`: open on disagreement, close after two verified traversals, persisted |
 | 109 entity identity | **not wired, deliberately** — every label in this world is canonical, so alias resolution would change no decision |
-| 099–100 | run in `recovery_smoke`; still report 11 missing `core.cognition` modules because the stubs are deliberately not inserted |
-| 068–079 | **present as canonical scaffold**, not implemented: 069 `attention` is real, 068 and 070–079 are 0–45-line stubs. They were recovered in the `v5.2.0/vera_src` archive all along and re-confirmed byte-for-byte by the 2026-10-26 Drive drop; they are not imported. |
+| 099–100 | run in `recovery_smoke`; still report the archive's 11 `core.cognition` placeholders because that tool measures `archive_extract/vera_core_v1`, not the live rewrite. The live package now has all eleven implemented. |
+| 068–079 | **implemented and wired in the live tree**: 069 `attention` was already real and is unchanged; 068 is a real package surface with `MODULE_EXPORTS`; 070–079 are completed in `branches/cognition/`. `ScaffoldCognition` runs them once per tick and publishes `TickReport.mobius["scaffold"]` and `state()["scaffold"]`. The archive copies remain the original placeholders. See `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`. |
 
 This is the honest boundary of "all lost scripts". The recovered files all
 import and compute, but importing is not the same as being part of her
@@ -306,9 +306,12 @@ entity identity (109) remain unwired, and both are waiting on a decision rather
 than an adapter: checkpoints duplicate state the loop already persists, and
 identity resolution has nothing to resolve while labels are canonical. Wiring
 them just to move a row in a table would be dishonest. The eleven
-`core.cognition` modules (068–079) are a different job: they are recovered
-scaffold rather than lost code, and rebuilding them from module 099's contracts
-is a design pass, not an integration one.
+`core.cognition` modules (068–079) are no longer on that list: 069 was already
+real, and this pass implemented 068 and 070–079 and runs them through
+`ScaffoldCognition` once per tick, with telemetry in `TickReport.mobius` and
+`state()`. The next design question there is not whether to wire them but
+whether any of their advisory output should be allowed to influence a choice;
+that is deliberately not done yet.
 
 **Pass 3 — The Android host.** The Kotlin boundary is named in the conversion
 plan and the capability probe exists, but this workspace has no JDK, Kotlin

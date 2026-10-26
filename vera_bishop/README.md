@@ -457,11 +457,14 @@ cannot be checked is a wish.
 * **The older archive is only partly merged.** Consolidation (103), adaptation
   (105), association (106) and contradictions (108) have been rewritten into the
   live loop; checkpoints (107) and entity identity (109) remain unwired. The
-  eleven `core.cognition` modules (068–079) are not lost: they exist as the
-  canonical scaffold in `v5.2.0/vera_src`, but 069 `attention` is the only
-  substantive one and 068/070–079 are 0–45-line stubs. They are deliberately not
-  inserted, because a stub would turn an integration check green while adding no
-  capability; her live attention is a native rewrite without the wall clock.
+  eleven `core.cognition` modules (068–079) are now implemented and wired:
+  069 `attention` was already real and is unchanged, 068 is a package surface
+  with an explicit number registry, and 070–079 are completed in
+  `branches/cognition/`. `ScaffoldCognition` runs them once per tick and
+  publishes `TickReport.mobius["scaffold"]` and `state()["scaffold"]`. It is
+  advisory and does not choose an action; her live attention remains the native
+  rewrite without the wall clock. The archive copies are still the original
+  placeholders. See `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`.
 * **No C++ side of the terminal bridge.** StitchRIP is Python; a C++ host would
   bind through the same one-command surface (`vera` builtin), but none exists in
   the tree yet.

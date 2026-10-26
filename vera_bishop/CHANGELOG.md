@@ -3,6 +3,59 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.9 — 2026-10-26 · the cognition scaffold runs instead of sitting in a folder
+
+Modules 068 and 070–079 were recovered as placeholders. Three of them were
+true stubs (`causal.relate()` returned strength 0.0, `prediction.predict()`
+returned `None`, `reasoning.infer()` concluded `None`); the rest stopped before
+the thing their name says. All eleven now have real implementations in
+`vera_bishop/branches/cognition/`, and one deterministic pass per tick uses
+them. 069 `attention` was already real and is unchanged.
+
+**What each module does now.** 070 is a bounded, evidence-counted causal model:
+`relate()` proposes, `observe()` adds dated support or opposition, strength is
+`(support − opposition) / (support + opposition + 1)`, confidence is bounded,
+relationships can be `CONTESTED` or `REFUTED`, and `to_dict`/`from_dict`
+round-trip. 071 is a seeded leaky local-interaction field with synchronous
+neighbours. 072 links labels by co-occurrence and spreads one hop of activation.
+073 keeps ranked hypotheses with diminishing support and explicit prune.
+074 returns hold/verify/accept/reject with written reasons, and is explicitly
+not a confidence guarantee. 075 is a bounded plan that advances, completes and
+abandons. 076 is a damped level/trend forecast with an error EMA. 077 is
+forward chaining over explicit `Rule` objects, with a fired-rule trace and
+negation handling. 078 reads either lattice vocabulary. 079 is tick-clocked
+working memory with visible eviction — no `time.time()` anywhere in the new
+modules.
+
+**One pass, advisory only.** `branches/cognition/scaffold.py` runs the set once
+per tick after the executive has chosen its action and publishes a
+`ScaffoldFrame` on `TickReport.mobius["scaffold"]` and `state()["scaffold"]`.
+A real four-tick run reports `dominant='cat'`, six working labels, 256 field
+cells, a next-tick energy forecast of 0.834 from four samples, the hypothesis
+`cat is present` at 0.586, verdict `verify`, and `be_cautious` from four fired
+rules. The pass does not select an action, rewrite a claim or bypass Möbius.
+Giving it the wheel is a separate decision and is not claimed here.
+
+**Proof.** `python -m unittest discover -s vera_bishop/tests -t .` — 393 tests,
+`OK (skipped=5)`, including 26 new tests in `tests/test_cognition_scaffold.py`
+for per-module behaviour, the 068 export registry, manifest agreement,
+determinism, and four real loop ticks. `python -m
+vera_bishop.tools.recovery_smoke --check` reports the archive audit current;
+the archive still holds its placeholders because the tool measures
+`archive_extract/vera_core_v1`, and its output now says that the live
+implementation is elsewhere. One pre-existing count was corrected while doing
+this: the tool recorded each placeholder one line longer than the file is, and
+its 069 entry described a complete 115-line attention module as a 23-line
+placeholder. The ten line counts now use `len(text.splitlines())`, the 069 entry
+says the recovery is missing the file rather than the code, and the single
+affected assertion in `tests/test_recovery_smoke.py` was corrected from 4 to 3
+without loosening it.
+
+**Still absent.** No learned semantics (concepts are labels and weights, not
+embeddings), no persistence for 071, shallow plans without preconditions, and
+079 is separate from the trunk's older `branches/memory/working.py`. The full
+inventory and limits are in `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`.
+
 ## 5.2.8 — 2026-10-26 · three more recovered behaviours join the tick
 
 5.2.7 wired consolidation and made the room able to hurt her, but five engines

@@ -121,16 +121,16 @@
         "tests.cognition.test_cognitive_integration"
       ],
       "module": 69,
-      "placeholder_lines": 23,
+      "placeholder_lines": 115,
       "symbols": [],
-      "why": "never recovered: the archive holds only a 23-line placeholder, so it is left absent rather than stubbed"
+      "why": "absent from the recovered archive_extract tree; the canonical v5.2.0 copy is a complete 115-line implementation and the live tree keeps its native rewrite unchanged, so the recovery is the gap here, not the code"
     },
     "core.cognition.causal": {
       "blocks": [
         "tests.cognition.test_cognitive_integration"
       ],
       "module": 70,
-      "placeholder_lines": 4,
+      "placeholder_lines": 3,
       "symbols": [
         "CausalModel",
         "CausalEvidence",
@@ -140,88 +140,88 @@
         "TemporalRelation",
         "EvidencePolarity"
       ],
-      "why": "never recovered: the archive holds a 4-line placeholder whose relate() returns strength 0.0, against a module 099 contract needing seven types, observe(), to_dict/from_dict and infer_temporal_relation()"
+      "why": "recovered only as a 3-line placeholder whose relate() returns strength 0.0, against a module 099 contract needing seven types, observe(), to_dict/from_dict and infer_temporal_relation()"
     },
     "core.cognition.cellular_memory": {
       "blocks": [
         "tests.cognition.test_cognitive_integration"
       ],
       "module": 71,
-      "placeholder_lines": 46,
+      "placeholder_lines": 45,
       "symbols": [],
-      "why": "never recovered: the archive holds only a 46-line placeholder, so it is left absent rather than stubbed"
+      "why": "recovered only as a 45-line placeholder; this tool measures the archive, not the live rewrite"
     },
     "core.cognition.concepts": {
       "blocks": [
         "tests.cognition.test_cognitive_integration"
       ],
       "module": 72,
-      "placeholder_lines": 18,
+      "placeholder_lines": 17,
       "symbols": [],
-      "why": "never recovered: the archive holds only a 18-line placeholder, so it is left absent rather than stubbed"
+      "why": "recovered only as a 17-line placeholder; this tool measures the archive, not the live rewrite"
     },
     "core.cognition.hypotheses": {
       "blocks": [
         "tests.cognition.test_cognitive_integration"
       ],
       "module": 73,
-      "placeholder_lines": 16,
+      "placeholder_lines": 15,
       "symbols": [],
-      "why": "never recovered: the archive holds only a 16-line placeholder, so it is left absent rather than stubbed"
+      "why": "recovered only as a 15-line placeholder; this tool measures the archive, not the live rewrite"
     },
     "core.cognition.metacognition": {
       "blocks": [
         "tests.cognition.test_cognitive_integration"
       ],
       "module": 74,
-      "placeholder_lines": 9,
+      "placeholder_lines": 8,
       "symbols": [],
-      "why": "never recovered: the archive holds only a 9-line placeholder, so it is left absent rather than stubbed"
+      "why": "recovered only as a 8-line placeholder; this tool measures the archive, not the live rewrite"
     },
     "core.cognition.planning": {
       "blocks": [
         "tests.cognition.test_cognitive_integration"
       ],
       "module": 75,
-      "placeholder_lines": 11,
+      "placeholder_lines": 10,
       "symbols": [],
-      "why": "never recovered: the archive holds only a 11-line placeholder, so it is left absent rather than stubbed"
+      "why": "recovered only as a 10-line placeholder; this tool measures the archive, not the live rewrite"
     },
     "core.cognition.prediction": {
       "blocks": [
         "tests.cognition.test_cognitive_integration"
       ],
       "module": 76,
-      "placeholder_lines": 4,
+      "placeholder_lines": 3,
       "symbols": [],
-      "why": "never recovered: the archive holds only a 4-line placeholder, so it is left absent rather than stubbed"
+      "why": "recovered only as a 3-line placeholder; this tool measures the archive, not the live rewrite"
     },
     "core.cognition.reasoning": {
       "blocks": [
         "tests.cognition.test_cognitive_integration"
       ],
       "module": 77,
-      "placeholder_lines": 5,
+      "placeholder_lines": 4,
       "symbols": [],
-      "why": "never recovered: the archive holds only a 5-line placeholder, so it is left absent rather than stubbed"
+      "why": "recovered only as a 4-line placeholder; this tool measures the archive, not the live rewrite"
     },
     "core.cognition.thought_lattice_adapter": {
       "blocks": [
         "tests.cognition.test_cognitive_integration"
       ],
       "module": 78,
-      "placeholder_lines": 11,
+      "placeholder_lines": 10,
       "symbols": [],
-      "why": "never recovered: the archive holds only a 11-line placeholder, so it is left absent rather than stubbed"
+      "why": "recovered only as a 10-line placeholder; this tool measures the archive, not the live rewrite"
     },
     "core.cognition.working_memory": {
       "blocks": [
         "tests.cognition.test_cognitive_integration"
       ],
       "module": 79,
-      "placeholder_lines": 33,
+      "placeholder_lines": 32,
       "symbols": [],
-      "why": "never recovered: the archive holds only a 33-line placeholder, so it is left absent rather than stubbed"
+      "why": "recovered only as a 32-line placeholder; this tool measures the archive, not the live rewrite"
     }
   },
   "generated_by": "vera_bishop/tools/recovery_smoke.py",

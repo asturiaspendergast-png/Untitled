@@ -25,6 +25,7 @@ from ..branches.cognition.attention import Attention
 from ..branches.cognition.contradiction import ContradictionLog
 from ..branches.cognition.lattice import ThoughtLattice
 from ..branches.cognition.mobius import ClaimStatus, MobiusCircuit, threat_circuit
+from ..branches.cognition.scaffold import ScaffoldCognition
 from ..branches.expression.avatar import AvatarController
 from ..branches.expression.voice import Voice
 from ..branches.learning.adaptation import Adaptation
@@ -124,6 +125,10 @@ class VeraLoop:
         # pulling. Cheap enough to tick every time, synchronous so a tick stays
         # replayable (see branches/cognition/lattice.py).
         self.lattice = ThoughtLattice()
+        # The recovered cognition scaffold (070–079), run once per tick as an
+        # advisory frame. It reads the same lattice and publishes telemetry; it
+        # does not choose an action, so wiring it cannot bypass the executive.
+        self.scaffold = ScaffoldCognition(lattice=self.lattice)
         self.percept_writes_per_tick = percept_writes_per_tick
 
         self.tick_count = self.lifecycle.tick
@@ -344,6 +349,24 @@ class VeraLoop:
             kind = outcome.kind or ("failed" if result is None or not result.ok else "contact")
             self.association.observe_tick(tick, [_bare(intent.target)], kind)
 
+        # The recovered cognition scaffold reads this tick's outcome and writes
+        # an advisory frame. Its plan and inference are telemetry: the executive
+        # has already chosen the action above, so nothing here can silently
+        # override it.
+        scaffold_labels = [_bare(p.label) for p in (focus or percepts.percepts)]
+        scaffold_frame = self.scaffold.observe(
+            tick,
+            scaffold_labels,
+            outcome=(outcome.kind if outcome is not None and outcome.kind
+                     else ("failed" if result is not None and not result.ok else None)),
+            energy=self.body.energy,
+            valence=self.personality.valence,
+            verdict=verdict,
+            intent=intent,
+            harm=result.harm if result is not None else 0.0,
+            threat=bool(evidence.get("obstacle_seen") or evidence.get("contact_sharp")),
+        )
+
         # ------------------------------------------------------- life writing
         # What she attends to and what she does about it become experiences with
         # an age. Two percepts per tick rather than all of them: a memory that
@@ -458,6 +481,7 @@ class VeraLoop:
                                        if self.contradictions is not None else None),
                     "association": (self.association.snapshot()
                                     if self.association is not None else None),
+                    "scaffold": scaffold_frame.to_dict(),
                     "known": {"count": len(known), "subjects": sorted(known)[:8]}},
             body=self.body,
             notes=notes + [f"skipped:{k}" for k in percepts.skipped],
@@ -526,6 +550,7 @@ class VeraLoop:
                                if self.contradictions is not None else None),
             "association": (self.association.snapshot()
                             if self.association is not None else None),
+            "scaffold": self.scaffold.status(),
             "reliability": dict(self.reinforcement.reliability),
             "verdict": self.last_verdict.to_dict() if self.last_verdict else None,
         }
