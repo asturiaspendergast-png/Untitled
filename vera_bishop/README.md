@@ -20,6 +20,10 @@ Play. Start `godot_server` first: the bridge connects once, in `_ready`.
 ```
 
 At the StitchRIP prompt: `vera status`, `vera tick 3`, `vera look`, `vera mood`,
+`qaz status`, `qaz next`, `qaz say TEXT`, `qaz done LESSON` — QAZ teaches from
+the ingested `qaz-academy` corpus in the same shell, with the same registry and
+a different memory scope. `python -m vera_bishop.tools.qaz_probe` exercises the
+builtin, the citation and the refusals and prints what it measured.
 `vera recall kettle`, `vera why`, `vera note <text>`, `vera help`. Her codex is
 the storage behind it, so `vera note` writes a real record and `vera recall`
 reads it back. StitchReaperOS must be importable for the shell; the rest of the

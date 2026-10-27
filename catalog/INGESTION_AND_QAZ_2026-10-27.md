@@ -154,10 +154,49 @@ wrote no persona code before that answer. The implementation is now in
 | id | item | state after the decision |
 |---|---|---|
 | P01 | Persona module (voice, register, boundaries) | built |
-| P02 | Terminal interactivity at the StitchRIP prompt | session core built; terminal binding pending |
+| P02 | Terminal interactivity at the StitchRIP prompt | built — `qaz` builtin in `vera_bishop/limbs/qaz.py`, attached by `leaves/stitchrip.py` |
 | P03 | Programming-tutor behaviour, "no script-kiddie tolerance" rules | built |
-| P04 | QAZ ↔ Vera boundary: two personas, shared terminal, separate scopes | contract built; Vera adapter pending |
-| P05 | Personal programming course track | lesson/curriculum seam only; track generator pending |
+| P04 | QAZ ↔ Vera boundary: two personas, shared terminal, separate scopes | built — `ScopedSearch` allow-list (Vera side) + `ScopedMemory`/`VeraMemory` (persona side), proved by tests |
+| P05 | Personal programming course track | built — `qaz_persona/academy.py`: the graph is reassembled from the ingested `academy.json` parts (`Academy.from_records`, fail-closed on a missing part or a gap), with the file on disk as fallback; 93 programming lessons of 360; completion records shorten it |
+
+### 4a. The binding, measured (5.2.20)
+
+Command (the already-measured corpus home from §2):
+
+```bash
+python -m vera_bishop.tools.qaz_probe --home /tmp/qaz_codex_full
+```
+
+Observed output, verbatim from the run:
+
+- opening: QAZ's introduction plus the question, `scope qaz-persona`;
+- one tutor turn: `move diagnose`, `cite qaz_academy/lessons/programming/PROG-L0-04-03.md`;
+- `qaz next`: `PROG-L0-01-01 Everyday Algorithms`, resolved to
+  `file:qaz_academy/lessons/programming/PROG-L0-01-01.md (8306 chars, verbatim)`
+  and to `file:qaz_academy/data/academy.json#part-0007-of-0029` with stored
+  offsets `char 760386..760401`;
+- readable records: **452** (academy.json **29** parts);
+- `qaz lab list` → exit 2, `disabled by default`; after `qaz lab enable`,
+  exit 2, `no rules of engagement`; with `qaz lab roe roe-test lab://target
+  student list read`, exit 0 and the two `lab://` fixtures;
+- `vera-bishop` read → `refused: this persona may read qaz-persona, qaz-academy`;
+- exit 0.
+
+Completion is a record, not an inference. `qaz done PROG-L0-01-01` writes
+`completed PROG-L0-01-01 — Everyday Algorithms` into `qaz-persona`, and the next
+`qaz track` begins at `PROG-L0-01-02` with `(met: PROG-L0-01-01)`. An ingested
+lesson pack never shortens the track — an early draft made that mistake and
+emptied the track on the first run; availability and mastery are now separate
+methods (`Academy.available` vs `Academy.personal_track`).
+
+Scope reporting was fixed with the binding: `CodexBridge.count()` used to return
+the whole codex file's total, so `vera status` claimed the 452 QAZ records as
+hers. It is now scoped (`records` = this bridge's scope; `records_in_codex` =
+the file). Vera reports **0** of the 452; QAZ reports the 452 she may read.
+
+Suites: main repository **531 tests, OK, 5 skipped** (22 new in
+`tests/test_qaz_binding.py`); persona repository **86 tests, OK**;
+`recovery_smoke --check` exits 0.
 | P06 | ROE-first lab harness (no host access) | built as a simulator |
 
 ## 5. Strengthening pass, and its limits

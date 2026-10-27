@@ -97,3 +97,31 @@ counted as done.
   missing `Any` import, its under-counted `max_files_limit`, and the refusal of
   `VERSION` were fixed; a wholesale rewrite without a measured defect would be
   a regression risk, not a strengthening.
+
+## 5. Update — 2026-10-27 (5.2.20) — QAZ is at the prompt
+
+- **P02, P04 and P05 are closed on the persona side.** The `qaz` builtin lives
+  in `vera_bishop/limbs/qaz.py` and is attached by `leaves/stitchrip.py`; a turn
+  runs through `QazSession`, prints its move, citation and `qaz-persona` scope.
+- **Citations resolve to ingested records.** `qaz cite PROG-L0-01-01` names the
+  stored pack (`file:qaz_academy/lessons/programming/PROG-L0-01-01.md`, 8,306
+  chars) and the `academy.json#part-0007-of-0029` chunk with charset offsets
+  `760386..760401`. A lesson not in the record set is reported as not ingested.
+- **P05 track:** 93-lesson programming graph over 360 lessons, prerequisite
+  order, fail-closed on unknown ids and cycles. `qaz done PROG-L0-01-01` writes
+  a completion record in `qaz-persona`; only that shortens the track. An
+  ingested pack is availability, not mastery.
+- **P04 proved both ways:** `ScopedSearch` refuses `vera-bishop` before any
+  query; a test writes records in both scopes and attempts the crossing read.
+  Bug found and fixed: `CodexBridge.count()` counted the whole codex file, so
+  with the QAZ corpus in the same home `vera status` claimed 452 records as
+  Vera's. Counts are scoped now: Vera reports **0** of 452.
+- **Lab stays off by default:** an ROE alone returns `lab_locked`; enablement is
+  a separate typed act; an action is refused until both exist.
+- **Measured:** `python -m vera_bishop.tools.qaz_probe --home /tmp/qaz_codex_full`
+  exits 0 with the output quoted in `catalog/INGESTION_AND_QAZ_2026-10-27.md`.
+  Main suite **531 tests, OK, 5 skipped**; persona repository **86 tests, OK**.
+- **Still open:** Android host (no toolchain here), QAZ Phase 4 adapter decision
+  (synonym layer vs embeddings), real sensors, LLM conversation seam. The
+  persona's own repo now says exactly what remains; nothing above is claimed as
+  done that is not tested.

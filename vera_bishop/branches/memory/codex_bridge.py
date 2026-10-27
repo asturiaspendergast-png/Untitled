@@ -182,13 +182,39 @@ class CodexBridge:
             return {"results": [], "review_candidates": [], "error": str(exc)}
 
     def count(self) -> int:
+        """Records in *this bridge's scope*, never the codex's whole file.
+
+        A single codex home can hold more than one persona's scope: the QAZ
+        persona reads its academy corpus (``qaz-academy``) out of the same
+        database Vera uses. Reporting the file's total here claimed the other
+        scope's records as Vera's, which is the reporting half of the same
+        separation the reads enforce. The scoped read is one SQL count.
+        """
         try:
-            return int(self.service.status().get("records", 0))
+            with self.service.db.connect() as connection:
+                row = connection.execute(
+                    "SELECT COUNT(*) FROM memories WHERE scope = ?", (self.scope,)
+                ).fetchone()
+            return int(row[0]) if row else 0
         except Exception:
             return 0
 
     def status(self) -> dict[str, Any]:
-        return self.service.status()
+        """The codex's status, with ``records`` corrected to this scope.
+
+        ``records_in_codex`` keeps the file-wide number, because a host that
+        wants to know what is on disk should be able to ask; ``records`` means
+        what every other caller of this port has always meant by it: how many
+        memories Vera has.
+        """
+        report = self.service.status()
+        try:
+            report = dict(report)
+            report["records_in_codex"] = report.get("records", 0)
+            report["records"] = self.count()
+        except Exception:  # pragma: no cover - status already returned
+            pass
+        return report
 
     def audit(self) -> dict[str, Any]:
         return self.service.audit_memory()

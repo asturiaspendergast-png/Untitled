@@ -3,6 +3,56 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.20 — 2026-10-27 · QAZ teaches from the corpus, at the real prompt
+
+The persona repository had behaviour but no way to reach a student: no terminal
+builtin, no lesson citations from the ingested corpus, no prerequisite track,
+and a scope contract that only existed inside itself. This entry is the wiring.
+
+`vera_bishop/limbs/qaz.py` registers `qaz` in StitchRIP's own registry, beside
+`vera`. A turn goes through `qaz_persona.session.QazSession` — not a copy of it —
+and the printed turn carries the move, the citation and the `qaz-persona` scope
+label. `vera_bishop/leaves/stitchrip.py` attaches her when the shell boots; an
+absent persona checkout prints a note instead of stopping Vera's shell.
+
+Citations are resolved, never assembled. `qaz cite PROG-L0-01-01` names the
+stored pack record (`file:qaz_academy/lessons/programming/PROG-L0-01-01.md`,
+8,306 chars) and the `data/academy.json#part-0007-of-0029` chunk that contains
+the lesson id, with the part's stored character offsets (760386..760401). A
+lesson that is not in the record set is reported as not ingested.
+
+P05 ships as `qaz_persona/academy.py`: `Academy` walks the real 93-lesson
+programming graph from `data/academy.json` (360 lessons across four tracks),
+`personal_track` emits the order, and an unknown prerequisite or a cycle fails
+closed with the id in the message. Completion is a written record in her own
+`qaz-persona` scope — `qaz done PROG-L0-01-01` — and only that shortens the
+track. An ingested pack is availability, not mastery; treating the two as one
+emptied the track on the first test run, which is why they are separate.
+
+P04 is now enforced from both sides. `vera_bishop.limbs.qaz.ScopedSearch`
+holds an allow-list (`qaz-persona`, `qaz-academy`) and refuses `vera-bishop`
+before any query, with or without an explicit scope argument. The persona
+repository's `ScopedMemory` applies the same rule from its side.
+
+**Bug found and fixed:** `CodexBridge.count()` returned the codex file's total,
+so with the QAZ corpus in the same home `vera status` claimed 452 records as
+Vera's own. Counts are now scope-scoped (`records` = this bridge's scope,
+`records_in_codex` = the whole file). Vera reports 0 of 452 QAZ records; QAZ
+reports the 452 she may read.
+
+The lab stays off. Attaching an ROE no longer opens it (`lab_locked`), enabling
+is a separate typed act, and an action is refused until both exist — three new
+tests hold that line. The owner decision to have a lab at all is unchanged;
+this only stops the terminal from assuming it.
+
+**Measured:** `python -m vera_bishop.tools.qaz_probe --home /tmp/qaz_codex_full`
+prints the opening, one tutor turn, the resolved two-part citation, the 452
+readable records, a refused lab action (exit 2), refusal without an ROE after
+enablement, the simulator's two fixtures once enabled, and the `vera-bishop`
+refusal; exit 0. Full suite **531 tests, OK, 5 skipped** (22 new in
+`tests/test_qaz_binding.py`); `recovery_smoke --check` exits 0; the persona
+repository is **86 tests, OK**. Nothing was written into `qaz-academy`.
+
 ## 5.2.19 — 2026-10-27 · over-cap text is streamed in parts, not lost
 
 The 256 KB per-file cap is correct for one codex record, but two generated QAZ

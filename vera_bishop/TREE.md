@@ -48,6 +48,7 @@ vera_bishop/
 │   │   └── assets/characters/  wardrobe_sorceress_source.glb + vera_sorceress.glb (39 bones)
 │   ├── terminal.py           fixed-width body read-out
 │   ├── stitchrip.py          the `vera` builtin inside the StitchRIP shell
+│   ├── qaz.py                the `qaz` builtin: QAZ persona + scope-locked codex reads
 │   ├── android.py            honest capability probe for Termux/APK
 │   └── tools/                deterministic services, each with its own check
 │       ├── arithmetic.py     exact rationals, cross-checked against 50-digit decimal
@@ -76,6 +77,7 @@ vera_bishop/
 │   ├── tick_commit_probe.py  the journal: a cut-short apply, recovery, byte-identical replay
 │   ├── point_trust_probe.py  true → false → objection → restart → reverified
 │   ├── ingest.py             a text folder into her codex, with caps and a dry run
+│   ├── qaz_probe.py          the QAZ builtin, a resolved citation, and the refusals
 │   ├── wiring_probe.py       the three wired engines, the summary, and a restart
 │   ├── extend_rig.py         adds jaw/eye/brow/lip/finger bones; proves the bind
 │   ├── verify_godot_rig.py   scene + rig contract, checked without Godot
