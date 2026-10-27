@@ -34,7 +34,10 @@ Two content commits, then this document:
 |---|---|
 | `ab0c833` | `branches/expression/self_image.py`, its 10 tests, the frame/report/state wiring, version 5.2.17 and the docs that describe it |
 | `b1ee6d8` | `catalog/INTAKE_2026-10-27_LEGACY_UNVERIFIED.md` and the four preserved documents in `catalog/legacy/` |
-| this commit | this file |
+| `faabdcc` | this file |
+
+A later documentation-only correction can move the head again; the claim is
+the command below, not the literal hash in this table.
 
 The same two hashes — `HEAD` and `origin/main` — and the same `HEAD^{tree}` /
 `origin/main^{tree}` pair are the verification. Re-run them after the push:

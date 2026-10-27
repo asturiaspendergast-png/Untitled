@@ -20,7 +20,7 @@ identical".
 
 | Entry | What it actually is | Decision |
 |---|---|---|
-| `01_core_engine/` | The 2026 predecessor core: 22 files + 2 folders (brain, memory, personality, thought lattice, subconscious loop, regions, tokenizer, file learner, self-image) | **One module integrated** (`avatar_self_image`), the rest already superseded |
+| `01_core_engine/` | The 2026 predecessor core: 23 files and a `contracts/` subfolder (brain, memory, personality, thought lattice, subconscious loop, regions, tokenizer, file learner, self-image, observation) | **One module integrated** (`avatar_self_image`), the rest already superseded |
 | `02_shell_terminal/` | A Kotlin/Chaquopy Android terminal, one small Grok workspace sample, and two third-party terminal emulators | Not Vera; Android/shell route stays a user decision |
 | `03_game_world/` | NetHeartz RPG content: character dumps, 300+ story titles, classes, encounters, minigames | A different product; archived, not merged |
 | `04_art_assets/` | `skribli_lerk_pet`: an SVG mood pet, its app zip and save file | A separate pet project; art reference only |
@@ -93,7 +93,7 @@ nothing else changed:
 
 ## 3. `01_core_engine/` — the only Vera code in the bucket
 
-22 files and 2 subfolders. This is lineage **L3** in the consolidation ledger,
+23 files and a `contracts/` subfolder (four more files). This is lineage **L3** in the consolidation ledger,
 superseded by L4 (Drive merged build) and L5 (the living tree, now canonical).
 The repo already carries frozen copies at `v5.2.0/vera_src/engine/` and native
 rewrites in the live tree:
@@ -107,6 +107,7 @@ rewrites in the live tree:
 | `brain.py` (10,408 B), `Vera_brain.py` | the loop's ordered assembly, not a single `brain` object |
 | `cognitive_regions.py` (5,622 B) | five sense branches + appraisal + attention |
 | `tokenizer.py`, `file_learner.py`, `log_setup.py` | no live equivalent; utilities of the old GUI build |
+| `contracts/observation.py` (11,234 B) + two test copies | the Observation contract, already tracked at `v5.2.0/vera_src/advanced/observation.py` |
 | `avatar_self_image.py` (4,645 B) | **`branches/expression/self_image.py` — new this pass** |
 
 `README_v3.1.md` and `run_vera.py` describe the old build's entry point. The
