@@ -102,9 +102,9 @@ kept for history, not as a second source of truth.
 ## 6. 2026-10-27 — 5.2.18 folder ingestion
 
 Feature commit **`18e0c4b`** (`Teach her a folder within two caps`) was pushed
-to `main` without force. This log entry follows it as a documentation-only
-commit, so the head moves once more by design; the evidence below is for the
-feature commit and was re-checked after the push.
+to `main` without force. Documentation-only commits follow it, so the head moves
+again by design; the evidence below is for the feature commit and was re-checked
+after the push.
 
 | check | value |
 |---|---|

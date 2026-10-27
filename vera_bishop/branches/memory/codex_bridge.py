@@ -1,6 +1,7 @@
 """Memory — the Codex bridge.
 
-Long-term memory is the vendored ``veracodex`` engine, unchanged. This file is
+Long-term memory is the vendored ``veracodex`` engine, with two local
+corrections in its file reader. This file is
 the only place that knows about it, so the rest of the tree sees one small
 port: remember, recall, cycle, count, ingest a folder.
 

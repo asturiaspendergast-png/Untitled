@@ -126,7 +126,8 @@ still wins. `vera status` prints the tilt; `vera hold kettle 10` seeds one.
 
 `branches/memory/codex_bridge.py` is a thin port onto the vendored
 `veracodex` engine (Tom's own Codex Möbius 0.1.0, 12/12 of its tests still
-passing). Every percept and action is written verbatim with provenance. Nothing
+passing), with two corrections in its file reader: the missing `Any` import and
+the per-file max-count report. Every percept and action is written verbatim with provenance. Nothing
 is summarised, promoted, or overwritten. Contradictions are stored as
 contradictions.
 
