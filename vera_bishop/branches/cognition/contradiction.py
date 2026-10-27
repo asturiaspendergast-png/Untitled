@@ -94,6 +94,8 @@ class ContradictionLog:
         self.last_tick = -1
         self.events = 0
         self.dropped = 0
+        #: The tick journal owns the commit when the loop supplies one.
+        self.autosave = True
 
     # ---------------------------------------------------------------- update
     def observe(self, verdict: Verdict, tick: int) -> Conflict | None:
@@ -128,7 +130,8 @@ class ContradictionLog:
                 conflict.forward = bool(verdict.forward)
                 conflict.reverse = bool(verdict.reverse)
                 conflict.agreements = 0
-            self.save()
+            if self.autosave:
+                self.save()
             return conflict
 
         if status is ClaimStatus.VERIFIED and claim in self.open:
@@ -141,9 +144,11 @@ class ContradictionLog:
                 self.closed.append(conflict.to_dict())
                 if len(self.closed) > 200:
                     self.closed = self.closed[-200:]
-                self.save()
+                if self.autosave:
+                    self.save()
                 return conflict
-            self.save()
+            if self.autosave:
+                self.save()
             return conflict
         return None
 

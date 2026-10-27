@@ -17,6 +17,7 @@ vera_bishop/
 │
 ├── trunk/                    the spine
 │   ├── bus.py                synchronous, replayable events
+│   ├── commit.py             the tick's write-ahead journal: stage once, apply as a set
 │   ├── kernel.py             lifecycle: ordered start, reverse stop, rollback
 │   ├── loop.py               THE TICK
 │   └── bridge.py             Bridge Trace v0: one verb, one auditable crossing
@@ -25,7 +26,8 @@ vera_bishop/
 │   ├── perception/           organ.py + sight/hearing/touch/scent/taste + big_five.py
 │   ├── cognition/            attention.py  appraisal.py  mobius.py  lattice.py
 │   │                         contradiction.py  association.py
-│   ├── memory/               codex_bridge.py  working.py  recollection.py  lifecycle.py  consolidation.py
+│   ├── memory/               codex_bridge.py  working.py  recollection.py  lifecycle.py
+│   │                         consolidation.py  points.py (where a thing was, flagged true/false)
 │   ├── affect/               personality.py  (OCEAN · Plutchik · relationship · Irish voice)
 │   ├── learning/             reinforcement.py  adaptation.py
 │   ├── expression/           avatar.py  anatomy.py  body_store.py  face.py  rig.py  voice.py
@@ -69,13 +71,15 @@ vera_bishop/
 │   ├── goal_probe.py         a standing goal steering, closing, expiring, and surviving a restart
 │   ├── goal_derivation_probe.py  a goal derived from consolidation, across restart and a lost write
 │   ├── body_probe.py         the body across a restart, and both crash windows
+│   ├── tick_commit_probe.py  the journal: a cut-short apply, recovery, byte-identical replay
+│   ├── point_trust_probe.py  true → false → objection → restart → reverified
 │   ├── wiring_probe.py       the three wired engines, the summary, and a restart
 │   ├── extend_rig.py         adds jaw/eye/brow/lip/finger bones; proves the bind
 │   ├── verify_godot_rig.py   scene + rig contract, checked without Godot
 │   └── godot_live_check.py   runs the real scene headless and reads the bones back
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    444 tests, 5 skipped
+└── tests/                    480 tests, 5 skipped
 ```
 
 ## One tick, in order
@@ -84,6 +88,8 @@ vera_bishop/
 senses.perceive          five organs, four phases each, failures isolated
       ↓
 attention.select         bounded; unselected percepts cannot cause action
+      ↓
+points.observe/check     where things are; a trusted point found empty flips and owes an objection
       ↓
 circuit.verify           forward on now, return on the last tick → verified/provisional/conflicted
       ↓
@@ -103,13 +109,15 @@ adaptation.observe       harm lowers exploration; success raises it; one update 
       ↓
 association.observe      a contact outcome becomes subject → outcome, used for warnings
       ↓
-goals.advance            looked → done, arrived → done, window closed → abandoned
+goals.advance            looked → done, arrived → done, lied-to point → abandoned, window → abandoned
       ↓
 codex.remember           percepts, action, conflicts — verbatim, with provenance
       ↓
 consolidate              every 12 ticks: repeated subjects become one semantic claim
       ↓
 life.step                the processing trace advances
+      ↓
+journal.stage/apply      ten stores commit as one set; the rename is the tick
 ```
 
 ## Where each Drive asset belongs

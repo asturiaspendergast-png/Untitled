@@ -1,15 +1,16 @@
 # VERA BISHOP — what exists, what is missing, 2026-10-26
 
-Updated after the goal-derivation pass (5.2.15); recollection, body and
-memory-lifecycle sections below are from the passes that preceded it. Every
-number here is reproducible from this tree; the command is given next to it.
+Updated after the point-trust and atomic-commit pass (5.2.16); the goal
+derivation, recollection, body and memory-lifecycle sections below are from the
+passes that preceded it. Every number here is reproducible from this tree; the
+command is given next to it.
 
 ---
 
 ## 1. What runs today
 
-`python -m unittest discover -s vera_bishop/tests -t .` → **444 tests, OK, 5 skipped**
-(23 test files). Runtime code is 19,239 lines of Python outside `tests/`
+`python -m unittest discover -s vera_bishop/tests -t .` → **480 tests, OK, 5 skipped**
+(29 test files). Runtime code is 20,516 lines of Python outside `tests/`
 (`find vera_bishop -name '*.py' -not -path '*/tests/*' | xargs wc -l`); that
 includes `tools/` and the vendored codex, which is itself unchanged.
 
@@ -17,19 +18,40 @@ includes `tools/` and the vendored codex, which is itself unchanged.
 |---|---|---|---|
 | `root/` | identity, brogue, laws, manifest | who she is, the voice register, seven invariants, a manifest that imports every layer | `test_laws.py`, `test_brogue.py` |
 | `bark/` | contracts, workspace, ports, errors | every value that crosses a branch is a typed contract; workspace refuses entries without provenance | `test_services.py` |
-| `trunk/` | loop, kernel, bus, bridge | one ordered tick: sense → attend → verify → appraise → decide → act → learn → remember → consolidate | `test_loop.py` (150-tick run) |
+| `trunk/` | loop, kernel, bus, bridge, commit | one ordered tick: sense → attend → verify → appraise → decide → act → learn → remember → consolidate; **ten stores staged into `tick.json` and committed by one rename** | `test_loop.py` (150-tick run), `test_tick_commit.py` |
 | `perception/` | 5 organs + `big_five` | sight, hearing, touch, scent, taste, four phases each, failures isolated | `test_senses.py` |
 | `cognition/` | attention, appraisal, mobius, lattice, contradiction, association | bounded attention, distance-weighted appraisal, two-pass verification, residual activation, **claims held open until two agreements**, **subject → outcome links for warnings** | `test_mobius.py`, `test_lattice.py`, `test_wiring.py` |
-| `memory/` | codex_bridge, working, recollection, lifecycle, consolidation | durable Codex store, bounded working memory, **recalled records → cues → movement**, **decay → gist → trace → residue with rehearsal and force-recall**, and **repeated subjects → one semantic record with evidence ids** | `test_recollection.py`, `test_memory_lifecycle.py`, `test_consolidation.py` |
+| `memory/` | codex_bridge, working, recollection, lifecycle, consolidation, points | durable Codex store, bounded working memory, **recalled records → cues → movement**, **decay → gist → trace → residue with rehearsal and force-recall**, **repeated subjects → one semantic record with evidence ids**, and **where a thing was, flagged true/false, trusted only while true** | `test_recollection.py`, `test_memory_lifecycle.py`, `test_consolidation.py`, `test_point_trust.py` |
 | `affect/` | personality | OCEAN traits modulating Plutchik emotions, valence/energy, relationship | `test_loop.py`, `test_brogue.py` |
 | `learning/` | reinforcement, adaptation | prediction error → reliability for `action@context`; **harm lowers a bounded exploration parameter**; both are written to disk and restored | `test_loop.py`, `test_consequences.py`, `test_wiring.py` |
 | `expression/` | avatar, anatomy, face, rig, voice | intent → pose program → anatomy clamp → solved frame (39 bones + 7 face bones); 58 joints with kinds, ranges, injury and healing | `test_body.py`, `test_avatar.py`, `test_godot_rig` |
 | `action/` | executive, router, front | one intent per tick with a reason; refuses an act it has learned to regret, an open conflict, or a warning; **a consolidated subject is not a destination**; deterministic routing in front of a model | `test_services.py`, `test_tools.py`, `test_consequences.py`, `test_wiring.py` |
 | `limbs/` | godot bridge, terminal, android, stitchrip, tools | bodies and hosts; the wardrobe rig extended to 39 bones; arithmetic/units/algebra/curriculum as checked tools | per-tool tests |
 | `sandbox/` | world, map graph, life grid | rooms, objects, heat, sharp edges and substances; **the world, not her motor commands, is the only source of injury** | `test_consequences.py` |
-| `tools/` | recovery_smoke, router_eval, memory_probe, consolidation_probe, wiring_probe, extend_rig, verify_godot_rig, godot_live_check | harnesses that measure rather than promise | run them |
+| `tools/` | recovery_smoke, router_eval, memory_probe, consolidation_probe, wiring_probe, body_probe, goal_derivation_probe, tick_commit_probe, point_trust_probe, extend_rig, verify_godot_rig, godot_live_check | harnesses that measure rather than promise | run them |
 
 ## 2. What changed today
+
+**One tick, one commit; a point is trusted only while true — 5.2.16.** The
+last crash window is closed: `trunk/commit.py` stages all ten JSON stores into
+`tick.json` and applies them from that staged text, and `build()` replays a
+journal left by a cut-short apply before opening any store. The probe cuts the
+apply between `body.json` and `memory_lifecycle.json` — body=11, memory=10,
+zero records for tick 11 — then shows recovery landing all ten on 11 with the
+three records restored and a second replay byte-identical. The Codex stays
+outside the journal (live SQLite, its own transactions).
+
+`branches/memory/points.py` adds the owner's trust rule: every observed point
+carries `known:true` or `known:false` plus `deceived`/`reverified` history, and
+trust is exactly the last flag being true. Untrusted points cannot become move
+goals or recollection cues; a true point found empty underfoot flips, abandons
+its goal on that tick, and owes one spoken objection (`speak`, target
+`deception`). Seeing the thing again re-trusts the new point without erasing
+that it lied. Flags and objections persist in `points.json`, inside the same
+commit. Thirteen tests in `tests/test_tick_commit.py`, twenty-three in
+`tests/test_point_trust.py`; two `test_body_persistence` cases were rewritten
+to the new contract (their old failure mode no longer exists) and the rest of
+the suite was not weakened.
 
 **Three recovered behaviours crossed into the tick.** 5.2.8 wires adaptation
 (105), association (106) and contradiction (108) through `build()`, with 24 new
@@ -356,8 +378,22 @@ a restart, and the tick's save order makes causal evidence a write-ahead record
 of the body commit. Its second — intentions derived from consolidated memory —
 closed in 5.2.15: a default run now forms `move:lamp:12` from ten sightings,
 pursues it on tick 13, keeps it across a restart, and re-derives it if the
-`intentions.json` write is lost. One atomic commit for the tick's stores is
-next.
+`intentions.json` write is lost. Its third — one atomic commit for the tick's
+stores — closed in 5.2.16: `trunk/commit.py` stages all ten JSON stores into
+`tick.json`, and that single rename is the commit. A cut-short apply is
+replayed by `build()` before any store is opened, so body, memory and every
+other clock land on the same tick. The Codex stays outside the journal, by
+stated boundary rather than omission.
+
+**The trust rule (5.2.16).** `branches/memory/points.py` gives every remembered
+point a flag tag, `known:true` or `known:false`, with `deceived` and
+`reverified` as history. Trust is exactly the last flag being true: a false
+point is never trusted and a point with no record is not trusted either. A
+point that was true and is found empty underfoot flips to false, abandons any
+move goal to it on that tick, and owes an objection she says once
+(`speak`, target `deception`). Seeing the thing again at a new point re-trusts
+the new point without rewriting the old history. The flag, the objection and
+the acknowledgement persist in `points.json` and are part of the same commit.
 
 Blocked on the owner: real sensors (gap 6); the APK build (gap 8, needs tooling
 only a real machine can install); and splitting `Vera stuff.zip` if it holds
@@ -374,13 +410,17 @@ direction that keeps the bridge and the pose names on her side.
 ## 6. How to check any of this
 
 ```bash
-python -m unittest discover -s vera_bishop/tests -t .     # 444 tests, OK, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .     # 480 tests, OK, 5 skipped
+python -m unittest vera_bishop.tests.test_point_trust -v        # 23 trust tests
+python -m unittest vera_bishop.tests.test_tick_commit -v        # 13 commit tests
 python -m unittest vera_bishop.tests.test_memory_lifecycle -v   # 31 memory tests
 python -m unittest vera_bishop.tests.test_consolidation -v      # 12 consolidation tests
 python -m unittest vera_bishop.tests.test_wiring -v             # 24 wiring tests
 python -m vera_bishop.tools.consolidation_probe --ticks 60      # summaries, burns, restored lesson
 python -m vera_bishop.tools.body_probe --ticks 10               # body across restart, both crash windows
 python -m vera_bishop.tools.goal_derivation_probe               # a goal from memory, restart, lost write
+python -m vera_bishop.tools.tick_commit_probe                   # a cut-short apply, recovery, byte-identical replay
+python -m vera_bishop.tools.point_trust_probe                   # true -> false -> objection -> restart -> reverified
 python -m vera_bishop.tools.wiring_probe --ticks 40             # three engines, summary, restart
 python -m vera_bishop.leaves.headless --ticks 40          # watch her live
 python -m vera_bishop.tools.memory_demo                   # bytes, fidelity, force-recall

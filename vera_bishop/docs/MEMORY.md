@@ -270,6 +270,41 @@ change a decision. `wiring_probe.py` shows association carrying a warning across
 a restart and runs a forced contradiction through the real tick; the restart of
 an open conflict is covered by the build-restart test in `test_wiring.py`.
 
+## Where a thing was: the point ledger
+
+Lifecycle records what happened and consolidation counts what recurs, but
+neither answers a spatial question: *is the thing still where I left it?*
+`branches/memory/points.py` (`points.json`) keeps one entry per subject with the
+last point she observed and the last flag she set on it.
+
+The flag is the whole model. `known:true` means the subject was there when she
+last looked; `known:false` means she stood at the point and it was not. **Trust
+is exactly `known:true`** — false is not trusted, and a subject with no record
+is not trusted either, so a stale Codex cue cannot become a destination on its
+own. `deceived` records that the point was true and later lied; `reverified`
+records that she saw the subject again, at the new point, after that. Seeing it
+again does not erase the history, and the old point is not retroactively made
+true.
+
+Two details are load-bearing. The absence test uses the world's raw
+transduction (`World.present_labels`), not the tick's `PerceptSet`: the organs
+cap and rank what reaches attention, so a sixth object beside her is missing
+from the percepts while still in the room. And absence counts only within 0.75
+of the point — out of sight from across the room is not a lie.
+
+When a trusted point fails, the flag flips, any `move` goal to that subject is
+abandoned on the same tick, and an objection is queued. The executive's rule 4d
+speaks it once (`speak`, target `deception`) after the speech cooldown has
+passed; the sentence names the subject and says it was there when she last
+looked. The objection is persisted with the flag, so a restart does not forget
+that one is owed.
+
+The ledger is bounded at 128 points (oldest contact evicted) and 8 objections.
+It is journaled with the rest of the tick's stores, so a recovered tick cannot
+land a memory record without its point. The default sandbox does not remove
+things, so a default run never falsifies a point; the probe takes the cat out to
+produce the transition, and says so.
+
 ## What is deliberately not modelled
 
 * **No generative reconstruction.** Force-recall is a deterministic template over
@@ -300,15 +335,23 @@ an open conflict is covered by the build-restart test in `test_wiring.py`.
   JSON in the Codex home, like the rest of the sandbox.
 * **No clock, no real time.** Two runs of the same ticks are identical; a run
   left idle for a day does not age.
+* **No belief revision beyond a point.** The point ledger flags one subject at
+  one coordinate. It does not reconcile two memories of the same subject at two
+  places, rank sources, or model who moved what. "Deception" is the observation
+  that a trusted point is empty, not an attribution of intent.
 
 ## Verify it
 
 ```bash
 python -m unittest vera_bishop.tests.test_memory_lifecycle -v   # 31 tests
 python -m unittest vera_bishop.tests.test_consolidation -v       # 12 tests
+python -m unittest vera_bishop.tests.test_point_trust -v         # 23 trust tests
+python -m unittest vera_bishop.tests.test_tick_commit -v         # 13 commit tests
 python -m vera_bishop.tools.memory_demo                          # the tables above
 python -m vera_bishop.tools.consolidation_probe --ticks 60       # repetition and consequences
+python -m vera_bishop.tools.point_trust_probe                    # true → false → objection → reverified
+python -m vera_bishop.tools.tick_commit_probe                    # a cut-short apply and its recovery
 python -m vera_bishop.tools.wiring_probe --ticks 40              # the three wired engines + restart
-python -m unittest discover -s vera_bishop/tests -t .            # 426 tests, OK, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .            # 480 tests, OK, 5 skipped
 python -m vera_bishop.tools.godot_live_check                     # needs GODOT_BIN; not run this pass
 ```

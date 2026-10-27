@@ -51,6 +51,8 @@ class Executive:
         #: thing is not worth walking toward again just because it is visible.
         self._known: set[str] = set()
         self._last_warned: dict[str, int] = {}
+        #: Trusted points from the ledger, or ``None`` when there is no ledger.
+        self._remembered: dict[str, tuple[float, float]] | None = None
         self.warning_cooldown = 20
         self.decisions: list[dict[str, Any]] = []
         #: Candidates the scaffold asked her to skip this tick, keyed by
@@ -89,14 +91,20 @@ class Executive:
         cues: Any,
         visible: set[str],
         position: tuple[float, float],
+        trusted: Mapping[str, tuple[float, float]] | None = None,
     ) -> MemoryCue | None:
         """The best thing she remembers but cannot see, if a return trip is new.
 
         A cue for something already underfoot is dropped and marked, because
-        walking to a place you are standing in is how a loop spins.
+        walking to a place you are standing in is how a loop spins. When
+        ``trusted`` is supplied it is the only set of points the ledger still
+        flags true, and a cue outside it is not followed at all; ``None`` keeps
+        the older caller's behaviour (a bare executive with no ledger).
         """
         ranked = sorted(cues or (), key=lambda cue: (cue.sightings, cue.last_seen), reverse=True)
         for cue in ranked:
+            if trusted is not None and cue.subject not in trusted:
+                continue
             if cue.subject in visible or cue.subject in self._returned:
                 continue
             distance = math.hypot(position[0] - cue.point[0], position[1] - cue.point[1])
@@ -162,8 +170,13 @@ class Executive:
         known: Iterable[str] | None = None,
         suppressed: Mapping[tuple[str, str], Mapping[str, Any]] | None = None,
         goals: GoalLedger | None = None,
+        remembered: Mapping[str, tuple[float, float]] | None = None,
+        objection: Any = None,
     ) -> Intent:
         self._decision_tick = int(tick)
+        # ``None`` means "no ledger": cues keep their old behaviour. An empty
+        # mapping is a ledger with nothing trusted, and then nothing is.
+        self._remembered = (dict(remembered) if remembered is not None else None)
         self._suppressed = {key: dict(value) for key, value in (suppressed or {}).items()}
         self.last_demotions = []
         self._reliability_view = reliability or {}
@@ -277,17 +290,37 @@ class Executive:
                     confidence=0.5,
                 ), tick)
 
-        # 4d. A standing intention that is due. This is the one rule that is
+        # 4d. A point she trusted was empty. The ledger has already flipped the
+        # flag; saying it out loud is the observable part of no longer trusting
+        # it. This sits above the standing intention below because evidence
+        # that a place is not what she remembered outranks routine.
+        if objection is not None and (tick - self._last_spoke) > self.speech_cooldown:
+            self._last_spoke = tick
+            return self._record(Intent(
+                ActionType.SPEAK,
+                target="deception",
+                parameters={"subject": objection.subject,
+                            "x": objection.x, "y": objection.y,
+                            "was_tick": objection.was_tick},
+                reason=(f"deception: {objection.subject} was at "
+                        f"({objection.x:.1f}, {objection.y:.1f}) since tick "
+                        f"{objection.was_tick} and is not there now"),
+                confidence=0.55,
+            ), tick)
+
+        # 4e. A standing intention that is due. This is the one rule that is
         # not a reaction: it says what she is in the middle of doing. It sits
-        # after survival (1-3) and social obligations (4-4c), and before
-        # exploration (5 onward). The ledger offers only look and move, so an
-        # intention cannot reach past reinforcement's gate or a causal
-        # demotion. A goal whose preconditions fail is simply not offered.
+        # after survival (1-3), social obligations (4-4c) and an objection
+        # (4d), and before exploration (5 onward). The ledger offers only look
+        # and move, so an intention cannot reach past reinforcement's gate or a
+        # causal demotion. A goal whose preconditions fail is simply not offered.
         if goals is not None:
             goal = goals.due(tick, energy=energy, visible=visible_points,
-                             position=body_position)
+                             position=body_position, remembered=self._remembered)
             if goal is not None:
                 point = visible_points.get(goal.target)
+                if point is None and self._remembered is not None:
+                    point = self._remembered.get(goal.target)
                 label = next((p.label for p in percepts.percepts
                               if self._bare(p.label) == goal.target), goal.target)
                 parameters: dict[str, Any] = {"goal": goal.goal_id}
@@ -359,7 +392,8 @@ class Executive:
         # doing work rather than being counted: the cue carries a point she
         # actually observed, and the reason says how many sightings support it.
         visible_labels = {p.label for p in percepts.percepts}
-        cue = self._remembered_place(cues, visible_labels, body_position)
+        cue = self._remembered_place(cues, visible_labels, body_position,
+                                     trusted=self._remembered)
         if cue is not None and curiosity > 0.3:
             return self._record(Intent(
                 ActionType.MOVE,

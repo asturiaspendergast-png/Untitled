@@ -201,6 +201,10 @@ class World:
                         "label": s.label, "sweet": s.sweet, "sour": s.sour,
                         "salty": s.salty, "bitter": s.bitter, "umami": s.umami,
                         "temperature": s.temperature,
+                        # Taste knows where the cup is. Without this a substance
+                        # could be drunk but never remembered at a point, and
+                        # the point ledger could not notice it was gone.
+                        "x": s.x, "y": s.y,
                     }
                     for s in self.substances if self._near(s.x, s.y, 1.0)
                 ]
@@ -225,6 +229,31 @@ class World:
             if thing.label == label:
                 return (thing.x, thing.y)
         return None
+
+    def present_labels(self) -> set[str]:
+        """Every label within range right now, before attention filters it.
+
+        A ``PerceptSet`` is capped and ranked by each organ, so absence from it
+        is not absence from the room: a sixth object within arm's reach can be
+        dropped for being less salient than five others. The point ledger needs
+        the transduction answer, not the attended one, or it would accuse the
+        world of lying whenever something was merely uninteresting.
+
+        Only positional senses count. Scents are ambient — the tea still smells
+        of tea after the cup is empty — so they are deliberately not evidence
+        that a point still holds.
+        """
+        labels: set[str] = set()
+        for thing in self.things:
+            if self._near(thing.x, thing.y):
+                labels.add(thing.label)
+        for noise in self.noises:
+            if self._near(noise.x, noise.y, 5.0):
+                labels.add(noise.label)
+        for substance in self.substances:
+            if self._near(substance.x, substance.y, 1.0):
+                labels.add(substance.label)
+        return labels
 
     def apply(self, intent: Intent, body: BodyState) -> Outcome | None:
         """World-side consequences of an accepted intent.

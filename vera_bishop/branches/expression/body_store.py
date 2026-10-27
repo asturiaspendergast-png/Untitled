@@ -5,32 +5,35 @@ Before this store existed, a restarted Vera woke at ``(1.0, 1.0)`` with a full
 battery and no scars, whatever had just happened to her: a burn survived as
 evidence and a lesson, but not as a limp.
 
-``body.json`` is the tick's **commit point** — the one file whose atomic rename
-means "tick N happened, and this is the body it left behind". The save order in
-``VeraLoop.tick`` is therefore a crash contract, not tidiness:
+``body.json`` is part of the tick's committed state. The save order in
+``VeraLoop.tick`` is a crash contract, not tidiness, and since 5.2.16 it is
+enforced by one journal rather than by a sequence of separate renames:
 
-1. **causal evidence** is written first. It is keyed by ``(source, timestamp,
-   polarity)`` and ``CausalModel.observe`` rejects a duplicate, so a replayed
-   tick re-observes its own burn as a no-op instead of losing it.
-2. **``body.json``** is written second. The body is the only state a replay
-   cannot recompute from the other stores.3. **lifecycle, reinforcement and goals** are written last. Each may be lost in
-a crash without contradicting the body: the memory of a tick can go missing,
-but the body and the cause are already agreed. Reinforcement is deliberately
-*after* the commit because it is a rate update, not a fact about a tick; a
-replay must not apply it twice. A lost goal write is recovered rather than
-dropped: ``GoalDerivation`` re-reads the persisted consolidation summaries on
-the next tick and proposes the intention again, and progress increments are
-guarded by the tick so a replay cannot count them twice.
+1. **stage** — every store's next content is rendered into ``tick.json`` and
+   that file is renamed into place (``trunk/commit.py``). This is the commit
+   point of the whole tick, body included.
+2. **apply** — ``causal.json``, ``body.json``, ``memory_lifecycle.json``,
+   ``reinforcement.json``, ``adaptation.json``, ``association.json``,
+   ``contradictions.json``, ``consolidation.json``, ``intentions.json`` and
+   ``points.json`` are written from the staged text.
+3. **clear** — the journal is unlinked after the last file lands.
 
-A crash between (1) and (2) leaves the evidence on disk and re-runs the tick
-from the previous body and the same clock. The replay is not guaranteed to make
-the same choice — habituation, the attention lattice and "recently seen" are
+A crash before staging leaves the previous tick whole and no journal: the tick
+did not happen. A crash during the apply leaves the journal, and
+``vera_bishop.build()`` replays it before opening any store, so the body cannot
+end up at a tick whose memory records were lost — the gap this store's earlier
+docstring recorded. Replaying a staged journal twice writes the same bytes,
+because each entry is a full snapshot rather than a delta.
+
+The replay of an *uncommitted* tick is still not guaranteed to make the same
+choice — habituation, the attention lattice and "recently seen" are
 deliberately per-run, and persisting them would make a restart repeat an old
-attention instead of looking at the room she is in now — but the surviving
-record is de-duplicated if the replay does repeat it, and cannot be lost.A crash between (2) and (3) loses that tick's memories but never its body, and
-the next launch adopts the committed tick rather than replaying it. The one
-consequence that is not merely lost is a derived goal: the summaries survive in
-``consolidation.json``, so the goal is proposed again on the following tick.
+attention instead of looking at the room she is in now — but causal evidence is
+keyed by ``(source, timestamp, polarity)`` and ``CausalModel.observe`` rejects
+the duplicate, so a repeated burn is recorded once. A derived goal remains
+recoverable even if a whole tick were lost: the summaries survive in
+``consolidation.json`` and ``GoalDerivation`` proposes the intention again on
+the following tick.
 
 Format version 1 stores the tick, the six body fields and the injury list.
 Heal times are absolute tick numbers, so a restarted sprain keeps the schedule

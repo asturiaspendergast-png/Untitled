@@ -180,8 +180,14 @@ class Consolidator:
         return round(0.6 * support_score + 0.4 * max(0.0, min(1.0, salience)), 4)
 
     # -------------------------------------------------------------- one pass
-    def run(self, lifecycle: MemoryLifecycle, tick: int | None = None) -> ConsolidationReport:
-        """Examine records that have had time to repeat; write qualifying summaries."""
+    def run(self, lifecycle: MemoryLifecycle, tick: int | None = None,
+            *, persist: bool = True) -> ConsolidationReport:
+        """Examine records that have had time to repeat; write qualifying summaries.
+
+        ``persist=False`` is for the tick journal: the loop stages this store's
+        payload with every other store and writes the set in one commit, so a
+        summary can never outlive the life records it cites.
+        """
         tick = lifecycle.tick if tick is None else int(tick)
         report = ConsolidationReport(tick=tick)
         self.runs += 1
@@ -252,7 +258,7 @@ class Consolidator:
             for record in group:
                 self._consumed.add(record.record_id)
 
-        if report.summaries:
+        if report.summaries and persist:
             self.save()
         return report
 

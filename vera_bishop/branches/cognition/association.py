@@ -84,6 +84,8 @@ class AssociationMemory:
         self.links: dict[tuple[str, str], Link] = {}
         self.last_tick = -1
         self.observations = 0
+        #: The tick journal owns the commit when the loop supplies one.
+        self.autosave = True
 
     # ---------------------------------------------------------------- update
     def observe_tick(self, tick: int, subjects: Iterable[str], outcome: str) -> list[Link]:
@@ -109,7 +111,7 @@ class AssociationMemory:
                 link.last_tick = tick
             changed.append(link)
             self._enforce_capacity()
-        if changed:
+        if changed and self.autosave:
             self.save()
         return changed
 

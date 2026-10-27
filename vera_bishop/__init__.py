@@ -43,10 +43,12 @@ from .branches.learning.reinforcement import Reinforcement
 from .branches.memory.codex_bridge import CodexBridge
 from .branches.memory.consolidation import Consolidator, Summary
 from .branches.memory.lifecycle import LifeRecord, MemoryLifecycle, Recall, fidelity
+from .branches.memory.points import KnownPoint, Objection, PointLedger
 from .root.identity import IDENTITY, VeraIdentity
 from .root.manifest import TREE, verify
 from .sandbox.world import LifeGrid, MapGraph, World, default_world
 from .trunk.bus import EventBus
+from .trunk.commit import JournalError, JournalReport, TickJournal
 from .trunk.kernel import VeraKernel
 from .trunk.loop import VeraLoop
 
@@ -65,7 +67,8 @@ __all__ = [
     "threat_circuit", "verify",
     "Front", "Router", "Workspace", "Provenance", "Route", "RouteDecision",
     "ToolOutcome", "ToolStatus", "Verification", "GoalLedger", "StandingGoal",
-    "BodyStore", "GoalDerivation",
+    "BodyStore", "GoalDerivation", "KnownPoint", "Objection", "PointLedger",
+    "JournalError", "JournalReport", "TickJournal",
 ]
 
 
@@ -73,6 +76,11 @@ def build(home: str | None = None, *, world: World | None = None,
           identity: VeraIdentity = IDENTITY, derive_goals: bool = True) -> VeraLoop:
     """Assemble a complete Vera: world, codex, five senses, one loop."""
     world = world or default_world()
+    # A crashed tick may have left its journal staged. Replay it before any
+    # store is opened, so the whole set starts at the same tick.
+    journal = TickJournal(home) if home is not None else None
+    if journal is not None:
+        journal.recover()
     memory = CodexBridge(home)
     lifecycle = MemoryLifecycle.open(home)
     # The two stores that outlive a process: what she can still recall, and
@@ -91,8 +99,12 @@ def build(home: str | None = None, *, world: World | None = None,
     # The body's commit point: where she was, what she had left, what was broken.
     # A body that resets on every launch is not a body.
     body_store = BodyStore.open(home)
+    # What she has verified where: a point is trusted only while its last flag
+    # is true, and a point found empty is an objection rather than a guess.
+    points = PointLedger.open(home)
     return VeraLoop(world, memory, identity=identity, lifecycle=lifecycle,
                     consolidation=consolidation, reinforcement=reinforcement,
                     adaptation=adaptation, contradictions=contradictions,
                     association=association, scaffold=scaffold, goals=goals,
-                    body_store=body_store, derive_goals=derive_goals)
+                    body_store=body_store, points=points, journal=journal,
+                    derive_goals=derive_goals)

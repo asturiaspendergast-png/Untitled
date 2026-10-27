@@ -4,7 +4,7 @@ One runnable system instead of ninety-one folders. Vera perceives through five
 senses, keeps a memory she cannot silently rewrite, decides one thing per tick,
 moves an avatar to do it, and answers you at a StitchRIP prompt.
 
-Working copy **5.2.8** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
+Working copy **5.2.16** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
 frozen release of 2026-10-24 and stays byte-identical for diffing.
 
 ```
@@ -13,7 +13,7 @@ python -m vera_bishop.leaves.terminal_demo --ticks 20  # watch her think
 python -m vera_bishop.leaves.stitchrip                 # talk to her in StitchRIP
 python -m vera_bishop.limbs.godot_server --ticks 300   # drive the Godot avatar
 python -m vera_bishop.tools.godot_live_check           # prove the avatar moved
-python -m unittest discover -s vera_bishop/tests -t .  # 426 tests, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .  # 480 tests, 5 skipped
 
 The Godot project is `limbs/godot_project/` — open it in Godot 4.3+ and press
 Play. Start `godot_server` first: the bridge connects once, in `_ready`.
@@ -370,8 +370,9 @@ in the executive). A goal may only **look** or **move**. The ledger refuses any
 other action, including when it reads a stored file, so an intention can never
 reach past reinforcement's gate or the scaffold's causal demotion.
 
-A goal is due only while it is actionable: its subject must be visible (and,
-for a move goal, farther than 0.6 away), and her energy must be at least 0.25.
+A goal is due only while it is actionable: her energy must be at least 0.25,
+and a move goal needs a point it may trust — the subject in view and farther
+than 0.6 away, or remembered at a point the point ledger flags `known:true`.
 Looking at the subject completes it; a move goal completes on arrival, however
 she got there. An intention that is neither is abandoned on the tick clock, and
 the record says so instead of disappearing. The ledger is written to
@@ -390,13 +391,13 @@ python -m vera_bishop.tools.goal_probe
 
 A host may seed up to three goals, and since 5.2.15 she also derives one from
 her own consolidated memory: a summary with support 5 or more, seen in the last
-60 ticks and visible now, becomes "check on <subject>" — `look` in reach,
-`move` outside it. One per tick at most, the same three open slots, a 120-tick
-cooldown per subject, and never an event or room label. Derivation runs after
-consolidation, so memory proposes on one tick and the ladder acts on the next;
-it runs every tick, which is also how a lost `intentions.json` write is healed
-from the summaries that survived. `build(..., derive_goals=False)` restores the
-purely reactive run.
+60 ticks and **visible now or remembered at a point flagged true**, becomes
+"check on <subject>" — `look` in reach, `move` outside it. One per tick at
+most, the same three open slots, a 120-tick cooldown per subject, and never an
+event or room label. Derivation runs after consolidation, so memory proposes on
+one tick and the ladder acts on the next; it runs every tick, which is also how
+a lost `intentions.json` write is healed from the summaries that survived.
+`build(..., derive_goals=False)` restores the purely reactive run.
 
 ```bash
 python -m vera_bishop.tools.goal_derivation_probe
@@ -406,6 +407,74 @@ python -m vera_bishop.tools.goal_derivation_probe
 # lost goal write     re-derived at 13, pursued at 15 and 17
 # derivation off      2 summaries, 0 derived
 ```
+
+## One tick, one commit
+
+Before 5.2.16 the tick's stores were written one file at a time. Each rename
+was atomic; the set was not. A crash between `body.json` and
+`memory_lifecycle.json` left a body at tick N and memory at N-1: the tick had
+happened, and its memories were gone.
+
+`trunk/commit.py` closes that with a write-ahead journal. Every store's next
+content is rendered into `tick.json` and renamed once; that rename is the
+commit point. The ten files are then written from the staged text and the
+journal is unlinked. A crash before staging loses the tick cleanly; a crash
+during the apply leaves the journal, and `vera_bishop.build()` replays it
+*before* opening any store, so the whole set lands on the committed tick.
+Replaying the same journal twice writes the same bytes, because an entry is a
+snapshot, not a delta.
+
+```bash
+python -m vera_bishop.tools.tick_commit_probe
+# steady   10 stores staged and applied, cleared=True
+# crash    body=11 memory=10, journal left with 10 entries
+# recover  replayed 10 stores, cleared; body=11 memory=11, tick 11 records restored
+# replay   byte-identical=True
+```
+
+The Codex is deliberately outside the journal: it is a live SQLite database
+with its own transactions. The ten JSON stores are the set this commit makes
+atomic, and the boundary is stated rather than implied.
+
+## A point is believed only while it is true
+
+Memory can say where a thing was. It cannot say whether it is still there.
+`branches/memory/points.py` records every point she observes with a **flag tag**:
+`known:true` (it was there when she last looked) or `known:false` (she went back
+and it was gone), plus `deceived` and `reverified` as history. Trust is exactly
+the last flag being true. A false point is never trusted, and a point with no
+record is not trusted either.
+
+That gate reaches the behaviour in three places. Derivation can now propose a
+`move` goal for something she cannot see, but only from a trusted point; a
+move goal to a false point is refused, not merely demoted. The goal ledger
+honours the same map in `due` and `advance`. And a recollection cue is followed
+only when the cue's subject is still trusted — a cue for a place that lied is
+dropped.
+
+When a trusted point is found empty underfoot, the flag flips to false, any
+move goal to it is abandoned on that tick, and she says so once:
+
+```
+python -m vera_bishop.tools.point_trust_probe
+# goal while true   move:cat:26 (remembered)
+# cat leaves        objection tick 27: "cat was there when I last looked, and it
+#                   is not there now. Something moved it and did not say so."
+# flag              known:false, deceived
+# goal while false  none
+# restart           flag=false persists
+# cat returns       known:true, reverified
+```
+
+The absence test uses the world's raw transduction, not the tick's
+`PerceptSet`. The organs cap and rank what reaches attention, so a sixth object
+within arm's reach can be missing from the percepts while still in the room;
+using the attended set would accuse the world of lying whenever something was
+merely uninteresting.
+
+The default sandbox does not remove things, so a default run never falsifies a
+point. The probe chooses to take the cat out; the mechanism is real, but the
+room is static and the docs say so instead of implying otherwise.
 
 ## The map and the life grid
 
@@ -526,9 +595,10 @@ cannot be checked is a wish.
   `build()`, so a restart resumes its decay instead of re-learning it by being
   burned again; a restart test proves the demotion still fires. Evidence is
   identified by channel, tick and direction, so replaying a tick after a reopen
-  is a no-op rather than a second burn. The body is now committed after that
-  evidence and before the memory stores, so the evidence of a tick cannot be
-  lost while its body survives; see `branches/expression/body_store.py`. Her
+  is a no-op rather than a second burn. The tick's JSON stores are now committed
+  as one set by `trunk/commit.py`, so a crash cannot leave the body at one tick
+  and memory at another; the Codex is outside that journal and commits its own
+  records. Her
   live attention remains the native rewrite without the wall clock. The archive
   copies are still the original placeholders. See
   `catalog/VERA_COGNITION_SCAFFOLD_INVENTORY.md`.

@@ -6,9 +6,10 @@ tests hold the two claims that matter:
 
 * a restarted body wakes where it stopped, with the same energy and the same
   injuries on the same healing schedule;
-* the save order in ``tick()`` is a crash contract. Evidence written before the
-  commit is never lost and never counted twice, the committed tick is never
-  replayed, and a crash after the commit loses memories but not the body.
+* the tick's stores are committed as one set by ``trunk/commit.py``. A crash
+  before the journal is staged leaves the previous tick whole; a crash during
+  the apply is recovered from the journal, so the committed tick is never
+  replayed and its memory records are never lost.
 
 A fresh home must also be untouched: no store on disk, defaults in memory, and
 a first tick that writes the file only at the end.
@@ -152,17 +153,25 @@ class TestBodyPersistence(unittest.TestCase):
         with self.assertRaises(ValueError):
             build(home, world=default_world())
 
-    # -- (5) crash after the commit: the tick is not replayed ----------------
-    def test_a_committed_tick_is_not_replayed_when_the_memory_save_is_lost(self):
+    # -- (5) crash during the apply: the committed tick is recovered ---------
+    def test_a_committed_tick_is_recovered_when_the_apply_is_cut_short(self):
         home, vera = self._loop()
         vera.run(5)
         settled = vera.tick_count
         before = self._body(vera)
 
-        def power_cut(*_args, **_kwargs):
-            raise IOError("power cut before the lifecycle write")
+        # The body has landed but the lifecycle file has not: the window the
+        # journal exists to close. The journal is already staged at this point,
+        # so the tick is committed even though its files are half-applied.
+        real_apply = vera.journal.apply
 
-        vera.lifecycle.save = power_cut
+        def cut_short(*, before_write=None):
+            def interrupt(name):
+                if name == "memory_lifecycle.json":
+                    raise IOError("power cut before the lifecycle write")
+            return real_apply(before_write=interrupt)
+
+        vera.journal.apply = cut_short
         with self.assertRaises(IOError):
             vera.tick()
         crashed = self._body(vera)
@@ -173,10 +182,16 @@ class TestBodyPersistence(unittest.TestCase):
         saved_clock = json.loads((Path(home) / "memory_lifecycle.json").read_text(encoding="utf-8"))
         self.assertEqual(saved_clock["tick"], settled,
                          "the fixture did not actually lose the lifecycle write")
+        self.assertTrue((Path(home) / "tick.json").is_file())
 
         again = build(home, world=default_world())
         self.assertEqual(again.tick_count, settled + 1, "the committed tick was replayed")
         self.assertEqual(self._body(again), crashed)
+        self.assertFalse((Path(home) / "tick.json").exists(),
+                         "the journal was not cleared after recovery")
+        recovered = json.loads((Path(home) / "memory_lifecycle.json").read_text(encoding="utf-8"))
+        self.assertEqual(recovered["tick"], settled + 1,
+                         "the journal did not restore the memory file it staged")
         self.assertEqual(again.tick().tick, settled + 2)
 
     # -- (6) crash before the commit: the evidence is not lost or doubled ----
@@ -187,40 +202,50 @@ class TestBodyPersistence(unittest.TestCase):
         clean_evidence = self._evidence(clean)
         self.assertEqual(len(clean_evidence), 1)
 
-        # An identical run, with the commit failing on that exact tick.
+        # An identical run, with staging failing on that exact tick. Nothing of
+        # the tick is committed, so the journal does not exist and the stores
+        # still describe the previous tick.
         home, wounded = self._loop(world=hot_room())
 
         def power_cut(*_args, **_kwargs):
-            raise IOError("power cut before the body commit")
+            raise IOError("power cut before the journal was staged")
 
         for _ in range(burn_tick - 1):
             wounded.tick()
         start_of_burn = self._body(wounded)
-        wounded.body_store.commit = power_cut
+        wounded.journal.stage = power_cut
         with self.assertRaises(IOError):
             wounded.tick()
-
-        # Evidence reached the disk before the commit, so it is not lost.
-        self.assertEqual(self._evidence(wounded), clean_evidence)
+        # The tick learned in memory, but nothing was committed: no journal, and
+        # the evidence is not on disk to outlive the process.
+        self.assertFalse((Path(home) / "tick.json").exists())
 
         # The restart resumes one tick earlier, on the body the tick began with.
         again = build(home, world=hot_room())
         self.assertEqual(again.tick_count, burn_tick - 1)
         self.assertEqual(self._body(again), start_of_burn)
-        self.assertEqual(self._evidence(again), clean_evidence,
-                         "the burn was lost even though it was written before the commit")
-        causal_before = (Path(home) / "causal.json").read_bytes()
+        self.assertEqual(self._evidence(again), [],
+                         "an uncommitted tick left evidence on disk")
 
-        # The replay may make a different choice (habituation, the lattice and
-        # "recently seen" are per-run by design), but it can neither lose the
-        # record nor count it twice.
+        # The replay is that tick's first commit. The choice may differ from the
+        # clean run (habituation, "already touched" and the lattice are per-run
+        # by design), so the burn can land a tick later. What must hold is that
+        # it is recorded exactly once, at the tick that produced it, and that
+        # the tick is committed.
         replay = again.tick()
         self.assertEqual(replay.tick, burn_tick)
-        self.assertEqual((Path(home) / "causal.json").read_bytes(), causal_before,
-                         "replaying the uncommitted tick changed the evidence")
+        for _ in range(4):
+            if self._evidence(again):
+                break
+            replay = again.tick()
+        evidence = self._evidence(again)
+        self.assertEqual(len(evidence), 1, "the burn was lost or doubled")
+        self.assertEqual(evidence[0]["timestamp"], float(replay.tick),
+                         "the evidence was stamped with a tick that did not burn")
         committed = json.loads((Path(home) / "body.json").read_text(encoding="utf-8"))
-        self.assertEqual(committed["tick"], burn_tick,
+        self.assertEqual(committed["tick"], replay.tick,
                          "the replayed tick was never committed")
+        self.assertFalse((Path(home) / "tick.json").exists())
 
 
 if __name__ == "__main__":

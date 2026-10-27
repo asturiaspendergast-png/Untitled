@@ -113,6 +113,10 @@ class Adaptation:
         self.path = Path(path) if path else None
         self.last_tick = -1
         self.history: list[dict[str, Any]] = []
+        #: When a tick journal owns the commit, the loop turns this off and
+        #: writes this store as part of the journal. Standalone use keeps the
+        #: immediate save it always had.
+        self.autosave = True
 
     # ----------------------------------------------------------------- reads
     def value(self, name: str = "exploration", default: float = 0.55) -> float:
@@ -168,7 +172,7 @@ class Adaptation:
         self.history.append(record)
         if len(self.history) > 120:
             self.history = self.history[-120:]
-        if applied:
+        if applied and self.autosave:
             self.save()
         return record
 

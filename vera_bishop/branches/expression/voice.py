@@ -70,9 +70,17 @@ class Voice:
         return f" I remember it thin: {content}."
 
     def say(self, intent: Intent, percepts: PerceptSet, affect: dict[str, float],
-            mood: str = "neutral", memory: object | None = None) -> str:
+            mood: str = "neutral", memory: object | None = None,
+            objection: object | None = None) -> str:
         params = intent.parameters or {}
-        if intent.target == "contradiction":
+        if intent.target == "deception":
+            # The objection is the sentence, not a mood: it names the point she
+            # trusted and says plainly that it no longer holds. ``objection``
+            # is read only when the executive actually chose this rule.
+            subject = str(params.get("subject") or "it")
+            text = (f"{subject} was there when I last looked, and it is not "
+                    "there now. Something moved it and did not say so.")
+        elif intent.target == "contradiction":
             claim = str(params.get("claim") or "it")
             text = (f"I have {claim} two ways. I will not act on it "
                     "until the traversals agree.")

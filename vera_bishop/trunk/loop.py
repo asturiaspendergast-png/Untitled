@@ -34,12 +34,14 @@ from ..branches.learning.adaptation import Adaptation
 from ..branches.learning.reinforcement import Reinforcement
 from ..branches.memory.consolidation import Consolidator
 from ..branches.memory.lifecycle import MemoryLifecycle
+from ..branches.memory.points import PointLedger
 from ..branches.memory.recollection import Recollection
 from ..branches.memory.working import WorkingMemory
 from ..branches.perception.big_five import BigFive
 from ..root.identity import IDENTITY, VeraIdentity
 from ..sandbox.world import LifeGrid, World
 from .bus import EventBus
+from .commit import TickJournal
 
 THREAT_OBJECTS = {"knife", "shelf_edge", "kettle", "window_frame", "fire", "edge"}
 
@@ -88,6 +90,8 @@ class VeraLoop:
         goal_derivation: GoalDerivation | None = None,
         derive_goals: bool = True,
         body_store: BodyStore | None = None,
+        points: PointLedger | None = None,
+        journal: TickJournal | None = None,
         executive: Executive | None = None,
         circuit: MobiusCircuit | None = None,
         body: BodyState | None = None,
@@ -157,6 +161,16 @@ class VeraLoop:
         # the purely reactive run for a host that wants the old baseline.
         self.goal_derivation = goal_derivation if goal_derivation is not None else GoalDerivation()
         self.derive_goals = bool(derive_goals)
+        # The point ledger: where a thing was, flagged true or false. Trust is
+        # exactly the last flag being true; a false point is never walked to.
+        self.points = points if points is not None else PointLedger()
+        # When a journal is supplied it owns the tick's commit: the stores stop
+        # writing themselves and the loop stages all of them in one rename.
+        self.journal = journal
+        if journal is not None:
+            for store in (self.adaptation, self.association, self.contradictions):
+                if store is not None:
+                    store.autosave = False
         self.percept_writes_per_tick = percept_writes_per_tick
 
         # A committed tick is a tick that happened, even when the memory write
@@ -270,6 +284,22 @@ class VeraLoop:
         # not a memory. Spatial records only, because a memory that cannot say
         # where is not a place to walk back to.
         present = set(percepts.labels())
+        # Where things are, and whether the last known point still holds. Only
+        # the senses that give a stable point are recorded: a fading voice has
+        # a position, but it is not a place she can go back to and check.
+        tracked = [p for p in percepts.percepts
+                   if p.sense in (SenseName.SIGHT, SenseName.TOUCH, SenseName.TASTE)]
+        self.points.observe_percepts(tracked, tick)
+        # A true point that is empty underfoot is a falsified point, and it owes
+        # an objection. The question is asked of the world's raw transduction,
+        # not of this tick's PerceptSet: the organs cap what reaches attention,
+        # so a sixth object beside her is missing from the percepts while still
+        # very much in the room. Checked before the decision so this tick's
+        # candidates already know the place is not trusted.
+        raw_present = (self.world.present_labels()
+                       if hasattr(self.world, "present_labels") else present)
+        falsified = self.points.check((self.body.x, self.body.y), raw_present, tick)
+        objection = self.points.pending_objection()
         departed = [label for label in reversed(self._recent_labels) if label not in present]
         candidates = []
         for candidate in ([residual_concept] + departed + [percepts.dominant.label if percepts.dominant else ""]):
@@ -285,7 +315,12 @@ class VeraLoop:
             if hits:
                 break
         recollection = Recollection.from_hits(hits)
-        cues = recollection.unseen(present)
+        # A cue is a remembered point. Only a point whose last known flag is
+        # true may be walked to; a cue for a place that lied is dropped, not
+        # merely demoted. This is stricter than the Codex: a cue from before
+        # the ledger existed is unknown, and unknown is not trusted.
+        cues = [cue for cue in recollection.unseen(present)
+                if self.points.is_trusted(cue.subject)]
 
         # Rehearsal: seeing a thing again is a recall of what she remembers
         # about it. The store chooses the thinnest memory whose subject is in
@@ -329,8 +364,15 @@ class VeraLoop:
             known=known,
             suppressed=suppressed,
             goals=self.goals,
+            remembered=self.points.trusted(),
+            objection=objection,
         )
         intent.accept()
+        if (intent.action is ActionType.SPEAK and intent.target == "deception"
+                and objection is not None):
+            # Said once. A second objection for the same falsification would be
+            # a loop, not an observation.
+            self.points.acknowledge(tick, objection)
         if intent.action is ActionType.SPEAK and intent.target == "memory" and rehearsed is not None:
             if len(self._spoken_memories) >= 512:
                 self._spoken_memories.clear()
@@ -343,7 +385,8 @@ class VeraLoop:
         if intent.action is ActionType.SPEAK:
             intent.parameters = dict(intent.parameters or {})
             intent.parameters["text"] = self.voice.say(
-                intent, percepts, appraisal, self.personality.mood, memory=rehearsed
+                intent, percepts, appraisal, self.personality.mood,
+                memory=rehearsed, objection=objection,
             )
 
         result = None
@@ -403,6 +446,10 @@ class VeraLoop:
                      if p.sense is SenseName.SIGHT and p.spatial is not None},
             pursued=((intent.parameters or {}).get("goal")
                      if intent.status is IntentStatus.EXECUTED else None),
+            remembered=self.points.trusted(),
+            # A goal to a point that just lied is given up now, not at its
+            # deadline: walking back to an empty place is not persistence.
+            missing={event.subject for event in falsified},
         )
 
         # The recovered cognition scaffold reads this tick's outcome and writes
@@ -451,6 +498,10 @@ class VeraLoop:
         if energy_before - self.body.energy > 0.01:
             experienced.append(("injury", "body", "lost energy",
                                 f"{energy_before:.2f} to {self.body.energy:.2f}", 0.9))
+        for event in falsified:
+            experienced.append(("deception", event.subject, "found missing",
+                                f"was at ({event.x:.1f}, {event.y:.1f}) "
+                                f"since tick {event.was_tick}", 0.85))
         for kind, subject, verb, detail, salience in experienced:
             self.lifecycle.write(kind=kind, subject=subject, verb=verb,
                                  detail=detail, salience=salience, tick=store_tick)
@@ -493,7 +544,12 @@ class VeraLoop:
         # scanning a database whose ordering is not part of its contract.
         consolidation_report = None
         if self.consolidation is not None and self.consolidation.due(tick):
-            consolidation_report = self.consolidation.run(self.lifecycle, tick)
+            consolidation_report = self.consolidation.run(
+                self.lifecycle, tick,
+                # A summary must never outlive the records it cites, so when a
+                # journal owns the commit this store writes with everything else.
+                persist=not (self.journal is not None and self.journal.enabled()),
+            )
             writes += len(consolidation_report.summaries)
 
         # A consolidated pattern becomes at most one intention for the *next*
@@ -511,6 +567,7 @@ class VeraLoop:
                 visible={_bare(p.label): p.spatial for p in percepts.percepts
                          if p.sense is SenseName.SIGHT},
                 position=(self.body.x, self.body.y),
+                remembered=self.points.trusted(),
             )
 
         self.body.energy = min(1.0, self.body.energy + 0.002)
@@ -559,6 +616,10 @@ class VeraLoop:
                     "association": (self.association.snapshot()
                                     if self.association is not None else None),
                     "scaffold": scaffold_frame.to_dict(),
+                    "points": {**self.points.snapshot(),
+                               "falsified": [event.to_dict() for event in falsified],
+                               "objection": (objection.to_dict()
+                                             if objection is not None else None)},
                     "goals": {**self.goals.snapshot(),
                               "derived_now": (derived_goal.to_dict()
                                               if derived_goal is not None else None),
@@ -573,30 +634,66 @@ class VeraLoop:
             self.reports = self.reports[-200:]
         self.bus.publish("tick.complete", {"tick": tick, "summary": report.summary()}, source="loop")
         # ------------------------------------------------------- commit order
-        # The order below is a crash contract, not tidiness (see
-        # branches/expression/body_store.py).
+        # The tick's stores are one set, committed by one journal
+        # (trunk/commit.py):
         #
-        # 1. Causal evidence first: it is keyed by (source, timestamp, polarity)
-        #    and refuses a duplicate, so a tick replayed after a crash re-observes
-        #    its own burn as a no-op instead of losing it.
-        self.scaffold.save()
-        # 2. The body is the commit point. After this rename the tick happened:
-        #    a restart resumes from this body and this clock.
-        if self.body_store is not None:
-            self.body_store.commit(self.body, self.avatar.anatomy, tick,
-                                   actor_tick=self.avatar.tick)
-        # 3. Everything below can be lost in a crash without contradicting the
-        #    body. Reinforcement is deliberately after the commit: it is a rate
-        #    update, not a fact about one tick, and a replay must not apply it
-        #    twice.
-        if self.lifecycle.path is not None:
-            # A memory that only survives a clean shutdown is not persistence.
-            self.lifecycle.save()
-        if self.reinforcement.path is not None:
-            self.reinforcement.save()
-        # An intention that only survives a clean shutdown is not standing.
-        self.goals.save()
+        # 1. Stage every store's next content into tick.json and rename it into
+        #    place. That single rename is the commit point: after it a crash
+        #    cannot lose the tick, and before it the tick did not happen.
+        # 2. Apply each store file from the staged text, so a crash halfway
+        #    leaves a journal the next build replays.
+        # 3. Clear the journal after the last file lands.
+        #
+        # Causal evidence is still first in the staged set and the body is still
+        # the file that defines "the tick happened"; the journal makes the rest
+        # land with it instead of after it. A bare loop with no journal keeps the
+        # old per-store saves, in the old order.
+        if self.journal is not None and self.journal.enabled():
+            self.journal.stage(tick, self.store_payloads(tick))
+            self.journal.apply()
+        else:
+            self.scaffold.save()
+            if self.body_store is not None:
+                self.body_store.commit(self.body, self.avatar.anatomy, tick,
+                                       actor_tick=self.avatar.tick)
+            if self.lifecycle.path is not None:
+                self.lifecycle.save()
+            if self.reinforcement.path is not None:
+                self.reinforcement.save()
+            self.goals.save()
         return report
+
+    def store_payloads(self, tick: int) -> dict[str, dict[str, Any]]:
+        """Every persistent store's next content, keyed by the file it lands in.
+
+        These are the same payloads each store's own ``save`` would write, so a
+        journal entry and a direct save are byte-identical by construction; the
+        format is not duplicated, only the render is shared (``trunk/commit.py``).
+        """
+        entries: dict[str, dict[str, Any]] = {}
+        causal = getattr(self.scaffold, "causal", None)
+        if causal is not None and causal.path is not None:
+            entries["causal.json"] = causal.to_dict()
+        if self.body_store is not None and self.body_store.path is not None:
+            entries["body.json"] = self.body_store.to_dict(
+                self.body, self.avatar.anatomy, tick, actor_tick=self.avatar.tick)
+        if self.lifecycle.path is not None:
+            entries["memory_lifecycle.json"] = self.lifecycle.to_dict()
+        if self.reinforcement.path is not None:
+            entries["reinforcement.json"] = self.reinforcement.snapshot()
+        if self.adaptation is not None and self.adaptation.path is not None:
+            entries["adaptation.json"] = self.adaptation.to_dict()
+        if self.association is not None and self.association.path is not None:
+            entries["association.json"] = self.association.to_dict()
+        if self.contradictions is not None and self.contradictions.path is not None:
+            entries["contradictions.json"] = self.contradictions.to_dict()
+        if self.consolidation is not None and self.consolidation.path is not None:
+            entries["consolidation.json"] = self.consolidation.to_dict()
+        if self.goals.path is not None:
+            entries["intentions.json"] = self.goals.to_dict()
+        if self.points.path is not None:
+            entries["points.json"] = self.points.to_dict()
+        return entries
 
     def known_subjects(self) -> set[str]:
         """Things a consolidated summary has already made familiar.
@@ -651,6 +748,9 @@ class VeraLoop:
             "association": (self.association.snapshot()
                             if self.association is not None else None),
             "scaffold": self.scaffold.status(self.tick_count),
+            "points": self.points.snapshot(),
+            "journal": (self.journal.last.to_dict()
+                        if self.journal is not None else None),
             "goals": self.goals.snapshot(),
             "reliability": dict(self.reinforcement.reliability),
             "verdict": self.last_verdict.to_dict() if self.last_verdict else None,

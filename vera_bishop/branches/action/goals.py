@@ -16,10 +16,12 @@ Two boundaries are load-bearing:
   intention can never bypass reinforcement's reliability gate or the cognition
   scaffold's causal demotion. A goal may observe or travel; it may not reach
   out and get hurt.
-* **Goals need a perception, not a stored point.** A ``look`` goal is due only
-  while its subject is visible; a ``move`` goal only while the subject is
-  visible and further away than :data:`REACH`. If the world hides the subject,
-  the goal waits — it does not walk to a coordinate the tree dreamed up.
+* **Goals trust only a point flagged true.** A ``look`` goal is due only while
+  its subject is visible. A ``move`` goal is due while the subject is visible
+  and further away than :data:`REACH`, **or** while the point ledger's last
+  flag for it is ``known:true``. A point flagged false is never walked to: that
+  is the difference between remembering a place and believing it. A point with
+  no record is not trusted either.
 
 There is no wall clock. Creation, deadlines, pursuit and abandonment all use
 the loop's tick number, so two ledgers fed the same calls are identical. The
@@ -275,18 +277,25 @@ class GoalLedger:
         energy: float,
         visible: Mapping[str, tuple[float, float] | None],
         position: tuple[float, float],
+        remembered: Mapping[str, tuple[float, float]] | None = None,
     ) -> StandingGoal | None:
         """The oldest intention whose preconditions hold right now, or ``None``.
 
         Preconditions are read, never mutated: low energy defers every goal, a
-        ``look`` goal needs its subject in view, and a ``move`` goal needs the
-        subject in view *and* out of reach. A goal that fails these waits;
-        :meth:`advance` decides when waiting has gone on long enough.
+        ``look`` goal needs its subject in view, and a ``move`` goal needs a
+        point it may trust — the subject in view and out of reach, or a
+        remembered point whose last known flag is true. ``remembered`` must
+        therefore contain only trusted points; the loop passes
+        :meth:`PointLedger.trusted` and nothing else. A goal that fails these
+        waits; :meth:`advance` decides when waiting has gone on long enough.
         """
         if float(energy) < MIN_ENERGY:
             return None
+        trusted = remembered or {}
         for goal in self.open_goals():
             point = visible.get(goal.target)
+            if point is None:
+                point = trusted.get(goal.target)
             if goal.action == "look":
                 if goal.target in visible:
                     return goal
@@ -302,6 +311,8 @@ class GoalLedger:
         position: tuple[float, float],
         visible: Mapping[str, tuple[float, float] | None],
         pursued: str | None = None,
+        remembered: Mapping[str, tuple[float, float]] | None = None,
+        missing: Iterable[str] = (),
     ) -> dict[str, Any]:
         """Close what finished, count what continued, abandon what expired.
 
@@ -315,9 +326,19 @@ class GoalLedger:
         completed: list[str] = []
         abandoned: list[str] = []
         progressed: list[str] = []
+        gone = {str(subject) for subject in missing}
+        trusted = remembered or {}
 
         for goal in self.open_goals():
             point = visible.get(goal.target)
+            if point is None:
+                point = trusted.get(goal.target)
+            if goal.action == "move" and goal.target in gone:
+                # The point was trusted and is empty. Give the intention up
+                # now; persistence is not the same as refusing evidence.
+                self.abandon(goal.goal_id, now)
+                abandoned.append(goal.goal_id)
+                continue
             if goal.action == "look" and pursued == goal.goal_id:
                 self.complete(goal.goal_id, now)
                 completed.append(goal.goal_id)
@@ -429,7 +450,9 @@ class GoalDerivation:
 
     * only a summary with support at least :data:`DERIVE_MIN_SUPPORT`, last
       seen within :data:`DERIVE_FRESHNESS` ticks, whose subject is visible now
-      — a goal that could not be pursued this tick is not yet an intention;
+      **or** has a point the ledger flags ``known:true``. A remembered point is
+      trusted only while that flag holds; a false point is never proposed, and
+      neither is one with no record;
     * never a subject already open, never an event label (``warning``,
       ``memory``) and never a namespaced label (``room:window``); the ledger
       only speaks in things in front of her;
@@ -455,24 +478,39 @@ class GoalDerivation:
         tick: int,
         visible: Mapping[str, tuple[float, float] | None],
         position: tuple[float, float],
+        remembered: Mapping[str, tuple[float, float]] | None = None,
     ) -> StandingGoal | None:
-        """Add one intention learned from memory, or explain why none was added."""
+        """Add one intention learned from memory, or explain why none was added.
+
+        ``remembered`` must be exactly the point ledger's trusted points. It is
+        what lets a goal be about something she cannot see without letting a
+        stale coordinate become an intention.
+        """
         now = int(tick)
+        trusted = remembered or {}
         self.last = {"tick": now, "goal": None, "reason": ""}
         if len(ledger.open_goals()) >= ledger.max_open:
             self.last["reason"] = "ledger full"
             return None
 
         open_targets = {goal.target for goal in ledger.open_goals()}
-        best: tuple[tuple[int, int, str], Any] | None = None
+        best: tuple[tuple[int, int, str], Any, tuple[float, float]] | None = None
         for summary in summaries or ():
             subject = str(getattr(summary, "subject", ""))
             support = int(getattr(summary, "support", 0))
             last_seen = int(getattr(summary, "last_tick", 0))
             if not subject or subject in SKIP_SUBJECTS or ":" in subject:
                 continue
-            if subject in open_targets or subject not in visible:
+            if subject in open_targets:
                 continue
+            point = visible.get(subject)
+            if point is None:
+                # Not in view: only a point the ledger still flags true may be
+                # walked to. Standing on the point and seeing nothing is a
+                # falsification, not an intention to go there again.
+                point = trusted.get(subject)
+                if point is None or _distance(position, point) <= REACH:
+                    continue
             if support < self.minimum_support:
                 continue
             if now - last_seen > self.freshness:
@@ -481,7 +519,7 @@ class GoalDerivation:
                 continue
             key = (-support, -last_seen, subject)
             if best is None or key < best[0]:
-                best = (key, summary)
+                best = (key, summary, point)
 
         if best is None:
             self.last["reason"] = "no qualifying summary"
@@ -489,8 +527,9 @@ class GoalDerivation:
 
         summary = best[1]
         subject = str(summary.subject)
-        point = visible[subject]
-        action = "move" if point is not None and _distance(position, point) > REACH else "look"
+        point = best[2]
+        seen_now = subject in visible
+        action = "move" if _distance(position, point) > REACH else "look"
         goal = ledger.add(
             f"check on {subject} (known from {int(summary.support)} sightings)",
             source="consolidation",
@@ -509,7 +548,11 @@ class GoalDerivation:
             "subject": subject,
             "action": action,
             "support": int(summary.support),
+            "remembered": not seen_now,
             "reason": (f"{subject} was consolidated from {int(summary.support)} "
-                       f"sightings and is visible; intention derived"),
+                       f"sightings and is "
+                       + ("visible" if seen_now else
+                          f"remembered at ({point[0]:.1f}, {point[1]:.1f}) and flagged true")
+                       + "; intention derived"),
         }
         return goal

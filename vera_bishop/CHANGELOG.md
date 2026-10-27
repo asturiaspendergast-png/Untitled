@@ -3,6 +3,104 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.16 — 2026-10-26 · one tick, one commit; a point is trusted only while true
+
+The remaining half of the crash story, plus the owner's trust rule for
+remembered points.
+
+**Atomic commit.** `trunk/commit.py` stages every store the tick writes into
+`tick.json` and renames it once. That rename is the commit point: before it the
+tick did not happen, after it the tick cannot be lost. The ten files are then
+written from the staged text and the journal is cleared. A crash during the
+apply leaves the journal, and `vera_bishop.build()` replays it before opening
+any store. Applying the same journal twice is byte-identical, because each
+entry is a snapshot rather than a delta.
+
+The old lost-tick window is now measured instead of argued: the apply is cut
+between `body.json` and `memory_lifecycle.json`, the body reads tick 11 while
+memory reads 10 and none of tick 11's records are on disk. Reopening replays
+ten stores, both clocks read 11, and tick 11's three life records are present.
+That is the failure 5.2.14 documented and could not close.
+
+The journaled set is `causal.json`, `body.json`, `memory_lifecycle.json`,
+`reinforcement.json`, `adaptation.json`, `association.json`,
+`contradictions.json`, `consolidation.json`, `intentions.json` and
+`points.json`. Adaptation, association and contradictions stop autosaving when
+a loop owns a journal; consolidation runs with `persist=False` so a summary
+cannot outlive the records it cites. The render is the same
+`json.dumps(indent=1, sort_keys=True, ensure_ascii=False)` each store uses, so
+the existing `causal.json` byte-identity guarantee still means what it meant.
+The Codex is deliberately **not** journaled: it is a live SQLite database with
+its own transactions, and staging an open database would be a copy, not a
+commit.
+
+**Point ledger.** `branches/memory/points.py` records where a subject was and
+the last flag she set on it: `known:true` or `known:false`, with `deceived` and
+`reverified` as history tags. Trust is exactly the last flag being true; a
+point flagged false is never trusted, and a point with no record is not trusted
+either. `check()` falsifies a trusted point only when she is standing within
+0.75 of it and the world's **raw transduction** does not deliver the subject —
+absence from a capped `PerceptSet` is not absence from the room. The first
+measurement found that bug: the kettle was flagged missing because five more
+salient objects filled the sight organ while it stood within arm's reach.
+
+Derivation may now propose a `move` goal for a summary whose subject is out of
+sight when the point is trusted. `GoalLedger.due` and `advance` take the
+trusted points; the executive follows a recollection cue only for a trusted
+subject. When a trusted point is found empty the flag flips, any move goal to
+it is abandoned immediately, and the objection is said once (executive rule 4d:
+`speak`, target `deception`). Taste now carries the cup's point, so a substance
+can be remembered where it was; that is what makes a true→false point possible
+without inventing a moving world.
+
+**Measured.** `python -m vera_bishop.tools.tick_commit_probe`:
+
+```
+steady                3 ticks, 10 stores staged and applied, cleared=True
+  store clocks        body=3 memory=3 intentions=3
+crash                 cut after body.json, before memory_lifecycle.json (crashed=True)
+  journal             tick 11, 10 entries, left in place
+  mixed on disk       body=11 memory=10 intentions=11
+  memory at tick 11  0 records on disk (this is the old lost-tick window)
+recover               build() replayed 10 stores, ok=True, cleared=True
+  aligned             body=11 memory=11 intentions=11 resumed=11
+  memory restored     tick 11: 3 records
+  journal             present=False
+replay again          byte-identical=True
+```
+
+`python -m vera_bishop.tools.point_trust_probe`:
+
+```
+observed              26 ticks, cat ['known:true'] at (3.1, 2.0)
+  summary             {'support': 9, 'last_tick': 9}
+goal while true       move:cat:26  remembered=True
+cat leaves            she walks to the remembered point
+  objection           tick 27 speak -> 'cat was there when I last looked, and it is not there now. Something moved it and did not say so. This is grand altogether.'
+  flag                ['known:false', 'deceived'] (was tick 26, falsifications=1)
+  pending             None (an objection is said once)
+goal while false      none  remembered=False
+restart               tick 28, flag=false ['known:false', 'deceived']
+cat returns           ['known:true', 'deceived', 'reverified'] at (4.0, 1.0)
+goal after reverify   move:cat:29  remembered=True
+note                  the default sandbox does not remove things, so the probe takes the cat out
+```
+
+**Proof.** `tests/test_tick_commit.py` (13 tests): staging is one rename, a
+cut-short apply is recovered, replay is byte-identical, a corrupt or
+future-version journal is kept and refused, entry names cannot escape the home,
+the loop's render matches every store's own `save`, a crash before staging
+changes nothing, and the recovered tick is not replayed.
+`tests/test_point_trust.py` (23 tests): the flag transitions, no falsification
+from across the room, presence underfoot, re-verification keeping the lie in
+the tags, one objection per falsification, restart persistence, trusted and
+untrusted derivation, goal due/abandonment, and the executive's cue gate. Full
+suite: **480 tests, OK, 5 skipped**. Two `test_body_persistence` tests were
+rewritten to the new contract (their scenario — a save failing after the body
+commit — no longer exists); their guarantees are stronger, not weaker: the
+committed tick is recovered rather than replayed, and an uncommitted tick still
+replays its burn exactly once.
+
 ## 5.2.15 — 2026-10-26 · intentions from her own history
 
 Consolidation wrote summaries and the executive used them passively — a
