@@ -28,16 +28,19 @@ printed as well so the check does not rest on reading the log.
 
 ## 2. After this pass
 
-Two content commits, then this document:
+Commits made on this day, in order:
 
 | Commit | What it carries |
 |---|---|
 | `ab0c833` | `branches/expression/self_image.py`, its 10 tests, the frame/report/state wiring, version 5.2.17 and the docs that describe it |
 | `b1ee6d8` | `catalog/INTAKE_2026-10-27_LEGACY_UNVERIFIED.md` and the four preserved documents in `catalog/legacy/` |
 | `faabdcc` | this file |
+| `f4c3911` | file-count correction in the intake note |
+| `604baaf` | the Godot bridge applies the `self_image` palette, the probe and live check report it, and the docs stop calling the renderer a gap |
+| the commit holding this revision | the row above added to this table |
 
-A later documentation-only correction can move the head again; the claim is
-the command below, not the literal hash in this table.
+Any later commit moves the head again; the claim is the command below, not the
+literal hash in this table.
 
 The same two hashes — `HEAD` and `origin/main` — and the same `HEAD^{tree}` /
 `origin/main^{tree}` pair are the verification. Re-run them after the push:
