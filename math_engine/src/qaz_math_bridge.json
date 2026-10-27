@@ -1,0 +1,937 @@
+{
+  "version": "5.2.0",
+  "source": "qaz_academy/data/academy.json",
+  "engine": "math_engine/src/placement.js",
+  "workbook": "math_engine/src/workbook_catalog.json",
+  "note": "Every mathematics lesson maps to at least one placement skill or workbook subject; workbook subjects are generated problem sets, not placement scores.",
+  "mappings": [
+    {
+      "lesson": "MATH-L0-01-01",
+      "title": "Place Value",
+      "level": "L0",
+      "engine_skills": [
+        "a1_add"
+      ],
+      "workbook_subjects": [
+        "Place Value & Number Sense"
+      ]
+    },
+    {
+      "lesson": "MATH-L0-01-02",
+      "title": "Compare, Order and Round",
+      "level": "L0",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Place Value & Number Sense"
+      ]
+    },
+    {
+      "lesson": "MATH-L0-01-03",
+      "title": "Estimation and Reasonableness",
+      "level": "L0",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Place Value & Number Sense",
+        "Applied mathematics"
+      ]
+    },
+    {
+      "lesson": "MATH-L0-02-01",
+      "title": "Facts and Strategies",
+      "level": "L0",
+      "engine_skills": [
+        "a1_add",
+        "a1_sub"
+      ],
+      "workbook_subjects": [
+        "Arithmetic \u2014 Order of Operations"
+      ]
+    },
+    {
+      "lesson": "MATH-L0-02-02",
+      "title": "Column Algorithms",
+      "level": "L0",
+      "engine_skills": [
+        "a2_addcol",
+        "a2_subcol"
+      ],
+      "workbook_subjects": [
+        "Arithmetic \u2014 Order of Operations"
+      ]
+    },
+    {
+      "lesson": "MATH-L0-02-03",
+      "title": "Word Problems and Inverse Checks",
+      "level": "L0",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Algebra",
+        "Arithmetic \u2014 Order of Operations"
+      ]
+    },
+    {
+      "lesson": "MATH-L0-03-01",
+      "title": "Equal Groups and Arrays",
+      "level": "L0",
+      "engine_skills": [
+        "a1_mul",
+        "a2_mul2"
+      ],
+      "workbook_subjects": [
+        "Arithmetic \u2014 Order of Operations"
+      ]
+    },
+    {
+      "lesson": "MATH-L0-03-02",
+      "title": "Division and Remainders",
+      "level": "L0",
+      "engine_skills": [
+        "a1_div",
+        "a2_div1"
+      ],
+      "workbook_subjects": [
+        "Arithmetic \u2014 Order of Operations"
+      ]
+    },
+    {
+      "lesson": "MATH-L0-03-03",
+      "title": "Factors and Primes",
+      "level": "L0",
+      "engine_skills": [
+        "f_gcflcm"
+      ],
+      "workbook_subjects": [
+        "Prime Factorization"
+      ]
+    },
+    {
+      "lesson": "MATH-L0-04-01",
+      "title": "Equivalent Fractions",
+      "level": "L0",
+      "engine_skills": [
+        "a3_simplify"
+      ],
+      "workbook_subjects": [
+        "Fractions & Decimals"
+      ]
+    },
+    {
+      "lesson": "MATH-L0-04-02",
+      "title": "Add and Subtract Fractions",
+      "level": "L0",
+      "engine_skills": [
+        "a3_addlike",
+        "a3_addunlike"
+      ],
+      "workbook_subjects": [
+        "Fractions & Decimals"
+      ]
+    },
+    {
+      "lesson": "MATH-L0-04-03",
+      "title": "Decimals and Percents",
+      "level": "L0",
+      "engine_skills": [
+        "a4_decadd",
+        "a4_percentof"
+      ],
+      "workbook_subjects": [
+        "Fractions & Decimals",
+        "Percents & Ratios"
+      ]
+    },
+    {
+      "lesson": "MATH-L1-01-01",
+      "title": "Ratios and Unit Rates",
+      "level": "L1",
+      "engine_skills": [
+        "a4_ratio"
+      ],
+      "workbook_subjects": [
+        "Percents & Ratios"
+      ]
+    },
+    {
+      "lesson": "MATH-L1-01-02",
+      "title": "Proportions and Scaling",
+      "level": "L1",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Percents & Ratios"
+      ]
+    },
+    {
+      "lesson": "MATH-L1-01-03",
+      "title": "Percent Change",
+      "level": "L1",
+      "engine_skills": [
+        "a4_percentwhat"
+      ],
+      "workbook_subjects": [
+        "Percents & Ratios"
+      ]
+    },
+    {
+      "lesson": "MATH-L1-02-01",
+      "title": "Signed Arithmetic",
+      "level": "L1",
+      "engine_skills": [
+        "b1_intaddsub",
+        "b1_intmul"
+      ],
+      "workbook_subjects": [
+        "Integers & Inequalities"
+      ]
+    },
+    {
+      "lesson": "MATH-L1-02-02",
+      "title": "Order of Operations with Signs",
+      "level": "L1",
+      "engine_skills": [
+        "b1_orderops"
+      ],
+      "workbook_subjects": [
+        "Integers & Inequalities",
+        "Arithmetic \u2014 Order of Operations"
+      ]
+    },
+    {
+      "lesson": "MATH-L1-02-03",
+      "title": "Expressions and Substitution",
+      "level": "L1",
+      "engine_skills": [
+        "b1_evaluate"
+      ],
+      "workbook_subjects": [
+        "Algebra"
+      ]
+    },
+    {
+      "lesson": "MATH-L1-03-01",
+      "title": "One- and Two-Step Equations",
+      "level": "L1",
+      "engine_skills": [
+        "b1_onestep",
+        "b2_twostep"
+      ],
+      "workbook_subjects": [
+        "Algebra"
+      ]
+    },
+    {
+      "lesson": "MATH-L1-03-02",
+      "title": "Variables on Both Sides",
+      "level": "L1",
+      "engine_skills": [
+        "b2_bothsides"
+      ],
+      "workbook_subjects": [
+        "Algebra"
+      ]
+    },
+    {
+      "lesson": "MATH-L1-03-03",
+      "title": "From Words to Equations",
+      "level": "L1",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Algebra"
+      ]
+    },
+    {
+      "lesson": "MATH-L1-04-01",
+      "title": "The Coordinate Plane",
+      "level": "L1",
+      "engine_skills": [
+        "c2_distance"
+      ],
+      "workbook_subjects": [
+        "Geometry"
+      ]
+    },
+    {
+      "lesson": "MATH-L1-04-02",
+      "title": "Slope and Intercept",
+      "level": "L1",
+      "engine_skills": [
+        "c2_slope"
+      ],
+      "workbook_subjects": [
+        "Algebra",
+        "Precalculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L1-04-03",
+      "title": "Linear Models",
+      "level": "L1",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Algebra",
+        "Systems of Linear Equations"
+      ]
+    },
+    {
+      "lesson": "MATH-L2-01-01",
+      "title": "Perimeter, Area and Volume",
+      "level": "L2",
+      "engine_skills": [
+        "c1_rectperim",
+        "c1_rectarea"
+      ],
+      "workbook_subjects": [
+        "Geometry"
+      ]
+    },
+    {
+      "lesson": "MATH-L2-01-02",
+      "title": "Angles and Polygons",
+      "level": "L2",
+      "engine_skills": [
+        "c1_triangle_angle"
+      ],
+      "workbook_subjects": [
+        "Geometry"
+      ]
+    },
+    {
+      "lesson": "MATH-L2-01-03",
+      "title": "Composite Figures",
+      "level": "L2",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Geometry"
+      ]
+    },
+    {
+      "lesson": "MATH-L2-02-01",
+      "title": "The Theorem and Its Converse",
+      "level": "L2",
+      "engine_skills": [
+        "c2_pyth_hyp",
+        "c2_pyth_leg"
+      ],
+      "workbook_subjects": [
+        "Geometry",
+        "Square Roots & Radicals"
+      ]
+    },
+    {
+      "lesson": "MATH-L2-02-02",
+      "title": "Radicals and Exact Answers",
+      "level": "L2",
+      "engine_skills": [
+        "b4_radical"
+      ],
+      "workbook_subjects": [
+        "Square Roots & Radicals"
+      ]
+    },
+    {
+      "lesson": "MATH-L2-02-03",
+      "title": "Distance and Applications",
+      "level": "L2",
+      "engine_skills": [
+        "c2_distance"
+      ],
+      "workbook_subjects": [
+        "Geometry",
+        "Square Roots & Radicals"
+      ]
+    },
+    {
+      "lesson": "MATH-L2-03-01",
+      "title": "Function Notation",
+      "level": "L2",
+      "engine_skills": [
+        "b4_function"
+      ],
+      "workbook_subjects": [
+        "Precalculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L2-03-02",
+      "title": "Domain, Range and Graphs",
+      "level": "L2",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Precalculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L2-03-03",
+      "title": "Transformations",
+      "level": "L2",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Precalculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L2-04-01",
+      "title": "Graphing and Substitution",
+      "level": "L2",
+      "engine_skills": [
+        "b3_system"
+      ],
+      "workbook_subjects": [
+        "Systems of Linear Equations"
+      ]
+    },
+    {
+      "lesson": "MATH-L2-04-02",
+      "title": "Elimination and Special Cases",
+      "level": "L2",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Systems of Linear Equations"
+      ]
+    },
+    {
+      "lesson": "MATH-L2-04-03",
+      "title": "Inequalities and Feasible Regions",
+      "level": "L2",
+      "engine_skills": [
+        "b2_inequality"
+      ],
+      "workbook_subjects": [
+        "Integers & Inequalities",
+        "Systems of Linear Equations"
+      ]
+    },
+    {
+      "lesson": "MATH-L3-01-01",
+      "title": "Factoring and Roots",
+      "level": "L3",
+      "engine_skills": [
+        "b3_factor"
+      ],
+      "workbook_subjects": [
+        "Algebra \u2014 Quadratic Equations"
+      ]
+    },
+    {
+      "lesson": "MATH-L3-01-02",
+      "title": "Completing the Square",
+      "level": "L3",
+      "engine_skills": [
+        "b4_quadratic"
+      ],
+      "workbook_subjects": [
+        "Algebra \u2014 Quadratic Equations"
+      ]
+    },
+    {
+      "lesson": "MATH-L3-01-03",
+      "title": "The Discriminant and Models",
+      "level": "L3",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Algebra \u2014 Quadratic Equations"
+      ]
+    },
+    {
+      "lesson": "MATH-L3-02-01",
+      "title": "Exponent Laws",
+      "level": "L3",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Exponents & Logarithms"
+      ]
+    },
+    {
+      "lesson": "MATH-L3-02-02",
+      "title": "Logarithms",
+      "level": "L3",
+      "engine_skills": [
+        "b5_log"
+      ],
+      "workbook_subjects": [
+        "Exponents & Logarithms"
+      ]
+    },
+    {
+      "lesson": "MATH-L3-02-03",
+      "title": "Growth, Decay and Log Scales",
+      "level": "L3",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Exponents & Logarithms"
+      ]
+    },
+    {
+      "lesson": "MATH-L3-03-01",
+      "title": "Right-Triangle Ratios",
+      "level": "L3",
+      "engine_skills": [
+        "c4_trigratio"
+      ],
+      "workbook_subjects": [
+        "Trigonometry"
+      ]
+    },
+    {
+      "lesson": "MATH-L3-03-02",
+      "title": "Radians and the Unit Circle",
+      "level": "L3",
+      "engine_skills": [
+        "c4_radians",
+        "c4_trigval"
+      ],
+      "workbook_subjects": [
+        "Trigonometry"
+      ]
+    },
+    {
+      "lesson": "MATH-L3-03-03",
+      "title": "Periodic Models",
+      "level": "L3",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Trigonometry"
+      ]
+    },
+    {
+      "lesson": "MATH-L3-04-01",
+      "title": "Arithmetic and Geometric Sequences",
+      "level": "L3",
+      "engine_skills": [
+        "b5_sequence"
+      ],
+      "workbook_subjects": [
+        "Sequences & Series"
+      ]
+    },
+    {
+      "lesson": "MATH-L3-04-02",
+      "title": "Finite Series",
+      "level": "L3",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Sequences & Series"
+      ]
+    },
+    {
+      "lesson": "MATH-L3-04-03",
+      "title": "Induction and Proof",
+      "level": "L3",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Proof & Logic",
+        "Discrete mathematics"
+      ]
+    },
+    {
+      "lesson": "MATH-L4-01-01",
+      "title": "Limits and Continuity",
+      "level": "L4",
+      "engine_skills": [
+        "d1_limit"
+      ],
+      "workbook_subjects": [
+        "Calculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L4-01-02",
+      "title": "Derivative Rules",
+      "level": "L4",
+      "engine_skills": [
+        "d1_derivative"
+      ],
+      "workbook_subjects": [
+        "Calculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L4-01-03",
+      "title": "Optimisation and Related Rates",
+      "level": "L4",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Calculus",
+        "Optimization"
+      ]
+    },
+    {
+      "lesson": "MATH-L4-02-01",
+      "title": "Antiderivatives",
+      "level": "L4",
+      "engine_skills": [
+        "d2_indefinite"
+      ],
+      "workbook_subjects": [
+        "Integrals",
+        "Calculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L4-02-02",
+      "title": "Definite Integrals and Area",
+      "level": "L4",
+      "engine_skills": [
+        "d2_definite"
+      ],
+      "workbook_subjects": [
+        "Integrals",
+        "Calculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L4-02-03",
+      "title": "Substitution and Parts",
+      "level": "L4",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Integrals",
+        "Calculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L4-03-01",
+      "title": "Probability Rules",
+      "level": "L4",
+      "engine_skills": [
+        "e_prob"
+      ],
+      "workbook_subjects": [
+        "Probability"
+      ]
+    },
+    {
+      "lesson": "MATH-L4-03-02",
+      "title": "Describing Data",
+      "level": "L4",
+      "engine_skills": [
+        "e_mean"
+      ],
+      "workbook_subjects": [
+        "Statistics"
+      ]
+    },
+    {
+      "lesson": "MATH-L4-03-03",
+      "title": "Inference and Causation",
+      "level": "L4",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Statistics",
+        "Probability"
+      ]
+    },
+    {
+      "lesson": "MATH-L4-04-01",
+      "title": "Vectors and Matrices",
+      "level": "L4",
+      "engine_skills": [
+        "d3_matadd"
+      ],
+      "workbook_subjects": [
+        "Linear algebra"
+      ]
+    },
+    {
+      "lesson": "MATH-L4-04-02",
+      "title": "Determinants and Systems",
+      "level": "L4",
+      "engine_skills": [
+        "d3_det2"
+      ],
+      "workbook_subjects": [
+        "Linear algebra",
+        "Systems of Linear Equations"
+      ]
+    },
+    {
+      "lesson": "MATH-L4-04-03",
+      "title": "Eigenvalues and Eigenvectors",
+      "level": "L4",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Linear algebra"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-01-01",
+      "title": "Partial Derivatives and Gradient",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Multivariable Calculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-01-02",
+      "title": "Constrained Optimisation",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Optimization",
+        "Multivariable Calculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-01-03",
+      "title": "Multiple Integrals and Vector Fields",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Multivariable Calculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-02-01",
+      "title": "First-Order Equations",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Differential equations"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-02-02",
+      "title": "Second-Order Linear Equations",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Differential equations"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-02-03",
+      "title": "Direction Fields and Numerics",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Differential equations",
+        "Numerical mathematics"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-03-01",
+      "title": "Logic and Quantifiers",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Mathematical logic",
+        "Proof & Logic"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-03-02",
+      "title": "Combinatorics and Graphs",
+      "level": "L5",
+      "engine_skills": [
+        "f_combo",
+        "f_gcflcm"
+      ],
+      "workbook_subjects": [
+        "Discrete mathematics",
+        "Proof & Logic"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-03-03",
+      "title": "Proof Methods",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Proof & Logic",
+        "Discrete mathematics"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-04-01",
+      "title": "Root Finding",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Numerical mathematics"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-04-02",
+      "title": "Numerical Integration",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Numerical mathematics"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-04-03",
+      "title": "Optimisation and Stability",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Optimization",
+        "Numerical mathematics"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-05-01",
+      "title": "Completeness and Limits",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Real analysis",
+        "Calculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-05-02",
+      "title": "Groups, Rings and Fields",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Abstract algebra",
+        "Proof & Logic"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-05-03",
+      "title": "Primes, Modular Arithmetic and Cryptography",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Number theory",
+        "Mathematical logic"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-06-01",
+      "title": "Complex Functions and Residues",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Complex analysis",
+        "Calculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-06-02",
+      "title": "Information Theory and Coding",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Applied mathematics",
+        "Probability"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-06-03",
+      "title": "Mathematical Modelling and Sensitivity",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Applied mathematics",
+        "Optimization"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-07-01",
+      "title": "From Euclid to Curved Space",
+      "level": "L5",
+      "engine_skills": [
+        "c1_triarea"
+      ],
+      "workbook_subjects": [
+        "Geometry",
+        "Calculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-07-02",
+      "title": "Topology: Continuity and Invariants",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Discrete mathematics",
+        "Mathematical research"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-07-03",
+      "title": "Manifolds, Curvature and the Shape of Space",
+      "level": "L5",
+      "engine_skills": [
+        "d1_derivative"
+      ],
+      "workbook_subjects": [
+        "Geometry",
+        "Calculus"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-08-01",
+      "title": "Sets, Relations and Functions",
+      "level": "L5",
+      "engine_skills": [
+        "f_combo"
+      ],
+      "workbook_subjects": [
+        "Proof & Logic",
+        "Mathematical research"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-08-02",
+      "title": "Propositional and Predicate Logic",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Mathematical logic",
+        "Proof & Logic"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-08-03",
+      "title": "Computability, Halting and G\u00f6del",
+      "level": "L5",
+      "engine_skills": [],
+      "workbook_subjects": [
+        "Mathematical logic",
+        "Mathematical research"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-09-01",
+      "title": "Markov Chains and Stationary Distributions",
+      "level": "L5",
+      "engine_skills": [
+        "e_prob",
+        "d3_matadd"
+      ],
+      "workbook_subjects": [
+        "Probability",
+        "Linear algebra"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-09-02",
+      "title": "Random Walks, Martingales and Brownian Motion",
+      "level": "L5",
+      "engine_skills": [
+        "e_prob",
+        "e_mean"
+      ],
+      "workbook_subjects": [
+        "Statistics",
+        "Probability"
+      ]
+    },
+    {
+      "lesson": "MATH-L5-09-03",
+      "title": "Entropy, Coding and Information",
+      "level": "L5",
+      "engine_skills": [
+        "e_prob"
+      ],
+      "workbook_subjects": [
+        "Discrete mathematics",
+        "Statistics"
+      ]
+    }
+  ]
+}

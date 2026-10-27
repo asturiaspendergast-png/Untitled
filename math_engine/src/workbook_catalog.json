@@ -1,0 +1,337 @@
+{
+  "version": "3.0.0",
+  "page": "Mathematics_Workbook_Generator_v3.html",
+  "source": "src/generator_v3.js",
+  "subjects": [
+    {
+      "name": "Arithmetic — Order of Operations",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 3,
+        "hard": 3
+      }
+    },
+    {
+      "name": "Prime Factorization",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 3,
+        "hard": 3
+      }
+    },
+    {
+      "name": "Algebra — Quadratic Equations",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 3
+      }
+    },
+    {
+      "name": "Algebra",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 3,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Geometry",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 3,
+        "medium": 4,
+        "hard": 5
+      }
+    },
+    {
+      "name": "Trigonometry",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 3,
+        "hard": 3
+      }
+    },
+    {
+      "name": "Square Roots & Radicals",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 3,
+        "hard": 3
+      }
+    },
+    {
+      "name": "Precalculus",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 3
+      }
+    },
+    {
+      "name": "Calculus",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Linear algebra",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Discrete mathematics",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Probability",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Statistics",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Number theory",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Abstract algebra",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Real analysis",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Complex analysis",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Differential equations",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Numerical mathematics",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Mathematical logic",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Optimization",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Applied mathematics",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Mathematical research",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Fractions & Decimals",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Percents & Ratios",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Integers & Inequalities",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Systems of Linear Equations",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Exponents & Logarithms",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Sequences & Series",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Multivariable Calculus",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Place Value & Number Sense",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 3,
+        "medium": 3,
+        "hard": 3
+      }
+    },
+    {
+      "name": "Integrals",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    },
+    {
+      "name": "Proof & Logic",
+      "guide": true,
+      "tips": true,
+      "templates": {
+        "easy": 2,
+        "medium": 2,
+        "hard": 2
+      }
+    }
+  ]
+}
