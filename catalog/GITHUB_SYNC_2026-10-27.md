@@ -99,6 +99,34 @@ kept for history, not as a second source of truth.
 * Drive: this document says nothing about the archive delivery; that remains
   the manual step recorded in `deliverables/drive/` and the 5.2.16 review.
 
+## 7. 2026-10-27 — 5.2.19 chunking and the QAZ persona core
+
+Two repositories were pushed without force:
+
+| repository | commit | tree | what |
+|---|---|---|---|
+| `Untitled` (`main`) | `01a39b7` | `e5fdbd9…` | stream over-cap text in parts; 19 ingestion tests; full suite 509 |
+| `QAZ-Persona` (`main`) | `764a56e` | `58c1e84…` | P01/P03/P06, P04 contract, P02 session core; 46 tests |
+
+Local and remote agreed after each push:
+
+```
+Untitled      HEAD = origin/main = 01a39b7 ; tree = e5fdbd9 ; 0 ahead / 0 behind
+QAZ-Persona   HEAD = origin/main = 764a56e ; tree = 58c1e84 ; 0 ahead / 0 behind
+both working trees: 0 status entries
+```
+
+GitHub's API independently reported both at the feature commits:
+`Untitled` `main` at `01a39b7` with tree `e5fdbd9…`, and `QAZ-Persona` `main` at
+`764a56e` with tree `58c1e84…`. A documentation-only commit follows this note,
+so the `Untitled` head moves again by design.
+
+Chunked QAZ measurement: **397 files / 10,132,172 bytes / 57 parts / 452
+records, 0 failed**, then **397 files and 57 parts unchanged**. The two generated
+files are included: `academy.json` 29 parts, `site/index.html` 28 parts. Vera's
+suite: **509 tests, OK, 5 skipped**; `recovery_smoke --check` exit 0. The persona
+suite: **46 tests, OK**.
+
 ## 6. 2026-10-27 — 5.2.18 folder ingestion
 
 Feature commit **`18e0c4b`** (`Teach her a folder within two caps`) was pushed

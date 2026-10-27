@@ -199,7 +199,8 @@ Not done, and not claimed:
 
 The owner chose **tutor + ROE-first lab**. The code lives in the separate
 `qaz-persona` repository, not in this Vera tree, so the curriculum and the
-persona keep their own release cadence.
+persona keep their own release cadence. **Commit `764a56e`** on `QAZ-Persona`
+`main` (tree `58c1e84…`), pushed 2026-10-27.
 
 | file | role |
 |---|---|
