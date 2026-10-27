@@ -98,3 +98,30 @@ kept for history, not as a second source of truth.
   git objects, not the web surface.
 * Drive: this document says nothing about the archive delivery; that remains
   the manual step recorded in `deliverables/drive/` and the 5.2.16 review.
+
+## 6. 2026-10-27 — 5.2.18 folder ingestion
+
+Feature commit **`18e0c4b`** (`Teach her a folder within two caps`) was pushed
+to `main` without force. This log entry follows it as a documentation-only
+commit, so the head moves once more by design; the evidence below is for the
+feature commit and was re-checked after the push.
+
+| check | value |
+|---|---|
+| local `HEAD` | `18e0c4b9e10cb26875dc491b807a90e52b5abbb4` |
+| `origin/main` | `18e0c4b9e10cb26875dc491b807a90e52b5abbb4` |
+| tree (both) | `dedb705b498d9f0dfadb5a25e4a4e24d53e97480` |
+| ahead / behind | 0 / 0 |
+| tracked files | 3,278 |
+| `git status --short` | empty |
+
+GitHub API independently reported `refs/heads/main` at `18e0c4b` with tree
+`dedb705b…`, matching local. The push used this repository's deploy key; the
+runner's default SSH identity had no key for `Untitled`, which is why the first
+attempt was refused. That is a runner credential detail, not a repository
+change.
+
+What is now on `main`: the bounded folder-ingestion port, the bridge method, the
+host command, fourteen tests, the QAZ corpus measurement, the empty Drive-folder
+finding, and the QAZ persona scope decision that remains open. Full suite at
+this commit: **504 tests, OK, 5 skipped**; `recovery_smoke --check` exit 0.

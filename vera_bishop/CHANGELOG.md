@@ -28,8 +28,9 @@ failed**; second run **395 unchanged, 0 created**; records 395 → 395. Two
 generated files were over the per-file cap and are named in the report rather
 than lost: `qaz_academy/data/academy.json` (3.46 MB) and
 `qaz_academy/site/index.html` (3.31 MB); the lesson packs and docs that generate
-them were ingested. One empty file and two ignored directories were counted. Recall from that scope returns the charter,
-assessment and lesson pages; the default `vera-bishop` scope sees **0** of them,
+them were ingested. One empty file and two ignored directories were counted.
+
+Recall from that scope returns the charter, assessment and lesson pages; the default `vera-bishop` scope sees **0** of them,
 so the separation is real. The two QAZ Persona boundary documents were ingested
 into a separate `qaz-persona` scope (2 records).
 
@@ -40,12 +41,13 @@ to skip there. Model weights are the wrong shape for this path in any case:
 weight file would fail the size cap. Model cards, configs and vocabularies are
 text and can be ingested; inference is a runtime decision, not a memory import.
 
-The vendored reader had two real defects, both fixed: annotations used `Any`
-without importing it (invisible at runtime under postponed evaluation, but
-`typing.get_type_hints` raised `NameError`), and `max_files_limit` was counted
-once no matter how many candidates were dropped. The extensionless allow-list
-also gained `VERSION`; without it a six-byte plain-text version file was
-refused while `README` and `CHANGELOG` were accepted. `MemoryPort.recall` now
+The vendored reader had two real defects and one allow-list gap, all fixed:
+annotations used `Any` without importing it (invisible at runtime under
+postponed evaluation, but `typing.get_type_hints` raised `NameError`);
+`max_files_limit` was counted once no matter how many candidates were dropped;
+and the extensionless allow-list gained `VERSION`, without which a six-byte
+plain-text version file was refused while `README` and `CHANGELOG` were
+accepted. `MemoryPort.recall` now
 documents the `kind` keyword the loop already passes. Fourteen tests in
 `tests/test_ingestion_bridge.py` cover storage, re-ingestion, both caps, unsafe
 files, invalid UTF-8, dry-run, scope isolation, ordering, the loop's own port,
