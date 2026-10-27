@@ -4,13 +4,15 @@
 
 This is not part of the unit suite: it needs a Godot binary and a display-less
 GL context. It starts the loopback bridge, launches the project headless,
-runs Vera for a few hundred ticks, then proves four things from observed state:
+runs Vera for a few hundred ticks, then proves five things from observed state:
 
 * a CharacterBody3D that actually moved,
 * bones that actually changed angle — read back out of the Skeleton3D, so a
   frame that arrived and did nothing cannot pass,
 * a subtitle label that actually received text,
-* arrival reports that actually came back to Python.
+* arrival reports that actually came back to Python,
+* a `self_image` palette that reached the scene light, with a primary colour
+  drawn from the Python palette table and a tint different from the base light.
 
 It is the only check that runs the avatar rather than reading it.
 
@@ -30,6 +32,7 @@ import threading
 import time
 from pathlib import Path
 
+from ..branches.expression.self_image import MOOD_PALETTES
 from ..branches.memory.codex_bridge import CodexBridge
 from ..limbs.godot_bridge import GodotBridge
 from ..sandbox.world import default_world
@@ -160,6 +163,11 @@ def main(argv: list[str] | None = None) -> int:
                                  if line.startswith("PROBE pos=")) if value is not None]
     jaw = [value for value in (_number(line, "jaw") for line in output
                                if line.startswith("PROBE pos=")) if value is not None]
+    palette_lines = [line for line in output if line.startswith("PROBE pos=") and "light=" in line]
+    moods = sorted({line.split("selfmood=")[-1].split()[0] for line in palette_lines})
+    primaries = sorted({line.split("primary=")[-1].split()[0].lstrip("#").lower()
+                        for line in palette_lines})
+    lights = sorted({line.split("light=")[-1].split()[0].lower() for line in palette_lines})
     errors = [line for line in output if "SCRIPT ERROR" in line or "Parse Error" in line]
     arrivals = [reply for reply in bridge.received if reply.get("arrived")]
     ops = sorted({frame.get("op", "") for frame in bridge.sent})
@@ -178,6 +186,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"moved       {moved:.2f} units")
     print(f"subtitle    {subtitles[-1] if subtitles else '(never set)'}")
     print(f"bones       chest swing {_swing(chest):.1f} deg, jaw swing {_swing(jaw):.1f} deg")
+    print(f"palette     moods {', '.join(moods) or '(none)'}; "
+          f"primary {', '.join(primaries) or '(none)'}; light {', '.join(lights) or '(none)'}")
     print(f"memory      {len(vera.lifecycle)} records, levels {vera.lifecycle.counts()}")
 
     failures: list[str] = []
@@ -199,6 +209,19 @@ def main(argv: list[str] | None = None) -> int:
         failures.append(f"jaw never moved while she spoke (swing {_swing(jaw):.2f})")
     if not subtitles:
         failures.append("subtitle label never received text")
+    allowed = {entry["primary"].lstrip("#").lower() for entry in MOOD_PALETTES.values()}
+    if not palette_lines:
+        failures.append("the probe never reported a self_image palette")
+    else:
+        extra = set(primaries) - allowed
+        if extra:
+            failures.append(f"primary colour(s) not from the Python palette: {sorted(extra)}")
+        if not moods:
+            failures.append("self_image mood was never reported")
+        # The room's base moonlight is #DBE0FF; a neutral palette still blends
+        # toward #6C7A89, so every applied light must differ from the base.
+        if lights and all(value == "dbe0ff" for value in lights):
+            failures.append("self_image palette never reached the light")
     if not arrivals:
         failures.append("no arrival report came back to Python")
     if len(vera.lifecycle) == 0:

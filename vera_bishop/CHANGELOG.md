@@ -29,9 +29,23 @@ Ten tests in `tests/test_self_image.py` cover palette completeness, hex validity
 root ownership, mood→palette difference, neutral fallback, determinism and a
 loop-level test that the frame, report and state carry the same spec.
 
-**Honest limit:** the Godot scene does not read the field yet, and `GODOT_BIN` is
-unset here, so this is a description in the protocol, not a visible change in the
-renderer. Nothing in the tick's decisions changed.
+**The renderer now reads it.** `vera_bridge.gd` takes `self_image` off every
+frame, applies the palette as a 45% tint on the room's existing moonlight
+(`main.gd` puts the light in the `vera_palette_light` group) and publishes what
+it applied through `describe()`. A frame without `self_image`, or one with a
+malformed palette, falls back to the same neutral values as the Python side
+(`neutral`, `#6C7A89`, `#BDC3C7`). Nothing new is drawn and the rig is not
+touched.
+
+Godot 4.3 was installed in the workspace and the real scene was run headless
+against her loop: **exit 0**, 220 frames, 166 replies and arrivals, 5 poses,
+2.11 units moved, chest swing 2.6°, jaw swing 7.7°, and the palette observed in
+the scene as `content` / `#7FA87F` / light `#B2C7C5`. `tools/godot_live_check.py`
+now fails if no palette reaches the light or if a primary colour is not one of
+the Python palettes. No rendered frame was inspected: headless still means no
+display, so materials and shadow appearance remain visually unverified.
+
+Nothing in the tick's decisions changed.
 
 **Recorded, not changed:** `Personality._label` tests `joy > 0.25 → content`
 before the playful branch, so `playful` is unreachable. Its palette is kept; the

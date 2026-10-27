@@ -72,10 +72,17 @@ completeness and hex validity, root-ownership of the biography, mood→palette
 difference, neutral fallback, determinism, and a loop test asserting the frame,
 the tick report and `state()` all carry the same spec for the same mood.
 
-This is a description in the protocol, not a visual change: the Godot scene does
-not read `self_image` yet, so nothing in the renderer moves differently until the
-renderer is taught to use it. Saying otherwise would be a claim the test cannot
-support.
+The renderer reads it now. `vera_bridge.gd` applies the palette as a 45% tint on
+the room's existing moonlight (the light is put in the `vera_palette_light` group
+by `main.gd`), falls back to the same neutral values as Python when the field is
+missing, and reports what it applied through `describe()`. Godot 4.3 was installed
+in the workspace and the real scene ran headless against her loop: **exit 0**,
+220 frames, 166 replies and arrivals, 5 poses, 2.11 units moved, chest swing
+2.6°, jaw swing 7.7°, and the scene reported mood `content`, primary `#7FA87F`,
+light `#B2C7C5`. The live check now fails if no palette reaches the light or if a
+primary is not one of the Python palettes. No rendered frame was inspected —
+headless has no display, so materials and shadow appearance remain visually
+unverified.
 
 ### 2.2 The four documents (provenance)
 
@@ -235,8 +242,9 @@ Reference only; nothing lifted.
   or the third-party emulators.** The reasons are above, per group.
 * **No Android/Kotlin work.** `VeraTerminal-android-v1.zip` is real material
   for that route, but the route is a user decision and there is no JDK/SDK here.
-* **No visual verification of `self_image`.** `GODOT_BIN` is unset; the spec is
-  in the frame, but no engine consumed it in this workspace.
+* **No rendered frame of `self_image`.** The scene was run headless and the
+  applied palette was read back out of the light, but there is no display here,
+  so how the tint looks (materials, shadows, skin tone) is not verified.
 * **`assets/`, `logs/`, `backup/` and `venv/` were not opened file by file.**
   They are an environment and 2023 run output; listing them is enough to rule on
   them, and nothing in them is imported.

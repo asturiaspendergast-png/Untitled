@@ -51,10 +51,19 @@ func _process(delta: float) -> void:
 	var pose := ""
 	var travelling := false
 	var frames := 0
+	var selfmood := ""
+	var primary := ""
 	if _bridge != null and _bridge.has_method("describe"):
 		var info: Dictionary = _bridge.describe()
 		pose = str(info.get("pose", ""))
 		frames = int(info.get("frames", 0))
+		var spec: Dictionary = info.get("self_image", {})
+		selfmood = str(spec.get("mood", ""))
+		primary = str(spec.get("primary", ""))
+	var light := get_tree().get_first_node_in_group("vera_palette_light") as DirectionalLight3D
+	var light_hex := "-"
+	if light != null:
+		light_hex = light.light_color.to_html(false)
 	if _avatar.has_method("is_travelling"):
 		travelling = _avatar.is_travelling()
 	var subtitle := ""
@@ -72,8 +81,9 @@ func _process(delta: float) -> void:
 		var jaw_index: int = _avatar.skeleton.find_bone("Jaw")
 		if jaw_index >= 0:
 			jaw = rad_to_deg(_avatar.skeleton.get_bone_pose_rotation(jaw_index).get_euler().x)
-	print("PROBE pos=%.2f,%.2f moved=%.2f pose=%s travelling=%s frames=%d chest=%.1f jaw=%.1f subtitle=%s" % [
-		_avatar.position.x, _avatar.position.z, moved, pose, travelling, frames, chest, jaw, subtitle])
+	print("PROBE pos=%.2f,%.2f moved=%.2f pose=%s travelling=%s frames=%d chest=%.1f jaw=%.1f subtitle=%s selfmood=%s primary=%s light=%s" % [
+		_avatar.position.x, _avatar.position.z, moved, pose, travelling, frames, chest, jaw, subtitle,
+		selfmood, primary, light_hex])
 	if pose != _last_pose:
 		print("PROBE_POSE %s -> %s" % [_last_pose, pose])
 		_last_pose = pose

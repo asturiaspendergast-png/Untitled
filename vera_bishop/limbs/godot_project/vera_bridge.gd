@@ -9,7 +9,8 @@ extends Node
 ##
 ## Protocol: newline-delimited JSON over TCP 127.0.0.1:8765, one frame per line.
 ##   {"v":2,"op":"move","tx":3.1,"ty":2.0,"speed":1.35,"facing":32.1,
-##    "pose":"walk","bones":{...},"face":{...}}
+##    "pose":"walk","bones":{...},"face":{...},
+##    "self_image":{"mood":"happy","palette":{"primary":"#F4C95D",...}}}
 ##   {"v":2,"op":"speak","text":"...","pose":"talk","bones":{...},"face":{...}}
 ## Replies (one line per command):
 ##   {"ok":true,"x":3.05,"y":1.98,"arrived":true}
@@ -20,6 +21,13 @@ extends Node
 const WORLD_SCALE := 1.0
 const ARRIVAL_EPSILON := 0.18
 
+# Defaults must match vera_bishop/branches/expression/self_image.py exactly:
+# a frame without self_image, or one with a malformed palette, is neutral.
+const PALETTE_DEFAULT_MOOD := "neutral"
+const PALETTE_DEFAULT_PRIMARY := "#6C7A89"
+const PALETTE_DEFAULT_ACCENT := "#BDC3C7"
+const PALETTE_TINT := 0.45
+
 @export var host: String = "127.0.0.1"
 @export var port: int = 8765
 @export var character_path: NodePath
@@ -27,6 +35,10 @@ const ARRIVAL_EPSILON := 0.18
 
 var last_frame: Dictionary = {}
 var frames_received: int = 0
+var self_image: Dictionary = {}
+
+# The room's own moonlight before any palette is applied (main.gd builds it).
+var _base_light := Color(0.86, 0.88, 1.0)
 
 var _peer := StreamPeerTCP.new()
 var _connected := false
@@ -94,6 +106,7 @@ func _handle_frame(line: String) -> void:
 	var frame: Dictionary = parsed
 	last_frame = frame
 	frames_received += 1
+	_apply_self_image(frame.get("self_image", {}))
 
 	if _avatar != null:
 		_avatar.apply_frame(frame)
@@ -125,6 +138,36 @@ func _handle_frame(line: String) -> void:
 			_reply(false, false)
 
 
+func _apply_self_image(value: Variant) -> void:
+	var spec: Dictionary = value if typeof(value) == TYPE_DICTIONARY else {}
+	var raw_palette: Variant = spec.get("palette", {})
+	var palette: Dictionary = raw_palette if typeof(raw_palette) == TYPE_DICTIONARY else {}
+	var primary := _colour_from_hex(palette.get("primary", PALETTE_DEFAULT_PRIMARY),
+		_colour_from_hex(PALETTE_DEFAULT_PRIMARY, Color(0.42, 0.48, 0.54)))
+	var accent := _colour_from_hex(palette.get("accent", PALETTE_DEFAULT_ACCENT),
+		_colour_from_hex(PALETTE_DEFAULT_ACCENT, Color(0.74, 0.76, 0.78)))
+	self_image = {
+		"mood": str(spec.get("mood", PALETTE_DEFAULT_MOOD)),
+		"primary": primary.to_html(false),
+		"accent": accent.to_html(false),
+		"expression": str(palette.get("expression", "")),
+		"applied": false,
+	}
+	# Tint the room's existing light; nothing new is drawn and the rig is not
+	# touched. A blend, not a repaint, so the room stays readable.
+	var light := get_tree().get_first_node_in_group("vera_palette_light") as DirectionalLight3D
+	if light != null:
+		light.light_color = _base_light.lerp(primary, PALETTE_TINT)
+		self_image["applied"] = true
+
+
+func _colour_from_hex(value: Variant, fallback: Color) -> Color:
+	var text := str(value).strip_edges()
+	if not text.begins_with("#"):
+		text = "#" + text
+	return Color.from_string(text, fallback)
+
+
 func _on_arrived() -> void:
 	_reply(true, true)
 
@@ -149,4 +192,5 @@ func describe() -> Dictionary:
 		"pose": last_frame.get("pose", ""),
 		"has_bones": last_frame.has("bones"),
 		"has_face": last_frame.has("face"),
+		"self_image": self_image,
 	}

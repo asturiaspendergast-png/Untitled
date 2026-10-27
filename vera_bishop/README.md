@@ -154,7 +154,7 @@ it moves — which is what the tool checks, instead of assuming.
 | `branches/expression/face.py` | 17 FACS action units derived from Plutchik affect, valence, pain and her own words; deterministic blinking; jaw opening from the letters she is saying |
 | `branches/expression/rig.py` | the dictionary: joint axis → bone axis, plus the seven face bones; Z-up, so flexion is x, spread is y and twist is z |
 | `branches/expression/avatar.py` | pose program → anatomy clamp → solved frame: 39 bone rotations and seven face channels |
-| `branches/expression/self_image.py` | the appearance spec she hands a renderer: mood palette + root identity, carried in the frame as `self_image`; a description, not artwork |
+| `branches/expression/self_image.py` | the appearance spec she hands a renderer: mood palette + root identity, carried in the frame as `self_image` and applied by the Godot bridge as a light tint; a description, not artwork |
 | `limbs/godot_project/vera_avatar.gd` | applies the frame to the `Skeleton3D`; owns physics, not policy |
 
 Three rules hold the design together:
@@ -358,9 +358,15 @@ python -m vera_bishop.tools.wiring_probe --ticks 40
 ```
 
 `leaves/headless.py` and `limbs/godot_server.py` now use `build(home)`, so what
-you watch is the assembled agent rather than a bare loop. The Godot headless
-check was not run this pass: `GODOT_BIN` is unset and no Godot binary is
-installed here.
+you watch is the assembled agent rather than a bare loop. The Godot check is a
+separate run because it needs a binary:
+
+```bash
+python -m vera_bishop.tools.godot_live_check --godot /path/to/godot
+```
+
+With Godot 4.3 installed, that check runs the scene headless and passes on the
+current tree (220 frames, 166 arrivals, 5 poses, palette applied).
 
 ## She can be in the middle of something
 
@@ -576,10 +582,10 @@ cannot be checked is a wish.
   lip and finger bones added by `tools/extend_rig.py`; the pose is solved from
   her anatomy and 39 bone rotations cross the bridge. Godot 4.3 was run
   headless against her loop in an earlier pass (motion, conditions, subtitle and
-  arrivals all returned), but no frame has been rendered: there is no display
-  here, so materials, lighting and cloth intersections are unverified. The
-  current pass could not repeat the live check because this environment has no
-  `GODOT_BIN`.
+  arrivals and a `self_image` palette all returned), but no frame has been
+  rendered: there is no display here, so materials, lighting and cloth
+  intersections are unverified. Headless is a behavioural proof, not a visual
+  one.
 * **The older archive is only partly merged.** Consolidation (103), adaptation
   (105), association (106) and contradictions (108) have been rewritten into the
   live loop; checkpoints (107) and entity identity (109) remain unwired, parked

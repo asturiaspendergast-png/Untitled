@@ -56,6 +56,9 @@ func _build_room() -> void:
 	moon.light_energy = 1.15
 	moon.light_color = Color(0.86, 0.88, 1.0)
 	moon.shadow_enabled = true
+	# The bridge finds this by group and tints it with her current self_image
+	# palette. The room keeps its shape; only the light changes hue.
+	moon.add_to_group("vera_palette_light")
 	add_child(moon)
 
 	_add_box(Vector3(0, -0.1, 0), Vector3(16, 0.2, 16), Color(0.19, 0.18, 0.24), true)
