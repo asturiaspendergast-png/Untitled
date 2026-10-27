@@ -33,19 +33,26 @@ unblocked), **gated** (needs a measurement or a decision first), **blocked**
 The suite at this snapshot: **480 tests, OK, 5 skipped** (29 test files). No
 runtime dependency outside the standard library.
 
-## 2. What is not done
+## 2. What is closed, and what is not done
+
+**Closed in 5.2.16** — implementation `99a5a57`, snapshot index `23cd345`:
+
+| Item | What closed it | Proof |
+|---|---|---|
+| The tick's stores were separate files | `trunk/commit.py` stages all ten JSON stores into `tick.json` and applies them from that render; `build()` replays a journal left by a cut-short apply before opening any store. The Codex stays outside the journal by stated boundary (live SQLite, its own transactions). | `tests/test_tick_commit.py` (13 tests); `tools/tick_commit_probe.py` shows body=11 / memory=10 / zero tick-11 records before recovery, then all ten on 11 with the records restored and a second replay byte-identical. |
+| A goal could not be about something out of sight | The owner's trust rule replaced the design question with a gate: derivation may propose a `move` goal from a remembered point only when its last flag is `known:true`; a point found false cannot seed a goal and abandons one already open. | `tests/test_point_trust.py` (23 tests) covers derivation, due/abandon, cue gating and the one spoken objection. |
+
+**Still open, in the owner's requested order:**
 
 | # | Item | State | Why it is not done | Nearest concrete step |
 |---|---|---|---|---|
-| 1 | **The tick's stores are separate files** | **done (5.2.16)** | `trunk/commit.py` stages all ten JSON stores into `tick.json` and applies them from that render; `build()` replays a journal left by a cut-short apply before opening any store. The probe cuts the apply between `body.json` and `memory_lifecycle.json`, shows body=11 / memory=10 / zero tick-11 records, then recovery landing all ten on 11 with the records restored and a second replay byte-identical. The Codex stays outside the journal by stated boundary (live SQLite, its own transactions). | Nothing owed. `tests/test_tick_commit.py` (13 tests) pins the contract; `tools/tick_commit_probe.py` reproduces the numbers. |
-| 2 | **A goal cannot be about something out of sight** | **done (5.2.16), by the trust rule** | Derivation may propose a `move` goal from a remembered point only when that point's last flag is `known:true`. The owner's rule replaced the design question with a gate: trust is the last known point being true, never a guess; a point found false cannot seed a goal, and it abandons one already open. | Nothing owed. `tests/test_point_trust.py` (23 tests) covers derivation, due/abandon, cue gating and the spoken objection. |
-| 3 | **QAZ Phase 4 — track adapters** | gated | The Phase 3 measurement attributed the 46% paraphrase miss to corpus vocabulary, not ranking. An adapter is only worth building where it beats BM25F on the gold set, and the synonym-layer-versus-embeddings choice is still the owner's. | Choose synonym layer or embeddings; then measure the adapter against the committed gold set before building it. |
-| 4 | **Android host protocol** | gated | No JDK, Kotlin compiler or Android SDK here, so no Kotlin can be built or verified. Pass 3 names a Python reference implementation as the next testable piece. | Specify the host protocol and implement the Python reference against it; the Kotlin port follows on a machine with the toolchain. |
-| 5 | **Checkpoints (107), entity identity (109)** | parked by owner | The loop already persists its state; labels are canonical, so alias resolution changes no decision. Pass 2 is closed until a concrete observable behaviour exists. | Do not start without that definition. |
-| 6 | **Real sensors** | blocked | Needs hardware. | `SensePort` is the right boundary; no work here. |
-| 7 | **APK / terminal C++ bridge** | blocked / deferred | Needs export templates, JDK and Android SDK; the terminal is deferred while Vera is unfinished. | None until the toolchain exists. |
-| 8 | **LLM conversation** | deliberate seam | Language is template-built from percepts so it cannot hallucinate; the router refuses the direct/code routes. | A model client is a design decision, not a missing adapter. |
-| 9 | **Grok archives, `Vera stuff.zip`, Notebook 102 leftovers** | blocked / done | Archives are absent from this workspace; 102's repair is proven and committed. | Owner must upload anything that is still missing. |
+| 1 | **QAZ Phase 4 — track adapters** | gated | The Phase 3 measurement attributed the 46% paraphrase miss to corpus vocabulary, not ranking. An adapter is only worth building where it beats BM25F on the gold set, and the synonym-layer-versus-embeddings choice is still the owner's. | Choose synonym layer or embeddings; then measure the adapter against the committed gold set before building it. |
+| 2 | **Android host protocol** | gated | No JDK, Kotlin compiler or Android SDK here, so no Kotlin can be built or verified. Pass 3 names a Python reference implementation as the next testable piece. | Specify the host protocol and implement the Python reference against it; the Kotlin port follows on a machine with the toolchain. |
+| 3 | **Checkpoints (107), entity identity (109)** | parked by owner | The loop already persists its state; labels are canonical, so alias resolution changes no decision. Pass 2 is closed until a concrete observable behaviour exists. | Do not start without that definition. |
+| 4 | **Real sensors** | blocked | Needs hardware. | `SensePort` is the right boundary; no work here. |
+| 5 | **APK / terminal C++ bridge** | blocked / deferred | Needs export templates, JDK and Android SDK; the terminal is deferred while Vera is unfinished. | None until the toolchain exists. |
+| 6 | **LLM conversation** | deliberate seam | Language is template-built from percepts so it cannot hallucinate; the router refuses the direct/code routes. | A model client is a design decision, not a missing adapter. |
+| 7 | **Grok archives, `Vera stuff.zip`, Notebook 102 leftovers** | blocked / done | Archives are absent from this workspace; 102's repair is proven and committed. | Owner must upload anything that is still missing. |
 
 ## 3. Recommended order
 
