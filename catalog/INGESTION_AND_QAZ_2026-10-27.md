@@ -199,8 +199,9 @@ Not done, and not claimed:
 
 The owner chose **tutor + ROE-first lab**. The code lives in the separate
 `qaz-persona` repository, not in this Vera tree, so the curriculum and the
-persona keep their own release cadence. **Commit `764a56e`** on `QAZ-Persona`
-`main` (tree `58c1e84…`), pushed 2026-10-27.
+persona keep their own release cadence. **Commit `15d1c3c`** on `QAZ-Persona`
+`main` (tree `8ebe3f2…`), pushed 2026-10-27; it follows the first core commit
+`764a56e` with a fixture-scope guard.
 
 | file | role |
 |---|---|
@@ -210,7 +211,7 @@ persona keep their own release cadence. **Commit `764a56e`** on `QAZ-Persona`
 | `qaz_persona/scopes.py` | P04 `qaz-persona` vs `vera-bishop` scope contract |
 | `qaz_persona/session.py` | P02 session core the terminal will call |
 
-**46 tests pass** in that repo with `python -m unittest discover -s tests -t .`.
+**47 tests pass** in that repo with `python -m unittest discover -s tests -t .`.
 The lab test parses the module's imports and fails if any execution or network
 library appears. The two boundaries are values on the identity object, not
 prompt text. No QAZ Academy lesson is copied into the persona repo; a

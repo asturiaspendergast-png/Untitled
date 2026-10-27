@@ -91,7 +91,7 @@ counted as done.
 - **QAZ persona scope was decided: tutor + ROE-first lab.** P01 voice/register/
   boundaries, P03 tutor policy, P06 simulated no-host lab, the P04 scope
   contract and the P02 session core are built in the separate `qaz-persona`
-  repository (46 tests). P02's StitchRIP binding, P05's track generator and
+  repository (47 tests). P02's StitchRIP binding, P05's track generator and
   Vera's side of P04 remain open. The lab is a simulator, deliberately.
 - No blanket rewrite of every script was attempted. The vendored reader's
   missing `Any` import, its under-counted `max_files_limit`, and the refusal of
