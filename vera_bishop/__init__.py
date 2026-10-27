@@ -37,6 +37,8 @@ from .branches.expression.avatar import AvatarController
 from .branches.expression.body_store import BodyStore
 from .branches.expression.face import AU, Expression, FaceDriver
 from .branches.expression.rig import Rig
+from .branches.expression.self_image import MOOD_PALETTES
+from .branches.expression.self_image import build as self_image_spec
 from .branches.expression.voice import Voice
 from .branches.learning.adaptation import Adaptation
 from .branches.learning.reinforcement import Reinforcement
@@ -69,6 +71,7 @@ __all__ = [
     "ToolOutcome", "ToolStatus", "Verification", "GoalLedger", "StandingGoal",
     "BodyStore", "GoalDerivation", "KnownPoint", "Objection", "PointLedger",
     "JournalError", "JournalReport", "TickJournal",
+    "MOOD_PALETTES", "self_image_spec",
 ]
 
 

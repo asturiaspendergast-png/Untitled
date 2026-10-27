@@ -29,6 +29,7 @@ from ..branches.cognition.mobius import ClaimStatus, MobiusCircuit, threat_circu
 from ..branches.cognition.scaffold import ScaffoldCognition
 from ..branches.expression.avatar import AvatarController
 from ..branches.expression.body_store import BodyStore
+from ..branches.expression.self_image import build as build_self_image
 from ..branches.expression.voice import Voice
 from ..branches.learning.adaptation import Adaptation
 from ..branches.learning.reinforcement import Reinforcement
@@ -261,7 +262,8 @@ class VeraLoop:
         # The body receives the mood before it is asked to move, so this tick's
         # frame carries this tick's face rather than the previous one's.
         if hasattr(self.avatar, "update_affect"):
-            self.avatar.update_affect(bias, dict(self.personality.emotions))
+            self.avatar.update_affect(bias, dict(self.personality.emotions),
+                                      mood=self.personality.mood)
 
         # The life grid absorbs what was attended to: a visible trace of load.
         self.life.absorb([p.label for p in focus])
@@ -616,6 +618,9 @@ class VeraLoop:
                     "association": (self.association.snapshot()
                                     if self.association is not None else None),
                     "scaffold": scaffold_frame.to_dict(),
+                    "self_image": {key: value for key, value in build_self_image(
+                        self.personality.mood, self.identity).items()
+                        if key in ("mood", "palette", "appearance", "signature_motif")},
                     "points": {**self.points.snapshot(),
                                "falsified": [event.to_dict() for event in falsified],
                                "objection": (objection.to_dict()
@@ -729,6 +734,7 @@ class VeraLoop:
             "identity": self.identity.name,
             "body": self.body.to_dict(),
             "affect": self.personality.to_dict(),
+            "self_image": build_self_image(self.personality.mood, self.identity),
             "working_memory": self.working.snapshot(),
             "life": {"generation": self.life.generation, "alive": len(self.life.cells),
                      "activity": round(self.life.activity, 3)},

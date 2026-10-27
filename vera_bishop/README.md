@@ -4,7 +4,7 @@ One runnable system instead of ninety-one folders. Vera perceives through five
 senses, keeps a memory she cannot silently rewrite, decides one thing per tick,
 moves an avatar to do it, and answers you at a StitchRIP prompt.
 
-Working copy **5.2.16** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
+Working copy **5.2.17** (`VERSION`, `CHANGELOG.md`); `v5.2.0/vera_bishop/` is the
 frozen release of 2026-10-24 and stays byte-identical for diffing.
 
 ```
@@ -13,7 +13,7 @@ python -m vera_bishop.leaves.terminal_demo --ticks 20  # watch her think
 python -m vera_bishop.leaves.stitchrip                 # talk to her in StitchRIP
 python -m vera_bishop.limbs.godot_server --ticks 300   # drive the Godot avatar
 python -m vera_bishop.tools.godot_live_check           # prove the avatar moved
-python -m unittest discover -s vera_bishop/tests -t .  # 480 tests, 5 skipped
+python -m unittest discover -s vera_bishop/tests -t .  # 490 tests, 5 skipped
 
 The Godot project is `limbs/godot_project/` — open it in Godot 4.3+ and press
 Play. Start `godot_server` first: the bridge connects once, in `_ready`.
@@ -154,6 +154,7 @@ it moves — which is what the tool checks, instead of assuming.
 | `branches/expression/face.py` | 17 FACS action units derived from Plutchik affect, valence, pain and her own words; deterministic blinking; jaw opening from the letters she is saying |
 | `branches/expression/rig.py` | the dictionary: joint axis → bone axis, plus the seven face bones; Z-up, so flexion is x, spread is y and twist is z |
 | `branches/expression/avatar.py` | pose program → anatomy clamp → solved frame: 39 bone rotations and seven face channels |
+| `branches/expression/self_image.py` | the appearance spec she hands a renderer: mood palette + root identity, carried in the frame as `self_image`; a description, not artwork |
 | `limbs/godot_project/vera_avatar.gd` | applies the frame to the `Skeleton3D`; owns physics, not policy |
 
 Three rules hold the design together:

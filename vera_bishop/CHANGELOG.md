@@ -3,6 +3,41 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.17 — 2026-10-27 · her own appearance spec, recovered from the 2023 self-image
+
+The legacy bucket's one Vera module with no live equivalent was
+`avatar_self_image.py`: a mood palette plus an appearance description, built on
+a mock personality with the biography hardcoded. `branches/expression/self_image.py`
+is the native rewrite. The biography comes from `root.identity` — the only layer
+allowed to state it — and the mood from `branches.affect.personality`, so the
+spec cannot drift from either. It is deterministic, has no clock, no state and
+no third-party dependency.
+
+The palette set keeps the seven recovered hex pairs and adds `content` and
+`alarmed`, because the live mood model has states the 2023 mock did not. An
+unknown mood falls back to neutral and says so (`fallback: true`) rather than
+inventing a palette. The original's procedural SVG preview is deliberately not
+ported: the renderer owns drawing, and a wrong preview is worse than an honest
+spec.
+
+It rides the tick, in three places that are asserted to agree:
+`AvatarController.protocol_message()` carries `self_image` beside `bones` and
+`face`; `TickReport.mobius["self_image"]` carries the mood, palette and
+appearance; `VeraLoop.state()["self_image"]` carries the full spec. The manifest
+names the module, and the package exports `MOOD_PALETTES` and `self_image_spec`.
+Ten tests in `tests/test_self_image.py` cover palette completeness, hex validity,
+root ownership, mood→palette difference, neutral fallback, determinism and a
+loop-level test that the frame, report and state carry the same spec.
+
+**Honest limit:** the Godot scene does not read the field yet, and `GODOT_BIN` is
+unset here, so this is a description in the protocol, not a visible change in the
+renderer. Nothing in the tick's decisions changed.
+
+**Recorded, not changed:** `Personality._label` tests `joy > 0.25 → content`
+before the playful branch, so `playful` is unreachable. Its palette is kept; the
+label ordering is a separate decision because changing it would relabel her
+moods.
+
 ## 5.2.16 — 2026-10-26 · one tick, one commit; a point is trusted only while true
 
 The remaining half of the crash story, plus the owner's trust rule for

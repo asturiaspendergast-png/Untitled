@@ -30,9 +30,11 @@ import time
 from typing import Any, Callable
 
 from ...bark.contracts import ActionType, ActionResult, BodyState, Intent
+from ...root.identity import IDENTITY, VeraIdentity
 from .anatomy import Anatomy, Injury
 from .face import FaceDriver
 from .rig import Rig
+from .self_image import build as build_self_image
 
 #: Distance at which a move counts as arrived rather than still travelling.
 ARRIVAL_RADIUS = 0.18
@@ -55,6 +57,7 @@ class AvatarController:
         energy_cost: float = 0.006,
         emit: Callable[[dict], None] | None = None,
         anatomy: Anatomy | None = None,
+        identity: VeraIdentity = IDENTITY,
     ) -> None:
         self.speed = speed
         self.bounds = bounds
@@ -66,6 +69,8 @@ class AvatarController:
         self.anatomy = anatomy or Anatomy()
         self.rig = Rig(self.anatomy)
         self.face = FaceDriver()
+        self.identity = identity
+        self.mood = "neutral"
         self.tick = 0
         self.phase = 0.0
         self.affect: dict[str, float] = {}
@@ -73,11 +78,14 @@ class AvatarController:
         self.last_frame: dict[str, Any] = {}
 
     # ------------------------------------------------------------- state in
-    def update_affect(self, bias: dict[str, float], emotions: dict[str, float] | None = None) -> None:
+    def update_affect(self, bias: dict[str, float], emotions: dict[str, float] | None = None,
+                      mood: str | None = None) -> None:
         """The loop hands her mood down once a tick; the body does not invent it."""
         self.affect = dict(bias)
         if emotions is not None:
             self.emotions = dict(emotions)
+        if mood:
+            self.mood = str(mood)
 
     # ------------------------------------------------------------- helpers
     def _resolve_target(self, intent: Intent) -> tuple[float, float] | None:
@@ -161,6 +169,7 @@ class AvatarController:
             "expression": expression.describe(),
             "bones": solved.to_dict()["bones"],
             "face": solved.to_dict()["face"],
+            "self_image": build_self_image(self.mood, self.identity),
         }
         if intent.action is ActionType.MOVE:
             target = self._resolve_target(intent)

@@ -30,7 +30,8 @@ vera_bishop/
 │   │                         consolidation.py  points.py (where a thing was, flagged true/false)
 │   ├── affect/               personality.py  (OCEAN · Plutchik · relationship · Irish voice)
 │   ├── learning/             reinforcement.py  adaptation.py
-│   ├── expression/           avatar.py  anatomy.py  body_store.py  face.py  rig.py  voice.py
+│   ├── expression/           avatar.py  anatomy.py  body_store.py  face.py  rig.py
+│   │                         self_image.py  voice.py
 │   └── action/               executive.py  goals.py  router.py  front.py
 │
 ├── limbs/                    adapters to bodies and hosts
@@ -79,7 +80,7 @@ vera_bishop/
 │   └── godot_live_check.py   runs the real scene headless and reads the bones back
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    480 tests, 5 skipped
+└── tests/                    490 tests, 5 skipped
 ```
 
 ## One tick, in order

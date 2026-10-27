@@ -63,6 +63,7 @@ TREE: tuple[Node, ...] = (
     Node("branch:learning", "branches.learning.reinforcement", "prediction error -> reliability"),
     Node("branch:learning", "branches.learning.adaptation", "bounded exploration adapted by harm and success"),
     Node("branch:expression", "branches.expression.avatar", "accepted intent -> movement + solved frame"),
+    Node("branch:expression", "branches.expression.self_image", "appearance spec from identity and mood, carried in the frame"),
     Node("branch:expression", "branches.expression.anatomy", "joint kinds, ranges, dislocation, fracture, healing"),
     Node("branch:expression", "branches.expression.face", "action units from affect, pain and speech"),
     Node("branch:expression", "branches.expression.rig", "her joints -> the wardrobe bones, channel by channel"),
