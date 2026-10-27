@@ -4,7 +4,7 @@
 of AI models; strengthen the scripts; read every QAZ file to build the persona.
 
 This note records what was measured, what was built, and what was deliberately
-not built. Version 5.2.18.
+not built. Versions 5.2.18–5.2.19.
 
 ## 1. Could she ingest files before this pass?
 
