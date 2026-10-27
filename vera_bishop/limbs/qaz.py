@@ -7,8 +7,9 @@ more:
 
 * ``qaz`` is a builtin in the same registry ``vera`` uses, so the student talks
   to her in the shell that already exists;
-* her memory is the codex, read through :class:`ScopedSearch`, which refuses any
-  scope except ``qaz-persona`` — the persona cannot even ask for Vera's;
+* her memory is the codex, read through :class:`ScopedSearch`, which holds the
+  allow-list ``qaz-persona`` plus ``qaz-academy`` and refuses ``vera-bishop``
+  before any query — the persona cannot even ask for Vera's;
 * her citations are resolved against what was actually ingested: the lesson
   pack record, and the ``#part-NNNN-of-NNNN`` record of ``academy.json`` that
   contains the lesson id, with that part's stored character offsets.
