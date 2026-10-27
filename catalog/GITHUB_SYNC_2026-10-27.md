@@ -1,0 +1,94 @@
+# GitHub — is the repo identical to the worktree?
+
+**Checked:** 2026-10-27, from `catalog-pass`. Remote:
+`github.com:asturiaspendergast-png/Untitled.git` (private).
+
+The short answer: **yes, for everything tracked.** The commit *and the tree
+object* matched before this pass, and they match again after the new commits.
+There are two deliberate exclusions — raw Drive intake and build staging — which
+are listed in §3 with the reason and the proof that they contain nothing unique
+to Vera's code.
+
+---
+
+## 1. Before this pass
+
+| Measure | Value |
+|---|---|
+| Local `HEAD` | `0b046f45ef1bd8e1b9b9abc59dd1dfc53d62baf5` |
+| Remote `main` | `0b046f45ef1bd8e1b9b9abc59dd1dfc53d62baf5` |
+| Local tree | `965d26a224437daf39e336b316ba1e1ce737d82a` |
+| Remote tree | `965d26a224437daf39e336b316ba1e1ce737d82a` |
+| Ahead / behind | `0 / 0` |
+| Tracked files | 3,265 |
+| `git status --short` | empty |
+
+A matching commit hash already implies a matching tree, but the tree hash is
+printed as well so the check does not rest on reading the log.
+
+## 2. After this pass
+
+Two content commits, then this document:
+
+| Commit | What it carries |
+|---|---|
+| `ab0c833` | `branches/expression/self_image.py`, its 10 tests, the frame/report/state wiring, version 5.2.17 and the docs that describe it |
+| `b1ee6d8` | `catalog/INTAKE_2026-10-27_LEGACY_UNVERIFIED.md` and the four preserved documents in `catalog/legacy/` |
+| this commit | this file |
+
+The same two hashes — `HEAD` and `origin/main` — and the same `HEAD^{tree}` /
+`origin/main^{tree}` pair are the verification. Re-run them after the push:
+
+```bash
+export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/qaz_untitled2 -o IdentitiesOnly=yes"
+git fetch origin main
+git rev-parse HEAD origin/main            # the same hash twice
+git rev-parse 'HEAD^{tree}' 'origin/main^{tree}'   # the same tree twice
+git rev-list --left-right --count HEAD...origin/main   # 0  0
+git status --short                        # empty
+```
+
+No token, key or password is stored in this repository or in this document. The
+push uses the deploy key already registered on the repo; its fingerprint is
+`SHA256:URyI/RZExkkrCEISgcUjazXpnGODYZdiUFrsr0DKqq0`.
+
+## 3. What "identical" does not include, by design
+
+`git status` is clean because these paths are in `.gitignore`. They exist on
+disk and are **not** on GitHub:
+
+| Path | Size / content | Why it is not published |
+|---|---|---|
+| `intake/` | 84 MB of raw Drive drops (`vera_files`, `vera_2026-10-26`, `random_finds`) | Raw manuscripts and third-party zips; the evaluated record is `catalog/INTAKE_*.md`. Publishing it would put other people's text and binaries in the repo. |
+| `.upload/` | 8.6 MB snapshot archives built from HEAD | Build artefacts; the SHA-256 record is in `deliverables/drive/`. |
+| `.archive-staging/` | 22 MB staging of an older StitchReaperOS tree | Staging by definition; the tracked equivalent is `v5.2.0/`. |
+| `drive_dl/` | 216 KB of downloaded Drive pages | Includes signed download URLs that expire. |
+| `split_repos/` | per-project split trees | Each has, or will have, its own remote. |
+| `artifacts/verify/` | migration scratch | Contains signed URLs (`parts.psv`). |
+| `vera_src/` (root) | 246 files, many `__pycache__` | **Verified as a byte-identical subset** of the tracked `v5.2.0/vera_src/`: 0 files with a relative path that is absent from the tracked copy, 0 differing files. |
+
+Everything else on disk is tracked: `git ls-files | wc -l` is the authority, and
+`git status --short` being empty means no tracked file is modified, added or
+deleted outside a commit.
+
+The generated caches (`__pycache__/`, `.pytest_cache/`, the Godot `.godot/`
+directory) are also ignored, which is normal and not a content gap.
+
+## 4. Branches
+
+| Branch | Relation to `origin/main` | Verdict |
+|---|---|---|
+| `catalog-pass` | at `origin/main` before this pass; carries the new commits | the working branch |
+| `freebuff/8c34f76425c3fa75a3290502` | 54 behind, 2 ahead; **0 files that are not on `main`**, 1,761 deletions relative to it | older cloud worktree; strictly contained |
+| `release/versioned-snapshots` | 0 files that are not on `main`, 704 deletions | older snapshot layout; contained |
+| `freebuff-base` | 0 files that are not on `main`, 3,265 deletions | the empty base; contained |
+
+No branch holds work that is missing from `main`. The three older branches are
+kept for history, not as a second source of truth.
+
+## 5. What was not checked
+
+* GitHub's rendered UI, Actions, issues and releases: this check is about the
+  git objects, not the web surface.
+* Drive: this document says nothing about the archive delivery; that remains
+  the manual step recorded in `deliverables/drive/` and the 5.2.16 review.
