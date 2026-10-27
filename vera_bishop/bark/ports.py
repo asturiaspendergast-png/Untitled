@@ -61,6 +61,7 @@ class MemoryPort(Protocol):
         *,
         scope: str | None = None,
         dry_run: bool = False,
+        chunk_over_cap: bool = False,
     ) -> dict[str, Any]: ...
 
     def count(self) -> int: ...

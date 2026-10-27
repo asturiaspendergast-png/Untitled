@@ -10,6 +10,10 @@ from .errors import ValidationError
 from .service import MAX_CONTENT_BYTES, MemoryService
 from .text import content_digest
 
+#: Discovery may report a file larger than one record so the caller can stream
+#: it in chunks. Storing a single record is still capped by MAX_CONTENT_BYTES.
+MAX_DISCOVERY_BYTES = 64_000_000
+
 SUPPORTED_EXTENSIONS = {
     ".md", ".markdown", ".txt", ".rst", ".py", ".json", ".jsonl", ".yaml", ".yml", ".toml",
     ".ini", ".cfg", ".csv", ".tsv", ".log", ".xml", ".html", ".htm", ".sql", ".sh", ".bash",
@@ -60,7 +64,13 @@ def discover_text_files(
     max_files: int = 500,
     max_file_bytes: int = MAX_CONTENT_BYTES,
 ) -> dict[str, Any]:
-    """Find candidate UTF-8 text files without reading file bodies or following symlinks."""
+    """Find candidate UTF-8 text files without reading bodies or following symlinks.
+
+    ``max_file_bytes`` is a discovery cap, not the per-record content cap. A
+    caller that intends to stream an oversized file into parts can raise it to
+    ``MAX_DISCOVERY_BYTES``; ``ingest_text_file`` still refuses a body over
+    ``MAX_CONTENT_BYTES``.
+    """
     original = Path(target).expanduser()
     if original.is_symlink():
         raise ValidationError("The requested ingest root is a symbolic link; choose the real path explicitly.")
@@ -69,8 +79,8 @@ def discover_text_files(
     root = original.resolve()
     if max_files < 1 or max_files > 5000:
         raise ValidationError("max_files must be between 1 and 5000.")
-    if max_file_bytes < 1 or max_file_bytes > MAX_CONTENT_BYTES:
-        raise ValidationError(f"max_file_bytes must be between 1 and {MAX_CONTENT_BYTES}.")
+    if max_file_bytes < 1 or max_file_bytes > MAX_DISCOVERY_BYTES:
+        raise ValidationError(f"max_file_bytes must be between 1 and {MAX_DISCOVERY_BYTES}.")
 
     found: list[Path] = []
     skipped: dict[str, int] = {}

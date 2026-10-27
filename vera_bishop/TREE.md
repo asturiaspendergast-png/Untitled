@@ -82,7 +82,7 @@ vera_bishop/
 │   └── godot_live_check.py   runs the real scene headless and reads the bones back
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, MIT-licensed; reader patched
-└── tests/                    504 tests, 5 skipped
+└── tests/                    509 tests, 5 skipped
 ```
 
 ## One tick, in order

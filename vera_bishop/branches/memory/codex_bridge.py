@@ -20,9 +20,12 @@ from ...bark.errors import MemorySystemError
 from ...vendor.veracodex import MemoryService
 from ...vendor.veracodex.errors import VeraCodexError
 from .ingestion import (
+    DEFAULT_CHUNK_CHARS,
     DEFAULT_MAX_FILE_BYTES,
     DEFAULT_MAX_FILES,
+    DEFAULT_MAX_PARTS,
     DEFAULT_MAX_TOTAL_BYTES,
+    MAX_CHUNKED_FILE_BYTES,
     ingest_folder as _ingest_folder,
 )
 
@@ -122,6 +125,10 @@ class CodexBridge:
         max_total_bytes: int = DEFAULT_MAX_TOTAL_BYTES,
         include_hidden: bool = False,
         dry_run: bool = False,
+        chunk_over_cap: bool = False,
+        chunk_chars: int = DEFAULT_CHUNK_CHARS,
+        max_chunked_bytes: int = MAX_CHUNKED_FILE_BYTES,
+        max_parts: int = DEFAULT_MAX_PARTS,
     ) -> dict[str, Any]:
         """Ingest an allow-listed text tree into this bridge's scope.
 
@@ -142,6 +149,10 @@ class CodexBridge:
             max_total_bytes=max_total_bytes,
             include_hidden=include_hidden,
             dry_run=dry_run,
+            chunk_over_cap=chunk_over_cap,
+            chunk_chars=chunk_chars,
+            max_chunked_bytes=max_chunked_bytes,
+            max_parts=max_parts,
         )
 
     # --------------------------------------------------------------- reads

@@ -142,6 +142,107 @@ class TestIngestion(unittest.TestCase):
         self.assertEqual(sources, sorted(sources, key=str.casefold))
         self.assertEqual(sources, [item["source"] for item in second["items"]])
 
+    def _large_text(self, size: int = 250_000) -> str:
+        head = "HEADMARK " + "a" * 1000
+        middle = "MIDMARK " + "b" * 1000
+        tail = "TAILMARK " + "c" * 1000
+        filler = "x" * max(0, size - len(head) - len(middle) - len(tail))
+        half = len(filler) // 2
+        return head + filler[:half] + middle + filler[half:] + tail
+
+    def test_chunked_reads_a_file_over_one_record_cap(self):
+        content = self._large_text()
+        self.write("big.txt", content)
+
+        report = self.bridge.ingest_folder(
+            self.root,
+            max_file_bytes=1000,
+            max_total_bytes=1_000_000,
+            chunk_over_cap=True,
+            chunk_chars=100_000,
+        )
+        self.assertEqual(report["created"], 1)
+        self.assertEqual(report["chunked_files"], 1)
+        self.assertEqual(report["chunks_created"], 3)
+        self.assertEqual(report["records_after"], 3)
+        self.assertEqual(report["items"][0]["status"], "chunked")
+        self.assertEqual(report["items"][0]["parts"], 3)
+
+        parts = self.bridge.service.find_source_records(
+            source="file:corpus/big.txt#part-0001-of-0003", scope="vera-bishop"
+        )
+        self.assertEqual(len(parts), 1)
+        metadata = parts[0]["metadata"]
+        self.assertEqual(metadata["part"], 1)
+        self.assertEqual(metadata["parts"], 3)
+        self.assertEqual(metadata["char_start"], 0)
+        self.assertEqual(len(metadata["parent_sha256"]), 64)
+        self.assertTrue(self.bridge.recall("TAILMARK", kind="source"))
+
+        again = self.bridge.ingest_folder(
+            self.root,
+            max_file_bytes=1000,
+            max_total_bytes=1_000_000,
+            chunk_over_cap=True,
+            chunk_chars=100_000,
+        )
+        self.assertEqual(again["created"], 0)
+        self.assertEqual(again["chunks_unchanged"], 3)
+        self.assertEqual(again["records_after"], 3)
+
+    def test_chunking_is_opt_in(self):
+        self.write("big.txt", self._large_text(2000))
+
+        report = self.bridge.ingest_folder(self.root, max_file_bytes=1000)
+        self.assertEqual(report["created"], 0)
+        self.assertEqual(report["skipped_by_reason"].get("over_size_limit"), 1)
+        self.assertEqual(report["records_after"], 0)
+
+    def test_too_large_to_chunk_is_reported_by_name(self):
+        self.write("big.txt", self._large_text(2000))
+
+        report = self.bridge.ingest_folder(
+            self.root,
+            max_file_bytes=1000,
+            max_total_bytes=1_000_000,
+            chunk_over_cap=True,
+            max_chunked_bytes=1500,
+            chunk_chars=1000,
+        )
+        self.assertEqual(report["created"], 0)
+        self.assertEqual(report["skipped_by_reason"].get("too_large_to_chunk"), 1)
+
+    def test_chunked_nul_fails_before_any_part_is_written(self):
+        payload = "a" * 1500 + "\x00" + "b" * 1000
+        self.write("bad.txt", payload)
+
+        report = self.bridge.ingest_folder(
+            self.root,
+            max_file_bytes=1000,
+            max_total_bytes=1_000_000,
+            chunk_over_cap=True,
+            chunk_chars=1000,
+        )
+        self.assertEqual(report["created"], 0)
+        self.assertEqual(report["failed"], 1)
+        self.assertEqual(report["records_after"], 0)
+        self.assertEqual(report["items"][0]["error_type"], "ValidationError")
+
+    def test_chunked_dry_run_writes_nothing(self):
+        self.write("big.txt", self._large_text(2000))
+
+        report = self.bridge.ingest_folder(
+            self.root,
+            max_file_bytes=1000,
+            max_total_bytes=1_000_000,
+            chunk_over_cap=True,
+            chunk_chars=1000,
+            dry_run=True,
+        )
+        self.assertEqual(report["would_chunk"], 1)
+        self.assertEqual(report["created"], 0)
+        self.assertEqual(report["records_after"], 0)
+
     def test_the_loop_holds_the_same_port(self):
         self.write("alpha.md", "# Alpha\nReachable through build().")
         loop = build(str(self.home))

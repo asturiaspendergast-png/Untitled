@@ -3,6 +3,41 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.19 — 2026-10-27 · over-cap text is streamed in parts, not lost
+
+The 256 KB per-file cap is correct for one codex record, but two generated QAZ
+files are larger than a record: `data/academy.json` is 3.46 MB and
+`site/index.html` is 3.31 MB. Skipping them was honest but incomplete, because
+the owner asked for every file. `ingest_chunked_text_file` now reads such a file
+in parts, and `--chunk-over-cap` is the explicit opt-in.
+
+The first pass validates the whole body (strict UTF-8, no NULs, every part
+below the codex's record cap) and hashes the parent; the second pass writes. A
+NUL therefore fails the file before any part exists. Each part stores its
+`part`/`parts`, exact `char_start`/`char_end`, its own SHA-256, the parent
+SHA-256 and the source label with `#part-0001-of-0029`, so a citation can name
+a part without pretending it is the whole file. Parts are independently
+idempotent; a changed file supersedes the older parts. Defaults are 120,000
+characters per part (at most 480 KB even for four-byte code points), 64 MB per
+file and 1000 parts. A file beyond either guard is reported as
+`too_large_to_chunk` or a failure, not silently truncated.
+
+The ordinary path is untouched when the flag is absent: the same file is still
+`over_size_limit`, not an implicit chunked read.
+
+**Measured on the full QAZ corpus, fresh codex** (`--chunk-over-cap`, 500 files,
+256 KB normal cap, 12 MB run budget): **397 files accepted, 10,132,172 bytes,
+57 parts, 452 records, 0 failed**; second run **397 files unchanged, 57 parts
+unchanged, 0 created, 452 records**. The two chunked files were 29 and 28 parts.
+The only skips were one empty file and two ignored directories. This supersedes
+the 5.2.18 figure of 395 files / 3,352,254 bytes, which skipped the generated
+pair.
+
+`tests/test_ingestion_bridge.py` grows to **19 tests** (five new: chunked read
+and re-run, opt-in behaviour, size guard, NUL-before-write, dry-run). Full Vera
+suite: **509 tests, OK, 5 skipped**. No binary, no weights, no PDF extraction,
+no host access; chunking is for oversized *text* only.
+
 ## 5.2.18 — 2026-10-27 · she can be taught a folder, within two caps
 
 The codex could already store one allow-listed text file safely, but only its

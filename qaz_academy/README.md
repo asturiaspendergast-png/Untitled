@@ -189,13 +189,15 @@ the local machine:
 python -m vera_bishop.tools.ingest qaz_academy --scope qaz-academy
 ```
 
-Measured on this checkout: 395 files, 3,352,254 bytes, 0 failures, then 395
-unchanged on a second run. The two generated files over the 256 KB per-file cap
-(`data/academy.json` and `site/index.html`) are reported as skipped; the lesson
-packs that generate them are ingested. The default `vera-bishop` scope cannot
-see `qaz-academy` records. This is memory, not a persona: QAZ's voice and
-permissions live in `split_repos/qaz-persona` and remain gated on the owner's
-tutor-versus-lab decision.
+Measured on this checkout: 397 files, 10,132,172 bytes, 57 parts, 452 records,
+0 failures, then 397 files and 57 parts unchanged on a second run. The two
+generated files over the 256 KB per-file cap are now read with
+`--chunk-over-cap`: `data/academy.json` in 29 parts and `site/index.html` in 28,
+with exact character offsets and a parent hash. The default `vera-bishop` scope
+cannot see `qaz-academy` records. This is memory, not a persona: QAZ's voice and
+permissions live in `split_repos/qaz-persona`; the owner chose tutor plus the
+ROE-first lab on 2026-10-27, and that repo now holds P01/P03/P06 plus the P04
+scope contract and P02 session core.
 
 ## What is not claimed
 

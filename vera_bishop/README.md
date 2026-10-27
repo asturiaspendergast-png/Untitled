@@ -149,14 +149,18 @@ Only the codex allow-list is read (Markdown, Python and other source, HTML, CSV,
 JSON, YAML, plain text); content is stored verbatim with its SHA-256 and is never
 executed. Symlinks, secret-like names, NUL bytes and non-UTF-8 files are refused.
 Two caps apply: **256 KB per file** and **8 MB per run** by default. A file over
-either cap appears in `skipped_by_reason` — it is not silently dropped. Re-running
-the same tree is idempotent; a changed file supersedes its old record.
+either cap appears in `skipped_by_reason` — it is not silently dropped. Add
+`--chunk-over-cap` to stream an oversized text file in parts instead: each part
+carries its part number, exact character offsets, its own SHA-256 and the parent
+file's SHA-256. Defaults are 120,000 characters per part, 64 MB per file and 1,000
+parts; beyond that it is reported, never truncated. Re-running the same tree is
+idempotent; a changed file supersedes its old record.
 
-Measured on this repository's QAZ corpus: **395 files, 3,352,254 bytes, 0
-failures**, then **395 unchanged** on the second run. The two generated files over
-the cap (`qaz_academy/data/academy.json`, `qaz_academy/site/index.html`) were
-skipped and named; the lesson packs that generate them were ingested. Memory
-scopes are real: a `qaz-academy` record is invisible to the `vera-bishop` scope.
+Measured on the full QAZ corpus in a fresh codex: **397 files, 10,132,172 bytes,
+57 parts, 452 records, 0 failures**, then **397 files and 57 parts unchanged** on
+the second run. The two generated files are now included rather than skipped:
+`data/academy.json` in 29 parts and `site/index.html` in 28. Memory scopes are
+real: a `qaz-academy` record is invisible to the `vera-bishop` scope.
 
 Model weights are not text. `.gguf`, `.safetensors` and `.bin` are outside the
 allow-list, and a real weight file exceeds the cap; ingest a model card, config or

@@ -73,22 +73,26 @@ with more code.
 Items 5–9 stay parked or blocked; each has an explicit reason above, and none is
 counted as done.
 
-## 4. Update — 2026-10-27 (5.2.18)
+## 4. Update — 2026-10-27 (5.2.18–5.2.19)
 
 - **Folder ingestion is done and measured.** `CodexBridge.ingest_folder` and
   `python -m vera_bishop.tools.ingest` read only allow-listed UTF-8 text, with a
-  256 KB per-file cap and an 8 MB per-run cap; over-cap files are reported, not
-  dropped. QAZ: 395 files / 3,352,254 bytes created, 0 failed, 395 unchanged on
-  re-run; the two generated files over the cap were skipped. Suite: **504
-  tests, OK, 5 skipped**. Proof: `test_ingestion_bridge.py` (14 tests),
+  256 KB per-file cap and an 8 MB per-run cap. `--chunk-over-cap` streams a
+  larger text file in parts (120k characters each, 64 MB/1000 parts maximum),
+  each part carrying exact offsets and a parent hash. QAZ, fresh codex: **397
+  files / 10,132,172 bytes / 57 parts / 452 records, 0 failed**, then **397
+  files and 57 parts unchanged** on re-run. The two generated files are no
+  longer skipped: `academy.json` 29 parts, `site/index.html` 28. Suite: **509
+  tests, OK, 5 skipped**. Proof: `test_ingestion_bridge.py` (19 tests),
   `catalog/INGESTION_AND_QAZ_2026-10-27.md`.
 - **The Drive folder `Ai models to eat` was empty** (0 children) at read time;
   no model file was eaten. Weights are not text and are refused by design;
   model cards/configs are the ingestible part.
-- **QAZ persona is still gated**, now with its own record: the persona repo's
-  README says no code should be written until the tutor-versus-security-lab
-  scope question is answered. Nothing was invented. This is a new owner
-  decision, separate from the QAZ Phase 4 synonym/embeddings choice above.
+- **QAZ persona scope was decided: tutor + ROE-first lab.** P01 voice/register/
+  boundaries, P03 tutor policy, P06 simulated no-host lab, the P04 scope
+  contract and the P02 session core are built in the separate `qaz-persona`
+  repository (46 tests). P02's StitchRIP binding, P05's track generator and
+  Vera's side of P04 remain open. The lab is a simulator, deliberately.
 - No blanket rewrite of every script was attempted. The vendored reader's
   missing `Any` import, its under-counted `max_files_limit`, and the refusal of
   `VERSION` were fixed; a wholesale rewrite without a measured defect would be

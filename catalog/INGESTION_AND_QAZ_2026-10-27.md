@@ -43,32 +43,37 @@ around the memory branch into the vendor module. That is the gap 5.2.18 closes.
 Command (reproducible; the codex home is outside the repo on purpose):
 
 ```bash
-rm -rf /tmp/qaz_codex
+rm -rf /tmp/qaz_codex_full
 python -m vera_bishop.tools.ingest qaz_academy \
-  --home /tmp/qaz_codex --scope qaz-academy \
-  --max-files 500 --max-file-bytes 262144 --max-total-bytes 12000000
+  --home /tmp/qaz_codex_full --scope qaz-academy \
+  --max-files 500 --max-file-bytes 262144 --max-total-bytes 12000000 \
+  --chunk-over-cap
 ```
 
 Result:
 
 | field | value |
 |---|---|
-| files discovered | 395 |
-| created | 395 |
+| files discovered | 397 |
+| created | 397 |
 | failed | 0 |
-| bytes stored | 3,352,254 |
-| records after | 395 |
-| second run | 0 created, 395 unchanged, 395 records |
-| skipped | 2 `over_size_limit`, 1 `empty_file`, 2 `ignored_directory` |
+| bytes stored | 10,132,172 |
+| chunked files | 2 |
+| parts created | 57 |
+| records after | 452 |
+| second run | 0 created, 397 files unchanged, 57 parts unchanged, 452 records |
+| skipped | 1 `empty_file`, 2 `ignored_directory` |
 
-The two oversized files are generated artefacts, not sources:
-`qaz_academy/data/academy.json` (3,463,529 B) and `qaz_academy/site/index.html`
-(3,315,602 B). The 360 lesson packs, the docs, the Python and the catalogs that
-produce them were ingested. The empty file is `qaz_academy/tests/__init__.py`;
-the ignored directories are `__pycache__` and the repository metadata. The
-six-byte `VERSION` file was initially refused as an unknown extensionless name;
-the allow-list now includes `VERSION`, which is why the count is 395 rather
-than 394.
+The two formerly skipped files are now read in parts: `data/academy.json`
+(3,463,529 B) in **29 parts** and `site/index.html` (3,315,602 B) in **28
+parts**. Each part carries `part`/`parts`, exact `char_start`/`char_end`, its
+own SHA-256 and the parent file's SHA-256; the source label ends
+`#part-0001-of-0029`. A NUL or invalid UTF-8 fails the file before any part is
+written. The 360 lesson packs, the docs and the Python remain one record each.
+The empty file is `qaz_academy/tests/__init__.py`; the ignored directories are
+`__pycache__` and the repository metadata. The six-byte `VERSION` file was
+initially refused as an unknown extensionless name; the allow-list now includes
+`VERSION`.
 
 Recall from the `qaz-academy` scope, queried after the run:
 
@@ -86,11 +91,12 @@ passages, only that the content is stored and retrievable.
 ### HTML
 
 QAZ does appear in HTML: `qaz_academy/site/index.html`, generated from
-`data/academy.json`. Both files exceed the 256 KB per-file cap and are reported
-as skipped; the lesson packs they are generated from were ingested, so skipping
-the generated copy loses no source text. The other HTML in the repository is
-the mathematics workbook/placement generators, not QAZ. No unnamed QAZ HTML
-document was found beyond the generated site.
+`data/academy.json`. Both exceed the 256 KB record cap and are now read with
+`--chunk-over-cap` (29 and 28 parts respectively). Each chunk is stored with
+its exact offsets; a query that hits a part can cite the part and the parent
+hash rather than pretending it read the whole file. The other HTML in the
+repository is the mathematics workbook/placement generators, not QAZ. No
+unnamed QAZ HTML document was found beyond the generated site.
 
 ## 3. The Drive folder `Ai models to eat`
 
@@ -119,7 +125,7 @@ When it is populated, the distinction that matters is:
   not give her knowledge; it would require an inference runtime, which is a
   separate design decision and is not present in this tree.
 
-## 4. QAZ persona: read, blocked, not invented
+## 4. QAZ persona: read before the decision, then built
 
 Every text file in `split_repos/qaz-persona` was read and ingested into a
 separate `qaz-persona` scope: `README.md` (1,989 B) and
@@ -134,29 +140,25 @@ The two boundaries are explicit and both survive in the ingested text:
    students are adults. Demanding-mentor energy stays; romantic-coded energy
    does not.
 
-The persona repository says, in its own words, **"It deliberately contains no
+The persona repository said, in its own words, **"It deliberately contains no
 code yet"** and **"Nothing here should be built until that is answered"** —
 where "that" is the open scope decision:
 
 > Is QAZ a **tutor only**, or a tutor that also operates the security lab?
 
-That maps to `catalog/RATIFICATION_2026-10-25.md` §P:
+That maps to `catalog/RATIFICATION_2026-10-25.md` §P. **The owner answered on
+2026-10-27: tutor plus the ROE-first security lab.** The initial pass correctly
+wrote no persona code before that answer. The implementation is now in
+§7.
 
-| id | item | state |
+| id | item | state after the decision |
 |---|---|---|
-| P01 | Persona module (voice, register, boundaries) | not built |
-| P02 | Terminal interactivity at the StitchRIP prompt | not built |
-| P03 | Programming-tutor behaviour, "no script-kiddie tolerance" rules | not built |
-| P04 | QAZ ↔ Vera boundary: two personas, shared terminal, separate scopes | not built |
-| P05 | Personal programming course track | not built |
-| P06 | ROE-first lab harness (no host access) | not built |
-
-The answer changes what the persona is *allowed to do*, not only how she
-sounds, so writing the module now would be guessing a permission boundary. No
-persona code, terminal builtin, lab harness or "hacked terminal" intro was
-written. What exists now is the evidence needed for that decision: the
-boundaries are stored, the curriculum is searchable, and the scope question is
-named rather than silently resolved.
+| P01 | Persona module (voice, register, boundaries) | built |
+| P02 | Terminal interactivity at the StitchRIP prompt | session core built; terminal binding pending |
+| P03 | Programming-tutor behaviour, "no script-kiddie tolerance" rules | built |
+| P04 | QAZ ↔ Vera boundary: two personas, shared terminal, separate scopes | contract built; Vera adapter pending |
+| P05 | Personal programming course track | lesson/curriculum seam only; track generator pending |
+| P06 | ROE-first lab harness (no host access) | built as a simulator |
 
 ## 5. Strengthening pass, and its limits
 
@@ -179,14 +181,40 @@ Not done, and not claimed:
 - No PDF/DOCX/OCR extraction. Only UTF-8 text on the allow-list.
 - No embeddings, no synonym layer, no inference. Recall remains lexical.
 - No automatic folder watching, no background ingestion, no network.
-- The measured codex lives in `/tmp/qaz_codex`; the 395 records are not
-  committed. The command and the corpus are, so the state is reproducible.
+- The measured codex lives in `/tmp/qaz_codex_full`; the 452 records (395
+  whole files + 57 parts) are not committed. The command and the corpus are, so
+  the state is reproducible.
 
 ## 6. Next decisions
 
-1. **QAZ persona scope:** tutor only (P01–P05, no lab) or tutor plus ROE-first
-   security lab (P06)? Until this is answered, no persona code is written.
+1. **QAZ persona integration:** bind `QazSession` at the StitchRIP prompt (P02),
+   connect `CurriculumPort` to `qaz_academy.retrieval` (P05), and add Vera's side
+   of the scope contract (P04). The permission decision is no longer open.
 2. **QAZ Phase 4:** synonym layer or embeddings — still the owner's choice,
    with the Phase 3 measurement in `catalog/BLOB_INDEX_PLAN.md`.
 3. If the Drive folder is populated: put model cards/configs in it and run the
    command above; weights are intentionally refused.
+
+## 7. QAZ persona implementation — 2026-10-27
+
+The owner chose **tutor + ROE-first lab**. The code lives in the separate
+`qaz-persona` repository, not in this Vera tree, so the curriculum and the
+persona keep their own release cadence.
+
+| file | role |
+|---|---|
+| `qaz_persona/identity.py` | P01 voice, register, both boundaries |
+| `qaz_persona/tutor.py` | P03 diagnose → hint → shape → demonstrate → challenge; finished-script refusal; citation seam |
+| `qaz_persona/lab.py` | P06 ROE-first simulator; `list`/`read`/`scan` only; no subprocess, socket, host or network |
+| `qaz_persona/scopes.py` | P04 `qaz-persona` vs `vera-bishop` scope contract |
+| `qaz_persona/session.py` | P02 session core the terminal will call |
+
+**46 tests pass** in that repo with `python -m unittest discover -s tests -t .`.
+The lab test parses the module's imports and fails if any execution or network
+library appears. The two boundaries are values on the identity object, not
+prompt text. No QAZ Academy lesson is copied into the persona repo; a
+`LessonRef` citation is supplied by the curriculum seam and never invented.
+
+Still open there: the StitchRIP binding, the P05 track generator, and Vera's
+side of the scope adapter. The lab is a simulator, not a real range; giving it a
+target is a separate security decision.
