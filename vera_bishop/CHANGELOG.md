@@ -3,6 +3,58 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.18 — 2026-10-27 · she can be taught a folder, within two caps
+
+The codex could already store one allow-listed text file safely, but only its
+own command line could reach that reader. The port the loop holds,
+`CodexBridge`, had no ingest method, so teaching Vera a folder meant reaching
+around her memory branch into the vendor. `branches/memory/ingestion.py` is the
+missing port: discovery first, then one bounded write per file, with a stable
+report. `CodexBridge.ingest_folder` exposes it and
+`python -m vera_bishop.tools.ingest` is the host command.
+
+Two caps apply. `max_file_bytes` (default 256 KB) refuses one huge file;
+`max_total_bytes` (default 8 MB) refuses a long tail of merely-large ones. A
+file over either cap is counted under `skipped_by_reason`, never dropped
+silently. Symlinks, secret-like names, NUL bytes, non-UTF-8 bodies and
+extensions outside the codex allow-list are refused; content is stored and
+never executed. There is no clock and no thread: files are visited in sorted
+order, so the same tree produces the same report. Ingestion is an explicit host
+act, not a tick act, so a run cannot quietly rewrite her memory.
+
+**Measured on the QAZ Academy corpus** (`--scope qaz-academy`, max 500 files /
+256 KB each / 12 MB total): **395 files created, 3,352,254 bytes stored, 0
+failed**; second run **395 unchanged, 0 created**; records 395 → 395. Two
+generated files were over the per-file cap and are named in the report rather
+than lost: `qaz_academy/data/academy.json` (3.46 MB) and
+`qaz_academy/site/index.html` (3.31 MB); the lesson packs and docs that generate
+them were ingested. One empty file and two ignored directories were counted. Recall from that scope returns the charter,
+assessment and lesson pages; the default `vera-bishop` scope sees **0** of them,
+so the separation is real. The two QAZ Persona boundary documents were ingested
+into a separate `qaz-persona` scope (2 records).
+
+**The Drive folder named `Ai models to eat` was empty at read time.** Two
+listing methods returned zero children, so there was nothing to eat and nothing
+to skip there. Model weights are the wrong shape for this path in any case:
+`.gguf`, `.safetensors` and `.bin` are not on the text allow-list, and a real
+weight file would fail the size cap. Model cards, configs and vocabularies are
+text and can be ingested; inference is a runtime decision, not a memory import.
+
+The vendored reader had two real defects, both fixed: annotations used `Any`
+without importing it (invisible at runtime under postponed evaluation, but
+`typing.get_type_hints` raised `NameError`), and `max_files_limit` was counted
+once no matter how many candidates were dropped. The extensionless allow-list
+also gained `VERSION`; without it a six-byte plain-text version file was
+refused while `README` and `CHANGELOG` were accepted. `MemoryPort.recall` now
+documents the `kind` keyword the loop already passes. Fourteen tests in
+`tests/test_ingestion_bridge.py` cover storage, re-ingestion, both caps, unsafe
+files, invalid UTF-8, dry-run, scope isolation, ordering, the loop's own port,
+the CLI's three exit codes and the annotation regression.
+
+No claim of learning gains and no claim that QAZ has a persona implementation:
+the persona repository says no code should be written until its tutor-versus-lab
+scope question is answered, and this version does not answer it.
+
 ## 5.2.17 — 2026-10-27 · her own appearance spec, recovered from the 2023 self-image
 
 The legacy bucket's one Vera module with no live equivalent was

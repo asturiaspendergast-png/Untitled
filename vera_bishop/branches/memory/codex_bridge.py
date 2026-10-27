@@ -2,7 +2,7 @@
 
 Long-term memory is the vendored ``veracodex`` engine, unchanged. This file is
 the only place that knows about it, so the rest of the tree sees one small
-port: remember, recall, cycle, count.
+port: remember, recall, cycle, count, ingest a folder.
 
 Why bridge rather than reimplement: the codex already does the hard part
 correctly. It stores content verbatim, hashes it, keeps revisions, refuses to
@@ -18,6 +18,12 @@ from typing import Any, Iterable
 from ...bark.errors import MemorySystemError
 from ...vendor.veracodex import MemoryService
 from ...vendor.veracodex.errors import VeraCodexError
+from .ingestion import (
+    DEFAULT_MAX_FILE_BYTES,
+    DEFAULT_MAX_FILES,
+    DEFAULT_MAX_TOTAL_BYTES,
+    ingest_folder as _ingest_folder,
+)
 
 #: Percept kinds map onto the codex vocabulary. There is no invented category.
 KIND_FOR_SENSE = {
@@ -98,6 +104,43 @@ class CodexBridge:
             confidence=0.5,
             verification="conflicted",
             tags=["mobius", "unresolved"],
+        )
+
+    # ------------------------------------------------------- teaching a folder
+    def ingest_folder(
+        self,
+        target: str | Path,
+        *,
+        scope: str | None = None,
+        kind: str = "source",
+        sensitivity: str = "local",
+        verification: str = "unverified",
+        tags: Iterable[str] = (),
+        max_files: int = DEFAULT_MAX_FILES,
+        max_file_bytes: int = DEFAULT_MAX_FILE_BYTES,
+        max_total_bytes: int = DEFAULT_MAX_TOTAL_BYTES,
+        include_hidden: bool = False,
+        dry_run: bool = False,
+    ) -> dict[str, Any]:
+        """Ingest an allow-listed text tree into this bridge's scope.
+
+        This is the same port the loop holds, so a host can teach her a folder
+        without reaching past the memory branch. It is never called by a tick:
+        a path is an explicit decision by whoever runs the command.
+        """
+        return _ingest_folder(
+            self.service,
+            target,
+            scope=scope or self.scope,
+            kind=kind,
+            sensitivity=sensitivity,
+            verification=verification,
+            tags=tags,
+            max_files=max_files,
+            max_file_bytes=max_file_bytes,
+            max_total_bytes=max_total_bytes,
+            include_hidden=include_hidden,
+            dry_run=dry_run,
         )
 
     # --------------------------------------------------------------- reads

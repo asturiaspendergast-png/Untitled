@@ -72,3 +72,24 @@ with more code.
 
 Items 5–9 stay parked or blocked; each has an explicit reason above, and none is
 counted as done.
+
+## 4. Update — 2026-10-27 (5.2.18)
+
+- **Folder ingestion is done and measured.** `CodexBridge.ingest_folder` and
+  `python -m vera_bishop.tools.ingest` read only allow-listed UTF-8 text, with a
+  256 KB per-file cap and an 8 MB per-run cap; over-cap files are reported, not
+  dropped. QAZ: 395 files / 3,352,254 bytes created, 0 failed, 395 unchanged on
+  re-run; the two generated files over the cap were skipped. Suite: **504
+  tests, OK, 5 skipped**. Proof: `test_ingestion_bridge.py` (14 tests),
+  `catalog/INGESTION_AND_QAZ_2026-10-27.md`.
+- **The Drive folder `Ai models to eat` was empty** (0 children) at read time;
+  no model file was eaten. Weights are not text and are refused by design;
+  model cards/configs are the ingestible part.
+- **QAZ persona is still gated**, now with its own record: the persona repo's
+  README says no code should be written until the tutor-versus-security-lab
+  scope question is answered. Nothing was invented. This is a new owner
+  decision, separate from the QAZ Phase 4 synonym/embeddings choice above.
+- No blanket rewrite of every script was attempted. The vendored reader's
+  missing `Any` import, its under-counted `max_files_limit`, and the refusal of
+  `VERSION` were fixed; a wholesale rewrite without a measured defect would be
+  a regression risk, not a strengthening.

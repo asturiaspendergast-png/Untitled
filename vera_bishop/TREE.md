@@ -27,7 +27,8 @@ vera_bishop/
 │   ├── cognition/            attention.py  appraisal.py  mobius.py  lattice.py
 │   │                         contradiction.py  association.py
 │   ├── memory/               codex_bridge.py  working.py  recollection.py  lifecycle.py
-│   │                         consolidation.py  points.py (where a thing was, flagged true/false)
+│   │                         ingestion.py (bounded folder import)  consolidation.py
+│   │                         points.py (where a thing was, flagged true/false)
 │   ├── affect/               personality.py  (OCEAN · Plutchik · relationship · Irish voice)
 │   ├── learning/             reinforcement.py  adaptation.py
 │   ├── expression/           avatar.py  anatomy.py  body_store.py  face.py  rig.py
@@ -74,13 +75,14 @@ vera_bishop/
 │   ├── body_probe.py         the body across a restart, and both crash windows
 │   ├── tick_commit_probe.py  the journal: a cut-short apply, recovery, byte-identical replay
 │   ├── point_trust_probe.py  true → false → objection → restart → reverified
+│   ├── ingest.py             a text folder into her codex, with caps and a dry run
 │   ├── wiring_probe.py       the three wired engines, the summary, and a restart
 │   ├── extend_rig.py         adds jaw/eye/brow/lip/finger bones; proves the bind
 │   ├── verify_godot_rig.py   scene + rig contract, checked without Godot
 │   └── godot_live_check.py   runs the real scene headless and reads the bones back
 │
 ├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, unchanged, MIT-licensed
-└── tests/                    490 tests, 5 skipped
+└── tests/                    504 tests, 5 skipped
 ```
 
 ## One tick, in order

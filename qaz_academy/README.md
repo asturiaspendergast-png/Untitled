@@ -179,6 +179,24 @@ No score threshold is used to abstain, because the hit and miss score ranges ove
 measurement and the reasoning are in
 [`../catalog/BLOB_INDEX_PLAN.md`](../catalog/BLOB_INDEX_PLAN.md), Phase 3.
 
+## Reading this corpus from Vera
+
+The text tree can be ingested into Vera's codex, in its own scope, so a question
+can retrieve the charter, a lesson pack or an assessment rule without leaving
+the local machine:
+
+```bash
+python -m vera_bishop.tools.ingest qaz_academy --scope qaz-academy
+```
+
+Measured on this checkout: 395 files, 3,352,254 bytes, 0 failures, then 395
+unchanged on a second run. The two generated files over the 256 KB per-file cap
+(`data/academy.json` and `site/index.html`) are reported as skipped; the lesson
+packs that generate them are ingested. The default `vera-bishop` scope cannot
+see `qaz-academy` records. This is memory, not a persona: QAZ's voice and
+permissions live in `split_repos/qaz-persona` and remain gated on the owner's
+tutor-versus-lab decision.
+
 ## What is not claimed
 
 - No claim of proven learning gains; this is curriculum architecture and authored content.

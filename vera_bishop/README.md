@@ -132,7 +132,36 @@ contradictions.
 
 That is deliberate: the codex already solved persistence, revisions, hashing,
 provenance, budgets and conflict handling. Reimplementing it would be how the
-project got lost the first time.## Avatar — the wardrobe body, with a face
+project got lost the first time.
+
+### Teaching her a folder
+
+The same port can ingest a text tree. This is explicit, not automatic: she never
+reads a directory on her own.
+
+```bash
+python -m vera_bishop.tools.ingest qaz_academy --scope qaz-academy
+python -m vera_bishop.tools.ingest some/folder --dry-run --scope notes
+```
+
+Only the codex allow-list is read (Markdown, Python and other source, HTML, CSV,
+JSON, YAML, plain text); content is stored verbatim with its SHA-256 and is never
+executed. Symlinks, secret-like names, NUL bytes and non-UTF-8 files are refused.
+Two caps apply: **256 KB per file** and **8 MB per run** by default. A file over
+either cap appears in `skipped_by_reason` — it is not silently dropped. Re-running
+the same tree is idempotent; a changed file supersedes its old record.
+
+Measured on this repository's QAZ corpus: **395 files, 3,352,254 bytes, 0
+failures**, then **395 unchanged** on the second run. The two generated files over
+the cap (`qaz_academy/data/academy.json`, `qaz_academy/site/index.html`) were
+skipped and named; the lesson packs that generate them were ingested. Memory
+scopes are real: a `qaz-academy` record is invisible to the `vera-bishop` scope.
+
+Model weights are not text. `.gguf`, `.safetensors` and `.bin` are outside the
+allow-list, and a real weight file exceeds the cap; ingest a model card, config or
+tokeniser vocabulary, not the weights themselves.
+
+## Avatar — the wardrobe body, with a face
 
 Her body is the Arcane Wardrobe sorceress: 514 meshes, four clips, twenty-two
 bones. That rig can walk, turn, reach and sit, and it cannot open a jaw, move an

@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from .errors import ValidationError
 from .service import MAX_CONTENT_BYTES, MemoryService
@@ -17,7 +18,7 @@ SUPPORTED_EXTENSIONS = {
 }
 SUPPORTED_EXTENSIONLESS_NAMES = {
     "readme", "license", "notice", "changelog", "dockerfile", "makefile", "justfile", "procfile", "gemfile",
-    "cargo.lock", "requirements.txt",
+    "cargo.lock", "requirements.txt", "version",
 }
 IGNORED_DIRECTORIES = {
     ".git", ".hg", ".svn", ".venv", "venv", "env", "node_modules", "__pycache__", "dist", "build",
@@ -132,7 +133,8 @@ def discover_text_files(
             continue
 
     if len(candidates) > max_files:
-        note("max_files_limit")
+        for _ in range(len(candidates) - max_files):
+            note("max_files_limit")
         candidates = candidates[:max_files]
     return {
         "root_label": root.name,
