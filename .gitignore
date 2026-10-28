@@ -29,3 +29,9 @@ artifacts/verify/parts_037.psv
 
 # Snapshot staging: archives built from HEAD, never committed.
 /.upload/
+
+# vera_src/ is compiled output, never source (verdict in
+# docs/volumes/V06_checklist/V06.08_domain_rulings.md). The canonical source is
+# v5.2.0/vera_src/; this keeps the bytecode out of history but the verdict in.
+/vera_src/*
+!/vera_src/README.md
