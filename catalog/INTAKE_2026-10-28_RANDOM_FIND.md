@@ -217,9 +217,17 @@ source file, size 121,124 B.
 
 ## 10. Open items this intake created
 
-1. `split_repos/vera-bishop/vera_bishop/vendor/veracodex/` is still 0.1.0
-   (14 modules). The split repository is now behind the main tree by this
-   upgrade. Either sync it deliberately or pin the split repo's purpose.
+1. ~~The split repository is behind.~~ **Closed 2026-10-28.**
+   `split_repos/vera-bishop` was a 5.2.5 snapshot: 95 paths differed, whole
+   branches were missing (goals, causal, anatomy, lifecycle, points,
+   recollection, consolidation, ingestion), and its codex was 0.1.0.
+   `vera_bishop/` there is now byte-identical to this tree — `diff -rq` reports
+   no differences outside `__pycache__` — and that repository's own suite runs
+   **539 tests, OK (skipped=64)** from its root. Commit `516a765`
+   (tree `6807580…`); `origin/main` is the same commit and tree, 0 ahead /
+   0 behind, clean. GitHub reports the repository moved to
+   `asturiaspendergast-png/Vera-Bishop` (a case change); the old remote URL
+   still redirects.
 2. `EvidenceGraph` needs scope enforcement before the QAZ persona may read it.
 3. The tutor dialogue design (§3) is blocked on the persona-scope decision, not
    on code.
