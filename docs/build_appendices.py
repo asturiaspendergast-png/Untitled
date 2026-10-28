@@ -2,7 +2,8 @@
 
 Run after (or alongside) build_volumes.py:
 
-    python docs/build_appendices.py
+    python docs/build_appendices.py           # regenerate every part
+    python docs/build_appendices.py --check   # write nothing; exit 1 on drift
 
 Everything here is derived from files: the academy catalog, the Python AST, the
 filesystem. Nothing is typed by hand, so nothing here can drift.
@@ -10,6 +11,7 @@ filesystem. Nothing is typed by hand, so nothing here can drift.
 
 from __future__ import annotations
 
+import argparse
 import ast
 import hashlib
 import json
@@ -17,7 +19,10 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from build_volumes import OUT, ROOT, files_under, human, line_count, size_of, write as _write
+from build_volumes import (
+    OUT, ROOT, files_under, human, line_count, settle, size_of,
+    write as _write,
+)
 
 ACADEMY = ROOT / "qaz_academy" / "data" / "academy.json"
 LEVELS = ("L0", "L1", "L2", "L3", "L4", "L5")
@@ -162,11 +167,30 @@ def v100_requirements() -> Path:
 LEDGER_EXCLUDE = SNAPSHOTS | {"split_repos"}
 
 
+def is_generated(path: Path) -> bool:
+    """Whether a document carries the banner a build script writes at its top."""
+    if path.suffix.lower() != ".md":
+        return False
+    try:
+        return "GENERATED FILE" in path.read_text(encoding="utf-8", errors="replace")[:400]
+    except OSError:
+        return False
+
+
 def ledger_targets() -> list[Path]:
+    """Files the ledger covers: source and authored documents, never output.
+
+    Generated parts are excluded because a ledger that hashed the volumes could
+    not hold a stable value for itself — writing it changed its own hash, so
+    every run reported a difference and no run could ever agree with the tree.
+    What remains is what regeneration cannot reproduce.
+    """
     targets = []
     for path in files_under(ROOT):
         first = path.relative_to(ROOT).parts[0]
         if first in LEDGER_EXCLUDE or first.startswith("."):
+            continue
+        if is_generated(path):
             continue
         targets.append(path)
     return targets
@@ -182,7 +206,8 @@ def v100_hashes() -> Path:
         rows.append(f"| `{path.relative_to(ROOT).as_posix()}` | {path.stat().st_size:,} | `{digest}` |")
     rows += ["", "`v5.2.0/`, `v0.4.0/`, `intake/`, `split_repos/` and every hidden directory are excluded: "
                  "they are frozen, ignored or separately versioned, and including them would triple the ledger "
-                 "without adding a check anyone runs."]
+                 "without adding a check anyone runs. Generated parts are excluded too: a file cannot hold a "
+                 "stable hash of itself, and every volume is reproducible from its generator."]
     return write("V100_indexes/V100.03_hash_ledger.md", "# V100.03 — Hash ledger", "\n".join(rows))
 
 
@@ -221,7 +246,7 @@ def v100_tests() -> Path:
         skips = 0
         for path in tests:
             text = path.read_text(encoding="utf-8", errors="replace")
-            defs += text.count("\ndef test_")
+            defs += text.count("def test_")
             skips += text.count("skipTest") + text.count("skipUnless") + text.count("skipIf")
         total_files += len(tests)
         total_defs += defs
@@ -301,14 +326,21 @@ def v100_census() -> Path:
     return write("V100_indexes/V100.08_size_census.md", "# V100.08 — Size census", "\n".join(rows))
 
 
-def main() -> int:
-    written = v15_levels()
-    written += [v100_index(), v100_requirements(), v100_hashes(), v100_duplicates(),
-                v100_tests(), v100_versions(), v100_topology(), v100_census()]
-    for path in written:
-        print(f"wrote {path.relative_to(ROOT).as_posix()}")
-    print(f"{len(written)} files generated")
-    return 0
+def all_parts() -> list[Path]:
+    """Every part this script owns, in a stable order."""
+    return v15_levels() + [v100_index(), v100_requirements(), v100_hashes(), v100_duplicates(),
+                           v100_tests(), v100_versions(), v100_topology(), v100_census()]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Generate Volume 15's per-level parts and Volume 100's indexes.")
+    parser.add_argument(
+        "--check", action="store_true",
+        help="write nothing; exit 1 if any part on disk differs from what would be generated",
+    )
+    args = parser.parse_args(argv)
+    return settle(all_parts, check=args.check)
 
 
 if __name__ == "__main__":

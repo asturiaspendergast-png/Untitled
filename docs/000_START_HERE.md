@@ -56,6 +56,16 @@ script that produced them. Do not edit them by hand; run:
 python docs/build_volumes.py && python docs/build_appendices.py
 ```
 
+To prove the set matches the tree without touching it:
+
+```bash
+python docs/build_volumes.py --check && python docs/build_appendices.py --check
+```
+
+`--check` renders every part in memory, compares it byte for byte with the file
+on disk, names any part that is missing or stale, and exits 1. It writes
+nothing, so it cannot paper over the drift it was asked to report.
+
 Every other part is authored and carries its date.
 
 ## The three spines

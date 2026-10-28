@@ -3,7 +3,8 @@
 Deterministic by construction: sorted paths, no timestamps, no absolute paths.
 Run from anywhere:
 
-    python docs/build_volumes.py
+    python docs/build_volumes.py           # regenerate every part
+    python docs/build_volumes.py --check   # write nothing; exit 1 on drift
 
 Writes:
     docs/volumes/V03_trees/V03.01..06_*.md
@@ -12,10 +13,18 @@ Writes:
 The numbers in these volumes are the only numbers the estate has that cannot
 drift, because they are recomputed from the filesystem every time. If a figure
 here disagrees with a hand-written document, this one is right.
+
+``--check`` is what makes that claim testable rather than asserted: it renders
+every part in memory, compares it byte for byte with what is on disk, and
+reports the parts that are stale. It writes nothing, so running it can never
+produce the difference it is complaining about — which is exactly what happened
+before this flag existed, when ``--check`` regenerated the tree and returned 0
+whether or not anything on disk still matched.
 """
 
 from __future__ import annotations
 
+import argparse
 import os
 from pathlib import Path
 
@@ -29,6 +38,11 @@ HEADER = (
 )
 
 SKIP = {".git", "__pycache__", "node_modules", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
+
+#: Set by :func:`set_writing`. ``--check`` turns every write off.
+WRITE = True
+#: Every part rendered this run, so check mode can compare without writing.
+_RENDERED: list[tuple[Path, str]] = []
 
 
 def files_under(base: Path):
@@ -103,11 +117,91 @@ def render_tree(base: Path, depth: int = 3, prefix: str = "") -> list[str]:
     return out
 
 
-def write(relative: str, title: str, body: str, script: str = "docs/build_volumes.py") -> Path:
+def compose(relative: str, title: str, body: str,
+            script: str = "docs/build_volumes.py") -> tuple[Path, str]:
+    """The exact bytes one part should contain, without touching the disk."""
     path = OUT / relative
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(f"{title}\n\n{HEADER.format(script=script)}\n{body.rstrip()}\n", encoding="utf-8")
+    return path, f"{title}\n\n{HEADER.format(script=script)}\n{body.rstrip()}\n"
+
+
+def write(relative: str, title: str, body: str, script: str = "docs/build_volumes.py") -> Path:
+    """Render one part and, unless ``--check`` is in force, write it."""
+    path, text = compose(relative, title, body, script)
+    _RENDERED.append((path, text))
+    if WRITE:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
     return path
+
+
+def set_writing(enabled: bool) -> None:
+    """Turn disk writes on or off. ``--check`` turns them off."""
+    global WRITE
+    WRITE = bool(enabled)
+
+
+def drift() -> list[tuple[Path, str]]:
+    """Every rendered part that does not match its file on disk, with the reason."""
+    stale: list[tuple[Path, str]] = []
+    for path, text in _RENDERED:
+        try:
+            on_disk = path.read_text(encoding="utf-8")
+        except OSError:
+            stale.append((path, "missing"))
+            continue
+        if on_disk != text:
+            stale.append((path, "differs"))
+    return stale
+
+
+def report(written: list[Path]) -> int:
+    """Compare every rendered part against the disk. Writes nothing."""
+    relative = [path.relative_to(ROOT).as_posix() for path in written]
+    stale = drift()
+    for path, why in stale:
+        print(f"{why:>8}  {path.relative_to(ROOT).as_posix()}")
+    if stale:
+        print(f"{len(stale)} of {len(relative)} parts are not what the generator would write.")
+        print("Regenerate with `python docs/build_volumes.py` (or build_appendices.py).")
+        return 1
+    print(f"{len(relative)} parts current; nothing written")
+    return 0
+
+
+def settle(generate, *, check: bool, passes: int = 4) -> int:
+    """Run ``generate`` until a pass changes nothing, then report.
+
+    Two of the parts count ``docs/`` itself, so the first pass necessarily
+    describes the tree as it stood *before* those parts were written. A second
+    pass describes the tree they are now part of. The loop is bounded because a
+    generator that does not converge should say so rather than spin.
+    """
+    if check:
+        set_writing(False)
+        _RENDERED.clear()
+        return report(generate())
+
+    stale: list[tuple[Path, str]] = []
+    for attempt in range(1, passes + 1):
+        set_writing(True)
+        _RENDERED.clear()
+        written = generate()
+        # Compare against a *fresh* render of the tree the write just produced.
+        # Comparing with what was written would compare a string to itself.
+        set_writing(False)
+        _RENDERED.clear()
+        generate()
+        stale = drift()
+        if not stale:
+            plural = "es" if attempt > 1 else ""
+            print(f"wrote {len(written)} files in {attempt} pass{plural}")
+            return 0
+
+    set_writing(True)
+    for path, why in stale:
+        print(f"{why:>8}  {path.relative_to(ROOT).as_posix()}")
+    print(f"not stable after {passes} passes: a generated part still disagrees with its input")
+    return 1
 
 
 # --------------------------------------------------------------------------- V03
@@ -312,12 +406,14 @@ def v04_files() -> list[Path]:
     return written
 
 
-def main() -> int:
-    written = v03_trees() + v04_files()
-    for path in written:
-        print(f"wrote {path.relative_to(ROOT).as_posix()}")
-    print(f"{len(written)} files generated")
-    return 0
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Generate the V03 and V04 volumes.")
+    parser.add_argument(
+        "--check", action="store_true",
+        help="write nothing; exit 1 if any part on disk differs from what would be generated",
+    )
+    args = parser.parse_args(argv)
+    return settle(lambda: v03_trees() + v04_files(), check=args.check)
 
 
 if __name__ == "__main__":
