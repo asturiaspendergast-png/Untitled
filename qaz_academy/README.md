@@ -47,6 +47,25 @@ Open [`site/index.html`](site/index.html) directly in a browser. It is a single 
 search, progress, full lesson packs, sources, provenance and the language-art studio all work
 offline. Progress and art cards live in `localStorage`; the studio exports them as JSON.
 
+## Syllabus
+
+The syllabus is the teaching layer over the catalog: `data/syllabus.json` gives
+every one of the 360 lessons an objective, a package surface it exercises, and a
+citation of the lesson pack.
+
+```bash
+python -m qaz_academy syllabus            # 4 tracks, 120 units, 360 lessons
+python -m qaz_academy syllabus --unit PROG-L0-01
+python -m qaz_academy syllabus --json     # the whole thing, as data
+```
+
+It is generated from the catalog, never hand-edited, and validated on load: a
+lesson missing from it, a package that no longer imports, a citation that does
+not point at a real pack, or a prerequisite placed after its dependent lesson is
+refused by `tests/test_syllabus.py` and by the loader. The citation form is
+`file:qaz_academy/lessons/<track>/<id>.md` — the same string the Codex stores as
+a record source, so `qaz cite` resolves it by lookup.
+
 ## Tracks
 
 | Track | Levels | What it covers |

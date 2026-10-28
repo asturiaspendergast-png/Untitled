@@ -11,6 +11,7 @@ from .catalog import CATALOG_PATH, format_stats, issues, load_catalog
 from .docsgen import build_docs
 from .model import Academy, CurriculumError
 from .sitegen import build as build_site
+from .syllabus import format_syllabus, load_syllabus
 
 
 def _academy(args: argparse.Namespace) -> Academy:
@@ -87,6 +88,37 @@ def cmd_show(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_syllabus(args: argparse.Namespace) -> int:
+    syllabus = load_syllabus()
+    if args.unit:
+        try:
+            unit = next(item for item in syllabus.units if item.id == args.unit)
+        except StopIteration:
+            print(f"unknown unit: {args.unit}", file=sys.stderr)
+            return 2
+        print(f"{unit.id} — {unit.title}")
+        print(f"{unit.track_title} · {unit.level} · {len(unit.lessons)} lessons")
+        print(f"\nBIG IDEA\n  {unit.big_idea}")
+        print("\nOBJECTIVES")
+        for objective in unit.objectives:
+            print(f"  - {objective}")
+        print("\nPACKAGE SURFACES")
+        for target in unit.package_targets:
+            print(f"  - {target}")
+        print("\nLESSONS")
+        for lesson in unit.lessons:
+            print(f"  {lesson.id}  {lesson.title}  ({lesson.minutes} min)")
+            print(f"      objective  {lesson.objective}")
+            print(f"      package    {lesson.package}")
+            print(f"      citation   {lesson.citation}")
+        return 0
+    if args.json:
+        print(json.dumps(syllabus.to_dict(), indent=2, ensure_ascii=False))
+        return 0
+    print(format_syllabus(syllabus))
+    return 0
+
+
 def cmd_build(args: argparse.Namespace) -> int:
     academy = _academy(args)
     site = build_site(academy, args.site)
@@ -142,6 +174,13 @@ def build_parser() -> argparse.ArgumentParser:
     show.add_argument("lesson")
     show.add_argument("--full", action="store_true", help="print the embedded full QAZ lesson pack")
     show.set_defaults(func=cmd_show)
+
+    syllabus = sub.add_parser(
+        "syllabus", help="show the teaching syllabus built on the catalog"
+    )
+    syllabus.add_argument("--unit", help="show one unit with its lessons and citations")
+    syllabus.add_argument("--json", action="store_true", help="print the whole syllabus as JSON")
+    syllabus.set_defaults(func=cmd_syllabus)
 
     build = sub.add_parser("build", help="generate the offline explorer and catalog docs")
     build.add_argument("--site", type=Path, default=None)

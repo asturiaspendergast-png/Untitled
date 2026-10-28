@@ -88,9 +88,11 @@ checkout.
 The owner's direction for the next workstream is **the educational packages and
 the QAZ Academy syllabus**, integrating what exists. That reorders the backlog:
 
-1. **QAZ syllabus depth** — build out the curriculum as data (modules,
-   prerequisites, lesson content) on top of the ingested corpus, with citations
-   that resolve to stored records. This is the current workstream.
+1. **QAZ syllabus depth** — **the structured syllabus shipped on 2026-10-28**
+   (`qaz_academy` 5.3.0: 120 units, 360 lessons, 10 package surfaces, 360
+   citations, all validated and cited against the re-ingested corpus — §8). What
+   remains is depth of *lesson content*: richer tasks, more worked examples, and
+   assessment items per lesson. That is authoring, not plumbing.
 2. **QAZ Phase 4 adapter decision** — synonym layer or embeddings. Still the
    owner's call; build the measurement harness against the committed gold set
    before either is implemented.
@@ -112,9 +114,9 @@ the QAZ Academy syllabus**, integrating what exists. That reorders the backlog:
   QAZ persona until that changes.
 - The mirror check compares `vera_bishop/` only; the split repo's root README is
   not covered.
-- The qaz corpus probe could not run in this pass because the ingested home was
-  lost with the previous runner. Re-ingest is one command, but it is not evidence
-  I have today.
+- The qaz corpus probe **did** run in the follow-up pass: 400 files → 455
+  records, 0 failed, and `qaz_probe` exit 0 with a syllabus citation resolving
+  to a stored record (§8).
 - Nothing here was pushed. Both repositories are committed locally and clean:
   workspace on `catalog-pass`, split repo two commits ahead of `origin/main`.
 
@@ -129,4 +131,39 @@ python -m unittest discover -s qaz_academy/tests -t .        # 77, OK
 python -m vera_bishop.tools.recovery_smoke --check
 python -m vera_bishop.tools.mirror_check
 python -m vera_bishop.tools.godot_live_check --ticks 200
+python -m unittest discover -s qaz_academy/tests -t .          # 93, OK
+python -m qaz_academy syllabus                                 # 120 units, 360 lessons
+python -m vera_bishop.tools.qaz_probe --home /tmp/qaz_codex_full
 ```
+
+## 8. The syllabus, added the same day (qaz_academy 5.3.0)
+
+`qaz_academy/data/syllabus.json` turns the catalog into a teaching plan: **120
+units** (one per module), **360 lessons**, **10 package surfaces**, **360
+distinct citations**, 357.8 learner hours. Every lesson names an objective (the
+catalog's own `focus`), one importable surface of this package, and
+`file:qaz_academy/lessons/<track>/<id>.md` — the exact string the Codex stores as
+a record source.
+
+Validation is part of loading, not a convention: a dropped lesson, an undeclared
+package, a citation outside the pack convention, or a prerequisite placed after
+its dependent lesson is refused by `load_syllabus()` and by sixteen tests in
+`qaz_academy/tests/test_syllabus.py`.
+
+The corpus was rebuilt from the repository's own tree:
+
+```
+$ python -m vera_bishop.tools.ingest qaz_academy --home /tmp/qaz_codex_full \
+    --scope qaz-academy --chunk-over-cap --max-files 600 --max-total-bytes 20000000
+files_discovered 400 · created 400 · failed 0   (455 records; academy.json in 29 parts)
+
+$ python -m vera_bishop.tools.qaz_probe --home /tmp/qaz_codex_full     # exit 0
+-- qaz syllabus --
+units 120, lessons 360, first lesson LANG-L0-01-01
+  citation file:qaz_academy/lessons/languages/LANG-L0-01-01.md
+  resolves to a stored record: True
+```
+
+What this does not do: it adds no lesson text. The objectives are the catalog's
+own statements, the packages are this package's own surfaces, and `math_engine`
+(JavaScript) and the persona (separate repository) are not claimed as importable.

@@ -20,6 +20,18 @@ from .retrieval import (
     load_corpus,
     search,
 )
+from .syllabus import (
+    SYLLABUS_PATH,
+    Syllabus,
+    SyllabusError,
+    SyllabusLesson,
+    SyllabusUnit,
+    build_syllabus,
+    format_syllabus,
+    load_syllabus,
+    resolve_target,
+    write_syllabus,
+)
 
 __all__ = [
     "Academy",
@@ -42,6 +54,16 @@ __all__ = [
     "format_results",
     "load_corpus",
     "search",
+    "SYLLABUS_PATH",
+    "Syllabus",
+    "SyllabusError",
+    "SyllabusLesson",
+    "SyllabusUnit",
+    "build_syllabus",
+    "format_syllabus",
+    "load_syllabus",
+    "resolve_target",
+    "write_syllabus",
 ]
 
-__version__ = "5.2.0"
+__version__ = "5.3.0"
