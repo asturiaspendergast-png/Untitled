@@ -32,9 +32,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "volumes"
 HEADER = (
     "> **GENERATED FILE — do not edit by hand.**\n"
-    "> Regenerate with `python {script}`. Counts are recomputed from\n"
-    "> the filesystem, so a disagreement with a hand-written document is a defect\n"
-    "> in the hand-written document.\n"
+    "> Produced by `{script}`; regenerate the whole set with `make docs`.\n"
+    "> Counts are recomputed from the filesystem, so a disagreement with a\n"
+    "> hand-written document is a defect in the hand-written document.\n"
 )
 
 SKIP = {".git", "__pycache__", "node_modules", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
