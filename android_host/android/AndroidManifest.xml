@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Loopback only: INTERNET is needed for 127.0.0.1 on Android, and nothing else
+  is requested. There is deliberately no READ_EXTERNAL_STORAGE or
+  MANAGE_EXTERNAL_STORAGE — the mount decision (A02/A07) is not made yet.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="vera.host">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:label="@string/app_name"
+        android:allowBackup="false"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:name="vera.host.app.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
