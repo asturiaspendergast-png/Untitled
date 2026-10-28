@@ -6,22 +6,32 @@
 
 PY ?= $(shell command -v python3 >/dev/null 2>&1 && echo python3 || echo python)
 
-.PHONY: help test validate probes build export docs docs-check check
+.PHONY: help test test-vera test-stitch test-qaz ci validate probes build export docs docs-check check
 
 help:
 	@echo "make test        every package suite (vera_bishop, stitchreaperos, qaz_academy)"
+	@echo "make test-vera   one suite, the way a CI job runs it"
+	@echo "make ci          what CI runs: every suite and the catalog validation"
 	@echo "make validate    the academy catalog: prerequisites and lesson specifications"
-	@echo "make probes      corpus, mirror and recovery checks"
+	@echo "make probes      corpus, mirror and recovery checks (needs local state)"
 	@echo "make build       the offline academy explorer and catalog docs"
 	@echo "make export      the catalog as JSON in build/"
 	@echo "make docs        regenerate the generated volumes"
 	@echo "make docs-check  verify the volumes match the tree (writes nothing)"
 	@echo "make check       everything a push must pass: test, probes, docs-check"
 
-test:
+test: test-vera test-stitch test-qaz
+
+test-vera:
 	$(PY) -m unittest discover -s vera_bishop/tests -t .
+
+test-stitch:
 	$(PY) -m unittest discover -s stitchreaperos/tests -t .
+
+test-qaz:
 	$(PY) -m unittest discover -s qaz_academy/tests -t .
+
+ci: test validate
 
 validate:
 	$(PY) -m qaz_academy validate
@@ -44,4 +54,4 @@ docs:
 docs-check:
 	$(PY) docs/build_all.py --check
 
-check: test probes docs-check
+check: test validate probes docs-check

@@ -1,0 +1,73 @@
+# What CI can check in a fresh clone.
+#
+# `make check` is the local gate and includes `make probes`, which needs the
+# corpus (`.corpus/`, git-ignored) and the split-repo mirror (`split_repos/`,
+# separately versioned). Neither exists in a clone, so this runs `make ci`
+# instead: every suite and the catalog validation, one job each.
+#
+# `make docs-check` is also local-only, and for the same reason: the volume set
+# counts ignored areas (intake, artifacts, the corpus) that a clone does not
+# have, so it would report drift against a tree it cannot see. That one is
+# verified by running it where the tree actually is.
+#
+# The Godot tests skip themselves when no binary is present — that is the
+# suite's own behaviour, not something this workflow papers over.
+
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  vera_bishop:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: suite
+        run: make test-vera
+
+  stitchreaperos:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: suite
+        run: make test-stitch
+
+  qaz_academy:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: suite
+        run: make test-qaz
+
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: catalog validates
+        run: make validate
