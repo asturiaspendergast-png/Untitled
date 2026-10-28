@@ -227,7 +227,12 @@ source file, size 121,124 B.
    (tree `6807580…`); `origin/main` is the same commit and tree, 0 ahead /
    0 behind, clean. GitHub reports the repository moved to
    `asturiaspendergast-png/Vera-Bishop` (a case change); the old remote URL
-   still redirects.
+   still redirects. The mirror is now **enforced, not remembered**:
+   `python -m vera_bishop.tools.mirror_check` is read-only and exits 1 naming
+   every differing, missing or extra path; `--apply` restores the copy and
+   re-checks; `vera_bishop/tests/test_mirror.py` runs the same comparison in
+   the suite, so drift fails a test. It compares 194 files by SHA-256 and
+   ignores only `__pycache__` and `*.pyc`.
 2. `EvidenceGraph` needs scope enforcement before the QAZ persona may read it.
 3. The tutor dialogue design (§3) is blocked on the persona-scope decision, not
    on code.

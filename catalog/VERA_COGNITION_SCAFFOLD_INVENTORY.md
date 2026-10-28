@@ -84,7 +84,11 @@ was a namespace package. Her attention came from a native rewrite
 (`branches/cognition/attention.py`), and the live residual lattice is
 `branches/cognition/lattice.py`. `split_repos/vera-bishop/` was a separate,
 older snapshot when this inventory was written; since 2026-10-28 it is a
-byte-identical mirror of this package (commit `516a765`).
+byte-identical mirror of this package (commit `516a765`), and the equality is
+now enforced rather than remembered: `python -m vera_bishop.tools.mirror_check`
+exits 1 on any difference (194 files compared by SHA-256, ignoring only
+`__pycache__` and `*.pyc`), and `vera_bishop/tests/test_mirror.py` runs it in
+the suite.
 
 ## 4. What was implemented
 
