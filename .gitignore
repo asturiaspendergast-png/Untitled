@@ -38,3 +38,6 @@ artifacts/verify/parts_037.psv
 
 # Derived catalog export (`make export`).
 /build/
+
+# Packaging metadata written by `pip install .`
+*.egg-info/

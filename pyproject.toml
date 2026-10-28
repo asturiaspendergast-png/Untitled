@@ -1,0 +1,52 @@
+# One distribution, three importable packages, no runtime dependency.
+#
+# Volume 2 specifies this file as part of G13: the packages were only usable
+# from the repository root, so nothing could install them and no installer could
+# exist later. Nothing in the core imports a third-party module — the academy
+# catalog, the terminal and the agent are stdlib only — so `dependencies` is
+# empty and sympy/pypdf stay extras, exactly as measured in V100.02.
+#
+# The version is read from `vera_bishop/VERSION` rather than written a second
+# time: a version declared twice disagrees with itself eventually, which is the
+# same defect 5.2.26 fixed inside the package.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stitchreaper-estate"
+dynamic = ["version"]
+description = "Vera Bishop, QAZ Academy and the StitchReaperOS terminal, installed as one tree."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+# No `license` field on purpose: there is no LICENSE file yet, and writing one
+# here would grant terms the owner has not chosen.
+
+[project.optional-dependencies]
+sympy = ["sympy>=1.12"]
+pypdf = ["pypdf>=4"]
+
+[tool.setuptools.dynamic]
+version = { file = ["vera_bishop/VERSION"] }
+
+[tool.setuptools.packages.find]
+include = ["vera_bishop*", "qaz_academy*", "stitchreaperos*"]
+
+[tool.setuptools.package-data]
+vera_bishop = [
+    "VERSION",
+    "docs/*.md",
+    "tests/data/*.json",
+    "limbs/godot_project/*",
+    "limbs/godot_project/assets/characters/*",
+]
+qaz_academy = [
+    "VERSION",
+    "data/*.json",
+    "docs/*.md",
+    "lessons/*/*.md",
+    "site/*",
+]
+stitchreaperos = ["docs/*.md"]
