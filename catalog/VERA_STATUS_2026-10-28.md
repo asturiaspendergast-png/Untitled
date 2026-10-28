@@ -177,11 +177,23 @@ science compendium alone exists in five generations (v1 479 KB → v7 3.27 MB),
 with verification packs that map outcomes to concepts, plus a separate
 `Computing/IT` curriculum build (1.3 MB zipped, 24 MB of JSON specs).
 
-Fifteen files were fetched, size-checked against Drive and MD5-checked where
-Drive published a checksum; 104 de-duplicated text files (40.66 MB) were
-ingested, taking the `qaz-academy` scope from **455 → 843 records**, with the
-compendiums stored as `#part-NNNN-of-NNNN` chunks and a compendium search
-returning real hits. The full record, including what is still unfetched (PDFs
-with no extractor, art plates, three unopened education folders) and the two
-open limits (ephemeral corpus, syllabus not yet mapped onto compendium
-sections), is `catalog/INTAKE_2026-10-28_EDUCATION_RECOVERY.md`.
+Thirty-nine files were fetched in two passes, every one byte-checked against
+Drive's own `size` and MD5-checked where Drive published a checksum; 127
+de-duplicated text files (43.7 MB) were ingested, taking the `qaz-academy` scope
+from **455 → 883 records**, with the compendiums stored as `#part-NNNN-of-NNNN`
+chunks and real search hits landing inside them.
+
+The earlier claim that the PDFs had no extractor was **wrong**: `pypdf` installs
+from pip into a throwaway target, and all eight PDFs extracted — including the
+905-page QAZ charter (2,147,976 chars, 18 parts) and the 216-page script
+workbook (94,583 chars). Their text is ingested; the PDFs themselves are kept in
+`intake/` with the text beside them.
+
+The corpus still does **not** match Drive, and the note says so precisely: 13 of
+the 21 `*_full_depth.md` domain files, six generations of the mathematics
+reference, the English visual-dictionary pilot, the course snapshots, ten
+`03_qaz_archives_current` app files, the `Vera files` bulk (≥87 scripts plus a
+5.2 GB zip), art plates and two lore PDFs are excluded, each with its reason in
+`catalog/INTAKE_2026-10-28_EDUCATION_RECOVERY.md`. The two structural limits are
+unchanged: the corpus is ephemeral (`/tmp`) and the syllabus is still not mapped
+onto compendium sections.
