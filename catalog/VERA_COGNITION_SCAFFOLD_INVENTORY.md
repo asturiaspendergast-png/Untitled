@@ -82,9 +82,9 @@ grep -rn --exclude-dir=archive_extract --exclude-dir=v5.2.0 \
 It returned no runtime import. `branches/cognition/` had no `__init__.py`; it
 was a namespace package. Her attention came from a native rewrite
 (`branches/cognition/attention.py`), and the live residual lattice is
-`branches/cognition/lattice.py`. `split_repos/vera-bishop/` contains an older
-snapshot with the same placeholders; it is a separate repository snapshot and
-was not modified.
+`branches/cognition/lattice.py`. `split_repos/vera-bishop/` was a separate,
+older snapshot when this inventory was written; since 2026-10-28 it is a
+byte-identical mirror of this package (commit `516a765`).
 
 ## 4. What was implemented
 
