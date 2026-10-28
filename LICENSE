@@ -1,0 +1,18 @@
+Copyright (c) 2026 StitchReaperOS. All rights reserved.
+
+This repository — the source, the documentation, the volume set, the lesson packs
+and the assets — is proprietary. All rights are reserved by the copyright holder.
+
+No permission is granted to use, copy, modify, merge, publish, distribute,
+sublicense, sell or otherwise make this work available, in whole or in part,
+except under a separate written agreement with the copyright holder.
+
+No warranty of any kind is given. The work is provided "as is", without warranty
+of any kind, express or implied, including but not limited to the warranties of
+merchantability, fitness for a particular purpose and non-infringement. In no
+event shall the copyright holder be liable for any claim, damages or other
+liability arising from the work or its use.
+
+Third-party components keep their own terms: `vera_bishop/vendor/veracodex/`
+carries the licence it was vendored with, and anything installed through the
+optional `sympy` and `pypdf` extras is licensed by its own authors.

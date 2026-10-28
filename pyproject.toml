@@ -11,7 +11,7 @@
 # same defect 5.2.26 fixed inside the package.
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -21,8 +21,11 @@ description = "Vera Bishop, QAZ Academy and the StitchReaperOS terminal, install
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
-# No `license` field on purpose: there is no LICENSE file yet, and writing one
-# here would grant terms the owner has not chosen.
+# All rights reserved. `LicenseRef-Proprietary` is the SPDX way to say "not one of
+# the standard licences"; the terms themselves are in LICENSE, which ships with the
+# distribution.
+license = "LicenseRef-Proprietary"
+license-files = ["LICENSE"]
 
 [project.optional-dependencies]
 sympy = ["sympy>=1.12"]
