@@ -204,3 +204,15 @@ plus a 5.2 GB zip), art plates, two lore PDFs, the GUI prototype and the
 superseded roadmap v1. None of those is curriculum text the syllabus would
 cite. The two structural limits are unchanged: the corpus is ephemeral in
 `/tmp` and the syllabus is still not mapped onto compendium sections.
+
+## 10. The corpus moved out of `/tmp`
+
+`python -m vera_bishop.tools.corpus --rebuild` built `.corpus/qaz_codex` from the
+declared sources in **12 s**: 401 files from `qaz_academy/`, 145 from
+`intake/random_finds_2026-10-28/qaz_education`, **902 records**, with three
+markers verified afterwards (the syllabus's first lesson, the 28-part science
+compendium, the 18-part charter text). A fresh process then ran `--check`
+(exit 0, `durable True`) and `qaz_probe --home .corpus/qaz_codex`
+(`records readable: 902`, `all checks passed`). The corpus is still disposable —
+git-ignored, and `intake/` must be re-downloaded before a rebuild on a fresh
+checkout — but it is no longer a claim about one machine's `/tmp`.

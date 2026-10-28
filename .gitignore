@@ -23,5 +23,9 @@ artifacts/verify/parts_037.psv
 # Raw Drive intake stays in Drive; the record is catalog/INTAKE_2026-10-26_VERA_FILES.md.
 /intake/
 
+# The QAZ corpus is disposable state built from `qaz_academy/` + `intake/` by
+# `python -m vera_bishop.tools.corpus --rebuild`; it is never committed.
+/.corpus/
+
 # Snapshot staging: archives built from HEAD, never committed.
 /.upload/
