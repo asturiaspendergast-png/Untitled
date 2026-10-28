@@ -212,7 +212,11 @@ def v03_trees() -> list[Path]:
     sections = ["docs", "catalog", "qaz_academy", "vera_bishop", "stitchreaperos", "scripts",
                 "math_engine", "deliverables", "archive_extract", "vera_src", "artifacts",
                 "drive_dl", "intake", "v5.2.0", "v0.4.0"]
-    body = ["Working tree root: 3 files, 19 visible directories, 6 hidden directories.", "", "```text"]
+    root_files = [p for p in ROOT.iterdir() if p.is_file()]
+    visible = [p for p in ROOT.iterdir() if p.is_dir() and not p.name.startswith(".")]
+    hidden = [p for p in ROOT.iterdir() if p.is_dir() and p.name.startswith(".")]
+    body = [f"Working tree root: {len(root_files)} files, {len(visible)} visible directories, "
+            f"{len(hidden)} hidden directories.", "", "```text"]
     for name in sections:
         path = ROOT / name
         if not path.exists():

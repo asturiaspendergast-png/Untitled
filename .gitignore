@@ -35,3 +35,6 @@ artifacts/verify/parts_037.psv
 # v5.2.0/vera_src/; this keeps the bytecode out of history but the verdict in.
 /vera_src/*
 !/vera_src/README.md
+
+# Derived catalog export (`make export`).
+/build/
