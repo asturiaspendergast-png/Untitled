@@ -50,16 +50,18 @@ missing.
 | 100 Catalogues and indexes | 8 | generated |
 
 Volumes 3, 4, 15.01–15.24 and 100 are **generated** and carry a banner naming the
-script that produced them. Do not edit them by hand; run:
+script that produced them. Do not edit them by hand. The two generators count each
+other's output, so a single pass of each is always one pass behind; one driver runs
+the pair until the set stops changing:
 
 ```bash
-python docs/build_volumes.py && python docs/build_appendices.py
+make docs          # or: python docs/build_all.py
 ```
 
 To prove the set matches the tree without touching it:
 
 ```bash
-python docs/build_volumes.py --check && python docs/build_appendices.py --check
+make docs-check    # or: python docs/build_all.py --check
 ```
 
 `--check` renders every part in memory, compares it byte for byte with the file

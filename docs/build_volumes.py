@@ -39,6 +39,10 @@ HEADER = (
 
 SKIP = {".git", "__pycache__", "node_modules", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
 
+#: Generated output rebuilt on demand. A census is of the tree, not its artefacts,
+#: and counting this made `make docs-check` fail as soon as `make export` had run.
+DERIVED = {"build"}
+
 #: Set by :func:`set_writing`. ``--check`` turns every write off.
 WRITE = True
 #: Every part rendered this run, so check mode can compare without writing.
@@ -213,7 +217,8 @@ def v03_trees() -> list[Path]:
                 "math_engine", "deliverables", "archive_extract", "vera_src", "artifacts",
                 "drive_dl", "intake", "v5.2.0", "v0.4.0"]
     root_files = [p for p in ROOT.iterdir() if p.is_file()]
-    visible = [p for p in ROOT.iterdir() if p.is_dir() and not p.name.startswith(".")]
+    visible = [p for p in ROOT.iterdir()
+               if p.is_dir() and not p.name.startswith(".") and p.name not in DERIVED]
     hidden = [p for p in ROOT.iterdir() if p.is_dir() and p.name.startswith(".")]
     body = [f"Working tree root: {len(root_files)} files, {len(visible)} visible directories, "
             f"{len(hidden)} hidden directories.", "", "```text"]
@@ -273,7 +278,8 @@ def v03_trees() -> list[Path]:
 
 def workspace_areas() -> list[str]:
     return [p.name for p in sorted(ROOT.iterdir())
-            if p.is_dir() and not p.name.startswith(".") and p.name != "split_repos"]
+            if p.is_dir() and not p.name.startswith(".")
+            and p.name != "split_repos" and p.name not in DERIVED]
 
 
 def v04_files() -> list[Path]:

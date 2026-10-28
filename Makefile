@@ -39,11 +39,9 @@ export:
 	$(PY) -m qaz_academy export --format json build/catalog.json
 
 docs:
-	$(PY) docs/build_volumes.py
-	$(PY) docs/build_appendices.py
+	$(PY) docs/build_all.py
 
 docs-check:
-	$(PY) docs/build_volumes.py --check
-	$(PY) docs/build_appendices.py --check
+	$(PY) docs/build_all.py --check
 
 check: test probes docs-check
