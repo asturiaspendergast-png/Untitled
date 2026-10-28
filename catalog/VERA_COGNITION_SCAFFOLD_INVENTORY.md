@@ -190,7 +190,7 @@ be inspected without reading a report list.
 python -m unittest vera_bishop.tests.test_cognition_scaffold -v   # 26 tests, OK
 python -m unittest vera_bishop.tests.test_causal_suppression -v   # 5 tests, OK
 python -m unittest vera_bishop.tests.test_causal_persistence -v    # 11 tests, OK
-python -m unittest discover -s vera_bishop/tests -t .             # 409 tests, OK (skipped=5)
+python -m unittest discover -s vera_bishop/tests -t .             # 545 tests, OK (skipped=5), 2026-10-28
 python -m vera_bishop.tools.recovery_smoke --check                 # SMOKE.json is current
 ```
 

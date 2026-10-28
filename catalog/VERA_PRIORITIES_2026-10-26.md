@@ -125,3 +125,25 @@ counted as done.
   (synonym layer vs embeddings), real sensors, LLM conversation seam. The
   persona's own repo now says exactly what remains; nothing above is claimed as
   done that is not tested.
+
+## 6. Update — 2026-10-28 (5.2.21–5.2.22) — the engine check exists, and the counts are true
+
+- **The Godot avatar was run, not just read.** Godot 4.3.stable is installed at
+  `~/godot-tools/`; `python -m vera_bishop.tools.godot_live_check --ticks 200`
+  exits 0: 39 bones, no capsule fallback, four poses, 2.06 units moved, chest
+  swing 1.2°, jaw swing 7.7°, 18 subtitles, 148 arrivals, a `self_image` palette
+  reaching the scene light, 625 memory records. No display, so still no rendered
+  frame — a behavioural proof, not a visual one.
+- **Every suite in the workspace was run together:** 1,644 tests, 0 failures —
+  545 (workspace core), 545 (split repo, 66 declared skips), 391 (StitchReaperOS),
+  86 (QAZ persona), 77 (QAZ Academy). `recovery_smoke --check` and
+  `mirror_check` both exit 0.
+- **Version and counts corrected:** `VERSION` said 5.2.17 while the changelog
+  had reached 5.2.21; it is now 5.2.22. `docs/MEMORY.md` and the cognition
+  inventory advertised 480/409 tests; both name the measured 545.
+- **The split-repo copy is now guarded by a test**, not by memory
+  (`tools/mirror_check.py`, `tests/test_mirror.py`, 194 files by SHA-256).
+- **Next workstream, by the owner's direction:** the educational packages and the
+  QAZ Academy syllabus, integrating what already exists. The ordered list is
+  `catalog/VERA_STATUS_2026-10-28.md` §5; the QAZ Phase 4 adapter choice remains
+  the owner's decision.
