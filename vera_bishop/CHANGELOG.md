@@ -3,6 +3,46 @@
 Every entry states what changed, what proves it, and what it supersedes. A
 version that only says "improvements" is not a version.
 
+## 5.2.21 — 2026-10-28 · the codex engine catches up to 0.3.0
+
+The vendored memory engine was Codex Möbius 0.1.0. The 0.3.0 release of the same
+package arrived in the Drive intake folder (`Random find`, 2026-10-28) with three
+capabilities this tree did not have: concept-expanded retrieval, an explicit
+claim/evidence graph, and a typed artifact library. It also drops the chunked,
+byte-capped file reader that was added here, so the upgrade took the release and
+kept that one local file.
+
+Retrieval now expands a query through a curated concept map before scoring. The
+A/B is measurable because the baseline ranker is still in the package:
+`python -m vera_bishop.tools.codex_probe` searches the same two records for
+`recall` and reports **0 hits** with `LexicalRetriever` and **1 hit** with
+`ConceptExpandedRetriever`, matching on `archive`, `record`, `persistence` and
+`restart` with no shared query term. The same query through `CodexBridge` — her
+own port — returns the same hit, so this is the tick's path, not a class only
+the probe uses.
+
+The claim graph does not decide truth. A claim with one supporting and one
+contradicting link stays `unresolved` and reports `mixed evidence`; an explicit
+status change needs a written reason, keeps both stances visible, and records the
+prior state as a revision. A papyrus artifact refuses in-place body revision
+(`immutable_body`) while its lifecycle still moves `active → archived`.
+
+**Kept from this tree:** `vendor/veracodex/ingestion.py` stays the local chunked,
+capped reader (64 MB discovery cap over a 1 MB record cap). It is the file the
+0.3.0 archive lacks, and `test_codex_03.py` fails if a future copy replaces it.
+
+**What is wired and what is merely exported:** concept expansion is reached by
+every recall, including the tick's, because `MemoryService` builds it by default.
+`EvidenceGraph` and `CodexLibrary` are exported, tested and probed, but nothing
+in the tick calls them yet, and `EvidenceGraph` does not enforce memory scopes
+internally — it is deliberately not exposed to the QAZ persona until it does.
+
+**Tests:** `test_codex_03.py` adds eight; the 0.3.0 package's own 43 tests run
+green against the vendored copy; the full suite is 539 passed, 5 skipped;
+`recovery_smoke --check` exits 0 and `codex_probe` exits 0. The intake record,
+including what was read and what was skipped, is
+`catalog/INTAKE_2026-10-28_RANDOM_FIND.md`.
+
 ## 5.2.20 — 2026-10-27 · QAZ teaches from the corpus, at the real prompt
 
 The persona repository had behaviour but no way to reach a student: no terminal

@@ -78,13 +78,14 @@ vera_bishop/
 │   ├── point_trust_probe.py  true → false → objection → restart → reverified
 │   ├── ingest.py             a text folder into her codex, with caps and a dry run
 │   ├── qaz_probe.py          the QAZ builtin, a resolved citation, and the refusals
+│   ├── codex_probe.py        concept expansion A/B, claim graph, artifact policy
 │   ├── wiring_probe.py       the three wired engines, the summary, and a restart
 │   ├── extend_rig.py         adds jaw/eye/brow/lip/finger bones; proves the bind
 │   ├── verify_godot_rig.py   scene + rig contract, checked without Godot
 │   └── godot_live_check.py   runs the real scene headless and reads the bones back
 │
-├── vendor/veracodex/         Tom's Codex Möbius 0.1.0, MIT-licensed; reader patched
-└── tests/                    509 tests, 5 skipped
+├── vendor/veracodex/         Tom's Codex Möbius 0.3.0, MIT-licensed; reader kept local
+└── tests/                    539 tests, 5 skipped
 ```
 
 ## One tick, in order
@@ -132,7 +133,7 @@ today; right column is where it goes under `STITCHREAPEROS/08_VERA_BISHOP`.
 
 | Drive asset | Destination | Why |
 |---|---|---|
-| `Vera_Bishop_Codex_Mobius_0.1.0.zip` | `10_LIVING_TREE/vendor/veracodex/` | it is already the memory engine; keep it as a vendored package |
+| `Vera_Bishop_Codex_Mobius_0.3.0.zip` | `10_LIVING_TREE/vendor/veracodex/` | it is already the memory engine; keep it as a vendored package (0.1.0 is superseded) |
 | `VERA_BISHOP_BUILD_211_RUNTIME_KERNEL.zip` | `10_LIVING_TREE/trunk/` | `app/runtime.py` became `trunk/kernel.py` |
 | `Vera_Bishop_Long_Horizon...Starter_Scaffold.zip` | `06_reference_legacy/` | 203 files, 1,167 lines total — it is a naming plan, not code |
 | `VERA.zip` (VP 2–73) | `01_core_engine/source_history/` | the real 2 MB of memory/cognition/learning modules, unchanged |

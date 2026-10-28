@@ -129,11 +129,20 @@ still wins. `vera status` prints the tilt; `vera hold kettle 10` seeds one.
 ## Magic codex
 
 `branches/memory/codex_bridge.py` is a thin port onto the vendored
-`veracodex` engine (Tom's own Codex Möbius 0.1.0, 12/12 of its tests still
-passing), with two corrections in its file reader: the missing `Any` import and
-the per-file max-count report. Every percept and action is written verbatim with provenance. Nothing
-is summarised, promoted, or overwritten. Contradictions are stored as
-contradictions.
+`veracodex` engine (Tom's own Codex Möbius **0.3.0**, all 43 of its own tests
+passing against the vendored copy), with this tree's chunked, byte-capped file
+reader kept on top because the release dropped it. Every percept and action is
+written verbatim with provenance. Nothing is summarised, promoted, or
+overwritten. Contradictions are stored as contradictions.
+
+Retrieval is concept-expanded: a query is widened through a curated, visible
+concept map before scoring, and the result says which aliases matched and which
+original terms did. It is lexical expansion, not an embedding model — nothing is
+downloaded and no network is used. `python -m vera_bishop.tools.codex_probe`
+measures the difference (0 hits without expansion, 1 with it, on a record that
+shares no word with the query). Two newer engine surfaces — an explicit
+claim/evidence graph and a 37-form typed artifact library — are vendored and
+tested but **not called by the tick yet**; see CHANGELOG 5.2.21.
 
 That is deliberate: the codex already solved persistence, revisions, hashing,
 provenance, budgets and conflict handling. Reimplementing it would be how the
