@@ -167,3 +167,21 @@ units 120, lessons 360, first lesson LANG-L0-01-01
 What this does not do: it adds no lesson text. The objectives are the catalog's
 own statements, the packages are this package's own surfaces, and `math_engine`
 (JavaScript) and the persona (separate repository) are not claimed as importable.
+
+## 9. The corpus was smaller than the folder it came from
+
+After the syllabus shipped, the owner asked whether the Drive `Random find`
+folder held more education material than we had taken. It did: the previous
+intake downloaded 10 of 61 items and never read the QAZ compendium family. The
+science compendium alone exists in five generations (v1 479 KB → v7 3.27 MB),
+with verification packs that map outcomes to concepts, plus a separate
+`Computing/IT` curriculum build (1.3 MB zipped, 24 MB of JSON specs).
+
+Fifteen files were fetched, size-checked against Drive and MD5-checked where
+Drive published a checksum; 104 de-duplicated text files (40.66 MB) were
+ingested, taking the `qaz-academy` scope from **455 → 843 records**, with the
+compendiums stored as `#part-NNNN-of-NNNN` chunks and a compendium search
+returning real hits. The full record, including what is still unfetched (PDFs
+with no extractor, art plates, three unopened education folders) and the two
+open limits (ephemeral corpus, syllabus not yet mapped onto compendium
+sections), is `catalog/INTAKE_2026-10-28_EDUCATION_RECOVERY.md`.
