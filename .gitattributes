@@ -1,0 +1,30 @@
+# Line endings: text is normalized on commit and checked out as LF on every
+# platform. Without this, a Windows checkout rewrites every file it touches and
+# a diff shows line endings instead of the change that was made.
+
+* text=auto eol=lf
+
+*.md       text eol=lf
+*.py       text eol=lf
+*.json     text eol=lf
+*.js       text eol=lf
+*.gd       text eol=lf
+*.html     text eol=lf
+*.css      text eol=lf
+*.toml     text eol=lf
+*.yml      text eol=lf
+*.yaml     text eol=lf
+Makefile   text eol=lf
+
+# Binary: never converted, never diffed as text.
+*.glb      binary
+*.zip      binary
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.gif      binary
+*.ico      binary
+*.pdf      binary
+*.sqlite3  binary
+*.whl      binary
+*.pyc      binary
