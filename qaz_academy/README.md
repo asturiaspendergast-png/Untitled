@@ -62,9 +62,16 @@ python -m qaz_academy syllabus --json     # the whole thing, as data
 It is generated from the catalog, never hand-edited, and validated on load: a
 lesson missing from it, a package that no longer imports, a citation that does
 not point at a real pack, or a prerequisite placed after its dependent lesson is
-refused by `tests/test_syllabus.py` and by the loader. The citation form is
+refused by `tests/test_syllabus.py` and by the loader. The pack citation is
 `file:qaz_academy/lessons/<track>/<id>.md` — the same string the Codex stores as
-a record source, so `qaz cite` resolves it by lookup.
+a record source, so it resolves by lookup. What a lesson *emits* is the recovered
+record that holds its subject: `data/lesson_resources.json` maps all 360 lessons
+into the ingested `qaz-academy` corpus (66 by section heading, 294 by the corpus's
+own subject domain, 0 unmapped, 16 documents). `python -m qaz_academy syllabus
+--unit PROG-L0-01` prints the recovered record on the `citation` line and the pack
+on the `pack` line; a lesson without a map row keeps its pack citation. Regenerate
+and verify it with `python -m vera_bishop.tools.catalog_map --rebuild` and
+`--check`.
 
 ## Tracks
 

@@ -216,3 +216,20 @@ compendium, the 18-part charter text). A fresh process then ran `--check`
 (`records readable: 902`, `all checks passed`). The corpus is still disposable —
 git-ignored, and `intake/` must be re-downloaded before a rebuild on a fresh
 checkout — but it is no longer a claim about one machine's `/tmp`.
+
+## 11. Citations point at recovered material
+
+`python -m vera_bishop.tools.catalog_map --rebuild` wrote
+`qaz_academy/data/lesson_resources.json`: **360/360 lessons** resolve to a record
+in the `qaz-academy` corpus — 66 by a shared heading word, 294 by the corpus's own
+subject domain, 0 unmapped — across 16 distinct recovered documents. `--check`
+recomputes the map from the corpus and syllabus and exits 0; `qaz_probe --home
+.corpus/qaz_codex` prints `mapped citation … (family)` /
+`mapped citation resolves: True` and `all checks passed`. Full suite **575 tests
+OK (skipped=5)**; `qaz_academy` **110 OK**.
+
+Limits: family rows are domain-level, not paragraph-level. The corpus is a domain
+corpus, and calling a 40-word lesson title a match for a 5,000-word domain overview
+would be invented precision. A section row is only as good as the heading the
+recovered document carries; the matched words are stored per row so the call can
+be argued with.

@@ -1,0 +1,3041 @@
+{
+  "schema": 1,
+  "source": {
+    "syllabus": "qaz_academy/data/syllabus.json",
+    "scope": "qaz-academy",
+    "corpus_documents": 71
+  },
+  "coverage": {
+    "lessons": 360,
+    "mapped": 360,
+    "section": 66,
+    "family": 294,
+    "unmapped": 0
+  },
+  "lessons": [
+    {
+      "id": "LANG-L0-01-01",
+      "unit": "LANG-L0-01",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L0-01-02",
+      "unit": "LANG-L0-01",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L0-01-03",
+      "unit": "LANG-L0-01",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L0-02-01",
+      "unit": "LANG-L0-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L0-02-02",
+      "unit": "LANG-L0-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L0-02-03",
+      "unit": "LANG-L0-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L0-03-01",
+      "unit": "LANG-L0-03",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L0-03-02",
+      "unit": "LANG-L0-03",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L0-03-03",
+      "unit": "LANG-L0-03",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L0-04-01",
+      "unit": "LANG-L0-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L0-04-02",
+      "unit": "LANG-L0-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L0-04-03",
+      "unit": "LANG-L0-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-01-01",
+      "unit": "LANG-L1-01",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "reading"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-01-02",
+      "unit": "LANG-L1-01",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "reading"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-01-03",
+      "unit": "LANG-L1-01",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "reading"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-02-01",
+      "unit": "LANG-L1-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-02-02",
+      "unit": "LANG-L1-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-02-03",
+      "unit": "LANG-L1-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-03-01",
+      "unit": "LANG-L1-03",
+      "resource": "file:qaz_education/drive2_curriculum/educational_paragraphs.md",
+      "basis": "section",
+      "matched": [
+        "paragraph"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-03-02",
+      "unit": "LANG-L1-03",
+      "resource": "file:qaz_education/drive2_curriculum/educational_paragraphs.md",
+      "basis": "section",
+      "matched": [
+        "paragraph"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-03-03",
+      "unit": "LANG-L1-03",
+      "resource": "file:qaz_education/drive2_curriculum/educational_paragraphs.md",
+      "basis": "section",
+      "matched": [
+        "paragraph"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-04-01",
+      "unit": "LANG-L1-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-04-02",
+      "unit": "LANG-L1-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-04-03",
+      "unit": "LANG-L1-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-05-01",
+      "unit": "LANG-L1-05",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-05-02",
+      "unit": "LANG-L1-05",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L1-05-03",
+      "unit": "LANG-L1-05",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-01-01",
+      "unit": "LANG-L2-01",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-01-02",
+      "unit": "LANG-L2-01",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-01-03",
+      "unit": "LANG-L2-01",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-02-01",
+      "unit": "LANG-L2-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-02-02",
+      "unit": "LANG-L2-02",
+      "resource": "file:qaz_education/Thomas_Compendium_Section_10_Logic_Proof_Foundations_v2.md",
+      "basis": "section",
+      "matched": [
+        "logic"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-02-03",
+      "unit": "LANG-L2-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-03-01",
+      "unit": "LANG-L2-03",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "literature"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-03-02",
+      "unit": "LANG-L2-03",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "literature"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-03-03",
+      "unit": "LANG-L2-03",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "literature"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-04-01",
+      "unit": "LANG-L2-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-04-02",
+      "unit": "LANG-L2-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-04-03",
+      "unit": "LANG-L2-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-05-01",
+      "unit": "LANG-L2-05",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-05-02",
+      "unit": "LANG-L2-05",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L2-05-03",
+      "unit": "LANG-L2-05",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-01-01",
+      "unit": "LANG-L3-01",
+      "resource": "file:qaz_education/drive3_domains/15_Research_and_Scholarship_full_depth.md",
+      "basis": "section",
+      "matched": [
+        "research"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-01-02",
+      "unit": "LANG-L3-01",
+      "resource": "file:qaz_education/drive3_domains/15_Research_and_Scholarship_full_depth.md",
+      "basis": "section",
+      "matched": [
+        "research"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-01-03",
+      "unit": "LANG-L3-01",
+      "resource": "file:qaz_education/drive3_domains/15_Research_and_Scholarship_full_depth.md",
+      "basis": "section",
+      "matched": [
+        "research"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-02-01",
+      "unit": "LANG-L3-02",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "literature",
+        "reading"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-02-02",
+      "unit": "LANG-L3-02",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "literature"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-02-03",
+      "unit": "LANG-L3-02",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "literature"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-03-01",
+      "unit": "LANG-L3-03",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-03-02",
+      "unit": "LANG-L3-03",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-03-03",
+      "unit": "LANG-L3-03",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "writing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-04-01",
+      "unit": "LANG-L3-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-04-02",
+      "unit": "LANG-L3-04",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "reading"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-04-03",
+      "unit": "LANG-L3-04",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "writing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-05-01",
+      "unit": "LANG-L3-05",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-05-02",
+      "unit": "LANG-L3-05",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L3-05-03",
+      "unit": "LANG-L3-05",
+      "resource": "file:qaz_education/Project_QAZ_Literature_Writing_Verification_Report_v1.md",
+      "basis": "section",
+      "matched": [
+        "verification"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-01-01",
+      "unit": "LANG-L4-01",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-01-02",
+      "unit": "LANG-L4-01",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-01-03",
+      "unit": "LANG-L4-01",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-02-01",
+      "unit": "LANG-L4-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-02-02",
+      "unit": "LANG-L4-02",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "reading"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-02-03",
+      "unit": "LANG-L4-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-03-01",
+      "unit": "LANG-L4-03",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-03-02",
+      "unit": "LANG-L4-03",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-03-03",
+      "unit": "LANG-L4-03",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-04-01",
+      "unit": "LANG-L4-04",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "literature",
+        "writing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-04-02",
+      "unit": "LANG-L4-04",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "writing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-04-03",
+      "unit": "LANG-L4-04",
+      "resource": "file:qaz_education/Project_QAZ_Global_Literature_Writing_Methodology_Catalog_v1.md",
+      "basis": "section",
+      "matched": [
+        "writing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-05-01",
+      "unit": "LANG-L4-05",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-05-02",
+      "unit": "LANG-L4-05",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L4-05-03",
+      "unit": "LANG-L4-05",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L5-01-01",
+      "unit": "LANG-L5-01",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L5-01-02",
+      "unit": "LANG-L5-01",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L5-01-03",
+      "unit": "LANG-L5-01",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L5-02-01",
+      "unit": "LANG-L5-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L5-02-02",
+      "unit": "LANG-L5-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L5-02-03",
+      "unit": "LANG-L5-02",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L5-03-01",
+      "unit": "LANG-L5-03",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L5-03-02",
+      "unit": "LANG-L5-03",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L5-03-03",
+      "unit": "LANG-L5-03",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L5-04-01",
+      "unit": "LANG-L5-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L5-04-02",
+      "unit": "LANG-L5-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "LANG-L5-04-03",
+      "unit": "LANG-L5-04",
+      "resource": "file:qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L0-01-01",
+      "unit": "PROG-L0-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L0-01-02",
+      "unit": "PROG-L0-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L0-01-03",
+      "unit": "PROG-L0-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L0-02-01",
+      "unit": "PROG-L0-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L0-02-02",
+      "unit": "PROG-L0-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L0-02-03",
+      "unit": "PROG-L0-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L0-03-01",
+      "unit": "PROG-L0-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L0-03-02",
+      "unit": "PROG-L0-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L0-03-03",
+      "unit": "PROG-L0-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L0-04-01",
+      "unit": "PROG-L0-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L0-04-02",
+      "unit": "PROG-L0-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L0-04-03",
+      "unit": "PROG-L0-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-01-01",
+      "unit": "PROG-L1-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-01-02",
+      "unit": "PROG-L1-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-01-03",
+      "unit": "PROG-L1-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-02-01",
+      "unit": "PROG-L1-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-02-02",
+      "unit": "PROG-L1-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-02-03",
+      "unit": "PROG-L1-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-03-01",
+      "unit": "PROG-L1-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-03-02",
+      "unit": "PROG-L1-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-03-03",
+      "unit": "PROG-L1-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-04-01",
+      "unit": "PROG-L1-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-04-02",
+      "unit": "PROG-L1-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-04-03",
+      "unit": "PROG-L1-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-01-01",
+      "unit": "PROG-L2-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-01-02",
+      "unit": "PROG-L2-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-01-03",
+      "unit": "PROG-L2-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-02-01",
+      "unit": "PROG-L2-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-02-02",
+      "unit": "PROG-L2-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-02-03",
+      "unit": "PROG-L2-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-03-01",
+      "unit": "PROG-L2-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-03-02",
+      "unit": "PROG-L2-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-03-03",
+      "unit": "PROG-L2-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-04-01",
+      "unit": "PROG-L2-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-04-02",
+      "unit": "PROG-L2-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-04-03",
+      "unit": "PROG-L2-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-01-01",
+      "unit": "PROG-L3-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-01-02",
+      "unit": "PROG-L3-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-01-03",
+      "unit": "PROG-L3-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-02-01",
+      "unit": "PROG-L3-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-02-02",
+      "unit": "PROG-L3-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-02-03",
+      "unit": "PROG-L3-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-03-01",
+      "unit": "PROG-L3-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-03-02",
+      "unit": "PROG-L3-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-03-03",
+      "unit": "PROG-L3-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-04-01",
+      "unit": "PROG-L3-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-04-02",
+      "unit": "PROG-L3-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-04-03",
+      "unit": "PROG-L3-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-01-01",
+      "unit": "PROG-L4-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-01-02",
+      "unit": "PROG-L4-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-01-03",
+      "unit": "PROG-L4-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-02-01",
+      "unit": "PROG-L4-02",
+      "resource": "file:qaz_education/StitchReaper_Technical_Education_Manual.md",
+      "basis": "section",
+      "matched": [
+        "engineering"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-02-02",
+      "unit": "PROG-L4-02",
+      "resource": "file:qaz_education/StitchReaper_Technical_Education_Manual.md",
+      "basis": "section",
+      "matched": [
+        "engineering"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-02-03",
+      "unit": "PROG-L4-02",
+      "resource": "file:qaz_education/StitchReaper_Technical_Education_Manual.md",
+      "basis": "section",
+      "matched": [
+        "engineering"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-03-01",
+      "unit": "PROG-L4-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-03-02",
+      "unit": "PROG-L4-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-03-03",
+      "unit": "PROG-L4-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-04-01",
+      "unit": "PROG-L4-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-04-02",
+      "unit": "PROG-L4-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-04-03",
+      "unit": "PROG-L4-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-01-01",
+      "unit": "PROG-L5-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-01-02",
+      "unit": "PROG-L5-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-01-03",
+      "unit": "PROG-L5-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-02-01",
+      "unit": "PROG-L5-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-02-02",
+      "unit": "PROG-L5-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-02-03",
+      "unit": "PROG-L5-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-03-01",
+      "unit": "PROG-L5-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-03-02",
+      "unit": "PROG-L5-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-03-03",
+      "unit": "PROG-L5-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-04-01",
+      "unit": "PROG-L5-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-04-02",
+      "unit": "PROG-L5-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-04-03",
+      "unit": "PROG-L5-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-05-01",
+      "unit": "PROG-L3-05",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-05-02",
+      "unit": "PROG-L3-05",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L3-05-03",
+      "unit": "PROG-L3-05",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-05-01",
+      "unit": "PROG-L4-05",
+      "resource": "file:qaz_education/StitchReaper_Technical_Education_Manual.md",
+      "basis": "section",
+      "matched": [
+        "engineering"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-05-02",
+      "unit": "PROG-L4-05",
+      "resource": "file:qaz_education/StitchReaper_Technical_Education_Manual.md",
+      "basis": "section",
+      "matched": [
+        "engineering"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-05-03",
+      "unit": "PROG-L4-05",
+      "resource": "file:qaz_education/StitchReaper_Technical_Education_Manual.md",
+      "basis": "section",
+      "matched": [
+        "engineering"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-06-01",
+      "unit": "PROG-L4-06",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-06-02",
+      "unit": "PROG-L4-06",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-06-03",
+      "unit": "PROG-L4-06",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-07-01",
+      "unit": "PROG-L4-07",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-07-02",
+      "unit": "PROG-L4-07",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-07-03",
+      "unit": "PROG-L4-07",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-05-01",
+      "unit": "PROG-L5-05",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-05-02",
+      "unit": "PROG-L5-05",
+      "resource": "file:qaz_education/StitchReaper_Technical_Education_Manual.md",
+      "basis": "section",
+      "matched": [
+        "engineering"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-05-03",
+      "unit": "PROG-L5-05",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-06-01",
+      "unit": "PROG-L5-06",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-06-02",
+      "unit": "PROG-L5-06",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-06-03",
+      "unit": "PROG-L5-06",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-07-01",
+      "unit": "PROG-L5-07",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-07-02",
+      "unit": "PROG-L5-07",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L5-07-03",
+      "unit": "PROG-L5-07",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L0-01-01",
+      "unit": "MATH-L0-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L0-01-02",
+      "unit": "MATH-L0-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L0-01-03",
+      "unit": "MATH-L0-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L0-02-01",
+      "unit": "MATH-L0-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L0-02-02",
+      "unit": "MATH-L0-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L0-02-03",
+      "unit": "MATH-L0-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L0-03-01",
+      "unit": "MATH-L0-03",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L0-03-02",
+      "unit": "MATH-L0-03",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L0-03-03",
+      "unit": "MATH-L0-03",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L0-04-01",
+      "unit": "MATH-L0-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L0-04-02",
+      "unit": "MATH-L0-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L0-04-03",
+      "unit": "MATH-L0-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L1-01-01",
+      "unit": "MATH-L1-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L1-01-02",
+      "unit": "MATH-L1-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L1-01-03",
+      "unit": "MATH-L1-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L1-02-01",
+      "unit": "MATH-L1-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L1-02-02",
+      "unit": "MATH-L1-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L1-02-03",
+      "unit": "MATH-L1-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L1-03-01",
+      "unit": "MATH-L1-03",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L1-03-02",
+      "unit": "MATH-L1-03",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L1-03-03",
+      "unit": "MATH-L1-03",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L1-04-01",
+      "unit": "MATH-L1-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L1-04-02",
+      "unit": "MATH-L1-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L1-04-03",
+      "unit": "MATH-L1-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L2-01-01",
+      "unit": "MATH-L2-01",
+      "resource": "file:qaz_education/Project_QAZ_Global_Scientific_Methods_and_Measurement_Techniques.md",
+      "basis": "section",
+      "matched": [
+        "measurement"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L2-01-02",
+      "unit": "MATH-L2-01",
+      "resource": "file:qaz_education/Project_QAZ_Global_Scientific_Methods_and_Measurement_Techniques.md",
+      "basis": "section",
+      "matched": [
+        "measurement"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L2-01-03",
+      "unit": "MATH-L2-01",
+      "resource": "file:qaz_education/Project_QAZ_Global_Scientific_Methods_and_Measurement_Techniques.md",
+      "basis": "section",
+      "matched": [
+        "measurement"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L2-02-01",
+      "unit": "MATH-L2-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L2-02-02",
+      "unit": "MATH-L2-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L2-02-03",
+      "unit": "MATH-L2-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L2-03-01",
+      "unit": "MATH-L2-03",
+      "resource": "file:qaz_education/Thomas_Compendium_Section_12_Geometry_Topology_Spatial_Notation_v2.md",
+      "basis": "section",
+      "matched": [
+        "notation"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L2-03-02",
+      "unit": "MATH-L2-03",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L2-03-03",
+      "unit": "MATH-L2-03",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L2-04-01",
+      "unit": "MATH-L2-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L2-04-02",
+      "unit": "MATH-L2-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L2-04-03",
+      "unit": "MATH-L2-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L3-01-01",
+      "unit": "MATH-L3-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L3-01-02",
+      "unit": "MATH-L3-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L3-01-03",
+      "unit": "MATH-L3-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L3-02-01",
+      "unit": "MATH-L3-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L3-02-02",
+      "unit": "MATH-L3-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L3-02-03",
+      "unit": "MATH-L3-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L3-03-01",
+      "unit": "MATH-L3-03",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L3-03-02",
+      "unit": "MATH-L3-03",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L3-03-03",
+      "unit": "MATH-L3-03",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L3-04-01",
+      "unit": "MATH-L3-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L3-04-02",
+      "unit": "MATH-L3-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L3-04-03",
+      "unit": "MATH-L3-04",
+      "resource": "file:qaz_education/Thomas_Compendium_Section_10_Logic_Proof_Foundations_v2.md",
+      "basis": "section",
+      "matched": [
+        "proof"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L4-01-01",
+      "unit": "MATH-L4-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L4-01-02",
+      "unit": "MATH-L4-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L4-01-03",
+      "unit": "MATH-L4-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L4-02-01",
+      "unit": "MATH-L4-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L4-02-02",
+      "unit": "MATH-L4-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L4-02-03",
+      "unit": "MATH-L4-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L4-03-01",
+      "unit": "MATH-L4-03",
+      "resource": "file:qaz_education/drive2_misc/Thomas_Compendium_Section_15_Probability_Statistics_Stochastic_Notation_v2.md",
+      "basis": "section",
+      "matched": [
+        "probability",
+        "statistic"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L4-03-02",
+      "unit": "MATH-L4-03",
+      "resource": "file:qaz_education/drive2_misc/Thomas_Compendium_Section_15_Probability_Statistics_Stochastic_Notation_v2.md",
+      "basis": "section",
+      "matched": [
+        "probability",
+        "statistic"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L4-03-03",
+      "unit": "MATH-L4-03",
+      "resource": "file:qaz_education/drive2_misc/Thomas_Compendium_Section_15_Probability_Statistics_Stochastic_Notation_v2.md",
+      "basis": "section",
+      "matched": [
+        "probability",
+        "statistic"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L4-04-01",
+      "unit": "MATH-L4-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L4-04-02",
+      "unit": "MATH-L4-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L4-04-03",
+      "unit": "MATH-L4-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-01-01",
+      "unit": "MATH-L5-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-01-02",
+      "unit": "MATH-L5-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-01-03",
+      "unit": "MATH-L5-01",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-02-01",
+      "unit": "MATH-L5-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-02-02",
+      "unit": "MATH-L5-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-02-03",
+      "unit": "MATH-L5-02",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-03-01",
+      "unit": "MATH-L5-03",
+      "resource": "file:qaz_education/Thomas_Compendium_Section_10_Logic_Proof_Foundations_v2.md",
+      "basis": "section",
+      "matched": [
+        "logic",
+        "proof"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-03-02",
+      "unit": "MATH-L5-03",
+      "resource": "file:qaz_education/Project_QAZ_Mathematics_Master_Compendium_All_Files_v1.md",
+      "basis": "section",
+      "matched": [
+        "mathematic"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-03-03",
+      "unit": "MATH-L5-03",
+      "resource": "file:qaz_education/Project_QAZ_Mathematics_Master_Compendium_All_Files_v1.md",
+      "basis": "section",
+      "matched": [
+        "mathematic"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-04-01",
+      "unit": "MATH-L5-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-04-02",
+      "unit": "MATH-L5-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-04-03",
+      "unit": "MATH-L5-04",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-05-01",
+      "unit": "MATH-L5-05",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-05-02",
+      "unit": "MATH-L5-05",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-05-03",
+      "unit": "MATH-L5-05",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-06-01",
+      "unit": "MATH-L5-06",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-06-02",
+      "unit": "MATH-L5-06",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-06-03",
+      "unit": "MATH-L5-06",
+      "resource": "file:qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-07-01",
+      "unit": "MATH-L5-07",
+      "resource": "file:qaz_education/Thomas_Compendium_Section_12_Geometry_Topology_Spatial_Notation_v2.md",
+      "basis": "section",
+      "matched": [
+        "geometry",
+        "topology"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-07-02",
+      "unit": "MATH-L5-07",
+      "resource": "file:qaz_education/Thomas_Compendium_Section_12_Geometry_Topology_Spatial_Notation_v2.md",
+      "basis": "section",
+      "matched": [
+        "geometry",
+        "topology"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-07-03",
+      "unit": "MATH-L5-07",
+      "resource": "file:qaz_education/Thomas_Compendium_Section_12_Geometry_Topology_Spatial_Notation_v2.md",
+      "basis": "section",
+      "matched": [
+        "geometry",
+        "topology"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-08-01",
+      "unit": "MATH-L5-08",
+      "resource": "file:qaz_education/Thomas_Compendium_Section_10_Logic_Proof_Foundations_v2.md",
+      "basis": "section",
+      "matched": [
+        "logic"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-08-02",
+      "unit": "MATH-L5-08",
+      "resource": "file:qaz_education/Thomas_Compendium_Section_10_Logic_Proof_Foundations_v2.md",
+      "basis": "section",
+      "matched": [
+        "logic"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-08-03",
+      "unit": "MATH-L5-08",
+      "resource": "file:qaz_education/Thomas_Compendium_Section_10_Logic_Proof_Foundations_v2.md",
+      "basis": "section",
+      "matched": [
+        "logic"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-09-01",
+      "unit": "MATH-L5-09",
+      "resource": "file:qaz_education/drive2_misc/Thomas_Compendium_Section_15_Probability_Statistics_Stochastic_Notation_v2.md",
+      "basis": "section",
+      "matched": [
+        "stochastic"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-09-02",
+      "unit": "MATH-L5-09",
+      "resource": "file:qaz_education/drive2_misc/Thomas_Compendium_Section_15_Probability_Statistics_Stochastic_Notation_v2.md",
+      "basis": "section",
+      "matched": [
+        "stochastic"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "MATH-L5-09-03",
+      "unit": "MATH-L5-09",
+      "resource": "file:qaz_education/drive2_misc/Thomas_Compendium_Section_15_Probability_Statistics_Stochastic_Notation_v2.md",
+      "basis": "section",
+      "matched": [
+        "stochastic"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L0-01-01",
+      "unit": "SCI-L0-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L0-01-02",
+      "unit": "SCI-L0-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L0-01-03",
+      "unit": "SCI-L0-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L0-02-01",
+      "unit": "SCI-L0-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L0-02-02",
+      "unit": "SCI-L0-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L0-02-03",
+      "unit": "SCI-L0-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L0-03-01",
+      "unit": "SCI-L0-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L0-03-02",
+      "unit": "SCI-L0-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L0-03-03",
+      "unit": "SCI-L0-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L0-04-01",
+      "unit": "SCI-L0-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L0-04-02",
+      "unit": "SCI-L0-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L0-04-03",
+      "unit": "SCI-L0-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L1-01-01",
+      "unit": "SCI-L1-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L1-01-02",
+      "unit": "SCI-L1-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L1-01-03",
+      "unit": "SCI-L1-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L1-02-01",
+      "unit": "SCI-L1-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L1-02-02",
+      "unit": "SCI-L1-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L1-02-03",
+      "unit": "SCI-L1-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L1-03-01",
+      "unit": "SCI-L1-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L1-03-02",
+      "unit": "SCI-L1-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L1-03-03",
+      "unit": "SCI-L1-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L1-04-01",
+      "unit": "SCI-L1-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L1-04-02",
+      "unit": "SCI-L1-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L1-04-03",
+      "unit": "SCI-L1-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L2-01-01",
+      "unit": "SCI-L2-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L2-01-02",
+      "unit": "SCI-L2-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L2-01-03",
+      "unit": "SCI-L2-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L2-02-01",
+      "unit": "SCI-L2-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L2-02-02",
+      "unit": "SCI-L2-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L2-02-03",
+      "unit": "SCI-L2-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L2-03-01",
+      "unit": "SCI-L2-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L2-03-02",
+      "unit": "SCI-L2-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L2-03-03",
+      "unit": "SCI-L2-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L2-04-01",
+      "unit": "SCI-L2-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L2-04-02",
+      "unit": "SCI-L2-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L2-04-03",
+      "unit": "SCI-L2-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L3-01-01",
+      "unit": "SCI-L3-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L3-01-02",
+      "unit": "SCI-L3-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L3-01-03",
+      "unit": "SCI-L3-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L3-02-01",
+      "unit": "SCI-L3-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L3-02-02",
+      "unit": "SCI-L3-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L3-02-03",
+      "unit": "SCI-L3-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L3-03-01",
+      "unit": "SCI-L3-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L3-03-02",
+      "unit": "SCI-L3-03",
+      "resource": "file:qaz_education/drive2_misc/Thomas_Compendium_Section_15_Probability_Statistics_Stochastic_Notation_v2.md",
+      "basis": "section",
+      "matched": [
+        "probability"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L3-03-03",
+      "unit": "SCI-L3-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "section",
+      "matched": [
+        "natural"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L3-04-01",
+      "unit": "SCI-L3-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L3-04-02",
+      "unit": "SCI-L3-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L3-04-03",
+      "unit": "SCI-L3-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-01-01",
+      "unit": "SCI-L4-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-01-02",
+      "unit": "SCI-L4-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-01-03",
+      "unit": "SCI-L4-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-02-01",
+      "unit": "SCI-L4-02",
+      "resource": "file:qaz_education/drive3_domains/12_Health_Physical_and_Life_Skills_full_depth.md",
+      "basis": "section",
+      "matched": [
+        "physical"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-02-02",
+      "unit": "SCI-L4-02",
+      "resource": "file:qaz_education/drive3_domains/12_Health_Physical_and_Life_Skills_full_depth.md",
+      "basis": "section",
+      "matched": [
+        "physical"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-02-03",
+      "unit": "SCI-L4-02",
+      "resource": "file:qaz_education/drive3_domains/12_Health_Physical_and_Life_Skills_full_depth.md",
+      "basis": "section",
+      "matched": [
+        "physical"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-03-01",
+      "unit": "SCI-L4-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-03-02",
+      "unit": "SCI-L4-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-03-03",
+      "unit": "SCI-L4-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-04-01",
+      "unit": "SCI-L4-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-04-02",
+      "unit": "SCI-L4-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-04-03",
+      "unit": "SCI-L4-04",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-05-01",
+      "unit": "SCI-L4-05",
+      "resource": "file:qaz_education/Project_QAZ_Global_Scientific_Methods_and_Measurement_Techniques.md",
+      "basis": "section",
+      "matched": [
+        "measurement",
+        "scientific"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-05-02",
+      "unit": "SCI-L4-05",
+      "resource": "file:qaz_education/Project_QAZ_Global_Scientific_Methods_and_Measurement_Techniques.md",
+      "basis": "section",
+      "matched": [
+        "measurement",
+        "scientific"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-05-03",
+      "unit": "SCI-L4-05",
+      "resource": "file:qaz_education/Project_QAZ_Global_Scientific_Methods_and_Measurement_Techniques.md",
+      "basis": "section",
+      "matched": [
+        "measurement",
+        "scientific"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-01-01",
+      "unit": "SCI-L5-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-01-02",
+      "unit": "SCI-L5-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-01-03",
+      "unit": "SCI-L5-01",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-02-01",
+      "unit": "SCI-L5-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-02-02",
+      "unit": "SCI-L5-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-02-03",
+      "unit": "SCI-L5-02",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-03-01",
+      "unit": "SCI-L5-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-03-02",
+      "unit": "SCI-L5-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-03-03",
+      "unit": "SCI-L5-03",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-04-01",
+      "unit": "SCI-L5-04",
+      "resource": "file:qaz_education/drive3_domains/15_Research_and_Scholarship_full_depth.md",
+      "basis": "section",
+      "matched": [
+        "research"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-04-02",
+      "unit": "SCI-L5-04",
+      "resource": "file:qaz_education/drive3_domains/15_Research_and_Scholarship_full_depth.md",
+      "basis": "section",
+      "matched": [
+        "research"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-04-03",
+      "unit": "SCI-L5-04",
+      "resource": "file:qaz_education/drive3_domains/15_Research_and_Scholarship_full_depth.md",
+      "basis": "section",
+      "matched": [
+        "research"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-05-01",
+      "unit": "SCI-L5-05",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-05-02",
+      "unit": "SCI-L5-05",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-05-03",
+      "unit": "SCI-L5-05",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-06-01",
+      "unit": "SCI-L5-06",
+      "resource": "file:qaz_education/Project_QAZ_Global_Science_Curriculum_Course_Master_List.md",
+      "basis": "section",
+      "matched": [
+        "science"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-06-02",
+      "unit": "SCI-L5-06",
+      "resource": "file:qaz_education/Project_QAZ_Global_Science_Curriculum_Course_Master_List.md",
+      "basis": "section",
+      "matched": [
+        "science"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-06-03",
+      "unit": "SCI-L5-06",
+      "resource": "file:qaz_education/Project_QAZ_Global_Science_Curriculum_Course_Master_List.md",
+      "basis": "section",
+      "matched": [
+        "science"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-07-01",
+      "unit": "SCI-L5-07",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-07-02",
+      "unit": "SCI-L5-07",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-07-03",
+      "unit": "SCI-L5-07",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-08-01",
+      "unit": "SCI-L5-08",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-08-02",
+      "unit": "SCI-L5-08",
+      "resource": "file:qaz_education/Thomas_Compendium_Section_12_Geometry_Topology_Spatial_Notation_v2.md",
+      "basis": "section",
+      "matched": [
+        "geometry"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-08-03",
+      "unit": "SCI-L5-08",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-09-01",
+      "unit": "SCI-L5-09",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-09-02",
+      "unit": "SCI-L5-09",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-09-03",
+      "unit": "SCI-L5-09",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-10-01",
+      "unit": "SCI-L5-10",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-10-02",
+      "unit": "SCI-L5-10",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-10-03",
+      "unit": "SCI-L5-10",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-11-01",
+      "unit": "SCI-L5-11",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-11-02",
+      "unit": "SCI-L5-11",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L5-11-03",
+      "unit": "SCI-L5-11",
+      "resource": "file:qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    }
+  ]
+}

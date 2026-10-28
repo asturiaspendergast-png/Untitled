@@ -6,9 +6,11 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 from .catalog import CATALOG_PATH, format_stats, issues, load_catalog
 from .docsgen import build_docs
+from .lesson_resources import LessonResources, load_lesson_resources
 from .model import Academy, CurriculumError
 from .sitegen import build as build_site
 from .syllabus import format_syllabus, load_syllabus
@@ -16,6 +18,14 @@ from .syllabus import format_syllabus, load_syllabus
 
 def _academy(args: argparse.Namespace) -> Academy:
     return load_catalog(args.catalog)
+
+
+def _resources(syllabus: Any) -> LessonResources | None:
+    """The committed lesson map, or None when it has not been generated here."""
+    try:
+        return load_lesson_resources(syllabus)
+    except FileNotFoundError:
+        return None
 
 
 def cmd_stats(args: argparse.Namespace) -> int:
@@ -90,6 +100,7 @@ def cmd_show(args: argparse.Namespace) -> int:
 
 def cmd_syllabus(args: argparse.Namespace) -> int:
     syllabus = load_syllabus()
+    resources = _resources(syllabus)
     if args.unit:
         try:
             unit = next(item for item in syllabus.units if item.id == args.unit)
@@ -107,15 +118,29 @@ def cmd_syllabus(args: argparse.Namespace) -> int:
             print(f"  - {target}")
         print("\nLESSONS")
         for lesson in unit.lessons:
+            row = resources.for_lesson(lesson.id) if resources else None
+            citation = resources.emitted_citation(lesson) if resources else lesson.citation
             print(f"  {lesson.id}  {lesson.title}  ({lesson.minutes} min)")
             print(f"      objective  {lesson.objective}")
             print(f"      package    {lesson.package}")
-            print(f"      citation   {lesson.citation}")
+            print(f"      citation   {citation}")
+            if resources:
+                if row is not None and row.resource:
+                    print(f"      pack       {lesson.citation}")
+                    detail = f" ({', '.join(row.matched)})" if row.matched else ""
+                    print(f"      basis      {row.basis}{detail}")
+                else:
+                    print(f"      basis      unmapped")
+                    if row is not None and row.reason:
+                        print(f"                 {row.reason}")
         return 0
     if args.json:
         print(json.dumps(syllabus.to_dict(), indent=2, ensure_ascii=False))
         return 0
     print(format_syllabus(syllabus))
+    if resources is not None:
+        print()
+        print(resources.describe())
     return 0
 
 

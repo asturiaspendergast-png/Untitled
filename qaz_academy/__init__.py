@@ -12,6 +12,13 @@ from .model import (
     SCIENCE_STRANDS,
 )
 from .catalog import CATALOG_PATH, DATA_ROOT, PACKAGE_ROOT, load_catalog, load_raw
+from .lesson_resources import (
+    LESSON_RESOURCES_PATH,
+    LessonResource,
+    LessonResourceError,
+    LessonResources,
+    load_lesson_resources,
+)
 from .retrieval import (
     Chunk,
     Result,
@@ -48,6 +55,11 @@ __all__ = [
     "PACKAGE_ROOT",
     "load_catalog",
     "load_raw",
+    "LESSON_RESOURCES_PATH",
+    "LessonResource",
+    "LessonResourceError",
+    "LessonResources",
+    "load_lesson_resources",
     "Chunk",
     "Result",
     "Retriever",
