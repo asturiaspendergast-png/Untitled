@@ -1,0 +1,32 @@
+{
+ "files": [
+  {
+   "bytes": 6704,
+   "path": "DRIVE_INVENTORY.md",
+   "sha256": "92286f310c2f0c0595533d9b5962a01515d62431a7a7b1705ea9d4e14d7a6be8"
+  },
+  {
+   "bytes": 6417,
+   "path": "MIGRATION_LOG.md",
+   "sha256": "e24fe912ee05f44801679304906071b51cfd3100edb4150d9b4478bc9db9eccb"
+  },
+  {
+   "bytes": 8333,
+   "path": "MISSION_PASS_2.md",
+   "sha256": "8670438b0ba0631bc1077d9fdeab4f2bc72df4d8b6ac3b45a38a002d830c794a"
+  },
+  {
+   "bytes": 3459,
+   "path": "README.md",
+   "sha256": "da3534cb247804aa8609b84a2fd7454459336159cb557e1e730f8b7d492bb7fe"
+  },
+  {
+   "bytes": 5815,
+   "path": "REVIEW_QUEUE.md",
+   "sha256": "08ad46aa5950578cf71995418fa3f4644634726fee469397eda60b135ac2465d"
+  }
+ ],
+ "note": "The five drive-organization records promoted by V06.04 M-3 on 2026-10-29. MASTER_ROADMAP S46 names drive_organization/DRIVE_INVENTORY.md; that path resolves now. The refresh S46 asks for is separate work.",
+ "promoted": "2026-10-29",
+ "source": "v5.2.0/drive_organization, byte-identical to v0.4.0/drive_organization"
+}
