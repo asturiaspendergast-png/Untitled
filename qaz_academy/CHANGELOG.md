@@ -1,5 +1,19 @@
 # QAZ Academy — version record
 
+## 5.3.1 — 2026-10-29 · the nine CI-02 labs, carried over
+
+The v2.3 CI-02 pack is superseded as curriculum and is not imported: its 67
+records, question bank and explorer stay in intake. Its nine labs are a different
+case — standalone stdlib scripts with assertions, and the catalog had no `labs/` at
+all. They now sit in `qaz_academy/labs/`, **byte-identical to the archive**, with
+`PROVENANCE.json` pinning each digest and `tests/test_labs.py` running the pack's
+own assertions under `make test-qaz`.
+
+No catalog change: `academy.json` is generated, the 360 lessons and 120 modules are
+untouched, and `Module.lab` stays the prompt string it already was. The pack's gap
+register still lists 12 review gates, so the labs carry the pack's status —
+candidate, not reviewed teaching material.
+
 ## 5.3.0 — 2026-10-28 · the syllabus is data, and every citation resolves
 
 The catalog already said what is taught and in what order. It did not say, for

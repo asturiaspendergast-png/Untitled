@@ -1,0 +1,54 @@
+{
+ "files": [
+  {
+   "bytes": 1003,
+   "path": "qaz_ci02_data_model_lab.py",
+   "sha256": "3d8d2508608aad8146ff64f83da738ea200c4106fdec496e2603df7834076054"
+  },
+  {
+   "bytes": 552,
+   "path": "qaz_ci02_errors_lab.py",
+   "sha256": "a9a4ef3d0590384752b64105005f05336a72d2f8a428b1b30fa5e956648b7e16"
+  },
+  {
+   "bytes": 541,
+   "path": "qaz_ci02_functions_lab.py",
+   "sha256": "7f38605a5f3b6bc505135d5601648afe54ff153bf125104738e14c7e293d1f37"
+  },
+  {
+   "bytes": 816,
+   "path": "qaz_ci02_message_queue_lab.py",
+   "sha256": "a8f71453bfa691a0b61e8aad82619c8d13bb60a3784f799382bd3ac7d4c08d5a"
+  },
+  {
+   "bytes": 701,
+   "path": "qaz_ci02_problem_contract_lab.py",
+   "sha256": "aa20a349c18d99ea4aff009ad1334cfd4e2cdf265e6ae7b2dbe2478f5b0fed8a"
+  },
+  {
+   "bytes": 564,
+   "path": "qaz_ci02_release_manifest_lab.py",
+   "sha256": "5fc21fc90efa692ae332a011082e0c9b24ad99a12dc0b905300a4cf58bc26315"
+  },
+  {
+   "bytes": 596,
+   "path": "qaz_ci02_state_lab.py",
+   "sha256": "b9276fe5f323174c2415c0b0e9add04ed125b8de08de6ae422239a7f6da3a6df"
+  },
+  {
+   "bytes": 588,
+   "path": "qaz_ci02_testing_lab.py",
+   "sha256": "602b6f86e30b2367efc9398ec3064c03deaa25c5309d35b7f3b5df28dc0f46f2"
+  },
+  {
+   "bytes": 528,
+   "path": "qaz_ci02_types_lab.py",
+   "sha256": "9ec87c9cb5d773a17d79e2fb548fb2d3139f1514d32cebab053738475153607f"
+  }
+ ],
+ "note": "Nine labs copied byte for byte from the QAZ CI-02 Programming Complete Lesson Pack v2.3. Only the lab scripts were taken: the pack's 67 lesson records, question bank and explorer stay in intake and are not imported as curriculum.",
+ "source": "intake/drive_pull_2026-10-29/QAZ_v2_3_CI02_Programming_Complete_Lesson_Pack/labs",
+ "source_archive": "QAZ_v2_3_CI02_Programming_Complete_Lesson_Pack.zip",
+ "source_archive_sha256_prefix": "ce2c42bcb641d4c8",
+ "status": "candidate — the pack's own gap register lists 12 review gates; these labs are carried, not reviewed"
+}

@@ -47,6 +47,17 @@ Open [`site/index.html`](site/index.html) directly in a browser. It is a single 
 search, progress, full lesson packs, sources, provenance and the language-art studio all work
 offline. Progress and art cards live in `localStorage`; the studio exports them as JSON.
 
+## Labs
+
+Nine runnable labs live in [`labs/`](labs/), carried over from the CI-02 v2.3 pack
+byte for byte ([`labs/PROVENANCE.json`](labs/PROVENANCE.json)). They are standalone
+stdlib scripts with a `__main__` demo, and their assertions run in the normal suite.
+
+```bash
+python -m qaz_academy.labs.qaz_ci02_state_lab   # run one
+python -m unittest qaz_academy.tests.test_labs  # or: make test-qaz
+```
+
 ## Syllabus
 
 The syllabus is the teaching layer over the catalog: `data/syllabus.json` gives
