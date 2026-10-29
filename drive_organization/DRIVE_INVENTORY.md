@@ -13,12 +13,12 @@ but not recursively enumerated.
 
 | Entry | Type | ID | Role |
 |---|---|---|---|
-| `Ai models to eat` | folder | `1Wsp5glhy_vrezEVYT8-EmRHna1gqZl6Y` | not read this pass — listing too large to return in one page |
-| `Random find` | folder | `1kMqMfYAx74emf2X41DMup5Z8N7XSnC_5` | not read this pass |
-| `Random find` | folder | `1dzebXiGxL00s3MDlzzLrhtSc01Mk8Jx` | second folder of the same name; contents unread, so whether they differ is unknown |
-| `Vera files` | folder | `1shRbmWQeLj_miYTUvBMnKJque-SLUP9z` | ≥100 entries, read only to the first API page — §4.4 |
+| `Ai models to eat` | folder | `1Wsp5glhy_vrezEVYT8-EmRHna1gqZl6Y` | **0 children returned** — recorded as no children, not "empty"; §4.5 |
+| `Random find` | folder | `1kMqMfYAx74emf2X41DMup5Z8N7XSnC_5` | **0 children returned** — same caveat; §4.5 |
+| `Random find` | folder | `1dzebXiGxL00s3MDlzzLrhtSc01Mk8Jx` | **UNRESOLVED** — listed at root today, now answers "folder not found"; §4.5 |
+| `Vera files` | folder | `1shRbmWQeLj_miYTUvBMnKJque-SLUP9z` | **260 items in six pages**, more remain — §4.4 |
 | `00_MASTER_CATALOG` | folder | `1sKSTVX8P5dOvAPaEpNKLLKFoklMGI9ea` | 3 files, created 2026-10-25 — §4.2 |
-| `NOTION CONTENT` | folder | `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt` | numbered Notion export chunks — §4.3 |
+| `NOTION CONTENT` | folder | `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt` | **61 items, complete**; chunks `001`–`037` — §4.3 |
 | `STITCHREAPER OS HIERARCHY` | folder | `1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-` | the 20-layer scaffold, now 21 — §2 |
 | `Base` | folder | `1JLL0P60JK1GZX9PpcMeK6xB6t2dFuqoV` | legacy dump, 37 entries — §3 |
 | `Kat` | folder | `1tCdeufqnaypt3DIbn4n747VRlsazAKPN` | meta-catalog / session-continuation hub |
@@ -135,31 +135,57 @@ review) is a real change of shape, not a rename.
 a different size from the hierarchy's 10,792 B one — **two living indexes, not
 yet reconciled.**
 
-### 4.3 `NOTION CONTENT` — numbered chunks
+### 4.3 `NOTION CONTENT` — 61 items, closed
 
-Files run `001_A1_…` to `037_A1_…`, with long documents split into
-`_part01`–`_part19` series, plus `_PIPELINE_PROBE.md` (173 B). The listing
-truncated at the API's page limit, so the total is **at least one page and not
-counted here**.
+`ENUMERATED` in full on 2026-10-29: **61 children, no next page.**
 
-### 4.4 `Vera files` — the largest area, and the largest object
+- Numbered chunks `001_A1` … `037_A1`, contiguous, 60 files. Most are one page;
+  `035_A1_tommy-core-identity-knowledge-mission` is split into **19 parts** and
+  `037_A1_vera-bishop-historical-versions` into **6**.
+- Subjects are legible from the names: `dep-001`–`dep-008`, `syn-l001-001`–`008`,
+  sections 27–34 (homological algebra through optimization and optimal control), the
+  Thomas compendium, the QAZ method and assessment catalog pilots, and the 211
+  runtime lifecycle kernel.
+- Plus `_PIPELINE_PROBE.md` (173 B) — the file written to prove this landing folder
+  could be written to at all.
+- Sizes were read on page 1; later pages were listed by name.
 
-At least one API page of entries, including **`Vera stuff.zip` at 5,241,317,525
-bytes (4.88 GiB)** — larger than everything else recorded in this inventory
-combined. Alongside it: `Vera Bishop Brain.zip` (60,954 B), `incomplete sorting of
-Vera.zip` (8,207,662 B), `StitchReaperApp.zip` (7,824 B), two hashed-name zips
-(429,849 and 8,072,664 B), and the loose scripts `vera_bash` (35,031 B),
-`offline_ai_sandbox_evolved.py` (37,305 B), `TerminalEmulator.py` (31,696 B),
-`mood gen` (29,210 B), `TGGB.py` (24,044 B).
+### 4.4 `Vera files` — 260 items in six pages, and the listing continues
 
-Storage observation worth acting on: the 4.88 GiB zip alone dominates the
-project's Drive footprint. Nothing here establishes what is inside it, and it is
-not represented in any local snapshot.
+**260 children read** across six pages (40 × 5, then 60); a seventh page exists. The
+resume token is committed in `ENUMERATION_RESUME.json`, so the next pass starts at
+item 261 instead of re-deriving the first 260.
 
-### 4.5 Not read
+| Kind | Examples |
+|---|---|
+| archives (9) | `Vera stuff.zip` **5,241,317,525 B (4.88 GiB)** · `incomplete sorting of Vera.zip` 8,207,662 · hashed-name zips at 8,284,644 and 8,072,664 · `Add a heading.zip` 3,466,763 · `f0d26fa9…zip` 429,849 · `Vera Bishop Brain.zip` 60,954 · `StitchReaperApp.zip` 7,824 · `AI_ML_Education_Resource_Kit.zip` 3,050 |
+| memory subsystem | `MemoryManager`, `MemoryBridge`, `MemoryTransfer`, `MemoryIndexingSystem`, `MemoryManagmentNAS`, `MemoryStorageOptimizationandCompression`, `LayeredMemoryModel`, `GeneticMemoryCompressionManager`, `cpp_memory_bridge`, `LongTermMemory.cpp` / `.hpp` / `(UPDATED)` — as `.py.txt` / `.cpp.txt` |
+| self-prompting engines | `SelfPromtingEngine.py.txt`, `…v2`, `EnhancedSelfPromptingEngine`, `Self-PromtingandMemoryRetentionManager` |
+| sandboxes and utilities | `offline_ai_sandbox.py` 12,113 · `…_evolved.py` 37,305 · `…_organizer.py` 3,097 · `mood gen` 29,210 · `TGGB.py` 24,044 · `TerminalEmulator.py` 31,696 · `godel.py` · `godel_termux.py` · `html scrapervera` |
+| Vera source documents | `VERA_BISHOP_MASTER_SOURCE_DOCUMENT_001-260` plus `-1` … `-8` and `_v2`; `VERA_BISHOP_BUILD_211_COMPLETE_SOURCE_ARCHIVE.md`; `VERA_BISHOP_ARCHIVE_MANIFEST_2026-10-20_v2.md`; `Vera_Bishop_Master_Roadmap.md`; `VERA_V4_7_MIGRATION.md`; `VERA_BRIDGE_PROTOCOL_V1.md`; `LINEAGE_NOTES_Vera_2023_to_2026.pdf` |
+| project documents | `PHASE2_1_STABILIZATION_REPORT.md`, `PHASE2_5/10_README.md`, `PHASE2_10_TERMINAL_WORKSPACE_CONTRACT.md`, `PHASE2_10_WORKSPACE_UI_AND_STORAGE_PROVIDERS.md`, `PHONE_BUILD_GUIDE.md` ×3, `STITCH_SHELL_FULL_SPEC.md`, the `StitchReaperguildOS_*` build and migration guides |
+| README family | `README.md`, `README-1.md`, `README-2.md`, `README (1)`–`(6)` with twins, `README_pastel_neon_sorceress_model.md` |
+| PDFs | both `AI_MULTI_DRIVE_MASTER_PLAN_ROADMAP_CHARTER` versions · four `MASTER_PLAN_ROADMAP-QAZ_CHARTER` copies · `01_core_types_Vera_Bishop` ×3 · life-science notes I–IX · Linux and cheat-sheet PDFs · `progit.pdf` · `♠ NetHeart The Awakening ♠.pdf` · `lume_v_ch1-2_deevil_and_bishop.pdf` |
 
-`Ai models to eat` and both `Random find` folders returned listings too large to
-render in this pass. **No claim is made about their contents.**
+Two registry consequences:
+
+- The duplicate registry's **"README family … not compared"** row now has a candidate
+  of exactly the recorded shape. The registry names a different folder (2026-10-15),
+  so this is a *second* family until the two are hashed against each other.
+- The catalogue's charter-duplicate section counts copies in `00_SOURCE_CHARTER`, but
+  at least four `MASTER_PLAN_ROADMAP-QAZ_CHARTER` copies sit **here** — the charter
+  duplicates are not confined to the folder that was hashed.
+
+### 4.5 The other three, closed
+
+| Folder | Result | Reading |
+|---|---|---|
+| `Ai models to eat` (`1Wsp5glhy…`) | **0 children** | HTTP 200 with an empty list. The API does not distinguish an empty folder from one the connection cannot see, so this is recorded as *no children returned*, not as "empty". |
+| `Random find` (`1kMqMfY…`) | **0 children** | Same caveat. |
+| `Random find` (`1dzebXiG…`) | **does not resolve** | Listed at the Drive root today, and now answers "The specified folder was not found". Two folders carry this name; one cannot be read at all. Left `UNRESOLVED` rather than tidied away. |
+
+Nothing in this inventory now says "not read". The single open statement is *how far*
+the `Vera files` listing got, and both the count and its resume token are on record.
 
 ## 5. What changed since the 2026-10-24 capture
 
@@ -168,6 +194,9 @@ render in this pass. **No claim is made about their contents.**
 | Root: 5 → 10 entries | six new folders/doc at root; `BOOK_NOVEL` left it |
 | Hierarchy: `QAZ/` gone, `20_QAZ_ACADEMY` appeared | hierarchy has 3 children; layer created 2026-10-24 07:15 |
 | Scaffold is 21 numbered layers | `00_CONTROL` … `20_QAZ_ACADEMY` |
+| `NOTION CONTENT` closed: 61 items, contiguous `001`–`037` | full listing, no next page |
+| `Vera files` counted to 260 items in six pages | 40 × 5 then 60; seventh page exists |
+| Two enumeration gaps are empty; one refuses to resolve | `1Wsp5glhy…`/`1kMqMfY…` 0 children; `1dzebXiG…` "not found" |
 | `BOOK_NOVEL` restructured | five folders inside `01_ANDROID_HOST/storage/BOOKS_AND_NOVELS`, 2026-10-24 06:13 |
 | `00_MASTER_CATALOG` created | three files, 2026-10-25 |
 | `NOTION CONTENT` created | chunks `001`–`037`, 2026-10-25 |
