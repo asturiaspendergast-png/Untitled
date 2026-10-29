@@ -1,0 +1,6 @@
+entry_id,english_headword,distinct_language_profiles,target_language_profiles,remaining_language_profiles_to_target,translation_records,coverage_status
+A-001,a,20,100,80,20,candidate sourcing incomplete; continue source-first collection
+A-002,ability,57,100,43,57,candidate sourcing incomplete; continue source-first collection
+A-003,address,61,100,39,132,candidate sourcing incomplete; continue source-first collection
+A-004,apple,102,100,0,102,target met; source-quality review still open
+A-005,approximately,49,100,51,49,candidate sourcing incomplete; continue source-first collection

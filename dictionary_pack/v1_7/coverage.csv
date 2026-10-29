@@ -1,0 +1,6 @@
+﻿entry_id,english_headword,distinct_language_profiles,target_language_profiles,remaining_language_profiles_to_target,sense_record_rows,rows_with_lexical_forms,rows_without_lexical_forms_grammar_strategy,sense_count,source_list_url,coverage_status,dictionary_source_checked_rows,native_speaker_verified_profiles,publication_verified_profiles
+A-001,a,20,100,80,20,13,2,1,https://en.wiktionary.org/wiki/a,candidate sourcing incomplete; continue source-first collection,2,0,0
+A-002,ability,57,100,43,57,57,0,1,https://en.wiktionary.org/wiki/ability,candidate sourcing incomplete; continue source-first collection,10,0,0
+A-003,address,61,100,39,132,132,0,4,https://en.wiktionary.org/wiki/address,candidate sourcing incomplete; continue source-first collection,16,0,0
+A-004,apple,102,100,0,102,102,0,1,https://en.wiktionary.org/wiki/apple,target met; source-quality review still open,27,0,0
+A-005,approximately,49,100,51,49,49,0,1,https://en.wiktionary.org/wiki/approximately,candidate sourcing incomplete; continue source-first collection,9,0,0

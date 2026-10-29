@@ -1,0 +1,47 @@
+{
+ "files": [
+  {
+   "bytes": 10608,
+   "path": "build_v1_8.py",
+   "sha256": "6f18dafbe5e8155726aa508c4c1ba1d5facff78a04b67186c5b9655f84b04510"
+  },
+  {
+   "bytes": 1048,
+   "path": "v1_7/coverage.csv",
+   "sha256": "2dc50b87733177030ba07b86a1844a268c89f0494dfa71ee6f0623a36aca73d9"
+  },
+  {
+   "bytes": 951240,
+   "path": "v1_7/pack.json",
+   "sha256": "ccdc59721f4ae21cd2303cf54c2b727d8e5575389ae7c01455e54cf2e316c541"
+  },
+  {
+   "bytes": 71286,
+   "path": "v1_7/pack.md",
+   "sha256": "3bd87a199a2f76cc513d28c486a23642a80e7c08736b06725aca0df7887820a7"
+  },
+  {
+   "bytes": 3525,
+   "path": "v1_7/quality_review.md",
+   "sha256": "3bc782adc37b4d1714dd33d4ceddbcc51134559de878981b068c741ab225b63e"
+  },
+  {
+   "bytes": 1156481,
+   "path": "v1_8/english_first_visual_dictionary_offline_pilot_v1_8.json",
+   "sha256": "dc185378787f079dcb75be9b15f86f7708b21a7db9b418799437619d6db16fce"
+  },
+  {
+   "bytes": 594,
+   "path": "v1_8/english_first_visual_dictionary_offline_pilot_v1_8_translation_coverage.csv",
+   "sha256": "cf1722de477338cae0b080efbf2836170febfaf4e2b2fd6e708be2941b997997"
+  },
+  {
+   "bytes": 1252,
+   "path": "v1_8/v1_8_validation_report.md",
+   "sha256": "64d522689e6985a2cbded67be5df0b5fc3496099c5494a0707bd016d43d0dd3f"
+  }
+ ],
+ "note": "Recorded when the pack was promoted from the snapshots on 2026-10-29 (V06.04 M-1).",
+ "promoted": "2026-10-29",
+ "source": "v5.2.0/dictionary_pack, byte-identical to v0.4.0/dictionary_pack (diff -rq printed nothing)"
+}
