@@ -32,7 +32,7 @@ A note on the earlier passes: `drive_organization/` (2026-10-24) organised the a
 
 | Entry | Kind | ID | Status | Role |
 |---|---|---|---|---|
-| `STITCHREAPER OS HIERARCHY` | folder | `1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-` | `ENUMERATED` | 21-layer OS scaffold + living `MASTER_INDEX.md` |
+| `STITCHREAPER OS HIERARCHY` | folder | `1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-` | `ENUMERATED` (4 entries) | 21-layer OS scaffold + `PROJECT_MAP_AND_SESSION_LOG.md` |
 | `Kat` | folder | `1tCdeufqnaypt3DIbn4n747VRlsazAKPN` | `MAPPED` | meta-catalog / session hub; `KAT_MASTER_HIERARCHY_CATALOG.md` |
 | `Base` | folder | `1JLL0P60JK1GZX9PpcMeK6xB6t2dFuqoV` | `ENUMERATED` (37 entries) | legacy root dump |
 | `00_MASTER_CATALOG` | folder | `1sKSTVX8P5dOvAPaEpNKLLKFoklMGI9ea` | `ENUMERATED` | 3 files; holds a second `MASTER_INDEX.md` |
@@ -196,11 +196,12 @@ revisions, not a pair. Per-file records: [QAZ_AND_SCRIPT_MIGRATION.md](QAZ_AND_S
 
 ## 7. StitchReaper OS scaffold
 
-`MAPPED` from `MASTER_INDEX.md` + the 2026-10-24 pass. Structurally complete, **almost entirely empty** — it is target architecture, not built software.
+`MAPPED` from `PROJECT_MAP_AND_SESSION_LOG.md` + the 2026-10-24 pass. Structurally complete, **almost entirely empty** — it is target architecture, not built software.
 
 ```
 STITCHREAPER OS HIERARCHY/         1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-
-├── MASTER_INDEX.md                1MV3We6Jnktsf_ah97JgmQF5b6YAyf_1i  (10,792 B, living)
+├── PROJECT_MAP_AND_SESSION_LOG.md  1MV3We6Jnktsf_ah97JgmQF5b6YAyf_1i  (10,792 B, renamed 2026-10-29)
+├── SESSION_LOG_2026-10-24_TO_2026-10-29.md  1KOzKH9I…  (2,901 B, created 2026-10-29)
 └── StitchReaperguildOS/
     ├── 00_CONTROL/                17 sub-layers 00_CHARTER … 16_MANIFESTS
     ├── 01_ANDROID_HOST/           apk_projects · apk_builds · storage/BOOKS_AND_NOVELS
