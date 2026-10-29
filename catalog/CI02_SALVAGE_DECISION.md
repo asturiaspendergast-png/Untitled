@@ -12,7 +12,7 @@ are additive rather than replacement, and they cost very different amounts.
 |---|---|---|---|---|---|
 | 9 labs + lab test | standalone Python scripts with assertions | `qaz_academy/labs/` | **none** | ~11 | **lifted** — commit `4dd3b65` |
 | 17-row crosswalk | Units 00–16 → CI-02, with strength and boundary note | `catalog/` | **none** | 2 | **lifted** — [CI02_UNIT_CROSSWALK.md](CI02_UNIT_CROSSWALK.md) |
-| 67-item question bank | question, answer, practice, misconception probe | `academy.json` per lesson | **yes** | 8–10 | **hold** — needs a 67-row id mapping |
+| 67-item question bank | question, answer, practice, misconception probe | `academy.json` per lesson | **yes** | 8–10 | **hold** — map now exists ([CI02_ID_MAP.md](CI02_ID_MAP.md)); items are still unreviewed |
 
 ## The constraint that decides most of it
 
@@ -78,9 +78,9 @@ the triage note and keeps it next to the other intake evidence.
 Two blockers, both real:
 
 1. **Namespace.** The bank's ids are `CI-02-SC-01-T-01`; the academy's are
-   `PROG-L1-01-01`. There is no mapping table between them. Lifting the bank means
-   authoring 67 mappings — and the pack does not supply them, so that is new work,
-   not a copy.
+   `PROG-L1-01-01`. The pack supplies no map, so one was authored:
+   [CI02_ID_MAP.md](CI02_ID_MAP.md) — 32 direct, 27 related, 8 with no counterpart.
+   That removes the first blocker but not the second.
 2. **Status.** Every item says `draft_item_needs_review` in its own data. The v5
    lessons carry assessment in prose (`task`, `evidence`) that has been through the
    curriculum validator; importing unreviewed items as structured fields would make
