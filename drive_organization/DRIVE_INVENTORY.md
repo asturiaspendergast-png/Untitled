@@ -108,8 +108,20 @@ Doc, 8,796 B) is still at the top of the dump.
 
 ### 4.1 `BOOK_NOVEL` — five folders inside the Android host
 
-**Path:** `STITCHREAPER OS HIERARCHY/StitchReaperguildOS/01_ANDROID_HOST/storage/BOOKS_AND_NOVELS/BOOK_NOVEL`
-(`1fiWbhcOgyqeGcUYut1zN7mYjYi0qM8jw`). Not a root folder, and not in `Base`.
+**Path**, every hop read in this pass:
+
+```
+STITCHREAPER OS HIERARCHY   1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-
+└── StitchReaperguildOS     1jdljib9JzzcAD58BUgX7aBrKEQGgzY_d
+    └── 01_ANDROID_HOST     1FRxMfRC6wvpNLtBSZkBTJtPUc27ZxJYl
+        └── storage         1DKHq2zqVQPZiv7U8nu8vYDzqtJVqDmZ8   only child: BOOKS_AND_NOVELS
+            └── BOOKS_AND_NOVELS  1SZxpeGn6p4Tcuw6p3mYrOpG33LH648v5
+                └── BOOK_NOVEL    1fiWbhcOgyqeGcUYut1zN7mYjYi0qM8jw
+```
+
+Not a root folder, and not in `Base`. `storage` holds exactly one child, so the
+Android host keeps the books and nothing else — the location is structural, not a
+convention someone has to remember.
 
 `00_INDEX_AND_LOGS`, `01_SOURCE_VERSIONS`, `02_CHAPTERS`, `03_RECONSTRUCTION`,
 `04_REVIEW_REQUIRED` — all created 2026-10-24 06:13–06:14. This replaces the
