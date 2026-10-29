@@ -1,9 +1,9 @@
 {
  "files": [
   {
-   "bytes": 6704,
+   "bytes": 10494,
    "path": "DRIVE_INVENTORY.md",
-   "sha256": "92286f310c2f0c0595533d9b5962a01515d62431a7a7b1705ea9d4e14d7a6be8"
+   "sha256": "a4bb2c3afc8463585f48855aba545329c91cdf52b0bc930274c249cbf2a6c53c"
   },
   {
    "bytes": 6417,
@@ -16,9 +16,9 @@
    "sha256": "8670438b0ba0631bc1077d9fdeab4f2bc72df4d8b6ac3b45a38a002d830c794a"
   },
   {
-   "bytes": 3459,
+   "bytes": 4120,
    "path": "README.md",
-   "sha256": "da3534cb247804aa8609b84a2fd7454459336159cb557e1e730f8b7d492bb7fe"
+   "sha256": "2187f119f4f6146903e463554548d0a89f96903005a6efd98719ea0b4927533a"
   },
   {
    "bytes": 5815,
@@ -26,7 +26,8 @@
    "sha256": "08ad46aa5950578cf71995418fa3f4644634726fee469397eda60b135ac2465d"
   }
  ],
- "note": "The five drive-organization records promoted by V06.04 M-3 on 2026-10-29. MASTER_ROADMAP S46 names drive_organization/DRIVE_INVENTORY.md; that path resolves now. The refresh S46 asks for is separate work.",
+ "note": "The five drive-organization records promoted by V06.04 M-3 on 2026-10-29. Three are still byte-identical to v0.4.0 and v5.2.0. DRIVE_INVENTORY.md and README.md are not: MASTER_ROADMAP S46 asked for the inventory to be refreshed, and it was re-read from the live Drive tree on 2026-10-29 (5.2.35); the README records that. Their digests here are those of the current documents, and the record says so rather than keeping a hash that no longer describes the file.",
  "promoted": "2026-10-29",
- "source": "v5.2.0/drive_organization, byte-identical to v0.4.0/drive_organization"
+ "refreshed": "2026-10-29",
+ "source": "v5.2.0/drive_organization (3 of 5 files byte-identical to v0.4.0); DRIVE_INVENTORY.md and README.md refreshed 2026-10-29"
 }
