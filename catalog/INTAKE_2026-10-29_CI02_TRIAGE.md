@@ -95,3 +95,8 @@ to lift them is a decision, not something this pass does.
 
 No file was moved, adopted or deleted. All 30 files remain in intake under their
 archive's relative paths, and this note is the tracked record.
+
+The three salvageable parts are priced in
+[CI02_SALVAGE_DECISION.md](CI02_SALVAGE_DECISION.md): the labs and the crosswalk cost
+no schema change, the question bank needs a 67-row id mapping the pack does not
+supply.
