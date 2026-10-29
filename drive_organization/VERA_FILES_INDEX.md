@@ -95,6 +95,39 @@ that are not:
 | `Realm_ArtBook_Expanded_25pct_Masters.zip` | art masters, not regenerable |
 | `BOOK_NOVEL.zip` | newest of 9 copies |
 
+### `Vera stuff.zip` — identity pinned, contents still sealed
+
+The archive is now identified precisely enough that any future copy can be checked:
+
+| Field | Value |
+|---|---|
+| Drive id | `1BzpVx4WioOMkJCE12dVb0fZWc6TMr3YS` |
+| Bytes | 5,241,317,525 |
+| md5 | `f7909d2bfe165d7ad14f27c66f4a2a31` |
+| mime | `application/zip` |
+| modified | 2026-10-26T02:00:30.843Z |
+
+Two attempts to read its index without pulling all 4.88 GiB were made, and both failed for
+different reasons. They are recorded because "unopened" was previously a habit, and now it
+is a measured statement:
+
+1. **Staged download refused.** The Drive tool copies an object to temporary storage before
+   returning a URL, and it rejected this one: *"Insufficient disk space to download file —
+   the file is too large for the available temporary storage."* The ceiling is 5.2 GiB
+   against that store, not this workspace (7.5 GiB free).
+2. **Ranged read refused.** A ZIP keeps its central directory in its final kilobytes, so one
+   `Range` request could have listed every entry without moving the archive. The download
+   endpoint answered `302 → accounts.google.com`: the file is not shared for anonymous
+   access, so a range request needs the session a browser already has.
+
+What unblocks it is a browser download (or a link-share change), and the md5 is what to
+check the result against:
+
+```sh
+md5sum "Vera stuff.zip"          # expect f7909d2bfe165d7ad14f27c66f4a2a31
+unzip -l "Vera stuff.zip" | tail -1
+```
+
 **Do not pull:** the 75 upstream mirrors and the 6 `Tripo3d_*` bridges. Each is a public
 repository or vendor drop that re-downloads in minutes, and together they are most of the
 folder's weight.
