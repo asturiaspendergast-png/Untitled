@@ -186,6 +186,32 @@ make push --only Vera-Bishop       # make does not forward flags; use:
 python3 scripts/push_all.py --only Vera-Bishop
 ```
 
+The first run of the table, on the push that carried it:
+
+```
+$ make push
+== Untitled · . ==
+   key     qaz_untitled2
+   result  catalog-pass c049897 -> 1dfd0a5 pushed
+== Vera-Bishop · split_repos/vera-bishop ==
+   key     split_push
+   result  main 99eab87 already current
+== QAZ-Academy · split_repos/qaz-academy ==
+   key     qaz_test
+   result  main 62678ec already current
+== qaz-persona · split_repos/qaz-persona ==
+   key     persona_push
+   result  main 634402a already current
+== StitchReaperOS · split_repos/stitchreaperos ==
+   key     sro_push
+   result  main 57aaf6f already current
+
+5 repos · 1 pushed · 4 current or skipped · 0 failed
+```
+
+This note travelled in the commit after that run, so the head is one commit
+further along; the four splits were already current and stayed that way.
+
 The script also checks the literal case GitHub reports for the split remote.
 It was `vera-bishop` in the URL and `Vera-Bishop` on GitHub; the remote now uses
 the canonical name, so a later push cannot create a second repository by case.
