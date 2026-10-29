@@ -1,18 +1,11 @@
 {
- "complete": false,
+ "children": 638,
+ "count_complete": true,
  "folder": "Vera files",
  "folder_id": "1shRbmWQeLj_miYTUvBMnKJque-SLUP9z",
- "items_read": 260,
- "next_page_token": "~!!~AAfjczeT2F-kJMyVx5edOMJrCuRcuFTE0DvvQ87U9Ai9ZDIFgunvhL561DbqEILXw7gWouO6r1FxodID-cv1of2-oLDTzp1LzAh99y8D4OIomXmDHzJ5KNv18MbdIODmY7VZPTc3d2gn7lu5nrxa0QvtM-xz5t5mIZhnYPB3BU6QK9HdLCouNp7bibtZp23-EGTRGA6ny6RNdgtYb2RoQ3MxexWY-9AV14FqAa3fIsjXPbS_gZ_IY-fSS0ncDS07aapgpmHCGlCpO6bAerYtYJ9qxBk5U_LpVTooHUCgQowqMglMpdBB9JJAS-ztgbXqEPqukdLCqnr9-2xQCYDg5HWW-ShoXjzd9puI-2qE-OEhLNQdXTdPLofqYya0PxQtydSYWUo_wnvXur6JPof3JXEKyIUzyOQkSg==",
- "note": "Page tokens expire. If this one no longer resolves, restart at page 1: the ordering is stable and a re-read costs API calls, not judgement.",
- "page_sizes": [
-  40,
-  40,
-  40,
-  40,
-  40,
-  60
- ],
- "pages": 6,
+ "method": "three ID-only pages, 300 + 300 + 38; the last page carried no nextPageToken",
+ "names_on_record": "the PDF set by name, and the first 260 of the modified-time ordering",
+ "next_page_token": null,
+ "note": "The count needs no further pass. Naming the remainder does: walk the same pages again with names, or hydrate the IDs.",
  "read_on": "2026-10-29"
 }

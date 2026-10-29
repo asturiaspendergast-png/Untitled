@@ -16,7 +16,7 @@ but not recursively enumerated.
 | `Ai models to eat` | folder | `1Wsp5glhy_vrezEVYT8-EmRHna1gqZl6Y` | **0 children returned** — recorded as no children, not "empty"; §4.5 |
 | `Random find` | folder | `1kMqMfYAx74emf2X41DMup5Z8N7XSnC_5` | **0 children returned** — same caveat; §4.5 |
 | `Random find` | folder | `1dzebXiGxL00s3MDlzzLrhtSc01Mk8Jx` | **UNRESOLVED** — listed at root today, now answers "folder not found"; §4.5 |
-| `Vera files` | folder | `1shRbmWQeLj_miYTUvBMnKJque-SLUP9z` | **260 items in six pages**, more remain — §4.4 |
+| `Vera files` | folder | `1shRbmWQeLj_miYTUvBMnKJque-SLUP9z` | **638 items**, counted to the last page — §4.4 |
 | `00_MASTER_CATALOG` | folder | `1sKSTVX8P5dOvAPaEpNKLLKFoklMGI9ea` | 3 files, created 2026-10-25 — §4.2 |
 | `NOTION CONTENT` | folder | `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt` | **61 items, complete**; chunks `001`–`037` — §4.3 |
 | `STITCHREAPER OS HIERARCHY` | folder | `1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-` | the 20-layer scaffold, now 21 — §2 |
@@ -104,7 +104,7 @@ saved three times.
 here since the previous capture. `VERA_REVIEWED_SCRIPTS_TO_ATTENTION` (Google
 Doc, 8,796 B) is still at the top of the dump.
 
-## 4. The areas, read — four closed, one counted to 260
+## 4. The areas, read — all five closed
 
 ### 4.1 `BOOK_NOVEL` — five folders inside the Android host
 
@@ -150,31 +150,43 @@ yet reconciled.**
   could be written to at all.
 - Sizes were read on page 1; later pages were listed by name.
 
-### 4.4 `Vera files` — 260 items in six pages, and the listing continues
+### 4.4 `Vera files` — 638 items, counted to the last page
 
-**260 children read** across six pages (40 × 5, then 60); a seventh page exists. The
-resume token is committed in `ENUMERATION_RESUME.json`, so the next pass starts at
-item 261 instead of re-deriving the first 260.
+The folder is **638 children**. Three ID-only pages — 300, 300, 38 — walked every
+page; the third carried no `nextPageToken`, so this is a total, not an estimate.
+The earlier 260 was one six-page reading of the same folder at a smaller page size
+and was never a bound.
 
-| Kind | Examples |
+`Vera stuff.zip` remains the largest object anywhere in this inventory:
+**5,241,317,525 B (4.88 GiB)**.
+
+| Class | What is in it |
 |---|---|
-| archives (9) | `Vera stuff.zip` **5,241,317,525 B (4.88 GiB)** · `incomplete sorting of Vera.zip` 8,207,662 · hashed-name zips at 8,284,644 and 8,072,664 · `Add a heading.zip` 3,466,763 · `f0d26fa9…zip` 429,849 · `Vera Bishop Brain.zip` 60,954 · `StitchReaperApp.zip` 7,824 · `AI_ML_Education_Resource_Kit.zip` 3,050 |
-| memory subsystem | `MemoryManager`, `MemoryBridge`, `MemoryTransfer`, `MemoryIndexingSystem`, `MemoryManagmentNAS`, `MemoryStorageOptimizationandCompression`, `LayeredMemoryModel`, `GeneticMemoryCompressionManager`, `cpp_memory_bridge`, `LongTermMemory.cpp` / `.hpp` / `(UPDATED)` — as `.py.txt` / `.cpp.txt` |
-| self-prompting engines | `SelfPromtingEngine.py.txt`, `…v2`, `EnhancedSelfPromptingEngine`, `Self-PromtingandMemoryRetentionManager` |
-| sandboxes and utilities | `offline_ai_sandbox.py` 12,113 · `…_evolved.py` 37,305 · `…_organizer.py` 3,097 · `mood gen` 29,210 · `TGGB.py` 24,044 · `TerminalEmulator.py` 31,696 · `godel.py` · `godel_termux.py` · `html scrapervera` |
-| Vera source documents | `VERA_BISHOP_MASTER_SOURCE_DOCUMENT_001-260` plus `-1` … `-8` and `_v2`; `VERA_BISHOP_BUILD_211_COMPLETE_SOURCE_ARCHIVE.md`; `VERA_BISHOP_ARCHIVE_MANIFEST_2026-10-20_v2.md`; `Vera_Bishop_Master_Roadmap.md`; `VERA_V4_7_MIGRATION.md`; `VERA_BRIDGE_PROTOCOL_V1.md`; `LINEAGE_NOTES_Vera_2023_to_2026.pdf` |
-| project documents | `PHASE2_1_STABILIZATION_REPORT.md`, `PHASE2_5/10_README.md`, `PHASE2_10_TERMINAL_WORKSPACE_CONTRACT.md`, `PHASE2_10_WORKSPACE_UI_AND_STORAGE_PROVIDERS.md`, `PHONE_BUILD_GUIDE.md` ×3, `STITCH_SHELL_FULL_SPEC.md`, the `StitchReaperguildOS_*` build and migration guides |
-| README family | `README.md`, `README-1.md`, `README-2.md`, `README (1)`–`(6)` with twins, `README_pastel_neon_sorceress_model.md` |
-| PDFs | both `AI_MULTI_DRIVE_MASTER_PLAN_ROADMAP_CHARTER` versions · four `MASTER_PLAN_ROADMAP-QAZ_CHARTER` copies · `01_core_types_Vera_Bishop` ×3 · life-science notes I–IX · Linux and cheat-sheet PDFs · `progit.pdf` · `♠ NetHeart The Awakening ♠.pdf` · `lume_v_ch1-2_deevil_and_bishop.pdf` |
+| archives (9) | `Vera stuff.zip` 4.88 GiB · `incomplete sorting of Vera.zip` 8,207,662 · hashed-name zips at 8,284,644 and 8,072,664 · `Add a heading.zip` 3,466,763 · `f0d26fa9…zip` 429,849 · `Vera Bishop Brain.zip` 60,954 · `StitchReaperApp.zip` 7,824 · `AI_ML_Education_Resource_Kit.zip` 3,050 |
+| memory subsystem | `MemoryManager`, `MemoryBridge`, `MemoryTransfer`, `MemoryIndexingSystem`, `MemoryManagmentNAS`, `MemoryStorageOptimizationandCompression`, `LayeredMemoryModel`, `GeneticMemoryCompressionManager`, `GeneticMemoryCompressionandMigrationManager`, `EnhancedGeneticMemoryManager`, `LongTermMemory.cpp` / `.hpp` / `(UPDATED)` / `LongTermMemoryManagement`, `cpp_memory_bridge`, `python_memory_bridge`, `memorylogging` — as `.txt` dumps |
+| self-prompting engines | `SelfPromtingEngine` · `…v2` · `EnhancedSelfPromptingEngine` · `Self-PromtingandMemoryRetentionManager` |
+| other modules | `QuantumCircuitBuilder` / `Executer` · `FeedbackLoop` · `ExternalObservationModule` · `ObservationalProcessing` · `PerceptualMemoryModule` · `DecesionMaker` · `cognative_processer` · `communication_module` · `compression_handler` · `core_init` · `Archiver` · `InterfaceManager` · `Language_understanding` · `data_processing` · `redundancy_check` · `hierarchical files and folders structure` · `gifanimation` · `kotlin terminal` · `godel` / `godel_termux` |
+| runnable dumps | `offline_ai_sandbox` 12,113 and its `_evolved` 37,305 and `_organizer` 3,097 · `mood gen` 29,210 · `TerminalEmulator` 31,696 · `TGGB.py` 24,044 · `vera bash` 35,031 · `vera (2).py` · `setup.sh` · `storage_profile.json` · `darwin_config.json` · `New Python File.py` (0 B) |
+| Vera documents | `VERA_BISHOP_MASTER_SOURCE_DOCUMENT_001-260` plus `-1` … `-8` and `_v2` · `VERA_BISHOP_BUILD_211_COMPLETE_SOURCE_ARCHIVE` · `VERA_BISHOP_ARCHIVE_MANIFEST_2026-10-20_v2` · `VERA_BISHOP_CHARACTER_PROFILE_AND_EPISTEMIC_BLOBS` · `VERA_BISHOP_DEEP_DIVE_OFFLINE_LLM_COMPRESSION_TAGGING` · `Vera_Bishop_Master_Roadmap` · `Vera_Bishop_Master_2023_FullVisionDoc` · `VERA_V4_7_MIGRATION` · `VERA_BRIDGE_PROTOCOL_V1` · `VERA_SOURCE_INTEGRATION_LEDGER` · `VERA_BISHOP_V2_CORE_TYPES_HIERARCHY_v0.1` · `Vera_Forge_0.3_Additional_Upgrade_Recommendations` ×3 · `Vera_Bishop_Science_Fiction_Inspired_Advanced_Development_Blueprint` ×4 · `WORKSPACE_1_4_PREMISE_CLARIFICATION_AND_GAPS` · `WORKSPACE_5_FILESYSTEM_ORGANIZATION` · `REFERENCE_INTEGRATION_MAP` · `UPGRADE_VALIDATION_NOTES` · `VALIDATION_REPORT` · `VB_PROJECT_SCRIPT_ASSET_REVIEW_LOG` |
+| StitchReaper / QAZ documents | `StitchReaperguildOS_Android_Linux_RPG_Masterplan` · `…_A53_No_PC_Build_Guide` · `…_B1_B4_Reference_Integration_Upgrade_Guide` · `…_B1_B4_Stabilization_Upgrade_Guide` · `…_File_Folder_Migration_Plan_v1` and `v1-1` · `…_Phase1_Grok_Asset_Review_and_Integration_Blueprint` · `STITCH_SHELL_FULL_SPEC` · `QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE` · `QAZ_CI02_Programming_Complete_Lesson_Pack_v2_3` and `-1` · `QAZ_PERSONA_PRODUCT_BOUNDARIES` · `QAZ __ Unit 01` · four `QAZ Academy — Programming_…` packs |
+| PHASE2 | `PHASE2_1_STABILIZATION_REPORT` · `PHASE2_5_README` · `PHASE2_10_README` · `PHASE2_10_TERMINAL_WORKSPACE_CONTRACT` · `PHASE2_10_WORKSPACE_UI_AND_STORAGE_PROVIDERS` · `PHONE_BUILD_GUIDE` and `-1`, `-2` |
+| narrative | `The_City_That_Forgot_the_Night_Chapter_01_Full_Draft` · `…_Master_Bible_Development_02` · `story_master_checklist` · `…_updated` · `…_updated-1` |
+| README family | `README.md`, `README-1.md`, `README-2.md`, `README (1)`–`(6)` with `(1)`/`(2)` twins on four of them, `README_pastel_neon_sorceress_model.md` |
+| PDFs | the life-science series **I–XV** (15 volumes) · `Thomas Gilbert II Life Science notes redo` · `Ultimate_Learning_Compendium` ×5 · `Volume_I`–`Volume_V …_EXPANDED` · `Complete_Compendium_All_CheatSheets` · `Python_Complete_Mastery` / `Popular_Modules` / `Programming_Glossary` cheat sheets · `python-pocket-reference-5th-edition` · `progit` · `Cpp_HTML_JS_JSON_Bash_Expanded_CheatSheet` · `Learn_Linux_File_Management` · `Linux_Command_Line_Basics` / `Terminal_Commands` · `WSL2_Memory_WSLg_GUI_Guide` · `Windows_WSL_Tips` · `kivy_sandbox_compiler_reference` · `Sandbox_Dev_Environments_Guide` · `QAZ_Integrals_25x50` ×3 and `QAZ_Multiplication_25x50`, `…_200x50` · `Vera_Script_Workbook` ×5, `…_REBUILT` ×6, `Vera_Long_Horizon_Cognitive_Platform_Script_Workbook` ×7 and `Roadmap` ×2 · `StitchReaper_Technical_Education_Manual` ×4 · `MASTER_PLAN_ROADMAP-QAZ_CHARTER` ×4 · `AI_MULTI_DRIVE_MASTER_PLAN_ROADMAP_CHARTER_v1.0` / `v2.0` · `QAZ_CHARTER_MASTER_ARCHIVE…` ×3 · `01_core_types_Vera_Bishop` ×4 · `Vera_Bishop_Advanced_Roadmap_Architecture` ×4 · `♠ NetHeart The Awakening ♠` · `lume_v_ch1-2_deevil_and_bishop` · `LINEAGE_NOTES_Vera_2023_to_2026` · `Realm_Character_Art_Book_25pct_Upscaled` · college and coursework PDFs (`CCCApplicationFinal-BerkeleyCityCollege`, `Pre-HSE Social Studies`, `Finalized assignment music comparative`, `Visual Art 2`, `0. Practice Google Assignment`) |
 
-Two registry consequences:
+Two registry consequences, unchanged by the new count and now larger:
 
-- The duplicate registry's **"README family … not compared"** row now has a candidate
-  of exactly the recorded shape. The registry names a different folder (2026-10-15),
-  so this is a *second* family until the two are hashed against each other.
-- The catalogue's charter-duplicate section counts copies in `00_SOURCE_CHARTER`, but
-  at least four `MASTER_PLAN_ROADMAP-QAZ_CHARTER` copies sit **here** — the charter
-  duplicates are not confined to the folder that was hashed.
+- The duplicate registry's **"README family … not compared"** row has a candidate here
+  of exactly the recorded shape. The registry names a different folder (2026-10-15), so
+  this is a *second* family until the two are hashed against each other.
+- The charter duplicates are not confined to `00_SOURCE_CHARTER`: four
+  `MASTER_PLAN_ROADMAP-QAZ_CHARTER` copies and three `QAZ_CHARTER_MASTER_ARCHIVE` copies
+  sit here.
+
+Naming coverage: the PDF set is enumerated above by name, and the first 260 items of
+the modified-time ordering were named in the 2026-10-29 pass. The remaining names are
+reachable — the pages are walked, the count is final — but they are not transcribed in
+this file yet, and nothing here claims otherwise.
 
 ### 4.5 The other three, closed
 
@@ -195,7 +207,7 @@ the `Vera files` listing got, and both the count and its resume token are on rec
 | Hierarchy: `QAZ/` gone, `20_QAZ_ACADEMY` appeared | hierarchy has 3 children; layer created 2026-10-24 07:15 |
 | Scaffold is 21 numbered layers | `00_CONTROL` … `20_QAZ_ACADEMY` |
 | `NOTION CONTENT` closed: 61 items, contiguous `001`–`037` | full listing, no next page |
-| `Vera files` counted to 260 items in six pages | 40 × 5 then 60; seventh page exists |
+| `Vera files` is 638 items, not 260 | paginated 300 + 300 + 38; the last page carried no token |
 | Two enumeration gaps are empty; one refuses to resolve | `1Wsp5glhy…`/`1kMqMfY…` 0 children; `1dzebXiG…` "not found" |
 | `BOOK_NOVEL` restructured | five folders inside `01_ANDROID_HOST/storage/BOOKS_AND_NOVELS`, 2026-10-24 06:13 |
 | `00_MASTER_CATALOG` created | three files, 2026-10-25 |
