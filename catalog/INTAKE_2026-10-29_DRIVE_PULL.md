@@ -7,7 +7,7 @@ comparison changes the ranking: **4 of the eight were already here in full.**
 Every file was matched by basename against the 6,181 files in this tree. Only names with no
 counterpart were extracted, into `intake/drive_pull_2026-10-29/` — 231 files, unreviewed.
 
-| Archive | Files | Already here | New | Artifacts skipped |
+| Archive | Files | "Already here" (by basename) | New | Artifacts skipped |
 |---|---|---|---|---|
 | `QAZ_v1_7_Key_Recovery_AntiRollback_Storage_and_Metadata_Migration` | 77 | 2 | 75 | 0 |
 | `QAZ_v2_1_Computing_IT_Curriculum_Build` | 51 | 48 | 0 | 3 |
@@ -67,7 +67,17 @@ The first two are named by the QAZ package's own SHA-256 manifest, which therefo
 cannot verify them. The third makes `test_vera_cli` fail with
 `ModuleNotFoundError: No module named 'core.brain'`.
 
-**231 is a lower bound, not a count of what is absent here.** For VeraBridge, 245 of
-the 336 entries in its manifest were treated as already present on the strength of a
-shared basename alone. `catalog/INTAKE_2026-10-29_TRIAGE.md` records what was run and
-what has to be re-pulled; the re-extraction has to match relative paths, not basenames.
+**231 is a lower bound, not a count of what is absent here.** For VeraBridge, 245 files
+were treated as already present on the strength of a shared basename alone.
+`catalog/INTAKE_2026-10-29_TRIAGE.md` records what was run.
+
+## Resolved, same day — re-pulled by relative path
+
+Both archives were re-fetched by file id and matched the md5s in `PROVENANCE.json`
+exactly, then matched against the tree by relative path: QAZ gained **2** files (77/77
+present) and VeraBridge gained **245** (338/338), with **0 content mismatches** in
+either. Of those 245, 128 are byte-identical to a file already elsewhere in the tree
+and 117 were genuinely absent. Both packages' own manifests now verify completely —
+76/76 and 336/336, exit 0 — and both suites pass: 235 tests for QAZ, 11 for
+VeraBridge. The three files named above are among the restored. `intake/` is
+gitignored, so the files stay on disk and this note is the tracked record.
