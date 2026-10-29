@@ -6,7 +6,7 @@
 
 PY ?= $(shell command -v python3 >/dev/null 2>&1 && echo python3 || echo python)
 
-.PHONY: help test test-vera test-stitch test-qaz ci validate probes build export docs docs-check check
+.PHONY: help test test-vera test-stitch test-qaz ci validate probes dupes build export docs docs-check check
 
 help:
 	@echo "make test        every package suite (vera_bishop, stitchreaperos, qaz_academy)"
@@ -14,6 +14,7 @@ help:
 	@echo "make ci          what CI runs: every suite and the catalog validation"
 	@echo "make validate    the academy catalog: prerequisites and lesson specifications"
 	@echo "make probes      corpus, mirror and recovery checks (needs local state)"
+	@echo "make dupes       fail on a duplicate function shape not in the baseline"
 	@echo "make build       the offline academy explorer and catalog docs"
 	@echo "make export      the catalog as JSON in build/"
 	@echo "make docs        regenerate the generated volumes"
@@ -54,4 +55,7 @@ docs:
 docs-check:
 	$(PY) docs/build_all.py --check
 
-check: test validate probes docs-check
+dupes:
+	$(PY) -m vera_bishop.harness redundancy --check
+
+check: test validate probes docs-check dupes
