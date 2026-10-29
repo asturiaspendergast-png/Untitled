@@ -6,7 +6,7 @@
 
 PY ?= $(shell command -v python3 >/dev/null 2>&1 && echo python3 || echo python)
 
-.PHONY: help test test-vera test-stitch test-qaz ci validate probes dupes pack deliver drive push build export docs docs-check check
+.PHONY: help test test-vera test-stitch test-qaz ci validate probes dupes pack deliver drive push status build export docs docs-check check
 
 help:
 	@echo "make test        every package suite (vera_bishop, stitchreaperos, qaz_academy)"
@@ -19,6 +19,8 @@ help:
 	@echo "make deliver     verify the promoted delivery records, and the images' absence"
 	@echo "make drive       verify the promoted drive-organization records"
 	@echo "make push        push every repository with the key it needs (never forced)"
+	@echo "                 flags go through PUSH_FLAGS=--dry-run or PUSH_FLAGS=--only\ X"
+	@echo "make status      one table: worktree, branch, head, remote, ahead"
 	@echo "make build       the offline academy explorer and catalog docs"
 	@echo "make export      the catalog as JSON in build/"
 	@echo "make docs        regenerate the generated volumes"
@@ -72,6 +74,9 @@ drive:
 	$(PY) drive_organization/check.py
 
 push:
-	$(PY) scripts/push_all.py
+	$(PY) scripts/push_all.py $(PUSH_FLAGS)
+
+status:
+	$(PY) scripts/push_all.py --status
 
 check: test validate probes docs-check dupes pack deliver drive

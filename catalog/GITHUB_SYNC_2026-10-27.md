@@ -180,10 +180,20 @@ Three keys present in `~/.ssh` are refused by GitHub outright — `qaz_account`,
 opens a repository is recorded; a key that does not is not.
 
 ```bash
-make push                          # every repository, in the order above
-python3 scripts/push_all.py --dry-run   # report only, push nothing
-make push --only Vera-Bishop       # make does not forward flags; use:
-python3 scripts/push_all.py --only Vera-Bishop
+make push                                  # every repository, in the order above
+make push PUSH_FLAGS=--dry-run             # report only, push nothing
+make push PUSH_FLAGS="--only Vera-Bishop"  # one repository
+make status                                # worktree, branch, head, remote, ahead
+```
+
+`make status` reads the same table and writes nothing: one row per repository
+with its worktree entry count, branch, local head, remote head, and how many
+commits the remote is missing. Drift is a report rather than an error, so it
+exits 0 while every remote can be read and 1 only when one cannot be reached;
+the last line is the headline:
+
+```
+5 repos · 5 clean and level · 0 with work to push
 ```
 
 The first run of the table, on the push that carried it:
