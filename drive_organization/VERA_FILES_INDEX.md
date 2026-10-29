@@ -50,34 +50,57 @@ it counts, so 639 is the number the list itself can defend.
 
 ## What the names show
 
-The folder is three different things stacked in one place:
+The folder is four different things stacked in one place, and with every child named the
+split can be counted rather than described. Grouped by name, with the rule printed so
+the numbers can be argued with:
 
-**1. Authored work.** The Vera script dump — a memory subsystem (manager, bridge,
-transfer, indexing, NAS, compression, layered model, genetic compression), the
-self-prompting engines, quantum circuit builders, `godel`, `TerminalEmulator`, the
-sandbox variants — then the VERA document set (`MASTER_SOURCE_DOCUMENT_001-260` with
-nine variants), the `PHASE2_*` and QAZ packs, the README family, the workbooks, the
-life-science volumes I–XV and the StitchReaperguildOS migration plans.
+| Group | Children |
+|---|---|
+| upstream repository mirrors (`-main`, `-master`, `-develop…`, `-gh-pages`) | **75** |
+| `ArcaneWardrobeRPG-*` builds | **26** |
+| `grok-workspace` exports | **13** |
+| `BOOK_NOVEL` copies | **9** |
+| vendor bridges (`Tripo3d_*`) | **6** |
+| authored work and everything else | **510** |
 
-**2. A third-party source mirror.** From `AI-master.zip` onward the folder fills with
-upstream repositories: `numpy-main`, `pandas-main`, `scipy-main`, `scikit-learn-main`,
-`tensorflow-master`, `keras-master`, `opencv-4.x`, `airflow-main`, `spark-master`,
-`Theano-master`, `huggingface_hub-main`, `kivy-master`, `pygame-main`, `cocos3d`,
-`renpy-master`, `godot-master`, `ChatterBot-master`, `Claude-API-main`,
-`gpt4-playground-main` and roughly eighty more. None of it is project work, and all of
-it can be re-cloned.
+The groups interleave. The mirror occupies positions 412–582, but authored zips resume
+after it and run to 605 — `VERA_ARTBOOK_MASTERPLAN.zip`,
+`VERA_BISHOP_BUILD_211_RUNTIME_KERNEL.zip`, the `vera_live_*` builds, the
+`Vera_Long_Horizon_*` scaffolds. Authored work is **not** a prefix of this folder, which
+is why "from `AI-master.zip` onward it is a mirror" was a fair guess and a wrong rule.
 
-**3. Build artifacts and duplicate families.** `ArcaneWardrobeRPG-*` in nineteen
-variants, `BOOK_NOVEL-1` … `BOOK_NOVEL-8` beside `BOOK_NOVEL`, `grok-workspace-1` …
-`grok-workspace-14` beside `grok-workspace`, `ricehybrid-1` … `ricehybrid-4`,
-`RRK_Complete_Handover` ×4, `Tripo3d_Unity_Bridge` ×3,
-`Vera_Long_Horizon_…_Starter_Scaffold` ×5, `Vera_Script_Workbook` ×4 with
-`_REBUILT` ×6.
+Two vendor checkouts carry no `-main`/`-master` suffix and therefore sit in the authored
+column: `cocos2d-x-4.zip` and `Megatron-LM-multi-query-attention.zip`.
 
-Two consequences worth acting on. First, `Vera stuff.zip` (4.88 GiB) is not the only
-box worth opening — the script dump and `VERA_BISHOP_BUILD_211_RUNTIME_KERNEL.zip`
-matter more per byte. Second, most of the folder's weight is public code that should
-never have been kept in a personal Drive at all.
+### What is worth pulling home
+
+Of the 75 authored archives, most are older copies of work already in this repo. The ones
+that are not:
+
+| Archive | Why it is not replaceable |
+|---|---|
+| `Vera stuff.zip` (4.88 GiB) | the one object nobody has opened; nothing in this repo establishes its contents |
+| `VERA_BISHOP_BUILD_211_RUNTIME_KERNEL.zip` | a named build with no local counterpart |
+| `VERA_FULL_REVIEWED_SCRIPT_BUNDLE.zip` | the reviewed-script set as a single artifact |
+| `vera_remaining_66_files.zip` (+ `-1`) | the remaining 66, if the name is literal |
+| `Vera_Bishop_Codex_Mobius_0.1.0.zip` | the Codex/Mobius lineage |
+| `vera_live_v4.6.zip` (then 4.5, 4.2, 3.1) | the live builds, newest first |
+| `Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold*.zip` | five copies; pull the newest only |
+| `QAZ_v2_3_CI02_Programming_Complete_Lesson_Pack.zip` | QAZ lesson pack; `-1` is the duplicate |
+| `QAZ_v2_1_Computing_IT_Curriculum_Build.zip` | curriculum build |
+| `QAZ_v1_7_Key_Recovery_AntiRollback_Storage_and_Metadata_Migration.zip` | the v1.7 migration |
+| `StitchReaperguildOS_VeraBridge_0_6_1.zip` | newest bridge; `0_6_0` is superseded |
+| `StitchReaperguildOS_Phase2_12_Android_SAF_Adapter.zip` | newest Phase2 layer |
+| `ArcaneWardrobeRPG-Full-Project-v5.zip` | newest of the 26 builds |
+| `Realm_ArtBook_Expanded_25pct_Masters.zip` | art masters, not regenerable |
+| `BOOK_NOVEL.zip` | newest of 9 copies |
+
+**Do not pull:** the 75 upstream mirrors and the 6 `Tripo3d_*` bridges. Each is a public
+repository or vendor drop that re-downloads in minutes, and together they are most of the
+folder's weight.
+
+Sizes appear only where they were measured. Nothing here has been opened, so "worth
+pulling" is a judgement from names and lineage — not from contents.
 
 ## The list
 
