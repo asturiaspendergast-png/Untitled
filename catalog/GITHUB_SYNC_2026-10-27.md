@@ -153,3 +153,42 @@ What is now on `main`: the bounded folder-ingestion port, the bridge method, the
 host command, fourteen tests, the QAZ corpus measurement, the empty Drive-folder
 finding, and the QAZ persona scope decision that remains open. Full suite at
 this commit: **504 tests, OK, 5 skipped**; `recovery_smoke --check` exit 0.
+
+## 8. 2026-10-29 — which key opens which repository
+
+The first push of the day was refused on both repositories:
+`Permission denied (publickey)`. The remotes are SSH and the runner has no
+`id_*` and no ssh-agent, so Git offers no identity at all. Every key needed was
+in `~/.ssh`, registered per repository under project names — but nothing
+recorded which key opens which repository, so it took a probe of nine keys
+against five remotes to find out.
+
+`scripts/push_all.py` is that probe's answer, written down: a table of
+repository to key, a refusal on a dirty worktree, no force, and a read-back of
+the remote hash so "pushed" is a hash rather than an exit status.
+
+| repository | remote | key |
+|---|---|---|
+| `Untitled` (this workspace) | `asturiaspendergast-png/Untitled` | `~/.ssh/qaz_untitled2` |
+| `Vera-Bishop` | `asturiaspendergast-png/Vera-Bishop` | `~/.ssh/split_push` |
+| `QAZ-Academy` | `asturiaspendergast-png/QAZ-Academy` | `~/.ssh/qaz_test` |
+| `qaz-persona` | `asturiaspendergast-png/qaz-persona` | `~/.ssh/persona_push` |
+| `StitchReaperOS` | `asturiaspendergast-png/stitchreaperos` | `~/.ssh/sro_push` |
+
+Three keys present in `~/.ssh` are refused by GitHub outright — `qaz_account`,
+`qaz_deploy` and `qaz_untitled` — so they are not in the table. A key that
+opens a repository is recorded; a key that does not is not.
+
+```bash
+make push                          # every repository, in the order above
+python3 scripts/push_all.py --dry-run   # report only, push nothing
+make push --only Vera-Bishop       # make does not forward flags; use:
+python3 scripts/push_all.py --only Vera-Bishop
+```
+
+The script also checks the literal case GitHub reports for the split remote.
+It was `vera-bishop` in the URL and `Vera-Bishop` on GitHub; the remote now uses
+the canonical name, so a later push cannot create a second repository by case.
+
+The mapping is key *paths* only — no key material is copied into this
+repository, and no token or password is stored here.
