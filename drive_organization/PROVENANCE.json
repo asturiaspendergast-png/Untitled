@@ -1,9 +1,9 @@
 {
  "files": [
   {
-   "bytes": 18472,
+   "bytes": 18608,
    "path": "DRIVE_INVENTORY.md",
-   "sha256": "b7c1254f26cc936adf5d8bf372f58240bf90e7cea658a15dfe6742cb95df5868"
+   "sha256": "acf337ce110987ca5241fdb3fa57640142eaaefaf18de06cad19c8a3e5a790c3"
   },
   {
    "bytes": 486,
@@ -36,12 +36,12 @@
    "sha256": "08ad46aa5950578cf71995418fa3f4644634726fee469397eda60b135ac2465d"
   },
   {
-   "bytes": 27987,
+   "bytes": 28787,
    "path": "VERA_FILES_INDEX.md",
-   "sha256": "98e2e4749517eccfcdf8fcfae994c7e65b241ad1a5449b2388eaa03153b11ceb"
+   "sha256": "77034278ae58044fb8d3c2e329fc14b25e2ca9ae856e2e7dc0fbdeb4e1f69c77"
   }
  ],
- "note": "The five drive-organization records promoted by V06.04 M-3 on 2026-10-29, plus the Vera-files enumeration record and name index written by the same pass. MASTER_ROADMAP S46 names drive_organization/DRIVE_INVENTORY.md; that path resolves now.",
+ "note": "The five drive-organization records promoted by V06.04 M-3 on 2026-10-29, plus the Vera-files enumeration record and the name index, which was rebuilt from a full five-page re-walk on 2026-10-29 and now names all 639 children. MASTER_ROADMAP S46 names drive_organization/DRIVE_INVENTORY.md; that path resolves now.",
  "promoted": "2026-10-29",
  "refreshed": "2026-10-29",
  "source": "v5.2.0/drive_organization (3 of 5 files byte-identical to v0.4.0); DRIVE_INVENTORY.md and README.md refreshed 2026-10-29"

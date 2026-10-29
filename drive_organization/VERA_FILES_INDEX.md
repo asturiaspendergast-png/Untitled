@@ -1,24 +1,25 @@
-# VERA FILES — 638 children, 636 named
+# VERA FILES — 639 children, every one named
 
 **Captured:** 2026-10-29 from the live Drive, folder `Vera files`
 (`1shRbmWQeLj_miYTUvBMnKJque-SLUP9z`).
 
-Names are in the order Drive returned them (five pages: 100 + 150 + 150 + 150 + 88),
+Names are in the order Drive returned them (five pages: 100 + 150 + 150 + 150 + 89),
 not alphabetical. Re-sorting would suggest a structure the folder does not have.
 
 | | |
 |---|---|
-| Children, counted by ID pagination | **638** |
-| Named in this file | **636** |
-| Not yet identified | **2** |
+| Children, by the five-page name walk | **639** |
+| Named in this file | **639** |
+| Distinct names | **638** |
+| Names held by two children | **1** |
 
 | Class | Count |
 |---|---|
 | zip archives | 204 |
-| PDFs | 175 |
+| PDFs | 177 |
 | markdown documents | 80 |
-| Python scripts and dumps | 73 |
-| text dumps | 48 |
+| Python scripts and dumps | 110 |
+| text dumps | 12 |
 | shell scripts | 6 |
 | checksum files | 5 |
 | JSON config | 4 |
@@ -26,16 +27,26 @@ not alphabetical. Re-sorting would suggest a structure the folder does not have.
 | archives (non-zip) | 1 |
 | other / no extension | 38 |
 
-**The gap is named, not papered over.** Two children of the 638 have no name recorded
-here. The walk was transcribed page by page, and one name
-(`CCCApplicationFinal-BerkeleyCityCollege.pdf`) was written down twice; after removing
-that, 636 distinct names remain against 638 counted children.
+Class is by suffix: `.py` and `.py.txt` count as Python scripts and dumps, every
+other `.txt` as a text dump, and `.tar.xz` separately from `.zip`.
 
-The arithmetic localises them. Page 3 was re-read on 2026-10-29 and matches this file
-exactly — 150 names, no discrepancy. That leaves page 2 transcribed at 149 of its 150,
-and one further page short by one. The page tokens from the walk have since expired, so
-closing the last two means a fresh pass of the same five pages diffed against this
-list — not another enumeration, and not a guess.
+**Every child is named.** The walk was repeated on 2026-10-29 and each page was
+diffed name for name against this list. Pages 1, 3 and 4 matched exactly. Three entries
+had been missing, not two:
+
+- `Certainly! Here's a Python program that uses AI to generate 3D models of character
+  descriptions from PDF and eBooks---.pdf` — lost from page 2's transcription.
+- `personality_v5 (1).py` — lost from page 5's.
+- a **second child** called `CCCApplicationFinal-BerkeleyCityCollege.pdf`. The folder
+  really does hold two files under that name. An earlier pass read the repeat as a
+  transcription error and deleted it, so the list understated the folder by one *and*
+  hid a duplicate worth seeing. Names are not unique in Drive; a list keyed on names
+  cannot dedupe.
+
+The count moves from 638 to 639 — five pages of 100 + 150 + 150 + 150 + 89. The earlier
+638 came from three ID-only pages (300 + 300 + 38), so one item separates the two
+readings and it is left unexplained rather than smoothed over: the walk enumerates what
+it counts, so 639 is the number the list itself can defend.
 
 ## What the names show
 
@@ -272,439 +283,443 @@ never have been kept in a personal Drive at all.
 199. AI_MULTI_DRIVE_MASTER_PLAN_ROADMAP_CHARTER_v1.0.pdf
 200. AI_MULTI_DRIVE_MASTER_PLAN_ROADMAP_CHARTER_v2.0.pdf
 201. CCCApplicationFinal-BerkeleyCityCollege.pdf
-202. Complete_Compendium_All_CheatSheets.pdf
-203. CONCEPT_ONLY_SecurityRisk_InteractiveAI_RemoteCodeFix.pdf
-204. Continuation of python speed math module.pdf
-205. Cpp_HTML_JS_JSON_Bash_Expanded_CheatSheet.pdf
-206. Creating an AI program that can replicate and improve its own programming.pdf
-207. CyberQuest_TeacherArchetypes_NetrunnerFixerNomad.pdf
-208. dc6938d2-b022-4f7b-a815-ba26b2a7c13d.pdf
-209. Dense listing.pdf
-210. Digestive system notes (Life Science).pdf
-211. EARLIEST_SEED_SimpleRPG_PlayerEnemyGame.pdf
-212. Example usage-project_name = -my_project--repositories .pdf
-213. fa468783-f9be-495d-a664-2bb65f5bfdad.pdf
-214. fab54212-1e2e-4dda-8c2b-4fe8a1bc0692.pdf
-215. Finalized assignment music comparative.pdf
-216. from chatterbot import ChatBot.pdf
-217. GUI for performing advanced math calculations (1).pdf
-218. GUI for performing advanced math calculations.pdf
-219. GUI for rendering a 3D RPG.pdf
-220. Hod edits and add onn-1.pdf
-221. How to use TeXPage (1).pdf
-222. How to use TeXPage.pdf
-223. I FUNDAMENTALS OF LIFE SCIENCE.pdf
-224. II CELLS & TISSUES STRUCTURE FUNCTION, AND ORGANIZATION.pdf
-225. III THE INTEGUMENTARY SYSTEM PROTECTION, REGULATION, AND SENSORY FUNCTION.pdf
-226. import random--class Avatar--.pdf
-227. import tkinter as tk--class RPGGame-- (1).pdf
-228. import tkinter as tk--class RPGGame--.pdf
-229. IV THE SKELETAL SYSTEM STRUCTURE, GROWTH, AND SUPPORT-.pdf
-230. IX THE LYMPHATIC & IMMUNE SYSTEM , DEFENSE, DRAINAGE, AND HOMEOSTASIS-.pdf
-231. kivy_sandbox_compiler_reference.pdf
-232. Learn_Linux_File_Management.pdf
-233. LINEAGE_NOTES_Vera_2023_to_2026.pdf
-234. Linux_Command_Line_Basics.pdf
-235. Linux_Terminal_Commands_CheatSheet.pdf
-236. lume_v_ch1-2_deevil_and_bishop.pdf
-237. main folder named -memories- for simple machine learning-- (1).pdf
-238. main folder named -memories- for simple machine learning--.pdf
-239. MASTER_PLAN_ROADMAP-QAZ_CHARTER (1).pdf
-240. MASTER_PLAN_ROADMAP-QAZ_CHARTER-1.pdf
-241. MASTER_PLAN_ROADMAP-QAZ_CHARTER-2.pdf
-242. MASTER_PLAN_ROADMAP-QAZ_CHARTER.pdf
-243. MASTER_VeraBishop_2023_FullVisionDoc.pdf
-244. Math_Science_Symbols_Workbook-1.pdf
-245. Math_Science_Symbols_Workbook.pdf
-246. Nervous System Notes (1).pdf
-247. Nervous System Notes.pdf
-248. Noob level one .pdf
-249. NPC_Profile_class_mood_system.pdf
-250. nteractive AI.pdf
-251. pemdas.pdf
-252. PLACEHOLDER_EMPTY_FILES_TRACKER_v4_FINAL.pdf
-253. PLACEHOLDER_EMPTY_FILES_TRACKER_v5_FINAL.pdf
-254. PLACEHOLDER_EMPTY_FILES_TRACKER.pdf
-255. Pre-HSE Social Studies.pdf
-256. progit.pdf
-257. Project_Bishop_Workspace_Audit (1).pdf
-258. Project_Bishop_Workspace_Audit.pdf
-259. Promt for editer.pdf
-260. Python GUI Solarized Window.pdf
-261. Python_Complete_Mastery_CheatSheet.pdf
-262. Python_Popular_Modules_CheatSheet.pdf
-263. Python_Programming_Glossary_CheatSheet.pdf
-264. python-pocket-reference-5th-edition.pdf
-265. QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE-1.pdf
-266. QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE-2.pdf
-267. QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE.pdf
-268. QAZ_Integrals_25x50 (1).pdf
-269. QAZ_Integrals_25x50 (2).pdf
-270. QAZ_Integrals_25x50.pdf
-271. QAZ_Multiplication_25x50.pdf
-272. QAZ_Multiplication_200x50.pdf
-273. Random .pdf
-274. README.md (1).pdf
-275. README.md.pdf
-276. Realm_Character_Art_Book_25pct_Upscaled.pdf
-277. RECOVERED_Irish_Personality_Full_Profile.pdf
-278. requirements.pdf
-279. respective details for RPGs--.pdf
-280. review later of 1.2 Chemical Senses Guided Readings.pdf
-281. RPG character's variables--.pdf
-282. RPG_Game_Classes_GameGUI_Player_QuestSystem.pdf
-283. Sandbox_Dev_Environments_Guide.pdf
-284. simple AI that can read, write, and execute a file--.pdf
-285. simple programming language interpreter (1).pdf
-286. simple programming language interpreter.pdf
-287. simple RPG game structure-- (1).pdf
-288. simple RPG game structure--.pdf
-289. snippet.pdf
-290. state_cpp_UState_stub.pdf
-291. stats for RPGs,.pdf
-292. StitchReaper_Technical_Education_Manual-1.pdf
-293. StitchReaper_Technical_Education_Manual-2.pdf
-294. StitchReaper_Technical_Education_Manual-3.pdf
-295. StitchReaper_Technical_Education_Manual.pdf
-296. StitchReaperguildOS_Android_Linux_RPG_Masterplan.pdf
-297. StitchReaperguildOS_File_Folder_Migration_Plan_v1 (1).pdf
-298. StitchReaperguildOS_File_Folder_Migration_Plan_v1-1.pdf
-299. StitchReaperguildOS_File_Folder_Migration_Plan_v1-2.pdf
-300. StitchReaperguildOS_File_Folder_Migration_Plan_v1.pdf
-301. StitchReaperguildOS_Vera_Integrated_Masterplan_v3.pdf
-302. SuperTerminal - Final Project Summary.pdf
-303. Thomas Gilbert II Life Science notes redo.pdf
-304. Ultimate_Learning_Compendium_EXPANDED_I-V-1.pdf
-305. Ultimate_Learning_Compendium_EXPANDED_I-V-2.pdf
-306. Ultimate_Learning_Compendium_EXPANDED_I-V-3.pdf
-307. Ultimate_Learning_Compendium_EXPANDED_I-V.pdf
-308. Ultimate_Learning_Compendium.pdf
-309. Unraveling the Threads of Historical Suppression.pdf
-310. Untitled document-31.pdf
-311. Untitled.pdf
-312. user interface and GUI for an AI that recalls information from a file named -memories---.pdf
-313. V THE MUSCULAR SYSTEM STRUCTURE, CONTRACTION, AND FUNCTIONAL INTEGRATION-.pdf
-314. Vera Bishops program code AI by thomas gilbert II (2).pdf
-315. Vera Bishops program code AI by thomas gilbert II.pdf
-316. Vera listing .pdf
-317. Vera_Bishop_Advanced_Roadmap_Architecture (1).pdf
-318. Vera_Bishop_Advanced_Roadmap_Architecture (2).pdf
-319. Vera_Bishop_StitchReaper_Masterplan_v2_Workspace_Root.pdf
-320. Vera_Bishop_StitchReaper_Masterplan.pdf
-321. VERA_REVIEWED_SCRIPTS_TO_ATTENTION.pdf
-322. Vera_Script_Workbook_REBUILT (1).pdf
-323. Vera_Script_Workbook_REBUILT (2).pdf
-324. VeraBishop_2023_ClassBased_TeachingPlatform_AnimeAvatar.pdf
-325. VeraGrokHybrid_v1.4_HYPE_FakeAGISingularity.txt.pdf
-326. VI THE NERVOUS SYSTEM  STRUCTURE, FUNCTION, AND INTEGRATION--.pdf
-327. VII THE ENDOCRINE SYSTEM HORMONAL REGULATION AND INTEGRATION-.pdf
-328. VIII THE CARDIOVASCULAR SYSTEM  HEART, BLOOD, AND CIRCULATION.pdf
-329. Visual Art 2-.pdf
-330. Volume_I_Math_Science_Foundations_EXPANDED.pdf
-331. Volume_II_Programming_Languages_EXPANDED.pdf
-332. Volume_III_Linux_Systems_Terminal_EXPANDED.pdf
-333. Volume_IV_Environments_WSL_EXPANDED.pdf
-334. Volume_V_Practice_Workflow_EXPANDED.pdf
-335. weapon class.pdf
-336. Windows_WSL_Tips.pdf
-337. WSL2_Memory_WSLg_GUI_Guide.pdf
-338. X THE RESPIRATORY SYSTEM  AIRFLOW, GAS EXCHANGE, AND REGULATION-.pdf
-339. XI THE DIGESTIVE SYSTEM  INGESTION, ABSORPTION, AND METABOLISM.pdf
-340. XII THE URINARY SYSTEM  FILTRATION, FLUID BALANCE, AND EXCRETION-.pdf
-341. XIII THE REPRODUCTIVE SYSTEM  ANATOMY, GAMETOGENESIS, AND HORMONAL REGULATION-.pdf
-342. XIV THE MUSCULOSKELETAL SYSTEM  SUPPORT, MOVEMENT, AND INTEGRATION-.pdf
-343. XV THE INTEGUMENTARY SYSTEM  PROTECTION, REGULATION, AND SENSORY INTERFACE-.pdf
-344. chrome-trace-2026-09-23-045514.pftrace
-345. evolution_history.pkl
-346. ai min 2.py
-347. ai mine.py
-348. avatar_self_image.py
-349. brain.py
-350. cognitive_regions.py
-351. core_types.py
-352. create_fantasy_rpg_model.py
-353. dot.py
-354. extract_code_folder.sh.py
-355. file_learner.py
-356. formula.py
-357. g.py
-358. girl 2.0.py
-359. girl.py
-360. gpunk.py
-361. gui (1).py
-362. gui.py
-363. MachineLearning_10912.py
-364. main (1).py
-365. main_script_EARLIER_DRAFT.py
-366. main_window.py
-367. main.py
-368. master.py
-369. memory.py
-370. module_manager.py
-371. needsorder_MASTER_multichar_dump_UNSORTED.py
-372. noob.py
-373. observation (1).py
-374. personality_v5 (1) (1).py
-375. pygame_RPGCharacter_controls_keymapping.py
-376. python shooter.py
-377. pythongui solarizedwindow.py
-378. qaz_contract_validation_harness_v1.py
-379. qaz_negative_path_integration_suite_v1.py
-380. qaz_reference_state_projection_v1.py
-381. quantum_processor.py
-382. quantum_simulator.py
-383. rpg_game_GameLoop_entrypoint_stub.py
-384. run_vera (1).py
-385. run_vera.py
-386. scaffold_workspace5.py
-387. speed text.py
-388. start_game.py
-389. stitchreaperguildos_migrate.py
-390. subconscious_loop (1).py
-391. subconscious_loop.py
-392. t.py
-393. test_observation (1).py
-394. tokenizer.py
-395. vera brain.py
-396. vera_calculator_bridge.py
-397. vera_integrated_gui.py
-398. Villain_LordMalachiShadowbane.py
-399. vitual_world_builderfake.py
-400. create_assets_structure.sh
-401. create_project_structure.sh
-402. jupyter.sh
-403. project_Vera.sh
-404. StitchReaperguildOS_Phase2_1_Stabilization_Upgrade.zip.sha256
-405. StitchReaperguildOS_Phase2_5_Browser_QA_Upgrade.zip.sha256
-406. StitchReaperguildOS_Phase2_10_Workspace_UI_Storage_Providers.zip.sha256
-407. StitchReaperguildOS_Phase2_12_Android_SAF_Adapter.zip.sha256
-408. StitchReaperguildOS_VeraBridge_0_6_0.zip.sha256
-409. candy-icons.tar.xz
-410. 97d058a0-1e4e-48dd-95ea-a82d7602a20f_ExportBlock-1678c1c1-2cd3-4edb-84e8-ce98b744268b.zip
-411. AI-master.zip
-412. AIChatWeb-main.zip
-413. airflow-main.zip
-414. Android-Debug-Database-master.zip
-415. anthropic-sdk-python-main.zip
-416. ArcaneWardrobeRPG-Android-Project-Controller-v4.zip
-417. ArcaneWardrobeRPG-Android-Project-Next (1) (1).zip
-418. ArcaneWardrobeRPG-Android-Project-Next (1).zip
-419. ArcaneWardrobeRPG-Android-Project-Next (2) (1).zip
-420. ArcaneWardrobeRPG-Android-Project-Next (2) (2).zip
-421. ArcaneWardrobeRPG-Android-Project-Next (2).zip
-422. ArcaneWardrobeRPG-Android-Project-Next (3).zip
-423. ArcaneWardrobeRPG-Android-Project-Next.zip
-424. ArcaneWardrobeRPG-Android-Project-Rig-Morph-v3 (1).zip
-425. ArcaneWardrobeRPG-Android-Project-Rig-Morph-v3 (2) (1).zip
-426. ArcaneWardrobeRPG-Android-Project-Rig-Morph-v3 (2).zip
-427. ArcaneWardrobeRPG-Android-Project-Rig-Morph-v3.zip
-428. ArcaneWardrobeRPG-Android-Project.zip
-429. ArcaneWardrobeRPG-Full-Project-v0.7.0 (1) (1).zip
-430. ArcaneWardrobeRPG-Full-Project-v0.7.0 (1).zip
-431. ArcaneWardrobeRPG-Full-Project-v5 (1) (1).zip
-432. ArcaneWardrobeRPG-Full-Project-v5 (1) (2).zip
-433. ArcaneWardrobeRPG-Full-Project-v5 (1) (3).zip
-434. ArcaneWardrobeRPG-Full-Project-v5 (1).zip
-435. ArcaneWardrobeRPG-Full-Project-v5 (2).zip
-436. ArcaneWardrobeRPG-Full-Project-v5 (3).zip
-437. ArcaneWardrobeRPG-Full-Project-v5.zip
-438. ArcaneWardrobeRPG-Godot-Gameplay-v0.7.0 (1).zip
-439. ArcaneWardrobeRPG-Godot-Gameplay-v5 (1) (1).zip
-440. ArcaneWardrobeRPG-Godot-Gameplay-v5 (1).zip
-441. ArcaneWardrobeRPG-Godot-Gameplay-v5.zip
-442. awesome-machine-learning-master.zip
-443. awesome-ros2-master.zip
-444. BOOK_NOVEL-1.zip
-445. BOOK_NOVEL-2.zip
-446. BOOK_NOVEL-3.zip
-447. BOOK_NOVEL-4.zip
-448. BOOK_NOVEL-5.zip
-449. BOOK_NOVEL-6.zip
-450. BOOK_NOVEL-7.zip
-451. BOOK_NOVEL-8.zip
-452. BOOK_NOVEL.zip
-453. camelcode-master.zip
-454. car models.zip
-455. cc-pyspark-main.zip
-456. ChatGPT-main.zip
-457. ChatGPT-Next-Web-main.zip
-458. ChatterBot-master.zip
-459. Claude-API-main.zip
-460. cocos2d-x-4.zip
-461. cocos3d-master.zip
-462. cocos3d-x-master.zip
-463. CollationTest.zip
-464. commoncrawl-master.zip
-465. conda-main.zip
-466. cryptography-main.zip
-467. Dataset_Synthesizer-master.zip
-468. DeepLearningCamelyon-master.zip
-469. DeepNet-master.zip
-470. eli5-master.zip
-471. espeak-ng-master.zip
-472. feast-spark-offline-store-develop.zip
-473. gespeaker-master.zip
-474. gladosvoicegen-master.zip
-475. godot-master.zip
-476. google-bard-api-master.zip
-477. GPT-Telegramus-master.zip
-478. gpt4-playground-main.zip
-479. grok-workspace-1.zip
-480. grok-workspace-2.zip
-481. grok-workspace-3.zip
-482. grok-workspace-4.zip
-483. grok-workspace-5.zip
-484. grok-workspace-6.zip
-485. grok-workspace-7.zip
-486. grok-workspace-8.zip
-487. grok-workspace-9.zip
-488. grok-workspace-10.zip
-489. grok-workspace-13.zip
-490. grok-workspace-14.zip
-491. grok-workspace.zip
-492. huggingface_hub-main.zip
-493. kaggle-api-main.zip
-494. keras-master.zip
-495. kissy-master.zip
-496. kivy-master.zip
-497. KivyMD-master.zip
-498. language-resources-master.zip
-499. languagepod101-scraper-master.zip
-500. lightgmb2-master.zip
-501. Machine-Learning-master (1).zip
-502. machine-learning-master.zip
-503. MachineLearning-master.zip
-504. MASTER_PLAN_ROADMAP-QAZ_CHARTER-1.zip
-505. MASTER_PLAN_ROADMAP-QAZ_CHARTER.zip
-506. matplotlib-main.zip
-507. Megatron-LM-multi-query-attention.zip
-508. modAL-master (1).zip
-509. modAL-master.zip
-510. Moebius_Original_Framework.zip
-511. mongo-master.zip
-512. mpitutorial-gh-pages.zip
-513. Multi-modality-Recurrent-Network-master.zip
-514. NLP-progress-master.zip
-515. node-main.zip
-516. numpy-main.zip
-517. OfflineRL-master.zip
-518. opencv-4.x.zip
-519. pandas-main.zip
-520. pandas3d-master.zip
-521. pastel_neon_hooded_sorceress_rpg_prototype_bundle.zip
-522. pendulum-master.zip
-523. plotly.py-master.zip
-524. project-bolt-sb1-npnjvzyi.zip
-525. pygame-main.zip
-526. pyglet-master.zip
-527. pyopengl-master.zip
-528. python-ogren-4-saatte-python-baslangic-master.zip
-529. QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE-1.zip
-530. QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE.zip
-531. QAZ_v1_7_Key_Recovery_AntiRollback_Storage_and_Metadata_Migration.zip
-532. QAZ_v2_1_Computing_IT_Curriculum_Build.zip
-533. QAZ_v2_3_CI02_Programming_Complete_Lesson_Pack-1.zip
-534. QAZ_v2_3_CI02_Programming_Complete_Lesson_Pack.zip
-535. Realm_ArtBook_Expanded_25pct_Masters-1.zip
-536. Realm_ArtBook_Expanded_25pct_Masters.zip
-537. renpy-master.zip
-538. requests-html-master.zip
-539. requests-main.zip
-540. ricehybrid-1.zip
-541. ricehybrid-2.zip
-542. ricehybrid-3.zip
-543. ricehybrid-4.zip
-544. ricehybrid.zip
-545. RRK_Complete_Handover_2026-09-29-1.zip
-546. RRK_Complete_Handover_2026-09-29-2.zip
-547. RRK_Complete_Handover_2026-09-29-3.zip
-548. RRK_Complete_Handover_2026-09-29.zip
-549. scikit-learn-main.zip
-550. scipy-main.zip
-551. sifirdan-python-ogren-master.zip
-552. spark-master.zip
-553. sqlitebrowser-master.zip
-554. StitchReaperguildOS_B0_B1_Phone_Build_Fixed.zip
-555. StitchReaperguildOS_B0_B1_Phone_Build.zip
-556. StitchReaperguildOS_B1_B4_Reference_Integration_Upgrade.zip
-557. StitchReaperguildOS_B1_B4_Stabilization_Upgrade.zip
-558. StitchReaperguildOS_Desktop_0_7_0.zip
-559. StitchReaperguildOS_Phase2_1_Stabilization_Upgrade-1.zip
-560. StitchReaperguildOS_Phase2_1_Stabilization_Upgrade-2.zip
-561. StitchReaperguildOS_Phase2_1_Stabilization_Upgrade.zip
-562. StitchReaperguildOS_Phase2_5_Browser_QA_Upgrade.zip
-563. StitchReaperguildOS_Phase2_10_Workspace_UI_Storage_Providers.zip
-564. StitchReaperguildOS_Phase2_12_Android_SAF_Adapter.zip
-565. StitchReaperguildOS_VeraBridge_0_6_0.zip
-566. StitchReaperguildOS_VeraBridge_0_6_1.zip
-567. StitchReaperos my attempt.zip
-568. StitchReaperOS.zip
-569. StitchRIPterminal.zip
-570. synthesizer-master.zip
-571. TeachingKidsProgramming.Java-master.zip
-572. tensorflow-master.zip
-573. Theano-master.zip
-574. transformer-deploy-main.zip
-575. Tripo3d_Blender_Bridge-latest.zip
-576. Tripo3d_Godot_Bridge-latest.zip
-577. Tripo3d_UE_Bridge-latest.zip
-578. Tripo3d_Unity_Bridge-latest (1).zip
-579. Tripo3d_Unity_Bridge-latest (2).zip
-580. Tripo3d_Unity_Bridge-latest.zip
-581. triton-main.zip
-582. VERA_ARTBOOK_MASTERPLAN.zip
-583. VERA_BISHOP_BUILD_211_RUNTIME_KERNEL.zip
-584. Vera_Bishop_Codex_Mobius_0.1.0.zip
-585. vera_live_v3.1.zip
-586. vera_live_v4.2.zip
-587. Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold (1).zip
-588. vera_remaining_66_files-1.zip
-589. vera_remaining_66_files.zip
-590. VeraAI.zip
-591. VeraBishop_Interactive_Android_Project.zip
-592. VeraBishopadvancedwork (1).zip
-593. VeraTerminal-android.zip
-594. VPmodules.zip
-595. VeraBishopadvancedwork.zip
-596. vera_reviewed_scripts_to_attention.zip
-597. Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold.zip
-598. Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-4.zip
-599. Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-3.zip
-600. Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-2.zip
-601. Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-1.zip
-602. vera_live_v4.6.zip
-603. vera_live_v4.5.zip
-604. VERA_FULL_REVIEWED_SCRIPT_BUNDLE.zip
-605. VERA_REVIEWED_SCRIPTS_TO_ATTENTION.txt
-606. VERA_REVIEWED_SCRIPTS_TO_ATTENTION-2.txt
-607. VERA_REVIEWED_SCRIPTS_TO_ATTENTION-1.txt
-608. VERA_ALL_SCRIPTS_ORDERED.txt
-609. TEST_REPORT.txt
-610. SCRIPT_PATHS.txt
-611. test_observation.py
-612. personality_v5.py
-613. observation.py
-614. brain_v5_integration_example.py
-615. Vera_Script_Workbook.pdf
-616. Vera_Script_Workbook-3.pdf
-617. Vera_Script_Workbook-2.pdf
-618. Vera_Script_Workbook-1.pdf
-619. Vera_Script_Workbook_REBUILT.pdf
-620. Vera_Script_Workbook_REBUILT-4.pdf
-621. Vera_Script_Workbook_REBUILT-3.pdf
-622. Vera_Script_Workbook_REBUILT-2.pdf
-623. Vera_Script_Workbook_REBUILT-1.pdf
-624. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook.pdf
-625. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook-6.pdf
-626. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook-5.pdf
-627. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook-4.pdf
-628. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook-3.pdf
-629. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook-2.pdf
-630. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook-1.pdf
-631. Vera_Long_Horizon_Cognitive_Platform_Roadmap.pdf
-632. Vera_Long_Horizon_Cognitive_Platform_Roadmap_v2.pdf
-633. Vera_Bishop_Advanced_Roadmap_Architecture.pdf
-634. Vera_Bishop_Advanced_Roadmap_Architecture-1.pdf
-635. 01_core_types_Vera_Bishop.pdf
-636. 01_core_types_Vera_Bishop-1.pdf
+202. Certainly! Here's a Python program that uses AI to generate 3D models of character descriptions from PDF and eBooks---.pdf
+203. Complete_Compendium_All_CheatSheets.pdf
+204. CONCEPT_ONLY_SecurityRisk_InteractiveAI_RemoteCodeFix.pdf
+205. Continuation of python speed math module.pdf
+206. Cpp_HTML_JS_JSON_Bash_Expanded_CheatSheet.pdf
+207. Creating an AI program that can replicate and improve its own programming.pdf
+208. CyberQuest_TeacherArchetypes_NetrunnerFixerNomad.pdf
+209. dc6938d2-b022-4f7b-a815-ba26b2a7c13d.pdf
+210. Dense listing.pdf
+211. Digestive system notes (Life Science).pdf
+212. EARLIEST_SEED_SimpleRPG_PlayerEnemyGame.pdf
+213. Example usage-project_name = -my_project--repositories .pdf
+214. fa468783-f9be-495d-a664-2bb65f5bfdad.pdf
+215. fab54212-1e2e-4dda-8c2b-4fe8a1bc0692.pdf
+216. Finalized assignment music comparative.pdf
+217. from chatterbot import ChatBot.pdf
+218. GUI for performing advanced math calculations (1).pdf
+219. GUI for performing advanced math calculations.pdf
+220. GUI for rendering a 3D RPG.pdf
+221. Hod edits and add onn-1.pdf
+222. How to use TeXPage (1).pdf
+223. How to use TeXPage.pdf
+224. I FUNDAMENTALS OF LIFE SCIENCE.pdf
+225. II CELLS & TISSUES STRUCTURE FUNCTION, AND ORGANIZATION.pdf
+226. III THE INTEGUMENTARY SYSTEM PROTECTION, REGULATION, AND SENSORY FUNCTION.pdf
+227. import random--class Avatar--.pdf
+228. import tkinter as tk--class RPGGame-- (1).pdf
+229. import tkinter as tk--class RPGGame--.pdf
+230. IV THE SKELETAL SYSTEM STRUCTURE, GROWTH, AND SUPPORT-.pdf
+231. IX THE LYMPHATIC & IMMUNE SYSTEM , DEFENSE, DRAINAGE, AND HOMEOSTASIS-.pdf
+232. kivy_sandbox_compiler_reference.pdf
+233. Learn_Linux_File_Management.pdf
+234. LINEAGE_NOTES_Vera_2023_to_2026.pdf
+235. Linux_Command_Line_Basics.pdf
+236. Linux_Terminal_Commands_CheatSheet.pdf
+237. lume_v_ch1-2_deevil_and_bishop.pdf
+238. main folder named -memories- for simple machine learning-- (1).pdf
+239. main folder named -memories- for simple machine learning--.pdf
+240. MASTER_PLAN_ROADMAP-QAZ_CHARTER (1).pdf
+241. MASTER_PLAN_ROADMAP-QAZ_CHARTER-1.pdf
+242. MASTER_PLAN_ROADMAP-QAZ_CHARTER-2.pdf
+243. MASTER_PLAN_ROADMAP-QAZ_CHARTER.pdf
+244. MASTER_VeraBishop_2023_FullVisionDoc.pdf
+245. Math_Science_Symbols_Workbook-1.pdf
+246. Math_Science_Symbols_Workbook.pdf
+247. Nervous System Notes (1).pdf
+248. Nervous System Notes.pdf
+249. Noob level one .pdf
+250. NPC_Profile_class_mood_system.pdf
+251. nteractive AI.pdf
+252. pemdas.pdf
+253. PLACEHOLDER_EMPTY_FILES_TRACKER_v4_FINAL.pdf
+254. PLACEHOLDER_EMPTY_FILES_TRACKER_v5_FINAL.pdf
+255. PLACEHOLDER_EMPTY_FILES_TRACKER.pdf
+256. Pre-HSE Social Studies.pdf
+257. progit.pdf
+258. Project_Bishop_Workspace_Audit (1).pdf
+259. Project_Bishop_Workspace_Audit.pdf
+260. Promt for editer.pdf
+261. Python GUI Solarized Window.pdf
+262. Python_Complete_Mastery_CheatSheet.pdf
+263. Python_Popular_Modules_CheatSheet.pdf
+264. Python_Programming_Glossary_CheatSheet.pdf
+265. python-pocket-reference-5th-edition.pdf
+266. QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE-1.pdf
+267. QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE-2.pdf
+268. QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE.pdf
+269. QAZ_Integrals_25x50 (1).pdf
+270. QAZ_Integrals_25x50 (2).pdf
+271. QAZ_Integrals_25x50.pdf
+272. QAZ_Multiplication_25x50.pdf
+273. QAZ_Multiplication_200x50.pdf
+274. Random .pdf
+275. README.md (1).pdf
+276. README.md.pdf
+277. Realm_Character_Art_Book_25pct_Upscaled.pdf
+278. RECOVERED_Irish_Personality_Full_Profile.pdf
+279. requirements.pdf
+280. respective details for RPGs--.pdf
+281. review later of 1.2 Chemical Senses Guided Readings.pdf
+282. RPG character's variables--.pdf
+283. RPG_Game_Classes_GameGUI_Player_QuestSystem.pdf
+284. Sandbox_Dev_Environments_Guide.pdf
+285. simple AI that can read, write, and execute a file--.pdf
+286. simple programming language interpreter (1).pdf
+287. simple programming language interpreter.pdf
+288. simple RPG game structure-- (1).pdf
+289. simple RPG game structure--.pdf
+290. snippet.pdf
+291. state_cpp_UState_stub.pdf
+292. stats for RPGs,.pdf
+293. StitchReaper_Technical_Education_Manual-1.pdf
+294. StitchReaper_Technical_Education_Manual-2.pdf
+295. StitchReaper_Technical_Education_Manual-3.pdf
+296. StitchReaper_Technical_Education_Manual.pdf
+297. StitchReaperguildOS_Android_Linux_RPG_Masterplan.pdf
+298. StitchReaperguildOS_File_Folder_Migration_Plan_v1 (1).pdf
+299. StitchReaperguildOS_File_Folder_Migration_Plan_v1-1.pdf
+300. StitchReaperguildOS_File_Folder_Migration_Plan_v1-2.pdf
+301. StitchReaperguildOS_File_Folder_Migration_Plan_v1.pdf
+302. StitchReaperguildOS_Vera_Integrated_Masterplan_v3.pdf
+303. SuperTerminal - Final Project Summary.pdf
+304. Thomas Gilbert II Life Science notes redo.pdf
+305. Ultimate_Learning_Compendium_EXPANDED_I-V-1.pdf
+306. Ultimate_Learning_Compendium_EXPANDED_I-V-2.pdf
+307. Ultimate_Learning_Compendium_EXPANDED_I-V-3.pdf
+308. Ultimate_Learning_Compendium_EXPANDED_I-V.pdf
+309. Ultimate_Learning_Compendium.pdf
+310. Unraveling the Threads of Historical Suppression.pdf
+311. Untitled document-31.pdf
+312. Untitled.pdf
+313. user interface and GUI for an AI that recalls information from a file named -memories---.pdf
+314. V THE MUSCULAR SYSTEM STRUCTURE, CONTRACTION, AND FUNCTIONAL INTEGRATION-.pdf
+315. Vera Bishops program code AI by thomas gilbert II (2).pdf
+316. Vera Bishops program code AI by thomas gilbert II.pdf
+317. Vera listing .pdf
+318. Vera_Bishop_Advanced_Roadmap_Architecture (1).pdf
+319. Vera_Bishop_Advanced_Roadmap_Architecture (2).pdf
+320. Vera_Bishop_StitchReaper_Masterplan_v2_Workspace_Root.pdf
+321. Vera_Bishop_StitchReaper_Masterplan.pdf
+322. VERA_REVIEWED_SCRIPTS_TO_ATTENTION.pdf
+323. Vera_Script_Workbook_REBUILT (1).pdf
+324. Vera_Script_Workbook_REBUILT (2).pdf
+325. VeraBishop_2023_ClassBased_TeachingPlatform_AnimeAvatar.pdf
+326. VeraGrokHybrid_v1.4_HYPE_FakeAGISingularity.txt.pdf
+327. VI THE NERVOUS SYSTEM  STRUCTURE, FUNCTION, AND INTEGRATION--.pdf
+328. VII THE ENDOCRINE SYSTEM HORMONAL REGULATION AND INTEGRATION-.pdf
+329. VIII THE CARDIOVASCULAR SYSTEM  HEART, BLOOD, AND CIRCULATION.pdf
+330. Visual Art 2-.pdf
+331. Volume_I_Math_Science_Foundations_EXPANDED.pdf
+332. Volume_II_Programming_Languages_EXPANDED.pdf
+333. Volume_III_Linux_Systems_Terminal_EXPANDED.pdf
+334. Volume_IV_Environments_WSL_EXPANDED.pdf
+335. Volume_V_Practice_Workflow_EXPANDED.pdf
+336. weapon class.pdf
+337. Windows_WSL_Tips.pdf
+338. WSL2_Memory_WSLg_GUI_Guide.pdf
+339. X THE RESPIRATORY SYSTEM  AIRFLOW, GAS EXCHANGE, AND REGULATION-.pdf
+340. XI THE DIGESTIVE SYSTEM  INGESTION, ABSORPTION, AND METABOLISM.pdf
+341. XII THE URINARY SYSTEM  FILTRATION, FLUID BALANCE, AND EXCRETION-.pdf
+342. XIII THE REPRODUCTIVE SYSTEM  ANATOMY, GAMETOGENESIS, AND HORMONAL REGULATION-.pdf
+343. XIV THE MUSCULOSKELETAL SYSTEM  SUPPORT, MOVEMENT, AND INTEGRATION-.pdf
+344. XV THE INTEGUMENTARY SYSTEM  PROTECTION, REGULATION, AND SENSORY INTERFACE-.pdf
+345. chrome-trace-2026-09-23-045514.pftrace
+346. evolution_history.pkl
+347. ai min 2.py
+348. ai mine.py
+349. avatar_self_image.py
+350. brain.py
+351. cognitive_regions.py
+352. core_types.py
+353. create_fantasy_rpg_model.py
+354. dot.py
+355. extract_code_folder.sh.py
+356. file_learner.py
+357. formula.py
+358. g.py
+359. girl 2.0.py
+360. girl.py
+361. gpunk.py
+362. gui (1).py
+363. gui.py
+364. MachineLearning_10912.py
+365. main (1).py
+366. main_script_EARLIER_DRAFT.py
+367. main_window.py
+368. main.py
+369. master.py
+370. memory.py
+371. module_manager.py
+372. needsorder_MASTER_multichar_dump_UNSORTED.py
+373. noob.py
+374. observation (1).py
+375. personality_v5 (1) (1).py
+376. pygame_RPGCharacter_controls_keymapping.py
+377. python shooter.py
+378. pythongui solarizedwindow.py
+379. qaz_contract_validation_harness_v1.py
+380. qaz_negative_path_integration_suite_v1.py
+381. qaz_reference_state_projection_v1.py
+382. quantum_processor.py
+383. quantum_simulator.py
+384. rpg_game_GameLoop_entrypoint_stub.py
+385. run_vera (1).py
+386. run_vera.py
+387. scaffold_workspace5.py
+388. speed text.py
+389. start_game.py
+390. stitchreaperguildos_migrate.py
+391. subconscious_loop (1).py
+392. subconscious_loop.py
+393. t.py
+394. test_observation (1).py
+395. tokenizer.py
+396. vera brain.py
+397. vera_calculator_bridge.py
+398. vera_integrated_gui.py
+399. Villain_LordMalachiShadowbane.py
+400. vitual_world_builderfake.py
+401. create_assets_structure.sh
+402. create_project_structure.sh
+403. jupyter.sh
+404. project_Vera.sh
+405. StitchReaperguildOS_Phase2_1_Stabilization_Upgrade.zip.sha256
+406. StitchReaperguildOS_Phase2_5_Browser_QA_Upgrade.zip.sha256
+407. StitchReaperguildOS_Phase2_10_Workspace_UI_Storage_Providers.zip.sha256
+408. StitchReaperguildOS_Phase2_12_Android_SAF_Adapter.zip.sha256
+409. StitchReaperguildOS_VeraBridge_0_6_0.zip.sha256
+410. candy-icons.tar.xz
+411. 97d058a0-1e4e-48dd-95ea-a82d7602a20f_ExportBlock-1678c1c1-2cd3-4edb-84e8-ce98b744268b.zip
+412. AI-master.zip
+413. AIChatWeb-main.zip
+414. airflow-main.zip
+415. Android-Debug-Database-master.zip
+416. anthropic-sdk-python-main.zip
+417. ArcaneWardrobeRPG-Android-Project-Controller-v4.zip
+418. ArcaneWardrobeRPG-Android-Project-Next (1) (1).zip
+419. ArcaneWardrobeRPG-Android-Project-Next (1).zip
+420. ArcaneWardrobeRPG-Android-Project-Next (2) (1).zip
+421. ArcaneWardrobeRPG-Android-Project-Next (2) (2).zip
+422. ArcaneWardrobeRPG-Android-Project-Next (2).zip
+423. ArcaneWardrobeRPG-Android-Project-Next (3).zip
+424. ArcaneWardrobeRPG-Android-Project-Next.zip
+425. ArcaneWardrobeRPG-Android-Project-Rig-Morph-v3 (1).zip
+426. ArcaneWardrobeRPG-Android-Project-Rig-Morph-v3 (2) (1).zip
+427. ArcaneWardrobeRPG-Android-Project-Rig-Morph-v3 (2).zip
+428. ArcaneWardrobeRPG-Android-Project-Rig-Morph-v3.zip
+429. ArcaneWardrobeRPG-Android-Project.zip
+430. ArcaneWardrobeRPG-Full-Project-v0.7.0 (1) (1).zip
+431. ArcaneWardrobeRPG-Full-Project-v0.7.0 (1).zip
+432. ArcaneWardrobeRPG-Full-Project-v5 (1) (1).zip
+433. ArcaneWardrobeRPG-Full-Project-v5 (1) (2).zip
+434. ArcaneWardrobeRPG-Full-Project-v5 (1) (3).zip
+435. ArcaneWardrobeRPG-Full-Project-v5 (1).zip
+436. ArcaneWardrobeRPG-Full-Project-v5 (2).zip
+437. ArcaneWardrobeRPG-Full-Project-v5 (3).zip
+438. ArcaneWardrobeRPG-Full-Project-v5.zip
+439. ArcaneWardrobeRPG-Godot-Gameplay-v0.7.0 (1).zip
+440. ArcaneWardrobeRPG-Godot-Gameplay-v5 (1) (1).zip
+441. ArcaneWardrobeRPG-Godot-Gameplay-v5 (1).zip
+442. ArcaneWardrobeRPG-Godot-Gameplay-v5.zip
+443. awesome-machine-learning-master.zip
+444. awesome-ros2-master.zip
+445. BOOK_NOVEL-1.zip
+446. BOOK_NOVEL-2.zip
+447. BOOK_NOVEL-3.zip
+448. BOOK_NOVEL-4.zip
+449. BOOK_NOVEL-5.zip
+450. BOOK_NOVEL-6.zip
+451. BOOK_NOVEL-7.zip
+452. BOOK_NOVEL-8.zip
+453. BOOK_NOVEL.zip
+454. camelcode-master.zip
+455. car models.zip
+456. cc-pyspark-main.zip
+457. ChatGPT-main.zip
+458. ChatGPT-Next-Web-main.zip
+459. ChatterBot-master.zip
+460. Claude-API-main.zip
+461. cocos2d-x-4.zip
+462. cocos3d-master.zip
+463. cocos3d-x-master.zip
+464. CollationTest.zip
+465. commoncrawl-master.zip
+466. conda-main.zip
+467. cryptography-main.zip
+468. Dataset_Synthesizer-master.zip
+469. DeepLearningCamelyon-master.zip
+470. DeepNet-master.zip
+471. eli5-master.zip
+472. espeak-ng-master.zip
+473. feast-spark-offline-store-develop.zip
+474. gespeaker-master.zip
+475. gladosvoicegen-master.zip
+476. godot-master.zip
+477. google-bard-api-master.zip
+478. GPT-Telegramus-master.zip
+479. gpt4-playground-main.zip
+480. grok-workspace-1.zip
+481. grok-workspace-2.zip
+482. grok-workspace-3.zip
+483. grok-workspace-4.zip
+484. grok-workspace-5.zip
+485. grok-workspace-6.zip
+486. grok-workspace-7.zip
+487. grok-workspace-8.zip
+488. grok-workspace-9.zip
+489. grok-workspace-10.zip
+490. grok-workspace-13.zip
+491. grok-workspace-14.zip
+492. grok-workspace.zip
+493. huggingface_hub-main.zip
+494. kaggle-api-main.zip
+495. keras-master.zip
+496. kissy-master.zip
+497. kivy-master.zip
+498. KivyMD-master.zip
+499. language-resources-master.zip
+500. languagepod101-scraper-master.zip
+501. lightgmb2-master.zip
+502. Machine-Learning-master (1).zip
+503. machine-learning-master.zip
+504. MachineLearning-master.zip
+505. MASTER_PLAN_ROADMAP-QAZ_CHARTER-1.zip
+506. MASTER_PLAN_ROADMAP-QAZ_CHARTER.zip
+507. matplotlib-main.zip
+508. Megatron-LM-multi-query-attention.zip
+509. modAL-master (1).zip
+510. modAL-master.zip
+511. Moebius_Original_Framework.zip
+512. mongo-master.zip
+513. mpitutorial-gh-pages.zip
+514. Multi-modality-Recurrent-Network-master.zip
+515. NLP-progress-master.zip
+516. node-main.zip
+517. numpy-main.zip
+518. OfflineRL-master.zip
+519. opencv-4.x.zip
+520. pandas-main.zip
+521. pandas3d-master.zip
+522. pastel_neon_hooded_sorceress_rpg_prototype_bundle.zip
+523. pendulum-master.zip
+524. plotly.py-master.zip
+525. project-bolt-sb1-npnjvzyi.zip
+526. pygame-main.zip
+527. pyglet-master.zip
+528. pyopengl-master.zip
+529. python-ogren-4-saatte-python-baslangic-master.zip
+530. QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE-1.zip
+531. QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE.zip
+532. QAZ_v1_7_Key_Recovery_AntiRollback_Storage_and_Metadata_Migration.zip
+533. QAZ_v2_1_Computing_IT_Curriculum_Build.zip
+534. QAZ_v2_3_CI02_Programming_Complete_Lesson_Pack-1.zip
+535. QAZ_v2_3_CI02_Programming_Complete_Lesson_Pack.zip
+536. Realm_ArtBook_Expanded_25pct_Masters-1.zip
+537. Realm_ArtBook_Expanded_25pct_Masters.zip
+538. renpy-master.zip
+539. requests-html-master.zip
+540. requests-main.zip
+541. ricehybrid-1.zip
+542. ricehybrid-2.zip
+543. ricehybrid-3.zip
+544. ricehybrid-4.zip
+545. ricehybrid.zip
+546. RRK_Complete_Handover_2026-09-29-1.zip
+547. RRK_Complete_Handover_2026-09-29-2.zip
+548. RRK_Complete_Handover_2026-09-29-3.zip
+549. RRK_Complete_Handover_2026-09-29.zip
+550. scikit-learn-main.zip
+551. scipy-main.zip
+552. sifirdan-python-ogren-master.zip
+553. spark-master.zip
+554. sqlitebrowser-master.zip
+555. StitchReaperguildOS_B0_B1_Phone_Build_Fixed.zip
+556. StitchReaperguildOS_B0_B1_Phone_Build.zip
+557. StitchReaperguildOS_B1_B4_Reference_Integration_Upgrade.zip
+558. StitchReaperguildOS_B1_B4_Stabilization_Upgrade.zip
+559. StitchReaperguildOS_Desktop_0_7_0.zip
+560. StitchReaperguildOS_Phase2_1_Stabilization_Upgrade-1.zip
+561. StitchReaperguildOS_Phase2_1_Stabilization_Upgrade-2.zip
+562. StitchReaperguildOS_Phase2_1_Stabilization_Upgrade.zip
+563. StitchReaperguildOS_Phase2_5_Browser_QA_Upgrade.zip
+564. StitchReaperguildOS_Phase2_10_Workspace_UI_Storage_Providers.zip
+565. StitchReaperguildOS_Phase2_12_Android_SAF_Adapter.zip
+566. StitchReaperguildOS_VeraBridge_0_6_0.zip
+567. StitchReaperguildOS_VeraBridge_0_6_1.zip
+568. StitchReaperos my attempt.zip
+569. StitchReaperOS.zip
+570. StitchRIPterminal.zip
+571. synthesizer-master.zip
+572. TeachingKidsProgramming.Java-master.zip
+573. tensorflow-master.zip
+574. Theano-master.zip
+575. transformer-deploy-main.zip
+576. Tripo3d_Blender_Bridge-latest.zip
+577. Tripo3d_Godot_Bridge-latest.zip
+578. Tripo3d_UE_Bridge-latest.zip
+579. Tripo3d_Unity_Bridge-latest (1).zip
+580. Tripo3d_Unity_Bridge-latest (2).zip
+581. Tripo3d_Unity_Bridge-latest.zip
+582. triton-main.zip
+583. VERA_ARTBOOK_MASTERPLAN.zip
+584. VERA_BISHOP_BUILD_211_RUNTIME_KERNEL.zip
+585. Vera_Bishop_Codex_Mobius_0.1.0.zip
+586. vera_live_v3.1.zip
+587. vera_live_v4.2.zip
+588. Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold (1).zip
+589. vera_remaining_66_files-1.zip
+590. vera_remaining_66_files.zip
+591. VeraAI.zip
+592. VeraBishop_Interactive_Android_Project.zip
+593. VeraBishopadvancedwork (1).zip
+594. VeraTerminal-android.zip
+595. VPmodules.zip
+596. VeraBishopadvancedwork.zip
+597. vera_reviewed_scripts_to_attention.zip
+598. Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold.zip
+599. Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-4.zip
+600. Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-3.zip
+601. Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-2.zip
+602. Vera_Long_Horizon_Cognitive_Platform_Starter_Scaffold-1.zip
+603. vera_live_v4.6.zip
+604. vera_live_v4.5.zip
+605. VERA_FULL_REVIEWED_SCRIPT_BUNDLE.zip
+606. VERA_REVIEWED_SCRIPTS_TO_ATTENTION.txt
+607. VERA_REVIEWED_SCRIPTS_TO_ATTENTION-2.txt
+608. VERA_REVIEWED_SCRIPTS_TO_ATTENTION-1.txt
+609. VERA_ALL_SCRIPTS_ORDERED.txt
+610. TEST_REPORT.txt
+611. SCRIPT_PATHS.txt
+612. test_observation.py
+613. personality_v5.py
+614. personality_v5 (1).py
+615. observation.py
+616. brain_v5_integration_example.py
+617. Vera_Script_Workbook.pdf
+618. Vera_Script_Workbook-3.pdf
+619. Vera_Script_Workbook-2.pdf
+620. Vera_Script_Workbook-1.pdf
+621. Vera_Script_Workbook_REBUILT.pdf
+622. Vera_Script_Workbook_REBUILT-4.pdf
+623. Vera_Script_Workbook_REBUILT-3.pdf
+624. Vera_Script_Workbook_REBUILT-2.pdf
+625. Vera_Script_Workbook_REBUILT-1.pdf
+626. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook.pdf
+627. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook-6.pdf
+628. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook-5.pdf
+629. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook-4.pdf
+630. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook-3.pdf
+631. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook-2.pdf
+632. Vera_Long_Horizon_Cognitive_Platform_Script_Workbook-1.pdf
+633. Vera_Long_Horizon_Cognitive_Platform_Roadmap.pdf
+634. Vera_Long_Horizon_Cognitive_Platform_Roadmap_v2.pdf
+635. Vera_Bishop_Advanced_Roadmap_Architecture.pdf
+636. Vera_Bishop_Advanced_Roadmap_Architecture-1.pdf
+637. CCCApplicationFinal-BerkeleyCityCollege.pdf
+638. 01_core_types_Vera_Bishop.pdf
+639. 01_core_types_Vera_Bishop-1.pdf
 ```
+

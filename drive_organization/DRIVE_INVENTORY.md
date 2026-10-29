@@ -183,9 +183,10 @@ Two registry consequences, unchanged by the new count and now larger:
   `MASTER_PLAN_ROADMAP-QAZ_CHARTER` copies and three `QAZ_CHARTER_MASTER_ARCHIVE` copies
   sit here.
 
-Naming: `VERA_FILES_INDEX.md` lists **636 of the 638** children by name, with the
-class table. Two names are missing and the index says which and why; closing them is a
-re-read of one page and a diff, not another enumeration.
+Naming: `VERA_FILES_INDEX.md` lists **all 639** children by name, with the class table
+and the suffix rule behind it. The gap is closed: the walk was re-run on 2026-10-29 and
+every page diffed name for name — two names had been lost in transcription, and a third
+entry was a second child under an existing name (`CCCApplicationFinal-BerkeleyCityCollege.pdf`).
 
 ### 4.5 The other three, closed
 
