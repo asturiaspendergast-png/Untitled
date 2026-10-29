@@ -23,6 +23,9 @@ artifacts/verify/parts_037.psv
 # Raw Drive intake stays in Drive; the record is catalog/INTAKE_2026-10-26_VERA_FILES.md.
 /intake/
 
+# Harness logs: append-only, dated, never committed (V10.05).
+/logs/
+
 # The QAZ corpus is disposable state built from `qaz_academy/` + `intake/` by
 # `python -m vera_bishop.tools.corpus --rebuild`; it is never committed.
 /.corpus/
