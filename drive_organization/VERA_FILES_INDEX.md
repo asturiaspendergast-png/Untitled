@@ -95,6 +95,16 @@ that are not:
 | `Realm_ArtBook_Expanded_25pct_Masters.zip` | art masters, not regenerable |
 | `BOOK_NOVEL.zip` | newest of 9 copies |
 
+**Four of these held nothing new.** Eight of the small archives were fetched and diffed
+by basename against this tree on 2026-10-29 (`catalog/INTAKE_2026-10-29_DRIVE_PULL.md`):
+`VERA_BISHOP_BUILD_211_RUNTIME_KERNEL` (226 of 226 present), `Vera_Bishop_Codex_Mobius_0.1.0`
+(30 of 30) and `QAZ_v2_1_Computing_IT_Curriculum_Build` (48 of 51, the rest `.pyc`) are this
+repository zipped, and `VERA_FULL_REVIEWED_SCRIPT_BUNDLE` is 212 `.pyc` beside sources already
+here. The genuinely new material sits in the `QAZ_v1_7` key-recovery package (75 of 77 files
+absent), the CI02 v2.3 lesson pack (30 of 33), VeraBridge `0_6_1` (93 of 338, including four
+ADRs and 18 Kotlin files) and the variant pack in `vera_remaining_66_files` (33 of 67) —
+231 files in total, extracted to `intake/drive_pull_2026-10-29/` and not yet reviewed.
+
 ### `Vera stuff.zip` — identity pinned, contents still sealed
 
 The archive is now identified precisely enough that any future copy can be checked:
