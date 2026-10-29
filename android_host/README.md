@@ -29,6 +29,7 @@ way. It does not mount anything, and it never writes.
 | Loopback server | same file | `vera_bishop/tools/android_probe.py` talks to a real process |
 | Android app | `src/android/kotlin/.../MainActivity.kt` | built and signed APK |
 | APK pipeline | `build.sh` | `apksigner verify` exit 0 |
+| Dex integrity | `vera_bishop/tools/android_probe.py` | dex header parsed: 1322 types, 303 external, 0 unresolved |
 | Python client | `vera_bishop/limbs/android_host.py` | `vera_bishop/tests/test_android_host.py` |
 
 ## Build
@@ -46,8 +47,9 @@ read. Gradle can replace it later; it does not have to be trusted first.
 ## Verify
 
 ```bash
-python -m vera_bishop.tools.android_probe          # runs the contract against the real server
-python -m vera_bishop.tools.android_probe --build   # rebuilds the APK, then verifies it
+python -m vera_bishop.tools.android_probe           # contract, wire, APK, dex
+python -m vera_bishop.tools.android_probe --build    # rebuilds the APK first
+python -m vera_bishop.tools.android_probe --device   # install on a phone and speak to it
 ```
 
 Both print `SKIP` with a reason when the toolchain is absent, because CI has no
@@ -72,7 +74,10 @@ Errors are `ERR <CODE> <detail>` with codes `E_EMPTY`, `E_BADPATH`, `E_NOENT`,
 - **No writes.** The storage contract is read-only until A02/A07 is decided.
 - **No sensors.** `CAPS` says `sensors=none` because the APK has no bridge; the
   Python probe on Termux still reports what `termux-api` can do.
-- **No device test.** The APK is built, signed and its manifest inspected; it has
-  not been installed on a phone, because there is no phone here.
+- **No device test yet.** `--device` installs the APK, reads the port the app
+  logs, forwards it and runs the same wire checks against the real app, then
+  saves a screencap. It has **not been run**: there is no phone here, and
+  `/dev/kvm` is `root:kvm` with no sudo, so an emulator cannot boot either. With
+  a handset attached it prints `PASS device wire` or the failure.
 - **No /sdcard access.** The app reads its own private directory. Touching shared
   storage is exactly what the mount decision governs, so it is left alone.

@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -62,6 +63,9 @@ class MainActivity : Activity() {
         body.text = runCatching {
             val port = host.bind()
             server = host
+            // The port is ephemeral, so it is announced rather than guessed:
+            // `android_probe --device` reads this line through adb to forward.
+            Log.i("VeraHost", "listening=$port root=${root.path}")
             thread(isDaemon = true, name = "vera-host") { host.acceptLoop() }
 
             val caps = service.handle("CAPS").removePrefix("OK ")
@@ -77,6 +81,7 @@ class MainActivity : Activity() {
             }
             lines.joinToString("\n")
         }.getOrElse { failure ->
+            Log.e("VeraHost", "did not start", failure)
             "host did not start: ${failure.javaClass.simpleName}: ${failure.message}"
         }
     }
