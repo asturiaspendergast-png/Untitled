@@ -6,7 +6,7 @@
 
 PY ?= $(shell command -v python3 >/dev/null 2>&1 && echo python3 || echo python)
 
-.PHONY: help test test-vera test-stitch test-qaz ci validate probes dupes pack build export docs docs-check check
+.PHONY: help test test-vera test-stitch test-qaz ci validate probes dupes pack deliver build export docs docs-check check
 
 help:
 	@echo "make test        every package suite (vera_bishop, stitchreaperos, qaz_academy)"
@@ -16,6 +16,7 @@ help:
 	@echo "make probes      corpus, mirror and recovery checks (needs local state)"
 	@echo "make dupes       fail on a duplicate function shape not in the baseline"
 	@echo "make pack        verify dictionary_pack against its recorded hashes"
+	@echo "make deliver     verify the promoted delivery records, and the images' absence"
 	@echo "make build       the offline academy explorer and catalog docs"
 	@echo "make export      the catalog as JSON in build/"
 	@echo "make docs        regenerate the generated volumes"
@@ -62,4 +63,7 @@ dupes:
 pack:
 	$(PY) dictionary_pack/check.py
 
-check: test validate probes docs-check dupes pack
+deliver:
+	$(PY) deliverables/check.py
+
+check: test validate probes docs-check dupes pack deliver

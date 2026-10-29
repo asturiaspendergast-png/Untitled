@@ -1,0 +1,32 @@
+{
+ "files": [
+  {
+   "bytes": 5397,
+   "path": "drive/STITCHREAPEROS_RECONCILIATION_2026-10-24.md",
+   "sha256": "3a0c488a01d98fdb611693614d17fcd251d594c3bb0fa4b7421cffdc175ad0a1"
+  },
+  {
+   "bytes": 4561,
+   "path": "drive/STITCHREAPEROS_TERMINAL_2026-10-24.md",
+   "sha256": "fa4956bf46213034ef6862b22ef8a39124aa6863997a61c883ede6d4d858b180"
+  },
+  {
+   "bytes": 11338,
+   "path": "drive/STITCHREAPEROS_TERMINAL_V2_2026-10-24.md",
+   "sha256": "253068c5043747cc6ebdc76db6ed88a26af8824b796a119cd4f358d0969c4984"
+  },
+  {
+   "bytes": 10021,
+   "path": "drive/STITCHREAPEROS_TERMINAL_V3_2026-10-24.md",
+   "sha256": "afbfc4462e831225370ae8ff049dd98a2100a6c0c48fc4d309b922483de0c701"
+  },
+  {
+   "bytes": 19142,
+   "path": "drive/STITCHREAPEROS_TERMINAL_V4_2026-10-24.md",
+   "sha256": "15ff716ef96c2dd99a2d0b271c90331d7b780ffbae67faa49720ac9a20a1c0f9"
+  }
+ ],
+ "note": "The five terminal delivery records promoted by V06.04 M-2 on 2026-10-29. The boot frames and terminal screenshots stay in the snapshot by decision; check.py fails if a stitchreaperos/ image tree appears at the root.",
+ "promoted": "2026-10-29",
+ "source": "v5.2.0/deliverables/drive, byte-identical to v0.4.0/deliverables/drive"
+}
