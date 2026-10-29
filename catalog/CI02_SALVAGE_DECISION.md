@@ -1,17 +1,18 @@
 # CI-02 salvage: three artefacts, three prices
 
-**Status:** recommendation, nothing lifted. This note prices each candidate against
-the academy as it actually is, so the decision can be made without opening the pack
-again. Context: [INTAKE_2026-10-29_CI02_TRIAGE.md](INTAKE_2026-10-29_CI02_TRIAGE.md).
+**Status:** two of three lifted — the labs in `4dd3b65` (`qaz_academy/labs/`), the
+crosswalk in [CI02_UNIT_CROSSWALK.md](CI02_UNIT_CROSSWALK.md). The question bank is
+still held. The prices below are what those decisions were made against. Context:
+[INTAKE_2026-10-29_CI02_TRIAGE.md](INTAKE_2026-10-29_CI02_TRIAGE.md).
 
 The pack is superseded by name and should stay historical. But three of its parts
 are additive rather than replacement, and they cost very different amounts.
 
 | Artefact | What it is | Would live in | Schema change | Files touched | Verdict |
 |---|---|---|---|---|---|
-| 9 labs + lab test | standalone Python scripts with assertions | `qaz_academy/labs/` | **none** | ~11 | **lift** |
-| 17-row crosswalk | Units 00–16 → CI-02, with strength and boundary note | `catalog/` | **none** | 2 | **lift as provenance** |
-| 67-item question bank | question, answer, practice, misconception probe | `academy.json` per lesson | **yes** | 8–10 | **hold** |
+| 9 labs + lab test | standalone Python scripts with assertions | `qaz_academy/labs/` | **none** | ~11 | **lifted** — commit `4dd3b65` |
+| 17-row crosswalk | Units 00–16 → CI-02, with strength and boundary note | `catalog/` | **none** | 2 | **lifted** — [CI02_UNIT_CROSSWALK.md](CI02_UNIT_CROSSWALK.md) |
+| 67-item question bank | question, answer, practice, misconception probe | `academy.json` per lesson | **yes** | 8–10 | **hold** — needs a 67-row id mapping |
 
 ## The constraint that decides most of it
 
