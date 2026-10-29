@@ -68,6 +68,20 @@ make docs-check    # or: python docs/build_all.py --check
 on disk, names any part that is missing or stale, and exits 1. It writes
 nothing, so it cannot paper over the drift it was asked to report.
 
+### Putting a pull in
+
+`intake/` is git-ignored, but volumes 3 and 4 and the size census count it, so a
+pull written by hand leaves `make docs-check` failing on pages nobody edited.
+One command writes the pull and refreshes the census in the same step:
+
+```bash
+make intake INTAKE_ARGS="--label drive_pull_2026-11-02 --archive a.zip b.zip"
+```
+
+Files keep the archive's own relative paths, byte-identical ones are left alone,
+and the census is regenerated before the command returns. It then prints the
+pages that moved, so they can be committed with the pull record.
+
 Every other part is authored and carries its date.
 
 ## The three spines

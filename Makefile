@@ -6,7 +6,7 @@
 
 PY ?= $(shell command -v python3 >/dev/null 2>&1 && echo python3 || echo python)
 
-.PHONY: help test test-vera test-stitch test-qaz ci validate probes dupes pack deliver drive push status build export docs docs-check check
+.PHONY: help test test-vera test-stitch test-qaz ci validate probes dupes pack deliver drive push status build export docs docs-check intake check
 
 help:
 	@echo "make test        every package suite (vera_bishop, stitchreaperos, qaz_academy)"
@@ -25,6 +25,7 @@ help:
 	@echo "make export      the catalog as JSON in build/"
 	@echo "make docs        regenerate the generated volumes"
 	@echo "make docs-check  verify the volumes match the tree (writes nothing)"
+	@echo "make intake      extract a pull into intake/ and refresh the census"
 	@echo "make check       everything a push must pass: test, probes, docs-check"
 
 test: test-vera test-stitch test-qaz
@@ -60,6 +61,9 @@ docs:
 
 docs-check:
 	$(PY) docs/build_all.py --check
+
+intake:
+	$(PY) scripts/intake_import.py $(INTAKE_ARGS)
 
 dupes:
 	$(PY) -m vera_bishop.harness redundancy --check
