@@ -24,9 +24,10 @@ but not recursively enumerated.
 | `Kat` | folder | `1tCdeufqnaypt3DIbn4n747VRlsazAKPN` | meta-catalog / session-continuation hub |
 | `Constitutional Brief- The State of Tennessee v` | Google Doc | `1V8ANaPPbOpFBdh19A_GEPVEqBOhnzMTe2-loqheMtEI` | personal/legal, left untouched |
 
-`BOOK_NOVEL` is **no longer a root child.** Its ID still resolves
-(`1fiWbhcOgyqeGcUYut1zN7mYjYi0qM8jw`) and its contents are in §4.1, but this
-capture did not establish its parent, so it is not claimed here.
+`BOOK_NOVEL` is **no longer a root child.** It lives inside the hierarchy at
+`StitchReaperguildOS/01_ANDROID_HOST/storage/BOOKS_AND_NOVELS/BOOK_NOVEL`
+(`1fiWbhcOgyqeGcUYut1zN7mYjYi0qM8jw`) — the Android host's storage, which is where
+Vera's books belong. Its five layers are in §4.1.
 
 ## 2. `STITCHREAPER OS HIERARCHY` (4 entries)
 
@@ -105,7 +106,10 @@ Doc, 8,796 B) is still at the top of the dump.
 
 ## 4. Areas named but not enumerated
 
-### 4.1 `BOOK_NOVEL` — now five folders
+### 4.1 `BOOK_NOVEL` — five folders inside the Android host
+
+**Path:** `STITCHREAPER OS HIERARCHY/StitchReaperguildOS/01_ANDROID_HOST/storage/BOOKS_AND_NOVELS/BOOK_NOVEL`
+(`1fiWbhcOgyqeGcUYut1zN7mYjYi0qM8jw`). Not a root folder, and not in `Base`.
 
 `00_INDEX_AND_LOGS`, `01_SOURCE_VERSIONS`, `02_CHAPTERS`, `03_RECONSTRUCTION`,
 `04_REVIEW_REQUIRED` — all created 2026-10-24 06:13–06:14. This replaces the
@@ -152,7 +156,7 @@ render in this pass. **No claim is made about their contents.**
 | Root: 5 → 10 entries | six new folders/doc at root; `BOOK_NOVEL` left it |
 | Hierarchy: `QAZ/` gone, `20_QAZ_ACADEMY` appeared | hierarchy has 3 children; layer created 2026-10-24 07:15 |
 | Scaffold is 21 numbered layers | `00_CONTROL` … `20_QAZ_ACADEMY` |
-| `BOOK_NOVEL` restructured | five folders, 2026-10-24 06:13 |
+| `BOOK_NOVEL` restructured | five folders inside `01_ANDROID_HOST/storage/BOOKS_AND_NOVELS`, 2026-10-24 06:13 |
 | `00_MASTER_CATALOG` created | three files, 2026-10-25 |
 | `NOTION CONTENT` created | chunks `001`–`037`, 2026-10-25 |
 | `Base`: 38 → 37 | three folders out, two documents in |
