@@ -104,7 +104,7 @@ saved three times.
 here since the previous capture. `VERA_REVIEWED_SCRIPTS_TO_ATTENTION` (Google
 Doc, 8,796 B) is still at the top of the dump.
 
-## 4. Areas named but not enumerated
+## 4. The areas, read — four closed, one counted to 260
 
 ### 4.1 `BOOK_NOVEL` — five folders inside the Android host
 
