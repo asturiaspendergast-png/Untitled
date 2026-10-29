@@ -75,5 +75,22 @@ still lists `BOOK_NOVEL` at root, so it predates the move it describes elsewhere
    2026-10-04 — three reorganisations, a root change and this reconciliation are
    missing from the one place that records what a session did.
 
-All three are Drive writes. This pass made none: it downloaded, hashed, compared
-and recorded. The Drive is exactly as it was.
+## What was applied on 2026-10-29, and what was refused
+
+| Action | State | Evidence |
+|---|---|---|
+| 1. Rename A | **done** | `GET_FILE_METADATA` on `1MV3We6J…` returns `PROJECT_MAP_AND_SESSION_LOG.md`; bytes unchanged |
+| 2. Replace B | **refused** | `EDIT_FILE` returned HTTP 403; `00_MASTER_CATALOG/00_MASTER_INDEX.md` is still 10,556 B and still lists `BOOK_NOVEL` at root |
+| 3. Extend the session log | **done, as a continuation file** | `SESSION_LOG_2026-10-24_TO_2026-10-29.md` created in the hierarchy folder |
+
+Why 3 is a new file rather than an append: the content tool replaces a file's whole
+body. Appending four entries to a 10,792 B document therefore means retyping the
+document, and a retyped document is one that quietly loses a paragraph. A
+continuation file cannot corrupt what it continues, and it names the file it
+continues in its first line.
+
+What 2 needs: this connection can rename (metadata writes succeed) but content
+replacement is refused. Either re-authorise with file-content write, or upload
+`catalog/00_MASTER_INDEX.md` from the repo in the Drive UI. Until one of those
+happens the Drive copy stays stale — and its own header already says the canonical
+copy lives in the repo, so the damage is a reader's confusion, not a lost record.

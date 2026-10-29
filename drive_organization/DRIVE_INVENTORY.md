@@ -28,19 +28,19 @@ but not recursively enumerated.
 (`1fiWbhcOgyqeGcUYut1zN7mYjYi0qM8jw`) and its contents are in §4.1, but this
 capture did not establish its parent, so it is not claimed here.
 
-## 2. `STITCHREAPER OS HIERARCHY` (3 entries)
+## 2. `STITCHREAPER OS HIERARCHY` (4 entries)
 
 ```
 STITCHREAPER OS HIERARCHY/
-├── MASTER_INDEX.md                         ← 10,792 B · 1MV3We6J… · modified 2026-10-06
+├── PROJECT_MAP_AND_SESSION_LOG.md               ← 10,792 B · 1MV3We6J… · renamed 2026-10-29
+├── SESSION_LOG_2026-10-24_TO_2026-10-29.md      ← 2,901 B · 1KOzKH9I… · created 2026-10-29
 ├── STITCHREAPEROS_RECONCILIATION_2026-10-24.md  ← 5,380 B · 194MpeoZ… · modified 2026-10-24
-└── StitchReaperguildOS/                    ← 1jdljib9…
+└── StitchReaperguildOS/                         ← 1jdljib9…
 ```
 
-`MASTER_INDEX.md` is unchanged since the previous capture and was last modified
-**2026-10-06** — 23 days before this reading. A document described as the living
-map has not been written to in three weeks; that is a fact about the drive, not a
-defect in this inventory.
+The map was `MASTER_INDEX.md` until 2026-10-29; the rename changed its name and not
+its bytes (SHA-256 still `f37842f2…`). Its content was last written **2026-10-06**,
+which is why a continuation log carrying 2026-10-24 → 10-29 sits beside it.
 
 `StitchReaperguildOS/` holds **25 entries**: layers `00_CONTROL` through
 `20_QAZ_ACADEMY`, plus `assets`, `build`, `dist`, `licenses`.
