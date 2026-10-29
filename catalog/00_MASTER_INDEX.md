@@ -32,16 +32,21 @@ A note on the earlier passes: `drive_organization/` (2026-10-24) organised the a
 
 | Entry | Kind | ID | Status | Role |
 |---|---|---|---|---|
-| `STITCHREAPER OS HIERARCHY` | folder | `1wTWRBX7DRs1yWT52OYOYEw64SZ01s5t-` | `MAPPED` | 20-layer OS scaffold + QAZ + living `MASTER_INDEX.md` |
+| `STITCHREAPER OS HIERARCHY` | folder | `1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-` | `ENUMERATED` | 21-layer OS scaffold + living `MASTER_INDEX.md` |
 | `Kat` | folder | `1tCdeufqnaypt3DIbn4n747VRlsazAKPN` | `MAPPED` | meta-catalog / session hub; `KAT_MASTER_HIERARCHY_CATALOG.md` |
-| `Base` | folder | `1JLL0P60JK1GZX9PpcMeK6xB6t2dFuqoV` | `ENUMERATED` (38 entries, prior pass) | legacy root dump |
-| `00_MASTER_CATALOG` | folder | `1sKSTVX8P5dOvAPaEpNKLLKFoklMGI9ea` | `MAPPED` | catalog entry point added after this pass |
+| `Base` | folder | `1JLL0P60JK1GZX9PpcMeK6xB6t2dFuqoV` | `ENUMERATED` (37 entries) | legacy root dump |
+| `00_MASTER_CATALOG` | folder | `1sKSTVX8P5dOvAPaEpNKLLKFoklMGI9ea` | `ENUMERATED` | 3 files; holds a second `MASTER_INDEX.md` |
+| `Vera files` | folder | `1shRbmWQeLj_miYTUvBMnKJque-SLUP9z` | `NOT_ENUMERATED` (page 1 only) | ≥100 entries; `Vera stuff.zip` is 5.24 GB |
+| `NOTION CONTENT` | folder | `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt` | `ENUMERATED` (page 1 only) | Notion export chunks `001`–`037` |
+| `Ai models to eat` | folder | `1Wsp5glhy_vrezEVYT8-EmRHna1gqZl6Y` | `NOT_ENUMERATED` | listing too large to read this pass |
+| `Random find` | folder | `1kMqMfYAx74emf2X41DMup5Z8N7XSnC_5` | `NOT_ENUMERATED` | unread |
+| `Random find` | folder | `1dzebXiGxL00s3MDlzzLrhtSc01Mk8Jx` | `NOT_ENUMERATED` | unread; whether it differs from the other is unknown |
 | `Constitutional Brief- The State of Tennessee v` | Google Doc | `1V8ANaPPbOpFBdh19A_GEPVEqBOhnzMTe2-loqheMtEI` | `ENUMERATED` | personal/legal — never touched |
-| **`NOTION CONTENT`** | folder | `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt` | **created this pass** | landing folder for Notion material absent from Drive |
 
 `BOOK_NOVEL` is **no longer a root folder**. It was moved into the Android host, which is where
-Vera's storage belongs: `01_ANDROID_HOST/storage/BOOKS_AND_NOVELS/BOOK_NOVEL`. Root holds six
-entries, listed above.
+Vera's storage belongs: `01_ANDROID_HOST/storage/BOOKS_AND_NOVELS/BOOK_NOVEL`. Root holds ten
+entries, listed above — re-read 2026-10-29 in `drive_organization/DRIVE_INVENTORY.md`, which
+supersedes the root table in every earlier pass.
 
 ---
 

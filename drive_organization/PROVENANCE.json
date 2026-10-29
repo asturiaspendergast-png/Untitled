@@ -16,17 +16,22 @@
    "sha256": "8670438b0ba0631bc1077d9fdeab4f2bc72df4d8b6ac3b45a38a002d830c794a"
   },
   {
-   "bytes": 4120,
+   "bytes": 4339,
    "path": "README.md",
-   "sha256": "2187f119f4f6146903e463554548d0a89f96903005a6efd98719ea0b4927533a"
+   "sha256": "af725449fb6be08a09e1fe10c6f037222f2100b7eec0e5f06c3a7cb957ee292a"
   },
   {
    "bytes": 5815,
    "path": "REVIEW_QUEUE.md",
    "sha256": "08ad46aa5950578cf71995418fa3f4644634726fee469397eda60b135ac2465d"
+  },
+  {
+   "bytes": 4612,
+   "path": "MASTER_INDEX_RECONCILIATION.md",
+   "sha256": "21140431f3ee57fc9940409f3a8e430c503edbb52fcf278052616852f3480707"
   }
  ],
- "note": "The five drive-organization records promoted by V06.04 M-3 on 2026-10-29. Three are still byte-identical to v0.4.0 and v5.2.0. DRIVE_INVENTORY.md and README.md are not: MASTER_ROADMAP S46 asked for the inventory to be refreshed, and it was re-read from the live Drive tree on 2026-10-29 (5.2.35); the README records that. Their digests here are those of the current documents, and the record says so rather than keeping a hash that no longer describes the file.",
+ "note": "The five drive-organization records promoted by V06.04 M-3 on 2026-10-29, plus MASTER_INDEX_RECONCILIATION.md authored here the same day. Three promoted files are still byte-identical to v0.4.0 and v5.2.0; DRIVE_INVENTORY.md and README.md were refreshed for S46 and this README records that. Digests here are those of the current documents, and the record says so rather than keeping a hash that no longer describes the file.",
  "promoted": "2026-10-29",
  "refreshed": "2026-10-29",
  "source": "v5.2.0/drive_organization (3 of 5 files byte-identical to v0.4.0); DRIVE_INVENTORY.md and README.md refreshed 2026-10-29"

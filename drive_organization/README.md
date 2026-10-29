@@ -5,6 +5,7 @@
 The paperwork for one organizing pass over `asturiaspendergast@gmail.com`'s Google Drive. The Drive changes themselves are already applied; these files are the audit trail the Drive's own charter requires but that Drive's tooling cannot write (the connected Drive tools can create folders, move and rename files, but cannot author new document content).
 
 - **[DRIVE_INVENTORY.md](DRIVE_INVENTORY.md)** — what exists at the top two levels, with IDs, and the duplicate registry. Re-read from the live tree on 2026-10-29 (5.2.35); §5 lists what moved since the 2026-10-24 capture.
+- **[MASTER_INDEX_RECONCILIATION.md](MASTER_INDEX_RECONCILIATION.md)** — the two files called `MASTER_INDEX.md`, what each holds, which answers which question, and the owner actions that would fix the name collision.
 - **[MIGRATION_LOG.md](MIGRATION_LOG.md)** — every folder created, rename and move, with the original parent so each one can be reversed.
 - **[REVIEW_QUEUE.md](REVIEW_QUEUE.md)** — nine decisions that are the owner's to make, with the evidence and the cost of getting each wrong.
 
