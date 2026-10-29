@@ -183,10 +183,9 @@ Two registry consequences, unchanged by the new count and now larger:
   `MASTER_PLAN_ROADMAP-QAZ_CHARTER` copies and three `QAZ_CHARTER_MASTER_ARCHIVE` copies
   sit here.
 
-Naming coverage: the PDF set is enumerated above by name, and the first 260 items of
-the modified-time ordering were named in the 2026-10-29 pass. The remaining names are
-reachable — the pages are walked, the count is final — but they are not transcribed in
-this file yet, and nothing here claims otherwise.
+Naming: `VERA_FILES_INDEX.md` lists **636 of the 638** children by name, with the
+class table. Two names are missing and the index says which and why; closing them is a
+re-read of one page and a diff, not another enumeration.
 
 ### 4.5 The other three, closed
 

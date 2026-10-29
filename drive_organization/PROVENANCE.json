@@ -1,9 +1,9 @@
 {
  "files": [
   {
-   "bytes": 18558,
+   "bytes": 18472,
    "path": "DRIVE_INVENTORY.md",
-   "sha256": "3344be92aec6850d0ce68d81697725d837c14405b01bed0cca1eba9bc69aea32"
+   "sha256": "b7c1254f26cc936adf5d8bf372f58240bf90e7cea658a15dfe6742cb95df5868"
   },
   {
    "bytes": 486,
@@ -34,9 +34,14 @@
    "bytes": 5815,
    "path": "REVIEW_QUEUE.md",
    "sha256": "08ad46aa5950578cf71995418fa3f4644634726fee469397eda60b135ac2465d"
+  },
+  {
+   "bytes": 27696,
+   "path": "VERA_FILES_INDEX.md",
+   "sha256": "b1c44401b8e2cfa85482a0d8a4692e4bb04831c92eb2dde5e3926e2a0506e7df"
   }
  ],
- "note": "The five drive-organization records promoted by V06.04 M-3 on 2026-10-29, plus the Vera-files enumeration resume token written by the same pass. MASTER_ROADMAP S46 names drive_organization/DRIVE_INVENTORY.md; that path resolves now.",
+ "note": "The five drive-organization records promoted by V06.04 M-3 on 2026-10-29, plus the Vera-files enumeration record and name index written by the same pass. MASTER_ROADMAP S46 names drive_organization/DRIVE_INVENTORY.md; that path resolves now.",
  "promoted": "2026-10-29",
  "refreshed": "2026-10-29",
  "source": "v5.2.0/drive_organization (3 of 5 files byte-identical to v0.4.0); DRIVE_INVENTORY.md and README.md refreshed 2026-10-29"
