@@ -36,9 +36,9 @@
    "sha256": "08ad46aa5950578cf71995418fa3f4644634726fee469397eda60b135ac2465d"
   },
   {
-   "bytes": 27696,
+   "bytes": 27987,
    "path": "VERA_FILES_INDEX.md",
-   "sha256": "b1c44401b8e2cfa85482a0d8a4692e4bb04831c92eb2dde5e3926e2a0506e7df"
+   "sha256": "98e2e4749517eccfcdf8fcfae994c7e65b241ad1a5449b2388eaa03153b11ceb"
   }
  ],
  "note": "The five drive-organization records promoted by V06.04 M-3 on 2026-10-29, plus the Vera-files enumeration record and name index written by the same pass. MASTER_ROADMAP S46 names drive_organization/DRIVE_INVENTORY.md; that path resolves now.",

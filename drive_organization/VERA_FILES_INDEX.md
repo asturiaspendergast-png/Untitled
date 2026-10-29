@@ -29,8 +29,13 @@ not alphabetical. Re-sorting would suggest a structure the folder does not have.
 **The gap is named, not papered over.** Two children of the 638 have no name recorded
 here. The walk was transcribed page by page, and one name
 (`CCCApplicationFinal-BerkeleyCityCollege.pdf`) was written down twice; after removing
-that, 636 distinct names remain against 638 counted children. Closing the last two
-means re-reading one page and diffing it against this list — not a new enumeration.
+that, 636 distinct names remain against 638 counted children.
+
+The arithmetic localises them. Page 3 was re-read on 2026-10-29 and matches this file
+exactly — 150 names, no discrepancy. That leaves page 2 transcribed at 149 of its 150,
+and one further page short by one. The page tokens from the walk have since expired, so
+closing the last two means a fresh pass of the same five pages diffed against this
+list — not another enumeration, and not a guess.
 
 ## What the names show
 
