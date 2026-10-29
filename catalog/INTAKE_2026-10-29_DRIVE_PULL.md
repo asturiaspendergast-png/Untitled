@@ -52,3 +52,22 @@ speaks to its contents.
 
 Nothing extracted has been read, judged or adopted. It sits in `intake/` with each source
 archive's md5 in `PROVENANCE.json`, so a later pass can tell what came from where.
+
+## Correction, same day — the selection rule was basename-only
+
+"Only names with no counterpart were extracted" is true, and it is also the defect:
+a counterpart meant a file with the same *basename* anywhere in the tree. So
+`android-library/README.md` was dropped because 42 other `README.md` files exist,
+`android-library/storage/src/main/AndroidManifest.xml` because
+`android_host/android/AndroidManifest.xml` exists, and
+`integrations/vera_legacy_v4_7/source/core/brain.py` because
+`drive_dl/restored_core/brain.py` exists.
+
+The first two are named by the QAZ package's own SHA-256 manifest, which therefore
+cannot verify them. The third makes `test_vera_cli` fail with
+`ModuleNotFoundError: No module named 'core.brain'`.
+
+**231 is a lower bound, not a count of what is absent here.** For VeraBridge, 245 of
+the 336 entries in its manifest were treated as already present on the strength of a
+shared basename alone. `catalog/INTAKE_2026-10-29_TRIAGE.md` records what was run and
+what has to be re-pulled; the re-extraction has to match relative paths, not basenames.
