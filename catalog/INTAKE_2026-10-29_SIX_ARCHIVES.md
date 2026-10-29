@@ -43,7 +43,8 @@ Two clean splits fall out of the table:
   a reviewed bundle of that extract, not of `vera_bishop/`.
 - **All 82 intake matches belong to the two QAZ archives** (48 + 33, plus one
   QAZ file inside `vera_remaining_66_files`). QAZ v2.1 and the v2.3 CI02 lesson
-  pack exist only as raw intake.
+  pack exist only as raw intake. The CI02 pack has its own triage:
+[INTAKE_2026-10-29_CI02_TRIAGE.md](INTAKE_2026-10-29_CI02_TRIAGE.md).
 
 ## What a byte match does and does not prove
 
