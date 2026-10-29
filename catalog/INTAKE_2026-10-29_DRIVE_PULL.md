@@ -81,3 +81,16 @@ and 117 were genuinely absent. Both packages' own manifests now verify completel
 76/76 and 336/336, exit 0 — and both suites pass: 235 tests for QAZ, 11 for
 VeraBridge. The three files named above are among the restored. `intake/` is
 gitignored, so the files stay on disk and this note is the tracked record.
+
+## The six, audited by content
+
+The other six archives were checked entry by entry against the tree and against
+`intake/`, by digest rather than by name: **842 entries, 223 packaging artifacts,
+537 matched in the tree, 82 already under `intake/`, 0 absent.** Nothing needed
+restoring, so "already here" holds for all six.
+
+[catalog/INTAKE_2026-10-29_SIX_ARCHIVES.md](INTAKE_2026-10-29_SIX_ARCHIVES.md)
+holds the per-archive table, the pinned archive digests, and one correction: all
+537 tree matches live under `v5.2.0/`, and `vera_remaining_66_files` is
+duplicates of that extract rather than the "scored variant pack" described
+above.

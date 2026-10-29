@@ -29,6 +29,10 @@ genuinely absent**. Both dropped QAZ files differ from their same-named
 counterparts. The rule was right 128 times and wrong 119 — a 48% error rate on the
 largest archive, which is what a basename rule buys. See §4.
 
+The other six archives were then checked the same way, by digest rather than by
+name: 842 entries, 0 absent, 223 packaging artifacts. Their "already here" verdict
+survives, with one correction — `catalog/INTAKE_2026-10-29_SIX_ARCHIVES.md`.
+
 ## 2. QAZ v1.7 — the package runs
 
 `qaz_v1_7_package` is a Python reference implementation of QAZ's storage,

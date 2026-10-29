@@ -103,7 +103,13 @@ repository zipped, and `VERA_FULL_REVIEWED_SCRIPT_BUNDLE` is 212 `.pyc` beside s
 here. The genuinely new material sits in the `QAZ_v1_7` key-recovery package (75 of 77 files
 absent), the CI02 v2.3 lesson pack (30 of 33), VeraBridge `0_6_1` (93 of 338, including four
 ADRs and 18 Kotlin files) and the variant pack in `vera_remaining_66_files` (33 of 67) —
-231 files in total, extracted to `intake/drive_pull_2026-10-29/` and not yet reviewed.
+231 files in total, extracted to `intake/drive_pull_2026-10-29/`.
+
+The six were afterwards audited by digest rather than by name
+(`catalog/INTAKE_2026-10-29_SIX_ARCHIVES.md`): **0 absent across 842 entries**, so
+nothing on this list is missing from the tree. One correction — the variant pack in
+`vera_remaining_66_files` is not new material: all 66 of its entries duplicate bytes
+already under `v5.2.0/`.
 
 ### `Vera stuff.zip` — identity pinned, contents still sealed
 
