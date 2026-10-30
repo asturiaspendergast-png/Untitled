@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "MATH-L1-01-03",
+  "title": "Percent Change",
+  "track": "mathematics",
+  "level": "L1",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L1-01-03.md",
+  "opening": "Percent change compares the change to the original amount, not the new amount. A price rising from $40 to $50 is a 25% increase, not 20%. Before we start: which number belongs in the denominator, and why?",
+  "worked": [
+    {
+      "prompt": "A price rises from $40 to $50. Find the percent increase.",
+      "steps": [
+        "Find the change: 50 - 40 = 10.",
+        "Divide the change by the original amount, not the new one: 10 / 40 = 0.25.",
+        "Multiply by 100: 0.25 x 100 = 25%.",
+        "Check with the growth factor: 40 x 1.25 = 50."
+      ],
+      "answer": "25%"
+    },
+    {
+      "prompt": "A value falls from 80 to 60. Find the percent change.",
+      "steps": [
+        "Find the change: 60 - 80 = -20.",
+        "Divide by the original amount: -20 / 80 = -0.25.",
+        "Multiply by 100: -25%, which is a 25% decrease.",
+        "Check with the factor: 80 x 0.75 = 60."
+      ],
+      "answer": "25% decrease"
+    },
+    {
+      "prompt": "A quantity increases by 20%, then decreases by 20%. Is it back where it started?",
+      "steps": [
+        "Start from 100 and apply the first factor: 100 x 1.2 = 120.",
+        "Apply the second factor to the new base: 120 x 0.8 = 96.",
+        "Compare with the start: the fall is 4, so the net change is -4%.",
+        "Check by multiplying the factors: 1.2 x 0.8 = 0.96, the same 4% decrease."
+      ],
+      "answer": "No; it ends at 96, a 4% net decrease"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A $25 shirt is reduced to $20. What is the percent decrease?",
+      "answers": ["20%", "20% decrease", "20"],
+      "hint": "The change is 5. Divide it by the original price, $25."
+    },
+    {
+      "prompt": "A population grows from 500 to 560. What is the percent increase?",
+      "answers": ["12%", "12"],
+      "hint": "The change is 60. Divide by the original population, 500."
+    },
+    {
+      "prompt": "A price increases by 10%, then by 10% again. What is the total percent increase?",
+      "answers": ["21%", "21"],
+      "hint": "Multiply the growth factors: 1.1 x 1.1. Do not add the percentages."
+    }
+  ],
+  "check": {
+    "prompt": "After a 25% increase, a price is $75. What was the original price?",
+    "answers": ["$60", "60", "$60.00"],
+    "hint": "The new price is 125% of the original, so divide $75 by 1.25."
+  }
+}

@@ -1,5 +1,20 @@
 # QAZ Academy — version record
 
+## 5.4.6 — 2026-10-30 · proportional reasoning closes with percent change
+
+`MATH-L1-01-03` (Percent Change) now has an authored pack and a delivery script. The pack
+explains why the original amount is the base, works an increase, a decrease, two successive
+changes that do not cancel, and a reverse change, and defines percent change, base amount,
+percent increase, percent decrease and growth factor.
+
+- `data/teaching/MATH-L1-01-03.json` — opening question, three worked examples, three practice
+  items with hints, and a mastery check that recovers a `$60` original price from `$75` after a
+  25% increase.
+- The proportional reasoning module now has all three lessons authored; the persona integration
+  test walks six real scripts to completion.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons.
+
 ## 5.4.5 — 2026-10-30 · proportions are taught as scaling
 
 `MATH-L1-01-02` (Proportions and Scaling) now has an authored pack and a delivery script. The

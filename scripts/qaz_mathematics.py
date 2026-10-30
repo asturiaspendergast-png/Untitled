@@ -435,6 +435,43 @@ def build() -> dict[str, Any]:
                    "Percent change compares the change to the original amount, not the new amount.",
                    "Calculate the percent increase and decrease for four scenarios, including one with a negative result.",
                    "A percent-change table and a note on the base amount.",
+                   why=(
+                       "Percent change compares the change to the original amount, not the new "
+                       "amount. If a $40 item rises to $50, the change is $10 and the percent "
+                       "increase is 10/40 = 25%, not 10/50 = 20%. The original amount is the base. "
+                       "The same formula handles a fall: (new - old) / old x 100 is negative when "
+                       "the value decreases, and the sign carries the direction. Successive changes "
+                       "do not add, because each percentage uses the result of the previous one as "
+                       "its base. A 20% rise followed by a 20% fall ends at 0.96 of the start, a 4% "
+                       "net decrease, not a return. Percentages are ratios with denominator 100, so "
+                       "they compose by multiplying growth factors. Identify the base before "
+                       "computing, and reverse a change by dividing by its factor."
+                   ),
+                   example=(
+                       "**Example 1 — percent increase.** A price rises from $40 to $50. The change "
+                       "is 50 - 40 = 10, and 10 / 40 = 0.25, so the increase is 25%. Check: "
+                       "40 x 1.25 = 50.\n\n"
+                       "**Example 2 — percent decrease.** A value falls from 80 to 60. The change is "
+                       "60 - 80 = -20, and -20 / 80 = -0.25, so the change is a 25% decrease. Check: "
+                       "80 x 0.75 = 60.\n\n"
+                       "**Example 3 — successive changes multiply.** Start at 100. A 20% rise gives "
+                       "120; a 20% fall from 120 removes 24 and leaves 96. The factors multiply: "
+                       "1.2 x 0.8 = 0.96, a 4% net decrease. Check: 96 / 100 = 0.96.\n\n"
+                       "**Example 4 — reverse a change.** After a 25% increase a price is $75. The "
+                       "new price is 125% of the original, so the original is 75 / 1.25 = $60. Check: "
+                       "60 x 1.25 = 75.\n\n"
+                       "**The rule.** Percent change = (new - old) / old x 100, with old not zero. "
+                       "An increase of r uses the factor 1 + r; a decrease uses 1 - r. To undo a "
+                       "change, divide by its factor. State the base every time, because the same "
+                       "difference is a different percentage on a different base."
+                   ),
+                   terms=[
+                       ("percent change", "the change divided by the original amount, expressed as a percentage of that base"),
+                       ("base amount", "the original or reference quantity against which a change is measured"),
+                       ("percent increase", "a positive percent change, computed as (new - old) / old x 100"),
+                       ("percent decrease", "a negative percent change, whose magnitude is the fall relative to the original amount"),
+                       ("growth factor", "the multiplier 1 + r for an increase or 1 - r for a decrease; successive changes multiply their factors"),
+                   ],
                    minutes=45, tags=["percent", "engine:a4_percentwhat"]),
         ],
     ))
