@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "MATH-L1-01-02",
+  "title": "Proportions and Scaling",
+  "track": "mathematics",
+  "level": "L1",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L1-01-02.md",
+  "opening": "A proportion says two ratios describe the same relationship: 3/4 = x/12. The move is scaling, not guessing. Before we start: if the denominator is multiplied by 3, what must happen to the numerator, and why?",
+  "worked": [
+    {
+      "prompt": "Solve the proportion 3/4 = x/12.",
+      "steps": [
+        "Compare the denominators: 4 x 3 = 12, so the scaling factor is 3.",
+        "Apply the same factor to the numerator: 3 x 3 = 9.",
+        "So x = 9.",
+        "Check by cross-multiplication: 3 x 12 = 36 and 4 x 9 = 36. Equal, so the proportion holds."
+      ],
+      "answer": "x = 9"
+    },
+    {
+      "prompt": "A recipe uses 2 cups of flour to 3 cups of milk for 12 muffins. How much of each is needed for 30 muffins?",
+      "steps": [
+        "Find the scaling factor from the servings: 30 / 12 = 2.5.",
+        "Multiply both ingredients by the same factor: flour 2 x 2.5 = 5 cups; milk 3 x 2.5 = 7.5 cups.",
+        "Write the new ratio: 5:7.5.",
+        "Check that it is equivalent to 2:3: 5 x 3 = 15 and 7.5 x 2 = 15, so the ratios are equal."
+      ],
+      "answer": "5 cups flour and 7.5 cups milk"
+    },
+    {
+      "prompt": "A map uses 1 cm to represent 5 km. What distance does 7.5 cm represent?",
+      "steps": [
+        "Write the scale as a ratio: 1 cm : 5 km.",
+        "Multiply both parts by 7.5: 7.5 cm : 37.5 km.",
+        "So 7.5 cm represents 37.5 km.",
+        "Check by dividing back: 37.5 / 5 = 7.5, so the scale factor is unchanged."
+      ],
+      "answer": "37.5 km"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Solve 5/8 = x/24.",
+      "answers": ["15", "x = 15"],
+      "hint": "8 x 3 = 24, so multiply 5 by the same factor."
+    },
+    {
+      "prompt": "A 2 m post casts a 4 m shadow. At the same time, a tree casts a 10 m shadow. How tall is the tree?",
+      "answers": ["5 m", "5", "5 meters", "5 metres"],
+      "hint": "Scale the shadow from 4 m to 10 m, then apply the same factor to the post's height."
+    },
+    {
+      "prompt": "A scale drawing uses 2 cm to represent 7 m. What length represents 28 m?",
+      "answers": ["8 cm", "8"],
+      "hint": "28 / 7 = 4, so multiply the drawing length by 4."
+    }
+  ],
+  "check": {
+    "prompt": "A recipe for 8 servings uses 3 cups of rice. How many cups are needed for 20 servings?",
+    "answers": ["7.5", "7.5 cups", "7 1/2", "7 1/2 cups", "15/2"],
+    "hint": "The scaling factor is 20 / 8 = 2.5. Multiply 3 cups by it and keep the units."
+  }
+}

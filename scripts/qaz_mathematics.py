@@ -395,7 +395,42 @@ def build() -> dict[str, Any]:
                    "Scaling preserves a relationship only when every part is multiplied by the same factor.",
                    "Solve four proportions by scaling and check one with cross-multiplication.",
                    "Four worked proportions and a scaling diagram.",
-                   minutes=45, tags=["proportion", "scaling"]),
+                   minutes=45, tags=["proportion", "scaling"],
+                   why=(
+                       "A proportion asserts that two ratios describe the same relationship: "
+                       "3/4 = x/12. Scaling solves it. If 4 is multiplied by 3 to reach 12, the "
+                       "numerator must be multiplied by the same 3, so x = 9. The equation is "
+                       "equivalent fractions applied to an unknown, not a separate trick. "
+                       "Cross-multiplication is the compact check: a/b = c/d exactly when "
+                       "a x d = b x c, provided b and d are nonzero. The common error is adding the "
+                       "same amount to both parts instead of multiplying; 3 + 3 over 4 + 3 does not "
+                       "preserve 3/4. The scaling factor must touch every quantity, and the units on "
+                       "each side must match. A proportion is a claim about a relationship, so "
+                       "finish by substituting the answer back."
+                   ),
+                   example=(
+                       "**Example 1 — solve by scaling.** Solve 3/4 = x/12. Since 4 x 3 = 12, "
+                       "multiply the numerator by the same 3: x = 3 x 3 = 9. Check by "
+                       "cross-multiplication: 3 x 12 = 36 and 4 x 9 = 36.\n\n"
+                       "**Example 2 — scale a recipe.** A recipe uses 2 cups of flour to 3 cups of "
+                       "milk for 12 muffins. For 30 muffins the scaling factor is 30 / 12 = 2.5, so "
+                       "flour = 2 x 2.5 = 5 cups and milk = 3 x 2.5 = 7.5 cups. Check the ratio: "
+                       "5/7.5 = 2/3, the same relationship as 2/3.\n\n"
+                       "**Example 3 — scale a map.** A map uses 1 cm to represent 5 km. A measured "
+                       "7.5 cm represents 7.5 x 5 = 37.5 km. Check: 37.5 / 5 = 7.5, so the scale is "
+                       "unchanged.\n\n"
+                       "**The move.** Name the two ratios with units, find the factor that takes one "
+                       "known quantity to its partner, apply that same factor to the other quantity, "
+                       "and substitute back to check. Cross-multiplication is a check, not a "
+                       "substitute for understanding which quantity scales."
+                   ),
+                   terms=[
+                       ("proportion", "an equation stating that two ratios are equal"),
+                       ("scaling factor", "the number every quantity in a ratio is multiplied by to preserve the relationship"),
+                       ("equivalent ratios", "ratios that describe the same relationship, related by multiplying or dividing both parts by the same non-zero factor"),
+                       ("cross-multiplication", "checking a/b = c/d by testing a x d = b x c, with b and d nonzero"),
+                       ("scale drawing", "a drawing in which every length is multiplied by the same factor"),
+                   ]),
             lesson("MATH-L1-01", 3, "Percent Change",
                    "Percent change compares the change to the original amount, not the new amount.",
                    "Calculate the percent increase and decrease for four scenarios, including one with a negative result.",

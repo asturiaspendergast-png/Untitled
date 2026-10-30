@@ -1,5 +1,20 @@
 # QAZ Academy — version record
 
+## 5.4.5 — 2026-10-30 · proportions are taught as scaling
+
+`MATH-L1-01-02` (Proportions and Scaling) now has an authored pack and a delivery script. The
+pack explains why every quantity must be multiplied by the same factor, why adding the same
+amount breaks the relationship, and why cross-multiplication is a check rather than a separate
+method. It works an algebraic proportion, a recipe scaled from 12 to 30 muffins, and a map
+scale, and it defines proportion, scaling factor, equivalent ratios, cross-multiplication and
+scale drawing.
+
+- `data/teaching/MATH-L1-01-02.json` — opening question, three worked examples, three practice
+  items with hints, and a mastery check scaling a recipe to `7.5` cups.
+- The persona integration test now walks five real scripts to completion.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons.
+
 ## 5.4.4 — 2026-10-30 · proportional reasoning begins with ratios and unit rates
 
 `MATH-L1-01-01` (Ratios and Unit Rates) is the first authored lesson of the proportional
