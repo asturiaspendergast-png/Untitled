@@ -58,8 +58,8 @@ exercise, because they are a curriculum gap list rather than a mapping failure:
 
 Four of the eight already have a runnable lab in `qaz_academy/labs/`, which is a smaller
 gap than it looks: the behaviour exists, the lesson does not. What authoring them
-would cost — placements, ids, and the ten test assertions that pin 360 — is priced in
-[CI02_GAP_LESSONS.md](CI02_GAP_LESSONS.md).
+would cost — placements, ids, and the eleven test assertions that pin 360 — is priced
+in [CI02_GAP_LESSONS.md](CI02_GAP_LESSONS.md).
 
 ## What it unblocks, and what it does not
 
