@@ -1,5 +1,19 @@
 # QAZ Academy — version record
 
+## 5.4.3 — 2026-10-30 · the number module closes with decimals and percents
+
+`MATH-L0-04-03` (Decimals and Percents) now has an authored pack and a third delivery script.
+The pack explains the three notations for one value, why % means /100, and why converting moves
+the point two places. It works a fraction-to-percent conversion, a small percent that becomes
+0.006, and an ordering that would fail if the written numbers were compared directly, and it
+defines decimal, percent, place value, terminating decimal and repeating decimal.
+
+- `data/teaching/MATH-L0-04-03.json` — opening question, three worked examples, three practice
+  items with hints, and a mastery check converting `7/8` to `87.5%`.
+- The fractions-and-decimals module now has all three lessons authored and deliverable.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons.
+
 ## 5.4.2 — 2026-10-30 · unlike denominators are taught, not asserted
 
 `MATH-L0-04-02` (Add and Subtract Fractions) now carries an authored pack and a second

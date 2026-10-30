@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "MATH-L0-04-03",
+  "title": "Decimals and Percents",
+  "track": "mathematics",
+  "level": "L0",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L0-04-03.md",
+  "opening": "A fraction, a decimal and a percent can name the same quantity: 3/4, 0.75 and 75% are three spellings of one value. Before we start: what does the percent sign actually mean, and why does converting move the decimal point two places?",
+  "worked": [
+    {
+      "prompt": "Convert 3/8 to a decimal and a percent.",
+      "steps": [
+        "Divide the numerator by the denominator: 3 / 8 = 0.375.",
+        "The division reaches remainder zero, so 0.375 is a terminating decimal.",
+        "Multiply by 100 to reach percent: 0.375 x 100 = 37.5, so 3/8 = 37.5%.",
+        "Check: 37.5 / 100 = 0.375, and 8 x 0.375 = 3. The magnitude is plausible because 3/8 is a little less than one half."
+      ],
+      "answer": "0.375 = 37.5%"
+    },
+    {
+      "prompt": "Write 0.6% as a decimal and as a fraction in simplest form.",
+      "steps": [
+        "Percent means divide by 100: 0.6% = 0.6/100.",
+        "Dividing by 100 moves the decimal point two places left: 0.006.",
+        "Write the decimal as a fraction by place value: 0.006 = 6/1000.",
+        "Divide numerator and denominator by 2: 6/1000 = 3/500. Check: 3 / 500 = 0.006, which is a very small number, as 0.6% must be."
+      ],
+      "answer": "0.006 = 3/500"
+    },
+    {
+      "prompt": "Order 7%, 0.7 and 7/10 from least to greatest.",
+      "steps": [
+        "Convert every value to the same notation. Percent to decimal: 7% = 0.07.",
+        "The decimal 0.7 is already in decimal form.",
+        "Fraction to decimal: 7 / 10 = 0.7.",
+        "Compare the decimals: 0.07 < 0.7 = 0.7. Therefore 7% < 0.7 = 7/10."
+      ],
+      "answer": "7% < 0.7 = 7/10"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Write 5/8 as a decimal.",
+      "answers": ["0.625"],
+      "hint": "Divide 5 by 8; the division terminates."
+    },
+    {
+      "prompt": "Write 12.5% as a decimal.",
+      "answers": ["0.125"],
+      "hint": "Percent means divide by 100, so move the decimal point two places left."
+    },
+    {
+      "prompt": "Write 9/20 as a percent.",
+      "answers": ["45%", "45"],
+      "hint": "Divide 9 by 20 to get a decimal, then multiply by 100."
+    }
+  ],
+  "check": {
+    "prompt": "Write 7/8 as a percent.",
+    "answers": ["87.5%", "87.5"],
+    "hint": "Divide 7 by 8 to get 0.875, then multiply by 100 and keep the percent sign."
+  }
+}
