@@ -227,7 +227,35 @@ def build() -> dict[str, Any]:
                    "Multiplying numerator and denominator by the same non-zero number changes the form, not the value.",
                    "Build a fraction wall and find three equivalent fractions for 1/2 and 2/3.",
                    "The wall and a written equivalence argument.",
-                   minutes=40, tags=["fractions", "engine:a3_simplify"]),
+                   minutes=40, tags=["fractions", "engine:a3_simplify"],
+                   why=(
+                       "Two fractions that look different can name the same quantity. 1/2, 2/4 and 50/100 "
+                       "mark the same point on a number line. Multiplying numerator and denominator by the "
+                       "same non-zero number cuts every part into finer pieces without adding or removing "
+                       "any of them: the count goes up, the size of each piece goes down, and the total is "
+                       "unchanged. Dividing by a common factor is the same move backwards. This is why an "
+                       "answer can be simplified without changing it, and why unlike denominators can be "
+                       "made alike at all."
+                   ),
+                   example=(
+                       "**Example 1 — build an equivalent fraction.** Write 2/3 with denominator 12. "
+                       "Since 12 = 3 x 4, multiply numerator and denominator by 4: "
+                       "2/3 = (2 x 4)/(3 x 4) = 8/12. Check by cross-multiplication: 2 x 12 = 24 and "
+                       "3 x 8 = 24, so the two fractions are equal.\n\n"
+                       "**Example 2 — simplify.** Reduce 18/24. The greatest common divisor of 18 and 24 "
+                       "is 6, so divide both by 6: 18/24 = 3/4. Check: 18 x 4 = 72 and 24 x 3 = 72.\n\n"
+                       "**Example 3 — decide equivalence.** Are 4/6 and 6/9 the same value? Simplify both: "
+                       "4/6 = 2/3 and 6/9 = 2/3, so yes. Cross-check: 4 x 9 = 36 and 6 x 6 = 36.\n\n"
+                       "**The general test.** a/b = c/d exactly when a x d = b x c, provided b and d are "
+                       "not zero. Use the cross product to check, and the common factor to explain."
+                   ),
+                   terms=[
+                       ("equivalent fractions", "fractions that name the same value, related by multiplying or dividing numerator and denominator by the same non-zero number"),
+                       ("numerator", "the number above the line, counting how many equal parts are taken"),
+                       ("denominator", "the number below the line, naming how many equal parts the whole is divided into"),
+                       ("simplest form", "the equivalent fraction whose numerator and denominator share no common factor greater than 1"),
+                       ("cross-multiplication", "comparing a/b with c/d by checking a x d = b x c"),
+                   ]),
             lesson("MATH-L0-04", 2, "Add and Subtract Fractions",
                    "Unlike denominators require a common unit before the numerators can be combined.",
                    "Add three pairs with unlike denominators and simplify each result.",

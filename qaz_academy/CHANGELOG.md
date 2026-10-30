@@ -1,5 +1,20 @@
 # QAZ Academy — version record
 
+## 5.4.1 — 2026-10-30 · the first lesson is taught, not templated
+
+`MATH-L0-04-01` (Equivalent Fractions) is no longer a generic 13-part pack. It now carries
+a written rationale, three checked worked examples, a general cross-multiplication test and
+five defined terms, and it ships with the first structured teaching script:
+
+- `data/teaching/MATH-L0-04-01.json` — opening question, two worked examples, three practice
+  items with hints, and one mastery check that accepts any listed equivalent fraction.
+- `tests/test_teaching_scripts.py` — every script must name a real catalog lesson, match its
+  title and pack citation, and carry answers and hints; an orphaned script fails the suite.
+- The delivery engine is `qaz_persona.teaching` 0.3.0 in `split_repos/qaz-persona`. It reads
+  the script by path and never imports or merges this repository; the academy never imports it.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons.
+
 ## 5.4.0 — 2026-10-30 · the eight CI-02 gap lessons are taught
 
 The id map left eight CI-02 topics with no academy counterpart. All eight now have a

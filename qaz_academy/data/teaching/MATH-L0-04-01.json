@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "MATH-L0-04-01",
+  "title": "Equivalent Fractions",
+  "track": "mathematics",
+  "level": "L0",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L0-04-01.md",
+  "opening": "A fraction is a way of writing a division: 3/4 means three of four equal parts. Today we rename fractions without changing their value, and prove the renaming with a check. Before we start: what does the denominator tell you that the numerator does not?",
+  "worked": [
+    {
+      "prompt": "Write 2/3 as a fraction with denominator 12.",
+      "steps": [
+        "Ask what multiplies 3 to give 12: 3 x 4 = 12.",
+        "Multiply the numerator by the same 4: 2 x 4 = 8.",
+        "Write the result: 2/3 = 8/12.",
+        "Check with the cross product: 2 x 12 = 24 and 3 x 8 = 24. Equal, so the value did not change."
+      ],
+      "answer": "8/12"
+    },
+    {
+      "prompt": "Simplify 18/24 completely.",
+      "steps": [
+        "Find a common factor. Both are divisible by 6: 18 = 6 x 3 and 24 = 6 x 4.",
+        "Divide numerator and denominator by 6: 18/24 = 3/4.",
+        "Check that 3 and 4 share no factor greater than 1, so 3/4 is simplest form.",
+        "Verify: 18 x 4 = 72 and 24 x 3 = 72."
+      ],
+      "answer": "3/4"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Fill the missing numerator: 3/5 = ?/20",
+      "answers": ["12", "12/20"],
+      "hint": "5 x 4 = 20, so multiply the numerator by the same 4."
+    },
+    {
+      "prompt": "Simplify 15/25.",
+      "answers": ["3/5"],
+      "hint": "Both numbers divide by 5. What is left?"
+    },
+    {
+      "prompt": "Are 4/6 and 6/9 equivalent? Answer yes or no.",
+      "answers": ["yes", "yes they are", "they are equivalent"],
+      "hint": "Simplify both fractions first, then compare the simplified forms."
+    }
+  ],
+  "check": {
+    "prompt": "Write one fraction equivalent to 7/8 with a denominator larger than 8.",
+    "answers": ["14/16", "21/24", "28/32", "35/40", "70/80"],
+    "hint": "Multiply numerator and denominator by the same whole number greater than 1."
+  }
+}

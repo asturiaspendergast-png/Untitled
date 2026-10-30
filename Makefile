@@ -46,6 +46,7 @@ validate:
 
 probes:
 	$(PY) -m vera_bishop.tools.corpus --check
+	$(PY) -m vera_bishop.tools.corpus --retention
 	$(PY) -m vera_bishop.tools.mirror_check
 	$(PY) -m vera_bishop.tools.recovery_smoke --check
 
