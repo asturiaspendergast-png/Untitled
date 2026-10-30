@@ -260,7 +260,41 @@ def build() -> dict[str, Any]:
                    "Unlike denominators require a common unit before the numerators can be combined.",
                    "Add three pairs with unlike denominators and simplify each result.",
                    "Three worked sums with the common-denominator step visible.",
-                   minutes=45, tags=["fractions", "engine:a3_addlike", "engine:a3_addunlike"]),
+                   minutes=45, tags=["fractions", "engine:a3_addlike", "engine:a3_addunlike"],
+                   why=(
+                       "Adding fractions means adding counts of equal-sized parts. 2/3 and 1/4 are "
+                       "counts of different units, so their numerators cannot be combined yet: the "
+                       "answer is not 3/7, for the same reason 2 metres plus 1 foot is not 3 of "
+                       "anything. A common denominator renames both fractions in the same unit. The "
+                       "numerators then count that unit, and only then may they be added or "
+                       "subtracted. The least common denominator is the least common multiple of the "
+                       "denominators; it keeps the numbers small, but any common denominator gives "
+                       "the same value. After combining, simplify and check the result by estimation."
+                   ),
+                   example=(
+                       "**Example 1 — unlike denominators.** Add 2/3 + 1/4. The least common multiple "
+                       "of 3 and 4 is 12, so 2/3 = 8/12 and 1/4 = 3/12. Then 8/12 + 3/12 = 11/12. "
+                       "Check: 2/3 + 1/4 is about 0.667 + 0.250 = 0.917, and 11/12 is about 0.917. "
+                       "Because 11 is prime and does not divide 12, 11/12 is already simplest.\n\n"
+                       "**Example 2 — mixed numbers.** Add 1 1/2 + 2 2/3. The denominators 2 and 3 "
+                       "meet at 6, so 1/2 = 3/6 and 2/3 = 4/6. Add the whole parts (1 + 2 = 3) and the "
+                       "fractions (3/6 + 4/6 = 7/6 = 1 1/6) to get 4 1/6. Check by estimation: "
+                       "1.5 + 2.667 = 4.167, and 4 1/6 is about 4.167.\n\n"
+                       "**Example 3 — subtraction can go below zero.** Subtract 3/4 - 5/6. The least "
+                       "common multiple of 4 and 6 is 12, so 3/4 = 9/12 and 5/6 = 10/12. Then "
+                       "9/12 - 10/12 = -1/12. The negative sign is meaningful: the result is below "
+                       "zero, not an error. Check: 0.75 - 0.833 = -0.083, and -1/12 is about -0.083.\n\n"
+                       "**The general rule.** For b and d nonzero, a/b + c/d = (a x d + c x b)/(b x d). "
+                       "Using the least common denominator is the same rule with smaller numbers. "
+                       "Always simplify, and always check the magnitude by estimation."
+                   ),
+                   terms=[
+                       ("common denominator", "a shared denominator that rewrites fractions as counts of the same unit"),
+                       ("least common denominator", "the least common multiple of the denominators, which keeps the renamed numerators small"),
+                       ("least common multiple", "the smallest positive number that is a multiple of each of the given numbers"),
+                       ("mixed number", "a whole number and a proper fraction written together, such as 1 4/15"),
+                       ("simplest form", "the equivalent fraction whose numerator and denominator share no common factor greater than 1"),
+                   ]),
             lesson("MATH-L0-04", 3, "Decimals and Percents",
                    "A percent is a fraction with denominator 100; a decimal is a base-10 representation of the same value.",
                    "Convert eight values across fraction, decimal and percent forms and order them.",

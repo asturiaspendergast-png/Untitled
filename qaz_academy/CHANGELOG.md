@@ -1,5 +1,19 @@
 # QAZ Academy — version record
 
+## 5.4.2 — 2026-10-30 · unlike denominators are taught, not asserted
+
+`MATH-L0-04-02` (Add and Subtract Fractions) now carries an authored pack and a second
+delivery script. The pack explains why 2/3 + 1/4 is not 3/7, works through an addition, a
+mixed-number sum and a subtraction that crosses zero, and defines common denominator, least
+common denominator, least common multiple, mixed number and simplest form.
+
+- `data/teaching/MATH-L0-04-02.json` — opening question, two worked examples, three practice
+  items with hints, and a mastery check accepting `19/15` or `1 4/15`.
+- The persona test suite now walks every real script in this checkout through
+  `TeachingSession` to completion, using each item's own accepted answers.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons.
+
 ## 5.4.1 — 2026-10-30 · the first lesson is taught, not templated
 
 `MATH-L0-04-01` (Equivalent Fractions) is no longer a generic 13-part pack. It now carries
