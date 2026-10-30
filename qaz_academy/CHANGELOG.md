@@ -1,5 +1,20 @@
 # QAZ Academy — version record
 
+## 5.4.4 — 2026-10-30 · proportional reasoning begins with ratios and unit rates
+
+`MATH-L1-01-01` (Ratios and Unit Rates) is the first authored lesson of the proportional
+reasoning module. The pack explains why ratio order matters, why totals cannot rank unlike
+offers, and why a unit rate can. It works a ratio simplification, a price-per-kilogram
+comparison where the larger bag wins despite costing more, and a speed-and-distance problem,
+and it defines ratio, rate, unit rate, unit price and simplest form.
+
+- `data/teaching/MATH-L1-01-01.json` — opening question, three worked examples, three practice
+  items with hints, and a mastery check that computes both unit prices and selects the cheaper
+  bag at `$2.50/kg`.
+- The persona integration test now walks four real scripts to completion.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons.
+
 ## 5.4.3 — 2026-10-30 · the number module closes with decimals and percents
 
 `MATH-L0-04-03` (Decimals and Percents) now has an authored pack and a third delivery script.

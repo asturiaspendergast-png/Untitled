@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "MATH-L1-01-01",
+  "title": "Ratios and Unit Rates",
+  "track": "mathematics",
+  "level": "L1",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L1-01-01.md",
+  "opening": "A ratio compares two quantities by division, and the order matters: 3:2 is not 2:3. A rate is a ratio with different units, and a unit rate rewrites it per one unit so unlike offers can be compared. Before we start: why does the price per kilogram rank two bags that the total price cannot?",
+  "worked": [
+    {
+      "prompt": "Simplify the ratio 18:24.",
+      "steps": [
+        "Find the greatest common divisor of 18 and 24: it is 6.",
+        "Divide both parts by 6: 18 / 6 = 3 and 24 / 6 = 4.",
+        "Write the simplified ratio: 3:4.",
+        "Check with the equivalent fraction: 18/24 = 3/4, and 18 x 4 = 24 x 3 = 72."
+      ],
+      "answer": "3:4"
+    },
+    {
+      "prompt": "A 3 kg bag costs $7.50. Find its unit price, then compare it with a 5 kg bag at $11.00.",
+      "steps": [
+        "Divide cost by quantity for the first bag: 7.50 / 3 = 2.50 dollars per kilogram.",
+        "Do the same for the second bag: 11.00 / 5 = 2.20 dollars per kilogram.",
+        "Compare the unit prices: 2.20 < 2.50, so the 5 kg bag is cheaper per kilogram.",
+        "Check: 3 x 2.50 = 7.50 and 5 x 2.20 = 11.00. Both total prices are recovered."
+      ],
+      "answer": "$2.50/kg vs $2.20/kg; the 5 kg bag is cheaper per kg"
+    },
+    {
+      "prompt": "A train covers 240 km in 3 hours. Find its unit rate and the distance it covers in 4.5 hours.",
+      "steps": [
+        "Divide distance by time: 240 / 3 = 80 kilometres per hour.",
+        "Multiply the unit rate by the new time: 80 x 4.5 = 360 km.",
+        "Check by dividing back: 360 / 4.5 = 80, so the rate is unchanged.",
+        "Keep the units: the answer is 80 km/h and 360 km, not bare numbers."
+      ],
+      "answer": "80 km/h; 360 km"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Simplify the ratio 15:25.",
+      "answers": ["3:5"],
+      "hint": "Both parts divide by 5."
+    },
+    {
+      "prompt": "A 4 kg bag costs $10.00. What is its unit price?",
+      "answers": ["$2.50/kg", "2.50", "$2.50", "2.50/kg"],
+      "hint": "Divide the total cost by the number of kilograms."
+    },
+    {
+      "prompt": "A cyclist rides 36 km in 3 hours. What is the unit rate in km/h?",
+      "answers": ["12 km/h", "12"],
+      "hint": "Divide distance by time, then keep the units."
+    }
+  ],
+  "check": {
+    "prompt": "A 6 kg bag costs $15.00 and a 4 kg bag costs $10.40. What is the unit price of the cheaper bag, in dollars per kilogram?",
+    "answers": ["$2.50/kg", "2.50", "$2.50", "2.50/kg"],
+    "hint": "Compute both unit prices first: 15.00 / 6 and 10.40 / 4, then choose the smaller."
+  }
+}
