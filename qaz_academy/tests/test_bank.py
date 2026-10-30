@@ -25,12 +25,12 @@ class BankTest(unittest.TestCase):
             self.bank.summary(),
             {
                 "items": 67,
-                "mapped": 59,
-                "unmapped": 8,
-                "lessons": 39,
-                "direct": 32,
+                "mapped": 67,
+                "unmapped": 0,
+                "lessons": 47,
+                "direct": 40,
                 "related": 27,
-                "none": 8,
+                "none": 0,
             },
         )
 

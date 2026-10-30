@@ -7,8 +7,8 @@ something a learner must reconstruct, practise, verify and archive — not a lis
 finish. v5 turns the scattered QAZ records into a single, testable catalog.
 
 ```text
-4 tracks      120 modules      360 lessons      357.8 learner hours
-360 full QAZ-standard lesson packs
+4 tracks      120 modules      368 lessons      365.8 learner hours
+368 full QAZ-standard lesson packs
 47 source records
 36 editable language-art cards
 0 external web dependencies in the explorer
@@ -62,8 +62,8 @@ python -m unittest qaz_academy.tests.test_labs  # or: make test-qaz
 
 67 assessment candidates from the same superseded pack, carried as drafts in
 [`data/ci02_bank.json`](data/ci02_bank.json) and attached to lessons by
-[`catalog/CI02_ID_MAP.csv`](../catalog/CI02_ID_MAP.csv): 59 map to a lesson, 8 have no
-counterpart. The loader refuses any item that does not say `draft_item_needs_review`,
+[`catalog/CI02_ID_MAP.csv`](../catalog/CI02_ID_MAP.csv): all 67 map to a lesson, and the
+eight topics that had no counterpart were authored as lessons on 2026-10-30. The loader refuses any item that does not say `draft_item_needs_review`,
 so nothing here reads as reviewed material.
 
 ```bash
@@ -73,11 +73,11 @@ python -c "from qaz_academy.bank import load_bank; print(load_bank().summary())"
 ## Syllabus
 
 The syllabus is the teaching layer over the catalog: `data/syllabus.json` gives
-every one of the 360 lessons an objective, a package surface it exercises, and a
+every one of the 368 lessons an objective, a package surface it exercises, and a
 citation of the lesson pack.
 
 ```bash
-python -m qaz_academy syllabus            # 4 tracks, 120 units, 360 lessons
+python -m qaz_academy syllabus            # 4 tracks, 120 units, 368 lessons
 python -m qaz_academy syllabus --unit PROG-L0-01
 python -m qaz_academy syllabus --json     # the whole thing, as data
 ```
@@ -88,8 +88,8 @@ not point at a real pack, or a prerequisite placed after its dependent lesson is
 refused by `tests/test_syllabus.py` and by the loader. The pack citation is
 `file:qaz_academy/lessons/<track>/<id>.md` — the same string the Codex stores as
 a record source, so it resolves by lookup. What a lesson *emits* is the recovered
-record that holds its subject: `data/lesson_resources.json` maps all 360 lessons
-into the ingested `qaz-academy` corpus (66 by section heading, 294 by the corpus's
+record that holds its subject: `data/lesson_resources.json` maps all 368 lessons
+into the ingested `qaz-academy` corpus (67 by section heading, 301 by the corpus's
 own subject domain, 0 unmapped, 16 documents). `python -m qaz_academy syllabus
 --unit PROG-L0-01` prints the recovered record on the `citation` line and the pack
 on the `pack` line; a lesson without a map row keeps its pack citation. Regenerate
@@ -181,7 +181,7 @@ See [`docs/MIGRATION_V5.md`](docs/MIGRATION_V5.md) for the full mapping.
 ```text
 qaz_academy/
 ├── data/academy.json          # the catalog (generated, tracked, validated)
-├── lessons/                   # 360 full QAZ-standard lesson packs (31 hand-authored)
+├── lessons/                   # 368 full QAZ-standard lesson packs (31 hand-authored)
 ├── docs/                      # charter, assessment, governance, migration, catalog
 ├── site/index.html            # offline explorer and language-art studio
 ├── model.py                   # dataclasses and validator

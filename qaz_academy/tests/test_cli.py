@@ -22,7 +22,7 @@ class TestCLI(unittest.TestCase):
     def test_stats(self):
         result = run("stats")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("360 lessons", result.stdout)
+        self.assertIn("368 lessons", result.stdout)
         self.assertIn("Languages", result.stdout)
         self.assertIn("Science", result.stdout)
 

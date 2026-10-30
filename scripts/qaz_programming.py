@@ -294,6 +294,15 @@ def build() -> dict[str, Any]:
                    "Write a loop that sums even numbers to 100 and state its invariant.",
                    "The program, the invariant and a trace of the first three iterations.",
                    minutes=50, tags=["python", "loops"]),
+            lesson("PROG-L1-01", 4, "Numeric Precision",
+                   "Binary floating point cannot represent every decimal fraction exactly; comparing and accumulating money-like values needs a deliberate numeric type.",
+                   "Show that 0.1 + 0.2 is not 0.3, then recompute a five-item total with Decimal at two places and a tolerance-based comparison.",
+                   "A float-versus-Decimal transcript, a table of the absolute error at each step and a written rule for when each type is acceptable.",
+                   minutes=60, tags=["python", "numbers", "precision"],
+                   why="A total that is wrong in the last cent is a bug even when every line looks correct; the error comes from the representation, not from the arithmetic.",
+                   example="0.1 + 0.2 prints 0.30000000000000004 because each literal is stored as the nearest binary fraction. Decimal('0.1') + Decimal('0.2') is exactly Decimal('0.3'), while round(2.675, 2) gives 2.67 because 2.675 is stored just below the midpoint.",
+                   terms=[("binary floating point", "a base-2 representation with a fixed number of significant bits, so most decimal fractions are approximate"), ("rounding mode", "the rule that decides which representable value an inexact result becomes"), ("tolerance", "the largest difference between two values that a comparison will still accept")],
+                   code="""from decimal import Decimal\nimport math\n\nprint(0.1 + 0.2 == 0.3)                 # False\nprint(Decimal('0.1') + Decimal('0.2'))  # 0.3\nprint(math.isclose(0.1 + 0.2, 0.3))     # True, within tolerance\n\nunit = Decimal('0.10')\ntotal = sum((unit for _ in range(3)), Decimal('0'))\nprint(total == Decimal('0.30'))         # exact, unlike float\n"""),
         ],
     ))
 
@@ -325,6 +334,24 @@ def build() -> dict[str, Any]:
                    "Use pathlib, random and statistics in one script and list what each dependency provides.",
                    "A script and a dependency table with one standard-library alternative considered.",
                    minutes=45, tags=["python", "modules"]),
+            lesson("PROG-L1-02", 4, "Recursion and Base Cases",
+                   "A recursive function solves a problem by calling itself on a smaller input; it is correct only when a base case is reached and every call makes measurable progress.",
+                   "Write recursive and iterative versions of a countdown and a tree-depth function, then remove the base case deliberately and explain the failure.",
+                   "Both implementations, a call trace three levels deep and the traceback from the version with no base case.",
+                   minutes=60, tags=["python", "recursion", "control-flow"],
+                   why="Recursion is the natural shape for trees, grammars and divide-and-conquer; without a base case and a shrinking argument it is an infinite loop with a friendlier name.",
+                   example="depth(node) calls depth on each child and returns 1 plus the largest child depth, with 0 for a leaf. Delete the leaf case and Python raises RecursionError after about a thousand frames; the default limit is a safety net, not a design budget.",
+                   terms=[("base case", "the input for which the function returns without calling itself"), ("recursive case", "the branch that calls the function on a strictly smaller input"), ("call stack", "the record of active calls and their local state"), ("recursion limit", "the interpreter's cap on nested frames, which turns runaway recursion into an error")],
+                   code="""def depth(node):\n    if not node.children:          # base case\n        return 0\n    return 1 + max(depth(child) for child in node.children)\n\ndef countdown(n):\n    if n <= 0:\n        return []\n    return [n] + countdown(n - 1)\n\nprint(countdown(3))  # [3, 2, 1]\n"""),
+            lesson("PROG-L1-02", 5, "Pure and Impure Functions",
+                   "A pure function's output depends only on its arguments and it changes nothing outside itself; naming the impurity is what makes caching, testing and concurrency tractable.",
+                   "Classify ten functions as pure, read-only impure or mutating, then rewrite one mutating function as a pure core with a thin shell around it.",
+                   "The classification table, both versions of the rewritten function and tests showing the pure core never touches shared state.",
+                   minutes=60, tags=["python", "functions", "design"],
+                   why="A pure function can be tested from its arguments alone and reused without hidden coupling; an impure one can only be tested against the world it reaches into.",
+                   example="sorted(items) returns a new list and is pure; items.sort() mutates and returns None. A function that reads the clock is impure even when it takes no arguments, because the same call can return a different value.",
+                   terms=[("pure function", "a function whose result depends only on its arguments and which has no observable side effects"), ("side effect", "a change outside the function's return value, such as mutation, I/O or a clock read"), ("referential transparency", "the property that an expression can be replaced by its value without changing the program")],
+                   code="""def add_item_pure(items, item):\n    return items + [item]          # new list, input untouched\n\ndef add_item_impure(items, item):\n    items.append(item)             # caller's list changes\n    return None\n\noriginal = [1, 2]\nprint(add_item_pure(original, 3), original)  # [1, 2, 3] [1, 2]\n"""),
         ],
     ))
 
@@ -388,6 +415,15 @@ def build() -> dict[str, Any]:
                    "The package, a command transcript and an exit-status test.",
                    minutes=60, tags=["project", "cli"],
                    deep="qaz_academy/lessons/programming/PROG-L1-04-03.md"),
+            lesson("PROG-L1-04", 4, "Test Doubles and Fixtures",
+                   "A test double stands in for a dependency so a test can control time, failure and cost; a fixture builds the state a test needs and tears it down.",
+                   "Test a function that charges a payment gateway without touching the network, using one stub for success, one stub for timeout and a spy that records its calls.",
+                   "The test file, the double definitions, a passing run and one assertion that would fail if the double were removed.",
+                   minutes=60, tags=["testing", "doubles", "fixtures"],
+                   why="A test that needs the network is slow, flaky and sometimes unsafe; a double makes a failure mode reachable that production rarely produces on demand.",
+                   example="A Clock protocol with now(). The real implementation returns time.time(); the fake returns a fixed instant, so an expiry test is deterministic instead of waiting an hour or sleeping.",
+                   terms=[("test double", "a stand-in object that replaces a real dependency inside a test"), ("stub", "a double that returns prepared answers without recording how it was used"), ("spy", "a double that records calls so the test can assert on them"), ("fixture", "setup and teardown code that puts the system into a known state for a test")],
+                   code="""class FakeGateway:\n    def __init__(self, fail=False):\n        self.fail = fail\n        self.calls = []\n\n    def charge(self, cents):\n        self.calls.append(cents)\n        if self.fail:\n            raise TimeoutError(\"gateway timed out\")\n        return \"ok\"\n\ndef take_payment(gateway, cents):\n    return gateway.charge(cents)\n\nspy = FakeGateway()\nassert take_payment(spy, 500) == \"ok\"\nassert spy.calls == [500]\n"""),
         ],
     ))
 
@@ -451,6 +487,15 @@ def build() -> dict[str, Any]:
                    "Replace a hand-written record class with a dataclass and define a protocol for its storage backend.",
                    "The refactor and a test using two different protocol implementations.",
                    minutes=55, tags=["python", "typing"]),
+            lesson("PROG-L2-02", 4, "State Machines and Transitions",
+                   "A state machine names a finite set of states and the legal transitions between them; anything absent from the table is refused rather than silently allowed.",
+                   "Model an order as draft, submitted, paid, shipped and delivered with one cancellation path, implement the transition table and refuse an illegal jump with a raised error.",
+                   "The state diagram, the transition table, the implementation and tests for one legal and one illegal transition out of every state.",
+                   minutes=60, tags=["design", "state-machine", "invariants"],
+                   why="Boolean flags multiply into impossible combinations; an explicit table makes those states unrepresentable and the refusals testable.",
+                   example="With is_paid and is_shipped, the pair is_shipped=True, is_paid=False is a representable lie. In a transition table, shipped can only be entered from paid, so the bad pair cannot be constructed.",
+                   terms=[("state", "one of a finite set of conditions the object can be in"), ("transition", "a permitted move from one state to another, optionally with a guard"), ("guard", "a condition that must hold for a transition to fire"), ("terminal state", "a state with no outgoing transitions")],
+                   code="""TRANSITIONS = {\n    \"draft\": {\"submitted\", \"cancelled\"},\n    \"submitted\": {\"paid\", \"cancelled\"},\n    \"paid\": {\"shipped\", \"cancelled\"},\n    \"shipped\": {\"delivered\"},\n    \"delivered\": set(),\n    \"cancelled\": set(),\n}\n\ndef move(state, target):\n    if target not in TRANSITIONS[state]:\n        raise ValueError(f\"{state} cannot become {target}\")\n    return target\n\nprint(move(\"draft\", \"submitted\"))\n"""),
         ],
     ))
 
@@ -702,6 +747,15 @@ def build() -> dict[str, Any]:
                    "Scan a project for secrets and vulnerable dependencies, then write a remediation plan.",
                    "A scan report and a prioritized remediation table.",
                    minutes=65, tags=["security", "supply-chain"]),
+            lesson("PROG-L4-02", 4, "Fuzzing and Randomised Inputs",
+                   "A fuzzer generates inputs nobody thought to write, and treats a crash or an unhandled exception as a finding rather than noise.",
+                   "Fuzz a small parser with ten thousand seeded random byte strings, triage every failure into crash, refusal or accepted, and repair the one that escapes the contract.",
+                   "The harness with a fixed seed, a failure table by category, the repaired parser and a regression test built from the smallest failing input.",
+                   minutes=60, tags=["security", "testing", "fuzzing"],
+                   why="Hand-written tests sample what the author imagined; a fuzzer samples the space the contract actually allows, including the inputs that break its assumptions.",
+                   example="A CSV splitter accepts quotes until the input ends inside one. Random bytes find that in seconds; the repair returns a typed error and the minimised input becomes a permanent regression test.",
+                   terms=[("fuzzing", "supplying generated inputs to find crashes and contract violations"), ("seed", "the value that makes a pseudo-random sequence reproducible"), ("minimisation", "reducing a failing input to the smallest one that still fails"), ("oracle", "the rule that decides whether an observed result is a failure")],
+                   code="""import random\n\ndef split_fields(text):\n    if text.count('\"') % 2:\n        raise ValueError(\"unbalanced quote\")\n    return text.split(\",\")\n\nrng = random.Random(0)\nfor _ in range(1000):\n    raw = bytes(rng.randrange(32, 127) for _ in range(rng.randrange(0, 12))).decode()\n    try:\n        split_fields(raw)\n    except ValueError:\n        pass\nprint(\"1000 inputs, no unhandled crash\")\n"""),
         ],
     ))
 
@@ -733,6 +787,15 @@ def build() -> dict[str, Any]:
                    "Add structured logging and one metric, then write an ADR for the change.",
                    "The instrumented code, a sample log and the ADR.",
                    minutes=65, tags=["observability", "adr"]),
+            lesson("PROG-L4-03", 4, "Dependency Injection and Test Seams",
+                   "Injection passes a dependency in from outside instead of constructing it inside; the seam it creates is where a test can substitute behaviour without patching internals.",
+                   "Refactor a service that builds its own clock and HTTP client to accept both as constructor arguments, then test the timeout path with a stub and no network.",
+                   "Before and after constructors, the composition root that wires the real dependencies, two tests using stubs and a note on what patching used to hide.",
+                   minutes=60, tags=["architecture", "testing", "dependency-injection"],
+                   why="A constructor that builds its own dependency fixes a decision the caller cannot change; injection moves that decision to a visible place where a test can replace it.",
+                   example="Report(clock=SystemClock()) is wired once at the edge; Report(clock=FrozenClock(...)) runs in a test. The class no longer imports time, so it cannot silently read the real clock.",
+                   terms=[("dependency injection", "supplying an object's collaborators from outside rather than constructing them inside"), ("seam", "a place where behaviour can be substituted without editing the code under test"), ("composition root", "the single place near the entry point where real dependencies are assembled")],
+                   code="""class FrozenClock:\n    def __init__(self, moment):\n        self.moment = moment\n\n    def now(self):\n        return self.moment\n\nclass Report:\n    def __init__(self, clock):\n        self.clock = clock\n\n    def stamp(self):\n        return f\"generated at {self.clock.now()}\"\n\nprint(Report(FrozenClock(\"2026-01-01T00:00Z\")).stamp())\n"""),
         ],
     ))
 
@@ -1097,6 +1160,31 @@ def build() -> dict[str, Any]:
                    example="A payment charge must not be retried blindly without an idempotency key, while a read-only lookup can retry with backoff. The policy follows the operation, not the error message.",
                    terms=[("idempotency", "the property that repeating an operation has the same effect as performing it once"), ("backoff", "increasing the delay between retries"), ("backpressure", "slowing or rejecting work when a downstream system is saturated")],
                    code="""import random, time\n\ndef retry(op, attempts=4, base=0.05, timeout=1.0):\n    for attempt in range(attempts):\n        try:\n            deadline = time.monotonic() + timeout\n            result = op(deadline)\n            return result\n        except TimeoutError:\n            if attempt == attempts - 1:\n                raise\n            delay = base * (2 ** attempt) * (0.5 + random.random())\n            time.sleep(delay)\n    raise RuntimeError(\"unreachable\")\n"""),
+            lesson("PROG-L4-07", 4, "Coverage and Its Limits",
+                   "Coverage measures which lines or branches executed, not which behaviours were checked; a high number can coexist with an unasserted, wrong program.",
+                   "Write a function with three branches, run an assertion-free test suite under coverage, then add the missing assertion and show the percentage unchanged while the test's strength changes.",
+                   "Two coverage reports with the same percentage, the assertion that distinguishes them and a written rule for the evidence coverage cannot replace.",
+                   minutes=60, tags=["testing", "coverage", "reliability"],
+                   why="Coverage is a searchlight for untested code, not proof of tested behaviour. Treated as a target it rewards tests that execute lines without checking outcomes.",
+                   example="A test calls classify(75) and asserts nothing. Line coverage reads 100 per cent while a mutation from >= to > passes unnoticed. Branch coverage plus a specific assertion catches it.",
+                   terms=[("line coverage", "the share of executable lines that ran during the test suite"), ("branch coverage", "the share of decision outcomes that were taken at least once"), ("mutation testing", "deliberately altering the code to check whether tests notice, which measures assertion strength rather than execution")],
+                   code="""def classify(score):
+    if score >= 90:
+        return "A"
+    if score >= 70:
+        return "B"
+    return "C"
+
+def weak_test():
+    classify(95); classify(75); classify(10)  # no assertions
+
+def strong_test():
+    assert classify(90) == "A"
+    assert classify(70) == "B"
+    assert classify(69) == "C"
+
+weak_test(); strong_test(); print("both suites execute every line")
+"""),
         ],
         requires="PROG-L4-06",
     )

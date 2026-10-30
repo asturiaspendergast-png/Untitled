@@ -1,93 +1,96 @@
-# The eight gap lessons: a plan, not a change
+# The eight gap lessons: authored and closed
 
-The id map left eight CI-02 topics with no academy counterpart. This note says what
-adding them would cost, so the decision can be made before any prose is written.
-
-**Status: proposal.** No lesson was authored, no count changed. The blocker is not
-effort — it is that adding lessons moves published numbers.
+**Status: closed, 2026-10-30.** The id map left eight CI-02 topics with no academy
+counterpart. All eight now have a lesson, a full 13-part pack, and a `direct` row in
+[`CI02_ID_MAP.csv`](CI02_ID_MAP.csv) that names the lesson instead of an empty cell.
 
 ## The eight, placed
 
-Every programming module currently holds exactly three lessons (31 modules × 3 = 93),
-so `-04` and `-05` are free in each. Placement follows the topic, not the vacancy.
+| Gap | Lesson | Module | Minutes | Runnable example |
+|---|---|---|---:|---|
+| Numeric precision | `PROG-L1-01-04` | Python: Values and Control | 60 | `labs/qaz_ci02_types_lab` (Decimal vs float) |
+| Recursion and base cases | `PROG-L1-02-04` | Python: Functions and Data | 60 | none |
+| Pure and impure functions | `PROG-L1-02-05` | Python: Functions and Data | 60 | `labs/qaz_ci02_functions_lab` |
+| Test doubles and fixtures | `PROG-L1-04-04` | Testing and Craft | 60 | none |
+| State machines and transitions | `PROG-L2-02-04` | Object-Oriented Design | 60 | `labs/qaz_ci02_state_lab` |
+| Fuzzing and randomised inputs | `PROG-L4-02-04` | Security Engineering | 60 | none |
+| Dependency injection and test seams | `PROG-L4-03-04` | Architecture and APIs | 60 | `labs/qaz_ci02_functions_lab` (injected formatter) |
+| Coverage and its limits | `PROG-L4-07-04` | Performance, Profiling and Reliability | 60 | none |
 
-| Gap | Proposed id | Module | Runnable example |
-|---|---|---|---|
-| Numeric precision | `PROG-L1-01-04` | Python: Values and Control | `labs/qaz_ci02_types_lab` (Decimal vs float) |
-| Recursion and base cases | `PROG-L1-02-04` | Python: Functions and Data | none |
-| Pure and impure functions | `PROG-L1-02-05` | Python: Functions and Data | `labs/qaz_ci02_functions_lab` |
-| Test doubles and fixtures | `PROG-L1-04-04` | Testing and Craft | none |
-| State machines and transitions | `PROG-L2-02-04` | Object-Oriented Design | `labs/qaz_ci02_state_lab` |
-| Fuzzing and randomised inputs | `PROG-L4-02-04` | Security Engineering | none |
-| Dependency injection and test seams | `PROG-L4-03-04` | Architecture and APIs | `labs/qaz_ci02_functions_lab` (injected formatter) |
-| Coverage and its limits | `PROG-L4-07-04` | Performance, Profiling and Reliability | none |
+Placement follows the topic, not the vacancy: `-04` and `-05` were free because every
+programming module held exactly three lessons.
 
-Four of the eight already have a runnable example in `qaz_academy/labs/`, drawn from
-the same pack. That is why they are the cheaper half: the behaviour exists and the
-lesson is the missing part.
+## How they were authored
 
-## The authoring path, verified
+Each lesson is a dict in `scripts/qaz_programming.py` with authored `focus`, `task`,
+`evidence`, `why`, `example`, `terms`, `minutes` and `tags`. That is the route v5.2
+used for its 45 new lessons: `qaz_packgen.ensure_packs` renders the 13-part pack from
+those fields, so the prose is specific to the lesson rather than generic filler, and
+the 31 hand-authored flagship packs are untouched.
 
-1. **`scripts/qaz_programming.py`** — the programming track's `build()` returns the
-   modules and lessons. A new lesson is a dict with `id`, `title`, `minutes`, `focus`,
-   `task`, `evidence`, `prereqs`, `tags`, `status` and `deep`.
-2. **The pack** at the path named in `deep` — `qaz_academy/lessons/programming/<ID>.md`.
-   `attach_deep_markdown()` in `scripts/build_qaz_data.py:25` reads that file into
-   `deep_markdown`, and reports it as missing rather than shipping a stub.
-3. **Rebuild** — `python scripts/build_qaz_data.py`, then `python -m qaz_academy build`
-   for the explorer and catalog docs.
-4. **Derived data** — `data/syllabus.json` is built by
-   `qaz_academy.syllabus.build_syllabus`; `data/lesson_resources.json` is rebuilt by
-   `python -m vera_bishop.tools.catalog_map --rebuild`.
-5. **Corpus** — `python -m vera_bishop.tools.corpus --rebuild` before the resource map,
-   because each new pack has to become a record before it can be cited.
-6. **Census** — `make docs`, then `make check`.
+No lesson needed a schema change. `build_qaz_data.py` attaches the generated pack,
+`qaz_academy.syllabus.build_syllabus` derives the unit and citation rows, and
+`catalog_map` re-derives the lesson-to-record map. All three are generated, so none
+was hand-edited.
 
-## What breaks, by line
+## What changed, by the numbers
 
-The counts are pinned deliberately, which is why this is a decision rather than an
-edit. Verified with `rg`, not remembered:
-
-| File | Line | Assertion |
-|---|---:|---|
-| `qaz_academy/tests/test_syllabus.py` | 36 | `stats["lessons"] == 360` |
-| | 37 | `stats["citations"] == 360` |
-| | 172 | `"360 lessons"` in CLI output |
-| | 184 | syllabus units sum to 360 |
-| `qaz_academy/tests/test_model.py` | 30, 31 | `lessons == 360`, `deep_lessons == 360` |
-| | 122 | `len(packs) == 360` |
-| `qaz_academy/tests/test_retrieval.py` | 51 | `len(lessons) == 360` |
-| `qaz_academy/tests/test_lesson_resources.py` | 46 | `coverage["lessons"] == 360` |
-| | 81 | `"360 lessons"` in CLI output |
-| `qaz_academy/tests/test_site.py` | 72 | `"360"` in the curriculum block |
-
-Prose carries the same numbers: `qaz_academy/README.md` lines 10, 11, 76, 80, 91 and
-184; `docs/RELEASE_NOTES_V5_2.md:12-13`; `docs/MIGRATION_V5.md:86-88`.
-
-## The arithmetic
-
-| | Now | After |
+| | Before | After |
 |---|---:|---:|
 | Programming lessons | 93 | **101** |
 | All lessons | 360 | **368** |
 | Modules | 120 | 120 |
 | Modules holding three lessons | 31 | 24 |
-| Learner hours | 357.8 | ≈ 365.8 (8 × the 60-minute average) |
+| Full QAZ-standard packs | 360 | **368** (31 hand-authored, 337 generated) |
+| Learner hours | 357.8 | **365.8** |
+| CI-02 topics mapped | 59 of 67 | **67 of 67** |
+| CI-02 `direct` / `related` / `none` | 32 / 27 / 8 | **40 / 27 / 0** |
+| Programming lessons touched by the pack | 39 | **47** |
+| Lesson resources mapped | 360/360 | **368/368** (67 section, 301 family) |
 
 The tidy property that every module holds exactly three lessons is lost: six modules
-would hold four and `PROG-L1-02` would hold five. That symmetry is not enforced
-anywhere, but it is visible in the catalog, so it is a design choice rather than a
-side effect to discover later.
+now hold four and `PROG-L1-02` holds five. Nothing enforces that symmetry, but it is
+visible in the catalog, so it is recorded here rather than discovered later.
 
-## Recommendation
+## The counts that were pinned
 
-Do it as one batch of eight, after a yes on the count change — and start with the
-three that have labs, because a lesson with a runnable example has an acceptance test
-already written.
+Fourteen assertions across six test files moved with the catalog, because the numbers
+are pinned deliberately:
 
-Two of the eight are arguably overdue rather than optional: a testing track without
-**test doubles** and without **coverage limits** is teaching the happy path. The other
-six are genuine gaps, not padding.
+| File | Assertions |
+|---|---|
+| `qaz_academy/tests/test_model.py` | track totals (programming 31/101), `lessons == 368`, `deep_lessons == 368`, `len(packs) == 368` |
+| `qaz_academy/tests/test_syllabus.py` | `lessons == 368`, `citations == 368`, `"368 lessons"` in CLI output, units sum to 368 |
+| `qaz_academy/tests/test_lesson_resources.py` | `coverage["lessons"] == 368`, `"368 lessons"` twice |
+| `qaz_academy/tests/test_retrieval.py` | `len(lessons) == 368` |
+| `qaz_academy/tests/test_site.py` | `"368"` in the curriculum block |
+| `qaz_academy/tests/test_cli.py` | `"368 lessons"` in CLI output |
 
-The alternative is to leave the eight as recorded gaps. That is defensible: the map
-already names them, and a gap that is written down is not a gap that was forgotten.
+The bank's own guard moved too: all 67 items now map, so `test_bank.py` expects
+67 mapped, 0 unmapped, 47 distinct lessons.
+
+## Rebuild and verify
+
+```bash
+python scripts/build_qaz_data.py                      # academy.json + generated packs
+python -m qaz_academy build                           # site and catalog docs
+python -c "from qaz_academy import build_syllabus, load_catalog, write_syllabus; \
+write_syllabus(build_syllabus(load_catalog()))"       # syllabus.json
+python -m vera_bishop.tools.corpus --rebuild          # new packs become records
+python -m vera_bishop.tools.catalog_map --rebuild     # lesson -> record map
+make check                                            # suites, probes, docs-check
+```
+
+At the close of this change the map printed:
+
+```
+coverage 368/368 lessons · 67 section-level · 301 family-level · 0 unmapped
+state   ok: every lesson resolves to the same recovered record
+```
+
+## What is still not claimed
+
+The eight lessons are `authored`, not `reviewed`. No subject specialist has run their
+examples in a delivered runtime or piloted their assessments, and the 67 bank items
+remain `draft_item_needs_review`. The gap was a curriculum hole, not a review gate;
+closing it does not close the review.

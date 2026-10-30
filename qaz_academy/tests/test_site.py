@@ -69,7 +69,7 @@ class TestSite(unittest.TestCase):
         names = {path.name for path in written}
         self.assertEqual(names, {"CURRICULUM.md", "LANGUAGES.md", "PROGRAMMING.md", "MATHEMATICS.md", "SCIENCE.md", "SOURCES.md", "LANGUAGE_ART.md"})
         curriculum = (out / "CURRICULUM.md").read_text(encoding="utf-8")
-        self.assertIn("360", curriculum)
+        self.assertIn("368", curriculum)
         self.assertIn("120", curriculum)
 
 

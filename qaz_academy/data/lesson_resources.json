@@ -6,10 +6,10 @@
     "corpus_documents": 71
   },
   "coverage": {
-    "lessons": 360,
-    "mapped": 360,
-    "section": 66,
-    "family": 294,
+    "lessons": 368,
+    "mapped": 368,
+    "section": 67,
+    "family": 301,
     "unmapped": 0
   },
   "lessons": [
@@ -856,6 +856,14 @@
       "reason": ""
     },
     {
+      "id": "PROG-L1-01-04",
+      "unit": "PROG-L1-01",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
       "id": "PROG-L1-02-01",
       "unit": "PROG-L1-02",
       "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
@@ -873,6 +881,22 @@
     },
     {
       "id": "PROG-L1-02-03",
+      "unit": "PROG-L1-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-02-04",
+      "unit": "PROG-L1-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L1-02-05",
       "unit": "PROG-L1-02",
       "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
       "basis": "family",
@@ -928,6 +952,14 @@
       "reason": ""
     },
     {
+      "id": "PROG-L1-04-04",
+      "unit": "PROG-L1-04",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
       "id": "PROG-L2-01-01",
       "unit": "PROG-L2-01",
       "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
@@ -969,6 +1001,14 @@
     },
     {
       "id": "PROG-L2-02-03",
+      "unit": "PROG-L2-02",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L2-02-04",
       "unit": "PROG-L2-02",
       "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
       "basis": "family",
@@ -1174,6 +1214,16 @@
       "reason": ""
     },
     {
+      "id": "PROG-L4-02-04",
+      "unit": "PROG-L4-02",
+      "resource": "file:qaz_education/StitchReaper_Technical_Education_Manual.md",
+      "basis": "section",
+      "matched": [
+        "engineering"
+      ],
+      "reason": ""
+    },
+    {
       "id": "PROG-L4-03-01",
       "unit": "PROG-L4-03",
       "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
@@ -1191,6 +1241,14 @@
     },
     {
       "id": "PROG-L4-03-03",
+      "unit": "PROG-L4-03",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-03-04",
       "unit": "PROG-L4-03",
       "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
       "basis": "family",
@@ -1413,6 +1471,14 @@
     },
     {
       "id": "PROG-L4-07-03",
+      "unit": "PROG-L4-07",
+      "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "basis": "family",
+      "matched": [],
+      "reason": ""
+    },
+    {
+      "id": "PROG-L4-07-04",
       "unit": "PROG-L4-07",
       "resource": "file:qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
       "basis": "family",

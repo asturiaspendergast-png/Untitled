@@ -10,12 +10,12 @@ ci02_subcategory, academy_lesson_id, basis, note`.
 
 | Basis | Rows | Meaning |
 |---|---:|---|
-| `direct` | **32** | The academy lesson teaches this topic as its subject |
+| `direct` | **40** | The academy lesson teaches this topic as its subject |
 | `related` | **27** | Adjacent teaching; the topic is partly covered or covered under another name |
-| `none` | **8** | No academy lesson covers it; `academy_lesson_id` is empty |
+| `none` | **0** | No topic is left without a lesson; the last eight closed on 2026-10-30 |
 
-59 of 67 topics map onto **39 of the 93** programming lessons. Thirty-four lessons are
-untouched by this pack, and eight topics have no home at all.
+All 67 topics map onto **47 of the 101** programming lessons. Fifty-four lessons are
+untouched by this pack, and no topic is without a home.
 
 ## Why this is authored rather than computed
 
@@ -40,31 +40,32 @@ was decided by reading the topic and the candidate lesson; the `note` column say
   a lesson exists with that subject.
 - **Not a dependency graph.** It attaches items to lessons; it says nothing about order.
 
-## The eight gaps
+## The eight gaps, closed
 
-These are the pack's topics the academy has no lesson for — the useful output of the
-exercise, because they are a curriculum gap list rather than a mapping failure:
+These were the pack's topics the academy had no lesson for — a curriculum gap list
+rather than a mapping failure. All eight were authored on 2026-10-30:
 
-| Topic | Note |
-|---|---|
-| Numeric precision | float/decimal is not taught; `qaz_ci02_types_lab` demonstrates it |
-| State machines | no finite-state lesson; `qaz_ci02_state_lab` is the runnable example |
-| Recursion and base cases | traversal uses recursion, base cases are never taught |
-| Pure vs impure functions | the labs use pure functions without naming the property |
-| Dependency injection concepts | absent |
-| Test doubles and fixtures | absent |
-| Fuzzing concepts | absent |
-| Coverage limitations | coverage itself is not taught |
+| Topic | Lesson | Note |
+|---|---|---|
+| Numeric precision | `PROG-L1-01-04` | `qaz_ci02_types_lab` remains the runnable example |
+| State machines | `PROG-L2-02-04` | `qaz_ci02_state_lab` remains the runnable example |
+| Recursion and base cases | `PROG-L1-02-04` | authored with a call-trace and a no-base-case failure |
+| Pure vs impure functions | `PROG-L1-02-05` | the labs' own functions are the example |
+| Dependency injection concepts | `PROG-L4-03-04` | authored with a composition root and a stub |
+| Test doubles and fixtures | `PROG-L1-04-04` | authored with stub, spy and fixture |
+| Fuzzing concepts | `PROG-L4-02-04` | authored with a seeded harness |
+| Coverage limitations | `PROG-L4-07-04` | authored with a mutation counterexample |
 
-Four of the eight already have a runnable lab in `qaz_academy/labs/`, which is a smaller
-gap than it looks: the behaviour exists, the lesson does not. What authoring them
-would cost — placements, ids, and the eleven test assertions that pin 360 — is priced
-in [CI02_GAP_LESSONS.md](CI02_GAP_LESSONS.md).
+Four of the eight already had a runnable lab in `qaz_academy/labs/`, so the behaviour
+existed and only the lesson was missing. What authoring all eight changed — placements,
+counts and the assertions that had pinned 360 — is recorded in
+[CI02_GAP_LESSONS.md](CI02_GAP_LESSONS.md).
 
 ## What it unblocks, and what it does not
 
-It unblocks the **shape** of the bank lift: `checks` on `Lesson`, populated through
+It unblocked the **shape** of the bank lift: `checks` on `Lesson`, populated through
 `build_qaz_data.py`, validated in `model.py`, rendered by the site and docs generators.
+The lift itself was not taken; the bank is a sidecar and every item is still a draft.
 
 It does not unblock the **content**. Every bank item carries
 `status: draft_item_needs_review` in the pack's own data, so importing 67 unreviewed

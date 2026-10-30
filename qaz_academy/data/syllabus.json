@@ -1453,6 +1453,14 @@
           "minutes": 50,
           "package": "qaz_academy.model.Academy.search",
           "citation": "file:qaz_academy/lessons/programming/PROG-L1-01-03.md"
+        },
+        {
+          "id": "PROG-L1-01-04",
+          "title": "Numeric Precision",
+          "objective": "Binary floating point cannot represent every decimal fraction exactly; comparing and accumulating money-like values needs a deliberate numeric type.",
+          "minutes": 60,
+          "package": "qaz_academy.model.Academy.search",
+          "citation": "file:qaz_academy/lessons/programming/PROG-L1-01-04.md"
         }
       ]
     },
@@ -1497,6 +1505,22 @@
           "minutes": 45,
           "package": "qaz_academy.model.Academy.search",
           "citation": "file:qaz_academy/lessons/programming/PROG-L1-02-03.md"
+        },
+        {
+          "id": "PROG-L1-02-04",
+          "title": "Recursion and Base Cases",
+          "objective": "A recursive function solves a problem by calling itself on a smaller input; it is correct only when a base case is reached and every call makes measurable progress.",
+          "minutes": 60,
+          "package": "qaz_academy.model.Academy.search",
+          "citation": "file:qaz_academy/lessons/programming/PROG-L1-02-04.md"
+        },
+        {
+          "id": "PROG-L1-02-05",
+          "title": "Pure and Impure Functions",
+          "objective": "A pure function's output depends only on its arguments and it changes nothing outside itself; naming the impurity is what makes caching, testing and concurrency tractable.",
+          "minutes": 60,
+          "package": "qaz_academy.model.Academy.search",
+          "citation": "file:qaz_academy/lessons/programming/PROG-L1-02-05.md"
         }
       ]
     },
@@ -1585,6 +1609,14 @@
           "minutes": 60,
           "package": "qaz_academy.model.Academy.search",
           "citation": "file:qaz_academy/lessons/programming/PROG-L1-04-03.md"
+        },
+        {
+          "id": "PROG-L1-04-04",
+          "title": "Test Doubles and Fixtures",
+          "objective": "A test double stands in for a dependency so a test can control time, failure and cost; a fixture builds the state a test needs and tears it down.",
+          "minutes": 60,
+          "package": "qaz_academy.model.Academy.search",
+          "citation": "file:qaz_academy/lessons/programming/PROG-L1-04-04.md"
         }
       ]
     },
@@ -1673,6 +1705,14 @@
           "minutes": 55,
           "package": "qaz_academy.cli.main",
           "citation": "file:qaz_academy/lessons/programming/PROG-L2-02-03.md"
+        },
+        {
+          "id": "PROG-L2-02-04",
+          "title": "State Machines and Transitions",
+          "objective": "A state machine names a finite set of states and the legal transitions between them; anything absent from the table is refused rather than silently allowed.",
+          "minutes": 60,
+          "package": "qaz_academy.cli.main",
+          "citation": "file:qaz_academy/lessons/programming/PROG-L2-02-04.md"
         }
       ]
     },
@@ -2025,6 +2065,14 @@
           "minutes": 65,
           "package": "qaz_academy.sitegen.build",
           "citation": "file:qaz_academy/lessons/programming/PROG-L4-02-03.md"
+        },
+        {
+          "id": "PROG-L4-02-04",
+          "title": "Fuzzing and Randomised Inputs",
+          "objective": "A fuzzer generates inputs nobody thought to write, and treats a crash or an unhandled exception as a finding rather than noise.",
+          "minutes": 60,
+          "package": "qaz_academy.sitegen.build",
+          "citation": "file:qaz_academy/lessons/programming/PROG-L4-02-04.md"
         }
       ]
     },
@@ -2069,6 +2117,14 @@
           "minutes": 65,
           "package": "qaz_academy.sitegen.build",
           "citation": "file:qaz_academy/lessons/programming/PROG-L4-03-03.md"
+        },
+        {
+          "id": "PROG-L4-03-04",
+          "title": "Dependency Injection and Test Seams",
+          "objective": "Injection passes a dependency in from outside instead of constructing it inside; the seam it creates is where a test can substitute behaviour without patching internals.",
+          "minutes": 60,
+          "package": "qaz_academy.sitegen.build",
+          "citation": "file:qaz_academy/lessons/programming/PROG-L4-03-04.md"
         }
       ]
     },
@@ -2465,6 +2521,14 @@
           "minutes": 75,
           "package": "qaz_academy.sitegen.build",
           "citation": "file:qaz_academy/lessons/programming/PROG-L4-07-03.md"
+        },
+        {
+          "id": "PROG-L4-07-04",
+          "title": "Coverage and Its Limits",
+          "objective": "Coverage measures which lines or branches executed, not which behaviours were checked; a high number can coexist with an unasserted, wrong program.",
+          "minutes": 60,
+          "package": "qaz_academy.sitegen.build",
+          "citation": "file:qaz_academy/lessons/programming/PROG-L4-07-04.md"
         }
       ]
     },

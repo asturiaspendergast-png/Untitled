@@ -74,7 +74,7 @@ The catalog records one status per lesson: `authored`, `candidate`, `reviewed`.
 - **candidate** — proposed for specialist review.
 - **reviewed** — a named specialist signed it.
 
-As of 2026-10-28, **0 of 360 lessons are `reviewed`**. Do not describe an authored
+As of 2026-10-30, **0 of 368 lessons are `reviewed`**. Do not describe an authored
 lesson as reviewed, and do not mark one reviewed without a name to attach to it.
 That gap is the largest honest one in the project (V06.04, C10/C11).
 

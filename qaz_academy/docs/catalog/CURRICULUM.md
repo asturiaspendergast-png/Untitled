@@ -8,9 +8,9 @@ The QAZ Academy v5 curriculum: a single auditable catalog spanning Languages, Pr
 
 - **4** tracks
 - **120** modules
-- **360** lesson specifications
-- **357.8** learner hours
-- **360** full QAZ-standard lesson packs
+- **368** lesson specifications
+- **365.8** learner hours
+- **368** full QAZ-standard lesson packs
 - **47** source records
 - **16** Drive/Notion provenance records
 - **36** editable language-art cards
@@ -20,7 +20,7 @@ The QAZ Academy v5 curriculum: a single auditable catalog spanning Languages, Pr
 | Track | Modules | Lessons | Minutes | Full packs |
 |---|---|---|---|---|
 | Languages | 28 | 84 | 4310 | 84 |
-| Programming | 31 | 93 | 5705 | 93 |
+| Programming | 31 | 101 | 6185 | 101 |
 | Mathematics | 29 | 87 | 5245 | 87 |
 | Science | 32 | 96 | 6205 | 96 |
 
@@ -29,10 +29,10 @@ The QAZ Academy v5 curriculum: a single auditable catalog spanning Languages, Pr
 | Level | Name | Modules | Lessons |
 |---|---|---|---|
 | L0 | Early Foundations (ages 5–8) | 16 | 48 |
-| L1 | Upper Elementary (ages 8–11) | 17 | 51 |
-| L2 | Middle School (ages 11–14) | 17 | 51 |
+| L1 | Upper Elementary (ages 8–11) | 17 | 55 |
+| L2 | Middle School (ages 11–14) | 17 | 52 |
 | L3 | High School (ages 14–18) | 18 | 54 |
-| L4 | Undergraduate | 21 | 63 |
+| L4 | Undergraduate | 21 | 66 |
 | L5 | Advanced & Research | 31 | 93 |
 
 ## Progression rule

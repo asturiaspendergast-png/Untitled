@@ -17,7 +17,7 @@ class TestCatalogShape(unittest.TestCase):
         self.assertEqual([track.id for track in self.academy.tracks], ["languages", "programming", "mathematics", "science"])
 
     def test_track_totals(self):
-        expected = {"languages": (28, 84), "programming": (31, 93), "mathematics": (29, 87), "science": (32, 96)}
+        expected = {"languages": (28, 84), "programming": (31, 101), "mathematics": (29, 87), "science": (32, 96)}
         for track in self.academy.tracks:
             with self.subTest(track=track.id):
                 modules, lessons = expected[track.id]
@@ -27,8 +27,8 @@ class TestCatalogShape(unittest.TestCase):
     def test_totals(self):
         stats = self.academy.stats()
         self.assertEqual(stats["modules"], 120)
-        self.assertEqual(stats["lessons"], 360)
-        self.assertEqual(stats["deep_lessons"], 360)
+        self.assertEqual(stats["lessons"], 368)
+        self.assertEqual(stats["deep_lessons"], 368)
         self.assertEqual(stats["sources"], 47)
         self.assertEqual(stats["records"], 16)
         self.assertEqual(stats["language_art_cards"], 36)
@@ -119,7 +119,7 @@ class TestCatalogShape(unittest.TestCase):
 
     def test_full_packs_have_all_thirteen_sections(self):
         packs = [lesson for lesson in self.academy.lessons() if lesson.deep_markdown]
-        self.assertEqual(len(packs), 360)
+        self.assertEqual(len(packs), 368)
         for lesson in packs:
             with self.subTest(lesson=lesson.id):
                 body = lesson.deep_markdown or ""

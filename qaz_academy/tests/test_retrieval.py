@@ -48,7 +48,7 @@ class TestParsing(unittest.TestCase):
 
     def test_every_lesson_becomes_sections(self):
         lessons = {chunk.lesson_id for chunk in self.chunks}
-        self.assertEqual(len(lessons), 360)
+        self.assertEqual(len(lessons), 368)
         self.assertGreater(len(self.chunks), 3000)
 
     def test_section_counts_match_the_catalog(self):

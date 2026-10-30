@@ -12,7 +12,7 @@ Three archives describe the same project from different angles, and each has dri
 
 - **Google Drive** holds the raw record: charters, the 20-layer OS scaffold, the QAZ 3.0 unit plan, the Kat indexes, and hundreds of unread files.
 - **Notion** holds the learning-science architecture: four catalogs, node specification, prerequisite graph, learner state, event ledger, eligibility evaluator, implementation roadmap.
-- **GitHub** holds what actually runs: the QAZ Academy catalog, 360 lesson packs, the mathematics engine, the StitchReaperOS terminal, and Vera Bishop's Python tree.
+- **GitHub** holds what actually runs: the QAZ Academy catalog, 368 lesson packs, the mathematics engine, the StitchReaperOS terminal, and Vera Bishop's Python tree.
 
 ### Coverage ledger
 
@@ -99,13 +99,13 @@ Untitled/
 │   ├── drive_organization/   inventory, migration log, review queue
 │   └── deliverables/         Drive reconciliation + terminal specs
 └── v5.2.0/                   QAZ Academy snapshot (1,485 files)
-    ├── qaz_academy/          120 modules · 360 lessons · 357.8 h · 47 sources · 36 art cards
+    ├── qaz_academy/          120 modules · 368 lessons · 365.8 h · 47 sources · 36 art cards
     ├── math_engine/          v3: 33 subjects · 218 templates · bridge in/out
     ├── scripts/              builders + curriculum sources
     └── …                     all of v0.4.0 carried forward
 ```
 
-Current catalog: **Languages 28/84 · Programming 31/93 · Mathematics 29/87 · Science 32/96** (modules/lessons), every lesson carrying a 13-part pack, 53 tests green, four Node audit harnesses (62,000 + 65,400 + 15,750 checks).
+Current catalog: **Languages 28/84 · Programming 31/101 · Mathematics 29/87 · Science 32/96** (modules/lessons), every lesson carrying a 13-part pack, 53 tests green, four Node audit harnesses (62,000 + 65,400 + 15,750 checks).
 
 ---
 
@@ -114,7 +114,7 @@ Current catalog: **Languages 28/84 · Programming 31/93 · Mathematics 29/87 · 
 | Capability | Google Drive | Notion | GitHub v5.2.0 | Verdict |
 | --- | --- | --- | --- | --- |
 | Curriculum charter | `QAZ_3.0_MASTER_PLAN` (26 units, 13-part lesson standard) | Core identity + mission | `QAZ_ACADEMY_CHARTER.md`, adapted 13-part standard | **Aligned in spirit, different scope** |
-| Breadth model | 21 domains / 224 subtopics | 21 domains + M0–M11 mastery | 4 tracks / 120 modules / 360 lessons | **Not reconciled** |
+| Breadth model | 21 domains / 224 subtopics | 21 domains + M0–M11 mastery | 4 tracks / 120 modules / 368 lessons | **Not reconciled** |
 | Four-catalog data model | Partial (charter sections) | Fully specified | Absent (monolithic `academy.json`) | **Missing in GitHub** |
 | Node specification | 13-part lesson template | Controlled Node Spec v1 (14 sections) | 13-part packs enforced in code | **Two schemas, never merged** |
 | Prerequisite graph | Implicit in charter unit order | Spec + 14 typed pilot edges | Per-lesson prerequisite fields + validator | **Data exists, no graph/engine** |
@@ -226,7 +226,7 @@ Root also carries `MASTER_ROADMAP.md` (this file), `docs/COVERAGE_LEDGER.md`, an
 | S25 | Add `docs/ARCHITECTURE.md` | Describes catalog → site → engine flow |
 | S26 | Add `docs/DECISIONS.md` ADR log | First ADRs: version folders, deploy key, schema split |
 | S27 | Add a QAZ glossary | Terms used across tracks defined once |
-| S28 | Add lesson front-matter linter | All 360 packs pass |
+| S28 | Add lesson front-matter linter | All 368 packs pass |
 | S29 | Add site smoke test for required DOM IDs | Test fails if explorer breaks |
 | S30 | Add site internal-link check | No dead anchors |
 | S31 | Accessibility pass on the explorer | Labelled controls, contrast checked |
@@ -316,7 +316,7 @@ Every lesson, pack and assessment remains a **reviewed candidate** until a subje
 
 ## 9. Comparative review — what evolved, what did not
 
-**Evolved and landed in GitHub.** The QAZ Academy catalog (360 lessons, 47 sources), the 13-part lesson standard enforced in code, the mathematics engine (v3, 33 subjects, 218 templates, four audit harnesses), the StitchReaperOS terminal with a real VFS and test suite, Vera Bishop's Python structure, the dictionary pack, and the Drive reconciliation records. These are executable and verified — 53 tests, zero validation errors, fresh-clone reproducible.
+**Evolved and landed in GitHub.** The QAZ Academy catalog (368 lessons, 47 sources), the 13-part lesson standard enforced in code, the mathematics engine (v3, 33 subjects, 218 templates, four audit harnesses), the StitchReaperOS terminal with a real VFS and test suite, Vera Bishop's Python structure, the dictionary pack, and the Drive reconciliation records. These are executable and verified — 53 tests, zero validation errors, fresh-clone reproducible.
 
 **Evolved but stayed in Notion.** The four-catalog data model, controlled node specification, prerequisite and dependency graph, assessment and mastery specification, roadmap generation engine, learner-state schema, event ledger, event-sourced projection, eligibility evaluator, method and assessment pilots, governance and analytics models. The project's most sophisticated thinking is here and has never been executed inside the repository.
 

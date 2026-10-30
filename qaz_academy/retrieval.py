@@ -1,6 +1,6 @@
 """Passage-level retrieval over the QAZ lesson corpus.
 
-The academy already ships 360 authored lesson packs, and :mod:`qaz_academy.model`
+The academy already ships 368 authored lesson packs, and :mod:`qaz_academy.model`
 can search their *metadata* (title, focus, task, tags).  That is useful for
 browsing a catalogue, but it cannot answer "where in the corpus is this
 explained?", because the explanation lives in the lesson body and the metadata

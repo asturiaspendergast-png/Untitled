@@ -1,5 +1,39 @@
 # QAZ Academy — version record
 
+## 5.4.0 — 2026-10-30 · the eight CI-02 gap lessons are taught
+
+The id map left eight CI-02 topics with no academy counterpart. All eight now have a
+lesson and a full 13-part pack:
+
+| Lesson | Title | Module |
+|---|---|---|
+| `PROG-L1-01-04` | Numeric Precision | Python: Values and Control |
+| `PROG-L1-02-04` | Recursion and Base Cases | Python: Functions and Data |
+| `PROG-L1-02-05` | Pure and Impure Functions | Python: Functions and Data |
+| `PROG-L1-04-04` | Test Doubles and Fixtures | Testing and Craft |
+| `PROG-L2-02-04` | State Machines and Transitions | Object-Oriented Design |
+| `PROG-L4-02-04` | Fuzzing and Randomised Inputs | Security Engineering |
+| `PROG-L4-03-04` | Dependency Injection and Test Seams | Architecture and APIs |
+| `PROG-L4-07-04` | Coverage and Its Limits | Performance, Profiling and Reliability |
+
+Programming goes from 93 to **101** lessons and the catalog from 360 to **368**; hours
+from 357.8 to **365.8**. Modules stay at 120, so six modules now hold four lessons and
+`PROG-L1-02` holds five. The tidy promise that every module holds exactly three is
+gone deliberately, not by accident.
+
+Each lesson carries authored `why`, `example` and terminology fields, so its pack is
+specific rather than generated filler; the 31 hand-authored flagship packs are
+untouched. The CI-02 map closes with it: **67 of 67** topics now map, 40 `direct` and
+27 `related`, none `none`, onto **47** of the 101 programming lessons. The draft bank
+follows the map, so all 67 items now name a lesson while staying
+`draft_item_needs_review`.
+
+Derived data rebuilt: `syllabus.json` (120 units, 368 lessons), `labs` untouched,
+`lesson_resources.json` at **368/368** — 67 section-level, 301 family-level, 0 unmapped
+— and the Codex corpus at 1006 records. Fourteen count assertions across six test
+files moved with the catalog, and `catalog/CI02_GAP_LESSONS.md` records the change
+instead of proposing it.
+
 ## 5.3.2 — 2026-10-29 · the CI-02 question bank, carried as drafts
 
 67 items from the superseded v2.3 pack now live in `data/ci02_bank.json`, each

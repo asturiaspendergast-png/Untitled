@@ -40,7 +40,7 @@ The Notion CI-02 v2.3 pack is preserved as a historical candidate release. v5 do
 The independent review's findings are treated as requirements:
 
 - 67 records / 35 distinct worked-code bodies: v5.2 writes 93 topic-specific lessons instead of
-  duplicating code;
+  duplicating code; the eight CI-02 gap lessons added in 5.4.0 bring the track to 101;
 - unsafe relative `example.txt` write/delete: v5 uses isolated temporary directories;
 - Python syntax parsing is not execution: v5 marks code by runtime and requires execution in
   review;

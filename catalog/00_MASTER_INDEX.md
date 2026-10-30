@@ -175,7 +175,7 @@ Archives UI under `VBStruct/Shell/StitchReaperOS_dev`, and the retired empty `QA
 [QAZ_AND_SCRIPT_MIGRATION.md](QAZ_AND_SCRIPT_MIGRATION.md).
 
 The runnable academy lives in this repo, not in Drive: `qaz_academy/` at the repo root (395 files,
-`python -m qaz_academy stats` → 4 tracks · 120 modules · 360 lessons; `validate` → 0 errors) with its
+`python -m qaz_academy stats` → 4 tracks · 120 modules · 368 lessons; `validate` → 0 errors) with its
 generators in `scripts/qaz_*.py`. Both were restored on 2026-10-25 from `v5.2.0/`, which is the
 frozen release; the root is the working copy.
 
