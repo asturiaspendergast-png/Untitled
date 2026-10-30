@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "MATH-L2-04-03",
+  "title": "Inequalities and Feasible Regions",
+  "track": "mathematics",
+  "level": "L2",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L2-04-03.md",
+  "opening": "An inequality shades a half-plane, and a system shades only the overlap. Before shading, why test a point that is not on the boundary line?",
+  "worked": [
+    {
+      "prompt": "Graph y <= 2x + 1 and test (0, 0), (2, 0) and (0, 3).",
+      "steps": [
+        "The boundary y = 2x + 1 is solid because equality is included.",
+        "Test (0, 0): 0 <= 2(0) + 1, so 0 <= 1 is true; shade the side containing the origin.",
+        "Test (2, 0): 0 <= 5 is true, so (2, 0) is feasible.",
+        "Test (0, 3): 3 <= 1 is false, so (0, 3) is outside the half-plane."
+      ],
+      "answer": "shade below/right of the solid line; (2, 0) feasible, (0, 3) not feasible"
+    },
+    {
+      "prompt": "Graph x + y <= 5 with x >= 0 and y >= 0. Find the feasible region and test (1, 1), (4, 3) and (5, 0).",
+      "steps": [
+        "The boundary x + y = 5 meets the axes at (5, 0) and (0, 5).",
+        "The non-negativity constraints restrict the region to the first quadrant.",
+        "The feasible region is the triangle with vertices (0, 0), (5, 0) and (0, 5).",
+        "(1, 1): 2 <= 5, feasible. (4, 3): 7 <= 5, not feasible. (5, 0): 5 <= 5, feasible on the boundary."
+      ],
+      "answer": "triangle (0,0), (5,0), (0,5); feasible, not feasible, boundary feasible"
+    },
+    {
+      "prompt": "A budget is 3x + 5y <= 30 with x >= 0 and y >= 0. Test (4, 3), (6, 3) and (0, 6).",
+      "steps": [
+        "The boundary meets the axes at (10, 0) and (0, 6).",
+        "(4, 3): 3(4) + 5(3) = 12 + 15 = 27 <= 30, feasible.",
+        "(6, 3): 18 + 15 = 33 > 30, not feasible.",
+        "(0, 6): 0 + 30 = 30 <= 30, feasible on the boundary."
+      ],
+      "answer": "(4, 3) interior, (6, 3) outside, (0, 6) on the boundary"
+    },
+    {
+      "prompt": "Graph y > x - 2 and test (0, 0), (0, -3) and (0, -2).",
+      "steps": [
+        "The boundary y = x - 2 is dashed because equality is excluded.",
+        "Test (0, 0): 0 > -2 is true, so shade the side containing the origin.",
+        "(0, -3): -3 > -2 is false, so it is outside.",
+        "(0, -2) lies on the dashed boundary and is excluded."
+      ],
+      "answer": "dashed boundary; shade above the line; (0, 0) feasible, (0, -3) outside, (0, -2) excluded"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "For y >= -x + 3, does the shaded half-plane contain the origin? Explain with a test point.",
+      "answers": [
+        "no; 0 >= 3 is false, so shade the other side",
+        "no, origin is not in the region"
+      ],
+      "hint": "Substitute (0, 0): 0 >= 3 is false, so shade the side not containing the origin."
+    },
+    {
+      "prompt": "Graph x + y <= 4 with x >= 0 and y >= 0. State the vertices and test (2, 1) and (3, 2).",
+      "answers": [
+        "vertices (0,0), (4,0), (0,4); (2,1) feasible, (3,2) not",
+        "triangle; yes and no"
+      ],
+      "hint": "The boundary meets the axes at 4; test each point in x + y <= 4."
+    },
+    {
+      "prompt": "A budget is 2x + 4y <= 20 with x >= 0 and y >= 0. Test (3, 3), (6, 2) and (7, 2).",
+      "answers": [
+        "(3,3) feasible, (6,2) boundary feasible, (7,2) not feasible",
+        "feasible, boundary, outside"
+      ],
+      "hint": "Compute 2x + 4y for each point and compare with 20."
+    },
+    {
+      "prompt": "For y < 2x - 1, should the boundary be solid or dashed? Does the origin satisfy it?",
+      "answers": [
+        "dashed; no, 0 < -1 is false",
+        "dashed, origin not feasible"
+      ],
+      "hint": "Strict inequalities exclude the boundary. Substitute (0, 0)."
+    }
+  ],
+  "check": {
+    "prompt": "Test (3, 4) in the system 4x + 3y <= 24, x >= 0, y >= 0. Is it feasible?",
+    "answers": [
+      "yes, 24 <= 24; it is on the boundary",
+      "yes, boundary point"
+    ],
+    "hint": "Compute 4(3) + 3(4) and compare with 24; the boundary is included."
+  }
+}

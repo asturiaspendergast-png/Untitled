@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "MATH-L1-03-03",
+  "title": "From Words to Equations",
+  "track": "mathematics",
+  "level": "L1",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L1-03-03.md",
+  "opening": "A word problem is not solved by hunting for numbers to combine. Name the unknown, state its units, and translate the relationship into an equation. In a taxi fare of $3.50 plus $1.25 per mile, what does m represent, and which phrase supplies the equals sign?",
+  "worked": [
+    {
+      "prompt": "A taxi charges $3.50 plus $1.25 per mile. A ride costs $16.00. Find the distance.",
+      "steps": [
+        "Let m be the distance in miles, with m >= 0.",
+        "The fare is 3.50 + 1.25m. The total cost supplies the equation 3.50 + 1.25m = 16.00.",
+        "Subtract 3.50 from both sides: 1.25m = 12.50.",
+        "Divide both sides by 1.25: m = 10.",
+        "Check: 3.50 + 1.25(10) = 16.00. The ride was 10 miles."
+      ],
+      "answer": "10 miles"
+    },
+    {
+      "prompt": "Plan A costs $18 per month plus $2 per class. Plan B costs $30 per month plus $1 per class. When do they cost the same?",
+      "steps": [
+        "Let c be the number of classes in a month.",
+        "Plan A costs 18 + 2c; Plan B costs 30 + c.",
+        "Set the expressions equal: 18 + 2c = 30 + c.",
+        "Subtract c from both sides: 18 + c = 30, so c = 12.",
+        "Check: 18 + 2(12) = 42 and 30 + 12 = 42. They cost the same at 12 classes."
+      ],
+      "answer": "12 classes"
+    },
+    {
+      "prompt": "A rectangle is 3 cm longer than twice its width. Its perimeter is 36 cm. Find its dimensions.",
+      "steps": [
+        "Let w be the width in centimetres. The length is 2w + 3.",
+        "Perimeter: 2(w + 2w + 3) = 36.",
+        "Simplify: 2(3w + 3) = 36, then 6w + 6 = 36, then 6w = 30.",
+        "Divide by 6: w = 5. The length is 2(5) + 3 = 13 cm.",
+        "Check: 2(5 + 13) = 36. The width is positive, so the solution is valid."
+      ],
+      "answer": "width 5 cm, length 13 cm"
+    },
+    {
+      "prompt": "A hall charges $150 plus $8 per guest. The budget is $350, but capacity is 20 guests. Find the greatest feasible number of guests.",
+      "steps": [
+        "Let g be the number of guests. The budget equation is 150 + 8g = 350.",
+        "Subtract 150: 8g = 200. Divide by 8: g = 25.",
+        "The capacity boundary is g <= 20, so 25 is outside the domain.",
+        "At capacity, 150 + 8(20) = 310, which is within the $350 budget.",
+        "The greatest feasible number is 20 guests, not the algebraic value 25."
+      ],
+      "answer": "20 guests"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A plumber charges $45 call-out plus $30 per hour. The bill is $165. How many hours were worked?",
+      "answers": ["4"],
+      "hint": "Let h be hours. Write 45 + 30h = 165, then subtract 45 and divide by 30."
+    },
+    {
+      "prompt": "Gym A costs $20 to join plus $3 per visit. Gym B costs $35 to join plus $1.50 per visit. After how many visits is the total cost equal?",
+      "answers": ["10"],
+      "hint": "Set 20 + 3v equal to 35 + 1.5v, then collect the variable terms."
+    },
+    {
+      "prompt": "Two consecutive whole numbers have a sum of 57. Find the numbers.",
+      "answers": ["28 and 29", "28, 29"],
+      "hint": "Let the first number be n; the next is n + 1. Write n + (n + 1) = 57."
+    },
+    {
+      "prompt": "A rectangle is 4 cm longer than twice its width. Its perimeter is 44 cm. Find its dimensions.",
+      "answers": ["width 6 cm, length 16 cm", "6 and 16"],
+      "hint": "Let the width be w and the length be 2w + 4. Use 2(w + 2w + 4) = 44."
+    }
+  ],
+  "check": {
+    "prompt": "A phone plan costs $18 per month plus $0.12 per minute. A second plan costs $30 per month with no per-minute charge. For how many minutes is the monthly cost equal?",
+    "answers": ["100"],
+    "hint": "Set 18 + 0.12m equal to 30, subtract 18, then divide by 0.12."
+  }
+}

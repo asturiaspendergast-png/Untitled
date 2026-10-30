@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "MATH-L2-03-01",
+  "title": "Function Notation",
+  "track": "mathematics",
+  "level": "L2",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L2-03-01.md",
+  "opening": "f(x) is an output, not f multiplied by x. The notation names the rule and the input. If f(x) = 3x - 2, what does f(4) ask you to do, and why is the answer not 3 times 4 minus 2 times 4?",
+  "worked": [
+    {
+      "prompt": "Evaluate f(x) = 3x - 2, g(x) = x^2 + 1, h(x) = |x - 3| and p(x) = 7 at x = -1, 0 and 4.",
+      "steps": [
+        "f(-1) = -3 - 2 = -5; f(0) = -2; f(4) = 12 - 2 = 10.",
+        "g(-1) = 1 + 1 = 2; g(0) = 1; g(4) = 16 + 1 = 17.",
+        "h(-1) = |-4| = 4; h(0) = 3; h(4) = 1.",
+        "p(-1) = p(0) = p(4) = 7; a constant function produces the same output for every input."
+      ],
+      "answer": "f: -5, -2, 10; g: 2, 1, 17; h: 4, 3, 1; p: 7, 7, 7"
+    },
+    {
+      "prompt": "If f(x) = 3x - 2, solve f(x) = 13.",
+      "steps": [
+        "Set the rule equal to the output: 3x - 2 = 13.",
+        "Add 2 to both sides: 3x = 15.",
+        "Divide by 3: x = 5.",
+        "Check: f(5) = 3(5) - 2 = 13."
+      ],
+      "answer": "x = 5"
+    },
+    {
+      "prompt": "For h(x) = |x - 3|, evaluate h(-2) and h(2). Explain why h(-2) is not h times -2.",
+      "steps": [
+        "Substitute -2 for x: h(-2) = |-2 - 3| = |-5| = 5.",
+        "Substitute 2 for x: h(2) = |2 - 3| = |-1| = 1.",
+        "The parentheses show that -2 is the input to the rule h.",
+        "Function notation names the rule and its input; it does not mean multiplication."
+      ],
+      "answer": "h(-2) = 5, h(2) = 1"
+    },
+    {
+      "prompt": "A delivery charge is C(n) = 4n + 10 dollars for n items. Find C(6) and solve C(n) = 50.",
+      "steps": [
+        "C(6) = 4(6) + 10 = 24 + 10 = 34 dollars.",
+        "Set 4n + 10 = 50.",
+        "Subtract 10: 4n = 40. Divide by 4: n = 10.",
+        "The output is dollars; the input is a number of items."
+      ],
+      "answer": "C(6) = 34 dollars; n = 10 items when C(n) = 50"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "For f(x) = 2x + 5, find f(4).",
+      "answers": [
+        "13"
+      ],
+      "hint": "Substitute 4 for x, then multiply and add."
+    },
+    {
+      "prompt": "For g(x) = x^2 - 3, find g(-2).",
+      "answers": [
+        "1"
+      ],
+      "hint": "Square -2 first, then subtract 3."
+    },
+    {
+      "prompt": "For h(x) = |x + 1|, find h(-4).",
+      "answers": [
+        "3"
+      ],
+      "hint": "Substitute -4, simplify inside the absolute value, then take the non-negative value."
+    },
+    {
+      "prompt": "For p(x) = 10, find p(7).",
+      "answers": [
+        "10"
+      ],
+      "hint": "A constant function ignores the input value."
+    }
+  ],
+  "check": {
+    "prompt": "For f(x) = 5x - 3, solve f(x) = 17.",
+    "answers": [
+      "4"
+    ],
+    "hint": "Set 5x - 3 = 17, add 3, then divide by 5."
+  }
+}

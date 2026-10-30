@@ -493,17 +493,146 @@ def build() -> dict[str, Any]:
                    "A negative sign flips direction; multiplying by a negative flips direction again.",
                    "Model six signed operations on a number line, then verify with rules.",
                    "A number-line set and a rule table.",
-                   minutes=45, tags=["integers", "engine:b1_intaddsub", "engine:b1_intmul"]),
+                   minutes=45, tags=["integers", "engine:b1_intaddsub", "engine:b1_intmul"],
+                   why=(
+                       "Signed numbers extend the number line to the left of zero. The sign records "
+                       "direction as well as size: +5 and -5 are the same distance from zero in "
+                       "opposite directions. Adding a positive number moves right; adding a negative "
+                       "number moves left. Subtracting a number is adding its opposite, so subtracting "
+                       "-3 moves right by 3. Multiplication and division combine two directions: the "
+                       "product is positive when the signs agree and negative when they differ. This is "
+                       "not a slogan to memorise. One model of (-4) x (-3) is removing four groups of "
+                       "-3 from zero, which adds 12. A negative sign in front of a group, as in "
+                       "-(-5), means take the opposite, so it becomes +5. Exponents are repeated "
+                       "multiplication, which is why (-2)^2 = 4 but (-2)^3 = -8. Keep the scope of the "
+                       "sign rule clear: it applies to multiplication and division, not to addition. "
+                       "-5 + -3 is -8, while (-5) x (-3) is +15."
+                   ),
+                   example=(
+                       "**Example 1 — add on the number line.** Start at -7 and add 3. Move three "
+                       "units right: -7, -6, -5, -4. So -7 + 3 = -4. Check with the inverse: "
+                       "-4 - 3 = -7.\n\n"
+                       "**Example 2 — subtract a negative.** 2 - (-5). Subtracting -5 is the same as "
+                       "adding its opposite, +5: 2 + 5 = 7. On the number line, the distance from -5 "
+                       "to 2 is 7 units. Check by substitution: 7 + (-5) = 2.\n\n"
+                       "**Example 3 — multiply two negatives.** (-4) x (-3) = 12. The factors have the "
+                       "same sign, so the product is positive. Check by division: 12 / (-3) = -4, "
+                       "which returns the other factor.\n\n"
+                       "**Example 4 — exponents repeat multiplication.** (-2)^2 = (-2) x (-2) = 4, "
+                       "while (-2)^3 = (-2) x (-2) x (-2) = -8. An even number of negative factors "
+                       "gives a positive product; an odd number gives a negative product.\n\n"
+                       "**The rules.** For addition, same signs add magnitudes and keep the sign; "
+                       "different signs subtract the smaller magnitude from the larger and keep the "
+                       "sign of the larger. For subtraction, add the opposite. For multiplication and "
+                       "division, same signs give positive, different signs give negative. Zero is "
+                       "neither positive nor negative, and division by zero is undefined. Check every "
+                       "result by substituting it back or by using an inverse operation."
+                   ),
+                   terms=[
+                       ("integer", "a whole number, its negative, or zero; no fractional or decimal part"),
+                       ("opposite", "the number the same distance from zero on the other side of the number line, so that a + (-a) = 0"),
+                       ("absolute value", "the distance of a number from zero, written |a| and never negative"),
+                       ("sign", "whether a number is positive, negative or zero; the sign is part of the number's direction"),
+                       ("sign rule", "for multiplication or division, same signs give a positive result and different signs give a negative result"),
+                   ]),
             lesson("MATH-L1-02", 2, "Order of Operations with Signs",
                    "Grouping, exponents, multiplication/division and addition/subtraction are ranked, not read left to right.",
                    "Evaluate six expressions with nested signs and identify the first wrong step in a worked example.",
                    "Six evaluations and one error diagnosis.",
-                   minutes=45, tags=["order-of-operations", "engine:b1_orderops"]),
+                   minutes=45, tags=["order-of-operations", "engine:b1_orderops"],
+                   why=(
+                       "Order of operations is a shared convention that makes one expression mean one "
+                       "thing. Grouping symbols come first, then exponents, then multiplication and "
+                       "division from left to right, then addition and subtraction from left to right. "
+                       "Multiplication and division share a rank; so do addition and subtraction. In "
+                       "8 / 4 x 2, dividing first gives 2 x 2 = 4, while multiplying first gives "
+                       "8 / 8 = 1, a different value. Signs create two traps. A minus sign can mean "
+                       "subtraction, as in 5 - 3, or the opposite of a number, as in -3. An exponent "
+                       "attaches to its base: (-3)^2 = 9 because the negative base is grouped, while "
+                       "-3^2 = -(3^2) = -9 because the exponent applies to 3 before the unary minus. "
+                       "Parentheses mark that boundary. Work from the innermost group outward, rewrite "
+                       "one operation per line, and keep each sign attached to its number. A final "
+                       "answer without a trace is hard to diagnose; the first incorrect step is the "
+                       "useful error."
+                   ),
+                   example=(
+                       "**Example 1 — multiplication before addition.** Evaluate -3 + 4 x (-2). "
+                       "Multiply first: 4 x (-2) = -8. Then add: -3 + (-8) = -11. A common error is "
+                       "to add -3 and 4 first, getting 1 x (-2) = -2; that changes the expression.\n\n"
+                       "**Example 2 — exponent before subtraction.** Evaluate (-2)^3 - 3 x (-4). The "
+                       "exponent gives (-2)^3 = -8. The product is 3 x (-4) = -12. Subtract: "
+                       "-8 - (-12) = -8 + 12 = 4. Check by reversing the subtraction: "
+                       "4 + 3 x (-4) = 4 - 12 = -8.\n\n"
+                       "**Example 3 — innermost group first.** Evaluate -2 x (3 - (-5)). The "
+                       "parentheses contain 3 - (-5) = 3 + 5 = 8. Then multiply: -2 x 8 = -16. Check "
+                       "by dividing: -16 / (-2) = 8.\n\n"
+                       "**Example 4 — the exponent's base.** Evaluate -3^2 + 4. There are no "
+                       "parentheses around -3, so the exponent applies to 3 first: 3^2 = 9. Then apply "
+                       "the unary minus: -9 + 4 = -5. By contrast, (-3)^2 + 4 = 9 + 4 = 13. The "
+                       "parentheses change the base.\n\n"
+                       "**The procedure.** Scan for the innermost grouping symbols and evaluate inside "
+                       "them. Evaluate powers next, then multiplication and division left to right, then "
+                       "addition and subtraction left to right. Rewrite the expression after each step. "
+                       "Check by substituting the result back into the previous line, and diagnose an "
+                       "error at the first step where the values diverge."
+                   ),
+                   terms=[
+                       ("order of operations", "the agreed ranking of grouping, exponents, multiplication/division and addition/subtraction"),
+                       ("grouping symbols", "parentheses or brackets that mark a sub-expression to evaluate first"),
+                       ("exponent", "a superscript that records repeated multiplication; in 3^2 the exponent is 2"),
+                       ("base", "the number or grouped expression that an exponent applies to"),
+                       ("unary minus", "a minus that means 'the opposite of' rather than subtraction, as in -3 or -(-5)"),
+                       ("left-to-right rule", "when operations share a rank, evaluate them in the order written"),
+                   ]),
             lesson("MATH-L1-02", 3, "Expressions and Substitution",
                    "An expression is a structure; substitution is only valid if every occurrence of the variable is replaced.",
                    "Translate four phrases, simplify two expressions and evaluate one at three values.",
                    "Four translations, two simplified expressions and an evaluation table.",
-                   minutes=45, tags=["expressions", "engine:b1_evaluate"]),
+                   minutes=45, tags=["expressions", "engine:b1_evaluate"],
+                   why=(
+                       "An expression is a recipe, not an answer. 3x + 5 says multiply x by 3, then "
+                       "add 5. The variable is a placeholder; substituting means replacing every "
+                       "occurrence with the same value and preserving the operations. If x = 4, "
+                       "3x + 5 = 17; if x = -2, 3(-2) + 5 = -1. Parentheses matter when the value is "
+                       "negative: 3x with x = -2 is 3(-2), not 3 - 2. Simplifying combines like terms, "
+                       "which have the same variable and exponent. 4x + 3 - 2x + 7 becomes 2x + 10, "
+                       "but 3x + 5 cannot become 8x because 5 is not an x-term. Substitution is also a "
+                       "check: a simplified expression must produce the same value as the original for "
+                       "every substituted value. Evaluate inside grouping first, then exponents, then "
+                       "multiplication and division, then addition and subtraction, keeping each sign "
+                       "attached to its term."
+                   ),
+                   example=(
+                       "**Example 1 — substitute a negative value.** Evaluate 3x + 5 at x = -2. "
+                       "Replace x with (-2): 3(-2) + 5 = -6 + 5 = -1. The parentheses keep the "
+                       "multiplication visible; writing 3 - 2 would subtract instead of multiply and "
+                       "produce 1.\n\n"
+                       "**Example 2 — combine like terms.** Simplify 4x + 3 - 2x + 7. The x-terms "
+                       "are 4x and -2x, giving 2x; the constants are 3 + 7 = 10, so the result is "
+                       "2x + 10. Check at x = 2: the original gives 8 + 3 - 4 + 7 = 14, and the "
+                       "simplified form gives 4 + 10 = 14.\n\n"
+                       "**Example 3 — evaluate a grouped expression.** Evaluate 2(x - 3)^2 at x = 1. "
+                       "Inside the parentheses: 1 - 3 = -2. Square: (-2)^2 = 4. Multiply: 2 x 4 = 8. "
+                       "Check by expanding: 2(x^2 - 6x + 9) = 2x^2 - 12x + 18, which at x = 1 gives "
+                       "2 - 12 + 18 = 8.\n\n"
+                       "**Example 4 — translate the structure.** 'Five less than three times a number "
+                       "n' is 3n - 5, not 5 - 3n; the order follows the phrase. 'The sum of n and "
+                       "four, doubled' is 2(n + 4), not 2n + 4. At n = -1, 3n - 5 = -8, while "
+                       "2(n + 4) = 6. Parentheses encode which operation happens first.\n\n"
+                       "**The procedure.** Name the variable. Replace every occurrence with the same "
+                       "value in parentheses. Evaluate grouping, exponents, multiplication and division, "
+                       "then addition and subtraction. To simplify, combine only like terms and keep "
+                       "the rest. Check by substituting one value into both the original and simplified "
+                       "forms; they must agree."
+                   ),
+                   terms=[
+                       ("variable", "a letter or symbol standing for a number that may change"),
+                       ("expression", "a combination of numbers, variables and operations without an equals sign"),
+                       ("term", "a part of an expression separated by plus or minus signs"),
+                       ("coefficient", "the number multiplying a variable in a term, such as 3 in 3x"),
+                       ("like terms", "terms with the same variable and exponent; only their coefficients combine"),
+                       ("substitution", "replacing a variable with a value, using parentheses when the value is negative or grouped"),
+                   ]),
         ],
     ))
 
@@ -524,17 +653,165 @@ def build() -> dict[str, Any]:
                    "Undo addition before multiplication; keep the equation balanced at every step.",
                    "Solve six equations and annotate the inverse operation at each step.",
                    "Six worked solutions with operation labels.",
-                   minutes=45, tags=["equations", "engine:b1_onestep", "engine:b2_twostep"]),
+                   minutes=45, tags=["equations", "engine:b1_onestep", "engine:b2_twostep"],
+                   why=(
+                       "An equation is a balance: the two sides have the same value. Solving means "
+                       "isolating the variable by undoing operations in reverse order. In 2x + 5 = 17, "
+                       "x is multiplied by 2, then 5 is added. Undo the addition first: subtract 5 from "
+                       "both sides, leaving 2x = 12. Then undo the multiplication: divide both sides by "
+                       "2, giving x = 6. Dividing by 2 first is not wrong as an equation move, but it "
+                       "leaves x + 2.5 = 8.5 and more work; subtracting 5 from only one side breaks the "
+                       "balance entirely. Apply each inverse operation to the whole side, not just the "
+                       "term beside x. For a negative coefficient, keep the sign attached: in "
+                       "-3x + 4 = 13, subtract 4 to get -3x = 9, then divide by -3 to get x = -3. "
+                       "Substitute the value into the original equation as a check: "
+                       "-3(-3) + 4 = 13. A solution is a value that makes the equation true; the check "
+                       "is part of the solution, not decoration."
+                   ),
+                   example=(
+                       "**Example 1 — one step.** Solve x + 7 = 12. The inverse of adding 7 is "
+                       "subtracting 7. Subtract 7 from both sides: x = 5. Check: 5 + 7 = 12.\n\n"
+                       "**Example 2 — two steps.** Solve 2x + 5 = 17. Subtraction undoes the addition: "
+                       "2x = 12. Division undoes the multiplication: x = 6. Check: 2(6) + 5 = 17. "
+                       "Dividing first would give x + 2.5 = 8.5; subtracting 2.5 then gives the same "
+                       "x = 6, but the route is longer.\n\n"
+                       "**Example 3 — a negative coefficient.** Solve -3x + 4 = 13. Subtract 4 from "
+                       "both sides: -3x = 9. Divide both sides by -3: x = -3. Check: "
+                       "-3(-3) + 4 = 9 + 4 = 13. The negative sign belongs to the coefficient, so it "
+                       "must be divided as well, not dropped.\n\n"
+                       "**Example 4 — undoing division.** Solve x/4 - 2 = 3. Add 2 to both sides: "
+                       "x/4 = 5. Multiply both sides by 4: x = 20. Check: 20/4 - 2 = 5 - 2 = 3.\n\n"
+                       "**The procedure.** List the operations applied to the variable. Undo them in "
+                       "reverse order, applying each inverse to both entire sides. Keep the equation "
+                       "balanced after every line. Substitute the result into the original equation and "
+                       "state whether it makes the equation true. If the check fails, find the first line "
+                       "where the two sides stopped being equal."
+                   ),
+                   terms=[
+                       ("equation", "a statement that two expressions have the same value"),
+                       ("solution", "a value of the variable that makes the equation true"),
+                       ("inverse operation", "the operation that undoes another, such as subtraction for addition or division for multiplication"),
+                       ("isolate the variable", "use inverse operations to leave the variable alone on one side of the equation"),
+                       ("balance", "the requirement that every operation be applied to both entire sides of an equation"),
+                       ("coefficient", "the number multiplying the variable, including its sign"),
+                   ]),
             lesson("MATH-L1-03", 2, "Variables on Both Sides",
                    "Collecting variables on one side is a choice that should reduce the number of terms, not increase it.",
                    "Solve four equations with variables on both sides and compare two solution routes.",
                    "Four solutions and a route-comparison note.",
-                   minutes=50, tags=["equations", "engine:b2_bothsides"]),
+                   minutes=50, tags=["equations", "engine:b2_bothsides"],
+                   why=(
+                       "An equation can contain the unknown in both expressions. Collecting the variable "
+                       "terms on one side turns it into a one- or two-step equation. In "
+                       "5x - 3 = 2x + 9, subtract 2x from both sides: 3x - 3 = 9. Then add 3 and divide "
+                       "by 3 to get x = 4. Subtracting 5x instead is also valid: -3 = -3x + 9, so "
+                       "-12 = -3x and x = 4. Both routes preserve equality; subtracting 2x leaves a "
+                       "positive coefficient and fewer sign changes. The goal is not to move every term, "
+                       "but to collect: for an equation with one solution, only one variable term should "
+                       "remain after the variable step. If the variable terms cancel, the result is a "
+                       "statement about constants. A false statement such as 2 = 7 means no solution; a "
+                       "true statement such as 6 = 6 means every real number works. Expand any bracket "
+                       "containing the variable before collecting, and check the result in the original "
+                       "equation, because a simplified line can hide a sign error."
+                   ),
+                   example=(
+                       "**Example 1 — collect to the side with the smaller coefficient.** Solve "
+                       "5x - 3 = 2x + 9. Subtract 2x from both sides: 5x - 2x - 3 = 9, so "
+                       "3x - 3 = 9. Add 3: 3x = 12. Divide by 3: x = 4. Check both sides of the "
+                       "original: 5(4) - 3 = 17 and 2(4) + 9 = 17. Subtracting 5x instead gives "
+                       "-3 = -3x + 9, then -12 = -3x, then x = 4. It is valid, but it leaves a negative "
+                       "coefficient and more sign-sensitive arithmetic. Choosing the move that leaves a "
+                       "positive coefficient is a convenience, not a rule.\n\n"
+                       "**Example 2 — compare two routes.** Solve 2x + 7 = 5x - 8. Route A subtracts "
+                       "2x: 7 = 3x - 8, then 15 = 3x, so x = 5. Route B subtracts 5x: "
+                       "-3x + 7 = -8, then -3x = -15, so x = 5. Check: 2(5) + 7 = 17 and "
+                       "5(5) - 8 = 17. Both routes are valid. Route A avoids a negative coefficient; "
+                       "Route B requires dividing by -3. A route-comparison note should name the "
+                       "operation applied to both sides and say why one route was chosen.\n\n"
+                       "**Example 3 — expand before collecting.** Solve 4(x - 1) = x + 11. Expand the "
+                       "left side: 4x - 4 = x + 11. Subtract x: 3x - 4 = 11. Add 4: 3x = 15. Divide by "
+                       "3: x = 5. Check: 4(5 - 1) = 16 and 5 + 11 = 16. The bracket must be expanded "
+                       "before collecting because the x inside is multiplied by 4, not merely added.\n\n"
+                       "**Example 4 — when the variables cancel.** Solve 3x + 2 = 3x + 7. Subtract 3x "
+                       "from both sides: 2 = 7. This is false for every x, so the equation has no "
+                       "solution. Now solve 2(x + 3) = 2x + 6. Expand: 2x + 6 = 2x + 6. Subtract 2x: "
+                       "6 = 6. This is true for every real number, so the equation is an identity and every "
+                       "real number is a solution. The two cases look similar after collecting, but the "
+                       "constant statement decides: false means no solution; true means every value "
+                       "works. Do not write x = 2 = 7 or x = 6 = 6.\n\n"
+                       "**The procedure.** Expand grouping. Subtract or add a variable term on both sides, "
+                       "preferably the move that leaves a positive coefficient. Move constants, then divide "
+                       "by the remaining coefficient. Check in the original equation. If the variable "
+                       "disappears, classify the constant statement instead of forcing a value for x."
+                   ),
+                   terms=[
+                       ("variable term", "a term containing the unknown, such as 5x or -2x"),
+                       ("collect", "combine like terms so the variable appears in as few terms as possible"),
+                       ("expand", "multiply out a bracket before collecting terms"),
+                       ("identity", "an equation that is true for every value of the variable"),
+                       ("contradiction", "an equation that is true for no value of the variable"),
+                       ("solution set", "the collection of all values that make an equation true"),
+                   ]),
             lesson("MATH-L1-03", 3, "From Words to Equations",
                    "A word problem becomes tractable when the unknown is named and the relationship is written before solving.",
                    "Write and solve three word problems, including one with a boundary condition.",
                    "Three equations, their solutions and a check in the original context.",
-                   minutes=50, tags=["word-problems", "modelling"]),
+                   minutes=50, tags=["word-problems", "modelling"],
+                   why=(
+                       "Word problems are hard because the relationship is in prose, not because the "
+                       "arithmetic is harder. Name the unknown with a symbol and units: let m be miles. "
+                       "Translate each phrase into an expression. A fixed charge plus a per-unit charge "
+                       "becomes 3.50 + 1.25m. The sentence 'the ride cost $16' supplies the equals sign. "
+                       "Once written, solve and check in context: a solution outside the domain (a "
+                       "negative length, more guests than seats, a fractional ticket) is not a valid "
+                       "answer. Define variables before writing equations, and state units. If two "
+                       "quantities are compared, one equation can set them equal. Translate 'is', "
+                       "'costs' and 'totals' to '='; 'per' often signals multiplication; 'more than' "
+                       "signals addition; 'twice' signals multiplication. Avoid translating word order "
+                       "literally: '3 more than twice w' is 2w + 3, not 2(w + 3). A boundary condition "
+                       "is not optional; it decides whether the algebra's number answers the question."
+                   ),
+                   example=(
+                       "**Example 1 — fixed charge plus rate.** A taxi charges $3.50 plus $1.25 per mile. "
+                       "A ride costs $16.00. Let m be the distance in miles, with m >= 0. The fare is "
+                       "3.50 + 1.25m, and the total supplies the equation 3.50 + 1.25m = 16.00. Subtract "
+                       "3.50: 1.25m = 12.50. Divide by 1.25: m = 10. Check: "
+                       "3.50 + 1.25(10) = 16.00. The ride was 10 miles; the units match and m is "
+                       "nonnegative.\n\n"
+                       "**Example 2 — set two plans equal.** Plan A costs $18 per month plus $2 per class. "
+                       "Plan B costs $30 per month plus $1 per class. Let c be the number of classes. "
+                       "The costs are 18 + 2c and 30 + c. Set them equal: 18 + 2c = 30 + c. Subtract c: "
+                       "18 + c = 30, so c = 12. Check: 18 + 2(12) = 42 and 30 + 12 = 42. At 12 classes "
+                       "both plans cost $42. The equation finds the boundary between the plans, not "
+                       "automatically the better plan: below 12 classes Plan A is cheaper, above 12 Plan B "
+                       "is cheaper.\n\n"
+                       "**Example 3 — translate a geometry relationship.** A rectangle is 3 cm longer than "
+                       "twice its width. Its perimeter is 36 cm. Let w be the width in centimetres; then "
+                       "the length is 2w + 3. Perimeter gives 2(w + 2w + 3) = 36. Simplify: "
+                       "2(3w + 3) = 36, then 6w + 6 = 36, then 6w = 30, so w = 5. The length is "
+                       "2(5) + 3 = 13 cm. Check: 2(5 + 13) = 36. The domain requires w > 0, and 5 is "
+                       "valid.\n\n"
+                       "**Example 4 — a boundary condition changes the answer.** A hall charges a fixed "
+                       "$150 plus $8 per guest. The budget is $350, but the room holds at most 20 guests. "
+                       "Let g be the number of guests. The budget equation is 150 + 8g = 350, so 8g = 200 "
+                       "and g = 25. Algebra gives 25, but the capacity boundary is g <= 20, so 25 is "
+                       "outside the domain. At capacity, 150 + 8(20) = 310, which is within budget. The "
+                       "greatest feasible number is 20 guests. The equation answered a different question: "
+                       "how many guests would use the entire budget.\n\n"
+                       "**The procedure.** Write what the variable means, including units and any obvious "
+                       "boundary. Translate each quantity into an expression, then use the relationship to "
+                       "write an equation. Solve it. Check the arithmetic in the original equation, then "
+                       "check the result against the units and the boundary. If the value is outside the "
+                       "domain, state why it is rejected and answer the question that was actually asked."
+                   ),
+                   terms=[
+                       ("unknown", "the quantity a problem asks you to find"),
+                       ("variable definition", "a symbol together with the quantity, units and allowed values it represents"),
+                       ("translate", "convert a phrase or relationship into an algebraic expression or equation"),
+                       ("fixed charge", "an amount paid once, independent of the quantity purchased"),
+                       ("boundary condition", "a limit from the situation that a solution must satisfy"),
+                       ("domain", "the set of values the variable may take in the context of the problem"),
+                   ]),
         ],
     ))
 
@@ -555,17 +832,172 @@ def build() -> dict[str, Any]:
                    "Coordinates are an ordered pair; reversing them changes the point.",
                    "Plot eight points across four quadrants and identify one reflection and one distance.",
                    "A labelled plot and a reflection/distance calculation.",
-                   minutes=40, tags=["coordinates", "engine:c2_distance"]),
+                   minutes=40, tags=["coordinates", "engine:c2_distance"],
+                   why=(
+                       "A point on a plane needs two independent pieces of information: horizontal "
+                       "position and vertical position. The ordered pair (3, -2) means x = 3 and "
+                       "y = -2; (-2, 3) is a different point. The first coordinate moves along the "
+                       "x-axis, right for positive and left for negative. The second moves along the "
+                       "y-axis, up for positive and down for negative. The axes are not quadrants: the "
+                       "four quadrants are the regions between them, numbered counterclockwise from the "
+                       "upper right. Their sign patterns are I (+, +), II (-, +), III (-, -) and "
+                       "IV (+, -). A point on an axis belongs to no quadrant. Reflections flip one "
+                       "sign: across the x-axis the y-coordinate changes sign, across the y-axis the "
+                       "x-coordinate changes sign, and through the origin both change. Distance along a "
+                       "horizontal or vertical line is the absolute difference between the coordinates, "
+                       "not the signed difference. Coordinates are a language; reversing the pair "
+                       "changes the location."
+                   ),
+                   example=(
+                       "**Example 1 — read eight points.** Start at the origin (0, 0). Move right or "
+                       "left by the x-coordinate, then up or down by the y-coordinate.\n\n"
+                       "| Point | Quadrant or axis |\n|---|---|\n"
+                       "| (3, 2) | I |\n"
+                       "| (-3, 2) | II |\n"
+                       "| (-3, -2) | III |\n"
+                       "| (3, -2) | IV |\n"
+                       "| (5, 0) | x-axis |\n"
+                       "| (0, -4) | y-axis |\n"
+                       "| (-2, 5) | II |\n"
+                       "| (4, -3) | IV |\n\n"
+                       "The four symmetric points make the sign pattern visible. The points (5, 0) and "
+                       "(0, -4) lie on axes, so they are not in a quadrant.\n\n"
+                       "**Example 2 — reflect one point three ways.** Reflect (3, -2) across the x-axis: "
+                       "the horizontal position stays, the vertical sign flips, giving (3, 2). Reflect "
+                       "across the y-axis: the vertical position stays, the horizontal sign flips, giving "
+                       "(-3, -2). Reflect through the origin: both signs flip, giving (-3, 2). The "
+                       "reflected point is the same distance from the axis, on the opposite side.\n\n"
+                       "**Example 3 — distance on a row or column.** Find the distance between "
+                       "(-2, 1) and (4, 1). Both points have y = 1, so the segment is horizontal. The "
+                       "horizontal difference is 4 - (-2) = 6, and the distance is |6| = 6 units. For "
+                       "(1, -3) and (1, 2), the x-coordinates match, the vertical difference is "
+                       "2 - (-3) = 5, and the distance is 5 units. Subtract in either order and take the "
+                       "absolute value.\n\n"
+                       "**Example 4 — a diagonal preview.** The distance from (0, 0) to (3, 4) is not "
+                       "3 + 4 = 7. The horizontal and vertical moves form a right triangle with legs 3 "
+                       "and 4. Using a^2 + b^2 = c^2: 3^2 + 4^2 = 9 + 16 = 25, so c = 5. The distance "
+                       "is 5 units. Axis-aligned distance is a single subtraction; diagonal distance needs "
+                       "the two legs and the Pythagorean relationship.\n\n"
+                       "**The procedure.** Begin at the origin. Move by the x-coordinate, then the "
+                       "y-coordinate. Label the point with its ordered pair and classify it by signs. For "
+                       "a reflection, change the sign of the coordinate belonging to the axis being "
+                       "crossed; for the origin, change both. For distance, subtract the coordinates that "
+                       "vary and take the absolute value. Check the plot: the point must sit in the region "
+                       "implied by its signs."
+                   ),
+                   terms=[
+                       ("ordered pair", "two coordinates written in a fixed order, (x, y), locating one point"),
+                       ("x-coordinate", "the first number in an ordered pair; positive is right, negative is left"),
+                       ("y-coordinate", "the second number in an ordered pair; positive is up, negative is down"),
+                       ("origin", "the point (0, 0) where the axes meet"),
+                       ("quadrant", "one of the four regions between the axes, numbered I to IV counterclockwise from the upper right"),
+                       ("reflection", "a flip across an axis or through the origin that changes the sign of one or both coordinates"),
+                   ]),
             lesson("MATH-L1-04", 2, "Slope and Intercept",
                    "Slope is a rate of change; the intercept is the value when the input is zero.",
                    "Calculate slope from two points and from a table, then identify the intercept.",
                    "A slope table and one contextual interpretation.",
-                   minutes=45, tags=["linear", "engine:c2_slope"]),
+                   minutes=45, tags=["linear", "engine:c2_slope"],
+                   why=(
+                       "Slope measures how much the output changes per one-unit change in the input. "
+                       "It is a rate, not just a number. From (1, 3) to (4, 9), y rises 6 while x runs "
+                       "3, so the slope is 6/3 = 2: the output increases by 2 for each additional unit "
+                       "of input. Subtract the coordinates in the same order. Reversing both "
+                       "differences leaves the slope unchanged, but reversing only one changes its "
+                       "sign. A line that falls from left to right has negative slope; a horizontal "
+                       "line has slope 0; a vertical line has undefined slope because the run is zero. "
+                       "The y-intercept is the output when the input is zero. In y = mx + b, b is that "
+                       "starting value and (0, b) is where the graph crosses the y-axis. In context, "
+                       "slope carries units of output per input and the intercept carries output units. "
+                       "A linear model claims the rate stays constant; if the rate changes, a line can "
+                       "only be a local approximation."
+                   ),
+                   example=(
+                       "**Example 1 — slope from two points.** Find the slope and y-intercept of the "
+                       "line through (1, 3) and (4, 9). Use m = (y2 - y1)/(x2 - x1): "
+                       "(9 - 3)/(4 - 1) = 6/3 = 2. The rise is 6 and the run is 3. Substitute "
+                       "(1, 3) into y = mx + b: 3 = 2(1) + b, so b = 1. The equation is y = 2x + 1. "
+                       "Check the other point: 2(4) + 1 = 9. Reversing both differences gives "
+                       "(3 - 9)/(1 - 4) = -6/-3 = 2, the same slope; reversing only one would give -2.\n\n"
+                       "**Example 2 — slope from a table.** The table gives x = 0, 2, 4, 6 and "
+                       "y = 5, 9, 13, 17. Each increase of 2 in x produces an increase of 4 in y, so "
+                       "m = 4/2 = 2. At x = 0, y = 5, so the y-intercept is 5. The equation is "
+                       "y = 2x + 5. Check x = 6: 2(6) + 5 = 17. Constant first differences are the "
+                       "table's evidence for a constant rate.\n\n"
+                       "**Example 3 — interpret both parameters.** A delivery van has value "
+                       "V = 24,000 - 3,000t after t years. The slope is -3,000 dollars per year: the "
+                       "van loses $3,000 of value each year. The intercept is 24,000 dollars, the value "
+                       "when t = 0, or the value when new. After 4 years, V = 24,000 - 12,000 = 12,000. "
+                       "The negative sign is part of the rate and must be interpreted, not dropped.\n\n"
+                       "**Example 4 — horizontal and vertical lines.** The line y = 3 has slope 0: y does "
+                       "not change as x changes, and the y-intercept is 3. The line x = 2 is vertical: "
+                       "its run is 0, so its slope is undefined. It has no y-intercept because it never "
+                       "crosses the y-axis, and it cannot be written as y = mx + b. 'No slope' is not "
+                       "the same as 'slope 0'.\n\n"
+                       "**The procedure.** Identify two points or two rows with constant spacing. "
+                       "Subtract y-values and x-values in the same order, then divide rise by run. Check "
+                       "the sign against the graph. Find b by substituting one point into y = mx + b. "
+                       "State the equation, then attach units to m and b in context. If the run is zero, "
+                       "stop: the slope is undefined, not infinite in ordinary arithmetic."
+                   ),
+                   terms=[
+                       ("slope", "the change in output divided by the change in input between two points"),
+                       ("rise", "the vertical change between two points"),
+                       ("run", "the horizontal change between two points"),
+                       ("y-intercept", "the output value when the input is zero; the point (0, b) on a graph"),
+                       ("slope-intercept form", "the equation y = mx + b, where m is the slope and b is the y-intercept"),
+                       ("rate of change", "how one quantity changes per unit change in another"),
+                   ]),
             lesson("MATH-L1-04", 3, "Linear Models",
                    "A linear model is a claim that the rate of change is approximately constant over the modelled range.",
                    "Fit a line to four points, write the equation and state one reason the model may fail outside the data.",
                    "A plot, equation and scope limitation.",
-                   minutes=50, tags=["modelling", "linear"]),
+                   minutes=50, tags=["modelling", "linear"],
+                   why=(
+                       "A linear model is not the data; it is a claim that the output changes at an "
+                       "approximately constant rate over a stated range. Four points may be close to a "
+                       "line without lying on it; a fitted line summarizes the trend and need not pass "
+                       "through every point. Its slope estimates change per input unit, and its intercept "
+                       "estimates the output at input zero. A residual, actual minus predicted, measures "
+                       "the vertical miss. Small, patternless residuals support the model; growing or "
+                       "curved residuals suggest the linear claim is wrong. Interpolation stays inside "
+                       "the observed range. Extrapolation goes beyond it and assumes the same rate "
+                       "continues, which is often the weakest claim. State the range and one failure "
+                       "mode. A model can be useful inside its scope and false outside it."
+                   ),
+                   example=(
+                       "**Example 1 — fit four points.** A plant is 3.0 cm at week 0, 5.1 cm at "
+                       "week 1, 7.0 cm at week 2 and 8.8 cm at week 3. A line through (0, 3) and "
+                       "(2, 7) has m = (7 - 3)/(2 - 0) = 2 cm per week and b = 3 cm, so "
+                       "h = 2w + 3. Its predictions are 3, 5, 7 and 9 cm. This is one reasonable "
+                       "line, not a uniquely correct one.\n\n"
+                       "**Example 2 — interpret.** The slope is 2 cm per week: about 2 cm of growth "
+                       "each week. The intercept is 3 cm: the height at week 0, not the growth. At "
+                       "week 1.5, h = 2(1.5) + 3 = 6 cm. Because 1.5 is inside 0 to 3, this is "
+                       "interpolation.\n\n"
+                       "**Example 3 — residuals.** Actual minus predicted gives 0, +0.1, 0 and "
+                       "-0.2 cm. The largest absolute miss is 0.2 cm; the residuals are small and "
+                       "show no clear curve, so the line is plausible inside the observed range. No "
+                       "line passes through all four points because they are not exactly collinear.\n\n"
+                       "**Example 4 — scope.** At week 10 the model predicts 23 cm, but the data stop "
+                       "at week 3. This is extrapolation. It assumes the same growth continues; growth "
+                       "may slow as the plant matures, the pot may limit roots, or the season may "
+                       "change. The scope is 0 <= w <= 3, and 23 cm is a hypothesis, not a "
+                       "measurement.\n\n"
+                       "**Procedure.** Plot the points and test whether a straight trend is "
+                       "plausible. Choose a line, compute slope and intercept, and write the equation "
+                       "with units. Compute residuals and look for a pattern. State the observed "
+                       "range, classify estimates as interpolation or extrapolation, and name one "
+                       "reason the rate may change outside that range."
+                   ),
+                   terms=[
+                       ("linear model", "a claim that an output changes at an approximately constant rate over a stated range"),
+                       ("fitted line", "a line chosen to summarize a trend, not necessarily passing through the data points"),
+                       ("residual", "the actual output minus the output predicted by the model"),
+                       ("interpolation", "an estimate inside the observed range of the input"),
+                       ("extrapolation", "an estimate outside the observed range of the input"),
+                       ("scope", "the range of inputs over which a model is claimed to be useful"),
+                   ]),
         ],
     ))
 
@@ -587,17 +1019,159 @@ def build() -> dict[str, Any]:
                    "Perimeter is a length, area is a square measure and volume is a cubic measure; units must match.",
                    "Compute the perimeter, area and volume of three figures and label every unit.",
                    "Three worked figures with dimensional labels.",
-                   minutes=50, tags=["measurement", "engine:c1_rectperim", "engine:c1_rectarea"]),
+                   minutes=50, tags=["measurement", "engine:c1_rectperim", "engine:c1_rectarea"],
+                   why=(
+                       "Perimeter, area and volume answer different questions. Perimeter is the "
+                       "one-dimensional distance around a boundary and is measured in centimetres or "
+                       "metres. Area covers a two-dimensional region and is measured in square units. "
+                       "Volume fills three dimensions and is measured in cubic units. A number without "
+                       "a unit is not a complete measurement. For a rectangle, P = 2(l + w) and "
+                       "A = lw. For a triangle, A = 1/2 bh, where the base and height are "
+                       "perpendicular; the base and height do not determine the perimeter because the "
+                       "side lengths are still unknown. For a rectangular prism, V = lwh, which is "
+                       "also base area times height. Convert every length to the same unit before "
+                       "multiplying. A length conversion is squared in an area and cubed in a volume: "
+                       "1 m = 100 cm, so 1 m^2 = 10,000 cm^2 and 1 m^3 = 1,000,000 cm^3. Dimensions "
+                       "provide a check: adding lengths keeps a length, multiplying two lengths gives "
+                       "a square measure, and multiplying three gives a cubic measure."
+                   ),
+                   example=(
+                       "**Example 1 - rectangle.** A rectangle is 8 cm by 5 cm. Perimeter: "
+                       "P = 2(8 + 5) = 26 cm. Area: A = 8 x 5 = 40 cm^2. The perimeter is a length; "
+                       "the area is a square measure. Doubling the side lengths would double the "
+                       "perimeter but multiply the area by four, not two.\n\n"
+                       "**Example 2 - triangle.** A triangle has base 12 cm and perpendicular height "
+                       "7 cm. Area: A = 1/2 x 12 x 7 = 42 cm^2. The perimeter cannot be found from "
+                       "the base and height alone: the two slanted side lengths are missing. Base and "
+                       "height determine area, not boundary length.\n\n"
+                       "**Example 3 - rectangular prism.** A box is 6 cm by 4 cm by 3 cm. Its base "
+                       "area is 6 x 4 = 24 cm^2; multiplying by the height gives V = 24 x 3 = 72 cm^3, "
+                       "the same as 6 x 4 x 3. The answer is cubic because three lengths are "
+                       "multiplied.\n\n"
+                       "**Example 4 - convert before multiplying.** A rectangle is 1.2 m by 50 cm. "
+                       "Convert 50 cm to 0.5 m. Then P = 2(1.2 + 0.5) = 3.4 m and "
+                       "A = 1.2 x 0.5 = 0.6 m^2. In centimetres the sides are 120 cm and 50 cm, so "
+                       "A = 6,000 cm^2; 0.6 m^2 x 10,000 = 6,000 cm^2, which agrees. Mixing metres "
+                       "and centimetres without converting would produce a meaningless number.\n\n"
+                       "**Procedure.** Name the figure and the quantity requested. Convert all lengths "
+                       "to one unit. Choose the formula and verify that its dimensions match the "
+                       "answer: boundary -> length, covering -> square, filling -> cubic. Compute, "
+                       "attach the unit, and check the magnitude against an estimate."
+                   ),
+                   terms=[
+                       ("perimeter", "the one-dimensional distance around a closed boundary"),
+                       ("area", "the two-dimensional amount of surface inside a boundary, measured in square units"),
+                       ("volume", "the three-dimensional space inside a solid, measured in cubic units"),
+                       ("square unit", "the area of a square with one unit on each side, such as cm^2"),
+                       ("cubic unit", "the volume of a cube with one unit on each edge, such as cm^3"),
+                       ("rectangular prism", "a box with six rectangular faces, with volume lwh"),
+                   ]),
             lesson("MATH-L2-01", 2, "Angles and Polygons",
                    "Angle relationships are constraints; a diagram that violates them cannot be to scale.",
                    "Find missing angles in two polygons and one parallel-line diagram.",
                    "Three diagrams with the angle relationship named at each step.",
-                   minutes=50, tags=["geometry", "engine:c1_triangle_angle"]),
+                   minutes=50, tags=["geometry", "engine:c1_triangle_angle"],
+                   why=(
+                       "Angle relationships are constraints, not suggestions. Angles on a straight "
+                       "line total 180 degrees, angles around a point total 360 degrees, and a "
+                       "triangle's interior angles total 180 degrees. A polygon with n sides can be "
+                       "split into n - 2 triangles from one vertex, so its interior angles total "
+                       "(n - 2) x 180 degrees; a quadrilateral is the n = 4 case, with 360 degrees. "
+                       "If supplied angles violate these totals, no such figure exists, and no drawing "
+                       "can rescue it. Parallel lines cut by a transversal create equal corresponding "
+                       "and alternate interior angles, while co-interior angles on the same side total "
+                       "180 degrees. A regular polygon has equal sides and equal interior angles, so "
+                       "divide the total by n. A diagram is an illustration, not a measurement: never "
+                       "infer an angle from how it looks, and never assume lines are parallel unless "
+                       "the problem states it. Mark the relationship at each step."
+                   ),
+                   example=(
+                       "**Example 1 - triangle.** A triangle has interior angles 48 degrees and "
+                       "63 degrees. The known total is 48 + 63 = 111 degrees. Since the interior "
+                       "angles total 180 degrees, x = 180 - 111 = 69 degrees. Check: "
+                       "48 + 63 + 69 = 180. A triangle labelled 100, 90 and 20 degrees would total "
+                       "210 degrees and cannot exist, no matter how it is drawn.\n\n"
+                       "**Example 2 - quadrilateral.** A quadrilateral has angles 95, 110, 78 and x "
+                       "degrees. The known total is 95 + 110 + 78 = 283 degrees. A quadrilateral's "
+                       "interior angles total 360 degrees, so x = 360 - 283 = 77 degrees. Check: "
+                       "283 + 77 = 360. The same n - 2 rule gives (4 - 2) x 180 = 360.\n\n"
+                       "**Example 3 - parallel lines.** Two parallel lines are cut by a transversal. "
+                       "A marked angle is 115 degrees. Its co-interior partner on the same side of the "
+                       "transversal is x, so x = 180 - 115 = 65 degrees. Its alternate interior partner "
+                       "is y, and alternate interior angles are equal, so y = 115 degrees. Check: "
+                       "65 + 115 = 180. If the lines were not stated to be parallel, none of these "
+                       "equalities would be licensed.\n\n"
+                       "**Example 4 - regular hexagon.** A hexagon has n = 6 sides. Its interior angle "
+                       "sum is (6 - 2) x 180 = 4 x 180 = 720 degrees. In a regular hexagon every "
+                       "interior angle is equal, so each is 720 / 6 = 120 degrees. Its exterior angle "
+                       "is 180 - 120 = 60 degrees, and six exterior angles total 360 degrees, which "
+                       "checks. Regularity is an extra condition: the sum alone does not make all "
+                       "angles equal.\n\n"
+                       "**Procedure.** Mark every known angle and identify the polygon or the parallel "
+                       "line configuration. Name the relationship before writing an equation: triangle "
+                       "sum, polygon sum, equal alternate interior angles, or supplementary co-interior "
+                       "angles. Solve, then check the total or the pair. Count sides carefully for the "
+                       "polygon formula, and state explicitly when a diagram is only schematic."
+                   ),
+                   terms=[
+                       ("interior angle", "an angle inside a polygon at one of its vertices"),
+                       ("polygon", "a closed plane figure made of straight sides that do not cross"),
+                       ("transversal", "a line that crosses two or more other lines"),
+                       ("alternate interior angles", "interior angles on opposite sides of a transversal between two lines; equal when the lines are parallel"),
+                       ("co-interior angles", "interior angles on the same side of a transversal between two lines; supplementary when the lines are parallel"),
+                       ("regular polygon", "a polygon with all sides equal and all interior angles equal"),
+                   ]),
             lesson("MATH-L2-01", 3, "Composite Figures",
                    "A composite figure is decomposed into parts whose formulas are known; overlapping regions must be subtracted.",
                    "Compute the area of a composite figure two ways and resolve the difference.",
                    "Two solutions and a reconciliation note.",
-                   minutes=55, tags=["geometry", "decomposition"]),
+                   minutes=55, tags=["geometry", "decomposition"],
+                   why=(
+                       "A composite figure has no single area formula. It is handled by decomposing it "
+                       "into rectangles, triangles or other shapes whose formulas are already known. "
+                       "The decomposition must cover every region exactly once. There are two reliable "
+                       "strategies: split the figure into non-overlapping parts and add, or enclose it "
+                       "in a larger shape and subtract the missing parts. An L-shape can be split "
+                       "vertically or horizontally; both routes must give the same area. If two "
+                       "rectangles overlap, adding their areas counts the intersection twice, so "
+                       "subtract it once. If the routes disagree, look for a gap, an overlap or an "
+                       "unconverted unit before changing the arithmetic. Area is reported in square "
+                       "units. Perimeter is different: only the outer boundary counts, and internal "
+                       "cut lines are not part of it. A diagram is schematic, so calculate from the "
+                       "labelled lengths rather than appearance."
+                   ),
+                   example=(
+                       "**Example 1 - split an L-shape.** A room is a 10 m by 8 m rectangle with a "
+                       "4 m by 3 m rectangular cutout at one corner. Split the remaining shape into a "
+                       "6 m by 8 m rectangle and a 4 m by 5 m rectangle: 48 + 20 = 68 m^2. The cutout "
+                       "removes 12 m^2 from the 80 m^2 outer rectangle, so 80 - 12 = 68 m^2. A "
+                       "horizontal split gives 10 x 5 = 50 and 6 x 3 = 18, again 68 m^2. All three "
+                       "accounts agree because they cover the same region exactly once.\n\n"
+                       "**Example 2 - do not double-count an overlap.** Two rectangles have areas "
+                       "6 x 4 = 24 m^2 and 4 x 3 = 12 m^2, and their 2 m by 2 m intersection lies "
+                       "inside both. Adding gives 36 m^2, but the overlap has been counted twice. "
+                       "Subtract it once: 36 - 4 = 32 m^2. The union is 32 m^2, not 36 m^2. The "
+                       "subtraction is licensed only because the overlap dimensions are known.\n\n"
+                       "**Example 3 - rectangle plus triangle.** A shed has a 6 m by 4 m rectangular "
+                       "body and a triangular roof with base 6 m and perpendicular height 3 m. "
+                       "Rectangle: 24 m^2. Triangle: 1/2 x 6 x 3 = 9 m^2. Total: 33 m^2. The roof "
+                       "height is perpendicular to the base, not the slanted roof edge. The perimeter "
+                       "cannot be completed from these labels because the two roof slopes are unknown.\n\n"
+                       "**Procedure.** Sketch the figure and label every relevant length. Choose a "
+                       "decomposition, then mark each part so that no region is missed or counted "
+                       "twice. Compute each part in the same unit, add non-overlapping parts or "
+                       "subtract cutouts and overlaps, and attach square units. Recompute by a "
+                       "different decomposition and reconcile the two results. Estimate first so a "
+                       "unit or scale error is visible."
+                   ),
+                   terms=[
+                       ("composite figure", "a shape made by combining two or more simpler shapes"),
+                       ("decompose", "split a figure into simpler parts whose areas can be calculated"),
+                       ("overlapping region", "the intersection counted by more than one part and therefore subtracted once"),
+                       ("cutout", "a region removed from a larger shape and subtracted from its area"),
+                       ("additive method", "split the figure into non-overlapping parts and add their areas"),
+                       ("subtractive method", "enclose the figure in a larger shape and subtract the missing regions"),
+                   ]),
         ],
     ))
 
@@ -618,18 +1192,157 @@ def build() -> dict[str, Any]:
                    "The theorem relates the squares on the legs to the square on the hypotenuse; the converse tests the relationship.",
                    "Verify the theorem for two triples and use the converse to classify three triangles.",
                    "A verification table and a classification with reasons.",
-                   minutes=50, tags=["pythagoras", "engine:c2_pyth_hyp", "engine:c2_pyth_leg"]),
+                   minutes=50, tags=["pythagoras", "engine:c2_pyth_hyp", "engine:c2_pyth_leg"],
+                   why=(
+                       "The Pythagorean theorem applies to a right triangle: a^2 + b^2 = c^2, where a "
+                       "and b are the legs and c is the hypotenuse, opposite the right angle. The "
+                       "hypotenuse is always the longest side, so identify it before substituting. The "
+                       "theorem is a relationship among areas: the squares on the two legs together "
+                       "have the same area as the square on the hypotenuse. Its converse runs the "
+                       "logic backward. For a triangle whose longest side is c, if c^2 = a^2 + b^2 the "
+                       "triangle is right; if c^2 < a^2 + b^2 it is acute; if c^2 > a^2 + b^2 it is "
+                       "obtuse. The comparison is valid only when c is the longest side. A table of "
+                       "two triples verifies those examples but does not prove the theorem for every "
+                       "right triangle. Lengths are positive, so reject a negative square root. Keep "
+                       "exact squares until the final root when possible."
+                   ),
+                   example=(
+                       "**Example 1 - verify two triples.** For sides 3, 4 and hypotenuse 5: "
+                       "3^2 + 4^2 = 9 + 16 = 25 = 5^2. For sides 5, 12 and hypotenuse 13: "
+                       "5^2 + 12^2 = 25 + 144 = 169 = 13^2. Both satisfy the theorem. The table "
+                       "confirms these two cases; a general proof needs an argument that covers every "
+                       "right triangle, not two examples.\n\n"
+                       "**Example 2 - find the hypotenuse.** A right triangle has legs 6 cm and 8 cm. "
+                       "c^2 = 6^2 + 8^2 = 36 + 64 = 100, so c = 10 cm. The positive root is required "
+                       "because a length cannot be negative. Check: 6^2 + 8^2 = 10^2.\n\n"
+                       "**Example 3 - find a missing leg.** A right triangle has hypotenuse 13 m and "
+                       "one leg 5 m. Then 5^2 + b^2 = 13^2, so 25 + b^2 = 169 and b^2 = 144. Thus "
+                       "b = 12 m; the negative root is rejected. Check: 5^2 + 12^2 = 25 + 144 = 169. "
+                       "The hypotenuse is not a leg; substituting 13 as a leg would reverse the "
+                       "equation.\n\n"
+                       "**Example 4 - classify by the converse.** Order each triple so c is longest. "
+                       "For 6, 8, 10: 36 + 64 = 100 = 10^2, so it is right. For 5, 6, 8: "
+                       "25 + 36 = 61 < 64 = 8^2, so the angle opposite 8 is obtuse and the triangle "
+                       "is obtuse. For 4, 5, 6: 16 + 25 = 41 > 36 = 6^2, so all three angles are "
+                       "acute and the triangle is acute. Equality, less-than and greater-than give "
+                       "three different classifications.\n\n"
+                       "**Procedure.** Identify the right angle and hypotenuse, or order the three "
+                       "sides with the longest last. Substitute the legs and hypotenuse into "
+                       "a^2 + b^2 = c^2. Solve, taking the positive root for a length. For the "
+                       "converse, compare c^2 with a^2 + b^2: equal means right, c^2 smaller means "
+                       "acute, c^2 larger means obtuse. Check the result against the diagram and the "
+                       "triangle inequality."
+                   ),
+                   terms=[
+                       ("right triangle", "a triangle with one interior angle of 90 degrees"),
+                       ("leg", "one of the two sides that form the right angle"),
+                       ("hypotenuse", "the side opposite the right angle; the longest side of a right triangle"),
+                       ("Pythagorean theorem", "the relationship a^2 + b^2 = c^2 for the legs and hypotenuse of a right triangle"),
+                       ("converse", "the reverse conditional: if the side squares satisfy the relationship, the triangle is right"),
+                       ("acute triangle", "a triangle with all three interior angles less than 90 degrees"),
+                       ("obtuse triangle", "a triangle with one interior angle greater than 90 degrees"),
+                   ]),
             lesson("MATH-L2-02", 2, "Radicals and Exact Answers",
                    "Simplifying a radical extracts perfect-square factors; an exact answer is often more informative than a decimal.",
                    "Simplify six radicals and estimate each to one decimal place.",
                    "A simplification table with exact and approximate columns.",
-                   minutes=50, tags=["radicals", "engine:b4_radical"]),
+                   minutes=50, tags=["radicals", "engine:b4_radical"],
+                   why=(
+                       "The square root of n is the nonnegative number whose square is n. Simplifying "
+                       "a radical extracts the largest perfect-square factor: sqrt(a^2 b) = a sqrt(b) "
+                       "for nonnegative a. The result is exact; a decimal is only an approximation. "
+                       "Choose the largest square factor to avoid repeated steps: 72 = 36 x 2 gives "
+                       "6 sqrt(2) directly, while 4 x 18 needs another extraction. Coefficients "
+                       "multiply outside the radical. Only like radicals can be added or subtracted: "
+                       "3 sqrt(2) + 2 sqrt(2) = 5 sqrt(2), but sqrt(18) + sqrt(8) is not sqrt(26); "
+                       "simplify each term first. Estimate a radical by bounding it between consecutive "
+                       "perfect squares, such as 7^2 = 49 < 50 < 64 = 8^2. Refine only as far as the "
+                       "question needs. In geometry, take the positive root for a length. A simplified "
+                       "radical has no perfect-square factor greater than 1 under the radical."
+                   ),
+                   example=(
+                       "**Example 1 - extract the largest square.** Simplify sqrt(72). Since "
+                       "72 = 36 x 2 and 36 is a perfect square, sqrt(72) = sqrt(36) x sqrt(2) = "
+                       "6 sqrt(2). Check by squaring: (6 sqrt(2))^2 = 36 x 2 = 72. The decimal "
+                       "sqrt(72) is about 8.5, but 6 sqrt(2) is the exact form.\n\n"
+                       "**Example 2 - six-radical table.**\n\n"
+                       "| Radical | Exact form | Approximate |\n|---|---|---:|\n"
+                       "| sqrt(32) | 4 sqrt(2) | 5.7 |\n"
+                       "| sqrt(50) | 5 sqrt(2) | 7.1 |\n"
+                       "| sqrt(18) | 3 sqrt(2) | 4.2 |\n"
+                       "| sqrt(48) | 4 sqrt(3) | 6.9 |\n"
+                       "| sqrt(75) | 5 sqrt(3) | 8.7 |\n"
+                       "| sqrt(80) | 4 sqrt(5) | 8.9 |\n\n"
+                       "Each exact form uses the largest perfect-square factor: 32 = 16 x 2, "
+                       "50 = 25 x 2, 18 = 9 x 2, 48 = 16 x 3, 75 = 25 x 3 and 80 = 16 x 5.\n\n"
+                       "**Example 3 - estimate without a calculator.** Estimate sqrt(50) to one decimal "
+                       "place. Since 7^2 = 49 and 8^2 = 64, the root lies between 7 and 8 and is close "
+                       "to 7. Now 7.1^2 = 50.41 and 7.05^2 = 49.70, so the root is between 7.05 and "
+                       "7.1. To one decimal place it is 7.1. The exact form is 5 sqrt(2).\n\n"
+                       "**Example 4 - add only like radicals.** Simplify sqrt(18) + sqrt(8). First "
+                       "write sqrt(18) = 3 sqrt(2) and sqrt(8) = 2 sqrt(2). The radicals are alike, so "
+                       "add the coefficients: 3 sqrt(2) + 2 sqrt(2) = 5 sqrt(2), about 7.1. Adding the "
+                       "radicands gives sqrt(26), about 5.1, which is not equal; radicals are not "
+                       "added by adding the numbers underneath.\n\n"
+                       "**Procedure.** Find the largest perfect-square factor of the radicand. Split "
+                       "the root, evaluate the square root of the perfect square, and write the "
+                       "coefficient outside. Check by squaring the result. For an estimate, bracket "
+                       "between perfect squares, test one decimal place, and round only at the end. Add "
+                       "or subtract radicals only after simplifying and confirming that the radicands "
+                       "match."
+                   ),
+                   terms=[
+                       ("square root", "a nonnegative number whose square equals the radicand"),
+                       ("radical expression", "an expression containing a root, such as sqrt(18)"),
+                       ("radicand", "the number or expression under the radical sign"),
+                       ("perfect square", "a number that is the square of an integer, such as 1, 4, 9, 16 or 25"),
+                       ("simplest radical form", "a radical with no perfect-square factor greater than 1 in the radicand"),
+                       ("like radicals", "radicals with the same index and radicand, which can be added or subtracted"),
+                   ]),
             lesson("MATH-L2-02", 3, "Distance and Applications",
                    "Distance in the plane is a Pythagorean relationship in disguise.",
                    "Derive the distance formula from a right triangle and solve three distance problems.",
                    "A derivation, three solutions and a unit check.",
                    minutes=55, tags=["distance", "engine:c2_distance"],
-                   deep="qaz_academy/lessons/mathematics/MATH-L2-02-03.md"),
+                   deep="qaz_academy/lessons/mathematics/MATH-L2-02-03.md",
+                   why=(
+                       "The distance formula is Pythagoras applied to coordinates. The horizontal "
+                       "difference x2 - x1 and the vertical difference y2 - y1 are the legs of a right "
+                       "triangle, and the segment between the points is the hypotenuse. Squaring each "
+                       "difference removes its sign, so subtracting in either order gives the same "
+                       "distance. The result is d = sqrt((x2 - x1)^2 + (y2 - y1)^2), with the positive "
+                       "root because distance is non-negative. Keep an exact radical when the "
+                       "question asks for exact distance, and label any decimal as an approximation. "
+                       "The formula assumes a Euclidean plane and coordinates in the same unit; it "
+                       "does not compute a route along streets or repair mismatched units. Check that "
+                       "the answer is at least the larger leg and no greater than the sum of the legs."
+                   ),
+                   example=(
+                       "**Derivation.** For P(x1, y1) and Q(x2, y2), the horizontal leg is "
+                       "|x2 - x1| and the vertical leg is |y2 - y1|. By the Pythagorean theorem, "
+                       "PQ^2 = (x2 - x1)^2 + (y2 - y1)^2, so "
+                       "PQ = sqrt((x2 - x1)^2 + (y2 - y1)^2).\n\n"
+                       "**Example 1 - a 3-4-5 pair.** Between (1, 2) and (4, 6), the differences are "
+                       "3 and 4. Then d = sqrt(3^2 + 4^2) = sqrt(25) = 5 units. Reversing both "
+                       "differences gives -3 and -4, whose squares are still 9 and 16.\n\n"
+                       "**Example 2 - a non-integer distance.** Between (0, 0) and (2, 3), "
+                       "d = sqrt(2^2 + 3^2) = sqrt(13), about 3.6 units. The exact form is sqrt(13); "
+                       "3.6 is only an approximation.\n\n"
+                       "**Example 3 - a vertical segment.** Between (4, -1) and (4, 5), the horizontal "
+                       "difference is 0 and the vertical difference is 6. Thus d = sqrt(0^2 + 6^2) = "
+                       "6 units, the same as the absolute difference of the y-coordinates.\n\n"
+                       "**Unit audit.** If both coordinates are in metres, the distance is in metres. "
+                       "If one coordinate is in centimetres and the other in metres, convert first; "
+                       "the formula cannot repair mixed units."
+                   ),
+                   terms=[
+                       ("distance formula", "d = sqrt((x2 - x1)^2 + (y2 - y1)^2), the Pythagorean relationship between coordinate differences"),
+                       ("coordinate difference", "the change in x or y between two points; it is squared in the distance formula"),
+                       ("hypotenuse", "the side opposite the right angle; here, the segment joining the two points"),
+                       ("right triangle", "a triangle with one 90-degree angle, formed by the horizontal and vertical legs"),
+                       ("exact form", "a simplified radical such as sqrt(13), not replaced by a rounded decimal"),
+                       ("approximation", "a decimal close to the exact value, reported only to the needed precision"),
+                   ]),
         ],
     ))
 
@@ -650,17 +1363,148 @@ def build() -> dict[str, Any]:
                    "f(x) is an output, not a product; the notation names the rule and the input.",
                    "Evaluate four functions at three inputs and solve one backward problem.",
                    "An evaluation table and one inverse solution.",
-                   minutes=50, tags=["functions", "engine:b4_function"]),
+                   minutes=50, tags=["functions", "engine:b4_function"],
+                   why=(
+                       "A function assigns exactly one output to each allowed input. f(x) means the "
+                       "output of the rule f at input x, not f multiplied by x. The name f identifies "
+                       "the rule; x is a placeholder. To evaluate f(3), replace every occurrence of x "
+                       "in the rule with 3 and compute. Different inputs may produce the same output, "
+                       "and a constant function does so deliberately. To solve f(x) = 13, write the "
+                       "rule as an equation and undo the operations. An input-output table records "
+                       "several evaluations at once. Function notation is a naming convention, not "
+                       "multiplication; f(2) is not f times 2."
+                   ),
+                   example=(
+                       "**Example 1 - a four-function table.** For x = -1, 0 and 4: "
+                       "f(x) = 3x - 2 gives -5, -2 and 10; g(x) = x^2 + 1 gives 2, 1 and 17; "
+                       "h(x) = |x - 3| gives 4, 3 and 1; p(x) = 7 gives 7, 7 and 7. Each column is "
+                       "one input, and each entry is the output of that named rule.\\n\\n"
+                       "**Example 2 - solve backward.** If f(x) = 3x - 2 and f(x) = 13, then "
+                       "3x - 2 = 13. Add 2: 3x = 15. Divide by 3: x = 5. Check "
+                       "f(5) = 15 - 2 = 13. The backward problem asks for the input that produces a "
+                       "given output.\\n\\n"
+                       "**Example 3 - notation is not multiplication.** For h(x) = |x - 3|, "
+                       "h(-2) = |-2 - 3| = 5 and h(2) = |2 - 3| = 1. The notation h(-2) does not mean "
+                       "h times -2. Substituting a negative input requires parentheses so the sign "
+                       "is included in the calculation.\\n\\n"
+                       "**Example 4 - a contextual rule.** A delivery charge is C(n) = 4n + 10 "
+                       "dollars for n items. C(6) = 24 + 10 = 34 dollars. If C(n) = 50, then "
+                       "4n + 10 = 50, so 4n = 40 and n = 10 items. The input and output carry "
+                       "different units.\\n\\n"
+                       "**Procedure.** Identify the function name and the input. Substitute the input "
+                       "for every x, using parentheses for negatives. Follow the order of operations. "
+                       "For a backward problem, set the rule equal to the output and solve. State the "
+                       "input and output with their units, and check by substituting the result."
+                   ),
+                   terms=[
+                       ("function", "a rule that assigns exactly one output to each allowed input"),
+                       ("input", "the value substituted into a function, often denoted x"),
+                       ("output", "the value a function produces for an input, written f(x)"),
+                       ("function notation", "the notation f(x), naming the rule f and its input x"),
+                       ("evaluate", "substitute a specific input and compute the output"),
+                       ("backward problem", "find the input that produces a given output by solving an equation"),
+                   ]),
             lesson("MATH-L2-03", 2, "Domain, Range and Graphs",
                    "The domain is the set of allowed inputs; the range is the set of produced outputs.",
                    "Find domain and range for three functions from their graphs and equations.",
                    "A table and one restricted-domain justification.",
-                   minutes=50, tags=["functions", "domain-range"]),
+                   minutes=50, tags=["functions", "domain-range"],
+                   why=(
+                       "The domain is the set of allowed inputs; the range is the set of outputs the "
+                       "function actually produces. A formula alone does not state its domain. A "
+                       "polynomial usually accepts every real input, a fraction excludes values that "
+                       "make the denominator zero, and an even root requires a non-negative radicand. "
+                       "On a graph, the domain is the horizontal coverage and the range is the "
+                       "vertical coverage; endpoints and asymptotes must be stated. The vertical line "
+                       "test decides whether a graph is a function: if any vertical line meets the "
+                       "graph more than once, one input has multiple outputs. Context can restrict the "
+                       "domain to whole or non-negative values, which changes the range. State the "
+                       "domain first, then derive the range from the outputs that are actually "
+                       "produced."
+                   ),
+                   example=(
+                       "**Example 1 - a line.** For f(x) = 2x + 1, every real x is allowed and every "
+                       "real y is produced. Domain: all real numbers. Range: all real numbers. The "
+                       "graph continues in both directions, so there is no endpoint to exclude.\\n\\n"
+                       "**Example 2 - a parabola.** For g(x) = x^2, every real x is allowed. The "
+                       "square is never negative and reaches 0 at x = 0, so the range is y >= 0. "
+                       "Domain: all real numbers; range: y >= 0. The graph has a minimum at (0, 0), "
+                       "not a maximum.\\n\\n"
+                       "**Example 3 - a square root.** For h(x) = sqrt(x - 3), the radicand must be "
+                       "non-negative: x - 3 >= 0, so x >= 3. The principal square root is non-negative, "
+                       "so the range is y >= 0. The graph starts at (3, 0). An input such as x = 2 is "
+                       "excluded because sqrt(-1) is not real.\\n\\n"
+                       "**Example 4 - a restricted context.** A ticket cost is C(n) = 8n + 15 dollars "
+                       "for n tickets. Since tickets are counted in whole non-negative numbers, the "
+                       "domain is n = 0, 1, 2, ...; the graph is a set of points, not a continuous "
+                       "line. The range is 15, 23, 31, ... dollars. Negative n is meaningless even "
+                       "though the formula could evaluate it.\\n\\n"
+                       "**Procedure.** Identify excluded inputs from denominators, even roots and "
+                       "context. State the domain. Inspect the graph or rule for the smallest and "
+                       "largest produced outputs, including whether endpoints are included. Use the "
+                       "vertical line test before calling a graph a function. Write domain and range "
+                       "with inequalities or interval notation and justify every exclusion."
+                   ),
+                   terms=[
+                       ("domain", "the set of inputs for which a function is defined"),
+                       ("range", "the set of outputs a function actually produces"),
+                       ("restricted domain", "a domain limited by division, roots or the meaning of the context"),
+                       ("vertical line test", "a graph is a function only if no vertical line meets it more than once"),
+                       ("interval notation", "a compact way to write a continuous set of values, such as [3, infinity)"),
+                       ("discrete domain", "a domain made of separate values, such as whole numbers, rather than a continuous interval"),
+                   ]),
             lesson("MATH-L2-03", 3, "Transformations",
                    "A transformation changes a parent graph in a predictable way; the order of transformations matters.",
                    "Graph a parent function and three transformations, then describe each shift in words.",
                    "Four graphs and a transformation description table.",
-                   minutes=55, tags=["functions", "transformations"]),
+                   minutes=55, tags=["functions", "transformations"],
+                   why=(
+                       "A transformation changes a parent graph by a predictable rule. Changes outside the "
+                       "function affect outputs: f(x) + k shifts the graph up by k, -f(x) reflects it "
+                       "across the x-axis, and a f(x) stretches it vertically by a factor of a when a > 1. "
+                       "Changes inside the function affect inputs and often feel reversed: f(x - h) "
+                       "shifts the graph right by h, f(-x) reflects it across the y-axis, and f(bx) "
+                       "compresses it horizontally by a factor of 1/b. Order matters when several "
+                       "vertical changes are combined. In 2f(x) + 3, the outputs are doubled first and "
+                       "then increased by 3; in 2(f(x) + 3), the outputs are increased first and then "
+                       "doubled, which adds 6 rather than 3. For a f(x - h) + k, shift horizontally by "
+                       "h, stretch vertically by a, then shift vertically by k. Track anchor points and "
+                       "the vertex, not just the shape."
+                   ),
+                   example=(
+                       "**Example 1 - the parent graph.** For f(x) = x^2, the table is x = -2, -1, 0, "
+                       "1, 2 and y = 4, 1, 0, 1, 4. The vertex is (0, 0) and the graph opens upward. "
+                       "Every transformation can be checked by tracking this vertex and one or two "
+                       "symmetric points.\n\n"
+                       "**Example 2 - a vertical shift.** y = f(x) + 3 = x^2 + 3 adds 3 to every output. "
+                       "The vertex moves from (0, 0) to (0, 3), and the points (-2, 4) and (2, 4) move "
+                       "to (-2, 7) and (2, 7). The shape and horizontal position are unchanged. A "
+                       "subtraction would shift the graph down instead.\n\n"
+                       "**Example 3 - a horizontal shift.** y = f(x - 2) = (x - 2)^2 replaces x by "
+                       "x - 2. The vertex moves from (0, 0) to (2, 0), so the graph shifts right 2, "
+                       "not left. Check x = 0: (0 - 2)^2 = 4, the same height the parent had at x = -2. "
+                       "For f(x + 3), the shift is left 3 because x + 3 = x - (-3).\n\n"
+                       "**Example 4 - a combined transformation.** y = 2(x - 1)^2 + 3 starts from x^2. "
+                       "Shift right 1: vertex (1, 0). Stretch vertically by 2: the points one unit from "
+                       "the vertex rise from 1 to 2. Shift up 3: vertex (1, 3), and x = 0 and x = 2 "
+                       "both give y = 5. The order is horizontal shift, vertical stretch, vertical "
+                       "shift. By contrast, 2((x - 1)^2 + 3) gives vertex (1, 6), because the upward "
+                       "shift is doubled. The parentheses change the result.\n\n"
+                       "**Procedure.** Identify the parent function and its anchor points. Read inside "
+                       "changes as input changes and outside changes as output changes. Apply the "
+                       "horizontal shift, then the vertical stretch or reflection, then the vertical "
+                       "shift. Recompute the vertex and two symmetric points. Check the direction of "
+                       "each shift against a sample input, especially when the inside sign looks "
+                       "backward."
+                   ),
+                   terms=[
+                       ("transformation", "a rule that changes a parent graph's position, orientation or shape"),
+                       ("parent function", "the basic function before shifts, reflections or stretches"),
+                       ("translation", "a shift of every point by the same horizontal or vertical amount"),
+                       ("reflection", "a flip across an axis, caused by a negative outside or inside the function"),
+                       ("vertical stretch", "a multiplication of every output by a factor greater than 1"),
+                       ("order of transformations", "the sequence in which horizontal shifts, stretches, reflections and vertical shifts are applied"),
+                   ]),
         ],
     ))
 
@@ -681,17 +1525,159 @@ def build() -> dict[str, Any]:
                    "A graph shows the intersection; substitution turns the system into one equation.",
                    "Solve two systems by graphing and substitution, including one with no solution.",
                    "Two solutions and a no-solution explanation.",
-                   minutes=55, tags=["systems", "engine:b3_system"]),
+                   minutes=55, tags=["systems", "engine:b3_system"],
+                   why=(
+                       "A system of equations asks for values that make both equations true at the same "
+                       "time. On a graph, each linear equation is a line; a solution is a point where "
+                       "the lines intersect. Parallel lines never meet, so they represent no solution. "
+                       "If the two equations describe the same line, every point on that line is a "
+                       "solution, so there are infinitely many. Substitution turns a system into one "
+                       "equation: solve one equation for a variable, substitute that expression into "
+                       "the other equation, and solve. Substitute into the other equation, not back "
+                       "into the one just rearranged, or the result is a tautology. After finding one "
+                       "value, back-substitute to find the other and check the ordered pair in both "
+                       "original equations. A graph gives a quick visual estimate; substitution gives "
+                       "an exact value. The two methods must agree."
+                   ),
+                   example=(
+                       "**Example 1 - graphing.** Solve y = 2x + 1 and y = -x + 4. The first line "
+                       "passes through (0, 1) and (1, 3); the second passes through (0, 4) and "
+                       "(1, 3). They intersect at (1, 3). Check: 3 = 2(1) + 1 and 3 = -1 + 4. The "
+                       "intersection is the one ordered pair that satisfies both equations.\\n\\n"
+                       "**Example 2 - substitution.** Solve x + y = 5 and 2x - y = 1. From the first "
+                       "equation, y = 5 - x. Substitute into the second, not the first: "
+                       "2x - (5 - x) = 1. Then 3x - 5 = 1, so 3x = 6 and x = 2. Back-substitute: "
+                       "y = 5 - 2 = 3. The solution is (2, 3). Check: 2 + 3 = 5 and 4 - 3 = 1.\\n\\n"
+                       "**Example 3 - no solution.** Solve y = 2x + 1 and y = 2x - 3. Both lines have "
+                       "slope 2, so they are parallel. Substitution gives 2x + 1 = 2x - 3, then "
+                       "1 = -3, a contradiction. No ordered pair can satisfy both equations, so the "
+                       "system has no solution. Do not force a value for x from a false statement.\\n\\n"
+                       "**Example 4 - infinitely many solutions.** Solve y = 2x + 1 and 2y = 4x + 2. "
+                       "Substitute y into the second: 2(2x + 1) = 4x + 2, so 4x + 2 = 4x + 2 and "
+                       "0 = 0. The equations describe the same line; every point on it is a solution. "
+                       "A true identity means infinitely many solutions, not one arbitrary point.\\n\\n"
+                       "**Procedure.** Put both equations in a convenient form. For graphing, make a "
+                       "small table for each line, plot and read the intersection. For substitution, "
+                       "isolate one variable, substitute into the other equation, solve, then "
+                       "back-substitute. Check in both original equations. If the variables cancel, "
+                       "classify the constant statement: false means no solution, true means infinitely "
+                       "many."
+                   ),
+                   terms=[
+                       ("system of equations", "two or more equations that must be satisfied at the same time"),
+                       ("solution of a system", "an ordered pair that satisfies every equation in the system"),
+                       ("substitution", "replacing a variable with an equivalent expression from another equation"),
+                       ("intersection point", "the point where two graphed lines meet; it satisfies both equations"),
+                       ("parallel lines", "coplanar lines with the same slope and different intercepts; they never intersect"),
+                       ("coincident lines", "two equations that describe the same line, producing infinitely many solutions"),
+                   ]),
             lesson("MATH-L2-04", 2, "Elimination and Special Cases",
                    "Elimination adds equations to remove a variable; inconsistent systems produce a contradiction.",
                    "Solve three systems by elimination and classify each as unique, none or infinite.",
                    "Three solutions and a classification table.",
-                   minutes=55, tags=["systems", "elimination"]),
+                   minutes=55, tags=["systems", "elimination"],
+                   why=(
+                       "Elimination is based on adding equal quantities to equal quantities: if two "
+                       "equations are true, their left sides can be added and their right sides can be "
+                       "added while equality is preserved. Align the x, y and constant terms. Choose a "
+                       "variable to remove, then multiply one or both entire equations by nonzero "
+                       "constants so the chosen coefficients become opposites. Add the equations; that "
+                       "variable cancels. Solve the remaining equation, back-substitute into an original "
+                       "equation, and check both. Multiply every term, not just the variable term. If "
+                       "both variables cancel, the constant statement classifies the system: a false "
+                       "statement such as 0 = -2 means no solution and parallel lines; a true statement "
+                       "such as 0 = 0 means infinitely many solutions and coincident lines. Elimination "
+                       "often avoids fractions, but it does not remove the need to classify the result."
+                   ),
+                   example=(
+                       "**Example 1 - add opposite coefficients.** Solve 2x + 3y = 12 and "
+                       "4x - 3y = 6. The y-coefficients are opposites. Add the equations: 6x = 18, so "
+                       "x = 3. Substitute into the first: 2(3) + 3y = 12, so 3y = 6 and y = 2. Check "
+                       "the second: 4(3) - 3(2) = 12 - 6 = 6. The unique solution is (3, 2).\\n\\n"
+                       "**Example 2 - multiply one equation.** Solve 3x + 2y = 16 and x - y = 2. "
+                       "Multiply the second equation by 2: 2x - 2y = 4. Add to the first: 5x = 20, so "
+                       "x = 4. Substitute into x - y = 2: 4 - y = 2, so y = 2. Check the first: "
+                       "3(4) + 2(2) = 16. The unique solution is (4, 2).\\n\\n"
+                       "**Example 3 - no solution.** Solve 2x + y = 5 and 4x + 2y = 12. Multiply the "
+                       "first equation by 2: 4x + 2y = 10. Subtracting the second gives 0 = -2, which "
+                       "is false. The lines are parallel, so there is no solution. Do not divide by a "
+                       "variable or invent a value for x.\\n\\n"
+                       "**Example 4 - infinitely many solutions.** Solve 2x + y = 5 and "
+                       "4x + 2y = 10. Multiplying the first by 2 gives exactly the second: "
+                       "4x + 2y = 10. The variables cancel and leave 0 = 0, a true statement. The "
+                       "equations describe the same line, so there are infinitely many solutions.\\n\\n"
+                       "| System | Result after elimination | Classification |\\n|---|---|---|\\n"
+                       "| 2x + 3y = 12; 4x - 3y = 6 | 6x = 18 | one solution: (3, 2) |\\n"
+                       "| 3x + 2y = 16; x - y = 2 | 5x = 20 | one solution: (4, 2) |\\n"
+                       "| 2x + y = 5; 4x + 2y = 12 | 0 = -2 | no solution |\\n"
+                       "| 2x + y = 5; 4x + 2y = 10 | 0 = 0 | infinitely many solutions |\\n\\n"
+                       "**Procedure.** Write both equations with like terms aligned. Choose the variable "
+                       "whose coefficients are easiest to make opposite. Multiply entire equations by "
+                       "nonzero constants, add, and solve the resulting equation. Back-substitute into an "
+                       "original equation. If both variables vanish, read the constant statement: false "
+                       "means inconsistent, true means coincident. Check the ordered pair in both "
+                       "originals when a unique solution exists."
+                   ),
+                   terms=[
+                       ("elimination", "adding or subtracting equivalent equations to remove a variable"),
+                       ("opposite coefficients", "coefficients of the same variable that sum to zero, allowing that variable to cancel"),
+                       ("equivalent equations", "equations with the same solution set, produced by multiplying both sides by the same nonzero value"),
+                       ("inconsistent system", "a system with no solution, often represented by parallel lines"),
+                       ("consistent system", "a system with at least one solution"),
+                       ("coincident lines", "two equations describing the same line, producing infinitely many solutions"),
+                   ]),
             lesson("MATH-L2-04", 3, "Inequalities and Feasible Regions",
                    "An inequality describes a half-plane; a system describes the overlap of half-planes.",
                    "Graph a two-variable budget constraint and test three candidate points.",
                    "A shaded region and a point-test table.",
-                   minutes=55, tags=["inequalities", "engine:b2_inequality"]),
+                   minutes=55, tags=["inequalities", "engine:b2_inequality"],
+                   why=(
+                       "A linear inequality in two variables describes a half-plane. Replace the "
+                       "inequality with an equality to draw the boundary line. Use a solid line for "
+                       "<= or >= because the boundary is included, and a dashed line for < or > because "
+                       "it is excluded. Test a point that is not on the boundary: if its coordinates "
+                       "make the inequality true, shade the side containing that point; otherwise "
+                       "shade the other side. A system's feasible region is the overlap of all its "
+                       "half-planes, not the union. A candidate point is feasible only if it satisfies "
+                       "every constraint. Non-negativity constraints such as x >= 0 and y >= 0 often "
+                       "frame a budget region and exclude otherwise valid algebraic points. Shade the "
+                       "intersection, label the boundary and test points explicitly."
+                   ),
+                   example=(
+                       "**Example 1 - one half-plane.** Graph y <= 2x + 1. The boundary y = 2x + 1 "
+                       "is solid because equality is allowed. Test (0, 0): 0 <= 1 is true, so shade "
+                       "the side containing the origin. The point (2, 0) is feasible because "
+                       "0 <= 5; (0, 3) is not because 3 <= 1 is false.\\n\\n"
+                       "**Example 2 - a system.** Graph x + y <= 5 with x >= 0 and y >= 0. The "
+                       "boundary x + y = 5 meets the axes at (5, 0) and (0, 5); the axes bound the "
+                       "other two sides. The feasible region is the triangle with vertices (0, 0), "
+                       "(5, 0) and (0, 5). Test (1, 1): 2 <= 5, feasible. Test (4, 3): 7 <= 5, not "
+                       "feasible. Test (5, 0): 5 <= 5, feasible on the boundary.\\n\\n"
+                       "**Example 3 - a budget region.** A budget is 3x + 5y <= 30 with x >= 0 and "
+                       "y >= 0. The boundary meets the axes at (10, 0) and (0, 6), so the feasible "
+                       "region is a triangle. Test (4, 3): 12 + 15 = 27 <= 30, feasible. Test (6, 3): "
+                       "18 + 15 = 33 > 30, not feasible. Test (0, 6): 0 + 30 = 30, feasible on the "
+                       "boundary. The three-point table records both the substitution and the "
+                       "decision.\\n\\n"
+                       "**Example 4 - a strict boundary.** Graph y > x - 2. The boundary is dashed "
+                       "because points on y = x - 2 are excluded. Test (0, 0): 0 > -2 is true, so "
+                       "shade above the line. The point (0, -3) is not feasible because -3 > -2 is "
+                       "false, and (0, -2) is on the excluded boundary.\\n\\n"
+                       "**Procedure.** Rearrange each constraint into a convenient form. Draw its "
+                       "boundary with the correct solid or dashed style. Test a point not on the "
+                       "boundary and shade the half-plane. Repeat for every constraint; the feasible "
+                       "region is the overlap. Check candidate points in every inequality, state "
+                       "whether each is interior, boundary or outside, and label the vertices of the "
+                       "final region."
+                   ),
+                   terms=[
+                       ("linear inequality", "a statement comparing two linear expressions with <, <=, > or >="),
+                       ("boundary line", "the line obtained by replacing an inequality with equality; it separates the half-planes"),
+                       ("half-plane", "one side of a boundary line, representing all points that satisfy a linear inequality"),
+                       ("feasible region", "the overlap of all half-planes in a system of inequalities"),
+                       ("constraint", "a condition that a feasible point must satisfy, such as a budget limit or non-negativity"),
+                       ("test point", "a point not on a boundary line used to decide which half-plane satisfies an inequality"),
+                   ]),
         ],
     ))
 

@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "MATH-L2-01-02",
+  "title": "Angles and Polygons",
+  "track": "mathematics",
+  "level": "L2",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L2-01-02.md",
+  "opening": "A diagram can be misleading. Angle relationships are constraints: a triangle's interior angles must total 180 degrees, a quadrilateral's 360 degrees, and co-interior angles between parallel lines must total 180 degrees. Before calculating, why can a drawing not prove an angle measure?",
+  "worked": [
+    {
+      "prompt": "A triangle has interior angles 48 degrees and 63 degrees. Find the third angle x.",
+      "steps": [
+        "The known angles total 48 + 63 = 111 degrees.",
+        "A triangle's interior angles total 180 degrees.",
+        "x = 180 - 111 = 69 degrees.",
+        "Check: 48 + 63 + 69 = 180."
+      ],
+      "answer": "69 degrees"
+    },
+    {
+      "prompt": "A quadrilateral has interior angles 95, 110, 78 and x degrees. Find x.",
+      "steps": [
+        "The known angles total 95 + 110 + 78 = 283 degrees.",
+        "A quadrilateral's interior angles total 360 degrees.",
+        "x = 360 - 283 = 77 degrees.",
+        "Check: 283 + 77 = 360."
+      ],
+      "answer": "77 degrees"
+    },
+    {
+      "prompt": "Two parallel lines are cut by a transversal. A marked angle is 115 degrees. Find the co-interior angle x and the alternate interior angle y.",
+      "steps": [
+        "Co-interior angles on the same side of the transversal are supplementary: x = 180 - 115 = 65 degrees.",
+        "Alternate interior angles are equal: y = 115 degrees.",
+        "Check the co-interior pair: 65 + 115 = 180.",
+        "The parallel condition is essential; without it, these relationships are not guaranteed."
+      ],
+      "answer": "x = 65 degrees, y = 115 degrees"
+    },
+    {
+      "prompt": "Find the interior angle sum and each interior angle of a regular hexagon.",
+      "steps": [
+        "A hexagon has n = 6 sides.",
+        "Interior angle sum = (6 - 2) x 180 = 4 x 180 = 720 degrees.",
+        "A regular hexagon has six equal interior angles.",
+        "Each interior angle is 720 / 6 = 120 degrees.",
+        "Check with exterior angles: each exterior angle is 60 degrees, and 6 x 60 = 360."
+      ],
+      "answer": "sum 720 degrees; each interior angle 120 degrees"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A triangle has interior angles 35 degrees and 85 degrees. Find the third angle.",
+      "answers": [
+        "60 degrees",
+        "60"
+      ],
+      "hint": "Subtract the known total from 180 degrees."
+    },
+    {
+      "prompt": "A quadrilateral has interior angles 120, 80, 75 and x degrees. Find x.",
+      "answers": [
+        "85 degrees",
+        "85"
+      ],
+      "hint": "The interior angles of a quadrilateral total 360 degrees."
+    },
+    {
+      "prompt": "Two parallel lines are cut by a transversal. A marked angle is 70 degrees. Find the co-interior angle and the alternate interior angle.",
+      "answers": [
+        "co-interior 110 degrees, alternate interior 70 degrees",
+        "110 and 70"
+      ],
+      "hint": "Co-interior angles are supplementary; alternate interior angles are equal."
+    },
+    {
+      "prompt": "Find each interior angle of a regular pentagon.",
+      "answers": [
+        "108 degrees",
+        "108"
+      ],
+      "hint": "Use (5 - 2) x 180 for the sum, then divide by 5."
+    }
+  ],
+  "check": {
+    "prompt": "A pentagon has interior angles 100, 110, 120, 130 and x degrees. Find x.",
+    "answers": [
+      "80 degrees",
+      "80"
+    ],
+    "hint": "A pentagon's interior angles total (5 - 2) x 180 = 540 degrees."
+  }
+}

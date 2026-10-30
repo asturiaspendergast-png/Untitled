@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "MATH-L1-04-01",
+  "title": "The Coordinate Plane",
+  "track": "mathematics",
+  "level": "L1",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L1-04-01.md",
+  "opening": "A coordinate pair is an instruction: first horizontal, then vertical. (3, -2) and (-2, 3) land in different places. Before we plot, which coordinate tells you to move up or down?",
+  "worked": [
+    {
+      "prompt": "Plot and classify (3, 2), (-3, 2), (-3, -2) and (3, -2).",
+      "steps": [
+        "Start at the origin (0, 0).",
+        "(3, 2): move right 3 and up 2. Both coordinates are positive, so it is in quadrant I.",
+        "(-3, 2): move left 3 and up 2. The x-coordinate is negative and y is positive, so it is in quadrant II.",
+        "(-3, -2): move left 3 and down 2. Both are negative, so it is in quadrant III.",
+        "(3, -2): move right 3 and down 2. x is positive and y is negative, so it is in quadrant IV."
+      ],
+      "answer": "I, II, III, IV respectively"
+    },
+    {
+      "prompt": "Reflect (3, -2) across the x-axis, across the y-axis, and through the origin.",
+      "steps": [
+        "Across the x-axis, flip the y-coordinate: (3, -2) becomes (3, 2).",
+        "Across the y-axis, flip the x-coordinate: (3, -2) becomes (-3, -2).",
+        "Through the origin, flip both signs: (3, -2) becomes (-3, 2).",
+        "Each image is the same distance from the relevant axis, on the opposite side."
+      ],
+      "answer": "(3, 2), (-3, -2), (-3, 2)"
+    },
+    {
+      "prompt": "Find the distance between (-2, 1) and (4, 1).",
+      "steps": [
+        "Both points have y = 1, so the segment is horizontal.",
+        "Subtract the x-coordinates: 4 - (-2) = 6.",
+        "Take the absolute value: |6| = 6.",
+        "The distance is 6 units."
+      ],
+      "answer": "6 units"
+    },
+    {
+      "prompt": "Find the distance between (0, 0) and (3, 4).",
+      "steps": [
+        "The horizontal move is 3 and the vertical move is 4, forming a right triangle.",
+        "Use a^2 + b^2 = c^2: 3^2 + 4^2 = 9 + 16 = 25.",
+        "Since c^2 = 25, c = 5. Do not add the legs: 3 + 4 = 7 is not the distance.",
+        "The distance is 5 units."
+      ],
+      "answer": "5 units"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "In which quadrant is (-4, 5)?",
+      "answers": ["II", "quadrant II"],
+      "hint": "The x-coordinate is negative and the y-coordinate is positive."
+    },
+    {
+      "prompt": "Reflect (2, -3) across the x-axis. Give the image.",
+      "answers": ["(2, 3)"],
+      "hint": "Reflection across the x-axis changes the sign of the y-coordinate."
+    },
+    {
+      "prompt": "Find the distance between (1, -2) and (1, 6).",
+      "answers": ["8", "8 units"],
+      "hint": "The x-coordinates match, so subtract the y-coordinates and take the absolute value."
+    },
+    {
+      "prompt": "Reflect (-5, 1) across the y-axis. Give the image.",
+      "answers": ["(5, 1)"],
+      "hint": "Reflection across the y-axis changes the sign of the x-coordinate."
+    }
+  ],
+  "check": {
+    "prompt": "Points A(-3, -1) and B(2, -1) lie on the same horizontal line. Find the distance AB.",
+    "answers": ["5", "5 units"],
+    "hint": "Subtract the x-coordinates: 2 - (-3). Then take the absolute value."
+  }
+}

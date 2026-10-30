@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "MATH-L1-02-02",
+  "title": "Order of Operations with Signs",
+  "track": "mathematics",
+  "level": "L1",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L1-02-02.md",
+  "opening": "Order of operations is a ranking, but operations with the same rank are evaluated left to right. Signs make the ranking visible: an exponent attaches to its base, and a minus in front of a group means take the opposite. Before we start: in 8 / 4 x 2, why is the answer 4 rather than 1?",
+  "worked": [
+    {
+      "prompt": "Evaluate -3 + 4 x (-2).",
+      "steps": [
+        "Multiplication comes before addition, so evaluate 4 x (-2) first.",
+        "4 x (-2) = -8 because the factors have opposite signs.",
+        "Substitute the product: -3 + (-8).",
+        "Add two negative numbers: -3 + (-8) = -11."
+      ],
+      "answer": "-11"
+    },
+    {
+      "prompt": "Evaluate (-2)^3 - 3 x (-4).",
+      "steps": [
+        "Evaluate the exponent first: (-2)^3 = (-2) x (-2) x (-2) = -8.",
+        "Evaluate the product: 3 x (-4) = -12.",
+        "Substitute: -8 - (-12).",
+        "Subtracting -12 is adding 12, so -8 + 12 = 4."
+      ],
+      "answer": "4"
+    },
+    {
+      "prompt": "Evaluate -2 x (3 - (-5)).",
+      "steps": [
+        "Evaluate the innermost group first: 3 - (-5) = 3 + 5 = 8.",
+        "Substitute the group: -2 x 8.",
+        "Multiply: -2 x 8 = -16.",
+        "Check by dividing: -16 / (-2) = 8, which returns the group's value."
+      ],
+      "answer": "-16"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Evaluate 5 + 2 x (-3).",
+      "answers": ["-1"],
+      "hint": "Multiply before adding. The product 2 x (-3) is negative, so the last step is 5 + (-6)."
+    },
+    {
+      "prompt": "Evaluate (-4)^2 - 6 / 2.",
+      "answers": ["13"],
+      "hint": "Evaluate the exponent and the division before subtracting: 16 - 3."
+    },
+    {
+      "prompt": "Evaluate 20 / 5 x 2.",
+      "answers": ["8"],
+      "hint": "Division and multiplication have the same rank, so work left to right: 20 / 5 first."
+    }
+  ],
+  "check": {
+    "prompt": "Evaluate (-3)^2 - 2 x (4 - 7).",
+    "answers": ["15", "+15"],
+    "hint": "Parentheses first, then the exponent, then the product. Subtracting a negative product adds its magnitude."
+  }
+}

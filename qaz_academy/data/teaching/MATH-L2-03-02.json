@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "MATH-L2-03-02",
+  "title": "Domain, Range and Graphs",
+  "track": "mathematics",
+  "level": "L2",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L2-03-02.md",
+  "opening": "The domain is the set of allowed inputs and the range is the set of outputs actually produced. Before finding a range, why is it not enough to say that every real number is possible?",
+  "worked": [
+    {
+      "prompt": "Find the domain and range of f(x) = 2x + 1.",
+      "steps": [
+        "There is no denominator, even root or context restriction, so every real x is allowed.",
+        "The graph is a non-vertical line continuing in both directions.",
+        "Every real y is produced by some x.",
+        "Domain: all real numbers; range: all real numbers."
+      ],
+      "answer": "domain all real numbers, range all real numbers"
+    },
+    {
+      "prompt": "Find the domain and range of g(x) = x^2.",
+      "steps": [
+        "Every real x can be squared, so the domain is all real numbers.",
+        "A square is never negative and reaches 0 at x = 0.",
+        "The smallest output is 0; outputs increase without bound.",
+        "Domain: all real numbers; range: y >= 0."
+      ],
+      "answer": "domain all real numbers, range y >= 0"
+    },
+    {
+      "prompt": "Find the domain and range of h(x) = sqrt(x - 3).",
+      "steps": [
+        "The radicand must be non-negative: x - 3 >= 0.",
+        "Thus x >= 3 is the domain.",
+        "The principal square root is non-negative and starts at 0 when x = 3.",
+        "Range: y >= 0. The graph starts at (3, 0) and extends right and up."
+      ],
+      "answer": "domain x >= 3, range y >= 0"
+    },
+    {
+      "prompt": "A ticket cost is C(n) = 8n + 15 dollars for n tickets. Find the domain and range.",
+      "steps": [
+        "The number of tickets must be a whole non-negative number: n = 0, 1, 2, ...",
+        "The domain is discrete, not a continuous interval.",
+        "C(0) = 15, C(1) = 23, C(2) = 31, and each additional ticket adds 8 dollars.",
+        "Range: 15, 23, 31, ... dollars."
+      ],
+      "answer": "domain whole n >= 0; range 15, 23, 31, ... dollars"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Find the domain and range of f(x) = 3x - 4.",
+      "answers": [
+        "domain all real numbers, range all real numbers",
+        "all real numbers and all real numbers"
+      ],
+      "hint": "A non-constant linear function with no restriction has no excluded input or output."
+    },
+    {
+      "prompt": "Find the domain and range of g(x) = x^2 - 2.",
+      "answers": [
+        "domain all real numbers, range y >= -2",
+        "all real numbers, y >= -2"
+      ],
+      "hint": "The square is at least 0, so the output is at least -2."
+    },
+    {
+      "prompt": "Find the domain and range of h(x) = 1/(x - 4).",
+      "answers": [
+        "domain x != 4, range y != 0",
+        "x not equal 4, y not equal 0"
+      ],
+      "hint": "The denominator cannot be zero, and a nonzero reciprocal can never equal zero."
+    },
+    {
+      "prompt": "A cost is C(n) = 12n + 30 dollars for n whole items, n >= 0. Find the domain and range.",
+      "answers": [
+        "domain 0, 1, 2, ...; range 30, 42, 54, ... dollars",
+        "non-negative whole numbers; 30, 42, 54, ..."
+      ],
+      "hint": "The context makes the domain discrete; start at n = 0 and add 12 to each output."
+    }
+  ],
+  "check": {
+    "prompt": "Find the domain and range of h(x) = sqrt(x + 2).",
+    "answers": [
+      "domain x >= -2, range y >= 0",
+      "x >= -2, y >= 0"
+    ],
+    "hint": "The radicand x + 2 must be non-negative; the principal root is non-negative."
+  }
+}

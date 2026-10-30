@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "MATH-L2-02-03",
+  "title": "Distance and Applications",
+  "track": "mathematics",
+  "level": "L2",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L2-02-03.md",
+  "opening": "The distance formula is Pythagoras applied to coordinates. The horizontal and vertical differences are the legs; the segment is the hypotenuse. Before squaring, why does it not matter whether x2 - x1 is negative?",
+  "worked": [
+    {
+      "prompt": "Derive the distance formula from the Pythagorean theorem.",
+      "steps": [
+        "Let the points be P(x1, y1) and Q(x2, y2).",
+        "The horizontal leg is |x2 - x1| and the vertical leg is |y2 - y1|.",
+        "By the Pythagorean theorem, PQ^2 = (x2 - x1)^2 + (y2 - y1)^2.",
+        "Take the positive root: PQ = sqrt((x2 - x1)^2 + (y2 - y1)^2)."
+      ],
+      "answer": "d = sqrt((x2 - x1)^2 + (y2 - y1)^2)"
+    },
+    {
+      "prompt": "Find the distance between (1, 2) and (4, 6).",
+      "steps": [
+        "Horizontal difference: 4 - 1 = 3.",
+        "Vertical difference: 6 - 2 = 4.",
+        "d = sqrt(3^2 + 4^2) = sqrt(9 + 16) = sqrt(25).",
+        "The distance is 5 units."
+      ],
+      "answer": "5 units"
+    },
+    {
+      "prompt": "Find the exact distance between (0, 0) and (2, 3), then approximate it.",
+      "steps": [
+        "Differences: 2 and 3.",
+        "d = sqrt(2^2 + 3^2) = sqrt(4 + 9) = sqrt(13).",
+        "The exact distance is sqrt(13) units.",
+        "sqrt(13) is about 3.6 units; the decimal is an approximation."
+      ],
+      "answer": "sqrt(13) units, about 3.6"
+    },
+    {
+      "prompt": "Find the distance between (4, -1) and (4, 5).",
+      "steps": [
+        "Horizontal difference: 4 - 4 = 0.",
+        "Vertical difference: 5 - (-1) = 6.",
+        "d = sqrt(0^2 + 6^2) = 6.",
+        "The points lie on the same vertical line, so the distance is the absolute difference of the y-coordinates."
+      ],
+      "answer": "6 units"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Find the distance between (0, 0) and (6, 8).",
+      "answers": [
+        "10 units",
+        "10"
+      ],
+      "hint": "Use the differences 6 and 8, then apply the Pythagorean relationship."
+    },
+    {
+      "prompt": "Find the distance between (2, 1) and (5, 5).",
+      "answers": [
+        "5 units",
+        "5"
+      ],
+      "hint": "The differences are 3 and 4."
+    },
+    {
+      "prompt": "Find the exact distance between (1, 1) and (4, 3), then approximate it.",
+      "answers": [
+        "sqrt(13), about 3.6",
+        "sqrt13, 3.6"
+      ],
+      "hint": "The differences are 3 and 2; simplify sqrt(13)."
+    },
+    {
+      "prompt": "Find the distance between (3, -2) and (3, 4).",
+      "answers": [
+        "6 units",
+        "6"
+      ],
+      "hint": "The x-coordinates match; use the absolute vertical difference."
+    }
+  ],
+  "check": {
+    "prompt": "Find the distance between (0, 0) and (5, 12).",
+    "answers": [
+      "13 units",
+      "13"
+    ],
+    "hint": "Compute 5^2 + 12^2, then take the positive square root."
+  }
+}

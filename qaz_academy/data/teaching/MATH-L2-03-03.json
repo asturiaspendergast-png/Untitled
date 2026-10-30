@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "MATH-L2-03-03",
+  "title": "Transformations",
+  "track": "mathematics",
+  "level": "L2",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L2-03-03.md",
+  "opening": "A transformation changes a parent graph predictably. Outside changes affect outputs; inside changes affect inputs and often feel reversed. In y = (x - 2)^2, why does subtracting 2 shift the graph right rather than left?",
+  "worked": [
+    {
+      "prompt": "Graph the parent function f(x) = x^2 and list its vertex and four symmetric points.",
+      "steps": [
+        "Make a table for x = -2, -1, 0, 1, 2.",
+        "The outputs are 4, 1, 0, 1, 4.",
+        "The vertex is (0, 0).",
+        "The points (-2, 4) and (2, 4), and (-1, 1) and (1, 1), are symmetric about the y-axis."
+      ],
+      "answer": "vertex (0, 0); points (-2, 4), (-1, 1), (0, 0), (1, 1), (2, 4)"
+    },
+    {
+      "prompt": "Describe and sketch y = x^2 + 3 from the parent graph.",
+      "steps": [
+        "The +3 is outside the function, so it adds 3 to every output.",
+        "The vertex moves from (0, 0) to (0, 3).",
+        "The points (-2, 4) and (2, 4) move to (-2, 7) and (2, 7).",
+        "The graph shifts up 3; its shape and horizontal position do not change."
+      ],
+      "answer": "shift up 3; vertex (0, 3)"
+    },
+    {
+      "prompt": "Describe and sketch y = (x - 2)^2 from the parent graph.",
+      "steps": [
+        "The change is inside the function, so it affects the input.",
+        "Replace x by x - 2, which moves the vertex from (0, 0) to (2, 0).",
+        "Check x = 0: (0 - 2)^2 = 4, the parent height at x = -2.",
+        "The graph shifts right 2, not left. For f(x + 3), the shift would be left 3."
+      ],
+      "answer": "shift right 2; vertex (2, 0)"
+    },
+    {
+      "prompt": "Describe y = 2(x - 1)^2 + 3 and compare it with y = 2((x - 1)^2 + 3).",
+      "steps": [
+        "Start with y = x^2. Shift right 1: vertex (1, 0).",
+        "Stretch vertically by 2: points one unit from the vertex rise from 1 to 2.",
+        "Shift up 3: vertex (1, 3), and x = 0 and x = 2 give y = 5.",
+        "The expression 2((x - 1)^2 + 3) adds 3 before doubling, so its vertex is (1, 6). The parentheses change the order."
+      ],
+      "answer": "right 1, vertical stretch 2, up 3; the second has vertex (1, 6)"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Describe the transformation from y = x^2 to y = x^2 - 4.",
+      "answers": [
+        "shift down 4",
+        "down 4"
+      ],
+      "hint": "The -4 is outside the function and changes the output."
+    },
+    {
+      "prompt": "Describe the transformation from y = x^2 to y = (x + 3)^2.",
+      "answers": [
+        "shift left 3",
+        "left 3"
+      ],
+      "hint": "x + 3 = x - (-3), so the horizontal shift is opposite the sign."
+    },
+    {
+      "prompt": "Describe the transformation from y = x^2 to y = -x^2.",
+      "answers": [
+        "reflection across the x-axis",
+        "reflect over the x-axis"
+      ],
+      "hint": "The negative sign is outside the function, so every output changes sign."
+    },
+    {
+      "prompt": "Describe the transformations from y = x^2 to y = 3(x + 1)^2 - 2.",
+      "answers": [
+        "left 1, vertical stretch 3, down 2",
+        "shift left 1, stretch by 3, shift down 2"
+      ],
+      "hint": "Handle the horizontal shift first, then the vertical stretch, then the vertical shift."
+    }
+  ],
+  "check": {
+    "prompt": "Describe the transformation from y = x^2 to y = (x - 5)^2 - 1.",
+    "answers": [
+      "right 5, down 1",
+      "shift right 5 and down 1"
+    ],
+    "hint": "The inside x - 5 shifts horizontally; the outside -1 shifts vertically."
+  }
+}

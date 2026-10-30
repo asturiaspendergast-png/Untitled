@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "MATH-L1-04-02",
+  "title": "Slope and Intercept",
+  "track": "mathematics",
+  "level": "L1",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L1-04-02.md",
+  "opening": "Slope is a rate: how much y changes for each one-unit increase in x. From (1, 3) to (4, 9), y rises 6 while x runs 3. Before calculating, why must the two differences be taken in the same order?",
+  "worked": [
+    {
+      "prompt": "Find the slope and y-intercept of the line through (1, 3) and (4, 9).",
+      "steps": [
+        "Use m = (y2 - y1)/(x2 - x1): (9 - 3)/(4 - 1) = 6/3 = 2.",
+        "The rise is 6 and the run is 3, so the slope is 2.",
+        "Substitute (1, 3) into y = mx + b: 3 = 2(1) + b, so b = 1.",
+        "The equation is y = 2x + 1. Check the other point: 2(4) + 1 = 9.",
+        "Reversing both differences gives (3 - 9)/(1 - 4) = 2; reversing only one would change the sign."
+      ],
+      "answer": "slope 2, y-intercept 1"
+    },
+    {
+      "prompt": "Find the slope and y-intercept from the table: x = 0, 2, 4, 6; y = 5, 9, 13, 17.",
+      "steps": [
+        "Each increase of 2 in x produces an increase of 4 in y.",
+        "Slope = change in y / change in x = 4/2 = 2.",
+        "At x = 0, y = 5, so the y-intercept is 5.",
+        "The equation is y = 2x + 5. Check x = 6: 2(6) + 5 = 17."
+      ],
+      "answer": "slope 2, y-intercept 5"
+    },
+    {
+      "prompt": "A van has value V = 24,000 - 3,000t after t years. Interpret the slope and intercept, then find the value after 4 years.",
+      "steps": [
+        "The slope is -3,000 dollars per year: the van loses $3,000 of value each year.",
+        "The intercept is 24,000 dollars: the value when t = 0, or when the van is new.",
+        "After 4 years, V = 24,000 - 3,000(4) = 24,000 - 12,000.",
+        "The value after 4 years is $12,000."
+      ],
+      "answer": "slope -$3,000/year, intercept $24,000, value $12,000"
+    },
+    {
+      "prompt": "Describe the slope and intercept of y = 3 and x = 2.",
+      "steps": [
+        "In y = 3, y does not change as x changes, so the slope is 0.",
+        "The line y = 3 crosses the y-axis at (0, 3), so the intercept is 3.",
+        "The line x = 2 is vertical. Its run is 0, so its slope is undefined.",
+        "It never crosses the y-axis and cannot be written as y = mx + b. Undefined slope is not the same as slope 0."
+      ],
+      "answer": "y = 3: slope 0, intercept 3; x = 2: undefined slope, no y-intercept"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Find the slope of the line through (2, 1) and (6, 9).",
+      "answers": ["2"],
+      "hint": "Subtract the y-values and the x-values in the same order: (9 - 1)/(6 - 2)."
+    },
+    {
+      "prompt": "Find the slope and y-intercept of the line through (0, 7) and (3, 1).",
+      "answers": ["slope -2, y-intercept 7", "-2 and 7"],
+      "hint": "The point with x = 0 gives the intercept directly. Slope = (1 - 7)/(3 - 0)."
+    },
+    {
+      "prompt": "Find the slope and y-intercept from the table: x = 0, 3, 6; y = 4, 10, 16.",
+      "answers": ["slope 2, y-intercept 4", "2 and 4"],
+      "hint": "The y-values increase by 6 while x increases by 3. Read the intercept at x = 0."
+    },
+    {
+      "prompt": "A tank drains according to V = 60 - 4t litres after t minutes. State the slope with units and the initial volume.",
+      "answers": ["-4 litres per minute; 60 litres", "slope -4 L/min, intercept 60 L"],
+      "hint": "The coefficient of t is the rate, including its sign. The constant is the value at t = 0."
+    }
+  ],
+  "check": {
+    "prompt": "Find the slope and y-intercept of the line through (1, 5) and (4, 17).",
+    "answers": ["slope 4, y-intercept 1", "4 and 1"],
+    "hint": "Compute (17 - 5)/(4 - 1), then substitute (1, 5) into y = mx + b."
+  }
+}

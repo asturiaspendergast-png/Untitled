@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "MATH-L1-02-03",
+  "title": "Expressions and Substitution",
+  "track": "mathematics",
+  "level": "L1",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L1-02-03.md",
+  "opening": "An expression is a recipe, not an answer. 3x + 5 says multiply x by 3, then add 5. Substituting a negative value without parentheses changes the operation, so 3x at x = -2 must be written 3(-2), not 3 - 2. Before we start: why do the parentheses matter?",
+  "worked": [
+    {
+      "prompt": "Evaluate 3x + 5 at x = -2.",
+      "steps": [
+        "Replace every occurrence of x with (-2), keeping the multiplication visible: 3(-2) + 5.",
+        "Multiply: 3 x (-2) = -6.",
+        "Add: -6 + 5 = -1.",
+        "Check at x = 4 as a second case: 3(4) + 5 = 17."
+      ],
+      "answer": "-1"
+    },
+    {
+      "prompt": "Simplify 4x + 3 - 2x + 7.",
+      "steps": [
+        "Identify the like terms: 4x and -2x are x-terms; 3 and 7 are constants.",
+        "Combine the x-terms: 4x - 2x = 2x.",
+        "Combine the constants: 3 + 7 = 10.",
+        "Write the simplified expression: 2x + 10.",
+        "Check at x = 2: the original is 8 + 3 - 4 + 7 = 14; the simplified form is 4 + 10 = 14."
+      ],
+      "answer": "2x + 10"
+    },
+    {
+      "prompt": "Evaluate 2(n + 4) at n = -1.",
+      "steps": [
+        "Replace n with (-1): 2((-1) + 4).",
+        "Evaluate the grouping first: -1 + 4 = 3.",
+        "Multiply: 2 x 3 = 6.",
+        "Check with the expanded form 2n + 8: 2(-1) + 8 = -2 + 8 = 6."
+      ],
+      "answer": "6"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Evaluate 5y - 7 at y = 3.",
+      "answers": ["8"],
+      "hint": "Substitute 3 for y: 5(3) - 7. Multiply before subtracting."
+    },
+    {
+      "prompt": "Simplify 6a - 2 + a + 9.",
+      "answers": ["7a + 7", "7a+7", "7 + 7a"],
+      "hint": "Combine 6a and a, then combine -2 and 9. Only like terms can be added."
+    },
+    {
+      "prompt": "Evaluate (x - 1)^2 at x = -2.",
+      "answers": ["9"],
+      "hint": "Substitute first: (-2 - 1)^2. Evaluate the parentheses, then square the result."
+    }
+  ],
+  "check": {
+    "prompt": "Evaluate 2(x - 3) + 4x at x = 2.",
+    "answers": ["6"],
+    "hint": "Substitute 2 for both occurrences of x. Evaluate the parentheses, multiply, then add."
+  }
+}

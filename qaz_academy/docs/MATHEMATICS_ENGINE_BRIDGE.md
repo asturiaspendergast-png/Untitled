@@ -126,3 +126,11 @@ manifest or a mathematics lesson is absent from the bridge.
 - A workbook answer is not a proof. Written proof, modelling and lab lessons still require human
   review.
 - The placement engine is a diagnostic, not a validated psychometric instrument.
+
+## 6. Source review
+
+The external Python modules and open curricula considered for this track, and the reasons they
+were not adopted as content sources, are recorded in
+[`MATHEMATICS_SOURCE_REVIEW.md`](MATHEMATICS_SOURCE_REVIEW.md). The short version: the workbook
+generator is ours, SymPy stays an optional verification tool, and external curricula are scope
+and misconception references only.

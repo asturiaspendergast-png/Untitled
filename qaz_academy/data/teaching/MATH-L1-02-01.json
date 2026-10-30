@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "MATH-L1-02-01",
+  "title": "Signed Arithmetic",
+  "track": "mathematics",
+  "level": "L1",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L1-02-01.md",
+  "opening": "A negative sign records a direction as well as a size. On the number line, adding a negative number moves left, while subtracting a negative number moves right. Before we start: if you are at 2 and subtract -5, which way do you move, and how far?",
+  "worked": [
+    {
+      "prompt": "Add -7 + 3.",
+      "steps": [
+        "Start at -7 on the number line.",
+        "Adding +3 moves three units to the right: -7, -6, -5, -4.",
+        "The result is -4.",
+        "Check with the inverse: -4 - 3 = -7."
+      ],
+      "answer": "-4"
+    },
+    {
+      "prompt": "Subtract 2 - (-5).",
+      "steps": [
+        "Subtracting -5 is the same as adding its opposite, +5.",
+        "Rewrite the expression: 2 + 5.",
+        "Add: 2 + 5 = 7.",
+        "Check by substitution: 7 + (-5) = 2."
+      ],
+      "answer": "7"
+    },
+    {
+      "prompt": "Multiply (-4) x (-3).",
+      "steps": [
+        "The two factors have the same sign, so the product is positive.",
+        "Multiply the magnitudes: 4 x 3 = 12.",
+        "Attach the positive sign: 12.",
+        "Check by division: 12 / (-3) = -4, which returns the other factor."
+      ],
+      "answer": "12"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Add -8 + 5.",
+      "answers": ["-3"],
+      "hint": "Start at -8 and move five units right on the number line."
+    },
+    {
+      "prompt": "Subtract -6 - (-2).",
+      "answers": ["-4"],
+      "hint": "Subtracting -2 is the same as adding +2. Rewrite it as -6 + 2."
+    },
+    {
+      "prompt": "Multiply (-5) x 4.",
+      "answers": ["-20"],
+      "hint": "The factors have opposite signs, so the product is negative."
+    }
+  ],
+  "check": {
+    "prompt": "Evaluate (-3)^2 - 4 x (-2).",
+    "answers": ["17", "+17"],
+    "hint": "Compute the exponent first, then the multiplication, then subtract a negative."
+  }
+}

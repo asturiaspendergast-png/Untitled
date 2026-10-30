@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "MATH-L1-04-03",
+  "title": "Linear Models",
+  "track": "mathematics",
+  "level": "L1",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L1-04-03.md",
+  "opening": "A linear model is a claim, not a measurement: it says the rate of change is approximately constant over a stated range. These four points are close to a line but not on one. Before fitting, what would convince you that a line is a reasonable summary?",
+  "worked": [
+    {
+      "prompt": "Fit a line to the plant data: week 0, 3.0 cm; week 1, 5.1 cm; week 2, 7.0 cm; week 3, 8.8 cm.",
+      "steps": [
+        "Plot the four points. They rise roughly in a straight line.",
+        "Choose the line through (0, 3) and (2, 7).",
+        "Slope: m = (7 - 3)/(2 - 0) = 4/2 = 2 cm per week.",
+        "Intercept: at w = 0, h = 3, so b = 3 cm.",
+        "The model is h = 2w + 3. Its predictions are 3, 5, 7 and 9 cm at weeks 0 to 3."
+      ],
+      "answer": "h = 2w + 3"
+    },
+    {
+      "prompt": "Interpret the slope and intercept of h = 2w + 3, then predict the height at week 1.5.",
+      "steps": [
+        "The slope 2 means the model claims about 2 cm of growth per week.",
+        "The intercept 3 is the height at week 0, not the amount of growth.",
+        "At w = 1.5, h = 2(1.5) + 3 = 6 cm.",
+        "Week 1.5 lies inside the observed range 0 to 3, so this is interpolation."
+      ],
+      "answer": "slope 2 cm/week, intercept 3 cm, height 6 cm"
+    },
+    {
+      "prompt": "Compute the residuals for h = 2w + 3 against the four observed heights.",
+      "steps": [
+        "Residual = actual - predicted.",
+        "Week 0: 3.0 - 3 = 0 cm.",
+        "Week 1: 5.1 - 5 = +0.1 cm.",
+        "Week 2: 7.0 - 7 = 0 cm.",
+        "Week 3: 8.8 - 9 = -0.2 cm.",
+        "The largest absolute residual is 0.2 cm; the misses are small and show no clear curve."
+      ],
+      "answer": "0, +0.1, 0, -0.2 cm"
+    },
+    {
+      "prompt": "Predict the height at week 10 and state why the prediction may fail.",
+      "steps": [
+        "Substitute w = 10 into h = 2w + 3: h = 23 cm.",
+        "Week 10 is outside the observed range 0 to 3, so this is extrapolation.",
+        "The prediction assumes the same 2 cm/week growth continues.",
+        "Growth may slow as the plant matures, the pot may limit its roots, or the season may change.",
+        "The model's scope is 0 <= w <= 3; 23 cm is a hypothesis, not a measurement."
+      ],
+      "answer": "23 cm; extrapolation, because constant growth may not continue"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A cost model is C = 8 + 3n. Interpret the slope and intercept, including units.",
+      "answers": ["slope $3 per unit, intercept $8", "$3 per unit and $8"],
+      "hint": "The coefficient of n is the rate; the constant is the cost when n = 0."
+    },
+    {
+      "prompt": "Using h = 2w + 3, predict the height at week 1.5. Is this interpolation or extrapolation?",
+      "answers": ["6 cm, interpolation", "6; interpolation"],
+      "hint": "Substitute 1.5 and compare it with the observed range 0 to 3."
+    },
+    {
+      "prompt": "For h = 2w + 3, the observed height at week 3 is 8.8 cm. Find the residual.",
+      "answers": ["-0.2 cm", "-0.2"],
+      "hint": "Residual = actual - predicted = 8.8 - (2(3) + 3)."
+    },
+    {
+      "prompt": "Using h = 2w + 3, predict the height at week 10 and name one reason the model may fail there.",
+      "answers": ["23 cm; growth may slow outside the observed range", "23 cm, extrapolation"],
+      "hint": "The data stop at week 3; the constant rate is an assumption beyond that scope."
+    }
+  ],
+  "check": {
+    "prompt": "A model predicts y = 3x + 4. At x = 2 the observed value is 9. Find the residual.",
+    "answers": ["-1", "-1 unit"],
+    "hint": "Predict y first: 3(2) + 4. Then subtract the prediction from the observed value."
+  }
+}

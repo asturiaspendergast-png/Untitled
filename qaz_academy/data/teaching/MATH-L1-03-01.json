@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "MATH-L1-03-01",
+  "title": "One- and Two-Step Equations",
+  "track": "mathematics",
+  "level": "L1",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L1-03-01.md",
+  "opening": "An equation is a balance: both sides must keep the same value. To solve 2x + 5 = 17, reverse the operations that were applied to x, last operation first. Before we start: why subtract 5 before dividing by 2?",
+  "worked": [
+    {
+      "prompt": "Solve x + 7 = 12.",
+      "steps": [
+        "The operation applied to x is addition of 7.",
+        "The inverse is subtraction. Subtract 7 from both sides.",
+        "x + 7 - 7 = 12 - 7, so x = 5.",
+        "Check in the original equation: 5 + 7 = 12."
+      ],
+      "answer": "5"
+    },
+    {
+      "prompt": "Solve 2x + 5 = 17.",
+      "steps": [
+        "x is multiplied by 2, then 5 is added. Undo the addition first.",
+        "Subtract 5 from both sides: 2x = 12.",
+        "Undo the multiplication by dividing both sides by 2: x = 6.",
+        "Check: 2(6) + 5 = 12 + 5 = 17."
+      ],
+      "answer": "6"
+    },
+    {
+      "prompt": "Solve -3x + 4 = 13.",
+      "steps": [
+        "Subtract 4 from both sides: -3x = 9.",
+        "Divide both sides by -3, keeping the negative sign with the coefficient: x = -3.",
+        "Check: -3(-3) + 4 = 9 + 4 = 13."
+      ],
+      "answer": "-3"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Solve x - 8 = 3.",
+      "answers": ["11"],
+      "hint": "The inverse of subtracting 8 is adding 8. Apply it to both sides."
+    },
+    {
+      "prompt": "Solve 4x = -20.",
+      "answers": ["-5"],
+      "hint": "Divide both sides by the coefficient 4. The negative sign stays with the result."
+    },
+    {
+      "prompt": "Solve -2x + 7 = 1.",
+      "answers": ["3"],
+      "hint": "Subtract 7 from both sides first, then divide by -2."
+    }
+  ],
+  "check": {
+    "prompt": "Solve x/4 + 3 = 7.",
+    "answers": ["16"],
+    "hint": "Subtract 3 from both sides, then multiply both sides by 4."
+  }
+}

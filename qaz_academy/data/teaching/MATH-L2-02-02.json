@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "MATH-L2-02-02",
+  "title": "Radicals and Exact Answers",
+  "track": "mathematics",
+  "level": "L2",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L2-02-02.md",
+  "opening": "A radical such as sqrt(72) is exact. We can rewrite it by extracting a perfect-square factor, but a decimal is only an approximation. Before simplifying, why is 36 a better factor than 4?",
+  "worked": [
+    {
+      "prompt": "Simplify sqrt(72) exactly.",
+      "steps": [
+        "Find the largest perfect-square factor: 72 = 36 x 2.",
+        "Split the root: sqrt(72) = sqrt(36) x sqrt(2).",
+        "Evaluate the perfect square: 6 sqrt(2).",
+        "Check by squaring: (6 sqrt(2))^2 = 36 x 2 = 72.",
+        "The decimal is about 8.5, but 6 sqrt(2) is exact."
+      ],
+      "answer": "6 sqrt(2)"
+    },
+    {
+      "prompt": "Simplify and estimate to one decimal place: sqrt(32), sqrt(50), sqrt(18), sqrt(48), sqrt(75), sqrt(80).",
+      "steps": [
+        "sqrt(32) = sqrt(16 x 2) = 4 sqrt(2), about 5.7.",
+        "sqrt(50) = sqrt(25 x 2) = 5 sqrt(2), about 7.1.",
+        "sqrt(18) = sqrt(9 x 2) = 3 sqrt(2), about 4.2.",
+        "sqrt(48) = sqrt(16 x 3) = 4 sqrt(3), about 6.9.",
+        "sqrt(75) = sqrt(25 x 3) = 5 sqrt(3), about 8.7.",
+        "sqrt(80) = sqrt(16 x 5) = 4 sqrt(5), about 8.9."
+      ],
+      "answer": "4 sqrt(2), 5 sqrt(2), 3 sqrt(2), 4 sqrt(3), 5 sqrt(3), 4 sqrt(5)"
+    },
+    {
+      "prompt": "Estimate sqrt(50) to one decimal place without a calculator.",
+      "steps": [
+        "7^2 = 49 and 8^2 = 64, so sqrt(50) lies between 7 and 8, close to 7.",
+        "7.1^2 = 50.41, which is slightly above 50.",
+        "7.05^2 = 49.70, which is below 50.",
+        "The root is between 7.05 and 7.1, so it rounds to 7.1.",
+        "The exact form is 5 sqrt(2)."
+      ],
+      "answer": "about 7.1"
+    },
+    {
+      "prompt": "Simplify sqrt(18) + sqrt(8).",
+      "steps": [
+        "Simplify each radical: sqrt(18) = 3 sqrt(2) and sqrt(8) = 2 sqrt(2).",
+        "The radicals are alike, so add the coefficients.",
+        "3 sqrt(2) + 2 sqrt(2) = 5 sqrt(2), about 7.1.",
+        "Adding the radicands would give sqrt(26), about 5.1, which is not equal."
+      ],
+      "answer": "5 sqrt(2)"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Simplify sqrt(32) exactly.",
+      "answers": [
+        "4 sqrt(2)",
+        "4sqrt2"
+      ],
+      "hint": "The largest perfect-square factor of 32 is 16."
+    },
+    {
+      "prompt": "Simplify sqrt(75) exactly.",
+      "answers": [
+        "5 sqrt(3)",
+        "5sqrt3"
+      ],
+      "hint": "Write 75 as 25 x 3."
+    },
+    {
+      "prompt": "Simplify sqrt(48) exactly.",
+      "answers": [
+        "4 sqrt(3)",
+        "4sqrt3"
+      ],
+      "hint": "Write 48 as 16 x 3."
+    },
+    {
+      "prompt": "Simplify sqrt(50) + sqrt(18).",
+      "answers": [
+        "8 sqrt(2)",
+        "8sqrt2"
+      ],
+      "hint": "Simplify each term to a multiple of sqrt(2), then add the coefficients."
+    }
+  ],
+  "check": {
+    "prompt": "Simplify sqrt(98) exactly.",
+    "answers": [
+      "7 sqrt(2)",
+      "7sqrt2"
+    ],
+    "hint": "The largest perfect-square factor of 98 is 49."
+  }
+}

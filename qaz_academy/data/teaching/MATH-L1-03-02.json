@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "MATH-L1-03-02",
+  "title": "Variables on Both Sides",
+  "track": "mathematics",
+  "level": "L1",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L1-03-02.md",
+  "opening": "An equation may put x on both sides. Our job is to collect the variable terms on one side without changing the solution. In 5x - 3 = 2x + 9, why is subtracting 2x from both sides a convenient first move?",
+  "worked": [
+    {
+      "prompt": "Solve 5x - 3 = 2x + 9.",
+      "steps": [
+        "Subtract 2x from both sides to leave one variable term: 3x - 3 = 9.",
+        "Add 3 to both sides: 3x = 12.",
+        "Divide both sides by 3: x = 4.",
+        "Check in the original equation: 5(4) - 3 = 17 and 2(4) + 9 = 17."
+      ],
+      "answer": "4"
+    },
+    {
+      "prompt": "Solve 2x + 7 = 5x - 8 and compare two routes.",
+      "steps": [
+        "Route A: subtract 2x from both sides. Then 7 = 3x - 8, so 15 = 3x and x = 5.",
+        "Route B: subtract 5x from both sides. Then -3x + 7 = -8, so -3x = -15 and x = 5.",
+        "Both routes preserve equality. Route A leaves a positive coefficient; Route B requires dividing by -3.",
+        "Check: 2(5) + 7 = 17 and 5(5) - 8 = 17."
+      ],
+      "answer": "5"
+    },
+    {
+      "prompt": "Solve 4(x - 1) = x + 11.",
+      "steps": [
+        "Expand the left side first: 4x - 4 = x + 11.",
+        "Subtract x from both sides: 3x - 4 = 11.",
+        "Add 4 to both sides: 3x = 15.",
+        "Divide both sides by 3: x = 5.",
+        "Check: 4(5 - 1) = 16 and 5 + 11 = 16."
+      ],
+      "answer": "5"
+    },
+    {
+      "prompt": "Solve 3x + 2 = 3x + 7. Then classify 2(x + 3) = 2x + 6.",
+      "steps": [
+        "Subtract 3x from both sides of the first equation: 2 = 7.",
+        "The statement 2 = 7 is false for every x, so the first equation has no solution.",
+        "Expand the second equation: 2x + 6 = 2x + 6.",
+        "Subtract 2x from both sides: 6 = 6. This is true for every real number, so the equation is an identity."
+      ],
+      "answer": "no solution; the second equation is an identity"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Solve 7x + 2 = 3x + 18.",
+      "answers": ["4"],
+      "hint": "Subtract 3x from both sides, subtract 2, then divide by 4."
+    },
+    {
+      "prompt": "Solve 5x - 6 = 2x + 9.",
+      "answers": ["5"],
+      "hint": "Subtract 2x from both sides, add 6, then divide by 3."
+    },
+    {
+      "prompt": "Solve 3(x + 2) = x + 12.",
+      "answers": ["3"],
+      "hint": "Expand the left side first, then collect the variable terms."
+    },
+    {
+      "prompt": "Solve 4x + 1 = 4x - 5.",
+      "answers": ["no solution"],
+      "hint": "Subtract 4x from both sides and read the constant statement."
+    }
+  ],
+  "check": {
+    "prompt": "Solve 2(x + 4) = 5x - 7.",
+    "answers": ["5"],
+    "hint": "Expand the left side, subtract 2x, add 7, then divide by 3."
+  }
+}

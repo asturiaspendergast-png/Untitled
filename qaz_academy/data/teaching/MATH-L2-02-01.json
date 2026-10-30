@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "id": "MATH-L2-02-01",
+  "title": "The Theorem and Its Converse",
+  "track": "mathematics",
+  "level": "L2",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L2-02-01.md",
+  "opening": "The Pythagorean theorem is a relationship among the three sides of a right triangle. The hypotenuse is opposite the right angle and always longest. Before substituting, why must we identify the hypotenuse before deciding which numbers are legs?",
+  "worked": [
+    {
+      "prompt": "Verify the Pythagorean theorem for the triples 3-4-5 and 5-12-13.",
+      "steps": [
+        "For 3-4-5: 3^2 + 4^2 = 9 + 16 = 25, and 5^2 = 25.",
+        "For 5-12-13: 5^2 + 12^2 = 25 + 144 = 169, and 13^2 = 169.",
+        "Both triples satisfy a^2 + b^2 = c^2 with c as the longest side.",
+        "These are two verified cases, not a proof of the theorem for every right triangle."
+      ],
+      "answer": "both triples satisfy a^2 + b^2 = c^2"
+    },
+    {
+      "prompt": "A right triangle has legs 6 cm and 8 cm. Find the hypotenuse.",
+      "steps": [
+        "The hypotenuse is the unknown c.",
+        "c^2 = 6^2 + 8^2 = 36 + 64 = 100.",
+        "c = 10 cm, taking the positive square root because length is positive.",
+        "Check: 6^2 + 8^2 = 10^2."
+      ],
+      "answer": "10 cm"
+    },
+    {
+      "prompt": "A right triangle has hypotenuse 13 m and one leg 5 m. Find the other leg.",
+      "steps": [
+        "Use 5^2 + b^2 = 13^2.",
+        "25 + b^2 = 169, so b^2 = 144.",
+        "b = 12 m, rejecting the negative root.",
+        "Check: 5^2 + 12^2 = 25 + 144 = 169."
+      ],
+      "answer": "12 m"
+    },
+    {
+      "prompt": "Classify triangles with sides 6-8-10, 5-6-8 and 4-5-6 using the converse.",
+      "steps": [
+        "6-8-10: 36 + 64 = 100 = 10^2, so the triangle is right.",
+        "5-6-8: 25 + 36 = 61 < 64 = 8^2, so the angle opposite 8 is obtuse; the triangle is obtuse.",
+        "4-5-6: 16 + 25 = 41 > 36 = 6^2, so all angles are acute; the triangle is acute.",
+        "In each case, c is the longest side; comparing any other side would be invalid."
+      ],
+      "answer": "right, obtuse, acute respectively"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A right triangle has legs 9 cm and 12 cm. Find the hypotenuse.",
+      "answers": [
+        "15 cm",
+        "15"
+      ],
+      "hint": "Compute 9^2 + 12^2, then take the positive square root."
+    },
+    {
+      "prompt": "A right triangle has hypotenuse 17 m and one leg 8 m. Find the other leg.",
+      "answers": [
+        "15 m",
+        "15"
+      ],
+      "hint": "Use 8^2 + b^2 = 17^2 and reject the negative root."
+    },
+    {
+      "prompt": "Classify a triangle with sides 7, 24 and 25.",
+      "answers": [
+        "right triangle",
+        "right"
+      ],
+      "hint": "Compare 7^2 + 24^2 with 25^2."
+    },
+    {
+      "prompt": "Classify a triangle with sides 5, 7 and 9.",
+      "answers": [
+        "obtuse triangle",
+        "obtuse"
+      ],
+      "hint": "Compare 5^2 + 7^2 with 9^2; the longest side is 9."
+    }
+  ],
+  "check": {
+    "prompt": "A right triangle has legs 7 cm and 24 cm. Find the hypotenuse.",
+    "answers": [
+      "25 cm",
+      "25"
+    ],
+    "hint": "Compute 7^2 + 24^2 = 49 + 576, then take the positive square root."
+  }
+}

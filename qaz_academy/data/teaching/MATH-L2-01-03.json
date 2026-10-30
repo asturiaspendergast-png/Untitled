@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "MATH-L2-01-03",
+  "title": "Composite Figures",
+  "track": "mathematics",
+  "level": "L2",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L2-01-03.md",
+  "opening": "A composite figure has no single area formula. We break it into shapes whose formulas we know, but every region must be counted exactly once. For an L-shaped room, why can two different decompositions still give the same area?",
+  "worked": [
+    {
+      "prompt": "A 10 m by 8 m rectangle has a 4 m by 3 m rectangular cutout at one corner. Find the remaining area by splitting it.",
+      "steps": [
+        "Split the remaining shape into a 6 m by 8 m rectangle and a 4 m by 5 m rectangle.",
+        "Left rectangle: 6 x 8 = 48 m^2.",
+        "Right rectangle: 4 x 5 = 20 m^2.",
+        "Total: 48 + 20 = 68 m^2."
+      ],
+      "answer": "68 m^2"
+    },
+    {
+      "prompt": "Check the same L-shape by the subtractive method and by a horizontal split.",
+      "steps": [
+        "Outer rectangle: 10 x 8 = 80 m^2.",
+        "Cutout: 4 x 3 = 12 m^2.",
+        "Subtract: 80 - 12 = 68 m^2.",
+        "Horizontal split: 10 x 5 = 50 m^2 and 6 x 3 = 18 m^2; 50 + 18 = 68 m^2.",
+        "All routes agree, so the decomposition is consistent."
+      ],
+      "answer": "68 m^2 by all three accounts"
+    },
+    {
+      "prompt": "Two rectangles have areas 6 x 4 and 4 x 3, and overlap in a 2 m by 2 m square. Find the area of their union.",
+      "steps": [
+        "First rectangle: 6 x 4 = 24 m^2.",
+        "Second rectangle: 4 x 3 = 12 m^2.",
+        "The overlap is 2 x 2 = 4 m^2 and lies inside both rectangles.",
+        "Add then subtract the overlap once: 24 + 12 - 4 = 32 m^2."
+      ],
+      "answer": "32 m^2"
+    },
+    {
+      "prompt": "A shed has a 6 m by 4 m rectangular body and a triangular roof with base 6 m and perpendicular height 3 m. Find the total area.",
+      "steps": [
+        "Rectangle area: 6 x 4 = 24 m^2.",
+        "Triangle area: 1/2 x 6 x 3 = 9 m^2.",
+        "Add the non-overlapping parts: 24 + 9 = 33 m^2.",
+        "The triangle height is perpendicular to the base, not the slanted roof edge."
+      ],
+      "answer": "33 m^2"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A 12 m by 9 m rectangle has a 5 m by 4 m rectangular cutout. Find the remaining area.",
+      "answers": [
+        "88 m^2",
+        "88 square metres"
+      ],
+      "hint": "Subtract the cutout from the outer rectangle: 12 x 9 - 5 x 4."
+    },
+    {
+      "prompt": "An L-shape is a 8 m by 6 m rectangle with a 3 m by 2 m corner removed. Find its area.",
+      "answers": [
+        "42 m^2",
+        "42 square metres"
+      ],
+      "hint": "Use 8 x 6 for the outer rectangle, then subtract 3 x 2."
+    },
+    {
+      "prompt": "Two rectangles have areas 7 x 3 and 5 x 2, with a 2 m by 1 m overlap. Find the area of their union.",
+      "answers": [
+        "29 m^2",
+        "29 square metres"
+      ],
+      "hint": "Add both areas, then subtract the overlap once."
+    },
+    {
+      "prompt": "A playhouse has an 8 m by 5 m rectangular body and a triangular roof with base 8 m and perpendicular height 4 m. Find the total area.",
+      "answers": [
+        "56 m^2",
+        "56 square metres"
+      ],
+      "hint": "Add the rectangle area to half the base times the roof height."
+    }
+  ],
+  "check": {
+    "prompt": "A composite figure is a 9 m by 6 m rectangle with a triangular roof of base 9 m and perpendicular height 4 m. Find the total area.",
+    "answers": [
+      "72 m^2",
+      "72 square metres"
+    ],
+    "hint": "Rectangle area plus triangle area: 9 x 6 + 1/2 x 9 x 4."
+  }
+}
