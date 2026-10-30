@@ -1,5 +1,17 @@
 # QAZ Academy — version record
 
+## 5.3.2 — 2026-10-29 · the CI-02 question bank, carried as drafts
+
+67 items from the superseded v2.3 pack now live in `data/ci02_bank.json`, each
+attached to an academy lesson through the authored map in
+`catalog/CI02_ID_MAP.csv` — 59 mapped, 8 with no counterpart. `bank.py` loads them
+and **refuses any status other than `draft_item_needs_review`**, so the file cannot
+be read as reviewed material and a future review has to change the data, not the
+code.
+
+Sidecar only: `academy.json` is untouched, the 360 lessons and 120 modules are
+unchanged, and nothing in the bank is reachable from the catalog's own lesson walks.
+
 ## 5.3.1 — 2026-10-29 · the nine CI-02 labs, carried over
 
 The v2.3 CI-02 pack is superseded as curriculum and is not imported: its 67

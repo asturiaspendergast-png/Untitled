@@ -58,6 +58,18 @@ python -m qaz_academy.labs.qaz_ci02_state_lab   # run one
 python -m unittest qaz_academy.tests.test_labs  # or: make test-qaz
 ```
 
+## Question bank
+
+67 assessment candidates from the same superseded pack, carried as drafts in
+[`data/ci02_bank.json`](data/ci02_bank.json) and attached to lessons by
+[`catalog/CI02_ID_MAP.csv`](../catalog/CI02_ID_MAP.csv): 59 map to a lesson, 8 have no
+counterpart. The loader refuses any item that does not say `draft_item_needs_review`,
+so nothing here reads as reviewed material.
+
+```bash
+python -c "from qaz_academy.bank import load_bank; print(load_bank().summary())"
+```
+
 ## Syllabus
 
 The syllabus is the teaching layer over the catalog: `data/syllabus.json` gives
