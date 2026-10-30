@@ -49,18 +49,31 @@ WRITE = True
 _RENDERED: list[tuple[Path, str]] = []
 
 
-def files_under(base: Path):
+#: Files that exist only while a tool is running. Counting them makes a generated
+#: inventory change with every read: SQLite writes ``-wal``/``-shm`` beside a
+#: database, and a rebuild leaves its log and pid behind.
+TRANSIENT_SUFFIXES = ("-wal", "-shm", "-journal", ".log", ".pid")
+
+
+def is_transient(path: Path) -> bool:
+    return path.name.endswith(TRANSIENT_SUFFIXES)
+
+
+def files_under(base: Path, *, include_transient: bool = True):
     """Every file under *base*, sorted, skipping caches and VCS metadata."""
     for dirpath, dirnames, filenames in os.walk(base):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP)
         for name in sorted(filenames):
             path = Path(dirpath) / name
-            if path.is_file():
-                yield path
+            if not path.is_file():
+                continue
+            if not include_transient and is_transient(path):
+                continue
+            yield path
 
 
-def count_files(directory: Path) -> int:
-    return sum(1 for _ in files_under(directory))
+def count_files(directory: Path, *, include_transient: bool = True) -> int:
+    return sum(1 for _ in files_under(directory, include_transient=include_transient))
 
 
 def size_of(paths) -> int:
@@ -231,7 +244,7 @@ def v03_trees() -> list[Path]:
         body.extend(render_tree(path, depth=1, prefix=""))
     body.append("```")
     body += ["", "## Hidden directories", "", "| Directory | Files | Role |", "|---|---:|---|",
-             f"| `.corpus/` | {count_files(ROOT / '.corpus')} | disposable codex built by `corpus.py --rebuild` |",
+             f"| `.corpus/` | {count_files(ROOT / '.corpus', include_transient=False)} | disposable codex built by `corpus.py --rebuild` |",
              f"| `.upload/` | {count_files(ROOT / '.upload')} | release archives, never committed |",
              f"| `.archive-staging/` | {count_files(ROOT / '.archive-staging')} | frozen 2026-10-24 archive |",
              f"| `.qaz_import/` | {count_files(ROOT / '.qaz_import')} | undecided staging (H05) |",
@@ -374,7 +387,7 @@ def v04_files() -> list[Path]:
         if not path.exists():
             body.append(f"| `{name}/` | 0 | — | absent |")
             continue
-        paths = list(files_under(path))
+        paths = list(files_under(path, include_transient=False))
         body.append(f"| `{name}/` | {len(paths):,} | {human(size_of(paths))} | {states.get(name, '—')} |")
     body += ["", "These are the areas that make the repository look larger than its committed content.",
              "Compression, if any is worth doing, is decided here first."]
