@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "MATH-L4-02-03",
+  "title": "Substitution and Parts",
+  "track": "mathematics",
+  "level": "L4",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L4-02-03.md",
+  "opening": "Substitution reverses the chain rule; integration by parts reverses the product rule. How do you recognize which pattern an integral contains, and what changes when the integral has limits?",
+  "worked": [
+    {
+      "prompt": "Evaluate ∫2x(x² + 1)^5 dx by substitution.",
+      "steps": [
+        "Let u = x² + 1. Then du = 2x dx, so the entire integrand becomes u^5 du.",
+        "Integrate: ∫u^5 du = u^6/6 + C.",
+        "Back-substitute u = x² + 1: (x² + 1)^6/6 + C.",
+        "Differentiate to verify: 6(x² + 1)^5(2x)/6 = 2x(x² + 1)^5."
+      ],
+      "answer": "(x² + 1)^6/6 + C"
+    },
+    {
+      "prompt": "Evaluate ∫_0^2 x√(x² + 1) dx.",
+      "steps": [
+        "Let u = x² + 1, so du = 2x dx and x dx = du/2.",
+        "Change the limits: when x = 0, u = 1; when x = 2, u = 5.",
+        "The integral becomes (1/2)∫_1^5 u^(1/2) du.",
+        "Integrate: (1/2)(2/3)[u^(3/2)]_1^5 = (1/3)(5^(3/2) - 1) = (1/3)(5√5 - 1).",
+        "The value is positive because the integrand is positive over the interval."
+      ],
+      "answer": "(5√5 - 1)/3"
+    },
+    {
+      "prompt": "Evaluate ∫x e^x dx by integration by parts.",
+      "steps": [
+        "Choose u = x and dv = e^x dx, so du = dx and v = e^x.",
+        "Apply ∫u dv = uv - ∫v du: x e^x - ∫e^x dx.",
+        "Integrate the remaining term: x e^x - e^x + C.",
+        "Factor: e^x(x - 1) + C.",
+        "Differentiate: e^x(x - 1) + e^x = x e^x."
+      ],
+      "answer": "e^x(x - 1) + C"
+    },
+    {
+      "prompt": "Evaluate ∫ln x dx for x > 0 by integration by parts.",
+      "steps": [
+        "Although there is no visible product, choose u = ln x and dv = dx.",
+        "Then du = dx/x and v = x.",
+        "Apply parts: x ln x - ∫x · (1/x) dx = x ln x - ∫1 dx.",
+        "Integrate: x ln x - x + C.",
+        "Differentiate: ln x + 1 - 1 = ln x."
+      ],
+      "answer": "x ln x - x + C"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Evaluate ∫3x²(x³ + 2)^4 dx.",
+      "answers": [
+        "(x³ + 2)^5/5 + C",
+        "Let u = x³ + 2. Then du = 3x² dx, so the integral is ∫u^4 du = u^5/5 + C. Back-substitute to get (x³ + 2)^5/5 + C."
+      ],
+      "hint": "The derivative of x³ + 2 is exactly the factor 3x²."
+    },
+    {
+      "prompt": "Evaluate ∫_0^1 x e^(x²) dx.",
+      "answers": [
+        "(e - 1)/2",
+        "Let u = x², so du = 2x dx and x dx = du/2. The limits become u = 0 and u = 1. Then (1/2)∫_0^1 e^u du = (1/2)(e - 1)."
+      ],
+      "hint": "Change the limits when you change the variable; do not return to x."
+    },
+    {
+      "prompt": "Evaluate ∫x sin x dx.",
+      "answers": [
+        "-x cos x + sin x + C",
+        "Choose u = x and dv = sin x dx, so du = dx and v = -cos x. Then -x cos x + ∫cos x dx = -x cos x + sin x + C."
+      ],
+      "hint": "The derivative of sin x is cos x; keep the signs straight when v is negative cosine."
+    },
+    {
+      "prompt": "Evaluate ∫x² e^x dx.",
+      "answers": [
+        "e^x(x² - 2x + 2) + C",
+        "Use parts with u = x² and dv = e^x dx: x² e^x - 2∫x e^x dx. Since ∫x e^x dx = e^x(x - 1), the result is x² e^x - 2e^x(x - 1) + C = e^x(x² - 2x + 2) + C."
+      ],
+      "hint": "Apply parts twice; after the first application, the remaining integral is the one from the worked example."
+    }
+  ],
+  "check": {
+    "prompt": "Evaluate ∫_0^2 x(x² + 1)^3 dx. Then evaluate ∫x ln x dx for x > 0. Finally diagnose this error: “For ∫_0^2 x(x² + 1)^3 dx, substitute u = x² + 1 and keep the limits 0 and 2.”",
+    "answers": [
+      "Let u = x² + 1, so du = 2x dx and x dx = du/2. The limits become u = 1 and u = 5. Then (1/2)∫_1^5 u³ du = (1/2)(u⁴/4)|_1^5 = (1/8)(625 - 1) = 78.",
+      "For ∫x ln x dx, choose u = ln x and dv = x dx, so du = dx/x and v = x²/2. Then the integral is (x²/2)ln x - ∫(x/2) dx = (x²/2)ln x - x²/4 + C. Differentiate to check: x ln x + x/2 - x/2 = x ln x.",
+      "The error is keeping x-limits after changing the variable to u. In u, the interval is 1 ≤ u ≤ 5, not 0 ≤ u ≤ 2. Alternatively, keep the x-limits only if you back-substitute the antiderivative to x before evaluating; mixing the two representations gives the wrong interval and value."
+    ],
+    "hint": "For the definite integral, either change the limits with the substitution or return to x before evaluating. For the parts integral, choose u = ln x. For the diagnosis, name the interval in the new variable."
+  }
+}

@@ -1,5 +1,21 @@
 # QAZ Academy — version record
 
+## 5.4.45 — 2026-11-01 · substitution reverses chains, parts reverse products
+
+`MATH-L4-02-03` (Substitution and Parts) now has an authored pack and delivery script. It evaluates
+an indefinite substitution, a definite substitution with changed limits, and two products by
+integration by parts. The mastery check combines a definite substitution, a logarithmic parts
+integral, and the error of keeping x-limits after switching to u.
+
+- `data/teaching/MATH-L4-02-03.json` — four worked examples, four practice items with hints, and a
+  check that requires the technique choice to be stated and verified.
+- The lesson has ten reference terms, including differential, change of limits, boundary term,
+  repeated integration by parts and the LIATE heuristic.
+- The teaching-script total is 45; all three Integrals lessons are now authored.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L4-03-01` (Probability
+Rules).
+
 ## 5.4.44 — 2026-11-01 · definite integrals add signs, not just areas
 
 `MATH-L4-02-02` (Definite Integrals and Area) now has an authored pack and delivery script. It
