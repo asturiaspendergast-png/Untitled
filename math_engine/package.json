@@ -1,0 +1,20 @@
+{
+  "name": "qaz-mathematics-workbook",
+  "version": "3.0.0",
+  "private": true,
+  "description": "QAZ Academy mathematics workbook generators and audit harnesses.",
+  "type": "commonjs",
+  "engines": {
+    "node": "26.13.0"
+  },
+  "scripts": {
+    "build": "node build_v3.js",
+    "audit:v1": "node audit.js",
+    "audit:v2": "node audit_v2.js",
+    "audit:v3": "node audit_v3.js",
+    "audit:semantics": "node audit_v3_semantics.js",
+    "audit": "npm run audit:v1 && npm run audit:v2 && npm run audit:v3 && npm run audit:semantics",
+    "test:bridge": "cd .. && python -m unittest qaz_academy.tests.test_math_bridge -v",
+    "test": "npm run audit && npm run test:bridge"
+  }
+}

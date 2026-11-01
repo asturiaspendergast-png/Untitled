@@ -139,8 +139,8 @@ easy: [
  ()=>{const k=ri(2,10),H=2*k;return {expr:`A right triangle has a 30° angle, and the side opposite it is ${k}. Find the hypotenuse.`,steps:[`sin(30°) = ½, so hypotenuse = opposite ÷ ½ = opposite × 2`,`hypotenuse = ${k} × 2 = ${H}`],answer:H};}
 ],
 medium: [
- ()=>{const k=ri(2,10);return {expr:`A 30-60-90 triangle's shorter leg (opposite 30°) is ${k}. Its longer leg (opposite 60°) equals k√3 — find k.`,steps:[`Longer leg = shorter leg × √3`,`longer = ${k} × √3, so k = ${k}`],answer:k};},
- ()=>{const k=ri(2,10);return {expr:`A 45-45-90 triangle has each leg equal to ${k}. Its hypotenuse equals k√2 — find k.`,steps:[`Hypotenuse = leg × √2`,`hypotenuse = ${k} × √2, so k = ${k}`],answer:k};},
+ ()=>{const k=ri(2,10);return {expr:`A 30-60-90 triangle's shorter leg (opposite 30°) is ${k}. How long is the longer leg, to the nearest whole number?`,steps:[`Longer leg = shorter leg × √3`,`${k} × √3 ≈ ${(k * Math.sqrt(3)).toFixed(3)}`,`Rounded: ${Math.round(k * Math.sqrt(3))}`],answer:Math.round(k * Math.sqrt(3))};},
+ ()=>{const k=ri(2,10);return {expr:`A 45-45-90 triangle has each leg equal to ${k}. How long is the hypotenuse, to the nearest hundredth?`,steps:[`Hypotenuse = leg × √2`,`${k} × √2 ≈ ${(k * Math.sqrt(2)).toFixed(4)}`,`Rounded: ${Math.round(k * Math.sqrt(2) * 100) / 100}`],answer:Math.round(k * Math.sqrt(2) * 100) / 100};},
  ()=>{const k=ri(2,10),H=2*k;return {expr:`A right triangle has a 60° angle and hypotenuse ${H}. Find the side adjacent to the 60° angle.`,steps:[`cos(60°) = ½ (special angle)`,`adjacent = ${H} × ½ = ${k}`],answer:k};}
 ],
 hard: [
@@ -665,10 +665,8 @@ Abstract algebra; Mathematical logic; Applied mathematics; Mathematical research
 Audit commands:
 
 ```bash
-node math_engine/build_v3.js
-node math_engine/audit_v3.js
-node math_engine/audit_v3_semantics.js
-node math_engine/audit_v2.js
+npm --prefix math_engine run build
+npm --prefix math_engine test
 ```
 
 ---
