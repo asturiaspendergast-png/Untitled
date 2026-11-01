@@ -1,5 +1,21 @@
 # QAZ Academy — version record
 
+## 5.4.41 — 2026-11-01 · derivative rules compose local change
+
+`MATH-L4-01-02` (Derivative Rules) now has an authored pack and delivery script. It differentiates
+polynomials with the power and sum rules, applies the product and quotient rules, and uses the chain
+rule on powers and radicals. The mastery check combines the product and chain rules, evaluates the
+result at a point, and diagnoses a missing inner derivative.
+
+- `data/teaching/MATH-L4-01-02.json` — four worked examples, four practice items with hints, and a
+  check that labels the rule at each step and tests the simplified derivative at x = 1.
+- The lesson has ten reference terms, including difference quotient, product rule, quotient rule,
+  chain rule and differentiability.
+- The teaching-script total is 41; Limits and Derivatives now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L4-01-03` (Optimisation
+and Related Rates).
+
 ## 5.4.40 — 2026-11-01 · limits approach; continuity needs the value
 
 `MATH-L4-01-01` (Limits and Continuity) now has an authored pack and delivery script. It evaluates
