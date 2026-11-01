@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "id": "MATH-L4-04-01",
+  "title": "Vectors and Matrices",
+  "track": "mathematics",
+  "level": "L4",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L4-04-01.md",
+  "opening": "A matrix is a linear map written in coordinates. Why does (AB)x mean B acts first, and how can a diagram catch a composition-order mistake?",
+  "worked": [
+    {
+      "prompt": "Let A = [[2, -1], [3, 0]] and v = (1, 2). Compute Av and interpret the result as a combination of the columns of A.",
+      "steps": [
+        "Use row-column multiplication: the first entry is 2(1) + (-1)(2) = 0.",
+        "The second entry is 3(1) + 0(2) = 3.",
+        "So Av = (0, 3).",
+        "Equivalently, v = 1(1, 0) + 2(0, 1), so Av is 1 times the first column plus 2 times the second column: 1(2, 3) + 2(-1, 0) = (0, 3).",
+        "The columns of A are the images of the basis vectors, so this column view explains what the matrix does geometrically."
+      ],
+      "answer": "Av = (0, 3), the column combination 1(2, 3) + 2(-1, 0)."
+    },
+    {
+      "prompt": "With A = [[2, -1], [3, 0]] and B = [[1, 4], [-2, 5]], compute A + B and 2A - B.",
+      "steps": [
+        "Add corresponding entries: A + B = [[2 + 1, -1 + 4], [3 + (-2), 0 + 5]] = [[3, 3], [1, 5]].",
+        "Scale A entrywise: 2A = [[4, -2], [6, 0]].",
+        "Subtract B entrywise: 2A - B = [[4 - 1, -2 - 4], [6 - (-2), 0 - 5]] = [[3, -6], [8, -5]].",
+        "Both operations require matrices of the same dimensions; the scalar multiplies every entry."
+      ],
+      "answer": "A + B = [[3, 3], [1, 5]] and 2A - B = [[3, -6], [8, -5]]."
+    },
+    {
+      "prompt": "Let R = [[0, -1], [1, 0]] and S = [[2, 0], [0, 1]]. Compute SR and RS. Why are they different?",
+      "steps": [
+        "For SR, dot each row of S with each column of R: row 1 gives [2(0) + 0(1), 2(-1) + 0(0)] = [0, -2]; row 2 gives [0(0) + 1(1), 0(-1) + 1(0)] = [1, 0].",
+        "Thus SR = [[0, -2], [1, 0]].",
+        "For RS, dot each row of R with each column of S: row 1 gives [0(2) + (-1)(0), 0(0) + (-1)(1)] = [0, -1]; row 2 gives [1(2) + 0(0), 1(0) + 0(1)] = [2, 0].",
+        "Thus RS = [[0, -1], [2, 0]].",
+        "The products differ because matrix multiplication composes maps in order. In SR, R acts first and S second; in RS, S acts first and R second."
+      ],
+      "answer": "SR = [[0, -2], [1, 0]] and RS = [[0, -1], [2, 0]]; the order of the maps changes the product."
+    },
+    {
+      "prompt": "Using R and S above, apply SR and RS to (1, 1) and describe the two paths in a diagram.",
+      "steps": [
+        "For SR, apply R first: R(1, 1) = (-1, 1). Then apply S: S(-1, 1) = (-2, 1).",
+        "For RS, apply S first: S(1, 1) = (2, 1). Then apply R: R(2, 1) = (-1, 2).",
+        "The diagram is SR: (1, 1) --R--> (-1, 1) --S--> (-2, 1), and RS: (1, 1) --S--> (2, 1) --R--> (-1, 2).",
+        "The endpoints differ, so the diagram confirms that composition order matters even though both maps are linear."
+      ],
+      "answer": "SR sends (1, 1) to (-2, 1), while RS sends it to (-1, 2); the two-step diagrams take different intermediate points."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Let M = [[1, 2], [3, 4]] and v = (2, -1). Compute Mv.",
+      "answers": [
+        "(0, 2)",
+        "First entry: 1(2) + 2(-1) = 0. Second entry: 3(2) + 4(-1) = 2. So Mv = (0, 2)."
+      ],
+      "hint": "Use row-column dot products, and keep the order of the two entries."
+    },
+    {
+      "prompt": "Let A = [[1, -2], [0, 3]] and B = [[4, 1], [-1, 2]]. Compute A + B and 3A - B.",
+      "answers": [
+        "A + B = [[5, -1], [-1, 5]]; 3A - B = [[-1, -7], [1, 7]]",
+        "Add entrywise for A + B. For 3A, multiply every entry of A by 3: [[3, -6], [0, 9]]. Then subtract B: [[3 - 4, -6 - 1], [0 - (-1), 9 - 2]] = [[-1, -7], [1, 7]]."
+      ],
+      "hint": "Do the scalar multiplication before subtracting; both matrices have the same dimensions."
+    },
+    {
+      "prompt": "A is 2 × 3, B is 3 × 4 and C is 4 × 2. Which of AB, BC and CA are defined, and what are their dimensions?",
+      "answers": [
+        "AB is 2 × 4, BC is 3 × 2 and CA is 4 × 3; all three are defined.",
+        "Check the inner dimensions: A(2 × 3) times B(3 × 4) gives 2 × 4; B(3 × 4) times C(4 × 2) gives 3 × 2; C(4 × 2) times A(2 × 3) gives 4 × 3. The other pairings do not match their inner dimensions."
+      ],
+      "hint": "Write each matrix as rows × columns and check that the first matrix's column count equals the second's row count."
+    },
+    {
+      "prompt": "Using R = [[0, -1], [1, 0]] and S = [[2, 0], [0, 1]], compute SR(0, 1) and RS(0, 1). What does the comparison show?",
+      "answers": [
+        "SR(0, 1) = (-2, 0); RS(0, 1) = (-1, 0)",
+        "For SR, rotate (0, 1) to (-1, 0), then stretch horizontally to (-2, 0). For RS, stretch (0, 1) to (0, 1), then rotate to (-1, 0). The different results show that composition order changes the map."
+      ],
+      "hint": "Read SR from the inside out: apply R first, then S. Do the same for RS with S first."
+    }
+  ],
+  "check": {
+    "prompt": "Let A = [[1, 2], [0, 1]] and B = [[2, 0], [0, 1]]. Compute A + B, AB and BA. Then compute A(1, 3) and compare AB(1, 1) with BA(1, 1). Explain which composition AB represents and why the two products differ.",
+    "answers": [
+      "A + B = [[3, 2], [0, 2]].",
+      "AB = [[1(2) + 2(0), 1(0) + 2(1)], [0(2) + 1(0), 0(0) + 1(1)]] = [[2, 2], [0, 1]].",
+      "BA = [[2(1) + 0(0), 2(2) + 0(1)], [0(1) + 1(0), 0(2) + 1(1)]] = [[2, 4], [0, 1]].",
+      "A(1, 3) = (1(1) + 2(3), 0(1) + 1(3)) = (7, 3).",
+      "AB(1, 1): B first sends (1, 1) to (2, 1), then A sends it to (4, 1). BA(1, 1): A first sends (1, 1) to (3, 1), then B sends it to (6, 1). The endpoints differ, so AB ≠ BA.",
+      "AB means “apply B first, then A.” B stretches horizontally by 2, while A shears horizontally by adding twice the y-coordinate to the x-coordinate. Reversing the order changes how much shear is stretched, so the products differ."
+    ],
+    "hint": "Use row-column dot products, and remember that AB applied to a vector means B acts first. For the paths, track the intermediate point after the first map."
+  }
+}

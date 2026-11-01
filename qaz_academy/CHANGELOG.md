@@ -1,5 +1,21 @@
 # QAZ Academy — version record
 
+## 5.4.49 — 2026-11-01 · matrices compose maps in a fixed order
+
+`MATH-L4-04-01` (Vectors and Matrices) now has an authored pack and delivery script. It builds
+matrix-vector multiplication from column combinations, adds and scales matrices, multiplies matrices
+with dimension checks, and verifies that rotation-then-stretch differs from stretch-then-rotation
+using a two-step diagram.
+
+- `data/teaching/MATH-L4-04-01.json` — four worked examples, four practice items with hints, and a
+  check that combines addition, both products and a composition applied to a test vector.
+- The lesson has ten reference terms, including linear map, composition, identity matrix and
+  dimension compatibility.
+- The teaching-script total is 49; Linear Algebra now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L4-04-02`
+(Determinants and Systems).
+
 ## 5.4.48 — 2026-11-01 · intervals carry uncertainty; associations do not prove causes
 
 `MATH-L4-03-03` (Inference and Causation) now has an authored pack and delivery script. It computes
