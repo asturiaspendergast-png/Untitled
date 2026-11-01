@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.66 — 2026-11-01 · from divisibility to keys
+
+`MATH-L5-05-03` (Primes, Modular Arithmetic and Cryptography) now has an authored pack and delivery script. It computes modular inverses with the extended Euclidean algorithm, works a toy RSA round trip and a Diffie–Hellman exchange, and separates the underlying number theory from the security assumptions and implementation failures.
+
+- `data/teaching/MATH-L5-05-03.json` — four worked examples, four practice items with hints, and a mastery check combining RSA, Diffie–Hellman, padding and authentication.
+- The lesson has ten reference terms, including modular inverse, Euler's totient, RSA, Diffie–Hellman and discrete logarithm.
+- The teaching-script total is 66; Real Analysis, Algebra and Number Theory is complete with three lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next module is Complex Analysis and Mathematical Modelling; its first lesson is `MATH-L5-06-01` (Complex Functions and Residues).
+
 ## 5.4.65 — 2026-11-01 · axioms before algebra
 
 `MATH-L5-05-02` (Groups, Rings and Fields) now has an authored pack and delivery script. It audits Z, Q, Z/6Z and Z/5Z against the group and field axioms, exposes zero divisors and failed inverses, and shows why a prime modulus produces a field.

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-05-03",
+  "title": "Primes, Modular Arithmetic and Cryptography",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-05-03.md",
+  "opening": "A modular inverse can solve an equation that looks unsolvable; the same algebra underpins RSA and Diffie–Hellman. Where does the security actually come from?",
+  "worked": [
+    {
+      "prompt": "Use the Euclidean algorithm to find gcd(252, 105), then express it as an integer combination of 252 and 105.",
+      "steps": [
+        "Divide 252 by 105: 252 = 2·105 + 42.",
+        "Divide 105 by 42: 105 = 2·42 + 21.",
+        "Divide 42 by 21: 42 = 2·21 + 0. The last nonzero remainder is 21, so gcd(252, 105) = 21.",
+        "Back-substitute: 21 = 105 - 2·42, and 42 = 252 - 2·105.",
+        "Therefore 21 = 105 - 2(252 - 2·105) = 5·105 - 2·252. This is a Bézout identity."
+      ],
+      "answer": "gcd(252, 105) = 21 = 5·105 - 2·252."
+    },
+    {
+      "prompt": "Find the inverse of 17 modulo 101, and verify it by direct multiplication.",
+      "steps": [
+        "Run the Euclidean algorithm: 101 = 5·17 + 16, then 17 = 1·16 + 1.",
+        "Back-substitute: 1 = 17 - 16 = 17 - (101 - 5·17) = 6·17 - 101.",
+        "The coefficient of 17 is 6, so 6·17 ≡ 1 (mod 101). Check directly: 6·17 = 102 = 101 + 1.",
+        "The inverse is unique modulo 101, so 17^{-1} ≡ 6 (mod 101).",
+        "An inverse exists because gcd(17, 101) = 1; if the gcd were larger than 1, the equation 17x ≡ 1 would have no solution."
+      ],
+      "answer": "17^{-1} ≡ 6 (mod 101), verified by 17·6 = 102 ≡ 1 (mod 101)."
+    },
+    {
+      "prompt": "Use the toy RSA parameters p = 61, q = 53, e = 17. Compute n, φ(n) and d, then encrypt m = 65 and decrypt the result.",
+      "steps": [
+        "The modulus is n = pq = 61·53 = 3233, and φ(n) = (61 - 1)(53 - 1) = 60·52 = 3120.",
+        "The public exponent 17 is coprime to 3120. Run the extended Euclidean algorithm: 3120 = 183·17 + 9, 17 = 1·9 + 8, 9 = 1·8 + 1.",
+        "Back-substitute to get 1 = 2·3120 - 367·17, so d ≡ -367 ≡ 2753 (mod 3120). Check: 17·2753 = 46801 = 15·3120 + 1.",
+        "Encrypt: c ≡ 65^17 (mod 3233). Modular exponentiation gives c = 2790.",
+        "Decrypt: 2790^2753 (mod 3233) = 65, recovering the message."
+      ],
+      "answer": "n = 3233, φ(n) = 3120, d = 2753. Encryption gives c = 2790, and decryption recovers m = 65."
+    },
+    {
+      "prompt": "In a Diffie–Hellman example let p = 23, g = 5, Alice's secret a = 6 and Bob's secret b = 15. Compute both public values and the shared secret.",
+      "steps": [
+        "Alice sends A = g^a mod p = 5^6 mod 23. Since 5^2 ≡ 2 and 5^6 = (5^2)^3 ≡ 2^3 = 8, A = 8.",
+        "Bob sends B = g^b mod p = 5^15 mod 23. Reducing powers gives 5^15 ≡ 19.",
+        "Alice computes B^a = 19^6 mod 23. Since 19^2 ≡ 16 and 19^4 ≡ 3, 19^6 ≡ 3·16 = 48 ≡ 2.",
+        "Bob computes A^b = 8^15 mod 23. Reducing powers gives 8^15 ≡ 2, so both obtain the same key.",
+        "The shared secret is 2. With such a small prime, an attacker can recover a or b by exhaustive discrete logarithms, so this is a teaching example, not a secure deployment."
+      ],
+      "answer": "A = 8, B = 19, and the shared secret is 2. Security would require a large standardized group, authenticated public values and fresh ephemeral secrets."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Solve the simultaneous congruences x ≡ 2 (mod 3), x ≡ 3 (mod 5) and x ≡ 2 (mod 7). Give the solution modulo 105.",
+      "answers": [
+        "x ≡ 23 (mod 105)",
+        "The moduli 3, 5 and 7 are pairwise coprime, so the Chinese remainder theorem gives a unique solution modulo 105. Testing 0 through 104, or combining the first two congruences, gives x = 23. Check: 23 ≡ 2 (mod 3), 23 ≡ 3 (mod 5), and 23 ≡ 2 (mod 7). Every other solution differs by 105."
+      ],
+      "hint": "Combine the first two congruences, then impose the third; alternatively test numbers congruent to 2 modulo 3 and 2 modulo 7."
+    },
+    {
+      "prompt": "Use Fermat's little theorem to compute 2^100 modulo 13.",
+      "answers": [
+        "2^100 ≡ 3 (mod 13)",
+        "Since 13 is prime and 13 does not divide 2, Fermat gives 2^12 ≡ 1 (mod 13). Write 100 = 8·12 + 4, so 2^100 ≡ (2^12)^8·2^4 ≡ 2^4 = 16 ≡ 3 (mod 13)."
+      ],
+      "hint": "Reduce the exponent modulo p - 1, then compute the remaining small power."
+    },
+    {
+      "prompt": "For RSA with p = 5, q = 11 and e = 3, find d, encrypt m = 7, and decrypt the ciphertext.",
+      "answers": [
+        "n = 55, φ(n) = 40, d = 27; c = 13, and 13^27 ≡ 7 (mod 55)",
+        "The modulus is 55 and φ(55) = 4·10 = 40. Since 3·27 = 81 ≡ 1 (mod 40), d = 27. Encryption gives c = 7^3 = 343 ≡ 13 (mod 55). Decryption gives 13^27 ≡ 7 (mod 55), so the message is recovered. This toy modulus is far too small for security."
+      ],
+      "hint": "Solve 3d ≡ 1 modulo 40, then use modular exponentiation for both directions."
+    },
+    {
+      "prompt": "Explain why 6 has no inverse modulo 9, and why 6x ≡ 1 (mod 9) has no solution.",
+      "answers": [
+        "Because gcd(6, 9) = 3, and 3 does not divide 1",
+        "If 6x ≡ 1 (mod 9), then 6x = 1 + 9k for some integer k. The left side is divisible by 3, and 9k is divisible by 3, so the right side 1 + 9k is congruent to 1 modulo 3, not 0. Equivalently, gcd(6,9) = 3 must divide every value of 6x, but it does not divide 1. Therefore no inverse exists. A residue a has an inverse modulo n exactly when gcd(a,n) = 1."
+      ],
+      "hint": "Use the gcd criterion for invertibility, then reduce the proposed equation modulo 3."
+    }
+  ],
+  "check": {
+    "prompt": "Let p = 11, q = 13 and e = 7 for an RSA example. (i) Compute n and φ(n). (ii) Find d and verify e·d ≡ 1 modulo φ(n). (iii) Encrypt m = 9; compute the ciphertext and decrypt it. (iv) Explain two reasons textbook RSA without padding is not a secure encryption scheme. (v) For Diffie–Hellman with p = 29, g = 2, a = 5 and b = 12, compute A, B and the shared secret, then name the security assumption and one operational misuse.",
+    "answers": [
+      "(i) n = pq = 11·13 = 143. Since p and q are distinct primes, φ(n) = (11 - 1)(13 - 1) = 10·12 = 120.",
+      "(ii) Solve 7d ≡ 1 (mod 120). Since 7·103 = 721 = 6·120 + 1, d = 103. This is the private exponent; d must remain secret.",
+      "(iii) Encrypt c ≡ 9^7 (mod 143). Reducing powers gives c = 48. Decrypt 48^103 mod 143; the result is 9, so the message is recovered. A real implementation also needs a padding scheme, not just this raw exponentiation.",
+      "(iv) Textbook RSA is deterministic: the same message with the same key always gives the same ciphertext, so an attacker can detect repeated messages. It is also malleable: multiplying ciphertexts corresponds to multiplying plaintexts, so an attacker can transform a ciphertext without knowing the message. OAEP or another secure padding scheme is needed for semantic security, and the modulus must be large enough.",
+      "(v) A = 2^5 mod 29 = 3; B = 2^12 mod 29 = 7. The shared secret is A^b = 3^12 ≡ 16 (mod 29), equal to B^a = 7^5 ≡ 16. Security relies on the hardness of the computational Diffie–Hellman problem, closely tied to the discrete logarithm problem in the chosen group. A critical misuse is omitting authentication, which allows a man-in-the-middle to establish separate keys; small or nonstandard groups and reused static secrets are also unsafe."
+    ],
+    "hint": "For RSA, compute φ before inverting e. For Diffie–Hellman, reduce powers as you go, then compare both shared-secret computations. Separate mathematical correctness from deployment security."
+  }
+}

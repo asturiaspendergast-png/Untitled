@@ -4523,7 +4523,39 @@ def build() -> dict[str, Any]:
                    "Modular arithmetic turns divisibility into algebra; RSA and Diffie–Hellman are number-theoretic assumptions with operational failure modes.",
                    "Compute a modular inverse with the extended Euclidean algorithm, then explain one assumption behind RSA and one misuse.",
                    "A worked inverse, a verification check and a threat-model paragraph.",
-                   minutes=85, tags=["number-theory", "modular-arithmetic", "cryptography", "workbook:Number theory"]),
+                   minutes=85, tags=["number-theory", "modular-arithmetic", "cryptography", "workbook:Number theory"],
+                   why=(
+                       """Divisibility is the arithmetic of remainders. We write a | b when b = ak for some integer k. The greatest common divisor gcd(a, b) is the largest positive integer dividing both, and the Euclidean algorithm computes it by repeated division with remainder. The algorithm also yields Bézout's identity: there are integers x and y with ax + by = gcd(a, b). A prime is an integer greater than 1 whose only positive divisors are 1 and itself; the fundamental theorem of arithmetic says every integer greater than 1 factors uniquely into primes up to order. These facts turn questions about factors into questions about integers, and then into questions about residues.
+
+                       Modular arithmetic replaces equality by congruence: a ≡ b (mod n) when n divides a - b. The residue classes modulo n form a ring, and addition and multiplication can be performed on representatives. Division is not always available. A class a has an inverse modulo n exactly when gcd(a, n) = 1, and the extended Euclidean algorithm finds it by solving ax + ny = 1. The invertible classes form a group under multiplication, with φ(n) elements, where Euler's totient φ(n) counts integers from 1 to n that are coprime to n. Fermat's little theorem says a^(p-1) ≡ 1 (mod p) when p is prime and p does not divide a. Euler's theorem generalizes this to a^φ(n) ≡ 1 (mod n) whenever gcd(a, n) = 1.
+
+                       RSA chooses distinct primes p and q, sets n = pq and φ(n) = (p - 1)(q - 1), and chooses a public exponent e coprime to φ(n). The private exponent is d = e^{-1} mod φ(n). Encryption is c ≡ m^e (mod n), and decryption is c^d ≡ m (mod n). Correctness follows from Euler's theorem and the Chinese remainder theorem. The public key is (n, e); p, q, φ(n) and d must remain secret. Security relies on the difficulty of recovering the private exponent, normally by factoring n or solving the RSA problem. Factoring large semiprimes is believed to be hard, but that belief is not a proof, and implementation mistakes can bypass the mathematics entirely.
+
+                       Diffie–Hellman chooses a public group with generator g. Alice and Bob choose secrets a and b, exchange A = g^a and B = g^b, and each computes g^(ab). An eavesdropper sees g, A and B but is assumed unable to compute g^(ab) efficiently; this is the computational Diffie–Hellman assumption, related to the discrete logarithm problem. The exchange does not authenticate the parties, so an active attacker can sit in the middle unless signatures or another authenticated protocol are used. RSA without padding is deterministic and malleable, so real systems use OAEP or another approved construction, large keys, secure randomness and side-channel-resistant implementations. “The math is correct” is not the same as “the protocol is secure.”"""
+                   ),
+                   example=(
+                       """**Example 1 - Euclid and Bézout.** Compute gcd(252, 105). The divisions are 252 = 2·105 + 42, 105 = 2·42 + 21 and 42 = 2·21 + 0, so the gcd is 21. Back-substitution gives 21 = 105 - 2·42 = 105 - 2(252 - 2·105) = 5·105 - 2·252. The coefficients 5 and -2 certify the gcd as an integer combination; this is what makes the inverse computation in the next example possible.
+
+                       **Example 2 - a modular inverse.** Find 17^{-1} mod 101. Euclid gives 101 = 5·17 + 16 and 17 = 1·16 + 1. Back-substituting, 1 = 17 - 16 = 17 - (101 - 5·17) = 6·17 - 101. Therefore 6·17 ≡ 1 (mod 101), so the inverse is 6. Direct multiplication verifies 17·6 = 102 ≡ 1. The inverse exists because gcd(17, 101) = 1; for example, 6 has no inverse modulo 9 because gcd(6, 9) = 3.
+
+                       **Example 3 - a toy RSA round trip.** Take p = 61, q = 53, so n = 3233 and φ(n) = 60·52 = 3120. Choose e = 17, which is coprime to 3120. The extended Euclidean algorithm gives d = 2753, and 17·2753 = 46801 = 15·3120 + 1. Encrypt m = 65: c ≡ 65^17 ≡ 2790 (mod 3233). Decrypt: 2790^2753 ≡ 65 (mod 3233). The arithmetic works, but n is tiny; an attacker can factor it immediately, and raw RSA is deterministic.
+
+                       **Example 4 - a toy Diffie–Hellman exchange.** Let p = 23, g = 5, Alice's secret a = 6 and Bob's secret b = 15. Alice sends A = 5^6 ≡ 8 (mod 23), and Bob sends B = 5^15 ≡ 19. Alice computes 19^6 ≡ 2, and Bob computes 8^15 ≡ 2, so both share the key 2. An eavesdropper can find a or b by trying all exponents because p is small. A real protocol needs a large standardized group, fresh ephemeral secrets, authentication and a careful threat model; without authentication, a man-in-the-middle can establish separate keys with each party.
+
+                       **Procedure.** For divisibility work, run the Euclidean algorithm until the remainder is zero, then back-substitute to obtain Bézout coefficients. To invert a modulo n, solve ax + ny = 1 and verify ax ≡ 1; if gcd(a, n) > 1, report that no inverse exists. For modular powers, use square-and-multiply and reduce the exponent with Fermat or Euler only when the hypotheses hold. For RSA, compute n and φ, verify gcd(e, φ) = 1, find d, and check a full encrypt-decrypt round trip. For Diffie–Hellman, verify both public values and both shared-secret computations. Then separate mathematical correctness from security: name the hardness assumption, the authentication mechanism, the key sizes and the failure modes. Never deploy a toy modulus, a custom protocol or an unauthenticated exchange."""
+                   ),
+                   terms=[
+                       ("divisibility", "the relation a | b, meaning b = ak for some integer k"),
+                       ("prime", "an integer greater than 1 whose only positive divisors are 1 and itself"),
+                       ("greatest common divisor", "the largest positive integer that divides both of two given integers"),
+                       ("congruence", "the relation a ≡ b (mod n), meaning n divides a - b"),
+                       ("modular inverse", "a residue x such that ax ≡ 1 (mod n), which exists exactly when gcd(a, n) = 1"),
+                       ("Euler's totient function", "the function φ(n) counting the integers from 1 to n that are coprime to n"),
+                       ("Euler's theorem", "the statement that a^φ(n) ≡ 1 (mod n) whenever gcd(a, n) = 1"),
+                       ("RSA", "a public-key cryptosystem whose security is tied to the difficulty of inverting modular exponentiation without the factorization of its modulus"),
+                       ("Diffie–Hellman key exchange", "a protocol in which two parties combine public group elements with private exponents to derive a shared secret"),
+                       ("discrete logarithm", "the problem of finding x from g^x in a group, the hardness assumption underlying many Diffie–Hellman settings"),
+                   ]),
         ],
         requires="MATH-L5-04",
     ))
