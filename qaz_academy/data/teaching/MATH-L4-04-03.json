@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "id": "MATH-L4-04-03",
+  "title": "Eigenvalues and Eigenvectors",
+  "track": "mathematics",
+  "level": "L4",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L4-04-03.md",
+  "opening": "An eigenvector is a direction the map refuses to rotate. How do you find those directions, and what does the eigenvalue tell you about what happens along them?",
+  "worked": [
+    {
+      "prompt": "Find the eigenvalues and eigenvectors of A = [[4, 1], [2, 3]], then verify each eigenpair and describe the invariant lines.",
+      "steps": [
+        "The trace is 4 + 3 = 7 and the determinant is 4(3) - 1(2) = 10.",
+        "The characteristic equation is λ² - 7λ + 10 = 0, which factors as (λ - 5)(λ - 2) = 0. Thus λ = 5 and λ = 2.",
+        "For λ = 5, A - 5I = [[-1, 1], [2, -2]]. The equation -x + y = 0 gives y = x, so v = (1, 1).",
+        "For λ = 2, A - 2I = [[2, 1], [2, 1]]. The equation 2x + y = 0 gives y = -2x, so v = (1, -2).",
+        "Check: A(1, 1) = (5, 5) = 5(1, 1), and A(1, -2) = (2, -4) = 2(1, -2). A sketch shows the invariant lines y = x and y = -2x."
+      ],
+      "answer": "λ = 5 with v = (1, 1); λ = 2 with v = (1, -2). The invariant lines are y = x and y = -2x."
+    },
+    {
+      "prompt": "Find the eigenpairs of A = [[3, 0], [0, -1]] and explain the geometry of the negative eigenvalue.",
+      "steps": [
+        "The matrix is diagonal, so the eigenvalues are the diagonal entries: 3 and -1.",
+        "For λ = 3, A - 3I = [[0, 0], [0, -4]], so y = 0 and v = (1, 0).",
+        "For λ = -1, A + I = [[4, 0], [0, 0]], so x = 0 and v = (0, 1).",
+        "A(1, 0) = (3, 0) = 3(1, 0); A(0, 1) = (0, -1) = -1(0, 1).",
+        "The x-axis is stretched by 3. The y-axis is invariant but reversed by the negative eigenvalue; the arrow stays on the same line and points the opposite way."
+      ],
+      "answer": "λ = 3 with v = (1, 0), and λ = -1 with v = (0, 1); the negative eigenvalue reflects the y-direction."
+    },
+    {
+      "prompt": "Find the eigenvalues and eigenvectors of A = [[2, 1], [0, 2]]. Why is it defective?",
+      "steps": [
+        "The characteristic polynomial is (2 - λ)², so λ = 2 is a repeated eigenvalue with algebraic multiplicity 2.",
+        "A - 2I = [[0, 1], [0, 0]], so the eigenvector equation is y = 0.",
+        "The eigenspace is spanned by (1, 0), so its dimension—the geometric multiplicity—is 1.",
+        "Because the geometric multiplicity is less than the algebraic multiplicity, there are not two independent eigenvectors. The matrix is defective.",
+        "Geometrically the map is a shear: most vectors gain a vertical component and leave their original line."
+      ],
+      "answer": "λ = 2 has algebraic multiplicity 2 but geometric multiplicity 1; the only independent eigenvector is (1, 0), so the matrix is defective."
+    },
+    {
+      "prompt": "Find the real eigenvalues and eigenvectors of A = [[0, -1], [1, 0]] and explain the result geometrically.",
+      "steps": [
+        "The trace is 0 and the determinant is 0(0) - (-1)(1) = 1.",
+        "The characteristic equation is λ² + 1 = 0, whose roots are λ = i and λ = -i.",
+        "There are no real eigenvalues.",
+        "The matrix rotates vectors 90° counterclockwise, so every nonzero real vector changes direction.",
+        "No real line through the origin is mapped to itself, so there is no real eigenvector to sketch."
+      ],
+      "answer": "No real eigenvalues or eigenvectors; the map is a 90° rotation with complex eigenvalues ±i."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Find the eigenvalues and eigenvectors of A = [[5, 2], [2, 2]].",
+      "answers": [
+        "λ = 6 with v = (2, 1); λ = 1 with v = (1, -2)",
+        "The trace is 7 and the determinant is 5(2) - 2(2) = 6. The characteristic equation is λ² - 7λ + 6 = (λ - 6)(λ - 1) = 0, so λ = 6 or 1. For λ = 6, A - 6I = [[-1, 2], [2, -4]], giving x = 2y and v = (2, 1). For λ = 1, A - I = [[4, 2], [2, 1]], giving 2x + y = 0 and v = (1, -2). Check: A(2, 1) = (12, 6) = 6(2, 1), and A(1, -2) = (1, -2)."
+      ],
+      "hint": "Use λ² - trace(A)λ + det(A); then solve (A - λI)v = 0 for each root."
+    },
+    {
+      "prompt": "Find the eigenpairs of A = [[-2, 0], [0, 3]] and describe the map geometrically.",
+      "answers": [
+        "λ = -2 with v = (1, 0); λ = 3 with v = (0, 1)",
+        "A is diagonal, so the eigenvalues are the diagonal entries. The x-axis is reflected and scaled by 2 because λ = -2; the y-axis is stretched by 3 because λ = 3. Both coordinate axes are invariant lines."
+      ],
+      "hint": "For a diagonal matrix, the standard basis vectors are eigenvectors; the diagonal entries are the eigenvalues."
+    },
+    {
+      "prompt": "Find the eigenvalues and eigenvectors of A = [[4, 1], [0, 4]]. How many independent eigenvectors are there?",
+      "answers": [
+        "λ = 4 only; eigenspace spanned by (1, 0); one independent eigenvector",
+        "The characteristic polynomial is (4 - λ)², so λ = 4 has algebraic multiplicity 2. A - 4I = [[0, 1], [0, 0]], so y = 0 and the eigenspace is spanned by (1, 0). The geometric multiplicity is 1, so the matrix is defective and has only one independent eigenvector."
+      ],
+      "hint": "A repeated eigenvalue does not guarantee two independent eigenvectors; solve (A - 4I)v = 0."
+    },
+    {
+      "prompt": "Explain why A = [[0, 1], [-1, 0]] has no real eigenvalues. What is the map doing geometrically?",
+      "answers": [
+        "The characteristic equation is λ² + 1 = 0, so the eigenvalues are ±i and there are no real eigenpairs.",
+        "The matrix is a 90° clockwise rotation. Every nonzero real vector is rotated onto a different line, so no real invariant line exists. The complex eigenvalues encode the rotation."
+      ],
+      "hint": "Compute trace and determinant, then inspect the discriminant of λ² - tr(A)λ + det(A)."
+    }
+  ],
+  "check": {
+    "prompt": "Find the characteristic equation and eigenpairs of A = [[4, 2], [1, 3]]. Verify both eigenpairs geometrically and name the invariant lines. Then explain why B = [[0, -1], [1, 0]] has no real eigenpairs.",
+    "answers": [
+      "The trace is 4 + 3 = 7 and the determinant is 4(3) - 2(1) = 10, so the characteristic equation is λ² - 7λ + 10 = (λ - 5)(λ - 2) = 0. The eigenvalues are 5 and 2.",
+      "For λ = 5, A - 5I = [[-1, 2], [1, -2]], so -x + 2y = 0 and v = (2, 1). For λ = 2, A - 2I = [[2, 2], [1, 1]], so x + y = 0 and v = (1, -1).",
+      "Check: A(2, 1) = (8 + 2, 2 + 3) = (10, 5) = 5(2, 1); A(1, -1) = (4 - 2, 1 - 3) = (2, -2) = 2(1, -1). The invariant lines are y = x/2 and y = -x; each eigenvector is scaled along its line.",
+      "For B, the trace is 0 and the determinant is 1, so λ² + 1 = 0. The roots are ±i, with no real eigenvalues. B rotates every nonzero real vector by 90°, so no real line through the origin is invariant."
+    ],
+    "hint": "Compute trace and determinant for the characteristic equation. For each eigenvalue, solve (A - λI)v = 0 and check that Av is a scalar multiple of v."
+  }
+}

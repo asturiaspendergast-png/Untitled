@@ -1,5 +1,20 @@
 # QAZ Academy — version record
 
+## 5.4.51 — 2026-11-01 · eigenvectors keep their direction; eigenvalues scale it
+
+`MATH-L4-04-03` (Eigenvalues and Eigenvectors) now has an authored pack and delivery script. It
+derives the characteristic equation from the trace and determinant, finds and verifies eigenpairs,
+sketches invariant lines, and contrasts distinct, negative, repeated and complex eigenvalues.
+
+- `data/teaching/MATH-L4-04-03.json` — four worked examples, four practice items with hints, and a
+  check that verifies two eigenpairs geometrically before explaining why a rotation has none.
+- The lesson has ten reference terms, including eigenspace, algebraic multiplicity, geometric
+  multiplicity and diagonalisable.
+- The teaching-script total is 51; all three Linear Algebra lessons are now authored.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-01-01` (Partial
+Derivatives and Gradient).
+
 ## 5.4.50 — 2026-11-01 · determinants classify, but consistency decides
 
 `MATH-L4-04-02` (Determinants and Systems) now has an authored pack and delivery script. It computes
