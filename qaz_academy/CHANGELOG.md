@@ -1,5 +1,20 @@
 # QAZ Academy — version record
 
+## 5.4.57 — 2026-11-01 · fields before formulas
+
+`MATH-L5-02-03` (Direction Fields and Numerics) now has an authored pack and delivery script. It reads
+slope fields and isoclines, applies Euler's method with explicit error tables, tests step-size
+stability, and compares numerical approximations with exact solutions.
+
+- `data/teaching/MATH-L5-02-03.json` — four worked examples, four practice items with hints, and a
+  mastery check combining a direction-field sketch with Euler and an exact linear solution.
+- The lesson has ten reference terms, including direction field, isocline, step size, local
+  truncation error, global error and numerical stability.
+- The teaching-script total is 57; Differential Equations is complete with three authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next module is Discrete Mathematics and
+Proof; its first lesson is `MATH-L5-03-01` (Logic and Quantifiers).
+
 ## 5.4.56 — 2026-11-01 · two solutions, two conditions
 
 `MATH-L5-02-02` (Second-Order Linear Equations) now has an authored pack and delivery script. It

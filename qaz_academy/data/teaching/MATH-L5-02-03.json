@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-02-03",
+  "title": "Direction Fields and Numerics",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-02-03.md",
+  "opening": "A direction field shows where solutions go before a formula exists, while Euler's method turns those slopes into numbers. How do you read the field, choose a step, and measure the error?",
+  "worked": [
+    {
+      "prompt": "Construct and read a direction field for y' = x + y. Describe the isoclines, the nullcline, and the slopes at (0, 0), (1, 1) and (-1, 0).",
+      "steps": [
+        "At each grid point (x, y), draw a short segment with slope f(x, y) = x + y.",
+        "At (0, 0), the slope is 0; at (1, 1), it is 2; at (-1, 0), it is -1.",
+        "The isoclines are x + y = c, since every point on that line has slope c.",
+        "The nullcline is x + y = 0, or y = -x, where the segments are horizontal.",
+        "The general solution is y = Ce^x - x - 1. The field shows curves bending upward above the nullcline and downward below it; only the particular solution with C = 0 follows the line y = -x - 1 exactly."
+      ],
+      "answer": "Isoclines x + y = c; nullcline y = -x; slopes 0, 2 and -1 at the three points."
+    },
+    {
+      "prompt": "Use Euler's method for y' = y, y(0) = 1, on [0, 1] with h = 0.5 and h = 0.25. Compare the final values with e.",
+      "steps": [
+        "The recurrence is y_{n+1} = y_n + h y_n = (1 + h)y_n.",
+        "With h = 0.5: y(0.5) = 1.5 and y(1) = 1.5 + 0.5(1.5) = 2.25.",
+        "The exact value is e ≈ 2.71828, so the error at x = 1 is about 0.468.",
+        "With h = 0.25: the values are 1.25, 1.5625, 1.953125 and 2.441406 at x = 0.25, 0.5, 0.75 and 1.",
+        "The h = 0.25 error at x = 1 is about 0.277. Halving the step nearly halves the global error, consistent with first-order convergence."
+      ],
+      "answer": "Euler gives 2.25 with h = 0.5 and 2.441406 with h = 0.25; errors are about 0.468 and 0.277."
+    },
+    {
+      "prompt": "For y' = -2y with y(0) = 1, compare Euler with h = 0.5 and h = 0.25 at x = 0.5. Explain the stability condition.",
+      "steps": [
+        "With h = 0.5, one step gives y(0.5) = 1 + 0.5(-2)(1) = 0.",
+        "The exact value is e^{-1} ≈ 0.3679, so the error is about 0.368.",
+        "With h = 0.25, two steps give 0.5 and then 0.25; the error is about 0.118.",
+        "The Euler multiplier is 1 - 2h. It is 0 at h = 0.5 and 0.5 at h = 0.25.",
+        "Stability requires |1 - 2h| < 1, or 0 < h < 1. If h > 1, the multiplier has magnitude greater than 1 and the numerical solution oscillates and grows while the exact solution decays."
+      ],
+      "answer": "At x = 0.5, Euler gives 0 with h = 0.5 and 0.25 with h = 0.25; the exact value is about 0.3679. Stability requires h < 1."
+    },
+    {
+      "prompt": "Sketch the direction field for y' = y(1 - y) and describe its equilibria and solution behaviour without solving the equation.",
+      "steps": [
+        "The equilibria are the zeros of y(1 - y), namely y = 0 and y = 1.",
+        "For 0 < y < 1, the product y(1 - y) is positive, so segments point upward and solutions rise.",
+        "For y > 1, the product is negative, so solutions fall toward 1.",
+        "For y < 0, both y and 1 - y have opposite signs, so the product is negative and solutions move away from 0.",
+        "The isoclines are y(1 - y) = c; the horizontal segments occur at y = 0 and y = 1, and the slope is largest at y = 1/2.",
+        "Thus y = 1 attracts solutions on both sides, while y = 0 repels nearby solutions."
+      ],
+      "answer": "Equilibria y = 0 and y = 1; solutions between 0 and 1 rise toward 1, above 1 fall toward 1, and below 0 move away from 0."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "For y' = x - y, find the slopes at (0, 0), (1, 0), (0, 1) and identify the nullcline.",
+      "answers": [
+        "Slopes 0, 1 and -1; the nullcline is y = x",
+        "The slope is f(x, y) = x - y. At (0, 0) it is 0; at (1, 0) it is 1; at (0, 1) it is -1. The nullcline is x - y = 0, or y = x, where all segments are horizontal."
+      ],
+      "hint": "Substitute each point into x - y; the nullcline is where the result is zero."
+    },
+    {
+      "prompt": "Use Euler's method for y' = y, y(0) = 1, on [0, 0.3] with h = 0.1. Compare y(0.3) with e^{0.3}.",
+      "answers": [
+        "Euler gives 1.331; exact 1.349859; error about 0.0189",
+        "The multiplier is 1 + 0.1 = 1.1. Starting at 1, the values are 1.1, 1.21 and 1.331 after three steps. Since e^{0.3} ≈ 1.349859, the error is about 0.0189, and the approximation is below the exact convex exponential."
+      ],
+      "hint": "Each step multiplies the previous value by 1 + h for this equation."
+    },
+    {
+      "prompt": "For y' = -3y with y(0) = 1, use Euler with h = 0.25 to estimate y(0.5), and compare with e^{-1.5}.",
+      "answers": [
+        "Euler gives 0.0625; exact about 0.22313; error about 0.1606",
+        "The multiplier is 1 - 3(0.25) = 0.25. Two steps give y(0.25) = 0.25 and y(0.5) = 0.0625. The exact value is e^{-1.5} ≈ 0.22313, so the error is about 0.1606."
+      ],
+      "hint": "Apply the same multiplier at each step, then compare at the final x-value."
+    },
+    {
+      "prompt": "Use improved Euler for y' = y, y(0) = 1, with h = 0.5 to estimate y(0.5). Compare its error with explicit Euler's error.",
+      "answers": [
+        "Improved Euler gives 1.625; error about 0.0237, compared with explicit Euler's error about 0.1487",
+        "Predict with explicit Euler: y* = 1 + 0.5(1) = 1.5. The corrector is y(0.5) = 1 + (0.5/2)(1 + 1.5) = 1.625. Since e^{0.5} ≈ 1.64872, the error is about 0.0237, much smaller than explicit Euler's 1.5 − 1.64872 = −0.14872."
+      ],
+      "hint": "Average the slope at the start and the predicted endpoint before taking the full step."
+    }
+  ],
+  "check": {
+    "prompt": "For y' = x - y with y(0) = 1: describe the direction field at (0, 1) and (1, 0), use Euler with h = 0.25 to estimate y(0.5), solve the equation exactly, and compare the error. What happens to the error as h is halved?",
+    "answers": [
+      "The slope at (0, 1) is -1 and at (1, 0) is 1. The nullcline is y = x, where segments are horizontal; above it the slope is negative, and below it the slope is positive.",
+      "Euler: y(0.25) = 1 + 0.25(0 - 1) = 0.75.",
+      "Next, y(0.5) = 0.75 + 0.25(0.25 - 0.75) = 0.625.",
+      "The equation y' + y = x has integrating factor e^x. Then (ye^x)' = xe^x, so ye^x = (x - 1)e^x + C and y = x - 1 + Ce^{-x}.",
+      "Apply y(0) = 1: 1 = -1 + C, so C = 2 and y = x - 1 + 2e^{-x}.",
+      "At x = 0.5, the exact value is 0.5 - 1 + 2e^{-0.5} ≈ 0.71306. The Euler error is about 0.08806.",
+      "Euler's global error is first order, so halving h should roughly halve the error on a fixed interval, up to the size of the error constant and round-off."
+    ],
+    "hint": "Use the recurrence one step at a time. For the exact solution, rewrite as y' + y = x and use the integrating factor e^x."
+  }
+}
