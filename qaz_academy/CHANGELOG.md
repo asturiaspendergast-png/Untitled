@@ -1,5 +1,22 @@
 # QAZ Academy — version record
 
+## 5.4.44 — 2026-11-01 · definite integrals add signs, not just areas
+
+`MATH-L4-02-02` (Definite Integrals and Area) now has an authored pack and delivery script. It
+evaluates polynomial and radical integrals with the fundamental theorem, reads a negative signed
+integral across the x-axis, and computes total geometric area by splitting an absolute value. The
+mastery check contrasts a zero net integral with a nonzero geometric area and explains why the
+constant of integration disappears.
+
+- `data/teaching/MATH-L4-02-02.json` — four worked examples, four practice items with hints, and a
+  check that separates net signed area from total area.
+- The lesson has ten reference terms, including Riemann sum, signed area, geometric area, the
+  fundamental theorem of calculus and orientation of limits.
+- The teaching-script total is 44; Integrals now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L4-02-03` (Substitution
+and Parts).
+
 ## 5.4.43 — 2026-11-01 · antiderivatives recover a family, conditions pick one
 
 `MATH-L4-02-01` (Antiderivatives) now has an authored pack and delivery script. It reverses the

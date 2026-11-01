@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "MATH-L4-02-02",
+  "title": "Definite Integrals and Area",
+  "track": "mathematics",
+  "level": "L4",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L4-02-02.md",
+  "opening": "A definite integral adds signed pieces, so regions below the axis count negative. Why does the antiderivative's constant disappear, and when does an integral measure net change rather than total area?",
+  "worked": [
+    {
+      "prompt": "Evaluate ∫_1^4 (2x + 1) dx and check the result with a geometric area.",
+      "steps": [
+        "An antiderivative is F(x) = x² + x.",
+        "Evaluate at the upper and lower limits: F(4) = 16 + 4 = 20 and F(1) = 1 + 1 = 2.",
+        "Subtract: 20 - 2 = 18.",
+        "Geometric check: the region is a trapezium with parallel sides 3 and 9 and width 3, so its area is (3 + 9)/2 · 3 = 18."
+      ],
+      "answer": "18"
+    },
+    {
+      "prompt": "Evaluate ∫_0^4 √x dx.",
+      "steps": [
+        "Rewrite √x as x^(1/2).",
+        "An antiderivative is F(x) = (2/3)x^(3/2).",
+        "Evaluate: F(4) = (2/3)(4^(3/2)) = (2/3)(8) = 16/3; F(0) = 0.",
+        "The integral is 16/3. It is positive because the graph lies above the x-axis on the interval."
+      ],
+      "answer": "16/3"
+    },
+    {
+      "prompt": "Evaluate ∫_0^3 (x² - 4) dx and interpret its sign.",
+      "steps": [
+        "An antiderivative is F(x) = x³/3 - 4x.",
+        "F(3) = 27/3 - 12 = 9 - 12 = -3 and F(0) = 0.",
+        "The definite integral is -3.",
+        "The function is negative on 0 < x < 2 and positive on 2 < x < 3. The negative region contributes -16/3, the positive region 7/3, and their sum is -3. The total geometric area is 16/3 + 7/3 = 23/3."
+      ],
+      "answer": "-3; the integral is net signed area, while the total geometric area is 23/3."
+    },
+    {
+      "prompt": "Evaluate ∫_0^2 |x - 1| dx by splitting at the sign change.",
+      "steps": [
+        "Split at x = 1: ∫_0^1 (1 - x) dx + ∫_1^2 (x - 1) dx.",
+        "For the first piece, an antiderivative is x - x²/2; from 0 to 1 gives 1 - 1/2 = 1/2.",
+        "For the second piece, an antiderivative is x²/2 - x; from 1 to 2 gives (2 - 2) - (1/2 - 1) = 1/2.",
+        "The total is 1, the area of two right triangles with base 1 and height 1."
+      ],
+      "answer": "1"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Evaluate ∫_0^2 (3x² - 2x) dx.",
+      "answers": [
+        "4",
+        "An antiderivative is x³ - x². At x = 2 it is 8 - 4 = 4; at x = 0 it is 0. The integral is 4."
+      ],
+      "hint": "Use the power rule for antiderivatives term by term, then subtract the lower-limit value."
+    },
+    {
+      "prompt": "Evaluate ∫_1^4 1/√x dx.",
+      "answers": [
+        "2",
+        "Rewrite 1/√x as x^(-1/2). An antiderivative is 2x^(1/2) = 2√x. Then 2√4 - 2√1 = 4 - 2 = 2."
+      ],
+      "hint": "Rewrite the reciprocal square root as a negative power before integrating."
+    },
+    {
+      "prompt": "Evaluate ∫_0^3 (2x - 4) dx. Find both the net signed integral and the total geometric area.",
+      "answers": [
+        "Net integral: -3; total geometric area: 5",
+        "An antiderivative is x² - 4x, so F(3) - F(0) = (9 - 12) - 0 = -3. The function is negative on [0, 2) and positive on (2, 3]. The negative region has area 4 and the positive region has area 1, so the total geometric area is 5."
+      ],
+      "hint": "Split at x = 2, where the integrand changes sign, and treat each region's area as positive."
+    },
+    {
+      "prompt": "Evaluate ∫_{-2}^2 (x³ + 1) dx.",
+      "answers": [
+        "4",
+        "An antiderivative is x⁴/4 + x. At x = 2 it is 4 + 2 = 6; at x = -2 it is 4 - 2 = 2. The difference is 4. The odd term x³ integrates to zero over the symmetric interval, leaving the constant term's contribution of 4."
+      ],
+      "hint": "Use symmetry for the odd part, then integrate the constant over the interval."
+    }
+  ],
+  "check": {
+    "prompt": "Evaluate ∫_0^2 (3x² - 4x + 1) dx and ∫_0^4 (x - 2) dx. For the second integral, explain why the value is zero even though the region is not empty, and compute the total geometric area between the graph and the x-axis. Finally explain why the constant of integration disappears in a definite integral.",
+    "answers": [
+      "For the first integral, an antiderivative is x³ - 2x² + x. At x = 2 it is 8 - 8 + 2 = 2; at x = 0 it is 0. The integral is 2.",
+      "For the second, an antiderivative is x²/2 - 2x. At x = 4 it is 8 - 8 = 0, and at x = 0 it is 0, so the net signed integral is 0. The function is negative on [0, 2) and positive on (2, 4]; each region has area 2. The zero is cancellation between the negative and positive regions, not an empty area. The total geometric area is 4.",
+      "The fundamental theorem evaluates F(b) - F(a). Replacing F by F + C gives (F(b) + C) - (F(a) + C) = F(b) - F(a), so the constant cancels. A definite integral is a number, not a family of antiderivatives."
+    ],
+    "hint": "Split the second integral at x = 2 and compute each triangle's area. For the constant, write the evaluation with F(x) + C explicitly."
+  }
+}
