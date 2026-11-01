@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-04-03",
+  "title": "Optimisation and Stability",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-04-03.md",
+  "opening": "A linear program can be solved by visiting corners, while gradient descent can fail in one coordinate even when another converges. What makes a step trustworthy?",
+  "worked": [
+    {
+      "prompt": "Maximise P = 3x + 2y subject to x + y ≤ 4, x ≤ 2, y ≤ 3 and x, y ≥ 0. Find the feasible vertices and the optimum.",
+      "steps": [
+        "Plot the boundary lines x + y = 4, x = 2, y = 3, x = 0 and y = 0, and shade the side satisfying every inequality.",
+        "The feasible vertices are (0, 0), (2, 0), (2, 2), (1, 3) and (0, 3).",
+        "Evaluate P at each: 0, 6, 10, 9 and 6.",
+        "The largest value is 10 at (2, 2), where x + y = 4 and x = 2 are both binding.",
+        "A bounded polygon with a linear objective attains its optimum at a vertex, so checking the vertices is sufficient."
+      ],
+      "answer": "The feasible vertices are (0,0), (2,0), (2,2), (1,3) and (0,3); the maximum is P = 10 at (2,2)."
+    },
+    {
+      "prompt": "Minimise C = 2x + 3y subject to x + y ≥ 4, x + 2y ≥ 6 and x, y ≥ 0. Explain why the unbounded feasible region still has a minimum.",
+      "steps": [
+        "The boundary lines intersect at (2, 2). The other feasible vertices on the axes are (0, 4) and (6, 0).",
+        "Evaluate C at the vertices: C(0,4) = 12, C(2,2) = 10 and C(6,0) = 12.",
+        "The feasible region continues without bound toward the upper right, but the objective is positive and increases in that direction.",
+        "The smallest vertex value is 10 at (2,2).",
+        "An unbounded feasible region does not automatically make the objective unbounded; that requires a feasible direction that improves the objective without limit."
+      ],
+      "answer": "The minimum is C = 10 at (2,2); the region is unbounded, but the positive objective still has a finite minimum."
+    },
+    {
+      "prompt": "For f(x) = x^2, compare gradient descent from x_0 = 1 with learning rates α = 0.1 and α = 1.1. Derive the stability condition.",
+      "steps": [
+        "The gradient is f'(x) = 2x, so x_{k+1} = x_k - 2αx_k = (1 - 2α)x_k.",
+        "With α = 0.1 the multiplier is 0.8, giving 1, 0.8, 0.64 and 0.512.",
+        "With α = 1.1 the multiplier is -1.2, giving 1, -1.2, 1.44 and -1.728: the signs alternate and the magnitude grows.",
+        "Convergence requires |1 - 2α| < 1, which is 0 < α < 1.",
+        "At α = 1 the multiplier is -1, so the iterates cycle between 1 and -1 without approaching 0."
+      ],
+      "answer": "α = 0.1 gives 1, 0.8, 0.64, 0.512; α = 1.1 gives 1, -1.2, 1.44, -1.728 and diverges. Stability requires 0 < α < 1."
+    },
+    {
+      "prompt": "For f(x,y) = x^2 + 4y^2, start at (1,1) and run two gradient-descent steps with α = 0.1, then with α = 0.3. Explain the different behaviour in the two coordinates.",
+      "steps": [
+        "The gradient is (2x, 8y), so the updates are x' = (1 - 2α)x and y' = (1 - 8α)y.",
+        "With α = 0.1, the multipliers are 0.8 and 0.2. The iterates are (0.8, 0.2), then (0.64, 0.04).",
+        "With α = 0.3, the multipliers are 0.4 and -1.4. The iterates are (0.4, -1.4), then (0.16, 1.96).",
+        "The y multiplier has magnitude 1.4, so y oscillates and grows even though x still decays.",
+        "Stability requires both |1 - 2α| < 1 and |1 - 8α| < 1, so 0 < α < 2/8 = 0.25. The steep curvature sets the limit.",
+        "The ratio of curvatures is 8/2 = 4; rescaling y would reduce the spread and allow a more balanced step."
+      ],
+      "answer": "With α = 0.1: (0.8,0.2), (0.64,0.04). With α = 0.3: (0.4,-1.4), (0.16,1.96); y diverges because α exceeds 0.25, the stability limit set by the y curvature."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Maximise P = 2x + 3y subject to x + y ≤ 4, x ≤ 3, y ≤ 2 and x, y ≥ 0. Find the vertices and the optimum.",
+      "answers": [
+        "Vertices (0,0), (3,0), (3,1), (2,2), (0,2); maximum P = 10 at (2,2)",
+        "The vertices are the intersections of the active boundaries: (0,0), (3,0), (3,1), (2,2) and (0,2). Their objective values are 0, 6, 9, 10 and 6. The maximum is 10 at (2,2), where x + y = 4 and y = 2 are binding."
+      ],
+      "hint": "List every corner of the shaded polygon, including the intersection of x + y = 4 and y = 2."
+    },
+    {
+      "prompt": "For f(x) = x^2, start at x_0 = 2 and run three gradient-descent steps with α = 0.25 and with α = 0.9. Compare the stability.",
+      "answers": [
+        "α = 0.25: 2, 1, 0.5, 0.25; α = 0.9: 2, -1.6, 1.28, -1.024; both converge, but the second oscillates",
+        "The multiplier is 1 - 2α. For α = 0.25 it is 0.5, giving 2, 1, 0.5 and 0.25. For α = 0.9 it is -0.8, giving 2, -1.6, 1.28 and -1.024. Both have multiplier magnitude below 1, so both converge, but α = 0.9 alternates signs and approaches 0 more slowly in magnitude. Stability requires 0 < α < 1."
+      ],
+      "hint": "Use x_{k+1} = (1 - 2α)x_k and track the sign as well as the magnitude."
+    },
+    {
+      "prompt": "For f(x,y) = x^2 + 9y^2, start at (1,1). Compute two steps with α = 0.1 and two with α = 0.2. Which coordinate becomes unstable?",
+      "answers": [
+        "α = 0.1: (0.8,-0.8), (0.64,0.64); α = 0.2: (0.6,-1.6), (0.36,4.16); y becomes unstable, with stability limit α < 1/9",
+        "The gradient is (2x,18y), so the multipliers are (1 - 2α) for x and (1 - 18α) for y. At α = 0.1 they are 0.8 and -0.8: the iterates are (0.8,-0.8) and (0.64,0.64). At α = 0.2 they are 0.6 and -2.6: the iterates are (0.6,-1.6) and (0.36,4.16). The y multiplier has magnitude above 1, so y diverges; stability requires 0 < α < 2/18 = 1/9."
+      ],
+      "hint": "Compute the two multipliers separately; the larger curvature controls the upper bound on α."
+    },
+    {
+      "prompt": "For f(x,y) = x^2 + 100y^2, use α = 0.0099 and start with y = 1. Estimate how many iterations are needed for |y| to fall below 0.1. What does this say about conditioning?",
+      "answers": [
+        "About 115 iterations; the y multiplier is about -0.98, so convergence is very slow",
+        "The y multiplier is 1 - 2(100)(0.0099) = 1 - 1.98 = -0.98. Its magnitude is 0.98, so after n steps |y| is about 0.98^n. Solve 0.98^n < 0.1: n > ln(0.1)/ln(0.98) ≈ 114.3, so 115 iterations are needed. The condition number is 100, and a step chosen near the stability limit still converges slowly along the shallow direction; rescaling y would reduce the disparity."
+      ],
+      "hint": "The y update multiplies by 1 - 200α; solve the resulting geometric inequality."
+    }
+  ],
+  "check": {
+    "prompt": "Maximise P = 4x + 3y subject to 2x + y ≤ 8, x + 2y ≤ 8 and x, y ≥ 0. (i) Find the feasible vertices and the optimum. (ii) Run two gradient-descent steps for f(x,y) = x^2 + 4y^2 from (1,1) with α = 0.1. (iii) Repeat with α = 0.3 and explain the failure. (iv) Show how rescaling y to z = 2y changes the stability limit.",
+    "answers": [
+      "(i) The boundary intersections are (0,0), (4,0), (0,4) and (8/3,8/3). The objective values are 0, 16, 12 and 4(8/3) + 3(8/3) = 56/3 ≈ 18.667. The maximum is 56/3 at (8/3,8/3), where both constraints are binding.",
+      "(ii) The gradient is (2x,8y), so the multipliers are 0.8 for x and 0.2 for y. From (1,1), the iterates are (0.8,0.2), then (0.64,0.04). Both decay, but y decays much faster.",
+      "(iii) With α = 0.3, the multipliers are 0.4 and -1.4. The iterates are (0.4,-1.4), then (0.16,1.96). The y component alternates and grows because |1 - 8(0.3)| = 1.4 > 1. The stability condition is α < 2/8 = 0.25, so this step is unstable even though x still decays.",
+      "(iv) Let z = 2y. Then f = x^2 + z^2, whose gradient is (2x,2z). The multipliers become 1 - 2α in both coordinates. With α = 0.3 they are 0.4, so gradient descent in the rescaled (x,z) coordinates is stable. This is a different parameterization, not a retroactive repair of the original y update, whose multiplier remains -1.4. Rescaling balances the curvatures so that one learning rate can be appropriate for both directions when the problem is posed in the new variables.",
+      "The linear program is solved by evaluating the objective at every vertex and checking that the feasible region is bounded in the improving directions. The gradient-descent comparison reports the step size, the multipliers and the largest curvature; stability is a necessary condition for convergence, not a guarantee of speed or global optimality."
+    ],
+    "hint": "For the linear program, include both axis intercepts and the intersection of the two slanted constraints. For gradient descent, compute 1 - 2α and 1 - 8α before iterating."
+  }
+}

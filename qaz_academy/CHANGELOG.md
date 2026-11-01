@@ -1,5 +1,20 @@
 # QAZ Academy — version record
 
+## 5.4.63 — 2026-11-01 · a step is not universal
+
+`MATH-L5-04-03` (Optimisation and Stability) now has an authored pack and delivery script. It solves
+bounded and unbounded linear programs graphically, runs gradient descent at stable and unstable
+learning rates, and shows how one curvature direction can diverge while another converges.
+
+- `data/teaching/MATH-L5-04-03.json` — four worked examples, four practice items with hints, and a
+  mastery check combining a linear program with a two-dimensional stability and rescaling analysis.
+- The lesson has ten reference terms, including objective function, feasible region, vertex, learning
+  rate, condition number and numerical stability.
+- The teaching-script total is 63; Numerical Methods and Optimisation is complete with three lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next module is Real Analysis, Algebra and
+Number Theory; its first lesson is `MATH-L5-05-01` (Completeness and Limits).
+
 ## 5.4.62 — 2026-11-01 · sample, weight, refine
 
 `MATH-L5-04-02` (Numerical Integration) now has an authored pack and delivery script. It derives
