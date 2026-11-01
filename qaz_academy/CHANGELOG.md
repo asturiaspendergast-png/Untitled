@@ -1,5 +1,22 @@
 # QAZ Academy — version record
 
+## 5.4.42 — 2026-11-01 · constraints turn optimisation into one variable
+
+`MATH-L4-01-03` (Optimisation and Related Rates) now has a full generated pack and delivery script,
+replacing the compact hand-authored outline. It optimises a wall-backed pen and an open-top box,
+then solves a sliding-ladder and an inflating-balloon related-rates problem. The mastery check
+combines a 60 m pen, a cube's volume rate, and the error of substituting a changing radius before
+differentiating.
+
+- `data/teaching/MATH-L4-01-03.json` — four worked examples, four practice items with hints, and a
+  check that requires an endpoint comparison and a time derivative with units.
+- The lesson has ten reference terms, including objective function, feasible domain, candidate test,
+  related rates and implicit differentiation.
+- The teaching-script total is 42; all three Limits and Derivatives lessons are now authored.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L4-02-01`
+(Antiderivatives).
+
 ## 5.4.41 — 2026-11-01 · derivative rules compose local change
 
 `MATH-L4-01-02` (Derivative Rules) now has an authored pack and delivery script. It differentiates

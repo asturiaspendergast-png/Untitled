@@ -2710,7 +2710,92 @@ def build() -> dict[str, Any]:
                    "Solve one optimisation and one related-rates problem with a diagram and units.",
                    "Two complete solutions with a candidate test.",
                    minutes=70, tags=["calculus", "optimisation"],
-                   deep="qaz_academy/lessons/mathematics/MATH-L4-01-03.md"),
+                   why=(
+                       """Optimisation and related rates both begin with a relationship, but they
+                       ask different questions. Optimisation seeks the largest or smallest value of
+                       an objective over a feasible domain. A constraint lets you eliminate all but
+                       one variable; after that, differentiate, solve for critical points, and
+                       compare them with the endpoints and the domain. A zero derivative is only a
+                       candidate: it may be a maximum, a minimum, or neither. On a closed
+                       interval, the extreme value theorem guarantees that a continuous function
+                       attains both a maximum and a minimum, and they occur at a critical point or
+                       an endpoint. The second-derivative test classifies a critical point when
+                       the second derivative is nonzero; otherwise use a sign chart. State units
+                       and interpret the result. Related rates asks how one quantity changes with
+                       time when another does. Draw the configuration at the instant in question,
+                       name every quantity and rate, and write an equation relating the
+                       quantities. Differentiate both sides with respect to time; the chain rule
+                       supplies the rate factors. Substitute the instantaneous values after
+                       differentiating, never before, because a changing quantity cannot be frozen
+                       in the equation. Solve for the unknown rate and attach units and sign. A
+                       negative rate means decrease. Keep constant quantities constant: a ladder's
+                       length is fixed while its wall height and floor distance change. Check that
+                       the sign and magnitude make sense. Both methods use the derivative as a
+                       local rate, but optimisation compares candidates over a domain while
+                       related rates connects two time derivatives through one equation. Do not
+                       optimise a two-variable expression without applying the constraint, do not
+                       assume every critical point is global, and do not differentiate after
+                       substituting a changing value."""
+                   ),
+                   example=(
+                       """**Example 1 - optimise a pen with a fixed fence.** A rectangular pen uses a
+                       barn wall as one side and 40 m of fence for the other three sides. Let x be
+                       the length of each side perpendicular to the wall; the side parallel to the
+                       wall is 40 - 2x. The area is A(x) = x(40 - 2x) = 40x - 2x², with domain
+                       0 < x < 20. Differentiate: A'(x) = 40 - 4x. Setting A' = 0 gives x = 10,
+                       and the parallel side is 40 - 20 = 20 m. The area is
+                       A(10) = 10 · 20 = 200 m². Since A''(x) = -4 < 0, the critical point is a
+                       maximum. As x approaches 0 or 20, the area approaches 0, so this is the
+                       global maximum on the feasible domain.
+
+                       **Example 2 - optimise an open-top box.** A 12 cm square sheet has an x cm
+                       square cut from each corner, and the flaps are folded up. The base is
+                       12 - 2x on each side, so V(x) = x(12 - 2x)², with 0 < x < 6. Expand:
+                       V = 4x³ - 48x² + 144x. Then V'(x) = 12x² - 96x + 144
+                       = 12(x² - 8x + 12) = 12(x - 2)(x - 6). The only critical point inside the
+                       domain is x = 2. The volume is V(2) = 2 · 8² = 128 cm³. Since
+                       V''(x) = 24x - 96 and V''(2) = -48 < 0, this is a maximum. The endpoints
+                       x = 0 and x = 6 give zero volume, so the critical point wins.
+
+                       **Example 3 - a sliding ladder.** A 5 m ladder leans against a vertical
+                       wall. The bottom slides away at 0.6 m/s. Let x be the distance from the
+                       wall to the bottom and y the height of the top. Then x² + y² = 25.
+                       When x = 3, y = 4. Differentiate with respect to time:
+                       2x dx/dt + 2y dy/dt = 0, so dy/dt = -(x/y) dx/dt. Substituting
+                       x = 3, y = 4 and dx/dt = 0.6 gives dy/dt = -(3/4)(0.6) = -0.45 m/s. The
+                       top is falling at 0.45 m/s. The negative sign records the direction; the
+                       speed is 0.45 m/s.
+
+                       **Example 4 - an inflating balloon.** A spherical balloon inflates at
+                       100 cm³/s. Its volume is V = (4/3)πr³. Differentiate with respect to time:
+                       dV/dt = 4πr² dr/dt. At r = 5 cm,
+                       100 = 4π(25) dr/dt = 100π dr/dt, so dr/dt = 1/π ≈ 0.318 cm/s. The
+                       radius is increasing. Notice that V was differentiated while r was still a
+                       variable; substituting r = 5 into V first would produce a constant and a
+                       false rate of zero.
+
+                       **Procedure.** For optimisation, draw and label the figure, write the
+                       objective and the constraint, eliminate all but one variable, and state the
+                       feasible domain. Differentiate, solve for critical points, evaluate the
+                       objective at every critical point and endpoint, then justify the winner with
+                       the second derivative or a sign chart. For related rates, draw the
+                       configuration at the instant, name the variables and their rates, write the
+                       relation, and differentiate both sides with respect to time before
+                       substituting the instantaneous values. Solve for the requested rate, attach
+                       units, and interpret the sign."""
+                   ),
+                   terms=[
+                       ("optimisation", "finding the largest or smallest value of an objective over a feasible domain"),
+                       ("objective function", "the quantity to be maximised or minimised, expressed in terms of the variables"),
+                       ("constraint", "an equation or inequality that restricts the variables and relates them to one another"),
+                       ("feasible domain", "the set of input values allowed by the constraints and the physical context"),
+                       ("critical point", "a point where the derivative is zero or undefined"),
+                       ("candidate test", "comparing critical values and endpoint values before selecting a global extremum"),
+                       ("endpoint", "a boundary point of the domain where an extremum can occur even when the derivative is not zero"),
+                       ("second-derivative test", "using the sign of f'' at a critical point to classify a local maximum or minimum"),
+                       ("related rates", "a problem relating the time derivatives of quantities connected by an equation"),
+                       ("implicit differentiation", "differentiating an equation relating variables with respect to time, applying the chain rule to each variable"),
+                   ]),
         ],
     ))
 

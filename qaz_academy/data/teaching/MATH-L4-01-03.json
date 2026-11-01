@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "MATH-L4-01-03",
+  "title": "Optimisation and Related Rates",
+  "track": "mathematics",
+  "level": "L4",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L4-01-03.md",
+  "opening": "A derivative can find a best value or connect two changing quantities. Why is a zero derivative only a candidate, and why must related rates differentiate before substituting?",
+  "worked": [
+    {
+      "prompt": "A rectangular pen uses a barn wall as one side and 40 m of fence for the other three sides. Find the dimensions that maximize the area and justify that the area is maximal.",
+      "steps": [
+        "Let x be each side perpendicular to the wall. The side parallel to the wall is 40 - 2x, so A(x) = x(40 - 2x) = 40x - 2x².",
+        "The feasible domain is 0 < x < 20 because both dimensions must be positive.",
+        "Differentiate: A'(x) = 40 - 4x. Setting A' = 0 gives x = 10.",
+        "The parallel side is 40 - 20 = 20 m, and A(10) = 10 · 20 = 200 m².",
+        "A''(x) = -4 < 0, so the critical point is a maximum. The endpoints x → 0 and x → 20 give area 0, so 200 m² is global on the feasible domain."
+      ],
+      "answer": "10 m by 20 m; maximum area 200 m²."
+    },
+    {
+      "prompt": "A 12 cm square sheet has an x cm square cut from each corner, and the sides are folded up. Find the x that maximizes the volume and justify the maximum.",
+      "steps": [
+        "The base is 12 - 2x on each side, so V(x) = x(12 - 2x)² with 0 < x < 6.",
+        "Expand: V = 4x³ - 48x² + 144x, so V'(x) = 12x² - 96x + 144 = 12(x - 2)(x - 6).",
+        "The only critical point inside the domain is x = 2; x = 6 is an endpoint.",
+        "V(2) = 2(12 - 4)² = 2 · 64 = 128 cm³.",
+        "V''(x) = 24x - 96, so V''(2) = -48 < 0. The endpoints give zero volume, confirming the maximum."
+      ],
+      "answer": "Cut 2 cm squares; maximum volume 128 cm³."
+    },
+    {
+      "prompt": "A 5 m ladder leans against a wall. The bottom slides away at 0.6 m/s. How fast is the top falling when the bottom is 3 m from the wall?",
+      "steps": [
+        "Let x be the distance from the wall to the bottom and y the height of the top. Then x² + y² = 25.",
+        "When x = 3, y = 4. Differentiate with respect to time: 2x dx/dt + 2y dy/dt = 0.",
+        "Solve for the vertical rate: dy/dt = -(x/y) dx/dt.",
+        "Substitute x = 3, y = 4 and dx/dt = 0.6: dy/dt = -(3/4)(0.6) = -0.45 m/s.",
+        "The negative sign means the top is moving downward; its speed is 0.45 m/s."
+      ],
+      "answer": "The top is falling at 0.45 m/s."
+    },
+    {
+      "prompt": "A spherical balloon inflates at 100 cm³/s. How fast is its radius increasing when the radius is 5 cm?",
+      "steps": [
+        "The volume is V = (4/3)πr³. Differentiate with respect to time before substituting: dV/dt = 4πr² dr/dt.",
+        "At r = 5, dV/dt = 100 = 4π(25) dr/dt = 100π dr/dt.",
+        "Therefore dr/dt = 100/(100π) = 1/π ≈ 0.318 cm/s.",
+        "The rate is positive, so the radius is increasing at about 0.318 cm/s."
+      ],
+      "answer": "dr/dt = 1/π cm/s ≈ 0.318 cm/s."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A rectangular pen uses a wall as one side and 36 m of fence for the other three sides. Find the dimensions that maximize the area.",
+      "answers": [
+        "9 m by 18 m; maximum area 162 m²",
+        "A(x) = x(36 - 2x) with 0 < x < 18. A'(x) = 36 - 4x, so x = 9 and the parallel side is 18. A(9) = 162 m²; A'' = -4 < 0 and the endpoints give zero."
+      ],
+      "hint": "Let x be each side perpendicular to the wall; the parallel side is 36 - 2x."
+    },
+    {
+      "prompt": "An 18 cm square sheet has an x cm square cut from each corner and is folded into an open box. Find the x that maximizes the volume.",
+      "answers": [
+        "x = 3 cm; maximum volume 432 cm³",
+        "V(x) = x(18 - 2x)² with 0 < x < 9. Expanding gives V = 4x³ - 72x² + 324x, so V' = 12x² - 144x + 324 = 12(x - 3)(x - 9). The interior critical point is x = 3, and V(3) = 3 · 12² = 432 cm³."
+      ],
+      "hint": "The base side is 18 - 2x. Factor the derivative and discard the endpoint root."
+    },
+    {
+      "prompt": "A 13 ft ladder leans against a wall. The bottom slides away at 2 ft/s. How fast is the top falling when the bottom is 5 ft from the wall?",
+      "answers": [
+        "The top is falling at 5/6 ft/s.",
+        "x² + y² = 169; when x = 5, y = 12. Differentiating gives 2x dx/dt + 2y dy/dt = 0, so dy/dt = -(x/y) dx/dt = -(5/12)(2) = -5/6 ft/s."
+      ],
+      "hint": "Use the Pythagorean relation and differentiate before substituting x = 5 and y = 12."
+    },
+    {
+      "prompt": "A spherical balloon deflates at 50 cm³/s. How fast is its radius changing when the radius is 5 cm?",
+      "answers": [
+        "dr/dt = -1/(2π) cm/s ≈ -0.159 cm/s",
+        "V = (4/3)πr³, so dV/dt = 4πr² dr/dt. Substituting dV/dt = -50 and r = 5 gives -50 = 100π dr/dt, so dr/dt = -1/(2π). The negative sign means the radius is decreasing."
+      ],
+      "hint": "Keep the negative sign on the volume rate; differentiate the volume before substituting r = 5."
+    }
+  ],
+  "check": {
+    "prompt": "A rectangular pen uses a barn wall as one side and 60 m of fence for the other three sides. Find the dimensions that maximize the area and justify the maximum. Then a cube has side length 5 cm and its side length increases at 2 cm/s; find the rate at which its volume changes. Finally diagnose this error: “To find the radius rate of a sphere, substitute r = 5 into V = (4/3)πr³ and differentiate; the derivative is zero.”",
+    "answers": [
+      "Let x be each side perpendicular to the wall. The parallel side is 60 - 2x, so A(x) = x(60 - 2x) = 60x - 2x² on 0 < x < 30. A'(x) = 60 - 4x, so x = 15 and the parallel side is 30. The maximum area is 15 · 30 = 450 m². A'' = -4 < 0, and the endpoints give zero area, so this is the global maximum.",
+      "For the cube, V = s³, so dV/dt = 3s² ds/dt. At s = 5 and ds/dt = 2, dV/dt = 3(25)(2) = 150 cm³/s.",
+      "The error is substituting the changing radius before differentiating. With r fixed at 5, V looks constant and its derivative is zero. Differentiate V = (4/3)πr³ first: dV/dt = 4πr² dr/dt. Then substitute r = 5 (and dV/dt if it is known) to solve for dr/dt."
+    ],
+    "hint": "For the pen, test the endpoints as well as the critical point. For the cube, use V = s³ and the chain rule. For the sphere, differentiate while r is still a function of time."
+  }
+}
