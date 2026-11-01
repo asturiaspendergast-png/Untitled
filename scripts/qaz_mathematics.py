@@ -4264,7 +4264,38 @@ def build() -> dict[str, Any]:
                    "Write four proofs using different methods and mark every definition used.",
                    "A proof portfolio with a self-audit for gaps.",
                    minutes=80, tags=["proof", "logic"],
+                   why=(
+                       """Proof is a chain of justified inferences, not a collection of plausible sentences. A theorem is a statement that has a proof; a conjecture is a statement whose truth is unknown. Before choosing a method, write the hypotheses, the conclusion, the domain, and every definition that the argument will use. A direct proof assumes the hypotheses and derives the conclusion through definitions and accepted results. A proof by contrapositive proves ¬Q → ¬P instead of P → Q; the two implications are logically equivalent. This is not a proof of the converse Q → P. A proof by contradiction assumes the negation of the whole claim and derives a contradiction. To prove P → Q, that means assuming P and ¬Q; to prove a bare existence or irrationality claim, assume its negation. A proof by cases partitions the possibilities into exhaustive cases and proves the conclusion in each. The cases may overlap, but none may be missing. An existence proof needs a witness; a uniqueness proof needs a witness and an argument that any two witnesses are equal. Mathematical induction proves a statement for all integers at or above a starting point: verify the base case, then assume the statement at n and prove it at n + 1. Strong induction may assume every earlier case. A combinatorial proof counts one finite set in two ways; define the set, justify each count, and show that the counts partition or biject the same objects. A counterexample disproves a universal claim but cannot prove one.
+
+                       Write the method in the first line, keep assumptions visible, and distinguish “if” from “only if.” Do not divide by a quantity that might be zero, do not assume the conclusion, and do not replace an arbitrary element with a convenient one. End by stating the conclusion that was proved. A proof is complete when every transition is justified and the final sentence matches the claim.
+                       """
+                   ),
+                   example=(
+                       """**Example 1 - a direct proof.** Let a and b be odd integers. By definition, a = 2m + 1 and b = 2n + 1 for integers m and n. Then ab = (2m + 1)(2n + 1) = 4mn + 2m + 2n + 1 = 2(2mn + m + n) + 1. Since 2mn + m + n is an integer, ab has the form 2k + 1 and is odd. The proof assumes only the definitions of odd and integer multiplication, and it ends with the claimed parity.
+
+                       **Example 2 - a proof by contrapositive.** Claim: for every integer n, if n^3 is even, then n is even. The contrapositive is: if n is odd, then n^3 is odd. Let n = 2k + 1. Then n^3 = 8k^3 + 12k^2 + 6k + 1 = 2(4k^3 + 6k^2 + 3k) + 1, which is odd. The contrapositive is true, so the original implication is true. This argument does not prove that every even number is a cube; that would be the converse, which is false.
+
+                       **Example 3 - a proof by contradiction.** Claim: √3 is irrational. Suppose otherwise that √3 = a/b, where a and b are positive integers with gcd(a, b) = 1. Squaring gives 3b^2 = a^2, so 3 divides a^2. Because 3 is prime, 3 divides a; write a = 3k. Substituting gives 3b^2 = 9k^2, so b^2 = 3k^2. Then 3 divides b^2, hence 3 divides b. Thus 3 divides both a and b, contradicting gcd(a, b) = 1. No such reduced fraction exists, so √3 is irrational.
+
+                       **Example 4 - a combinatorial proof.** Claim: for every integer n ≥ 1, C(n + 1, 2) = C(n, 2) + n. Let S = {1, 2, ..., n + 1}. The left side counts the two-element subsets of S. Partition these subsets according to whether they contain n + 1. A two-element subset not containing n + 1 is a pair from {1, ..., n}, giving C(n, 2). A two-element subset containing n + 1 is determined by choosing its other member from the n remaining elements, giving n. The two cases are disjoint and exhaust all pairs, so the counts add to the left side.
+
+                       **Procedure.** Write the claim with its quantifiers and domain. Name the method and the assumptions. For a direct proof, unwind definitions and derive the conclusion. For a contrapositive, write the negated conclusion as the new hypothesis and the negated hypothesis as the new conclusion. For a contradiction, state the exact negation you assume and identify the impossible consequence. For cases, prove that the cases are exhaustive and handle each one. For induction, verify the base and use the inductive hypothesis explicitly in the step. For a combinatorial proof, define the set being counted and show that the two counts are complete and non-overlapping. Finish by checking that the last line is the original claim, not its converse or a special case.
+                       """
+                   ),
+                   terms=[
+                       ("theorem", "a mathematical statement that has been proved from definitions and accepted results"),
+                       ("direct proof", "a proof that assumes the hypotheses and derives the conclusion through definitions and valid inferences"),
+                       ("proof by contrapositive", "a proof of ¬Q → ¬P, which is logically equivalent to the implication P → Q"),
+                       ("proof by contradiction", "a proof that assumes the negation of the claim and derives an impossible consequence"),
+                       ("proof by cases", "a proof that partitions the possibilities into exhaustive cases and proves the conclusion in each"),
+                       ("mathematical induction", "a proof of a statement for all integers from a base onward, using a base case and an inductive step"),
+                       ("base case", "the initial value or values for which an induction argument is verified directly"),
+                       ("inductive step", "the implication P(n) → P(n + 1), proved under the inductive hypothesis P(n)"),
+                       ("combinatorial proof", "a proof that establishes an identity by counting the same finite set in two different ways"),
+                       ("counterexample", "an example that makes a universal claim false, disproving it without proving the negation in general"),
+                   ],
                    deep="qaz_academy/lessons/mathematics/MATH-L5-03-03.md"),
+
         ],
     ))
 

@@ -1,5 +1,21 @@
 # QAZ Academy — version record
 
+## 5.4.60 — 2026-11-01 · justify every step
+
+`MATH-L5-03-03` (Proof Methods) now has an authored pack and delivery script. It proves a parity claim
+directly, proves a cube-parity implication by contrapositive, proves the irrationality of √3 by
+contradiction, and establishes a binomial identity combinatorially.
+
+- `data/teaching/MATH-L5-03-03.json` — four worked examples, four practice items with hints, and a
+  mastery check that builds a four-proof portfolio covering divisibility, parity, infinite primes and
+  a two-group counting identity.
+- The lesson has ten reference terms, including direct proof, contrapositive, contradiction, cases,
+  induction and combinatorial proof.
+- The teaching-script total is 60; Discrete Mathematics and Proof is complete with three lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next module is Numerical Methods and
+Optimisation; its first lesson is `MATH-L5-04-01` (Root Finding).
+
 ## 5.4.59 — 2026-11-01 · order, then adjacency
 
 `MATH-L5-03-02` (Combinatorics and Graphs) now has an authored pack and delivery script. It counts
