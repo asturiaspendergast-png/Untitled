@@ -1,5 +1,22 @@
 # QAZ Academy — version record
 
+## 5.4.48 — 2026-11-01 · intervals carry uncertainty; associations do not prove causes
+
+`MATH-L4-03-03` (Inference and Causation) now has an authored pack and delivery script. It computes
+a small-sample t interval, distinguishes a confidence level from a probability about a fixed
+parameter, identifies a confounder in an observational association, and scopes a causal conclusion
+from a randomized trial. The mastery check combines a 95% interval, correct interpretation and a
+voluntary-programme causal claim.
+
+- `data/teaching/MATH-L4-03-03.json` — four worked examples, four practice items with hints, and a
+  check that separates sampling uncertainty from bias and association from causation.
+- The lesson has ten reference terms, including standard error, confidence interval, confidence
+  level, t-distribution and confounding variable.
+- The teaching-script total is 48; all three Probability and Statistics lessons are now authored.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L4-04-01` (Vectors and
+Matrices).
+
 ## 5.4.47 — 2026-11-01 · centre without spread hides the data
 
 `MATH-L4-03-02` (Describing Data) now has an authored pack and delivery script. It contrasts mean

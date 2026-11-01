@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "MATH-L4-03-03",
+  "title": "Inference and Causation",
+  "track": "mathematics",
+  "level": "L4",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L4-03-03.md",
+  "opening": "A confidence interval is a range, not a guarantee; an association is a pattern, not a cause. How do you report uncertainty without turning it into a probability about a fixed parameter, and when does a study design support a causal claim?",
+  "worked": [
+    {
+      "prompt": "A random sample of 9 students has mean study time 6.2 hours per week and sample standard deviation 1.5 hours. Compute a 95% confidence interval for the population mean.",
+      "steps": [
+        "The standard error is s/√n = 1.5/3 = 0.5.",
+        "The degrees of freedom are n - 1 = 8. For 95% confidence, t* = 2.306.",
+        "The margin of error is 2.306(0.5) = 1.153.",
+        "The interval is 6.2 ± 1.153, or approximately [5.05, 7.35] hours.",
+        "Interpretation: the procedure that produced this interval captures the population mean in about 95% of repeated random samples. It is not a 95% probability that this fixed parameter lies in this particular interval."
+      ],
+      "answer": "Approximately [5.05, 7.35] hours."
+    },
+    {
+      "prompt": "Using the same sample, compute a 90% confidence interval and explain why it is narrower than the 95% interval.",
+      "steps": [
+        "The standard error is still 0.5 and the degrees of freedom are still 8.",
+        "For 90% confidence, t* = 1.860.",
+        "The margin of error is 1.860(0.5) = 0.93.",
+        "The interval is 6.2 ± 0.93, or [5.27, 7.13] hours.",
+        "The 90% interval is narrower because a lower confidence level demands less coverage. The confidence level describes the long-run procedure, not the probability attached to one fixed interval."
+      ],
+      "answer": "Approximately [5.27, 7.13] hours; less confidence produces a narrower interval."
+    },
+    {
+      "prompt": "An ice-cream shop finds that drowning deaths are higher on days with higher ice-cream sales. Can it conclude that ice cream causes drowning?",
+      "steps": [
+        "The data show an association between ice-cream sales and drowning deaths.",
+        "Hot weather increases both ice-cream sales and swimming, so temperature is a plausible confounder.",
+        "The association could also be explained by season, tourism or reporting patterns; the study is observational, not randomized.",
+        "A causal claim requires a design that separates ice cream from those alternatives. A randomized experiment is neither practical nor ethical here, so the honest conclusion is an association, not a cause."
+      ],
+      "answer": "No. Temperature and season confound the association; the evidence supports correlation, not causation."
+    },
+    {
+      "prompt": "A tutoring programme randomly assigns 120 volunteers to tutoring or a control group. The tutored group gains 4.0 points more on average, with a 95% confidence interval of [1.2, 6.8]. Write a conclusion that is causal but appropriately scoped.",
+      "steps": [
+        "Random assignment balances confounders in expectation, so a causal interpretation is defensible for this trial.",
+        "The estimated average effect is 4.0 points, with a 95% confidence interval from 1.2 to 6.8 points.",
+        "The interval describes uncertainty in the average effect for the population represented by the volunteers.",
+        "The conclusion should name the design and the population, and should not generalise to every school without evidence.",
+        "A suitable conclusion: “In this randomized trial, tutoring caused an average gain of 4.0 points (95% CI 1.2 to 6.8) for students like those enrolled.”"
+      ],
+      "answer": "In this randomized trial, tutoring caused an average gain of 4.0 points (95% CI 1.2 to 6.8) for students like those enrolled. The result is causal for this trial but not automatically for every school."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A random sample of 16 measurements has mean 72 and sample standard deviation 8. Compute a 95% confidence interval for the population mean.",
+      "answers": [
+        "Approximately [67.74, 76.26]",
+        "SE = 8/√16 = 2. With df = 15, t* = 2.131 for 95% confidence. The margin is 4.262, so the interval is 72 ± 4.262."
+      ],
+      "hint": "Use the sample standard deviation divided by √n, then the t critical value with n - 1 degrees of freedom."
+    },
+    {
+      "prompt": "A random sample of 10 measurements has mean 30 and sample standard deviation 6. Compute a 90% confidence interval for the population mean.",
+      "answers": [
+        "Approximately [26.52, 33.48]",
+        "SE = 6/√10 ≈ 1.897. With df = 9, t* = 1.833 for 90% confidence. The margin is about 3.478, so the interval is 30 ± 3.478."
+      ],
+      "hint": "The 90% critical value is smaller than the 95% value, so the interval should be narrower."
+    },
+    {
+      "prompt": "A study finds that students who eat breakfast have higher grades. Does breakfast cause higher grades? Identify at least two plausible confounders and suggest a stronger design.",
+      "answers": [
+        "No causal conclusion follows from this observational association.",
+        "Socioeconomic status, sleep, parental support, prior achievement and school resources could affect both breakfast habits and grades. A randomized trial or a carefully matched longitudinal study would provide stronger evidence; the current result supports an association, not a cause."
+      ],
+      "hint": "Ask what else could influence both the choice to eat breakfast and school performance."
+    },
+    {
+      "prompt": "A survey finds that coffee drinkers live longer. A headline says “Coffee causes longevity.” Rewrite the conclusion cautiously.",
+      "answers": [
+        "The survey shows an association between coffee drinking and longer life, not proof that coffee causes longevity.",
+        "Confounders such as smoking, income, diet, health status and age could affect both coffee drinking and lifespan; reverse causation is also possible if health status changes coffee habits. A randomized trial would be needed for a causal claim, and even then the result would be scoped to the trial population."
+      ],
+      "hint": "Name the design, a confounder and the missing causal evidence before rewriting the claim."
+    }
+  ],
+  "check": {
+    "prompt": "A random sample of 25 students has mean 10 hours of sleep and sample standard deviation 2.5 hours. Compute a 95% confidence interval and explain what “95% confident” means. Then a school finds that students who volunteered for a new tutoring programme have higher test scores and concludes that the programme caused the increase. Diagnose the causal claim and rewrite it cautiously.",
+    "answers": [
+      "The standard error is 2.5/√25 = 0.5. With df = 24, t* = 2.064 for 95% confidence. The margin is 2.064(0.5) = 1.032, so the interval is 10 ± 1.032, or approximately [8.97, 11.03] hours.",
+      "“95% confident” describes the procedure: if we repeated the random sampling many times and built intervals this way, about 95% of them would capture the fixed population mean. It is not the probability that this particular interval contains the parameter, nor the probability that a future student sleeps between those values.",
+      "The tutoring claim is not justified by the observational comparison. Students volunteered, so motivation, prior achievement, parental support, teacher differences and other factors may affect both participation and scores. The school can say that volunteers had higher scores, but not that the programme caused the difference. A randomized assignment or a strong matched comparison would support a causal claim; even then, the conclusion would be scoped to the studied population."
+    ],
+    "hint": "Use n - 1 = 24 and the t critical value for 95% confidence. For the causal claim, identify self-selection and at least one confounder, then state what design would justify the stronger wording."
+  }
+}

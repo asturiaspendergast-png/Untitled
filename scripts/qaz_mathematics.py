@@ -3220,7 +3220,90 @@ def build() -> dict[str, Any]:
                    "A confidence interval quantifies uncertainty about a parameter; an association does not identify a cause.",
                    "Compute a confidence interval for a small sample and write a conclusion that does not overclaim.",
                    "An interval, a conclusion and a causal-limitation note.",
-                   minutes=65, tags=["statistics", "inference"]),
+                   minutes=65, tags=["statistics", "inference"],
+                   why=(
+                       """Statistical inference uses a sample to say something about a population,
+                       with uncertainty. A parameter is a fixed but unknown population quantity;
+                       a statistic is computed from the sample. Random sampling makes the sample
+                       representative in expectation, but any one sample varies. The standard
+                       error of a sample mean is s/√n. For a small random sample, a confidence
+                       interval for the mean uses the t distribution with n - 1 degrees of
+                       freedom: x̄ ± t* s/√n. The interval is an estimate plus or minus a margin
+                       of error. The confidence level describes the procedure over repeated
+                       samples: about 95% of intervals built this way capture the fixed
+                       parameter. It is not the probability that this particular interval
+                       contains the parameter, and it is not the probability that a future
+                       observation falls inside. A higher confidence level, more variability or
+                       a smaller sample produces a wider interval. A confidence interval
+                       addresses sampling uncertainty, not bias; a biased sample or bad
+                       measurement can produce a narrow interval around the wrong value.
+                       Association and causation are different claims. An observational study
+                       can show that two variables move together, but confounding, reverse
+                       causation and selection can explain the pattern. Random assignment in a
+                       controlled experiment balances confounders in expectation and supports
+                       causal language; it still has limits of compliance, blinding, scope and
+                       generalisation. A cautious conclusion states the estimate, uncertainty,
+                       population, design and limitations. It does not turn a correlation into
+                       proof."""
+                   ),
+                   example=(
+                       """**Example 1 - a small-sample confidence interval.** A random sample of
+                       nine students studies a mean of 6.2 hours per week with sample standard
+                       deviation 1.5 hours. The standard error is 1.5/√9 = 0.5. For 95%
+                       confidence with 8 degrees of freedom, t* = 2.306. The margin of error is
+                       2.306(0.5) = 1.153, so the interval is 6.2 ± 1.153, or about
+                       [5.05, 7.35] hours. We are 95% confident in the procedure that produced
+                       this interval; we do not say there is a 95% probability that the fixed
+                       population mean lies between those numbers.
+
+                       **Example 2 - confidence level changes width.** Using the same nine
+                       observations, a 90% interval has t* = 1.860 and margin
+                       1.860(0.5) = 0.93, giving [5.27, 7.13]. The 95% interval is wider
+                       because it demands more coverage. The confidence level is a property of
+                       the method across repeated samples, not a score attached to one interval.
+
+                       **Example 3 - an association with a confounder.** An ice-cream shop
+                       observes that drowning deaths rise on days with higher ice-cream sales.
+                       The association is real in the data, but ice cream does not cause
+                       drowning. Hot weather increases both ice-cream sales and swimming, so
+                       temperature is a confounder. An observational association alone cannot
+                       separate the effect of ice cream from the effect of weather.
+
+                       **Example 4 - a randomized trial supports a scoped causal claim.** A
+                       tutoring programme randomly assigns 120 volunteers to tutoring or a
+                       control group. The tutored group gains 4.0 points more on average, with
+                       a 95% confidence interval of [1.2, 6.8]. Because assignment was random,
+                       the groups are balanced in expectation on measured and unmeasured
+                       confounders, so a causal conclusion is defensible for this population:
+                       “In this trial, tutoring caused an average gain of 4.0 points
+                       (95% CI 1.2 to 6.8) for students like those enrolled.” The result does
+                       not prove the same effect for every school, and compliance, blinding and
+                       test alignment still need to be reported.
+
+                       **Procedure.** State the population, sample, parameter and statistic.
+                       Check whether the sample was random and whether the t-interval
+                       assumptions are plausible. Compute the mean, sample standard deviation,
+                       standard error and degrees of freedom, then use the stated confidence
+                       level to find t*. Report the interval in context and interpret the
+                       confidence level as a repeated-sampling property. For a causal question,
+                       identify the design first: an observational association is not a causal
+                       effect. Name plausible confounders, reverse causation and selection, then
+                       say what design would support a stronger claim. End with a conclusion
+                       that separates what was estimated, how uncertain it is, and what the study
+                       cannot establish."""
+                   ),
+                   terms=[
+                       ("population", "the entire group about which an inference is being made"),
+                       ("sample", "the observed subset of the population used to compute statistics"),
+                       ("parameter", "a fixed but usually unknown numerical summary of a population"),
+                       ("statistic", "a numerical summary computed from a sample, such as x̄ or s"),
+                       ("standard error", "the estimated standard deviation of a sample statistic; for a mean, s/√n"),
+                       ("confidence interval", "an estimated range, x̄ ± t* s/√n for a mean, produced by a procedure with a stated coverage rate"),
+                       ("confidence level", "the long-run proportion of intervals from repeated random samples that capture the parameter"),
+                       ("t-distribution", "the sampling distribution used for a mean when the population standard deviation is unknown and the sample is small"),
+                       ("confounding variable", "a variable associated with both the exposure and the outcome that can distort their apparent relationship"),
+                       ("causation", "a claim that changing one factor would change another, supported by design and evidence rather than association alone"),
+                   ]),
         ],
     ))
 
