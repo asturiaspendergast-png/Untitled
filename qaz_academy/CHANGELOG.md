@@ -1,5 +1,20 @@
 # QAZ Academy — version record
 
+## 5.4.50 — 2026-11-01 · determinants classify, but consistency decides
+
+`MATH-L4-04-02` (Determinants and Systems) now has an authored pack and delivery script. It computes
+2 × 2 and 3 × 3 determinants, interprets area and volume scaling, uses an inverse and Cramer's rule,
+and distinguishes singular systems with no solution from those with infinitely many.
+
+- `data/teaching/MATH-L4-04-02.json` — four worked examples, four practice items with hints, and a
+  check that computes two determinants before classifying two singular systems.
+- The lesson has ten reference terms, including minor, cofactor, singular matrix, augmented matrix
+  and inconsistent system.
+- The teaching-script total is 50; Linear Algebra now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L4-04-03`
+(Eigenvalues and Eigenvectors).
+
 ## 5.4.49 — 2026-11-01 · matrices compose maps in a fixed order
 
 `MATH-L4-04-01` (Vectors and Matrices) now has an authored pack and delivery script. It builds
