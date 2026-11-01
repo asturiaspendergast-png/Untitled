@@ -1,5 +1,21 @@
 # QAZ Academy — version record
 
+## 5.4.40 — 2026-11-01 · limits approach; continuity needs the value
+
+`MATH-L4-01-01` (Limits and Continuity) now has an authored pack and delivery script. It evaluates
+limits by factoring and rationalizing, compares one-sided limits at a jump, distinguishes infinite
+limits from limits at infinity, and classifies removable, jump and infinite discontinuities. The
+mastery check combines a hole, a radical limit and a piecewise jump.
+
+- `data/teaching/MATH-L4-01-01.json` — four worked examples, four practice items with hints, and a
+  check that separates a limit's existence from continuity at the point.
+- The lesson has ten reference terms, including one-sided limit, indeterminate form, removable
+  discontinuity and continuity at a point.
+- The teaching-script total is 40; Limits and Derivatives now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L4-01-02` (Derivative
+Rules).
+
 ## 5.4.39 — 2026-11-01 · induction proves the transition, not the examples
 
 `MATH-L3-04-03` (Induction and Proof) now has an authored pack and delivery script. It proves the

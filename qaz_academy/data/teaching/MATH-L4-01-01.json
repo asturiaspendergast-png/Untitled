@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "MATH-L4-01-01",
+  "title": "Limits and Continuity",
+  "track": "mathematics",
+  "level": "L4",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L4-01-01.md",
+  "opening": "A limit describes where a function is heading, not necessarily where it is defined. Why can a hole have a limit, and why does a function value alone not make a function continuous?",
+  "worked": [
+    {
+      "prompt": "Evaluate lim_{x→3} (x² - 9)/(x - 3) and classify the behaviour at x = 3.",
+      "steps": [
+        "Substitution gives (9 - 9)/(3 - 3) = 0/0, an indeterminate form.",
+        "Factor the numerator: (x - 3)(x + 3)/(x - 3).",
+        "For x ≠ 3, cancel x - 3, leaving x + 3.",
+        "The limit is 3 + 3 = 6.",
+        "The original function is undefined at x = 3, so the graph has a hole at (3, 6). Defining f(3) = 6 removes the discontinuity."
+      ],
+      "answer": "6; removable discontinuity at the hole (3, 6)."
+    },
+    {
+      "prompt": "Evaluate lim_{x→0} (√(x + 4) - 2)/x.",
+      "steps": [
+        "Substitution gives (2 - 2)/0 = 0/0, so simplify before substituting.",
+        "Multiply numerator and denominator by the conjugate √(x + 4) + 2.",
+        "The numerator becomes (x + 4) - 4 = x; the denominator becomes x(√(x + 4) + 2).",
+        "For x ≠ 0, cancel x, leaving 1/(√(x + 4) + 2).",
+        "Substitute x = 0: 1/(√4 + 2) = 1/4."
+      ],
+      "answer": "1/4"
+    },
+    {
+      "prompt": "For f(x) = x + 1 when x < 2 and f(x) = x² when x ≥ 2, find both one-sided limits at x = 2 and decide whether f is continuous there.",
+      "steps": [
+        "From the left, x < 2, so f(x) = x + 1 and the limit is 2 + 1 = 3.",
+        "From the right, x > 2, so f(x) = x² and the limit is 2² = 4.",
+        "The one-sided limits disagree, so the two-sided limit does not exist.",
+        "The function value is f(2) = 4, but continuity also needs the two-sided limit to exist and equal f(2).",
+        "The mismatch produces a jump discontinuity at x = 2."
+      ],
+      "answer": "Left limit 3, right limit 4; the two-sided limit does not exist, so f is not continuous at x = 2. It is a jump discontinuity."
+    },
+    {
+      "prompt": "Evaluate lim_{x→2} 1/(x - 2)² and lim_{x→∞} (3x² + 2)/(x² - 5). Classify the behaviour at x = 2.",
+      "steps": [
+        "For 1/(x - 2)², the denominator is positive on both sides of 2 and approaches 0, so the reciprocal grows without bound.",
+        "The limit is ∞; f is undefined at 2, and x = 2 is a vertical asymptote. This is an infinite discontinuity.",
+        "For the limit at infinity, divide numerator and denominator by x²: (3 + 2/x²)/(1 - 5/x²).",
+        "As x → ∞, 2/x² and 5/x² approach 0, so the expression approaches 3/1 = 3.",
+        "The line y = 3 is a horizontal asymptote. The symbol ∞ describes unbounded growth, not a real limit."
+      ],
+      "answer": "The first limit is ∞, with an infinite discontinuity and vertical asymptote x = 2; the limit at infinity is 3, with horizontal asymptote y = 3."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Evaluate lim_{x→2} (x² - 4)/(x - 2).",
+      "answers": [
+        "4",
+        "Substitution gives 0/0. Factor (x - 2)(x + 2)/(x - 2) = x + 2 for x ≠ 2, so the limit is 4."
+      ],
+      "hint": "Factor the difference of squares and cancel the factor that vanishes at x = 2."
+    },
+    {
+      "prompt": "Evaluate lim_{x→0} (√(x + 9) - 3)/x.",
+      "answers": [
+        "1/6",
+        "Multiply by the conjugate √(x + 9) + 3. The numerator becomes x and the denominator becomes x(√(x + 9) + 3); cancel x and substitute to get 1/(3 + 3) = 1/6."
+      ],
+      "hint": "The conjugate turns the numerator into x, which cancels the denominator."
+    },
+    {
+      "prompt": "For g(x) = 2x + 1 when x < 1 and g(x) = x² + 2 when x ≥ 1, decide whether g is continuous at x = 1.",
+      "answers": [
+        "Continuous at x = 1.",
+        "The left limit is 2(1) + 1 = 3; the right limit is 1² + 2 = 3; and g(1) = 3. All three values agree."
+      ],
+      "hint": "Compute the two one-sided limits separately, then compare both with g(1)."
+    },
+    {
+      "prompt": "Evaluate lim_{x→3} 1/(x - 3)² and lim_{x→3} 1/(x - 3). Explain the difference.",
+      "answers": [
+        "The first limit is ∞; the second does not exist.",
+        "The squared denominator is positive on both sides, so the first reciprocal grows to +∞. The unsquared denominator is negative on the left and positive on the right, so the second has one-sided limits -∞ and +∞ and no two-sided limit."
+      ],
+      "hint": "Check the sign of the denominator on each side of 3. A squared factor is never negative."
+    }
+  ],
+  "check": {
+    "prompt": "Evaluate lim_{x→2} (x² - 4)/(x - 2) and lim_{x→0} (√(x + 1) - 1)/x. Then classify the discontinuity of h(x) = x + 2 when x < 1 and h(x) = x² + 1 when x ≥ 1 at x = 1. Finally diagnose this claim: “lim_{x→2} (x² - 4)/(x - 2) does not exist because the function is undefined at x = 2.”",
+    "answers": [
+      "For the first limit, substitution gives 0/0. Factor (x - 2)(x + 2)/(x - 2) = x + 2 for x ≠ 2, so the limit is 4. The original function is undefined at 2, but the limit exists; the point is a removable discontinuity. For the second limit, multiply by the conjugate √(x + 1) + 1. The numerator becomes x and the denominator becomes x(√(x + 1) + 1); cancel x and substitute to get 1/(1 + 1) = 1/2.",
+      "For h, the left limit is 1 + 2 = 3; the right limit is 1² + 1 = 2; and h(1) = 2. The one-sided limits disagree, so the two-sided limit does not exist and h is not continuous at 1. This is a jump discontinuity.",
+      "The claim is false. A limit depends on values of f near 2, not on f(2) itself. Factoring gives x + 2, whose limit is 4 even though f(2) is undefined. The undefined value means f is not continuous at 2, not that the limit fails to exist; defining f(2) = 4 removes the discontinuity."
+    ],
+    "hint": "Substitute first and simplify only when you see 0/0. For h, compare the two one-sided limits with h(1). Keep the distinction between a limit near a point and the value at the point."
+  }
+}

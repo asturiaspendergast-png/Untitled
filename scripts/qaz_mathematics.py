@@ -2537,7 +2537,88 @@ def build() -> dict[str, Any]:
                    "A limit describes approach, not arrival; continuity requires the limit and the function value to agree.",
                    "Evaluate six limits graphically and algebraically, then classify three discontinuities.",
                    "A limit table and a discontinuity classification.",
-                   minutes=65, tags=["calculus", "engine:d1_limit"]),
+                   minutes=65, tags=["calculus", "engine:d1_limit"],
+                   why=(
+                       """A limit describes the value a function approaches near a, not necessarily
+                       the value it takes at a. Write lim_{x→a} f(x) = L when f(x) can be made
+                       arbitrarily close to L by taking x sufficiently close to a, but not equal to
+                       a. “Not equal” is essential: f may be undefined at a, or f(a) may differ from
+                       L, and the limit can still exist. The left-hand limit uses x < a; the
+                       right-hand limit uses x > a. The two-sided limit exists exactly when both
+                       one-sided limits exist and agree. Direct substitution works for polynomials
+                       and for rational functions at points where the denominator is nonzero. When
+                       substitution gives 0/0, the expression is indeterminate, not zero: factor and
+                       cancel, multiply by a conjugate, or combine fractions before taking the
+                       limit. When substitution gives a nonzero number over zero, the function is
+                       unbounded near a or has different one-sided behaviour; check signs before
+                       writing ∞ or saying the limit does not exist. Infinity describes unbounded
+                       growth; it is not a real number. Continuity at a requires three things: f(a)
+                       is defined, the two-sided limit exists, and the limit equals f(a). A
+                       removable discontinuity is a hole where the limit exists but f(a) is missing
+                       or different. A jump discontinuity has finite but unequal one-sided limits.
+                       An infinite discontinuity has unbounded behaviour and usually a vertical
+                       asymptote. A function can have a limit without being continuous, and it can
+                       have a defined value without having a limit. For large |x|, divide by the
+                       highest power of x to find a horizontal asymptote. Tables and graphs suggest
+                       a limit; algebraic simplification and one-sided checks establish it. State
+                       the domain, and do not cancel a factor that is zero at the limit point
+                       without recording the restriction."""
+                   ),
+                   example=(
+                       """**Example 1 - factor a removable hole.** Evaluate
+                       lim_{x→3} (x² - 9)/(x - 3). Substitution gives 0/0. Factor the numerator:
+                       (x² - 9)/(x - 3) = (x - 3)(x + 3)/(x - 3) = x + 3 for x ≠ 3. The limit is
+                       3 + 3 = 6. The original function is undefined at x = 3, so its graph has a
+                       hole at (3, 6); defining f(3) = 6 removes the discontinuity.
+
+                       **Example 2 - rationalize a radical.** Evaluate
+                       lim_{x→0} (√(x + 4) - 2)/x. Substitution gives 0/0. Multiply numerator and
+                       denominator by the conjugate √(x + 4) + 2:
+                       [(√(x + 4) - 2)(√(x + 4) + 2)]/[x(√(x + 4) + 2)]
+                       = [(x + 4) - 4]/[x(√(x + 4) + 2)] = x/[x(√(x + 4) + 2)].
+                       For x ≠ 0, cancel x, leaving 1/(√(x + 4) + 2). The limit is
+                       1/(√4 + 2) = 1/4.
+
+                       **Example 3 - compare one-sided limits.** Let
+                       f(x) = x + 1 for x < 2, and f(x) = x² for x ≥ 2. As x approaches 2 from the
+                       left, f(x) approaches 2 + 1 = 3. As x approaches 2 from the right, f(x)
+                       approaches 2² = 4. The one-sided limits disagree, so the two-sided limit
+                       does not exist. Also f(2) = 4, but that value cannot repair the mismatch.
+                       The graph has a jump discontinuity at x = 2.
+
+                       **Example 4 - infinite behaviour and a limit at infinity.** For
+                       lim_{x→2} 1/(x - 2)², the denominator is positive and approaches 0 from
+                       either side, so the reciprocal grows without bound: the limit is ∞. The
+                       function is undefined at 2, and the line x = 2 is a vertical asymptote. By
+                       contrast, lim_{x→2} 1/(x - 2) does not exist: it is -∞ from the left and
+                       +∞ from the right. For lim_{x→∞} (3x² + 2)/(x² - 5), divide numerator
+                       and denominator by x²: (3 + 2/x²)/(1 - 5/x²) → 3/1 = 3. The line y = 3 is
+                       a horizontal asymptote. The symbol ∞ describes unbounded growth, not a real
+                       limit.
+
+                       **Procedure.** Try direct substitution first. If the result is finite and
+                       the denominator is nonzero, that is the limit. If you get 0/0, simplify by
+                       factoring, expanding, rationalizing or combining fractions, then substitute
+                       again. For a piecewise function, compute each one-sided limit separately. If
+                       the denominator approaches zero, check the sign on each side and distinguish
+                       an infinite limit from a two-sided limit that does not exist. For x → ±∞,
+                       divide by the highest power. To test continuity at a, verify that f(a) is
+                       defined, the two-sided limit exists, and the two values agree. Classify a
+                       failure as removable, jump or infinite, and confirm the conclusion with a
+                       graph or a small table. The table is a check; the algebra is the proof."""
+                   ),
+                   terms=[
+                       ("limit", "the value f(x) approaches as x approaches a, written lim_{x→a} f(x) = L"),
+                       ("one-sided limit", "the value approached from only one side of a, either x < a or x > a"),
+                       ("two-sided limit", "a limit that exists only when both one-sided limits exist and are equal"),
+                       ("direct substitution", "evaluating a limit by substituting x = a when the expression is defined there"),
+                       ("indeterminate form", "an expression such as 0/0 that does not determine a value until it is simplified"),
+                       ("continuity at a point", "f(a) is defined, the two-sided limit exists, and the limit equals f(a)"),
+                       ("removable discontinuity", "a hole where the limit exists but f(a) is undefined or differs from the limit"),
+                       ("jump discontinuity", "a point where both one-sided limits are finite but unequal"),
+                       ("infinite discontinuity", "a point where the function grows without bound and the graph usually has a vertical asymptote"),
+                       ("asymptote", "a line the graph approaches arbitrarily closely; vertical asymptotes come from infinite limits and horizontal asymptotes from limits at infinity"),
+                   ]),
             lesson("MATH-L4-01", 2, "Derivative Rules",
                    "Derivative rules are local linear approximations composed into a calculus.",
                    "Differentiate eight functions using power, product, quotient and chain rules.",
