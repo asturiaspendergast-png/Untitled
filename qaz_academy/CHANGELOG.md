@@ -1,5 +1,23 @@
 # QAZ Academy — version record
 
+## 5.4.39 — 2026-11-01 · induction proves the transition, not the examples
+
+`MATH-L3-04-03` (Induction and Proof) now has an authored pack and delivery script. It proves the
+odd-number sum, a divisibility claim and an inequality with a threshold, then diagnoses the
+“all horses” argument where the transition fails at the first step. The mastery check proves the
+sum-of-squares formula and exposes a proposed inequality proof whose algebraic step is false at
+`k = 1`.
+
+- `data/teaching/MATH-L3-04-03.json` — four worked examples, four practice items with hints, and a
+  check that labels the base case, inductive hypothesis and algebraic step before diagnosing a
+  flawed induction.
+- The lesson has ten reference terms, including base case, inductive hypothesis, inductive step and
+  strong induction.
+- The teaching-script total is 39; all three Sequences and Series lessons are now authored.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L4-01-01` (Limits and
+Continuity).
+
 ## 5.4.38 — 2026-11-01 · finite sums pair, shift and subtract
 
 `MATH-L3-04-02` (Finite Series) now has an authored pack and delivery script. It derives the

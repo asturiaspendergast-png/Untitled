@@ -2431,7 +2431,91 @@ def build() -> dict[str, Any]:
                    "Induction proves a statement for all natural numbers by proving a base case and a transition.",
                    "Prove a summation formula by induction and identify the inductive hypothesis.",
                    "A complete induction proof with the base and step labelled.",
-                   minutes=60, tags=["proof", "induction"]),
+                   minutes=60, tags=["proof", "induction"],
+                   why=(
+                       """A proof by induction establishes a statement P(n) for every integer n in
+                       a stated domain, usually n ≥ 1. The proof has two obligations. The base case
+                       verifies P at the first value, often P(1). The inductive step fixes an
+                       arbitrary k in the domain, assumes P(k), and proves P(k+1) without assuming
+                       any special value of k. The assumption P(k) is the inductive hypothesis. If
+                       both obligations hold, the principle of mathematical induction concludes
+                       P(n) for every n in the domain. The argument is not circular: the hypothesis
+                       is a conditional premise used once to reach the next case, not a claim that
+                       the conclusion is already true. The natural numbers have no gaps beyond the
+                       base, so a verified first case and a transition that works at every allowed
+                       k cover all of them. State the predicate, the domain, the base, the
+                       hypothesis and the step explicitly. In the step, show the algebra that
+                       connects the k case to the k+1 case; writing “and so it holds for k+1” is
+                       not a proof. The transition must work for the first allowed k, not only for
+                       a large example. A statement may be true from some later threshold; then the
+                       base must be that threshold. Checking several cases without a general step
+                       proves only those cases. Assuming P(k+1) while trying to prove it is
+                       circular. Strong induction assumes P at every value from the base through k;
+                       it is useful when the next case depends on more than the immediately
+                       previous one. Induction proves a claim you already suspect; it does not
+                       discover the formula. Keep the domain visible, because a true inequality or
+                       divisibility claim can fail for small n."""
+                   ),
+                   example=(
+                       """**Example 1 - sum of the first n odd numbers.** Claim: for every n ≥ 1,
+                       1 + 3 + 5 + ... + (2n - 1) = n². Base: n = 1 gives 1 = 1². Inductive
+                       hypothesis: assume for some k ≥ 1 that
+                       1 + 3 + ... + (2k - 1) = k². Step: the next odd number is
+                       2(k + 1) - 1 = 2k + 1, so the sum to k + 1 is
+                       k² + 2k + 1 = (k + 1)². The algebra uses the hypothesis exactly once. By
+                       induction, the claim holds for every n ≥ 1. Check n = 4:
+                       1 + 3 + 5 + 7 = 16 = 4².
+
+                       **Example 2 - divisibility.** Claim: 3 divides n³ - n for every n ≥ 1.
+                       Base: n = 1 gives 1 - 1 = 0 = 3 · 0. Hypothesis: assume
+                       k³ - k = 3m for some integer m. Step:
+                       (k + 1)³ - (k + 1) = k³ + 3k² + 3k + 1 - k - 1
+                       = (k³ - k) + 3(k² + k) = 3m + 3(k² + k) = 3(m + k² + k). Since
+                       m + k² + k is an integer, 3 divides the k + 1 case. By induction, the
+                       claim holds for every n ≥ 1. Check n = 4: 64 - 4 = 60 = 3 · 20.
+
+                       **Example 3 - an inequality with a threshold.** Claim: 2^n > n² for every
+                       n ≥ 5. Base: n = 5 gives 32 > 25. Hypothesis: assume 2^k > k² for some
+                       k ≥ 5. Step: 2^(k + 1) = 2 · 2^k > 2k². For k ≥ 5,
+                       2k² - (k + 1)² = k² - 2k - 1 = (k - 1)² - 2 > 0, so
+                       2k² > (k + 1)². Therefore 2^(k + 1) > (k + 1)². By induction, the claim
+                       holds for every n ≥ 5. Note that the claim is false at n = 2 (4 = 4),
+                       n = 3 (8 < 9) and n = 4 (16 = 16), while it is true at n = 1. That is why
+                       the base must be 5 and the domain must be stated.
+
+                       **Example 4 - diagnose a flawed induction.** Claim: every horse in a group
+                       of n horses has the same colour, for every n ≥ 1. Base: n = 1 is trivial.
+                       Step: assume any group of k horses is monochromatic. Take k + 1 horses and
+                       remove one; the remaining k are monochromatic. Remove a different one; those
+                       k are also monochromatic. The two groups overlap, so all k + 1 horses have
+                       the same colour. The flaw appears at k = 1: removing one horse from a pair
+                       leaves a group of one, and removing the other leaves the other group of one.
+                       Two singleton groups need not overlap, so there is no common horse to force
+                       equal colours. The transition from P(1) to P(2) therefore fails, and the
+                       universal claim is false: two horses can differ. The base case is not enough;
+                       the step must work for every k in the domain, including k = 1.
+
+                       **Procedure.** Write P(n) and its domain. Verify the first allowed value. Say
+                       “assume P(k) for an arbitrary k in the domain” and label that the inductive
+                       hypothesis. Transform the k + 1 expression until the hypothesis appears, then
+                       finish the algebra to the form P(k + 1). State the conclusion by induction,
+                       and check the threshold and one small case. If a step uses an inequality or
+                       divisibility fact, prove that auxiliary fact for every k in the domain; do not
+                       assert it from examples. If the base is true but the step fails at the first
+                       transition, repair the domain or the claim rather than hiding the gap."""
+                   ),
+                   terms=[
+                       ("proof", "a chain of justified inferences from definitions and assumptions to a conclusion"),
+                       ("predicate", "a statement P(n) that depends on an integer n and has a truth value for each n in the domain"),
+                       ("base case", "the first value in the domain, verified directly to start the induction"),
+                       ("inductive hypothesis", "the assumption that P(k) is true for an arbitrary fixed k in the domain"),
+                       ("inductive step", "the proof that P(k) implies P(k + 1), for every allowed k, using the inductive hypothesis"),
+                       ("principle of mathematical induction", "if P(base) holds and P(k) implies P(k + 1) for every k in the domain, then P(n) holds for every n in the domain"),
+                       ("domain of induction", "the set of integers for which the predicate is claimed, such as n ≥ 1 or n ≥ 5"),
+                       ("strong induction", "a variant that assumes P at every value from the base through k in order to prove P(k + 1)"),
+                       ("counterexample", "a single case that disproves a universal claim"),
+                       ("circular reasoning", "an argument that assumes the conclusion, or the very case being proved, as a premise"),
+                   ]),
         ],
     ))
 
