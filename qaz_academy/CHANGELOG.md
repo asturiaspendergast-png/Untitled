@@ -1,5 +1,21 @@
 # QAZ Academy — version record
 
+## 5.4.58 — 2026-11-01 · quantify, then negate
+
+`MATH-L5-03-01` (Logic and Quantifiers) now has an authored pack and delivery script. It builds truth
+tables for implication and contrapositive, translates quantified statements over explicit domains,
+negates nested claims, distinguishes `∀x ∃y` from `∃y ∀x`, and separates vacuous truth from a
+counterexample.
+
+- `data/teaching/MATH-L5-03-01.json` — four worked examples, four practice items with hints, and a
+  mastery check translating and negating three statements about primes, parity and integer order.
+- The lesson has ten reference terms, including proposition, implication, converse, contrapositive,
+  universal quantifier, existential quantifier and counterexample.
+- The teaching-script total is 58; Discrete Mathematics and Proof now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-03-02`
+(Combinatorics and Graphs).
+
 ## 5.4.57 — 2026-11-01 · fields before formulas
 
 `MATH-L5-02-03` (Direction Fields and Numerics) now has an authored pack and delivery script. It reads

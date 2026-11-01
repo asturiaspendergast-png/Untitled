@@ -4138,7 +4138,87 @@ def build() -> dict[str, Any]:
                    "A quantifier changes the meaning of a statement; negation flips the quantifier and the predicate.",
                    "Translate six statements into logic and negate three.",
                    "A translation table and three negations.",
-                   minutes=70, tags=["logic", "proof"]),
+                   minutes=70, tags=["logic", "proof"],
+                   why=(
+                       """Logic is the grammar of precise mathematical claims. A proposition
+                       is a declarative sentence with exactly one truth value; questions,
+                       commands and ambiguous sentences are not propositions until they are
+                       made precise. Connectives build compound claims: ¬P negates P,
+                       P ∧ Q asserts both, P ∨ Q asserts at least one, and P → Q is an
+                       implication. The implication is false only when P is true and Q is
+                       false. It is equivalent to ¬P ∨ Q and to its contrapositive
+                       ¬Q → ¬P. The converse Q → P and the inverse ¬P → ¬Q are not
+                       equivalent to the original. A truth table makes every case visible
+                       and is the simplest proof of a logical equivalence. Quantifiers
+                       extend a predicate over a domain. ∀x P(x) says that P holds for
+                       every element of the domain; ∃x P(x) says that it holds for at
+                       least one. The domain matters: “every number is positive” is false
+                       over the integers and true over the positive integers. Negation
+                       moves across a quantifier and negates the predicate:
+                       ¬∀x P(x) is equivalent to ∃x ¬P(x), and ¬∃x P(x) is equivalent
+                       to ∀x ¬P(x). Negating an implication is not another implication:
+                       ¬(P → Q) is P ∧ ¬Q. A counterexample disproves a universal claim;
+                       one example proves an existential claim but never proves a
+                       universal one. Nested quantifiers must be read in order. In
+                       ∀x ∃y R(x, y), the witness y may depend on x; in ∃y ∀x R(x, y),
+                       one fixed y must work for every x. The two claims are different,
+                       and swapping them is a common error. Universal claims about an
+                       empty domain, or about a condition that never occurs, are
+                       vacuously true; this is a consequence of the truth table for
+                       implication, not a special convention. Translate in small pieces,
+                       name the domain, keep the quantifier order, and negate by changing
+                       each quantifier and negating the predicate inside."""
+                   ),
+                   example=(
+                       """**Example 1 - the implication truth table.** Let P be “it is
+                       raining” and Q be “the ground is wet.” The claim P → Q is false
+                       only in the row where P is true and Q is false. Its contrapositive,
+                       ¬Q → ¬P (“if the ground is not wet, it is not raining”), has the
+                       same truth values. The converse Q → P (“if the ground is wet, it
+                       is raining”) differs when the ground is wet for another reason, so
+                       it is not equivalent to the original.
+
+                       **Example 2 - negating quantified statements.** Let S(s, a) mean
+                       “student s submitted assignment a.” “Every student submitted at
+                       least one assignment” is ∀s ∃a S(s, a). Its negation is
+                       ∃s ∀a ¬S(s, a): some student submitted no assignment. “Some student
+                       submitted every assignment” is ∃s ∀a S(s, a); its negation is
+                       ∀s ∃a ¬S(s, a): every student missed at least one. These negations
+                       are not interchangeable. “No student submitted every assignment”
+                       is ∀s ∃a ¬S(s, a), whose negation is ∃s ∀a S(s, a).
+
+                       **Example 3 - quantifier order changes the claim.** Over the real
+                       numbers, ∀x ∃y (y > x) is true: for any x, choose y = x + 1. The
+                       reversed claim ∃y ∀x (y > x) is false, because no real number is
+                       larger than every real number. In the first sentence y depends on
+                       x; in the second a single y must work for all x.
+
+                       **Example 4 - vacuous truth and a counterexample.** Over the real
+                       numbers, ∀x (x² < 0 → x = 7) is true vacuously: x² < 0 is never
+                       true, so the implication is true at every x. Its negation,
+                       ∃x (x² < 0 ∧ x ≠ 7), is false. By contrast, ∀n ∈ Z (n² > n) is
+                       false; n = 0 is a counterexample because 0² = 0 is not greater
+                       than 0. Its negation, ∃n ∈ Z (n² ≤ n), is true.
+
+                       **Procedure.** Read the sentence and identify the domain. Name each
+                       predicate. Translate “all/every” with ∀ and “some/at least one”
+                       with ∃. Preserve the order of quantifiers and the direction of
+                       implications. Negate by changing ∀ to ∃ and ∃ to ∀, then negating
+                       the predicate; for an implication, use P ∧ ¬Q. Test the result
+                       with a small example, a counterexample, or a truth table."""
+                   ),
+                   terms=[
+                       ("proposition", "a declarative statement that has exactly one truth value, true or false"),
+                       ("negation", "the statement ¬P, which is true exactly when P is false"),
+                       ("logical connective", "an operation such as and, or, not, implies or if and only if that combines propositions"),
+                       ("implication", "the conditional P → Q, false only when P is true and Q is false"),
+                       ("converse", "the conditional Q → P formed by swapping hypothesis and conclusion; not equivalent to P → Q"),
+                       ("contrapositive", "the conditional ¬Q → ¬P, logically equivalent to P → Q"),
+                       ("universal quantifier", "the symbol ∀, asserting that a predicate holds for every element of the domain"),
+                       ("existential quantifier", "the symbol ∃, asserting that a predicate holds for at least one element of the domain"),
+                       ("domain of discourse", "the set of values over which a quantified variable ranges"),
+                       ("counterexample", "an element of the domain for which a universal claim is false"),
+                   ]),
             lesson("MATH-L5-03", 2, "Combinatorics and Graphs",
                    "Counting is structured by whether order matters and whether repetition is allowed.",
                    "Solve four counting problems and model one as a graph.",

@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-03-01",
+  "title": "Logic and Quantifiers",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-03-01.md",
+  "opening": "“All” and “some” are not interchangeable, and neither are a claim and its converse. How do you translate a sentence into logic, negate it, and keep the quantifiers in the right order?",
+  "worked": [
+    {
+      "prompt": "Let P be “it is raining” and Q be “the ground is wet.” Build the truth table for P → Q, then compare the converse Q → P and the contrapositive ¬Q → ¬P.",
+      "steps": [
+        "List the four truth-value combinations for P and Q.",
+        "An implication is false only when its hypothesis is true and its conclusion is false.",
+        "P → Q is false in the row P = true, Q = false and true in the other three rows.",
+        "The converse Q → P is false in the row Q = true, P = false, so it has a different truth pattern.",
+        "The contrapositive ¬Q → ¬P is false exactly when ¬Q is true and ¬P is false, which is the same row as P = true, Q = false.",
+        "Thus P → Q and ¬Q → ¬P are logically equivalent, while Q → P is not."
+      ],
+      "answer": "P → Q is false only for T/F; its contrapositive has the same column, but the converse differs for F/T."
+    },
+    {
+      "prompt": "Let S(s, a) mean “student s submitted assignment a.” Translate and negate: (a) every student submitted at least one assignment; (b) some student submitted every assignment; (c) no student submitted every assignment.",
+      "steps": [
+        "Statement (a): ∀s ∃a S(s, a). Negation: ∃s ∀a ¬S(s, a), meaning some student submitted no assignment.",
+        "Statement (b): ∃s ∀a S(s, a). Negation: ∀s ∃a ¬S(s, a), meaning every student missed at least one assignment.",
+        "Statement (c): ∀s ∃a ¬S(s, a), equivalently ¬∃s ∀a S(s, a). Its negation is ∃s ∀a S(s, a), the claim that some student submitted every assignment.",
+        "In each case the outer quantifier flips, the inner quantifier flips, and the predicate is negated."
+      ],
+      "answer": "(a) ∀s∃a S, negated by ∃s∀a¬S; (b) ∃s∀a S, negated by ∀s∃a¬S; (c) ∀s∃a¬S, negated by ∃s∀a S."
+    },
+    {
+      "prompt": "Over the real numbers, explain why ∀x ∃y (y > x) is true but ∃y ∀x (y > x) is false.",
+      "steps": [
+        "For the first claim, let x be any real number. Choose y = x + 1, which is real and satisfies y > x.",
+        "The witness y depends on x; different x-values may use different y-values.",
+        "For the second claim, suppose some fixed real y worked for every real x.",
+        "Choose x = y. Then y > x would say y > y, which is impossible.",
+        "Therefore no single y is greater than every real x, so the reversed claim is false.",
+        "The order of quantifiers changes whether the witness may depend on the earlier variable."
+      ],
+      "answer": "∀x∃y(y > x) is true with y = x + 1; ∃y∀x(y > x) is false because no real y exceeds itself."
+    },
+    {
+      "prompt": "Explain why ∀x ∈ R (x² < 0 → x = 7) is true, and why ∀n ∈ Z (n² > n) is false. Then negate both.",
+      "steps": [
+        "For every real x, the hypothesis x² < 0 is false.",
+        "An implication with a false hypothesis is true, so the universal statement is true vacuously.",
+        "Its negation is ∃x ∈ R (x² < 0 ∧ x ≠ 7), which is false because no real x satisfies x² < 0.",
+        "For the integer claim, try n = 0: 0² > 0 is false, so n = 0 is a counterexample.",
+        "The negation is ∃n ∈ Z (n² ≤ n), which is true; n = 0 witnesses it.",
+        "A counterexample refutes a universal claim, while vacuous truth comes from an implication whose hypothesis never holds."
+      ],
+      "answer": "The first universal is vacuously true; its negation is false. The second is false at n = 0; its negation is true."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Translate “all cats are mammals” over the domain of animals, then negate it.",
+      "answers": [
+        "∀x (C(x) → M(x)); negation ∃x (C(x) ∧ ¬M(x))",
+        "Let C(x) mean x is a cat and M(x) mean x is a mammal. The claim is ∀x (C(x) → M(x)). Its negation is ∃x ¬(C(x) → M(x)), which simplifies to ∃x (C(x) ∧ ¬M(x)): there is an animal that is a cat and not a mammal."
+      ],
+      "hint": "Negating an implication P → Q gives P ∧ ¬Q, not another implication."
+    },
+    {
+      "prompt": "Translate “no real number has a negative square” and negate it.",
+      "answers": [
+        "∀x ∈ R (x² ≥ 0), or ¬∃x ∈ R (x² < 0); negation ∃x ∈ R (x² < 0)",
+        "The sentence says every real x satisfies x² ≥ 0. Equivalently, there does not exist a real x with x² < 0. Its negation is ∃x ∈ R (x² < 0), which is false over the reals. The domain is essential: over the complex numbers, the sentence would need a different interpretation."
+      ],
+      "hint": "Rewrite “no A has property B” as “every A fails B,” then flip the quantifier to negate."
+    },
+    {
+      "prompt": "Let M(m, c) mean “m is the mayor of city c.” Translate “every city has a mayor” and its negation. Is “there is one mayor who is mayor of every city” equivalent?",
+      "answers": [
+        "∀c ∃m M(m, c); negation ∃c ∀m ¬M(m, c); the reversed claim ∃m ∀c M(m, c) is not equivalent",
+        "“Every city has a mayor” is ∀c ∃m M(m, c): the mayor may depend on the city. Its negation is ∃c ∀m ¬M(m, c): some city has no mayor. The claim ∃m ∀c M(m, c) says one fixed mayor serves every city, which is much stronger and is not the negation of the original."
+      ],
+      "hint": "In the first claim the mayor may depend on the city; in the reversed claim one mayor must work for all cities."
+    },
+    {
+      "prompt": "Let D(n) mean “4 divides n” and E(n) mean “n is even.” Translate “if an integer is divisible by 4, then it is even,” give its converse and contrapositive, and state which are true.",
+      "answers": [
+        "Original ∀n (D(n) → E(n)) is true; converse ∀n (E(n) → D(n)) is false; contrapositive ∀n (¬E(n) → ¬D(n)) is true",
+        "The original is true: n = 4k implies n = 2(2k), so n is even. The converse says every even integer is divisible by 4, which fails at n = 2. The contrapositive says every integer that is not even is not divisible by 4; it is logically equivalent to the original and is therefore true."
+      ],
+      "hint": "The contrapositive is equivalent to the original, but the converse reverses the arrow and needs its own test."
+    }
+  ],
+  "check": {
+    "prompt": "Over the integers, let P(n) mean “n is prime” and O(n) mean “n is odd.” Translate each statement, negate it, and evaluate both: (i) every prime greater than 2 is odd; (ii) there is an even prime; (iii) every integer has a larger integer. Then explain why ∃m∀n(m > n) is not the negation of (iii).",
+    "answers": [
+      "(i) ∀n [(P(n) ∧ n > 2) → O(n)]. Negation: ∃n [P(n) ∧ n > 2 ∧ ¬O(n)], meaning some prime greater than 2 is even. The original is true; the negation is false.",
+      "(ii) ∃n [P(n) ∧ ¬O(n)], meaning some prime is even. Negation: ∀n [P(n) → O(n)], meaning every prime is odd. The original is true at n = 2; the negation is false.",
+      "(iii) ∀n ∃m (m > n). Negation: ∃n ∀m (m ≤ n), meaning some integer is at least every integer—a largest integer. The original is true; the negation is false over the integers.",
+      "The reversed claim ∃m ∀n (m > n) says one fixed integer is larger than every integer, which is also false; but it is not the negation of (iii). The negation must deny that every n has a larger m, producing ∃n ∀m (m ≤ n). Reversing the quantifiers changes the claim rather than negating it.",
+      "Negation flips both quantifiers and negates the inner predicate. For an implication, ¬(A → B) is A ∧ ¬B, so the negation of (i) is an existential conjunction, not a universal implication."
+    ],
+    "hint": "Translate inside out. For (i), negate the implication by keeping the hypothesis true and denying the conclusion. For (iii), ask what it would mean for the original to fail."
+  }
+}
