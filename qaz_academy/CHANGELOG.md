@@ -1,5 +1,20 @@
 # QAZ Academy — version record
 
+## 5.4.56 — 2026-11-01 · two solutions, two conditions
+
+`MATH-L5-02-02` (Second-Order Linear Equations) now has an authored pack and delivery script. It
+solves constant-coefficient equations with distinct, repeated and complex roots, states fundamental
+bases, applies two initial conditions and interprets damped oscillation.
+
+- `data/teaching/MATH-L5-02-02.json` — four worked examples, four practice items with hints, and a
+  repeated-root mastery check with a Wronskian verification.
+- The lesson has ten reference terms, including characteristic equation, fundamental set,
+  Wronskian, superposition principle and damping.
+- The teaching-script total is 56; Differential Equations now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-02-03` (Direction
+Fields and Numerics).
+
 ## 5.4.55 — 2026-11-01 · separate the variables
 
 `MATH-L5-02-01` (First-Order Equations) now has an authored pack and delivery script. It solves

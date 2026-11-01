@@ -3944,7 +3944,88 @@ def build() -> dict[str, Any]:
                    "A second-order linear equation needs two independent solutions and two initial conditions.",
                    "Solve two constant-coefficient equations with distinct and repeated roots.",
                    "Two solutions with the basis stated.",
-                   minutes=80, tags=["differential-equations", "linear"]),
+                   minutes=80, tags=["differential-equations", "linear"],
+                   why=(
+                       """A second-order linear equation relates y, y' and y'' linearly. In
+                       homogeneous constant-coefficient form it is ay'' + by' + cy = 0.
+                       Because differentiation preserves exponentials, substitute y = e^{rx}
+                       to obtain the characteristic equation ar² + br + c = 0. Its roots
+                       determine the solution. Distinct real roots r₁ and r₂ give the basis
+                       e^{r₁x}, e^{r₂x}; every solution is a combination of them. A repeated
+                       root r gives only one exponential from the characteristic equation, so
+                       a second independent solution is xe^{rx}, obtained by reduction of
+                       order. Writing C₁e^{rx} + C₂e^{rx} would collapse to one constant and
+                       would not cover the full solution space. Complex conjugate roots
+                       α ± iβ give e^{αx}cos(βx) and e^{αx}sin(βx), the real oscillatory
+                       basis. The superposition principle says that combinations of solutions
+                       are solutions, and a fundamental set of two independent solutions spans
+                       the whole solution space. Independence is measured by the Wronskian
+                       W = y₁y₂' - y₁'y₂, which must be nonzero on the interval. Two initial
+                       conditions, usually y(x₀) and y'(x₀), determine the two constants
+                       uniquely when the Wronskian is nonzero. Constant-coefficient equations
+                       have solutions on the whole real line unless a coefficient is singular,
+                       so the interval is usually all real numbers. A nonhomogeneous equation
+                       adds a particular solution to the homogeneous family; the homogeneous
+                       part still supplies the two arbitrary constants. In applications,
+                       distinct real roots often describe overdamped decay, repeated roots
+                       critical damping, and complex roots damped oscillation. Always
+                       substitute the proposed solution and its derivatives back into the
+                       equation, check both initial conditions, and state the basis before
+                       giving the general solution."""
+                   ),
+                   example=(
+                       """**Example 1 - distinct real roots.** Solve y'' - 5y' + 6y = 0 with
+                       y(0) = 1 and y'(0) = 0. The characteristic equation is
+                       r² - 5r + 6 = (r - 2)(r - 3) = 0, so r = 2 or r = 3. The basis is
+                       e^{2x}, e^{3x}, and y = C₁e^{2x} + C₂e^{3x}. The initial conditions
+                       give C₁ + C₂ = 1 and 2C₁ + 3C₂ = 0. Solving gives C₁ = 3 and
+                       C₂ = -2, so y = 3e^{2x} - 2e^{3x}. It satisfies y(0) = 1 and
+                       y'(0) = 6 - 6 = 0.
+
+                       **Example 2 - a repeated root.** Solve y'' - 4y' + 4y = 0 with
+                       y(0) = 2 and y'(0) = 1. The characteristic equation is
+                       r² - 4r + 4 = (r - 2)² = 0, so r = 2 is repeated. The basis is
+                       e^{2x}, xe^{2x}, and y = (C₁ + C₂x)e^{2x}. The first condition gives
+                       C₁ = 2. Differentiating gives y' = (2C₁ + C₂ + 2C₂x)e^{2x}, so
+                       y'(0) = 2C₁ + C₂ = 1. Thus 4 + C₂ = 1 and C₂ = -3, giving
+                       y = (2 - 3x)e^{2x}.
+
+                       **Example 3 - complex roots.** Solve y'' + 4y = 0 with y(0) = 1 and
+                       y'(0) = 2. The characteristic equation is r² + 4 = 0, so
+                       r = ±2i. The real basis is cos 2x, sin 2x, and
+                       y = C₁cos 2x + C₂sin 2x. The initial conditions give C₁ = 1 and
+                       2C₂ = 2, so y = cos 2x + sin 2x. This is a pure oscillation with
+                       period π.
+
+                       **Example 4 - damped oscillation.** Solve y'' + 4y' + 5y = 0 with
+                       y(0) = 1 and y'(0) = 0. The characteristic equation is
+                       r² + 4r + 5 = 0, whose roots are -2 ± i. The basis is
+                       e^{-2x}cos x, e^{-2x}sin x, and
+                       y = e^{-2x}(C₁cos x + C₂sin x). The first condition gives C₁ = 1.
+                       Differentiating and evaluating at 0 gives -2C₁ + C₂ = 0, so C₂ = 2.
+                       Thus y = e^{-2x}(cos x + 2sin x), a damped oscillation tending to 0.
+
+                       **Procedure.** Write the equation in standard linear form and form its
+                       characteristic equation. Factor or use the quadratic formula, then
+                       classify the roots. Write the corresponding basis: two exponentials
+                       for distinct real roots, e^{rx} and xe^{rx} for a repeated root, or
+                       damped cosine and sine for complex roots. Form the general solution
+                       with two constants. Apply both initial conditions, solve the resulting
+                       linear system, and state the basis and interval. Verify by substitution
+                       and check the qualitative behaviour."""
+                   ),
+                   terms=[
+                       ("second-order linear equation", "an equation involving y'' and lower derivatives, with the unknown function and its derivatives appearing linearly"),
+                       ("homogeneous equation", "a linear differential equation whose right-hand side is zero"),
+                       ("characteristic equation", "the quadratic ar² + br + c = 0 obtained by substituting y = e^{rx} into a constant-coefficient equation"),
+                       ("fundamental set", "two linearly independent solutions whose combinations give every solution of a second-order homogeneous equation"),
+                       ("Wronskian", "the determinant W = y₁y₂' - y₁'y₂, nonzero on an interval when the solutions form a fundamental set"),
+                       ("repeated root", "a double root r of the characteristic equation, requiring the second solution xe^{rx}"),
+                       ("complex conjugate roots", "roots α ± iβ, leading to the real basis e^{αx}cos βx and e^{αx}sin βx"),
+                       ("superposition principle", "the fact that linear combinations of solutions of a homogeneous linear equation are also solutions"),
+                       ("initial value problem", "a differential equation with specified values of y and y' at a starting point"),
+                       ("damping", "the decay of oscillatory motion caused by a first-derivative term, classified as overdamped, critically damped or underdamped"),
+                   ]),
             lesson("MATH-L5-02", 3, "Direction Fields and Numerics",
                    "A direction field shows the family of solutions before any formula is found.",
                    "Sketch a direction field and compare Euler's method with the analytic solution.",

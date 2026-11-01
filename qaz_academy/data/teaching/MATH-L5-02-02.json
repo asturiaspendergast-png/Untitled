@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-02-02",
+  "title": "Second-Order Linear Equations",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-02-02.md",
+  "opening": "A second-order equation needs two independent solutions before two initial conditions can select one. How does the characteristic equation reveal whether the motion decays, repeats, or oscillates?",
+  "worked": [
+    {
+      "prompt": "Solve y'' - 5y' + 6y = 0 with y(0) = 1 and y'(0) = 0. State the basis.",
+      "steps": [
+        "Substitute y = e^{rx} to get the characteristic equation r² - 5r + 6 = 0.",
+        "Factor: (r - 2)(r - 3) = 0, so the roots are r = 2 and r = 3.",
+        "The basis is e^{2x}, e^{3x}, and the general solution is y = C₁e^{2x} + C₂e^{3x}.",
+        "Apply y(0) = 1: C₁ + C₂ = 1.",
+        "Differentiate: y' = 2C₁e^{2x} + 3C₂e^{3x}. Apply y'(0) = 0: 2C₁ + 3C₂ = 0.",
+        "Solving gives C₁ = 3 and C₂ = -2. Thus y = 3e^{2x} - 2e^{3x}."
+      ],
+      "answer": "Basis e^{2x}, e^{3x}; y = 3e^{2x} - 2e^{3x}."
+    },
+    {
+      "prompt": "Solve y'' - 4y' + 4y = 0 with y(0) = 2 and y'(0) = 1. State the basis and explain the repeated root.",
+      "steps": [
+        "The characteristic equation is r² - 4r + 4 = (r - 2)² = 0, so r = 2 is a repeated root.",
+        "One solution is e^{2x}; reduction of order gives the independent partner xe^{2x}.",
+        "Thus the basis is e^{2x}, xe^{2x}, and y = (C₁ + C₂x)e^{2x}.",
+        "Apply y(0) = 2: C₁ = 2.",
+        "Differentiate: y' = (2C₁ + C₂ + 2C₂x)e^{2x}. At x = 0, y'(0) = 2C₁ + C₂ = 1.",
+        "Substitute C₁ = 2: 4 + C₂ = 1, so C₂ = -3 and y = (2 - 3x)e^{2x}."
+      ],
+      "answer": "Basis e^{2x}, xe^{2x}; y = (2 - 3x)e^{2x}."
+    },
+    {
+      "prompt": "Solve y'' + 4y = 0 with y(0) = 1 and y'(0) = 2.",
+      "steps": [
+        "The characteristic equation is r² + 4 = 0, so r = ±2i.",
+        "Complex roots with zero real part give the real basis cos 2x, sin 2x.",
+        "The general solution is y = C₁cos 2x + C₂sin 2x.",
+        "Apply y(0) = 1: C₁ = 1.",
+        "Differentiate: y' = -2C₁sin 2x + 2C₂cos 2x. At 0, 2C₂ = 2, so C₂ = 1.",
+        "Thus y = cos 2x + sin 2x."
+      ],
+      "answer": "y = cos 2x + sin 2x, a pure oscillation with period π."
+    },
+    {
+      "prompt": "Solve y'' + 4y' + 5y = 0 with y(0) = 1 and y'(0) = 0. Describe the long-term behaviour.",
+      "steps": [
+        "The characteristic equation is r² + 4r + 5 = 0. The quadratic formula gives r = (-4 ± √(16 - 20))/2 = -2 ± i.",
+        "The real basis is e^{-2x}cos x, e^{-2x}sin x, so y = e^{-2x}(C₁cos x + C₂sin x).",
+        "Apply y(0) = 1: C₁ = 1.",
+        "Differentiate: y' = e^{-2x}[-2(C₁cos x + C₂sin x) - C₁sin x + C₂cos x].",
+        "At x = 0, y'(0) = -2C₁ + C₂ = 0, so C₂ = 2.",
+        "Thus y = e^{-2x}(cos x + 2sin x). The exponential factor sends the oscillation to 0 as x → ∞."
+      ],
+      "answer": "y = e^{-2x}(cos x + 2sin x), a damped oscillation tending to 0."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Solve y'' - y' - 6y = 0 with y(0) = 0 and y'(0) = 5.",
+      "answers": [
+        "y = e^{3x} - e^{-2x}",
+        "The characteristic equation is r² - r - 6 = (r - 3)(r + 2) = 0, so the basis is e^{3x}, e^{-2x}. The general solution is y = C₁e^{3x} + C₂e^{-2x}. The initial conditions give C₁ + C₂ = 0 and 3C₁ - 2C₂ = 5. Solving gives C₁ = 1 and C₂ = -1."
+      ],
+      "hint": "The first condition makes the constants opposites; substitute that into the derivative condition."
+    },
+    {
+      "prompt": "Solve y'' + 6y' + 9y = 0 with y(0) = 1 and y'(0) = 0.",
+      "answers": [
+        "y = (1 + 3x)e^{-3x}",
+        "The characteristic equation is r² + 6r + 9 = (r + 3)² = 0, so r = -3 is repeated. The basis is e^{-3x}, xe^{-3x}, and y = (C₁ + C₂x)e^{-3x}. The first condition gives C₁ = 1. Differentiating gives y' = (-3C₁ + C₂ - 3C₂x)e^{-3x}; at 0, -3 + C₂ = 0, so C₂ = 3."
+      ],
+      "hint": "For a repeated root, the second solution includes a factor x; differentiate the product carefully."
+    },
+    {
+      "prompt": "Solve y'' + 2y' + 5y = 0 with y(0) = 1 and y'(0) = 0.",
+      "answers": [
+        "y = e^{-x}(cos 2x + (1/2)sin 2x)",
+        "The characteristic equation is r² + 2r + 5 = 0, so r = -1 ± 2i. The basis is e^{-x}cos 2x, e^{-x}sin 2x. The general solution is y = e^{-x}(C₁cos 2x + C₂sin 2x). The first condition gives C₁ = 1. Differentiating at 0 gives -C₁ + 2C₂ = 0, so C₂ = 1/2."
+      ],
+      "hint": "The derivative of e^{-x} times a trig function produces both terms; evaluate at x = 0 before solving."
+    },
+    {
+      "prompt": "For y'' - 2y' + y = 0, write the general solution and verify that e^x and xe^x form a fundamental set using the Wronskian.",
+      "answers": [
+        "y = (C₁ + C₂x)e^x; W = e^{2x} ≠ 0",
+        "The characteristic equation is r² - 2r + 1 = (r - 1)² = 0, so r = 1 is repeated. The basis is e^x, xe^x, and the general solution is y = (C₁ + C₂x)e^x. With y₁ = e^x and y₂ = xe^x, y₁' = e^x and y₂' = (1 + x)e^x. Therefore W = e^x(1 + x)e^x - e^x(xe^x) = e^{2x}, which is never zero."
+      ],
+      "hint": "The Wronskian is y₁y₂' minus y₁'y₂; simplify before deciding whether it can vanish."
+    }
+  ],
+  "check": {
+    "prompt": "Solve y'' - 6y' + 9y = 0 with y(0) = 2 and y'(0) = 5. State the basis, verify independence with the Wronskian, and give the interval of validity.",
+    "answers": [
+      "The characteristic equation is r² - 6r + 9 = (r - 3)² = 0, so r = 3 is a repeated root.",
+      "The basis is e^{3x}, xe^{3x}, and the general solution is y = (C₁ + C₂x)e^{3x}.",
+      "Apply y(0) = 2: C₁ = 2.",
+      "Differentiate: y' = (3C₁ + C₂ + 3C₂x)e^{3x}. At x = 0, 3C₁ + C₂ = 5, so 6 + C₂ = 5 and C₂ = -1.",
+      "Thus y = (2 - x)e^{3x}.",
+      "For y₁ = e^{3x} and y₂ = xe^{3x}, W = e^{3x}(e^{3x} + 3xe^{3x}) - 3e^{3x}(xe^{3x}) = e^{6x}, which is nonzero for every real x.",
+      "The coefficient functions are constant, so the solution is valid on (-∞, ∞)."
+    ],
+    "hint": "Classify the root before writing the basis; for a repeated root, the second solution is x times the first. Then use both initial conditions."
+  }
+}
