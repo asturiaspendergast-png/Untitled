@@ -3860,7 +3860,86 @@ def build() -> dict[str, Any]:
                    "Separation of variables works when the equation can be written as a product of one-variable factors.",
                    "Solve three separable equations and apply one initial condition.",
                    "Three general solutions and one particular solution.",
-                   minutes=75, tags=["differential-equations"]),
+                   minutes=75, tags=["differential-equations"],
+                   why=(
+                       """A differential equation relates an unknown function to its
+                       derivatives. The order is the highest derivative present, and a
+                       first-order equation involves only y and dy/dx. Its general solution
+                       is a family of functions with an arbitrary constant; an initial
+                       condition selects one particular member of that family. A separable
+                       equation can be written as dy/dx = f(x)g(y). When g(y) is nonzero near
+                       the solution, separate the variables and integrate both sides:
+                       ∫ dy/g(y) = ∫ f(x) dx + C. The constant belongs on one side; adding
+                       constants to both sides and renaming them is harmless but can obscure
+                       the algebra. The result may be explicit, with y isolated, or implicit,
+                       with y defined by a relation. Either is a solution if differentiating
+                       the relation reproduces the original equation. Separation can lose
+                       solutions. If g(c) = 0, the constant function y = c is an equilibrium
+                       solution, and dividing by g(y) removes it from the integrated family.
+                       Check those constant solutions separately and include them when the
+                       initial condition selects them. An initial value problem also has an
+                       interval of validity: the largest connected interval containing the
+                       initial x-value on which the solution is defined and differentiable.
+                       A formula may look valid algebraically while a denominator, logarithm
+                       or square root fails beyond a nearby point. Solutions can blow up in
+                       finite time, so the interval is part of the answer, not a cosmetic
+                       detail. Always verify a candidate by substitution. A slope field gives
+                       a geometric check before solving, and numerical methods help when no
+                       elementary antiderivative exists. First-order linear equations such as
+                       y' + P(x)y = Q(x) use an integrating factor; separable equations are a
+                       special case. Exponential growth and decay, Newton cooling and simple
+                       mixing models are all separable, which is why the method is worth
+                       recognising quickly."""
+                   ),
+                   example=(
+                       """**Example 1 - exponential growth.** Solve dy/dx = 2xy with y(0) = 3.
+                       Separate: dy/y = 2x dx, so ln|y| = x² + C and y = Ce^{x²}. The
+                       equilibrium y = 0 was lost when dividing by y. The initial condition
+                       gives 3 = Ce⁰, so C = 3 and y = 3e^{x²}. This is valid for all real x,
+                       and differentiating gives y' = 6x e^{x²} = 2x(3e^{x²}).
+
+                       **Example 2 - an implicit family.** Solve dy/dx = x/y with y(0) = 2.
+                       Separate: y dy = x dx, so y²/2 = x²/2 + C, or y² - x² = K. The
+                       initial condition gives 4 - 0 = K, so y² - x² = 4. The positive branch
+                       satisfying y(0) = 2 is y = √(x² + 4), defined for all real x. The
+                       implicit relation contains both branches; the initial value selects
+                       one.
+
+                       **Example 3 - a finite-time blow-up.** Solve dy/dx = y² with y(0) = 1.
+                       Separate: dy/y² = dx, so -1/y = x + C and y = -1/(x + C). The
+                       equilibrium y = 0 is lost in the division. Using y(0) = 1 gives
+                       1 = -1/C, so C = -1 and y = 1/(1 - x). The largest interval containing
+                       x = 0 is (-∞, 1); the solution tends to infinity as x approaches 1 from
+                       the left and is not defined at x = 1.
+
+                       **Example 4 - Newton cooling.** A body at 90°C cools in a room at 20°C
+                       according to dT/dt = -k(T - 20), with k > 0 and T(0) = 90. Separate:
+                       dT/(T - 20) = -k dt, so ln|T - 20| = -kt + C and
+                       T = 20 + Ce^{-kt}. The initial condition gives 90 = 20 + C, so C = 70
+                       and T(t) = 20 + 70e^{-kt}. On t ≥ 0 the temperature decreases toward
+                       the room temperature 20°C, and the solution remains above 20°C.
+
+                       **Procedure.** Put the equation in dy/dx = f(x)g(y) form. Record every
+                       constant solution g(y) = 0 before dividing. Separate, integrate both
+                       sides, and keep one constant of integration. Apply the initial
+                       condition to choose the constant and the correct branch. Solve
+                       explicitly if possible, otherwise state the implicit relation. Find
+                       the maximal interval containing the initial point, excluding zeros of
+                       denominators, logarithms and square roots. Verify by differentiating
+                       and check the result against a slope field or the physical behaviour."""
+                   ),
+                   terms=[
+                       ("differential equation", "an equation involving an unknown function and one or more of its derivatives"),
+                       ("order", "the highest derivative appearing in a differential equation"),
+                       ("general solution", "a family of solutions containing the appropriate arbitrary constants"),
+                       ("particular solution", "one member of the solution family selected by an initial condition"),
+                       ("initial value problem", "a differential equation together with the value of the solution at a starting point"),
+                       ("separable equation", "a first-order equation that can be written as dy/dx = f(x)g(y)"),
+                       ("implicit solution", "a relation defining the solution without isolating y as an explicit formula"),
+                       ("equilibrium solution", "a constant solution y = c, occurring where the rate function vanishes"),
+                       ("singular solution", "a solution not obtained from the general family, often an equilibrium lost by division"),
+                       ("interval of validity", "the largest connected interval containing the initial point on which the solution is defined and differentiable"),
+                   ]),
             lesson("MATH-L5-02", 2, "Second-Order Linear Equations",
                    "A second-order linear equation needs two independent solutions and two initial conditions.",
                    "Solve two constant-coefficient equations with distinct and repeated roots.",

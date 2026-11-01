@@ -1,5 +1,20 @@
 # QAZ Academy — version record
 
+## 5.4.55 — 2026-11-01 · separate the variables
+
+`MATH-L5-02-01` (First-Order Equations) now has an authored pack and delivery script. It solves
+separable equations explicitly and implicitly, applies initial conditions, recovers equilibrium
+solutions lost by division, and identifies intervals of validity and finite-time blow-up.
+
+- `data/teaching/MATH-L5-02-01.json` — four worked examples, four practice items with hints, and a
+  check that solves a separable equation with a trigonometric right-hand side and a finite interval.
+- The lesson has ten reference terms, including general solution, implicit solution, equilibrium
+  solution, singular solution and interval of validity.
+- The teaching-script total is 55; Differential Equations now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-02-02` (Second-Order
+Linear Equations).
+
 ## 5.4.54 — 2026-11-01 · integrals accumulate, fields circulate
 
 `MATH-L5-01-03` (Multiple Integrals and Vector Fields) now has an authored pack and delivery script.

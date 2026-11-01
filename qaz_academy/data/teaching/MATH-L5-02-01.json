@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-02-01",
+  "title": "First-Order Equations",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-02-01.md",
+  "opening": "A first-order equation describes how a quantity changes, but its solution is a whole family of functions. How does separation of variables find that family, and when does an initial condition fail to tell the whole story?",
+  "worked": [
+    {
+      "prompt": "Solve dy/dx = 2xy with y(0) = 3.",
+      "steps": [
+        "Separate the variables: dy/y = 2x dx, valid for y ≠ 0.",
+        "Integrate: ln|y| = x² + C, so y = Ce^{x²}.",
+        "The equilibrium y = 0 was removed by dividing by y; it is a valid constant solution.",
+        "Apply y(0) = 3: 3 = Ce⁰, so C = 3.",
+        "Thus y = 3e^{x²}, defined for all real x. Differentiating gives y' = 6x e^{x²} = 2x(3e^{x²})."
+      ],
+      "answer": "y = 3e^{x²}, valid for all real x; y = 0 is an equilibrium solution."
+    },
+    {
+      "prompt": "Solve dy/dx = x/y with y(0) = 2.",
+      "steps": [
+        "Separate: y dy = x dx.",
+        "Integrate: y²/2 = x²/2 + C, or y² - x² = K.",
+        "Apply y(0) = 2: 4 - 0 = K, so y² - x² = 4.",
+        "The initial value is positive, so choose the positive branch y = √(x² + 4).",
+        "This branch is defined for all real x and satisfies y' = x/y."
+      ],
+      "answer": "y² - x² = 4 implicitly, and y = √(x² + 4) explicitly, for all real x."
+    },
+    {
+      "prompt": "Solve dy/dx = y² with y(0) = 1 and state the interval of validity.",
+      "steps": [
+        "Separate: dy/y² = dx, valid for y ≠ 0.",
+        "Integrate: -1/y = x + C, so y = -1/(x + C).",
+        "The equilibrium y = 0 is a separate constant solution lost by division.",
+        "Apply y(0) = 1: 1 = -1/C, so C = -1.",
+        "Thus y = 1/(1 - x). The solution is defined on (-∞, 1), the largest interval containing 0 before the denominator vanishes."
+      ],
+      "answer": "y = 1/(1 - x) on (-∞, 1); y = 0 is an equilibrium solution."
+    },
+    {
+      "prompt": "A body at 90°C cools in a room at 20°C according to dT/dt = -k(T - 20), with k > 0 and T(0) = 90. Find T(t).",
+      "steps": [
+        "Separate: dT/(T - 20) = -k dt, for T ≠ 20.",
+        "Integrate: ln|T - 20| = -kt + C, so T = 20 + Ce^{-kt}.",
+        "The constant solution T = 20 is the equilibrium temperature.",
+        "Apply T(0) = 90: 90 = 20 + C, so C = 70.",
+        "Thus T(t) = 20 + 70e^{-kt} for t ≥ 0. It decreases toward 20°C without crossing below it."
+      ],
+      "answer": "T(t) = 20 + 70e^{-kt} for t ≥ 0, approaching the room temperature 20°C."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Solve dy/dx = 3x²y with y(0) = 2.",
+      "answers": [
+        "y = 2e^{x³}, valid for all real x",
+        "Separate dy/y = 3x² dx, giving ln|y| = x³ + C and y = Ce^{x³}. The equilibrium y = 0 was lost by division. The initial condition gives C = 2, so y = 2e^{x³}."
+      ],
+      "hint": "Separate y from x, integrate, then use the initial value to choose the constant."
+    },
+    {
+      "prompt": "Solve dy/dx = x e^{-y} with y(0) = 0.",
+      "answers": [
+        "y = ln(1 + x²/2), valid for all real x",
+        "Rewrite as e^y dy = x dx and integrate: e^y = x²/2 + C. The initial condition gives 1 = C, so e^y = 1 + x²/2. Since the right side is at least 1, y = ln(1 + x²/2) is defined for all real x."
+      ],
+      "hint": "Multiply by e^y before integrating; the result is an explicit logarithm."
+    },
+    {
+      "prompt": "Solve dy/dx = x y² with y(0) = 1 and state the interval of validity.",
+      "answers": [
+        "y = 1/(1 - x²/2) on (-√2, √2)",
+        "Separate dy/y² = x dx, giving -1/y = x²/2 + C. The equilibrium y = 0 is lost. The initial condition gives -1 = C, so -1/y = x²/2 - 1 and y = 1/(1 - x²/2). The denominator vanishes at x = ±√2, so the maximal interval containing 0 is (-√2, √2)."
+      ],
+      "hint": "Find the zeros of the denominator and choose the connected interval containing x = 0."
+    },
+    {
+      "prompt": "Solve dy/dx = (1 + y²)/(1 + x²) with y(0) = 1.",
+      "answers": [
+        "y = (1 + x)/(1 - x) on (-∞, 1)",
+        "Separate dy/(1 + y²) = dx/(1 + x²), giving arctan y = arctan x + C. The initial condition gives π/4 = C. Thus y = tan(arctan x + π/4) = (1 + x)/(1 - x). The tangent blows up when arctan x + π/4 = π/2, at x = 1, so the maximal interval containing 0 is (-∞, 1)."
+      ],
+      "hint": "Integrate both sides to arctangents, then use the tangent addition formula."
+    }
+  ],
+  "check": {
+    "prompt": "Solve dy/dx = y² sin x with y(0) = 1/2. Give the general solution, the particular solution, the interval of validity, and any equilibrium solution lost during separation.",
+    "answers": [
+      "Separate dy/y² = sin x dx, so -1/y = -cos x + C and y = 1/(cos x - C).",
+      "The equilibrium y = 0 is a constant solution lost by dividing by y².",
+      "Apply y(0) = 1/2: 2 = 1 - C, so C = -1.",
+      "Thus y = 1/(cos x + 1).",
+      "The denominator vanishes where cos x = -1, at x = π + 2πk. The largest interval containing 0 is (-π, π). On that interval the solution is positive and tends to infinity as x approaches either endpoint.",
+      "Differentiating gives y' = sin x/(cos x + 1)², which equals y² sin x, confirming the solution."
+    ],
+    "hint": "Integrate y^{-2} and sin x carefully, apply the initial condition, then locate the nearest zeros of the denominator on either side of x = 0."
+  }
+}
