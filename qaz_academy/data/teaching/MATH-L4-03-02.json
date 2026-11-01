@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "MATH-L4-03-02",
+  "title": "Describing Data",
+  "track": "mathematics",
+  "level": "L4",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L4-03-02.md",
+  "opening": "A mean without a spread can make a volatile process look stable. Why do centre and spread answer different questions, and how do outliers change which summary is honest?",
+  "worked": [
+    {
+      "prompt": "For the values 4, 6, 6, 8, 10, 12, 40, find the mean, median, mode and range. What does the outlier do to the mean?",
+      "steps": [
+        "Sum the values: 4 + 6 + 6 + 8 + 10 + 12 + 40 = 86.",
+        "The mean is 86/7 ≈ 12.29.",
+        "Ordered data have median 8; the mode is 6.",
+        "The range is 40 - 4 = 36.",
+        "The value 40 pulls the mean above six of the seven observations, while the median remains 8. The outlier makes the mean a poor description of a typical value."
+      ],
+      "answer": "Mean ≈ 12.29, median 8, mode 6, range 36; the outlier pulls the mean upward."
+    },
+    {
+      "prompt": "For 2, 2, 4, 6, 6, compute the sample variance and sample standard deviation.",
+      "steps": [
+        "The mean is (2 + 2 + 4 + 6 + 6)/5 = 20/5 = 4.",
+        "The deviations are -2, -2, 0, 2, 2; their squares sum to 4 + 4 + 0 + 4 + 4 = 16.",
+        "The sample variance is 16/(5 - 1) = 4.",
+        "The sample standard deviation is √4 = 2."
+      ],
+      "answer": "Sample variance 4; sample standard deviation 2."
+    },
+    {
+      "prompt": "Find the five-number summary and IQR for 3, 5, 7, 8, 9, 11, 13, 15. Does the 1.5 × IQR rule flag an outlier?",
+      "steps": [
+        "The median is (8 + 9)/2 = 8.5.",
+        "The lower half is 3, 5, 7, 8, so Q1 = (5 + 7)/2 = 6.",
+        "The upper half is 9, 11, 13, 15, so Q3 = (11 + 13)/2 = 12.",
+        "The IQR is 12 - 6 = 6 and the range is 15 - 3 = 12.",
+        "The outlier fences are 6 - 1.5(6) = -3 and 12 + 1.5(6) = 21. Every observation lies inside, so no value is flagged."
+      ],
+      "answer": "Minimum 3, Q1 6, median 8.5, Q3 12, maximum 15; IQR 6; no outlier by the 1.5 × IQR rule."
+    },
+    {
+      "prompt": "Dataset A is 2, 2, 4, 6, 6 and dataset B is 3, 3, 4, 5, 5. Compare their centre and spread.",
+      "steps": [
+        "Both datasets have mean 4 and median 4.",
+        "A has range 6 - 2 = 4; B has range 5 - 3 = 2.",
+        "A has deviations -2, -2, 0, 2, 2, so its sample variance is 16/4 = 4 and its standard deviation is 2.",
+        "B has deviations -1, -1, 0, 1, 1, so its sample variance is 4/4 = 1 and its standard deviation is 1.",
+        "The centres match, but A is more spread out. B is more consistent around the shared centre."
+      ],
+      "answer": "Both have mean and median 4; A has range 4 and standard deviation 2, while B has range 2 and standard deviation 1. B is more consistent."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "For 5, 7, 7, 8, 9, 11, 30, find the mean, median, mode and range.",
+      "answers": [
+        "Mean 11, median 8, mode 7, range 25",
+        "The sum is 77, so the mean is 77/7 = 11. Ordered, the median is 8; 7 occurs twice; the range is 30 - 5 = 25. The value 30 is an outlier that pulls the mean above the median."
+      ],
+      "hint": "Order the values, then compute the mean separately; do not use the median position as the mean."
+    },
+    {
+      "prompt": "For 2, 4, 4, 4, 6, compute the sample standard deviation.",
+      "answers": [
+        "s = √2 ≈ 1.414",
+        "The mean is 4 and the squared deviations sum to 4 + 0 + 0 + 0 + 4 = 8. The sample variance is 8/4 = 2, so the sample standard deviation is √2."
+      ],
+      "hint": "Use n - 1 = 4 in the denominator for a sample, then take the square root."
+    },
+    {
+      "prompt": "Find the five-number summary and IQR for 2, 4, 5, 7, 9, 10, 12, 14.",
+      "answers": [
+        "Minimum 2, Q1 4.5, median 8, Q3 11, maximum 14; IQR 6.5",
+        "The median is (7 + 9)/2 = 8. The lower half is 2, 4, 5, 7, so Q1 = (4 + 5)/2 = 4.5. The upper half is 9, 10, 12, 14, so Q3 = (10 + 12)/2 = 11. The IQR is 11 - 4.5 = 6.5."
+      ],
+      "hint": "Split the ordered data into equal lower and upper halves before taking each quartile."
+    },
+    {
+      "prompt": "For 1, 1, 3, 5, 5, compute the mean, range, IQR and sample standard deviation.",
+      "answers": [
+        "Mean 3, range 4, IQR 4, sample standard deviation 2",
+        "The mean is 15/5 = 3. The range is 5 - 1 = 4. The lower half is 1, 1, so Q1 = 1; the upper half is 5, 5, so Q3 = 5; IQR = 4. The squared deviations sum to 4 + 4 + 0 + 4 + 4 = 16, so the sample variance is 16/4 = 4 and s = 2."
+      ],
+      "hint": "For five ordered values, use the medians of the two two-value halves for Q1 and Q3."
+    }
+  ],
+  "check": {
+    "prompt": "Two delivery services record five times in minutes. A: 1, 1, 3, 5, 5. B: 2, 2, 3, 4, 4. Compute the mean, median, range, IQR and sample standard deviation for each. Which service is more consistent? Explain why the mean alone cannot distinguish them. Finally, explain what an extreme outlier would do to the mean and median.",
+    "answers": [
+      "For A, the mean is 15/5 = 3 and the median is 3. The range is 5 - 1 = 4. The lower half is 1, 1, so Q1 = 1; the upper half is 5, 5, so Q3 = 5; IQR = 4. The squared deviations are 4, 4, 0, 4, 4, so the sample variance is 16/4 = 4 and s = 2.",
+      "For B, the mean is 15/5 = 3 and the median is 3. The range is 4 - 2 = 2. The lower half is 2, 2, so Q1 = 2; the upper half is 4, 4, so Q3 = 4; IQR = 2. The squared deviations are 1, 1, 0, 1, 1, so the sample variance is 4/4 = 1 and s = 1.",
+      "Service B is more consistent because its range, IQR and standard deviation are all smaller. Both services have the same mean and median, so centre alone cannot distinguish them; the spread is the relevant difference. An extreme outlier would pull the mean toward the outlier and increase the range and standard deviation, while the median would move only if the outlier crossed the middle position. The median is the more resistant summary in that situation."
+    ],
+    "hint": "Compute centre and spread separately. For each service, order the data, use the middle for the median, the two half-medians for Q1 and Q3, and divide the squared deviations by n - 1 for the sample variance."
+  }
+}

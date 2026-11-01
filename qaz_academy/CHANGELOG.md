@@ -1,5 +1,21 @@
 # QAZ Academy — version record
 
+## 5.4.47 — 2026-11-01 · centre without spread hides the data
+
+`MATH-L4-03-02` (Describing Data) now has an authored pack and delivery script. It contrasts mean
+and median under an outlier, computes a sample standard deviation, reads a five-number summary and
+IQR, and compares two datasets with the same centre but different spread. The mastery check reports
+centre, range, IQR and standard deviation before choosing the more consistent dataset.
+
+- `data/teaching/MATH-L4-03-02.json` — four worked examples, four practice items with hints, and a
+  check that explains why the mean alone cannot distinguish the two datasets.
+- The lesson has ten reference terms, including quartile, interquartile range, variance, standard
+  deviation and five-number summary.
+- The teaching-script total is 47; Probability and Statistics now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L4-03-03` (Inference
+and Causation).
+
 ## 5.4.46 — 2026-11-01 · probability rules respect the sample space
 
 `MATH-L4-03-01` (Probability Rules) now has an authored pack and delivery script. It counts a
