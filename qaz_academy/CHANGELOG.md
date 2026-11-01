@@ -1,5 +1,21 @@
 # QAZ Academy — version record
 
+## 5.4.53 — 2026-11-01 · constraints turn gradients into tangencies
+
+`MATH-L5-01-02` (Constrained Optimisation) now has an authored pack and delivery script. It solves
+Lagrange multiplier problems, reads tangency from contour plots, checks boundary candidates, and
+interprets the multiplier as a shadow price.
+
+- `data/teaching/MATH-L5-01-02.json` — four worked examples, four practice items with hints, and a
+  check that maximises a product on a quarter-circle and compares the interior tangency with the
+  boundary.
+- The lesson has ten reference terms, including feasible set, tangency condition, constraint
+  qualification, boundary point and shadow price.
+- The teaching-script total is 53; Multivariable Calculus now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-01-03` (Multiple
+Integrals and Vector Fields).
+
 ## 5.4.52 — 2026-11-01 · the gradient points uphill
 
 `MATH-L5-01-01` (Partial Derivatives and Gradient) now has an authored pack and delivery script. It

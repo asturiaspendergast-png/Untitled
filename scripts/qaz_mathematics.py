@@ -3669,7 +3669,85 @@ def build() -> dict[str, Any]:
                    "A constraint reduces the feasible set; Lagrange multipliers find where the objective's gradient is parallel to the constraint's.",
                    "Solve one constrained optimisation and check the boundary.",
                    "A Lagrange solution with a contour plot.",
-                   minutes=80, tags=["calculus", "optimisation"]),
+                   minutes=80, tags=["calculus", "optimisation"],
+                   why=(
+                       """A constrained optimisation problem asks for the largest or smallest
+                       value of an objective f subject to a restriction g = c. The feasible set
+                       is the part of the domain where the restriction holds. At a smooth
+                       interior optimum, the level curve of f is tangent to the constraint
+                       curve, so their normal vectors are parallel: ∇f = λ∇g. The scalar λ is
+                       the Lagrange multiplier. This condition is necessary, not sufficient:
+                       it identifies candidates, which must still be compared with boundary
+                       points and checked in context. The equation gives one condition per
+                       variable, and it is solved together with g = c. A constraint
+                       qualification such as ∇g ≠ 0 is needed for the multiplier condition to
+                       apply; a cusp or a degenerate constraint can hide an optimum. Boundaries
+                       matter. If the feasible set has endpoints, corners or inequality edges,
+                       evaluate the objective there separately and compare all candidate values.
+                       A continuous objective on a closed, bounded feasible set attains a global
+                       maximum and minimum, and those may occur only on the boundary. The
+                       multiplier has a sensitivity interpretation: near the optimum, a small
+                       increase in c changes the optimal value by approximately λ per unit,
+                       often called a shadow price. Its sign and units must be interpreted in
+                       context. With several constraints, the condition becomes a linear
+                       combination of their gradients. A contour plot makes the logic visible:
+                       grow or shrink the objective's level curve until it just touches the
+                       constraint. The point of tangency is the candidate, while intersections
+                       at the edge of the feasible set are boundary candidates."""
+                   ),
+                   example=(
+                       """**Example 1 - a product with a sum constraint.** Maximise f(x, y) = xy
+                       subject to x + y = 10 with x, y ≥ 0. Here ∇f = (y, x) and
+                       ∇g = (1, 1), so y = λ and x = λ. Thus x = y, and the constraint gives
+                       x = y = 5. The value is f(5, 5) = 25 and λ = 5. The boundary endpoints
+                       (0, 10) and (10, 0) give f = 0, so the interior point is the global
+                       maximum. On a contour plot, the hyperbola xy = 25 is tangent to the
+                       line x + y = 10 at (5, 5).
+
+                       **Example 2 - closest point to the origin.** Minimise
+                       f(x, y) = x² + y² subject to x + 2y = 5. The condition
+                       (2x, 2y) = λ(1, 2) gives 2x = λ and 2y = 2λ, so y = 2x. Substituting
+                       into the constraint gives x + 4x = 5, hence x = 1 and y = 2. The minimum
+                       value is f(1, 2) = 5, and λ = 2. Geometrically, the circle x² + y² = 5
+                       is tangent to the line at (1, 2), the closest point on the line to the
+                       origin.
+
+                       **Example 3 - checking the boundary.** Maximise f(x, y) = x²y subject to
+                       x + y = 6 with x, y ≥ 0. The conditions are 2xy = λ and x² = λ, so
+                       2xy = x². Thus x = 0 or x = 2y. The case x = 0 lies on the boundary and
+                       gives f = 0. The interior case x = 2y, together with x + y = 6, gives
+                       y = 2 and x = 4. Then f(4, 2) = 32 and λ = 16. The endpoints (0, 6) and
+                       (6, 0) also give 0, so (4, 2) is the global maximum.
+
+                       **Example 4 - a Cobb-Douglas objective.** Maximise
+                       f(x, y) = √(xy) subject to 2x + 3y = 12 with x, y ≥ 0. The gradients are
+                       ∇f = (√y/(2√x), √x/(2√y)) and ∇g = (2, 3). Equating the ratios gives
+                       3y = 2x. Substituting into the budget gives 2x + 2x = 12, so x = 3 and
+                       y = 2. The maximum value is √6, with λ = √6/12. The boundary axes give
+                       f = 0, so the interior tangency is the maximum. The contour xy = 6 is
+                       tangent to the budget line at (3, 2).
+
+                       **Procedure.** Write the objective and constraint, sketch or plot the
+                       feasible set, and identify its boundary. Solve ∇f = λ∇g together with
+                       g = c, eliminating λ or using ratios. Evaluate the objective at every
+                       candidate and at all boundary endpoints or corners. Compare the values
+                       and state whether the result is local or global. Check that the constraint
+                       is smooth where the multiplier condition is used. Interpret λ in the
+                       units of the objective per unit of the constraint, and finish with a
+                       contour plot showing tangency or a boundary intersection."""
+                   ),
+                   terms=[
+                       ("objective function", "the function f being maximised or minimised"),
+                       ("constraint", "an equation or inequality that restricts the feasible choices"),
+                       ("feasible set", "all points in the domain that satisfy the constraints"),
+                       ("Lagrange multiplier", "the scalar λ in ∇f = λ∇g, measuring sensitivity to the constraint level"),
+                       ("tangency condition", "at an interior optimum, the level curve of the objective touches the constraint curve"),
+                       ("constraint qualification", "a regularity condition, often ∇g ≠ 0, needed for the Lagrange multiplier theorem"),
+                       ("boundary point", "a feasible point on the edge of the feasible set, which must be checked separately"),
+                       ("shadow price", "the approximate change in the optimal objective value per unit increase in the constraint level"),
+                       ("stationary point", "a point where the relevant gradient condition holds and a candidate optimum is found"),
+                       ("level curve", "a curve f(x, y) = c on which the objective is constant"),
+                   ]),
             lesson("MATH-L5-01", 3, "Multiple Integrals and Vector Fields",
                    "A multiple integral accumulates over an area or volume; divergence and curl describe source and circulation.",
                    "Evaluate one double integral and interpret divergence at two points.",

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-01-02",
+  "title": "Constrained Optimisation",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-01-02.md",
+  "opening": "A constraint narrows the possible choices, but an optimum can still hide on the boundary. How do Lagrange multipliers find the tangency, and what else must you check?",
+  "worked": [
+    {
+      "prompt": "Maximise f(x, y) = xy subject to x + y = 10 with x, y ≥ 0. Find the Lagrange point and check the boundary.",
+      "steps": [
+        "The gradients are ∇f = (y, x) and ∇g = (1, 1), so the multiplier equations are y = λ and x = λ.",
+        "Thus x = y. Substituting into x + y = 10 gives x = y = 5.",
+        "The objective value is f(5, 5) = 25, and λ = 5.",
+        "The boundary endpoints are (0, 10) and (10, 0), both with f = 0.",
+        "The interior value 25 is larger, so (5, 5) is the global maximum. The contour xy = 25 is tangent to the constraint line there."
+      ],
+      "answer": "x = y = 5, maximum 25, λ = 5; the boundary endpoints give 0."
+    },
+    {
+      "prompt": "Minimise f(x, y) = x² + y² subject to x + 2y = 5. Interpret the result geometrically.",
+      "steps": [
+        "The gradients are ∇f = (2x, 2y) and ∇g = (1, 2), so 2x = λ and 2y = 2λ.",
+        "The second equation gives y = 2x.",
+        "Substitute into the constraint: x + 2(2x) = 5, so 5x = 5 and x = 1. Then y = 2.",
+        "The minimum value is f(1, 2) = 1 + 4 = 5, with λ = 2.",
+        "The circle x² + y² = 5 is tangent to the line x + 2y = 5 at (1, 2), the closest point on the line to the origin."
+      ],
+      "answer": "x = 1, y = 2, minimum 5, λ = 2; the circle of radius √5 is tangent to the line."
+    },
+    {
+      "prompt": "Maximise f(x, y) = x²y subject to x + y = 6 with x, y ≥ 0. Include boundary checks.",
+      "steps": [
+        "The gradients are ∇f = (2xy, x²) and ∇g = (1, 1), so 2xy = λ and x² = λ.",
+        "Equating the two expressions for λ gives 2xy = x², hence x = 0 or x = 2y.",
+        "The case x = 0 is on the boundary and gives f = 0.",
+        "The interior case x = 2y, with x + y = 6, gives 3y = 6, so y = 2 and x = 4.",
+        "Then f(4, 2) = 16(2) = 32 and λ = x² = 16. The boundary endpoints (0, 6) and (6, 0) give 0, so the interior point is the global maximum."
+      ],
+      "answer": "x = 4, y = 2, maximum 32, λ = 16; boundary endpoints give 0."
+    },
+    {
+      "prompt": "Maximise f(x, y) = √(xy) subject to 2x + 3y = 12 with x, y ≥ 0. Find the Lagrange point and check the boundary.",
+      "steps": [
+        "The gradients are ∇f = (√y/(2√x), √x/(2√y)) and ∇g = (2, 3).",
+        "Equating the ratios gives (√y/(2√x))/2 = (√x/(2√y))/3, which simplifies to 3y = 2x.",
+        "Substitute into the budget: 2x + 3(2x/3) = 12, so 2x + 2x = 12 and x = 3. Then y = 2.",
+        "The maximum value is √6, and λ = (√y/(2√x))/2 = √6/12.",
+        "The boundary axes give f = 0, so the interior tangency is the maximum. The contour xy = 6 is tangent to the budget line at (3, 2)."
+      ],
+      "answer": "x = 3, y = 2, maximum √6, λ = √6/12; boundary axes give 0."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Maximise f(x, y) = xy subject to x + y = 8 with x, y ≥ 0.",
+      "answers": [
+        "x = y = 4, maximum 16, λ = 4",
+        "∇f = (y, x) and ∇g = (1, 1), so y = λ and x = λ. Thus x = y, and x + y = 8 gives x = y = 4. The value is 16, with λ = 4. The boundary endpoints (0, 8) and (8, 0) give 0, so the interior point is the global maximum."
+      ],
+      "hint": "The multiplier equations force the two variables to be equal; check the endpoints afterward."
+    },
+    {
+      "prompt": "Minimise f(x, y) = x² + y² subject to x + y = 4.",
+      "answers": [
+        "x = y = 2, minimum 8, λ = 4",
+        "∇f = (2x, 2y) and ∇g = (1, 1), so 2x = λ and 2y = λ. Thus x = y, and the constraint gives x = y = 2. The minimum is 4 + 4 = 8, and λ = 4. Geometrically, the circle x² + y² = 8 is tangent to the line x + y = 4 at (2, 2)."
+      ],
+      "hint": "Equate the two expressions for λ, then substitute into the constraint."
+    },
+    {
+      "prompt": "Maximise f(x, y) = xy² subject to x + y = 6 with x, y ≥ 0. Check the boundary.",
+      "answers": [
+        "x = 2, y = 4, maximum 32, λ = 16",
+        "∇f = (y², 2xy) and ∇g = (1, 1), so y² = λ and 2xy = λ. Thus y² = 2xy, giving y = 0 or y = 2x. The case y = 0 is on the boundary and gives 0. The interior case y = 2x, with x + y = 6, gives x = 2 and y = 4. Then f = 2(16) = 32 and λ = 16. The endpoints also give 0."
+      ],
+      "hint": "Do not divide by y without recording the boundary case y = 0."
+    },
+    {
+      "prompt": "Minimise f(x, y) = x² + y² subject to xy = 1.",
+      "answers": [
+        "The minima are at (1, 1) and (-1, -1), with minimum value 2 and λ = 2",
+        "∇f = (2x, 2y) and ∇g = (y, x), so 2x = λy and 2y = λx. Combining these gives x² = y², so y = x or y = -x. The constraint xy = 1 then gives (1, 1) or (-1, -1). Both have f = 2 and λ = 2. The hyperbola is unbounded, but x² + y² grows without bound along it, so these are global minima."
+      ],
+      "hint": "Multiply or divide the multiplier equations carefully; both sign choices satisfy the hyperbola."
+    }
+  ],
+  "check": {
+    "prompt": "Maximise f(x, y) = xy on the quarter-circle x² + y² = 1 with x, y ≥ 0. Find the Lagrange point and λ, check the boundary endpoints, and explain the contour tangency.",
+    "answers": [
+      "∇f = (y, x) and ∇g = (2x, 2y), so y = 2λx and x = 2λy.",
+      "Combining the equations gives x² = y². On the positive quarter-circle, x = y. Then 2x² = 1, so x = y = 1/√2.",
+      "The maximum value is f(1/√2, 1/√2) = 1/2. At that point ∇f = (1/√2, 1/√2) and ∇g = (√2, √2), so λ = 1/2.",
+      "The boundary consists of the axis segments x = 0 and y = 0, plus the endpoints (1, 0) and (0, 1). On all of these, f = 0.",
+      "Since 1/2 > 0, the interior tangency is the global maximum. The contour xy = 1/2 touches the quarter-circle at (1/√2, 1/√2), and the two gradients are parallel there."
+    ],
+    "hint": "Use both multiplier equations to force x = y in the positive quadrant, then check the axes and endpoints before declaring the global maximum."
+  }
+}
