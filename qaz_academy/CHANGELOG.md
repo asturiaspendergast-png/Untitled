@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.64 — 2026-11-01 · completeness supplies the limit
+
+`MATH-L5-05-01` (Completeness and Limits) now has an authored pack and delivery script. It proves a bounded monotone sequence converges from the least-upper-bound property, contrasts the reals with the rational gap at sqrt(2), and separates Cauchy convergence from mere boundedness.
+
+- `data/teaching/MATH-L5-05-01.json` — four worked examples, four practice items with hints, and a mastery check on a monotone recurrence, a rational gap and bounded nonconvergence.
+- The lesson has ten reference terms, including supremum, monotone convergence, Cauchy sequence, nested intervals and the Bolzano–Weierstrass theorem.
+- The teaching-script total is 64; Real Analysis, Algebra and Number Theory now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-05-02` (Groups, Rings and Fields).
+
 ## 5.4.63 — 2026-11-01 · a step is not universal
 
 `MATH-L5-04-03` (Optimisation and Stability) now has an authored pack and delivery script. It solves

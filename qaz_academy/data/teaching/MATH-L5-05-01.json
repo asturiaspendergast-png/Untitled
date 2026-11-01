@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-05-01",
+  "title": "Completeness and Limits",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-05-01.md",
+  "opening": "A sequence can approach a gap that the rationals do not contain. What exactly does completeness add, and where does a convergence proof use it?",
+  "worked": [
+    {
+      "prompt": "Show that a_n = (2n + 3)/(n + 1) converges to 2, and find N for ε = 0.01.",
+      "steps": [
+        "Rewrite the fraction: (2n + 3)/(n + 1) = 2 + 1/(n + 1).",
+        "The distance to the proposed limit is |a_n - 2| = 1/(n + 1).",
+        "For a general ε > 0, require 1/(n + 1) < ε, which is n > 1/ε - 1. For ε = 0.01, this is n > 99, so N = 100 works.",
+        "For every n ≥ 100, |a_n - 2| = 1/(n + 1) ≤ 1/101 ≈ 0.009901 < 0.01.",
+        "The sequence decreases to 2 from above. The candidate limit was known, so this direct ε–N proof does not invoke completeness; completeness would be needed to prove existence if only monotonicity and a bound were known."
+      ],
+      "answer": "a_n = 2 + 1/(n + 1), so the limit is 2. For ε = 0.01, N = 100 suffices because 1/(n + 1) ≤ 1/101 < 0.01 for all n ≥ 100."
+    },
+    {
+      "prompt": "Show that A = {q ∈ Q : q > 0 and q² < 2} is nonempty and bounded above in Q, but has no least upper bound in Q.",
+      "steps": [
+        "The set is nonempty because 1 ∈ A, and it is bounded above in Q because 2 is an upper bound. Any rational upper bound u satisfies u ≥ 1 > 0.",
+        "If u² < 2, choose a rational δ > 0 with δ < min(1, (2 - u²)/(2u + 1)). Then (u + δ)² = u² + 2uδ + δ² < u² + (2u + 1)δ < 2, so u + δ ∈ A and u was not an upper bound.",
+        "If u² = 2, write u = a/b in lowest terms. Then a² = 2b², so a is even; writing a = 2c gives 2c² = b², so b is even too, contradicting lowest terms. Thus no rational u has u² = 2.",
+        "Therefore every rational upper bound has u² > 2. Choose a rational δ with 0 < δ < min(u, (u² - 2)/(2u)) and set v = u - δ. Then v is a positive rational and v² = u² - 2uδ + δ² > u² - 2uδ > 2, so v is still an upper bound for A, but v < u.",
+        "Every rational upper bound can therefore be lowered to another rational upper bound. No rational least upper bound exists. The increasing decimal truncations 1.4, 1.41, 1.414, ... show the same gap in sequence form."
+      ],
+      "answer": "A is nonempty and bounded above by 2 in Q, but every rational upper bound can be improved; the missing boundary is √2, which is not rational. Hence A has no least upper bound in Q."
+    },
+    {
+      "prompt": "Prove that every Cauchy sequence of real numbers converges, using boundedness and the Bolzano–Weierstrass theorem.",
+      "steps": [
+        "Let (a_n) be Cauchy. Apply the Cauchy condition with ε = 1 to obtain N such that |a_m - a_n| < 1 for all m, n ≥ N. All terms from index N onward lie in [a_N - 1, a_N + 1], and the finitely many earlier terms can be enclosed too, so the whole sequence is bounded.",
+        "By the Bolzano–Weierstrass theorem, a bounded sequence has a convergent subsequence. Write a_{n_k} → L for some subsequence.",
+        "Let ε > 0. The Cauchy condition gives N such that |a_m - a_n| < ε for all m, n ≥ N. Choose k large enough that n_k ≥ N and |a_{n_k} - L| < ε.",
+        "For any n ≥ N, the triangle inequality gives |a_n - L| ≤ |a_n - a_{n_k}| + |a_{n_k} - L| < 2ε.",
+        "Since ε was arbitrary, a_n → L. Completeness enters through Bolzano–Weierstrass, which supplies the convergent subsequence; without completeness a Cauchy sequence can fail to have a limit."
+      ],
+      "answer": "A Cauchy sequence is bounded, so Bolzano–Weierstrass gives a subsequence converging to some L. The Cauchy condition then forces the whole sequence to converge to L, since terms far out are close to one another and to the subsequential limit."
+    },
+    {
+      "prompt": "Let a_n = (-1)^n(1 + 1/n). Show that it is bounded, find its subsequential limits, and prove that it is not Cauchy.",
+      "steps": [
+        "Since |(-1)^n| = 1 and 1 + 1/n ≤ 2, the sequence is bounded: |a_n| ≤ 2 for every n.",
+        "For even n = 2k, a_{2k} = 1 + 1/(2k), which tends to 1. For odd n = 2k - 1, a_{2k-1} = -(1 + 1/(2k - 1)), which tends to -1.",
+        "The even and odd subsequences have different limits, so the full sequence cannot converge: a convergent sequence has every subsequence converging to the same limit.",
+        "Consecutive terms alternate in sign and have magnitude near 1. For n = 2k, |a_{n+1} - a_n| = 2 + 1/(2k) + 1/(2k + 1) > 2; the odd case is symmetric.",
+        "With ε = 1, no index N can make all later pairs within 1 of one another, so the sequence is not Cauchy. It is bounded, but boundedness alone does not imply convergence."
+      ],
+      "answer": "The sequence is bounded by 2, with even subsequence tending to 1 and odd subsequence tending to -1. It does not converge, and it is not Cauchy because consecutive terms differ by more than 2."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "For a_n = (4n - 1)/(2n + 1), find the limit and an N that proves convergence for ε = 0.01.",
+      "answers": [
+        "Limit 2; N = 150",
+        "Rewrite a_n = 2 - 3/(2n + 1). The distance to 2 is 3/(2n + 1). Require 3/(2n + 1) < 0.01, so 2n + 1 > 300 and n > 149.5. Thus N = 150 works. For n ≥ 150, 3/(2n + 1) ≤ 3/301 ≈ 0.009967 < 0.01."
+      ],
+      "hint": "Divide the numerator by the denominator to expose a constant plus a simple fraction."
+    },
+    {
+      "prompt": "Let S = {1 - 1/n : n ≥ 1}. Show that sup S = 1, and explain why S has no maximum.",
+      "answers": [
+        "The supremum is 1, and it is not attained",
+        "Every element is less than 1, so 1 is an upper bound. Given ε > 0, choose an integer n > 1/ε. Then 1 - 1/n > 1 - ε, so no number below 1 is an upper bound. Hence sup S = 1. Since 1 - 1/n < 1 for every finite n, the value 1 is not in S, so S has no maximum."
+      ],
+      "hint": "Use the Archimedean property to make 1/n smaller than an arbitrary ε."
+    },
+    {
+      "prompt": "Let q_n be the decimal truncation of √2 to n places. Explain why (q_n) is Cauchy in Q but has no rational limit.",
+      "answers": [
+        "It is Cauchy but converges only to √2, which is irrational",
+        "Each q_n is rational. The truncations increase and lie in [q_N, q_N + 10^-N] once n ≥ N, so |q_m - q_n| < 10^-N for all m, n ≥ N. Given ε > 0, choose N with 10^-N < ε; this proves the sequence is Cauchy in Q. In R it converges to √2. If it also converged to a rational q, uniqueness of limits would give q = √2, contradicting the irrationality of √2. Therefore no rational limit exists."
+      ],
+      "hint": "Compare two sufficiently late truncations, then use uniqueness of a limit in R."
+    },
+    {
+      "prompt": "Let b_1 = 1 and b_{n+1} = √(2 + b_n). Show that the sequence converges and find its limit.",
+      "answers": [
+        "The limit is 2",
+        "First, 0 < b_n < 2 for every n: b_1 = 1, and if b_n < 2 then b_{n+1} = √(2 + b_n) < √4 = 2. Also b_{n+1}² - b_n² = 2 + b_n - b_n² = (2 - b_n)(1 + b_n) > 0, so b_{n+1} > b_n. The sequence is increasing and bounded above, so completeness gives a limit L. Taking limits in the recurrence gives L = √(2 + L), hence L² - L - 2 = 0 and L = 2 or L = -1. Since every b_n ≥ 1, L ≥ 1, so L = 2."
+      ],
+      "hint": "Induct on 0 < b_n < 2, then compare b_{n+1}² with b_n²."
+    }
+  ],
+  "check": {
+    "prompt": "Consider a_n = (3n + 2)/(n + 1) and the sequence b_1 = 1, b_{n+1} = √(2 + b_n). (i) Find the limit of a_n and an N that proves it for ε = 0.01. (ii) Prove that b_n increases and is bounded above by 2. (iii) Explain exactly where completeness gives the limit of b_n, and find that limit. (iv) Give a subset of Q that is nonempty and bounded above but has no least upper bound in Q; justify the failure. (v) Give an example of a bounded real sequence that does not converge, and explain why it is not Cauchy.",
+    "answers": [
+      "(i) a_n = 3 - 1/(n + 1), so the limit is 3. For ε = 0.01, require 1/(n + 1) < 0.01, which means n + 1 > 100. Thus N = 100 works, and for n ≥ 100 the error is at most 1/101 ≈ 0.009901.",
+      "(ii) b_1 = 1 < 2. If 0 < b_n < 2, then b_{n+1} = √(2 + b_n) < √4 = 2, so induction gives 0 < b_n < 2 for all n. Moreover b_{n+1}² - b_n² = 2 + b_n - b_n² = (2 - b_n)(1 + b_n) > 0, so b_{n+1} > b_n. The sequence is increasing and bounded above by 2.",
+      "(iii) Completeness gives the supremum L = sup {b_n}; the monotone convergence theorem then says b_n → L. Taking limits in b_{n+1} = √(2 + b_n) gives L = √(2 + L), so L² - L - 2 = 0. Since b_n ≥ 1, L ≥ 1, and the roots are 2 and -1; therefore L = 2. Completeness is used to guarantee that the supremum, and hence the limit, exists in R.",
+      "(iv) Let A = {q ∈ Q : q > 0 and q² < 2}. It is nonempty because 1 ∈ A and bounded above in Q by 2. If a rational u has u² < 2, a small rational increase remains in A; u² = 2 is impossible for rational u; and if u² > 2, a small rational decrease is still an upper bound. Thus every rational upper bound can be improved, so no least upper bound exists in Q. The missing boundary is √2.",
+      "(v) The sequence a_n = (-1)^n is bounded by 1 but does not converge: its even subsequence is constantly 1 and its odd subsequence is constantly -1. It is not Cauchy because |a_{n+1} - a_n| = 2 for every n, so the Cauchy condition fails for ε = 1. Boundedness gives a convergent subsequence by Bolzano–Weierstrass, not convergence of the whole sequence."
+    ],
+    "hint": "For (i), rewrite the fraction. For (ii), compare squares and induct on the bound. For (iii), name the supremum and solve the limit equation. For (iv), show that every rational upper bound can be lowered. For (v), use alternating signs and consecutive differences."
+  }
+}
