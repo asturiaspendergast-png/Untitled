@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-04-01",
+  "title": "Root Finding",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-04-01.md",
+  "opening": "Bisection never loses the root, while Newton can double its digits or jump into a cycle. How do you choose, stop and audit a root-finder?",
+  "worked": [
+    {
+      "prompt": "Run four bisection iterations for f(x) = x^2 - 2 on [1, 2]. Report each bracket, the final width and the actual error of the last midpoint.",
+      "steps": [
+        "Check the bracket: f(1) = -1 and f(2) = 2, so the signs differ and a root is guaranteed by continuity.",
+        "First midpoint 1.5 gives f(1.5) = 0.25, so replace 2 and keep [1, 1.5].",
+        "Second midpoint 1.25 gives f(1.25) = -0.4375, so keep [1.25, 1.5].",
+        "Third midpoint 1.375 gives f(1.375) = -0.109375, so keep [1.375, 1.5].",
+        "Fourth midpoint 1.4375 gives f(1.4375) = 0.06640625, so keep [1.375, 1.4375].",
+        "The final width is 0.0625. Since sqrt(2) ≈ 1.41421356, the last midpoint 1.4375 has error about 0.02329, within the bracket-width guarantee."
+      ],
+      "answer": "The brackets are [1, 1.5], [1.25, 1.5], [1.375, 1.5] and [1.375, 1.4375]; the final width is 0.0625 and the last midpoint has error about 0.02329."
+    },
+    {
+      "prompt": "Run four Newton iterations for f(x) = x^2 - 2 from x_0 = 2. Compare the errors with bisection.",
+      "steps": [
+        "The derivative is f'(x) = 2x, so x_{n+1} = x_n - (x_n^2 - 2)/(2x_n).",
+        "x_1 = 2 - 2/4 = 1.5.",
+        "x_2 = 1.5 - 0.25/3 = 1.4166666667.",
+        "x_3 = 1.4166666667 - 0.0069444444/2.8333333333 = 1.4142156863.",
+        "x_4 ≈ 1.4142135624. The errors are about 0.5858, 0.0858, 0.002453, 0.00000212 and 1.6 × 10^-12.",
+        "Four Newton steps reach about 12 correct decimal places, while four bisection steps leave a bracket of width 0.0625. Newton also needs a derivative evaluation at every step."
+      ],
+      "answer": "The Newton iterates are 1.5, 1.41666667, 1.41421569 and 1.41421356, with final error about 1.6 × 10^-12; convergence is quadratic near the simple root."
+    },
+    {
+      "prompt": "For f(x) = x^3 - 2x + 2, start Newton at x_0 = 0 and compute the first two iterates. Explain what happens.",
+      "steps": [
+        "The derivative is f'(x) = 3x^2 - 2.",
+        "At x_0 = 0, f(0) = 2 and f'(0) = -2, so x_1 = 0 - 2/(-2) = 1.",
+        "At x_1 = 1, f(1) = 1 and f'(1) = 1, so x_2 = 1 - 1/1 = 0.",
+        "The iterates return to 0, then repeat 1, 0, 1, 0 forever.",
+        "This is a two-cycle, not a derivative-zero failure. The root near -1.769 is never approached, so the starting point is outside the basin that converges to it.",
+        "A safeguarded method would reject a step that leaves a bracket or fails to reduce a merit measure."
+      ],
+      "answer": "Newton maps 0 to 1 and 1 back to 0, producing a two-cycle 0, 1, 0, 1, … and never reaching the real root near -1.769."
+    },
+    {
+      "prompt": "Explain why bisection cannot find the root of f(x) = (x - 1)^2, then run three Newton iterations from x_0 = 2 and identify the convergence order.",
+      "steps": [
+        "The root is 1, but f(x) = (x - 1)^2 is nonnegative everywhere, so no interval has endpoints with opposite signs.",
+        "Without a sign change, the intermediate value theorem gives no bracket and bisection cannot start.",
+        "For Newton, f'(x) = 2(x - 1), so x_{n+1} = x_n - (x_n - 1)^2/(2(x_n - 1)) = (x_n + 1)/2.",
+        "Starting at 2 gives 1.5, 1.25 and 1.125.",
+        "The distance to 1 is halved at every step: 1, 0.5, 0.25 and 0.125. This is linear convergence, not quadratic, because the root has multiplicity two.",
+        "If the multiplicity is known, the modified step x - 2f(x)/f'(x) removes the factor and restores quadratic convergence."
+      ],
+      "answer": "Bisection cannot bracket a double root because the function does not change sign. Newton gives 1.5, 1.25 and 1.125, halving the error each time, so convergence is linear."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Run two bisection iterations for f(x) = x^2 - 5 on [2, 3]. Report the final bracket, its width, and the error of the last midpoint.",
+      "answers": [
+        "Bracket [2, 2.25], width 0.25; last midpoint 2.25, error about 0.0139",
+        "f(2) = -1 and f(3) = 4, so the root is bracketed. The first midpoint is 2.5, where f(2.5) = 1.25 > 0, so the bracket becomes [2, 2.5]. The second midpoint is 2.25, where f(2.25) = 0.0625 > 0, so the bracket becomes [2, 2.25]. Its width is 0.25. Since sqrt(5) ≈ 2.23606798, the last midpoint 2.25 has error about 0.01393."
+      ],
+      "hint": "Keep the half whose endpoint values have opposite signs, and compare the last midpoint with sqrt(5)."
+    },
+    {
+      "prompt": "Run two Newton iterations for f(x) = x^2 - 5 from x_0 = 3. Compare the second iterate with sqrt(5).",
+      "answers": [
+        "x_1 = 2.33333333, x_2 = 2.23809524; error about 0.00203",
+        "The derivative is 2x, so x_1 = 3 - (9 - 5)/6 = 2.33333333. Then x_2 = 2.33333333 - (5.44444444 - 5)/4.66666667 = 2.23809524. Since sqrt(5) ≈ 2.23606798, the second iterate is about 0.00203 too high. The root is simple and the derivative is nonzero there, so the next iteration should roughly square this error."
+      ],
+      "hint": "Use x_{n+1} = x_n - (x_n^2 - 5)/(2x_n) and keep several digits between steps."
+    },
+    {
+      "prompt": "For f(x) = (x - 1)^2, explain why bisection cannot start. Then run three Newton iterations from x_0 = 0 and describe the error.",
+      "answers": [
+        "No sign change, so no bracket; Newton gives 0.5, 0.75 and 0.875, halving the distance to 1",
+        "The function is nonnegative and touches zero at x = 1, so f(a)f(b) < 0 is impossible for any interval. Bisection has no bracket. Newton's iteration is x_{n+1} = (x_n + 1)/2, so from 0 the iterates are 0.5, 0.75 and 0.875. The errors are 0.5, 0.25 and 0.125: they halve each time, which is linear convergence caused by the double root."
+      ],
+      "hint": "A double root touches the axis rather than crossing it; simplify the Newton quotient before iterating."
+    },
+    {
+      "prompt": "A bracket has width 0.1. How many bisection steps guarantee a bracket width below 10^-4? What error bound does that give for the midpoint of the final bracket?",
+      "answers": [
+        "10 steps; final width about 9.77 × 10^-5 and midpoint error at most about 4.88 × 10^-5",
+        "After n steps the width is 0.1/2^n. Require 0.1/2^n < 10^-4, so 2^n > 1000. Since 2^9 = 512 and 2^10 = 1024, ten steps suffice. The final width is 0.1/1024 ≈ 9.77 × 10^-5. The midpoint of that final bracket is within half the width, about 4.88 × 10^-5, of a root."
+      ],
+      "hint": "Solve 0.1/2^n < 10^-4 by taking the next integer above log2(1000), then halve the final width."
+    }
+  ],
+  "check": {
+    "prompt": "For f(x) = x^2 - 3 on [1, 2]: (i) verify the bracket; (ii) run three bisection iterations and report the final bracket and width; (iii) run three Newton iterations from x_0 = 2 and report the errors; (iv) compare the methods and name two conditions that can break Newton.",
+    "answers": [
+      "(i) f(1) = -2 and f(2) = 1. The function is continuous, so the sign change guarantees a root in [1, 2], namely sqrt(3).",
+      "(ii) The midpoints are 1.5, 1.75 and 1.625. Their function values are -0.75, 0.0625 and -0.359375, so the brackets are [1.5, 2], [1.5, 1.75] and [1.625, 1.75]. The final width is 0.125; the last midpoint 1.625 has error about 0.107, and the final bracket contains sqrt(3) ≈ 1.73205081.",
+      "(iii) Newton uses x_{n+1} = x_n - (x_n^2 - 3)/(2x_n). The iterates are 1.75, 1.732142857 and 1.732050810. Their errors are about 0.017949, 0.00009205 and 2.4 × 10^-9, so the correct digits roughly double after the first full quadratic step.",
+      "(iv) Newton reaches far higher accuracy in three steps, but each step needs f and f', and its convergence is local. Bisection needs only f, keeps a certified bracket with width 0.125, and cannot overshoot. Newton can fail if the starting point is in a cycle or a divergent basin, if f'(x_n) = 0, or if the root has multiplicity greater than one; a safeguarded hybrid uses the bracket to reject unsafe steps.",
+      "The fair comparison reports error, function and derivative evaluations, and robustness. Three bisection steps certify only a bracket of width 0.125, while three Newton steps are near machine precision; the Newton result is cheaper in iterations but not guaranteed without a good start and a nonzero derivative."
+    ],
+    "hint": "For bisection, update the endpoint with the same sign as the midpoint. For Newton, keep the previous x-value to compute each error against sqrt(3)."
+  }
+}

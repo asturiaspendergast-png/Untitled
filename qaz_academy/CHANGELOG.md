@@ -1,5 +1,21 @@
 # QAZ Academy — version record
 
+## 5.4.61 — 2026-11-01 · bracket, then accelerate
+
+`MATH-L5-04-01` (Root Finding) now has an authored pack and delivery script. It runs bisection and
+Newton on the same square-root problem, compares their error and cost, demonstrates a Newton
+two-cycle, and explains why a double root defeats bisection and degrades Newton to linear
+convergence.
+
+- `data/teaching/MATH-L5-04-01.json` — four worked examples, four practice items with hints, and a
+  mastery check comparing three bisection and three Newton iterations on x^2 - 3.
+- The lesson has ten reference terms, including bracket, bisection, Newton step, quadratic
+  convergence, residual, stopping criterion and multiplicity.
+- The teaching-script total is 61; Numerical Methods and Optimisation now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-04-02`
+(Numerical Integration).
+
 ## 5.4.60 — 2026-11-01 · justify every step
 
 `MATH-L5-03-03` (Proof Methods) now has an authored pack and delivery script. It proves a parity claim
