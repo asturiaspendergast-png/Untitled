@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-05-02",
+  "title": "Groups, Rings and Fields",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-05-02.md",
+  "opening": "The same symbol can mean addition, composition or multiplication modulo n. Which axioms make cancellation, subtraction and division legal?",
+  "worked": [
+    {
+      "prompt": "Show that (Z/6Z, +) is an abelian group. Give its identity and the inverse of every element.",
+      "steps": [
+        "The elements are the residue classes 0, 1, 2, 3, 4, 5, with addition performed modulo 6. The sum of two classes is again one of these six classes, so the operation is closed.",
+        "Addition modulo 6 is associative because it is inherited from integer addition: (a + b) + c and a + (b + c) differ by a multiple of 6. It is also commutative.",
+        "The class 0 is an identity because a + 0 ≡ a (mod 6) for every a.",
+        "Each class has an inverse: 0 is its own inverse, and 1 ↔ 5, 2 ↔ 4, 3 ↔ 3, because each pair sums to 6 ≡ 0.",
+        "Closure, associativity, identity, inverses and commutativity all hold, so (Z/6Z, +) is an abelian group."
+      ],
+      "answer": "(Z/6Z, +) is an abelian group with identity 0. The inverses of 0,1,2,3,4,5 are 0,5,4,3,2,1 respectively."
+    },
+    {
+      "prompt": "Show that Z/6Z is a commutative ring with identity, but not a field. Identify its zero divisors and units.",
+      "steps": [
+        "Addition modulo 6 is an abelian group, as shown in the previous example. Multiplication modulo 6 is associative, commutative and distributive over addition; these properties are inherited from the integers.",
+        "The class 1 is a multiplicative identity because 1·a ≡ a (mod 6).",
+        "However, 2·3 = 6 ≡ 0 while 2 and 3 are both nonzero. Thus 2 and 3 are zero divisors, and Z/6Z is not an integral domain.",
+        "The class 2 has no multiplicative inverse: 2k is always even modulo 6, while 1 is odd. Checking k = 0,1,2,3,4,5 confirms that no product 2k is congruent to 1.",
+        "The units are 1 and 5, since 1·1 ≡ 1 and 5·5 = 25 ≡ 1. Not every nonzero element is a unit, so Z/6Z is not a field."
+      ],
+      "answer": "Z/6Z is a commutative ring with identity 1. Its zero divisors are 2, 3 and 4; its units are 1 and 5. Since 2 has no inverse, it is not a field."
+    },
+    {
+      "prompt": "Verify that Q is a field by checking the field axioms and the inverse of a nonzero rational.",
+      "steps": [
+        "Under addition, Q is an abelian group: 0 is the identity, and the inverse of a/b is -a/b. Addition is associative and commutative.",
+        "Multiplication of rationals is associative and commutative, with identity 1. It distributes over addition, so Q is a commutative ring with identity.",
+        "If a/b is nonzero, then a ≠ 0 and b ≠ 0. Its reciprocal b/a is rational, and (a/b)(b/a) = 1, so every nonzero element has a multiplicative inverse.",
+        "The identities 0 and 1 are distinct. Also, if (a/b)(c/d) = 0, then ac = 0; since a and c are nonzero, this is impossible, so Q has no zero divisors.",
+        "All field axioms hold, so Q is a field."
+      ],
+      "answer": "Q is a commutative ring with 1 ≠ 0 in which every nonzero a/b has inverse b/a. Therefore Q is a field."
+    },
+    {
+      "prompt": "Let O be the set of odd integers under ordinary addition. Which group axioms fail, and why?",
+      "steps": [
+        "The sum of two odd integers is even: for example, 1 + 3 = 4. Therefore O is not closed under addition, so the operation is not a binary operation on O.",
+        "The usual additive identity is 0, which is even and not in O. So O has no identity element.",
+        "Associativity would be inherited from integer addition if the operation were defined on O, but closure already fails.",
+        "Since closure and identity fail, (O, +) is not a group. Its failure is visible before any question about inverses arises."
+      ],
+      "answer": "Odd integers are not closed under addition and do not contain the additive identity 0, so (O, +) is not a group."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Is Z/4Z a field? List its units and zero divisors, and justify your answer.",
+      "answers": [
+        "No; the units are 1 and 3, and 2 is a zero divisor with 2·2 ≡ 0",
+        "The classes are 0,1,2,3. Multiplication is commutative and 1 is the identity. The class 2 satisfies 2·2 = 4 ≡ 0, so 2 is a zero divisor and cannot have an inverse: if 2k ≡ 1, multiplying by 2 would give 4k ≡ 2, but the left side is 0 modulo 4. The units are 1 and 3, since 1·1 ≡ 1 and 3·3 = 9 ≡ 1. Not every nonzero element is a unit, so Z/4Z is not a field."
+      ],
+      "hint": "Check 2·2 modulo 4, then test each nonzero class for an inverse."
+    },
+    {
+      "prompt": "Show that the fourth roots of unity {1, -1, i, -i} form an abelian group under multiplication.",
+      "answers": [
+        "They form a cyclic abelian group of order 4, generated by i",
+        "The product of two fourth roots is again a fourth root: i·i = -1, i·(-i) = 1, and the other products follow by associativity and signs. Multiplication is associative and commutative, and 1 is the identity. The inverses are 1^{-1}=1, (-1)^{-1}=-1, i^{-1}=-i and (-i)^{-1}=i. Hence the set is an abelian group. It is cyclic because i^1=i, i^2=-1, i^3=-i and i^4=1."
+      ],
+      "hint": "Use i² = -1 and check the four products involving i."
+    },
+    {
+      "prompt": "Show that Z/7Z is a field by finding the inverse of every nonzero class.",
+      "answers": [
+        "The nonzero classes 1,2,3,4,5,6 have inverses 1,4,5,2,3,6",
+        "The ring Z/7Z is commutative with identity 1. The nonzero products are: 1·1=1, 2·4=8≡1, 3·5=15≡1, and 6·6=36≡1. Thus every nonzero class has an inverse: 1^{-1}=1, 2^{-1}=4, 3^{-1}=5, 4^{-1}=2, 5^{-1}=3 and 6^{-1}=6. Therefore every nonzero element is a unit and Z/7Z is a field."
+      ],
+      "hint": "Solve 2k ≡ 1, 3k ≡ 1, and so on modulo 7, or use the extended Euclidean algorithm."
+    },
+    {
+      "prompt": "Explain why the integers under multiplication do not form a group, even though multiplication is associative and has an identity.",
+      "answers": [
+        "The inverse axiom fails: 0 and 2 have no multiplicative inverse in Z; only 1 and -1 are units",
+        "Multiplication on Z is closed and associative, and 1 is an identity. But 0 has no inverse because 0·x = 0 for every integer x, never 1. The integer 2 also has no inverse: 2x = 1 has no integer solution. The only integers with multiplicative inverses in Z are 1 and -1. Since not every element has an inverse, (Z, ·) is not a group."
+      ],
+      "hint": "Check the inverse of 0 first, then the inverse of 2."
+    }
+  ],
+  "check": {
+    "prompt": "Let R = Z/8Z. (i) Show that (R,+) is an abelian group. (ii) Is (R,·) a group? Explain. (iii) Is R a field? Give a specific failed axiom. (iv) List the units and the zero divisors of R. (v) Compare R with Z/7Z and explain the role of primality.",
+    "answers": [
+      "(i) Addition modulo 8 is closed and associative and commutative. The class 0 is the identity, and the inverse of a is 8-a for a=1,...,7, while 0 is its own inverse. Hence (R,+) is an abelian group.",
+      "(ii) No. Multiplication modulo 8 is associative and has identity 1, but 0 has no inverse, and 2,4,6 also fail. For example, 2k is even modulo 8 and can never equal 1. Thus (R,·) is a commutative monoid, not a group.",
+      "(iii) No. R is a commutative ring with identity, but 2·4 = 8 ≡ 0 with both factors nonzero. Therefore 2 is a zero divisor and has no multiplicative inverse; the field axiom requiring an inverse for every nonzero element fails.",
+      "(iv) The units are 1,3,5,7: 1·1≡1, 3·3=9≡1, 5·5=25≡1, and 7·7=49≡1. The zero divisors are 2,4,6: 2·4≡0, 4·4=16≡0, and 6·4=24≡0. The class 0 is excluded from the zero-divisor list by definition.",
+      "(v) Z/7Z is a field because 7 is prime and every nonzero class has an inverse; for example, 2·4≡1 and 3·5≡1. Z/8Z fails because 8 is composite: a factorization 8=2·4 produces nonzero classes whose product is zero. For n>1, Z/nZ is a field exactly when n is prime."
+    ],
+    "hint": "Test closure and inverses separately for addition and multiplication. For the field question, find a nonzero product that is 0 modulo 8. For primality, recall that a prime modulus has no nontrivial factor pair."
+  }
+}

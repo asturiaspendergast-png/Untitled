@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.65 — 2026-11-01 · axioms before algebra
+
+`MATH-L5-05-02` (Groups, Rings and Fields) now has an authored pack and delivery script. It audits Z, Q, Z/6Z and Z/5Z against the group and field axioms, exposes zero divisors and failed inverses, and shows why a prime modulus produces a field.
+
+- `data/teaching/MATH-L5-05-02.json` — four worked examples, four practice items with hints, and a mastery check on the group, monoid, field and unit structure of Z/8Z.
+- The lesson has ten reference terms, including binary operation, closure, identity, inverse, group, ring, zero divisor and field.
+- The teaching-script total is 65; Real Analysis, Algebra and Number Theory now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-05-03` (Primes, Modular Arithmetic and Cryptography).
+
 ## 5.4.64 — 2026-11-01 · completeness supplies the limit
 
 `MATH-L5-05-01` (Completeness and Limits) now has an authored pack and delivery script. It proves a bounded monotone sequence converges from the least-upper-bound property, contrasts the reals with the rational gap at sqrt(2), and separates Cauchy convergence from mere boundedness.

@@ -4486,7 +4486,39 @@ def build() -> dict[str, Any]:
                    "An algebraic structure is a set with operations and axioms; the axioms decide which familiar manipulations remain valid.",
                    "Audit Z, Q and Z/6Z against the group and field axioms, and produce one non-example for each failure.",
                    "An axiom table, three examples and one counterexample per failed axiom.",
-                   minutes=80, tags=["abstract-algebra", "groups", "rings", "workbook:Abstract algebra"]),
+                   minutes=80, tags=["abstract-algebra", "groups", "rings", "workbook:Abstract algebra"],
+                   why=(
+                       """An algebraic structure starts with a set and one or more binary operations. A binary operation on S is a rule S × S → S; closure is part of the operation, not an extra promise. A group (G, *) has four axioms: associativity, an identity e with e*g = g*e = g, every element has an inverse g^{-1} with g*g^{-1} = e, and closure. If * is also commutative, the group is abelian. These axioms are exactly what permit cancellation: if a*b = a*c, multiply on the left by a^{-1} to obtain b = c. They do not require the operation to be familiar; matrix multiplication, composition of symmetries and addition modulo n are all groups when their axioms hold.
+
+                       A ring (R, +, ·) has an abelian group under addition, an associative multiplication, and the distributive laws a(b + c) = ab + ac and (a + b)c = ac + bc. Addition gives subtraction and additive inverses; multiplication need not be commutative, have an identity or have inverses. A commutative ring with 1 ≠ 0 and no zero divisors is an integral domain. A field is a commutative ring with 1 ≠ 0 in which every nonzero element has a multiplicative inverse. Equivalently, the nonzero elements form an abelian group under multiplication. The field axioms make addition, subtraction, multiplication and division by nonzero elements legal, but they do not make every equation solvable: x^2 + 1 = 0 has no real solution, and x^2 = 2 has no rational solution.
+
+                       The integers Z form a ring with identity under the usual operations and an abelian group under addition. They are not a field: 2 has no inverse in Z, since 2x = 1 has no integer solution. The rationals Q form a field; every nonzero a/b has inverse b/a. The residue classes Z/6Z form a commutative ring with identity under addition and multiplication modulo 6. They are not a field because 2·3 ≡ 0 while neither factor is zero, and 2 has no inverse: 2k is always even modulo 6, never 1. In Z/5Z, by contrast, the nonzero classes 1, 2, 3 and 4 have inverses 1, 3, 2 and 4, so every nonzero element is a unit and the ring is a field. Primality of the modulus is the dividing line for Z/nZ.
+
+                       Axioms are not decoration. They tell you which algebraic moves are valid. In a group, cancellation and unique inverses follow from the axioms. In a ring with zero divisors, cancellation by a nonzero element can fail: 2·0 ≡ 2·3 ≡ 0 in Z/6Z, but 0 ≠ 3. Before using a familiar manipulation, identify the structure and the axiom that licenses it. When an axiom fails, give a concrete counterexample; when it holds, prove it from the definitions rather than assuming the example generalizes."""
+                   ),
+                   example=(
+                       """**Example 1 - Z is a ring, not a field.** Under addition, Z has identity 0 and inverse -n; addition is associative and commutative, so (Z, +) is an abelian group. Under multiplication, 1 is an identity and multiplication is associative and distributive over addition, so Z is a commutative ring with identity. But 2 has no inverse: if 2x = 1 with x ∈ Z, the left side is even and the right side odd. Thus Z is not a field. The units are only 1 and -1.
+
+                       **Example 2 - Q is a field.** Addition is an abelian group with identity 0 and inverse -a/b. Multiplication of nonzero rationals is associative and commutative, with identity 1; the inverse of a/b ≠ 0 is b/a, also rational. Distributivity holds. For nonzero a/b and c/d, (a/b)(c/d) = 0 would imply ac = 0; since a and c are nonzero, ac ≠ 0. Thus Q has no zero divisors, every nonzero element is a unit, and Q is a field.
+
+                       **Example 3 - Z/6Z is a ring with zero divisors.** The classes are 0, 1, 2, 3, 4 and 5, with addition and multiplication modulo 6. Addition has identity 0 and inverses -a; multiplication is associative, commutative and distributive. The identity is 1. But 2·3 = 6 ≡ 0, so 2 and 3 are zero divisors and cancellation by 2 fails: 2·0 ≡ 2·3. The class 2 has no inverse because 2k is even modulo 6, while 1 is odd; checking k = 0, 1, 2, 3, 4, 5 confirms none works. The units are 1 and 5. Therefore Z/6Z is neither an integral domain nor a field.
+
+                       **Example 4 - Z/5Z is a field.** The nonzero classes are 1, 2, 3 and 4. Their inverses are 1, 3, 2 and 4 because 2·3 = 6 ≡ 1 and 4·4 = 16 ≡ 1. Every nonzero element has an inverse, multiplication is commutative and distributive over addition, and 1 ≠ 0. Hence Z/5Z is a field. The contrast with 6 is not about size: 4 is composite, and Z/4Z fails because 2·2 = 4 ≡ 0. For n > 1, the residue ring Z/nZ is a field exactly when n is prime.
+
+                       **Procedure.** Name the set and operations, then test closure first. For a group, check associativity, identity and inverses; test cancellation only after those are established. For a ring, check that addition is an abelian group, multiplication is associative, and both distributive laws hold; identify whether there is a multiplicative identity. For a field, add commutativity of multiplication, 1 ≠ 0, and an inverse for every nonzero element. Audit finite rings with a multiplication table or modular arithmetic, and give a specific counterexample for each failed axiom. Distinguish a ring's additive identity 0 from its multiplicative identity 1; they are different elements in any field. Do not infer a general law from one example, and do not assume subtraction or division is available until the structure supplies it."""
+                   ),
+                   terms=[
+                       ("binary operation", "a rule that assigns to each ordered pair of elements of a set a unique element of the same set"),
+                       ("closure", "the property that applying the operation to two elements of the set always produces an element of the set"),
+                       ("associativity", "the law (a*b)*c = a*(b*c) for all elements of the structure"),
+                       ("identity element", "an element e such that e*x = x*e = x for every x in the structure"),
+                       ("inverse", "for an element x, an element y such that x*y = y*x = e, where e is the identity"),
+                       ("group", "a set with an associative binary operation, an identity and an inverse for every element"),
+                       ("abelian group", "a group whose operation also satisfies a*b = b*a for all elements"),
+                       ("ring", "a set with addition making an abelian group and associative multiplication satisfying both distributive laws; a multiplicative identity is not required under this convention"),
+                       ("zero divisor", "a nonzero element a for which there is a nonzero b with ab = 0"),
+                       ("field", "a commutative ring with 1 ≠ 0 in which every nonzero element has a multiplicative inverse"),
+                   ]),
             lesson("MATH-L5-05", 3, "Primes, Modular Arithmetic and Cryptography",
                    "Modular arithmetic turns divisibility into algebra; RSA and Diffie–Hellman are number-theoretic assumptions with operational failure modes.",
                    "Compute a modular inverse with the extended Euclidean algorithm, then explain one assumption behind RSA and one misuse.",
