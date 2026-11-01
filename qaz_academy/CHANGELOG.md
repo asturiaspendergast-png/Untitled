@@ -1,5 +1,20 @@
 # QAZ Academy — version record
 
+## 5.4.54 — 2026-11-01 · integrals accumulate, fields circulate
+
+`MATH-L5-01-03` (Multiple Integrals and Vector Fields) now has an authored pack and delivery script.
+It evaluates double integrals over rectangles, triangles and disks, changes the order of integration,
+uses polar area elements, and interprets divergence and curl at points.
+
+- `data/teaching/MATH-L5-01-03.json` — four worked examples, four practice items with hints, and a
+  check combining a rectangle integral with source/sink interpretations of divergence.
+- The lesson has ten reference terms, including Fubini's theorem, polar area element, line integral,
+  flux, circulation, divergence and curl.
+- The teaching-script total is 54; Multivariable Calculus is complete with three authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next module is Differential Equations; its
+first lesson is `MATH-L5-02-01` (First-Order Equations).
+
 ## 5.4.53 — 2026-11-01 · constraints turn gradients into tangencies
 
 `MATH-L5-01-02` (Constrained Optimisation) now has an authored pack and delivery script. It solves
