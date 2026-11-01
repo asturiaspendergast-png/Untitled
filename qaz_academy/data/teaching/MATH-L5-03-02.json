@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-03-02",
+  "title": "Combinatorics and Graphs",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-03-02.md",
+  "opening": "A password, a committee and a bridge tour look unrelated, but each asks what counts as the same choice. When do you multiply, when do you divide, and when does a graph settle the question?",
+  "worked": [
+    {
+      "prompt": "A four-character code may use 26 uppercase letters or 10 digits. Count the codes with repetition allowed, without repetition, and with at least one digit.",
+      "steps": [
+        "With repetition, each of the four positions has 36 choices, so the count is 36^4 = 1,679,616.",
+        "Without repetition, the first position has 36 choices, then 35, then 34, then 33: 36 · 35 · 34 · 33 = 1,413,720.",
+        "Count codes with at least one digit by subtracting the all-letter codes from all codes.",
+        "There are 26^4 = 456,976 all-letter codes, so the complement count is 1,679,616 - 456,976 = 1,222,640.",
+        "This is smaller than the total and larger than the count with a digit fixed in one position, as it must be."
+      ],
+      "answer": "1,679,616 codes with repetition; 1,413,720 without repetition; 1,222,640 with at least one digit."
+    },
+    {
+      "prompt": "From 10 students, choose a president, vice-president and secretary, then choose a three-person committee. Finally, count committees if two particular students refuse to serve together.",
+      "steps": [
+        "The three offices are ordered and distinct: 10 · 9 · 8 = P(10, 3) = 720 assignments.",
+        "A committee is an unordered set. Each three-person set has 3! = 6 assignments of the three offices.",
+        "Therefore C(10, 3) = 720/3! = 120 committees.",
+        "If the two particular students serve together, choose the remaining member from the other eight: C(8, 1) = 8 forbidden committees.",
+        "Subtract the forbidden committees: 120 - 8 = 112."
+      ],
+      "answer": "720 role assignments; 120 committees; 112 committees when the two particular students cannot serve together."
+    },
+    {
+      "prompt": "Count the distinct arrangements of the letters in BANANA, then count the shortest right/up lattice paths from (0, 0) to (4, 3).",
+      "steps": [
+        "BANANA has six letters: A appears three times, N twice and B once.",
+        "If the repeated copies were distinct, there would be 6! = 720 orderings.",
+        "Dividing by the permutations of identical copies gives 6!/(3! 2! 1!) = 720/(6 · 2) = 60 distinct strings.",
+        "A right/up path from (0, 0) to (4, 3) contains four R steps and three U steps, so it is a word of length seven.",
+        "Choose the four positions for R, or equivalently divide by the repeated step labels: C(7, 4) = 7!/(4! 3!) = 35."
+      ],
+      "answer": "60 distinct arrangements of BANANA; 35 shortest lattice paths from (0, 0) to (4, 3)."
+    },
+    {
+      "prompt": "A connected graph has vertices A, B, C, D and E and edges AB, AC, AD, AE, BC, CD and DE. Find the degrees, decide whether an Euler trail or circuit exists, and give a trail if one does.",
+      "steps": [
+        "Count incident edges: deg(A) = 4, deg(B) = 2, deg(C) = 3, deg(D) = 3 and deg(E) = 2.",
+        "The degree sum is 4 + 2 + 3 + 3 + 2 = 14, so the graph has 14/2 = 7 edges, matching the list.",
+        "The odd-degree vertices are exactly C and D. A connected graph has an Euler trail exactly when it has zero or two odd vertices.",
+        "Because there are two odd vertices, an Euler trail must begin at C and end at D, or the reverse. There is no Euler circuit, which would require every degree to be even.",
+        "One valid trail is C-A-B-C-D-A-E-D. Check that it uses AB, AC, AD, AE, BC, CD and DE exactly once."
+      ],
+      "answer": "Degrees 4, 2, 3, 3, 2; seven edges; an Euler trail exists from C to D, for example C-A-B-C-D-A-E-D, but no Euler circuit exists."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A cafe offers 4 starters, 6 mains and 3 desserts. How many three-course meals are possible? If a diner skips exactly one course, how many meals are possible?",
+      "answers": [
+        "72 three-course meals; 54 meals with exactly one course skipped",
+        "A three-course meal uses one choice from each course, so the multiplication principle gives 4 · 6 · 3 = 72. Skipping exactly one course gives three disjoint cases: no starter, 6 · 3 = 18; no main, 4 · 3 = 12; no dessert, 4 · 6 = 24. Their sum is 18 + 12 + 24 = 54. The cases are disjoint because each meal skips exactly one named course."
+      ],
+      "hint": "Multiply the choices within a meal, then add the disjoint cases for which course is skipped."
+    },
+    {
+      "prompt": "A club has 12 members. In how many ways can it choose a four-person committee and then designate one committee member as chair? Count by choosing the committee first, then check by choosing the chair first.",
+      "answers": [
+        "495 committees; 1,980 committee-with-chair selections",
+        "Choosing the committee first gives C(12, 4) = 495. Each committee has four possible chairs, so there are 4 · 495 = 1,980 selections. Choosing the chair first gives 12 choices, then C(11, 3) = 165 ways to fill the other seats: 12 · 165 = 1,980. The two counts agree because they describe the same two-stage object."
+      ],
+      "hint": "Choose the set first, then a role; the two-stage multiplication should agree with choosing the role first."
+    },
+    {
+      "prompt": "How many distinct arrangements are there of the letters in MISSISSIPPI?",
+      "answers": [
+        "34,650",
+        "MISSISSIPPI has 11 letters: I appears four times, S four times, P twice and M once. Dividing the 11! orderings by the permutations of identical copies gives 11!/(4! 4! 2! 1!) = 39,916,800/(24 · 24 · 2) = 34,650."
+      ],
+      "hint": "Count all 11 positions, then divide by the factorials of the repeated-letter counts."
+    },
+    {
+      "prompt": "A connected graph has six vertices with degrees 4, 3, 3, 2, 2 and 2. How many edges does it have? Does it have an Euler circuit, an Euler trail, or neither?",
+      "answers": [
+        "8 edges; exactly two odd vertices, so it has an Euler trail but no Euler circuit",
+        "The sum of the degrees is 4 + 3 + 3 + 2 + 2 + 2 = 16. Since each edge contributes 2 to the degree sum, the graph has 8 edges. The only odd degrees are the two vertices of degree 3. A connected graph with exactly two odd vertices has an Euler trail between those vertices, but no Euler circuit, which would require every degree to be even."
+      ],
+      "hint": "Use the handshake identity sum of degrees = 2E, then count the odd-degree vertices."
+    }
+  ],
+  "check": {
+    "prompt": "An event has eight speakers, including A and B. (i) In how many orders can all eight speak? (ii) In how many ways can three speakers form a panel, and how many if A and B refuse to serve together? (iii) In how many orders can all eight speak if A must speak before B? (iv) Five discussion rooms P, Q, R, S and T have connections PQ, PR, QR, QS, RT and ST. Find the degrees, decide whether every connection can be traversed exactly once, and give such a route if possible.",
+    "answers": [
+      "(i) The eight speakers are distinct and all are scheduled, so there are 8! = 40,320 orders.",
+      "(ii) A panel is unordered: C(8, 3) = 56 panels. If A and B serve together, choose the third member from the other six, giving C(6, 1) = 6 forbidden panels. Thus 56 - 6 = 50 panels avoid having both A and B.",
+      "(iii) In every order, exactly one of A and B comes first. Swapping their positions pairs the orders with A first and the orders with B first, so exactly half have A before B: 8!/2 = 20,160.",
+      "(iv) The degrees are deg(P) = 2, deg(Q) = 3, deg(R) = 3, deg(S) = 2 and deg(T) = 2. The degree sum is 12, so there are 6 edges. The graph is connected and has exactly two odd vertices, Q and R, so an Euler trail exists but an Euler circuit does not. One trail is Q-P-R-Q-S-T-R, which uses PQ, PR, QR, QS, ST and RT exactly once.",
+      "The counting parts separate ordered schedules from unordered panels, handle a refusal by complement, and use symmetry for the before/after condition. The graph part uses degree parity: two odd vertices force a trail between them and rule out a circuit."
+    ],
+    "hint": "For panels, subtract the forbidden pair from all panels. For the speaking order, pair each order with the one obtained by swapping A and B. For the graph, compute every degree before invoking the Euler criterion."
+  }
+}

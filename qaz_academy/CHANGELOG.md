@@ -1,5 +1,20 @@
 # QAZ Academy — version record
 
+## 5.4.59 — 2026-11-01 · order, then adjacency
+
+`MATH-L5-03-02` (Combinatorics and Graphs) now has an authored pack and delivery script. It counts
+ordered codes with and without repetition, separates permutations from combinations, handles
+indistinguishable letters and lattice paths, and models an Euler-trail problem as a graph.
+
+- `data/teaching/MATH-L5-03-02.json` — four worked examples, four practice items with hints, and a
+  mastery check combining speaker schedules with a six-edge graph.
+- The lesson has ten reference terms, including permutation, combination, binomial coefficient,
+  multiset permutation, degree and Euler trail.
+- The teaching-script total is 59; Discrete Mathematics and Proof now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-03-03`
+(Proof Methods).
+
 ## 5.4.58 — 2026-11-01 · quantify, then negate
 
 `MATH-L5-03-01` (Logic and Quantifiers) now has an authored pack and delivery script. It builds truth
