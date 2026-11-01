@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "MATH-L3-03-03",
+  "title": "Periodic Models",
+  "track": "mathematics",
+  "level": "L3",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L3-03-03.md",
+  "opening": "A periodic graph repeats, but repetition alone does not tell you where its centre, height or cycle length is. How do amplitude, period and midline turn a repeating pattern into a usable model?",
+  "worked": [
+    {
+      "prompt": "For y = 5 cos(π(t - 2)/8) + 10, identify the amplitude, period, midline, phase shift, maximum and minimum.",
+      "steps": [
+        "Compare with y = A cos(B(t - C)) + D: A = 5, B = π/8, C = 2 and D = 10.",
+        "The amplitude is |A| = 5, so the graph rises 5 units above and falls 5 units below its midline.",
+        "The period is 2π/B = 2π/(π/8) = 16, and the frequency is 1/16 cycle per unit.",
+        "The midline is y = 10, and the cosine argument is zero at t = 2, so the phase shift is 2 units to the right.",
+        "The maximum is 10 + 5 = 15 at t = 2. The minimum is 10 - 5 = 5 at t = 10, because half a period later cos(π) = -1."
+      ],
+      "answer": "amplitude 5; period 16; midline y = 10; phase shift 2 right; maximum 15 at t = 2; minimum 5 at t = 10"
+    },
+    {
+      "prompt": "A tide is high at 4.2 m at t = 2 hours and low at 1.0 m at t = 8 hours. Assuming a sinusoidal cycle, find the amplitude, midline, period and a cosine model.",
+      "steps": [
+        "The high and low are consecutive extrema, so the time from high to low is half a period: 8 - 2 = 6 hours, giving a period of 12 hours.",
+        "The amplitude is half the vertical span: (4.2 - 1.0)/2 = 1.6 m.",
+        "The midline is the average of the extrema: (4.2 + 1.0)/2 = 2.6 m.",
+        "With a period of 12, B = 2π/12 = π/6. The maximum occurs at t = 2, so use a positive cosine shifted right by 2.",
+        "The model is h(t) = 2.6 + 1.6 cos(π(t - 2)/6). Check: h(2) = 4.2, h(8) = 2.6 - 1.6 = 1.0 and h(14) = 4.2."
+      ],
+      "answer": "amplitude 1.6 m; midline 2.6 m; period 12 h; h(t) = 2.6 + 1.6 cos(π(t - 2)/6)"
+    },
+    {
+      "prompt": "A Ferris wheel has radius 10 m, its centre is 12 m above the ground, and one revolution takes 40 s. At t = 0 the rider is at the lowest point. Write a height model and find the first two times the rider is 17 m above the ground.",
+      "steps": [
+        "The height oscillates 10 m above and below the centre height of 12 m, so A = 10 and D = 12.",
+        "One revolution is 40 s, so B = 2π/40 = π/20. Starting at the lowest point means using a negative cosine with no phase shift.",
+        "The model is h(t) = 12 - 10 cos(πt/20). Check: h(0) = 2 and h(20) = 22.",
+        "Set h(t) = 17: 12 - 10 cos(πt/20) = 17, so cos(πt/20) = -1/2.",
+        "The first two angles with cosine -1/2 are 2π/3 and 4π/3, giving t = 40/3 ≈ 13.3 s and t = 80/3 ≈ 26.7 s.",
+        "Check: 12 - 10(-1/2) = 12 + 5 = 17. The next solutions repeat after 40 s."
+      ],
+      "answer": "h(t) = 12 - 10 cos(πt/20); first times t = 40/3 s ≈ 13.3 s and t = 80/3 s ≈ 26.7 s"
+    },
+    {
+      "prompt": "The temperature is 8°C at 04:00 and 20°C at 16:00, with a 24-hour cycle. Write a cosine model and predict the temperature at 10:00.",
+      "steps": [
+        "The amplitude is (20 - 8)/2 = 6°C and the midline is (20 + 8)/2 = 14°C.",
+        "With a 24-hour period, B = 2π/24 = π/12. The maximum is at t = 16, so use a positive cosine shifted right by 16.",
+        "The model is T(t) = 14 + 6 cos(π(t - 16)/12), with t measured in hours after midnight.",
+        "Check the extrema: T(16) = 14 + 6 = 20 and T(4) = 14 + 6 cos(-π) = 8.",
+        "At 10:00, t = 10, so T(10) = 14 + 6 cos(-π/2) = 14°C. The temperature is also 14°C at 22:00."
+      ],
+      "answer": "T(t) = 14 + 6 cos(π(t - 16)/12); T(10) = 14°C"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "For y = 2.5 sin(π(t - 1)/3) - 4, state the amplitude, period, midline, maximum and minimum.",
+      "answers": [
+        "amplitude 2.5; period 6; midline y = -4; maximum -1.5; minimum -6.5",
+        "A = 2.5, T = 6, midline -4, max -1.5, min -6.5"
+      ],
+      "hint": "Read A and D from the equation, then use period = 2π/B. The sine ranges from -1 to 1."
+    },
+    {
+      "prompt": "A tide is high at 5.6 m at 04:00 and low at 1.4 m at 10:00. Write a cosine model and find the height at 16:00.",
+      "answers": [
+        "h(t) = 3.5 + 2.1 cos(π(t - 4)/6); h(16) = 5.6 m",
+        "amplitude 2.1 m, midline 3.5 m, period 12 h; 5.6 m at 16:00"
+      ],
+      "hint": "The high-to-low interval is half a period. Put the maximum at t = 4 inside the cosine."
+    },
+    {
+      "prompt": "A Ferris wheel has radius 7 m and centre height 9 m. It completes one revolution every 24 s, starting at the lowest point at t = 0. Write h(t) and find the heights at t = 6 s and t = 12 s.",
+      "answers": [
+        "h(t) = 9 - 7 cos(πt/12); h(6) = 9 m and h(12) = 16 m",
+        "h(t) = 9 - 7 cos(2πt/24); 9 m at 6 s, 16 m at 12 s"
+      ],
+      "hint": "The lowest point at t = 0 means negative cosine. One quarter-turn brings the rider to the centre height."
+    },
+    {
+      "prompt": "A sinusoidal graph has a maximum of 11 at t = 2 and a minimum of 3 at t = 10. Find its amplitude, midline, period and a cosine model, then evaluate it at t = 6.",
+      "answers": [
+        "amplitude 4; midline 7; period 16; y = 7 + 4 cos(π(t - 2)/8); y(6) = 7",
+        "A = 4, D = 7, T = 16, y = 7 + 4 cos(2π(t - 2)/16); at t = 6, y = 7"
+      ],
+      "hint": "The time from maximum to minimum is half a period. Set the cosine equal to zero at the requested time."
+    }
+  ],
+  "check": {
+    "prompt": "A sinusoidal graph has a maximum of 18 at t = 3 and a minimum of 6 at t = 9. Find the amplitude, midline, period and a cosine model. Then find every time in 0 ≤ t ≤ 12 when the value is 12, and explain why the model repeats.",
+    "answers": [
+      "Amplitude = (18 - 6)/2 = 6; midline = (18 + 6)/2 = 12; max-to-min is half a period, so T = 12 and B = π/6. The model is y = 12 + 6 cos(π(t - 3)/6). Setting y = 12 gives cos(π(t - 3)/6) = 0, so t = 0, 6 and 12. The model repeats because adding 12 to t adds 2π to the cosine argument, and cosine has period 2π.",
+      "A = 6, D = 12, T = 12, y = 12 + 6 cos(π(t - 3)/6). The midline crossings in the interval are t = 0, 6 and 12. The cycle repeats every 12 time units because the angular argument increases by 2π."
+    ],
+    "hint": "Use half the vertical span for amplitude and the average for the midline. The maximum-to-minimum time is half a period; set the cosine equal to zero for midline crossings."
+  }
+}

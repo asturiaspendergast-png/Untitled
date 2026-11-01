@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "MATH-L3-02-02",
+  "title": "Logarithms",
+  "track": "mathematics",
+  "level": "L3",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L3-02-02.md",
+  "opening": "A logarithm asks for an exponent. Why is log_2(-8) undefined when (-2)^3 = -8, and what does log_3(1/9) = -2 mean?",
+  "worked": [
+    {
+      "prompt": "Rewrite 2^5 = 32 in logarithmic form.",
+      "steps": [
+        "Identify the base, exponent and result: the base is 2, the exponent is 5, and the result is 32.",
+        "A logarithm is the exponent that the base needs: log_2 32 = 5.",
+        "Check by converting back: 2^5 = 32."
+      ],
+      "answer": "log_2 32 = 5"
+    },
+    {
+      "prompt": "Rewrite log_3(1/9) = -2 in exponential form.",
+      "steps": [
+        "The base of the logarithm is 3, and the logarithm's value is the exponent: -2.",
+        "The argument 1/9 is the result of raising 3 to that exponent: 3^-2 = 1/9.",
+        "Check: 3^-2 = 1/3^2 = 1/9."
+      ],
+      "answer": "3^-2 = 1/9"
+    },
+    {
+      "prompt": "Evaluate log_4 64 and log_5(1/125) without a calculator.",
+      "steps": [
+        "Ask what power of 4 gives 64: 4^1 = 4, 4^2 = 16, 4^3 = 64, so log_4 64 = 3.",
+        "Write the second argument as a power of 5: 1/125 = 1/5^3 = 5^-3.",
+        "Therefore log_5(1/125) = -3.",
+        "Check both by substitution: 4^3 = 64 and 5^-3 = 1/125."
+      ],
+      "answer": "log_4 64 = 3; log_5(1/125) = -3"
+    },
+    {
+      "prompt": "Explain why log_2(-8) and log_1 7 are undefined.",
+      "steps": [
+        "Rewrite log_2(-8) = y as 2^y = -8. For every real y, 2^y is positive, so it can never equal -8.",
+        "The base 1 is also invalid: 1^y = 1 for every y, so log_1 7 would require 1^y = 7, which has no solution.",
+        "A valid logarithm needs b > 0, b != 1 and x > 0. Neither expression satisfies all three conditions.",
+        "The negative base in (-2)^3 = -8 is not the same as log_2(-8); the logarithm's base is 2."
+      ],
+      "answer": "Both are undefined: log_2(-8) has a negative argument, and log_1 7 has base 1. A real logarithm requires b > 0, b != 1 and x > 0."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Convert 10^-3 = 0.001 to logarithmic form.",
+      "answers": ["log_10 0.001 = -3"],
+      "hint": "The base is 10 and the exponent is -3; the result becomes the argument."
+    },
+    {
+      "prompt": "Convert log_7 49 = 2 to exponential form.",
+      "answers": ["7^2 = 49"],
+      "hint": "The logarithm's value is the exponent on the base."
+    },
+    {
+      "prompt": "Convert (1/2)^4 = 1/16 to logarithmic form, and evaluate log_9 3.",
+      "answers": [
+        "log_{1/2}(1/16) = 4; log_9 3 = 1/2",
+        "log_(1/2)(1/16) = 4 and log_9 3 = 1/2"
+      ],
+      "hint": "For the logarithm, keep the base 1/2 and make 4 the exponent. For log_9 3, note that 9^(1/2) = 3."
+    },
+    {
+      "prompt": "Convert log_5 1 = 0 to exponential form, and evaluate log_2 32.",
+      "answers": ["5^0 = 1; log_2 32 = 5", "5^0 = 1 and log_2 32 = 5"],
+      "hint": "The first conversion uses 0 as the exponent; the second asks which power of 2 gives 32."
+    }
+  ],
+  "check": {
+    "prompt": "A student writes log_2(-8) = 3 because (-2)^3 = -8. Identify both errors and state the conditions under which log_b x is defined.",
+    "answers": [
+      "2^3 = 8, not -8; the logarithm's base is 2, so (-2)^3 is irrelevant. A real logarithm requires b > 0, b != 1 and x > 0, and 2^y is always positive, so log_2(-8) is undefined.",
+      "The student used base -2 instead of base 2; 2^3 = 8, and no positive power of 2 equals -8. Also the argument must be positive."
+    ],
+    "hint": "Rewrite the logarithm as an exponential equation, then compare the base. Check whether a positive base can ever produce a negative argument."
+  }
+}

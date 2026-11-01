@@ -1696,21 +1696,178 @@ def build() -> dict[str, Any]:
         ["openstax-math", "libretexts-math", "khan-academy"],
         [
             lesson("MATH-L3-01", 1, "Factoring and Roots",
-                   "Factoring turns a product into a set of zero conditions; a product is zero only if a factor is zero.",
+                   "Factoring rewrites a sum as a product; the zero-product property then turns that product into a set of zero conditions.",
                    "Factor six quadratics and solve each by the zero-product property.",
                    "Six factorisations with root checks.",
-                   minutes=55, tags=["quadratics", "factoring", "engine:b3_factor"]),
+                   minutes=55, tags=["quadratics", "factoring", "engine:b3_factor"],
+                   why=(
+                       "A quadratic is an equation of degree two. Factoring rewrites a sum as a product: "
+                       "x^2 - 5x + 6 becomes (x - 2)(x - 3). The zero-product property then says a "
+                       "product is zero only when at least one factor is zero, so the equation splits "
+                       "into x - 2 = 0 or x - 3 = 0. The roots are the inputs that make the quadratic "
+                       "zero; they are also the x-intercepts of its graph. For x^2 + bx + c, find two "
+                       "numbers whose product is c and whose sum is b. When the leading coefficient is "
+                       "not 1, multiply a and c, find factors of ac that add to b, split the middle "
+                       "term, and group. Always arrange the equation with zero on one side before "
+                       "factoring; a product equal to a nonzero number does not split the same way. "
+                       "Do not divide both sides by a variable, because that discards the root where "
+                       "the variable is zero. Check every root in the original equation, not in the "
+                       "factored form alone."
+                   ),
+                   example=(
+                       "**Example 1 - a monic quadratic.** Solve x^2 - 5x + 6 = 0. Find two numbers "
+                       "with product 6 and sum -5: -2 and -3. So x^2 - 5x + 6 = (x - 2)(x - 3). "
+                       "The zero-product property gives x - 2 = 0 or x - 3 = 0, so x = 2 or x = 3. "
+                       "Check: 2^2 - 5(2) + 6 = 4 - 10 + 6 = 0, and "
+                       "3^2 - 5(3) + 6 = 9 - 15 + 6 = 0.\n\n"
+                       "**Example 2 - a non-monic quadratic.** Solve 2x^2 + 7x + 3 = 0. Here "
+                       "a = 2, b = 7 and c = 3, so ac = 6. The factors 6 and 1 add to 7. Split "
+                       "the middle term: 2x^2 + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = "
+                       "(2x + 1)(x + 3). Therefore x = -1/2 or x = -3. Check -1/2: "
+                       "2(1/4) + 7(-1/2) + 3 = 0.5 - 3.5 + 3 = 0. Check -3: "
+                       "18 - 21 + 3 = 0.\n\n"
+                       "**Example 3 - difference of squares.** Solve x^2 - 49 = 0. This is a "
+                       "difference of two squares: x^2 - 7^2 = (x - 7)(x + 7). So x = 7 or "
+                       "x = -7. Check both: 49 - 49 = 0.\n\n"
+                       "**Example 4 - factor out the common term first.** Solve 3x^2 - 12x = 0. "
+                       "The common factor is 3x, so 3x(x - 4) = 0. Thus x = 0 or x = 4. "
+                       "Dividing by x at the start would lose x = 0; factor instead. Check 0 and 4 "
+                       "in the original equation.\n\n"
+                       "**Procedure.** Move every term to one side so the equation equals zero. "
+                       "Factor out the greatest common factor. For a trinomial, find the product-sum "
+                       "pair, or split the middle term when a is not 1. Apply the zero-product "
+                       "property, solve each linear factor, and substitute every candidate root into "
+                       "the original equation."
+                   ),
+                   terms=[
+                       ("quadratic", "a polynomial equation of degree two, written ax^2 + bx + c = 0 with a not equal to zero"),
+                       ("factor", "a quantity that multiplies with another to produce a given expression; factoring rewrites a sum as a product"),
+                       ("root", "an input that makes the quadratic equal zero; also an x-intercept of its graph"),
+                       ("zero-product property", "if a product is zero, at least one factor is zero; used to split a factored equation"),
+                       ("difference of squares", "a^2 - b^2 = (a - b)(a + b)"),
+                       ("greatest common factor", "the largest factor shared by every term, factored out before other methods"),
+                   ]),
             lesson("MATH-L3-01", 2, "Completing the Square",
                    "Completing the square rewrites a quadratic as a shifted square, exposing the vertex and the roots.",
                    "Complete the square for three quadratics and derive the quadratic formula once.",
                    "Three completed-square forms and the formula derivation.",
-                   minutes=60, tags=["quadratics", "engine:b4_quadratic"]),
+                   minutes=60, tags=["quadratics", "engine:b4_quadratic"],
+                   why=(
+                       "Completing the square turns part of a quadratic into a perfect square. Starting with "
+                       "x^2 + bx, take half of b, square it, and add it: x^2 + bx + (b/2)^2 = "
+                       "(x + b/2)^2. Adding that number changes the expression, so either subtract it "
+                       "outside the square or add it to both sides of an equation. The result is a shifted "
+                       "square plus a constant, which exposes the vertex and makes the square-root "
+                       "property available. For a(x - h)^2 + k, the vertex is (h, k); the sign inside the "
+                       "square is opposite the x-coordinate. If a is not 1, factor a from the x terms "
+                       "before completing the square inside the parentheses, remembering that the "
+                       "balancing term is multiplied by a. A square is never negative, so a positive "
+                       "square plus a positive constant has no real roots. The same rearrangement, applied "
+                       "to ax^2 + bx + c = 0, derives the quadratic formula. Keep the equation balanced, "
+                       "use exact fractions, and check every root in the original equation."
+                   ),
+                   example=(
+                       "**Example 1 - solve a monic quadratic.** Solve x^2 + 6x + 5 = 0. Move the "
+                       "constant: x^2 + 6x = -5. Half of 6 is 3, and 3^2 = 9, so add 9 to both sides: "
+                       "x^2 + 6x + 9 = 4. The left side is (x + 3)^2, so (x + 3)^2 = 4. Taking both "
+                       "square roots gives x + 3 = 2 or x + 3 = -2, so x = -1 or x = -5. Check: "
+                       "(-1)^2 + 6(-1) + 5 = 0 and (-5)^2 + 6(-5) + 5 = 0.\n\n"
+                       "**Example 2 - read the vertex.** Rewrite x^2 - 4x + 7 in vertex form. Half of "
+                       "-4 is -2, and (-2)^2 = 4. Add and subtract 4: x^2 - 4x + 4 + 7 - 4 = "
+                       "(x - 2)^2 + 3. The vertex is (2, 3). The square is never negative, so the "
+                       "minimum value is 3 and the graph has no x-intercepts.\n\n"
+                       "**Example 3 - when a is not 1.** Rewrite 2x^2 + 8x + 3 in vertex form. Factor "
+                       "2 from the x terms: 2(x^2 + 4x) + 3. Half of 4 is 2, and 2^2 = 4, so add and "
+                       "subtract 4 inside the parentheses: 2(x^2 + 4x + 4) - 8 + 3 = 2(x + 2)^2 - 5. "
+                       "The balancing term is 2 * 4 = 8 because it is inside the factor 2. The vertex is "
+                       "(-2, -5).\n\n"
+                       "**Example 4 - derive the formula.** Start with ax^2 + bx + c = 0 and divide by "
+                       "a: x^2 + (b/a)x + c/a = 0. Move the constant: x^2 + (b/a)x = -c/a. Half of "
+                       "b/a is b/(2a), whose square is b^2/(4a^2); add it to both sides. The left side "
+                       "becomes (x + b/(2a))^2 and the right side becomes (b^2 - 4ac)/(4a^2). Taking "
+                       "both square roots gives x + b/(2a) = ±sqrt(b^2 - 4ac)/(2a), so "
+                       "x = (-b ± sqrt(b^2 - 4ac))/(2a). For x^2 + 3x - 1 = 0, this gives "
+                       "x = (-3 ± sqrt(13))/2, approximately 0.303 and -3.303.\n\n"
+                       "**Procedure.** Move the constant to the other side, or add and subtract the "
+                       "square within the expression. Halve the coefficient of x, square it, and apply "
+                       "it consistently. Write the perfect square, then read the vertex or use the "
+                       "square-root property. When a is not 1, factor it from the x terms first. Use "
+                       "exact fractions, check the vertex against the graph, and substitute every root "
+                       "into the original equation."
+                   ),
+                   terms=[
+                       ("completing the square", "rewriting a quadratic as a perfect square plus a constant by adding the square of half the x coefficient"),
+                       ("perfect-square trinomial", "an expression of the form x^2 + 2dx + d^2, which factors as (x + d)^2"),
+                       ("vertex form", "the form a(x - h)^2 + k, which displays the vertex (h, k)"),
+                       ("vertex", "the turning point of a parabola; its minimum or maximum"),
+                       ("axis of symmetry", "the vertical line x = h through the vertex, reflecting one side of the parabola onto the other"),
+                       ("square-root property", "if u^2 = d and d >= 0, then u = ±sqrt(d); if d < 0, there is no real solution"),
+                   ]),
             lesson("MATH-L3-01", 3, "The Discriminant and Models",
                    "The discriminant classifies the roots without solving; the model's domain decides whether those roots mean anything.",
                    "Classify four quadratics by discriminant, then solve one applied problem and reject an invalid root.",
                    "A discriminant table and an applied solution with a rejected root.",
                    minutes=60, tags=["quadratics", "modelling"],
-                   deep="qaz_academy/lessons/mathematics/MATH-L3-01-03.md"),
+                   why=(
+                       """The discriminant is the expression under the square root in the quadratic formula:
+                       D = b² - 4ac. It classifies the roots before any root is computed. In standard
+                       form ax² + bx + c = 0 with a not equal to zero, a positive discriminant gives two
+                       distinct real roots because the square root is a positive real number and the ±
+                       produces two values; a zero discriminant makes the ± term vanish, so the formula
+                       returns the single repeated root -b/(2a); a negative discriminant has no real
+                       square root, so there are no real roots and the parabola does not meet the x-axis.
+                       The graph's number of x-intercepts matches these three cases: two, one or none.
+                       The discriminant does not by itself give the roots, and its sign must not be
+                       confused with the sign of a, which controls whether the parabola opens upward or
+                       downward. An applied model adds a domain: a root can satisfy the equation and still
+                       be invalid if it falls outside the quantities the model allows, such as negative
+                       time, negative length or a probability outside [0,1]. Compute the discriminant in
+                       standard form, state the classification, solve, and then check each root against
+                       the model's domain and units."""
+                   ),
+                   example=(
+                       """**Example 1 - a repeated root.** Solve x² - 6x + 9 = 0. Here a = 1, b = -6
+                       and c = 9, so D = (-6)² - 4(1)(9) = 36 - 36 = 0. A zero discriminant means one
+                       repeated real root. Factor: (x - 3)² = 0, so x = 3. The graph touches the x-axis
+                       at (3, 0) and turns around; it does not cross.
+
+                       **Example 2 - no real roots.** Classify 2x² + 3x + 5 = 0. D = 3² - 4(2)(5) =
+                       9 - 40 = -31. A negative discriminant means no real roots. Completing the square
+                       shows why: 2x² + 3x + 5 = 2(x + 3/4)² + 31/8. The square is never negative and
+                       31/8 is positive, so the expression can never equal zero.
+
+                       **Example 3 - two real roots.** Solve x² - 4x - 5 = 0 and relate the result to
+                       its graph. D = (-4)² - 4(1)(-5) = 16 + 20 = 36 > 0, so there are two distinct
+                       real roots. Factor: (x - 5)(x + 1) = 0, so x = 5 or x = -1. The graph crosses
+                       the x-axis at (-1, 0) and (5, 0).
+
+                       **Example 4 - reject a root outside the model.** A ball's height is
+                       h(t) = -5t² + 15t + 20 metres after t seconds. Set h(t) = 0:
+                       -5t² + 15t + 20 = 0. The discriminant is 15² - 4(-5)(20) = 225 + 400 = 625,
+                       so there are two real roots. Divide by -5: t² - 3t - 4 = 0, so
+                       (t - 4)(t + 1) = 0 and t = 4 or t = -1. The model begins at launch, so t >= 0.
+                       Reject t = -1 because negative elapsed time is outside the model's domain. The
+                       ball hits the ground at t = 4 seconds. Check: -5(16) + 15(4) + 20 = 0.
+
+                       **Procedure.** Write the quadratic in standard form and identify a, b and c.
+                       Compute D = b² - 4ac. Classify: D > 0 gives two distinct real roots; D = 0
+                       gives one repeated real root; D < 0 gives no real roots. Solve by factoring,
+                       completing the square or the quadratic formula. Check each root in the original
+                       equation and against the model's domain and units. Relate the classification to
+                       the graph's number of x-intercepts."""
+                   ),
+                   terms=[
+                       ("discriminant", "the expression b² - 4ac under the square root in the quadratic formula; its sign classifies the roots"),
+                       ("standard form", "ax² + bx + c = 0 with a not equal to zero, the form required before reading a, b and c"),
+                       ("repeated root", "a root of multiplicity two, occurring when the discriminant is zero and the parabola touches the x-axis"),
+                       ("distinct real roots", "two different real solutions, occurring when the discriminant is positive"),
+                       ("no real roots", "the case when the discriminant is negative and the parabola never meets the x-axis"),
+                       ("parabola", "the U-shaped graph of a quadratic function"),
+                       ("x-intercept", "a point where a graph meets the x-axis; for a quadratic, the real roots give its x-intercepts"),
+                       ("domain", "the set of inputs or solutions a model allows"),
+                       ("extraneous root", "an algebraic solution that does not satisfy the original equation or the model's domain"),
+                       ("quadratic formula", "x = (-b ± sqrt(b² - 4ac))/(2a), which produces the roots from the coefficients"),
+                   ]),
         ],
     ))
 
@@ -1731,17 +1888,172 @@ def build() -> dict[str, Any]:
                    "Exponent laws are shortcuts for repeated multiplication; each law has a domain where it is valid.",
                    "Simplify eight expressions and identify one law that fails for a negative base.",
                    "Eight simplifications and a counterexample.",
-                   minutes=55, tags=["exponents", "algebra"]),
+                   minutes=55, tags=["exponents", "algebra"],
+                   why=(
+                       "An exponent records repeated multiplication: a^n means n copies of a multiplied "
+                       "together. The product law a^m * a^n = a^(m+n) follows by counting those copies; "
+                       "the quotient law a^m / a^n = a^(m-n) follows by cancelling, provided a is not "
+                       "zero. The power-of-a-power law (a^m)^n = a^(mn) follows by multiplying m copies "
+                       "n times, while a power of a product or quotient distributes over each factor. A "
+                       "zero exponent gives 1 for any nonzero base, and a negative exponent gives a "
+                       "reciprocal because dividing by a^n leaves a^-n. These laws require matching bases "
+                       "for products and quotients: 2^3 * 3^2 cannot be collapsed into a single power. "
+                       "The exponent applies only to what it immediately follows unless parentheses group "
+                       "a product: (3x)^2 = 9x^2, but 3x^2 means 3(x^2). Fractional exponents are roots, "
+                       "so an even root needs a non-negative radicand. With a negative base, signs "
+                       "alternate with parity, and the power-of-a-power law can fail when a fractional "
+                       "exponent is involved: ((-3)^2)^(1/2) = 3, while (-3)^(2 * 1/2) = -3. State the "
+                       "domain before simplifying."
+                   ),
+                   example=(
+                       "**Example 1 - same-base product.** Simplify 2^3 * 2^4. The bases match, so add "
+                       "the exponents: 2^(3+4) = 2^7 = 128. Expand to check: 8 * 16 = 128.\n\n"
+                       "**Example 2 - quotient and domain.** Simplify x^5 / x^2 for x != 0. Subtract the "
+                       "exponents: x^(5-2) = x^3. Check x = 2: 32 / 4 = 8 = 2^3. The restriction x != 0 "
+                       "is part of the answer because the original denominator is zero there.\n\n"
+                       "**Example 3 - power of a product.** Simplify (3x^2)^3. Distribute the exponent: "
+                       "3^3 * (x^2)^3 = 27x^6. Check x = 2: (3 * 4)^3 = 12^3 = 1728 and "
+                       "27 * 64 = 1728. The coefficient 3 is cubed, and the inner exponent 2 is "
+                       "multiplied by 3.\n\n"
+                       "**Example 4 - zero and negative exponents.** Simplify (2^-3 * 2^5) / 2^0. "
+                       "Combine the numerator: 2^(-3+5) = 2^2. Since 2^0 = 1, the result is 2^2 = 4. "
+                       "Equivalently, 2^(-3+5-0) = 2^2. The base is nonzero, so the zero exponent is 1; "
+                       "0^0 is undefined.\n\n"
+                       "**Counterexample - a negative base.** The power-of-a-power law is safe for "
+                       "integer exponents, but not for every fractional exponent. Compute "
+                       "((-3)^2)^(1/2) = sqrt(9) = 3, while (-3)^(2 * 1/2) = (-3)^1 = -3. The even "
+                       "root returns the non-negative value, so the two orders disagree. State the "
+                       "domain and check before cancelling a fractional exponent across a negative "
+                       "base.\n\n"
+                       "**Procedure.** Identify the base and whether the operation is multiplication, "
+                       "division or a power. Apply the matching law only when the bases are the same, or "
+                       "distribute a power over a product or quotient. Convert negative exponents to "
+                       "reciprocals and set every denominator nonzero. For fractional exponents, check "
+                       "the root's domain. Verify with a numerical substitution and state the restriction."
+                   ),
+                   terms=[
+                       ("base", "the factor being raised to a power"),
+                       ("exponent", "the number of repeated factors, or the power to which the base is raised"),
+                       ("product law", "a^m * a^n = a^(m+n) when the bases are the same"),
+                       ("quotient law", "a^m / a^n = a^(m-n) when a is nonzero"),
+                       ("power-of-a-power law", "(a^m)^n = a^(mn) for integer exponents; fractional exponents need a domain check"),
+                       ("negative exponent", "a^-n = 1/a^n for a nonzero"),
+                       ("zero exponent", "a^0 = 1 for a nonzero; 0^0 is undefined"),
+                       ("rational exponent", "a^(m/n) = the nth root of a^m, with domain restrictions for even roots"),
+                   ]),
             lesson("MATH-L3-02", 2, "Logarithms",
                    "A logarithm answers “what exponent produces this value?”",
                    "Convert six equations between forms and evaluate four logs without a calculator.",
                    "A conversion table and a log evaluation set.",
-                   minutes=55, tags=["logarithms", "engine:b5_log"]),
+                   minutes=55, tags=["logarithms", "engine:b5_log"],
+                   why=(
+                       "A logarithm reverses an exponential: log_b x = y exactly when b^y = x. The "
+                       "base b is the factor being raised to a power, and x is the positive result. "
+                       "Reading a logarithm therefore means asking what exponent on b produces x: "
+                       "log_2 32 = 5 because 2^5 = 32. The conversion is the definition, not a "
+                       "separate rule to memorise. The inverse identities log_b(b^x) = x and "
+                       "b^(log_b x) = x say the same thing from two directions. The domain is "
+                       "stricter than exponentiation: b must be positive and not 1, and x must be "
+                       "positive. A power of a positive base is always positive, so no real exponent "
+                       "can produce 0 or a negative argument; log_2(-8) is undefined. The base 1 is "
+                       "also excluded because 1^y = 1 for every y, so it cannot identify a unique "
+                       "exponent. Every valid base gives log_b 1 = 0 and log_b b = 1. Common "
+                       "logarithms use base 10 and natural logarithms use base e; the notation "
+                       "changes, not the definition. Exact values come from recognising powers, "
+                       "including fractional and negative exponents, which is why a calculator is "
+                       "not needed for log_4 2 = 1/2 or log_5(1/125) = -3. Always name the base "
+                       "and argument before converting, and check that the result satisfies the "
+                       "original exponential equation."
+                   ),
+                   example=(
+                       "**Example 1 - exponential to logarithmic.** Rewrite 2^5 = 32. The base is 2 "
+                       "and the exponent is 5, so log_2 32 = 5. Check: 2^5 = 32.\n\n"
+                       "**Example 2 - logarithmic to exponential.** Rewrite log_3(1/9) = -2. The "
+                       "base is 3 and the logarithm's value is the exponent: 3^-2 = 1/9. Check: "
+                       "3^-2 = 1/3^2 = 1/9.\n\n"
+                       "**Example 3 - two more conversions.** 10^-3 = 0.001 becomes "
+                       "log_10 0.001 = -3. Also log_5 1 = 0 becomes 5^0 = 1. In each direction, "
+                       "the base stays the base, the exponent becomes the log value, and the result "
+                       "becomes the argument.\n\n"
+                       "**Example 4 - exact evaluation and domain.** log_4 64 = 3 because "
+                       "4^3 = 64. log_5(1/125) = -3 because 5^-3 = 1/125, and log_4 2 = 1/2 "
+                       "because 4^(1/2) = 2. Domain checks come first: log_2(-8) is undefined "
+                       "because 2^y is positive for every real y, and log_1 7 is undefined "
+                       "because 1^y = 1 for every y. The definition requires b > 0, b != 1 and "
+                       "x > 0.\n\n"
+                       "**Procedure.** Identify the base and argument. Rewrite log_b x = y as "
+                       "b^y = x, or reverse it. Express the argument as a power of the base, using "
+                       "negative or fractional exponents when needed. Check by substitution and "
+                       "confirm b > 0, b != 1 and x > 0."
+                   ),
+                   terms=[
+                       ("logarithm", "the exponent y such that b^y = x; written log_b x = y"),
+                       ("base (of a logarithm)", "the positive number b, not equal to 1, that is raised to the logarithm's value"),
+                       ("argument", "the positive value x whose logarithm is taken"),
+                       ("exponential form", "the equation b^y = x"),
+                       ("logarithmic form", "the equation log_b x = y"),
+                       ("common logarithm", "log x = log_10 x, using base 10"),
+                       ("natural logarithm", "ln x = log_e x, using base e"),
+                       ("inverse relationship", "log_b(b^x) = x for every real x, and b^(log_b x) = x for x > 0"),
+                   ]),
             lesson("MATH-L3-02", 3, "Growth, Decay and Log Scales",
                    "A constant percentage change produces exponential behaviour; a log scale makes equal ratios equal distances.",
                    "Model one growth and one decay process, then plot both on a log scale.",
                    "Two equations, a plot and an interpretation of the slope.",
-                   minutes=60, tags=["growth", "log-scale"]),
+                   minutes=60, tags=["growth", "log-scale"],
+                   why=(
+                       "Constant percentage change means multiplying by the same factor at every step, not "
+                       "adding the same amount. An exponential model y = y0 b^t records that: y0 is the "
+                       "starting value, b is the factor per time step, and t counts equal steps. If b > 1 "
+                       "the quantity grows; if 0 < b < 1 it decays. A 5% increase is b = 1.05, while a "
+                       "15% decrease leaves 85%, so b = 0.85; the rate is applied to the current value, "
+                       "not to the original value every year. Logarithms turn this multiplication into "
+                       "addition: log y = log y0 + t log b. On a log scale, equal ratios therefore occupy "
+                       "equal distances, and an exponential process plots as a straight line. The slope "
+                       "is log b: positive means growth, negative means decay, and a slope of log 2 means "
+                       "doubling per step while -log 2 means halving. A straight line on a log plot is "
+                       "evidence of exponential change, not linear change; a linear process would curve "
+                       "on that plot. The intercept is log y0. Because logarithms require positive "
+                       "arguments, a log scale cannot display zero or negative values. State the units, "
+                       "the time step and the domain, and check the model by taking a ratio of "
+                       "consecutive values."
+                   ),
+                   example=(
+                       "**Example 1 - growth model.** A town starts with 20,000 people and grows 5% per "
+                       "year. A 5% increase multiplies by 1 + 0.05 = 1.05, so P(t) = 20000(1.05)^t. "
+                       "Check: P(0) = 20000, P(1) = 21000, P(2) = 22050. Each year's value is 1.05 "
+                       "times the previous value, not 5% of the original 20,000.\n\n"
+                       "**Example 2 - decay model.** A machine worth $12,000 loses 15% of its value "
+                       "each year. Keeping 85% means multiplying by 0.85, so V(t) = 12000(0.85)^t. "
+                       "Check: V(1) = 10200 and V(2) = 8670. The ratio V(2)/V(1) = 0.85, so the model "
+                       "decays by the same factor each year.\n\n"
+                       "**Example 3 - solve for time.** At 5% growth, solve 1.05^t = 2. Taking "
+                       "natural logs gives t = ln 2 / ln 1.05, approximately 14.2 years, the doubling "
+                       "time. At 15% decay, solve 0.85^t = 0.5: t = ln 0.5 / ln 0.85, approximately "
+                       "4.27 years, the half-life. Check by substitution: 1.05^14.2 is approximately 2 "
+                       "and 0.85^4.27 is approximately 0.5.\n\n"
+                       "**Example 4 - a log-scale comparison.** Let G(t) = 100 * 2^t and "
+                       "D(t) = 100 * (1/2)^t. At t = 0 both are 100; at t = 1 they are 200 and 50; at "
+                       "t = 2 they are 400 and 25. On a base-10 log plot, log10 G = 2 + 0.301t and "
+                       "log10 D = 2 - 0.301t. Both are straight lines. Equal time steps add or subtract "
+                       "log10 2, approximately 0.301, so equal ratios occupy equal vertical distances. "
+                       "The positive slope is doubling; the negative slope is halving. A linear process "
+                       "would curve on this plot.\n\n"
+                       "**Procedure.** Write y = y0 b^t, choosing b = 1 + r for growth or b = 1 - r for "
+                       "decay. Check the ratio between consecutive values. Solve for a target time with "
+                       "logarithms. Plot log y against t, read the slope as log b, and state the units, "
+                       "time step and positive domain."
+                   ),
+                   terms=[
+                       ("exponential model", "y(t) = y0 b^t, where b is the constant factor per equal time step"),
+                       ("initial value", "y0 = y(0), the value at the start of the model"),
+                       ("growth factor", "b > 1, with b = 1 + r for a decimal growth rate r"),
+                       ("decay factor", "0 < b < 1, with b = 1 - r for a decimal decay rate r"),
+                       ("doubling time", "the time needed to multiply by 2; ln 2 / ln b for growth"),
+                       ("half-life", "the time needed to multiply by 1/2; ln 0.5 / ln b for decay"),
+                       ("log scale", "an axis where equal distances represent equal ratios, not equal differences"),
+                       ("log-plot slope", "the change in log y per unit time; for y = y0 b^t it equals log b"),
+                   ]),
         ],
     ))
 
@@ -1762,17 +2074,206 @@ def build() -> dict[str, Any]:
                    "Sine, cosine and tangent are ratios relative to a chosen angle, not fixed sides.",
                    "Solve four right triangles using the correct ratio and check with Pythagoras.",
                    "Four solutions with the ratio choice justified.",
-                   minutes=55, tags=["trigonometry", "engine:c4_trigratio"]),
+                   minutes=55, tags=["trigonometry", "engine:c4_trigratio"],
+                   why=(
+                       "A right triangle contains one 90° angle and two acute angles. The hypotenuse is "
+                       "the side opposite the right angle and is always the longest side. For a chosen "
+                       "acute angle, the opposite side lies across from it and the adjacent side is "
+                       "the other leg, the one between the angle and the right angle. Those labels "
+                       "change when the chosen angle changes: the same leg can be opposite one acute "
+                       "angle and adjacent to the other. Similar right triangles have equal acute "
+                       "angles and proportional sides, so every side ratio depends only on the angle, "
+                       "not on the triangle's size. That invariant is what sine, cosine and tangent "
+                       "name: sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse and "
+                       "tan θ = opposite/adjacent, remembered as SOH-CAH-TOA. For an acute angle all "
+                       "three ratios are positive; sine and cosine are less than 1 because the "
+                       "hypotenuse is longest, and tangent can be any positive value. In this lesson "
+                       "angles are measured in degrees, so a calculator must be in degree mode. "
+                       "Inverse functions reverse the direction: a known ratio produces an angle. "
+                       "Exact values come from the 30-60-90 and 45-45-90 triangles, while decimals "
+                       "should be rounded only at the end. A completed solution names the angle, "
+                       "labels the sides relative to it, chooses the ratio that connects the known "
+                       "and unknown quantities, and checks the result with Pythagoras. Without that "
+                       "check, a plausible number is not yet evidence."
+                   ),
+                   example=(
+                       "**Example 1 - angle and hypotenuse.** A right triangle has a 30° angle and "
+                       "hypotenuse 10 cm. Relative to 30°, the unknown legs are opposite and "
+                       "adjacent. sin 30° = opposite/10, so opposite = 10 sin 30° = 10(1/2) = 5 cm. "
+                       "cos 30° = adjacent/10, so adjacent = 10 cos 30° = 10(√3/2) = 5√3 cm, "
+                       "approximately 8.66 cm. The other acute angle is 60°. Check: "
+                       "5² + (5√3)² = 25 + 75 = 100 = 10², and the hypotenuse is the longest side.\n\n"
+                       "**Example 2 - leg and hypotenuse.** A right triangle has opposite side 7 and "
+                       "hypotenuse 25 relative to angle θ. sin θ = 7/25, so θ = sin^-1(0.28), "
+                       "approximately 16.26°. The adjacent side is "
+                       "sqrt(25² - 7²) = sqrt(625 - 49) = sqrt(576) = 24. The other acute angle is "
+                       "approximately 73.74°. Check: 7² + 24² = 49 + 576 = 625 = 25².\n\n"
+                       "**Example 3 - angle and adjacent side.** A straight ramp rises at 12° to the "
+                       "horizontal over a horizontal run of 6 m. The height gained is opposite the "
+                       "12° angle, so tan 12° = height/6 and height = 6 tan 12°, approximately "
+                       "1.28 m. The ramp length is the hypotenuse: cos 12° = 6/length, so "
+                       "length = 6/cos 12°, approximately 6.13 m. The other acute angle is 78°. "
+                       "Check before rounding: sqrt(6² + (6 tan 12°)²) = 6/cos 12°, because "
+                       "1 + tan²θ = 1/cos²θ. The rounded values agree within the rounding error.\n\n"
+                       "**Example 4 - two legs.** A right triangle has opposite side 9 and adjacent "
+                       "side 12 relative to angle θ. tan θ = 9/12 = 0.75, so θ = tan^-1(0.75), "
+                       "approximately 36.87°. The hypotenuse is sqrt(9² + 12²) = sqrt(81 + 144) = "
+                       "sqrt(225) = 15, and the other acute angle is approximately 53.13°. Check: "
+                       "9² + 12² = 15².\n\n"
+                       "**Procedure.** Draw and label the triangle relative to the known angle. List "
+                       "the known and unknown sides, then choose sine, cosine or tangent so that the "
+                       "equation contains one unknown. Solve, use an inverse function when the angle "
+                       "is unknown, and find any remaining side with Pythagoras or a second ratio. "
+                       "Check the triangle, keep units, and state the angle mode and rounding."
+                   ),
+                   terms=[
+                       ("similar triangles", "triangles with equal corresponding angles and proportional corresponding sides"),
+                       ("hypotenuse", "the side opposite the right angle; the longest side of a right triangle"),
+                       ("opposite side", "the leg across from the chosen acute angle"),
+                       ("adjacent side", "the leg between the chosen acute angle and the right angle"),
+                       ("sine", "sin θ = opposite/hypotenuse for an acute angle θ"),
+                       ("cosine", "cos θ = adjacent/hypotenuse for an acute angle θ"),
+                       ("tangent", "tan θ = opposite/adjacent for an acute angle θ"),
+                       ("inverse trigonometric function", "a function that returns an angle from a side ratio, such as sin^-1"),
+                       ("angle of elevation", "the angle between a horizontal line and a line of sight directed upward"),
+                       ("angle of depression", "the angle between a horizontal line and a line of sight directed downward"),
+                   ]),
             lesson("MATH-L3-03", 2, "Radians and the Unit Circle",
                    "A radian is an arc-length ratio; the unit circle turns angle into coordinates.",
                    "Convert six angles and find exact sine/cosine for four unit-circle points.",
                    "A conversion table and a unit-circle diagram.",
-                   minutes=60, tags=["trigonometry", "engine:c4_radians", "engine:c4_trigval"]),
+                   minutes=60, tags=["trigonometry", "engine:c4_radians", "engine:c4_trigval"],
+                   why=(
+                       "One radian is the central angle that intercepts an arc equal in length to the "
+                       "radius, so θ = s/r. Arc length and radius have the same units, which makes the "
+                       "radian measure dimensionless. A full turn is the circumference 2πr divided by r, "
+                       "so 2π radians equal 360°, π radians equal 180°, and π/2 radians equal 90°. "
+                       "Convert degrees to radians by multiplying by π/180, and radians to degrees by "
+                       "multiplying by 180/π; multiplying by the reciprocal goes the wrong way. The unit "
+                       "circle is x² + y² = 1, centred at the origin. An angle in standard position has "
+                       "its vertex at the origin and its initial side on the positive x-axis; positive "
+                       "angles turn counterclockwise and negative angles turn clockwise. Where the "
+                       "terminal side meets the circle is the terminal point (cos θ, sin θ): cosine is "
+                       "the horizontal coordinate and sine is the vertical coordinate. This definition "
+                       "extends the right-triangle ratios beyond acute angles because the coordinates "
+                       "carry the signs. The exact coordinates at π/6, π/4, π/3 and the quadrantal "
+                       "angles come from 30-60-90 and 45-45-90 triangles; the reference angle gives the "
+                       "magnitude and the quadrant gives the sign. Because every terminal point lies on "
+                       "x² + y² = 1, cos²θ + sin²θ = 1, and tan θ = sin θ/cos θ wherever cos θ is not "
+                       "zero. Adding or subtracting 2π produces a coterminal angle with the same "
+                       "terminal point. Arc length uses s = rθ only when θ is in radians. A conversion "
+                       "table, a labelled diagram and a substitution check keep the signs and units "
+                       "visible."
+                   ),
+                   example=(
+                       "**Example 1 - convert six angles.** A full turn is 360° = 2π radians, so "
+                       "degrees to radians uses the factor π/180. The six conversions are 0° = 0, "
+                       "30° = π/6, 45° = π/4, 60° = π/3, 90° = π/2 and 180° = π. Reverse the factor "
+                       "to recover degrees: π/6 = 30°, π/4 = 45° and π/3 = 60°. Check the addition: "
+                       "30° + 60° = 90° becomes π/6 + π/3 = π/2, and 180° = π.\n\n"
+                       "**Example 2 - four unit-circle points.** For π/6, the reference angle is π/6 "
+                       "in quadrant I, so (cos, sin) = (√3/2, 1/2). For 3π/4, the reference angle is "
+                       "π/4 in quadrant II; x is negative and y is positive, so the point is "
+                       "(-√2/2, √2/2). For 7π/6, the reference angle is π/6 in quadrant III; both "
+                       "coordinates are negative, so the point is (-√3/2, -1/2). For 5π/3, the "
+                       "reference angle is π/3 in quadrant IV; x is positive and y is negative, so the "
+                       "point is (1/2, -√3/2). Check each one on x² + y² = 1: 3/4 + 1/4 = 1, "
+                       "1/2 + 1/2 = 1, 3/4 + 1/4 = 1 and 1/4 + 3/4 = 1.\n\n"
+                       "**Example 3 - arc length.** A circle has radius 12 cm and a central angle of "
+                       "150°. Convert first: 150 × π/180 = 5π/6 radians. Then s = rθ = 12(5π/6) = "
+                       "10π cm, approximately 31.42 cm. Check by the fraction of the circumference: "
+                       "150/360 = 5/12, and (5/12)(2π × 12) = 10π cm. The formula s = rθ would give a "
+                       "different number if 150 were left in degrees.\n\n"
+                       "**Example 4 - negative and coterminal angles.** For θ = -π/3, add one full "
+                       "turn: -π/3 + 2π = 5π/3. That angle is in quadrant IV with reference angle π/3, "
+                       "so its unit-circle point is (1/2, -√3/2). Therefore cos(-π/3) = 1/2, "
+                       "sin(-π/3) = -√3/2 and tan(-π/3) = -√3. Check: (1/2)² + (-√3/2)² = 1.\n\n"
+                       "**Procedure.** Convert to radians before using arc length or calculus. Draw "
+                       "the angle in standard position, identify its quadrant and reference angle, "
+                       "then attach the correct signs to the exact coordinates. Check x² + y² = 1 and "
+                       "use a coterminal angle between 0 and 2π when the given angle is negative or "
+                       "larger than a full turn."
+                   ),
+                   terms=[
+                       ("radian", "the central angle that intercepts an arc equal in length to the radius; θ = s/r"),
+                       ("degree", "one 360th of a full turn; 360° = 2π radians"),
+                       ("arc length", "the distance along a circle's arc; s = rθ when θ is in radians"),
+                       ("unit circle", "the circle x² + y² = 1 centred at the origin"),
+                       ("standard position", "an angle with its vertex at the origin and initial side on the positive x-axis"),
+                       ("terminal point", "the point where the terminal side meets the unit circle; its coordinates are (cos θ, sin θ)"),
+                       ("reference angle", "the acute angle between the terminal side and the nearest x-axis"),
+                       ("coterminal angles", "angles that share a terminal side and differ by an integer multiple of 2π"),
+                       ("sine", "the y-coordinate of the unit-circle terminal point; sin θ"),
+                       ("cosine", "the x-coordinate of the unit-circle terminal point; cos θ"),
+                   ]),
             lesson("MATH-L3-03", 3, "Periodic Models",
                    "Amplitude, period, phase and midline describe a periodic model before any data are fitted.",
-                   "Model a daily temperature cycle, graph it and interpret each parameter.",
-                   "A function, a graph and a parameter interpretation.",
-                   minutes=60, tags=["trigonometry", "modelling"]),
+                   "Build two sinusoidal models from a graph and a table, then interpret their amplitude, period and midline.",
+                   "Two equations, a labelled graph and a one-paragraph interpretation.",
+                   minutes=60, tags=["trigonometry", "modelling"],
+                   why=(
+                       """A periodic function repeats its values at regular intervals. The sinusoidal family
+                       y = A cos(B(t - C)) + D gives each repeating feature a name. The amplitude is the
+                       absolute value of A: half the vertical distance between a maximum and a minimum.
+                       The midline is y = D, the horizontal centre of the oscillation. The period is
+                       2π/|B| when t is measured in radians, the length of one complete cycle; the
+                       frequency is 1/period, the number of cycles per unit time. The phase shift C moves
+                       the graph horizontally, while D moves it vertically. For a positive cosine, the
+                       maximum occurs at t = C; a sine model starts at the midline and rises instead.
+                       Choose sine or cosine from the starting condition, not from habit. Build a model
+                       from data by finding the maximum and minimum, averaging them for the midline,
+                       halving their difference for the amplitude, and using the time between adjacent
+                       extrema to find half a period. A graph can be checked by substituting a known
+                       maximum, minimum or midline point. Always state the units and the domain: a
+                       periodic extension is a modelling assumption, not evidence that the pattern
+                       continues forever."""
+                   ),
+                   example=(
+                       """**Example 1 - read the parameters.** For y = 5 cos(π(t - 2)/8) + 10, compare
+                       with y = A cos(B(t - C)) + D: A = 5, B = π/8, C = 2 and D = 10. The amplitude is
+                       5, the period is 2π/(π/8) = 16, the midline is y = 10, and the phase shift is 2
+                       units right. The maximum is 15 at t = 2; the minimum is 5 at t = 10, half a period
+                       later, because cos(π) = -1. The graph rises 5 units above and falls 5 units below
+                       the midline.
+
+                       **Example 2 - build a tide model.** A tide is high at 4.2 m at t = 2 hours and low
+                       at 1.0 m at t = 8 hours. The high-to-low interval is half a period, so T = 12
+                       hours and B = 2π/12 = π/6. The amplitude is (4.2 - 1.0)/2 = 1.6 m and the midline
+                       is (4.2 + 1.0)/2 = 2.6 m. Put the maximum at t = 2:
+                       h(t) = 2.6 + 1.6 cos(π(t - 2)/6). Check h(2) = 4.2, h(8) = 1.0 and h(14) = 4.2.
+
+                       **Example 3 - solve within a cycle.** A Ferris wheel has radius 10 m, centre
+                       height 12 m, and one revolution every 40 s. At t = 0 the rider is at the lowest
+                       point. The height is h(t) = 12 - 10 cos(πt/20): the negative cosine starts at the
+                       minimum, and B = 2π/40 = π/20. At h = 17, cos(πt/20) = -1/2, so the first two
+                       angles are 2π/3 and 4π/3. Thus t = 40/3 ≈ 13.3 s and t = 80/3 ≈ 26.7 s. Check:
+                       12 - 10(-1/2) = 17.
+
+                       **Example 4 - model a daily cycle.** The temperature is 8°C at 04:00 and 20°C at
+                       16:00, with a 24-hour cycle. The amplitude is 6°C and the midline is 14°C. With
+                       B = 2π/24 = π/12 and the maximum at t = 16,
+                       T(t) = 14 + 6 cos(π(t - 16)/12). Check T(16) = 20 and T(4) = 8. At 10:00,
+                       T(10) = 14 + 6 cos(-π/2) = 14°C; the temperature is also 14°C at 22:00.
+
+                       **Procedure.** Find the maximum, minimum, period and starting point. Compute the
+                       amplitude as half the vertical span, the midline as the average of the extrema,
+                       and B from the period. Choose sine or cosine from the initial condition, insert
+                       the phase shift, and add the midline. Check a maximum, a minimum and a midline
+                       point, then use the model only inside its stated units and domain."""
+                   ),
+                   terms=[
+                       ("periodic function", "a function whose values repeat at regular intervals"),
+                       ("cycle", "one complete repetition of a periodic pattern"),
+                       ("amplitude", "half the vertical distance between the maximum and minimum; the absolute value of A in a sinusoidal model"),
+                       ("period", "the length of one complete cycle; 2π divided by the absolute value of B when the input is in radians"),
+                       ("frequency", "the number of cycles per unit time, equal to 1 divided by the period"),
+                       ("midline", "the horizontal line halfway between the maximum and minimum; y = D in a sinusoidal model"),
+                       ("sinusoidal model", "a model of the form A cos(B(t - C)) + D or A sin(B(t - C)) + D"),
+                       ("phase shift", "the horizontal translation C in a sinusoidal model; a positive cosine reaches its maximum at t = C"),
+                       ("vertical shift", "the midline offset D, which moves the graph up or down without changing its amplitude"),
+                       ("angular frequency", "the coefficient B that controls the period; larger B compresses the graph horizontally"),
+                   ]),
+
         ],
     ))
 
@@ -1793,12 +2294,139 @@ def build() -> dict[str, Any]:
                    "An arithmetic sequence adds a constant; a geometric sequence multiplies by a constant.",
                    "Generate four sequences, classify them and write both a recurrence and a closed form.",
                    "A sequence table with both forms.",
-                   minutes=55, tags=["sequences", "engine:b5_sequence"]),
+                   minutes=55, tags=["sequences", "engine:b5_sequence"],
+                   why=(
+                       """A sequence is an ordered list a_1, a_2, a_3, ... indexed by the positive
+                       integers. An arithmetic sequence has a constant common difference
+                       d = a_{n+1} - a_n, so its closed form is a_n = a_1 + (n - 1)d and its
+                       recurrence is a_{n+1} = a_n + d. A geometric sequence has a constant common
+                       ratio r = a_{n+1}/a_n when the terms are nonzero, so
+                       a_n = a_1 r^(n - 1) and a_{n+1} = r a_n. Arithmetic change is linear;
+                       geometric change is exponential. A ratio between 0 and 1 gives decay, a ratio
+                       above 1 gives growth, and a negative ratio alternates sign. Find the difference
+                       or ratio from more than one consecutive pair, because one pair alone does not
+                       establish a pattern. Not every sequence is one of these types: the squares
+                       1, 4, 9, 16 have constant second differences but neither a constant first
+                       difference nor a constant ratio. The recurrence describes the next term from
+                       the previous one; the closed form computes a distant term directly. Check n = 1
+                       and one later term, and be careful with the exponent n - 1. State the index
+                       domain, the units and the meaning of the first term."""
+                   ),
+                   example=(
+                       """**Example 1 - arithmetic from a closed form.** For a_n = 7 + 4(n - 1), the
+                       first five terms are 7, 11, 15, 19 and 23. The common difference is d = 4 and
+                       a_1 = 7, so the recurrence is a_1 = 7, a_{n+1} = a_n + 4. The 20th term is
+                       a_20 = 7 + 4(19) = 83. Check backwards: a_20 - a_19 = 83 - 79 = 4.
+
+                       **Example 2 - geometric growth and a threshold.** The sequence 3, 6, 12, 24, ...
+                       has common ratio r = 2 because 6/3 = 12/6 = 2. With a_1 = 3,
+                       a_n = 3 · 2^(n - 1) and a_{n+1} = 2a_n. The 10th term is
+                       a_10 = 3 · 2^9 = 3 · 512 = 1536. The 9th term is 768, so the first term above
+                       1000 is a_10.
+
+                       **Example 3 - classify, then write the form.** The sequence 5, 9, 13, 17 has
+                       common difference 4, so it is arithmetic with a_n = 4n + 1. The sequence
+                       5, 15, 45, 135 has common ratio 3, so it is geometric with
+                       a_n = 5 · 3^(n - 1). The sequence 1, 4, 9, 16 has differences 3, 5, 7 and
+                       ratios 4, 2.25, about 1.78; it is neither. The squares fit a_n = n², but a finite
+                       list can be fitted by more than one rule, so classify from the constant
+                       difference or ratio rather than from a single guessed pattern.
+
+                       **Example 4 - compare salary offers.** Both offers start at $40,000. Offer A
+                       adds $2,000 per year: A_n = 40000 + 2000(n - 1). Offer B multiplies by 1.04:
+                       B_n = 40000(1.04)^(n - 1). In year 10, A = $58,000 and B ≈ $56,932, so A is
+                       higher. In year 20, A = $78,000 and B ≈ $84,274, so B has overtaken it. The
+                       arithmetic offer adds a fixed amount; the geometric offer compounds, so its
+                       long-run growth is faster.
+
+                       **Procedure.** Find the first term and test consecutive differences and ratios.
+                       If the difference is constant, use a_n = a_1 + (n - 1)d. If the ratio is
+                       constant, use a_n = a_1 r^(n - 1). Write the recurrence as well, then check n = 1
+                       and a later term. For an application, say what the index counts, keep the units,
+                       and distinguish linear from exponential growth before making a comparison."""
+                   ),
+                   terms=[
+                       ("sequence", "an ordered list of terms indexed by the positive integers"),
+                       ("term", "one entry in a sequence, such as a_1 or a_5"),
+                       ("index", "the positive integer n that names the position of a term"),
+                       ("arithmetic sequence", "a sequence with a constant common difference between consecutive terms"),
+                       ("common difference", "the constant d = a_{n+1} - a_n in an arithmetic sequence"),
+                       ("geometric sequence", "a sequence with a constant common ratio between consecutive nonzero terms"),
+                       ("common ratio", "the constant r = a_{n+1}/a_n in a geometric sequence"),
+                       ("recurrence relation", "a rule that gives the next term from one or more previous terms"),
+                       ("closed form", "a formula that gives a_n directly from its index n"),
+                       ("growth pattern", "the distinction between arithmetic linear change, which adds, and geometric exponential change, which multiplies"),
+                   ]),
+
             lesson("MATH-L3-04", 2, "Finite Series",
                    "A series is a sum; pairing terms can turn a long sum into a short formula.",
                    "Derive the sum of an arithmetic series and compute two geometric sums.",
                    "Two derivations and a worked application.",
-                   minutes=60, tags=["series", "summation"]),
+                   minutes=60, tags=["series", "summation"],
+                   why=(
+                       """A series is the sum of the terms of a sequence. For a finite series, write
+                       S_n = a_1 + a_2 + ... + a_n, or use summation notation with an index. An
+                       arithmetic series has a constant difference, so pairing the first term with
+                       the last, the second with the second-last, and so on gives pairs with the same
+                       sum. Reversing the series and adding it to itself gives
+                       2S_n = n(a_1 + a_n), so S_n = n/2(a_1 + a_n). Substituting
+                       a_n = a_1 + (n - 1)d gives S_n = n/2(2a_1 + (n - 1)d). A geometric series has a
+                       constant ratio. Subtract rS_n from S_n: most terms cancel, leaving
+                       S_n(1 - r) = a_1(1 - r^n), so S_n = a_1(1 - r^n)/(1 - r) for r not equal to 1.
+                       If r = 1, every term equals a_1 and S_n = n a_1; the fraction is undefined, so
+                       that case must be handled separately. When the last term is given, find the
+                       number of terms before summing: n = (a_n - a_1)/d + 1 for an arithmetic
+                       series. A series is not the same object as its sequence: the sequence lists
+                       terms, while the series adds them. Check a formula with a small n or by direct
+                       addition, keep the upper index visible, and state the units of an applied
+                       total."""
+                   ),
+                   example=(
+                       """**Example 1 - pair an arithmetic series.** Find 3 + 7 + 11 + ... + 99. The
+                       difference is 4, so there are n = (99 - 3)/4 + 1 = 25 terms. The average of
+                       the first and last terms is (3 + 99)/2 = 51, and S_25 = 25 × 51 = 1275. Check
+                       by pairing: 3 + 99 = 102, 7 + 95 = 102, and so on; 12 pairs contribute
+                       12 × 102 = 1224, and the middle term 51 gives 1275.
+
+                       **Example 2 - use the first term and difference.** Find the sum of the first
+                       20 terms of 7, 11, 15, ... . Here a_1 = 7 and d = 4, so
+                       a_20 = 7 + 4(19) = 83. Then S_20 = 20/2(7 + 83) = 10 × 90 = 900. The
+                       equivalent formula gives S_20 = 20/2(2 × 7 + 19 × 4) = 10(14 + 76) = 900.
+
+                       **Example 3 - subtract a shifted geometric sum.** Evaluate
+                       3 + 6 + 12 + ... + 1536. The ratio is 2, and 1536 = 3 × 2^9, so this is a
+                       10-term series. Use S_n = a_1(1 - r^n)/(1 - r):
+                       S_10 = 3(1 - 2^10)/(1 - 2) = 3(1 - 1024)/(-1) = 3069. Check that the last
+                       term is 3 × 2^9 = 1536 and that the exponent is n = 10, not 9.
+
+                       **Example 4 - total a salary offer.** Two 20-year offers both start at
+                       $40,000. Offer A adds $2,000 each year, so its last salary is
+                       40,000 + 2,000(19) = 78,000 and its total is
+                       S_A = 20/2(40,000 + 78,000) = $1,180,000. Offer B multiplies by 1.04 each
+                       year: S_B = 40,000(1.04^20 - 1)/(0.04) ≈ $1,191,123. The geometric offer
+                       pays about $11,123 more over 20 years, even though the arithmetic offer is
+                       higher early on. The total is a sum of terms, not the final term alone.
+
+                       **Procedure.** Identify whether the series is arithmetic or geometric. For
+                       arithmetic, find n, the first term and either the last term or the common
+                       difference, then use S_n = n/2(a_1 + a_n). For geometric, identify a_1, r and
+                       n, handle r = 1 separately, and use
+                       S_n = a_1(1 - r^n)/(1 - r). Check with a small case or a direct partial sum,
+                       and state the index limits and units."""
+                   ),
+                   terms=[
+                       ("series", "the sum of the terms of a sequence"),
+                       ("finite series", "a series with finitely many terms, ending at an upper index"),
+                       ("summation notation", "the compact notation for a sum, using an index and upper and lower limits"),
+                       ("index of summation", "the variable that names each term in a summation and moves through its limits"),
+                       ("partial sum", "the sum of the first n terms of a sequence, written S_n"),
+                       ("arithmetic series", "the sum of an arithmetic sequence; S_n = n/2(a_1 + a_n)"),
+                       ("geometric series", "the sum of a geometric sequence; S_n = a_1(1 - r^n)/(1 - r) for r not equal to 1"),
+                       ("common ratio", "the constant multiplier between consecutive terms of a geometric sequence"),
+                       ("term count", "the number of terms in a finite series; for arithmetic terms, n = (a_n - a_1)/d + 1"),
+                       ("closed form for a sum", "a formula that evaluates a series directly from its first term, ratio or difference, and number of terms"),
+                   ]),
+
             lesson("MATH-L3-04", 3, "Induction and Proof",
                    "Induction proves a statement for all natural numbers by proving a base case and a transition.",
                    "Prove a summation formula by induction and identify the inductive hypothesis.",

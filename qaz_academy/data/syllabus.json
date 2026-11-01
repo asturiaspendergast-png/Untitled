@@ -3213,7 +3213,7 @@
         {
           "id": "MATH-L3-01-01",
           "title": "Factoring and Roots",
-          "objective": "Factoring turns a product into a set of zero conditions; a product is zero only if a factor is zero.",
+          "objective": "Factoring rewrites a sum as a product; the zero-product property then turns that product into a set of zero conditions.",
           "minutes": 55,
           "package": "qaz_academy.retrieval.Retriever",
           "citation": "file:qaz_academy/lessons/mathematics/MATH-L3-01-01.md"

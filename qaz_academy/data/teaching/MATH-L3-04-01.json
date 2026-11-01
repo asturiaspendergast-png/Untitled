@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "id": "MATH-L3-04-01",
+  "title": "Arithmetic and Geometric Sequences",
+  "track": "mathematics",
+  "level": "L3",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L3-04-01.md",
+  "opening": "Two sequences can both start at 6, yet one adds a constant while the other multiplies by one. How do you tell them apart, and why does the difference matter so much later?",
+  "worked": [
+    {
+      "prompt": "For the arithmetic sequence a_n = 7 + 4(n - 1), write the first five terms, the recurrence, and the 20th term.",
+      "steps": [
+        "Substitute n = 1, 2, 3, 4, 5: the terms are 7, 11, 15, 19 and 23.",
+        "Consecutive terms differ by 4, so the common difference is d = 4 and a_1 = 7.",
+        "The recurrence is a_1 = 7 and a_{n+1} = a_n + 4.",
+        "The closed form is already a_n = 7 + 4(n - 1). For n = 20, a_20 = 7 + 4(19) = 83.",
+        "Check backwards: a_20 - a_19 = 83 - 79 = 4, so the common difference is preserved."
+      ],
+      "answer": "7, 11, 15, 19, 23; a_1 = 7, a_{n+1} = a_n + 4; a_20 = 83"
+    },
+    {
+      "prompt": "For the geometric sequence 3, 6, 12, 24, ..., find the common ratio, the closed form, the 10th term, and the first term above 1000.",
+      "steps": [
+        "Each term is twice the previous term: 6/3 = 2 and 12/6 = 2, so r = 2.",
+        "With a_1 = 3, the closed form is a_n = 3 · 2^(n - 1), and the recurrence is a_{n+1} = 2a_n.",
+        "For n = 10, a_10 = 3 · 2^9 = 3 · 512 = 1536.",
+        "Check the threshold: a_9 = 3 · 2^8 = 768, which is below 1000, while a_10 = 1536 is above it."
+      ],
+      "answer": "r = 2; a_n = 3 · 2^(n - 1); a_10 = 1536; first term above 1000 is a_10"
+    },
+    {
+      "prompt": "Classify each sequence as arithmetic, geometric or neither, and give its closed form when possible: (a) 5, 9, 13, 17, ...; (b) 5, 15, 45, 135, ...; (c) 1, 4, 9, 16, ... .",
+      "steps": [
+        "For (a), the differences are 4, 4 and 4, so it is arithmetic with d = 4 and a_n = 5 + 4(n - 1) = 4n + 1.",
+        "For (b), the ratios are 3, 3 and 3, so it is geometric with r = 3 and a_n = 5 · 3^(n - 1).",
+        "For (c), the differences are 3, 5 and 7, while the ratios are 4, 2.25 and about 1.78. Neither is constant.",
+        "The squares fit a_n = n², but a finite list can be fitted by more than one rule; the classification is based on constant difference or ratio, not on one guessed pattern."
+      ],
+      "answer": "(a) arithmetic, d = 4, a_n = 4n + 1; (b) geometric, r = 3, a_n = 5 · 3^(n - 1); (c) neither, though a_n = n² fits the listed terms"
+    },
+    {
+      "prompt": "Two salary offers both start at $40,000. Offer A rises by $2,000 each year; Offer B rises by 4% each year. Compare the salaries in years 10 and 20.",
+      "steps": [
+        "Offer A is arithmetic: A_n = 40000 + 2000(n - 1), where n is the year number.",
+        "Offer B is geometric: B_n = 40000(1.04)^(n - 1), because a 4% raise multiplies the previous salary by 1.04.",
+        "Year 10: A_10 = 40000 + 2000(9) = 58,000; B_10 = 40000(1.04)^9 ≈ 56,932. Offer A is higher.",
+        "Year 20: A_20 = 40000 + 2000(19) = 78,000; B_20 = 40000(1.04)^19 ≈ 84,274. Offer B has overtaken it.",
+        "The arithmetic offer adds a fixed amount; the geometric offer multiplies, so its growth eventually dominates even though it starts equal."
+      ],
+      "answer": "year 10: A = $58,000 vs B ≈ $56,932; year 20: A = $78,000 vs B ≈ $84,274; the geometric offer overtakes the arithmetic one"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "For a_n = 12 - 5(n - 1), write the first five terms, the common difference and the 15th term.",
+      "answers": [
+        "12, 7, 2, -3, -8; d = -5; a_15 = -58",
+        "first terms 12, 7, 2, -3, -8; common difference -5; a_15 = 12 - 5(14) = -58"
+      ],
+      "hint": "Substitute n = 1 through 5. The coefficient of n - 1 is the common difference."
+    },
+    {
+      "prompt": "For 4, 12, 36, 108, ..., find the common ratio, the closed form and the 8th term.",
+      "answers": [
+        "r = 3; a_n = 4 · 3^(n - 1); a_8 = 8748",
+        "common ratio 3; a_8 = 4 · 3^7 = 8748"
+      ],
+      "hint": "Divide a term by the one before it. Keep the first term separate from the ratio."
+    },
+    {
+      "prompt": "Classify 2, 5, 10, 17, 26, ... as arithmetic, geometric or neither. Explain using differences and ratios, and give a possible closed form.",
+      "answers": [
+        "neither; differences are 3, 5, 7, 9 and ratios are 2.5, 2, 1.7, about 1.53; a possible closed form is a_n = n² + 1",
+        "not arithmetic because the differences change; not geometric because the ratios change; a_n = n² + 1 fits the terms"
+      ],
+      "hint": "Compute both consecutive differences and consecutive ratios. Compare the terms with the squares 1, 4, 9, 16, 25."
+    },
+    {
+      "prompt": "A car is worth $20,000 when new and loses 20% of its value each year. Write a geometric sequence for its value at the start of each year, then find its value at the start of year 5.",
+      "answers": [
+        "V_n = 20000(0.8)^(n - 1); V_5 = 20000(0.8)^4 = $8,192",
+        "keeping 80% each year; start of year 5 is four decreases, $8,192"
+      ],
+      "hint": "A 20% loss leaves 80%, so the ratio is 0.8. Year 1 is the purchase value; year 5 has four annual decreases."
+    }
+  ],
+  "check": {
+    "prompt": "Sequence A is 6, 11, 16, 21, ... and sequence B is 6, 12, 24, 48, ... . Write a closed form for each, find the first term above 500 in each, and explain why the geometric sequence eventually overtakes the arithmetic one.",
+    "answers": [
+      "A is arithmetic with d = 5 and a_n = 6 + 5(n - 1) = 5n + 1. B is geometric with r = 2 and b_n = 6 · 2^(n - 1). For A, 5n + 1 > 500 gives n > 99.8, so n = 100 and a_100 = 501. For B, 6 · 2^(n - 1) > 500 gives 2^(n - 1) > 83.33, so n - 1 = 7 and n = 8; b_8 = 768. The geometric sequence eventually overtakes because it multiplies by 2 each step, while the arithmetic sequence only adds 5; linear growth cannot keep pace with exponential growth in the long run.",
+      "A: a_n = 5n + 1; B: b_n = 6 · 2^(n - 1). The first A term over 500 is a_100 = 501; the first B term over 500 is b_8 = 768. B grows by a constant ratio, so its growth compounds; A grows by a constant difference."
+    ],
+    "hint": "Find the common difference and common ratio first. For A solve 5n + 1 > 500; for B solve 6 · 2^(n - 1) > 500, checking powers of 2 around 83."
+  }
+}

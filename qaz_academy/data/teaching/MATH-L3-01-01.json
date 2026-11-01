@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "id": "MATH-L3-01-01",
+  "title": "Factoring and Roots",
+  "track": "mathematics",
+  "level": "L3",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L3-01-01.md",
+  "opening": "Factoring changes a sum into a product. Before the zero-product property can do any work, why must the equation equal zero?",
+  "worked": [
+    {
+      "prompt": "Solve x^2 - 5x + 6 = 0 by factoring.",
+      "steps": [
+        "Find two numbers whose product is 6 and whose sum is -5: -2 and -3.",
+        "Write the factored form: (x - 2)(x - 3) = 0.",
+        "Apply the zero-product property: x - 2 = 0 or x - 3 = 0.",
+        "So x = 2 or x = 3.",
+        "Check both in the original equation: 2^2 - 5(2) + 6 = 0 and 3^2 - 5(3) + 6 = 0."
+      ],
+      "answer": "x = 2 or x = 3"
+    },
+    {
+      "prompt": "Solve 2x^2 + 7x + 3 = 0 by factoring.",
+      "steps": [
+        "Here a = 2, b = 7 and c = 3, so ac = 6.",
+        "The factors 6 and 1 add to 7; split the middle term.",
+        "2x^2 + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3).",
+        "The zero-product property gives x = -1/2 or x = -3.",
+        "Check -1/2: 2(1/4) + 7(-1/2) + 3 = 0.5 - 3.5 + 3 = 0. Check -3: 18 - 21 + 3 = 0."
+      ],
+      "answer": "x = -1/2 or x = -3"
+    },
+    {
+      "prompt": "Solve x^2 - 49 = 0.",
+      "steps": [
+        "Recognise a difference of two squares: x^2 - 7^2.",
+        "Factor it as (x - 7)(x + 7) = 0.",
+        "Set each factor equal to zero: x = 7 or x = -7.",
+        "Check both values: 7^2 - 49 = 0 and (-7)^2 - 49 = 0."
+      ],
+      "answer": "x = 7 or x = -7"
+    },
+    {
+      "prompt": "Solve 3x^2 - 12x = 0 and explain why dividing by x first is invalid.",
+      "steps": [
+        "Factor out the common term 3x: 3x(x - 4) = 0.",
+        "Set each factor equal to zero: 3x = 0 or x - 4 = 0.",
+        "So x = 0 or x = 4.",
+        "Dividing by x discards the solution x = 0, because division by zero is undefined.",
+        "Check both roots in the original equation: 3(0)^2 - 12(0) = 0 and 3(4)^2 - 12(4) = 0."
+      ],
+      "answer": "x = 0 or x = 4; dividing by x loses x = 0"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Solve x^2 + 7x + 10 = 0 by factoring.",
+      "answers": ["x = -5 or x = -2", "-5, -2"],
+      "hint": "Find two numbers with product 10 and sum 7."
+    },
+    {
+      "prompt": "Factor and solve x^2 - 9x = 0.",
+      "answers": ["x(x - 9) = 0; x = 0 or x = 9", "x = 0 or x = 9", "0, 9"],
+      "hint": "Factor out the common term x; do not divide by it."
+    },
+    {
+      "prompt": "Factor 2x^2 - 5x - 3.",
+      "answers": ["(2x + 1)(x - 3)", "(2x+1)(x-3)"],
+      "hint": "Multiply a and c to get -6, then find factors of -6 that add to -5."
+    },
+    {
+      "prompt": "Solve x^2 = 4x and explain the error in dividing both sides by x.",
+      "answers": ["x = 0 or x = 4; dividing by x discards x = 0", "0 and 4; division by x loses a root"],
+      "hint": "Subtract 4x from both sides first, then factor."
+    }
+  ],
+  "check": {
+    "prompt": "Solve x^2 - x - 12 = 0 by factoring.",
+    "answers": ["x = 4 or x = -3", "4, -3"],
+    "hint": "Find two numbers whose product is -12 and whose sum is -1."
+  }
+}

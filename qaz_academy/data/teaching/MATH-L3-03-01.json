@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "MATH-L3-03-01",
+  "title": "Right-Triangle Ratios",
+  "track": "mathematics",
+  "level": "L3",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L3-03-01.md",
+  "opening": "A 3-4-5 triangle and a 6-8-10 triangle have different sizes but the same acute angles. Which quantities change when the triangle is scaled, and which stay fixed?",
+  "worked": [
+    {
+      "prompt": "A right triangle has a 30° angle and hypotenuse 10 cm. Find both legs and the other acute angle, then check with Pythagoras.",
+      "steps": [
+        "Relative to the 30° angle, the unknown legs are the opposite side and the adjacent side; the hypotenuse is 10 cm.",
+        "sin 30° = opposite/10, so opposite = 10 sin 30° = 10(1/2) = 5 cm.",
+        "cos 30° = adjacent/10, so adjacent = 10 cos 30° = 10(√3/2) = 5√3 cm, approximately 8.66 cm.",
+        "The acute angles of a right triangle sum to 90°, so the other angle is 60°.",
+        "Check: 5² + (5√3)² = 25 + 75 = 100 = 10², and the hypotenuse is the longest side."
+      ],
+      "answer": "opposite 5 cm, adjacent 5√3 cm ≈ 8.66 cm, other angle 60°; 5² + (5√3)² = 10²"
+    },
+    {
+      "prompt": "A right triangle has opposite side 7 and hypotenuse 25 relative to angle θ. Find θ, the adjacent side and the other acute angle, then check with Pythagoras.",
+      "steps": [
+        "The known sides are the side opposite θ and the hypotenuse, so use sine: sin θ = 7/25 = 0.28.",
+        "The inverse sine gives θ = sin^-1(0.28), approximately 16.26°.",
+        "The adjacent side is sqrt(25² - 7²) = sqrt(625 - 49) = sqrt(576) = 24.",
+        "The other acute angle is approximately 90° - 16.26° = 73.74°.",
+        "Check: 7² + 24² = 49 + 576 = 625 = 25²."
+      ],
+      "answer": "θ ≈ 16.26°, adjacent side 24, other angle ≈ 73.74°; 7² + 24² = 25²"
+    },
+    {
+      "prompt": "A straight ramp rises at 12° to the horizontal over a horizontal run of 6 m. Find the height gained, the ramp length and the other acute angle, then check the result.",
+      "steps": [
+        "The height is opposite the 12° angle and the horizontal run is adjacent, so tan 12° = height/6.",
+        "height = 6 tan 12°, approximately 1.28 m.",
+        "The ramp length is the hypotenuse. cos 12° = 6/length, so length = 6/cos 12°, approximately 6.13 m.",
+        "The other acute angle is 90° - 12° = 78°.",
+        "Check before rounding: sqrt(6² + (6 tan 12°)²) = 6/cos 12°, because 1 + tan²θ = 1/cos²θ. The rounded values agree within the rounding error."
+      ],
+      "answer": "height ≈ 1.28 m, ramp length ≈ 6.13 m, other angle 78°; the unrounded values satisfy 6² + height² = length²"
+    },
+    {
+      "prompt": "A right triangle has opposite side 9 and adjacent side 12 relative to angle θ. Find θ, the hypotenuse and the other acute angle, then check with Pythagoras.",
+      "steps": [
+        "The known sides are opposite and adjacent, so use tangent: tan θ = 9/12 = 0.75.",
+        "The inverse tangent gives θ = tan^-1(0.75), approximately 36.87°.",
+        "The hypotenuse is sqrt(9² + 12²) = sqrt(81 + 144) = sqrt(225) = 15.",
+        "The other acute angle is approximately 90° - 36.87° = 53.13°.",
+        "Check: 9² + 12² = 81 + 144 = 225 = 15²."
+      ],
+      "answer": "θ ≈ 36.87°, hypotenuse 15, other angle ≈ 53.13°; 9² + 12² = 15²"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A right triangle has a 35° angle and hypotenuse 20. Find both legs.",
+      "answers": [
+        "opposite = 20 sin 35° ≈ 11.47; adjacent = 20 cos 35° ≈ 16.38",
+        "about 11.47 and 16.38"
+      ],
+      "hint": "Relative to 35°, use sine for the opposite leg and cosine for the adjacent leg."
+    },
+    {
+      "prompt": "A right triangle has opposite side 8 and adjacent side 15 relative to angle θ. Find θ and the hypotenuse.",
+      "answers": [
+        "tan θ = 8/15, so θ ≈ 28.07°; hypotenuse = 17",
+        "θ ≈ 28.07°, hypotenuse 17"
+      ],
+      "hint": "Tangent connects the two legs; Pythagoras gives the hypotenuse, and 8-15-17 is a Pythagorean triple."
+    },
+    {
+      "prompt": "A flagpole stands on level ground. From a point 25 m from its base, the angle of elevation to the top is 40°. Find the pole's height and the straight-line distance from the observation point to the top.",
+      "answers": [
+        "height = 25 tan 40° ≈ 20.98 m; line of sight = 25/cos 40° ≈ 32.64 m",
+        "about 20.98 m high and 32.64 m away"
+      ],
+      "hint": "The height is opposite the 40° angle and the 25 m distance is adjacent; use tangent for the height and cosine for the line of sight."
+    },
+    {
+      "prompt": "For an acute angle θ, sin θ = 0.6. Find cos θ and tan θ exactly.",
+      "answers": [
+        "cos θ = 0.8; tan θ = 0.75",
+        "cos θ = 4/5 and tan θ = 3/4"
+      ],
+      "hint": "A 3-4-5 triangle has sine 3/5; use cos²θ + sin²θ = 1, or scale that triangle."
+    }
+  ],
+  "check": {
+    "prompt": "Two ramps rise at the same 20° angle. One is 5 m long and the other is 10 m long. A student says the longer ramp must have the larger sine because its opposite side is longer. Correct the claim, and explain what stays fixed and what changes.",
+    "answers": [
+      "The sine stays the same because both ramps form similar right triangles: sin 20° = opposite/hypotenuse. The 10 m ramp has opposite ≈ 3.42 m and hypotenuse 10, giving 0.342; the 5 m ramp has opposite ≈ 1.71 m and hypotenuse 5, also 0.342. The longer ramp's sides double, but their ratio does not. The angle, and therefore sin, cos and tan, stay fixed; the side lengths change.",
+      "No: sine is a ratio, not a side length. Similar triangles make opposite/hypotenuse equal for the same angle, so sin 20° is the same for both ramps. Only the actual lengths scale."
+    ],
+    "hint": "Compare the two triangles by similarity and compute opposite/hypotenuse for a 20° angle; do not compare the opposite sides alone."
+  }
+}

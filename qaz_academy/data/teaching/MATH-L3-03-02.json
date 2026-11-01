@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "MATH-L3-03-02",
+  "title": "Radians and the Unit Circle",
+  "track": "mathematics",
+  "level": "L3",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L3-03-02.md",
+  "opening": "One radian is the angle that makes an arc equal to the radius. Why is that definition dimensionless, and how does the unit circle turn any angle into a pair of coordinates?",
+  "worked": [
+    {
+      "prompt": "Convert 0°, 30°, 45°, 60°, 90° and 180° to radians, then convert π/6, π/4 and π/3 back to degrees.",
+      "steps": [
+        "A full turn is 360° and also 2π radians, so multiply degrees by π/180.",
+        "0° = 0; 30° = π/6; 45° = π/4; 60° = π/3; 90° = π/2; 180° = π.",
+        "Reverse the conversion by multiplying radians by 180/π: π/6 = 30°, π/4 = 45° and π/3 = 60°.",
+        "Check the relationships: 30° + 60° = 90°, and π/6 + π/3 = π/2; 180° = π."
+      ],
+      "answer": "0, π/6, π/4, π/3, π/2, π radians; π/6 = 30°, π/4 = 45°, π/3 = 60°"
+    },
+    {
+      "prompt": "Find the exact sine and cosine for θ = π/6, 3π/4, 7π/6 and 5π/3, and identify the quadrant of each terminal point.",
+      "steps": [
+        "π/6 is in quadrant I with reference angle π/6, so its point is (√3/2, 1/2).",
+        "3π/4 is in quadrant II with reference angle π/4; cosine is negative and sine is positive, so the point is (-√2/2, √2/2).",
+        "7π/6 is in quadrant III with reference angle π/6; both coordinates are negative, so the point is (-√3/2, -1/2).",
+        "5π/3 is in quadrant IV with reference angle π/3; cosine is positive and sine is negative, so the point is (1/2, -√3/2).",
+        "Check every point on x² + y² = 1: 3/4 + 1/4 = 1, 1/2 + 1/2 = 1, 3/4 + 1/4 = 1 and 1/4 + 3/4 = 1."
+      ],
+      "answer": "QI: (√3/2, 1/2); QII: (-√2/2, √2/2); QIII: (-√3/2, -1/2); QIV: (1/2, -√3/2)"
+    },
+    {
+      "prompt": "A circle has radius 12 cm. Find the arc length intercepted by a central angle of 150°.",
+      "steps": [
+        "Convert the angle first: 150° × π/180 = 5π/6 radians.",
+        "Use s = rθ only with θ in radians: s = 12(5π/6) = 10π cm, approximately 31.42 cm.",
+        "Check by the fraction of the circumference: 150/360 = 5/12, and (5/12)(2π × 12) = 10π cm."
+      ],
+      "answer": "s = 10π cm ≈ 31.42 cm"
+    },
+    {
+      "prompt": "Find a coterminal angle between 0 and 2π for θ = -π/3, then give exact sine, cosine and tangent.",
+      "steps": [
+        "Add one full turn: -π/3 + 2π = 5π/3.",
+        "5π/3 lies in quadrant IV with reference angle π/3, so its unit-circle point is (1/2, -√3/2).",
+        "Therefore cos(-π/3) = 1/2 and sin(-π/3) = -√3/2.",
+        "tan(-π/3) = sin/cos = (-√3/2)/(1/2) = -√3.",
+        "Check: (1/2)² + (-√3/2)² = 1/4 + 3/4 = 1."
+      ],
+      "answer": "coterminal angle 5π/3; cos = 1/2, sin = -√3/2, tan = -√3"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Convert 135° to radians and 7π/4 radians to degrees.",
+      "answers": [
+        "135° = 3π/4; 7π/4 = 315°",
+        "3π/4 radians and 315°"
+      ],
+      "hint": "Multiply degrees by π/180 and radians by 180/π."
+    },
+    {
+      "prompt": "Find exact sine and cosine for θ = 5π/6, and state the quadrant.",
+      "answers": [
+        "quadrant II; cos 5π/6 = -√3/2, sin 5π/6 = 1/2",
+        "QII; (-√3/2, 1/2)"
+      ],
+      "hint": "5π/6 = π - π/6, so the reference angle is π/6; in quadrant II, x is negative and y is positive."
+    },
+    {
+      "prompt": "A circle has radius 9 cm. Find the arc length intercepted by a central angle of 2π/3 radians.",
+      "answers": [
+        "s = 9(2π/3) = 6π cm ≈ 18.85 cm",
+        "6π cm, about 18.85 cm"
+      ],
+      "hint": "The angle is already in radians, so use s = rθ directly."
+    },
+    {
+      "prompt": "Find exact sine and cosine for θ = 4π/3, and state the quadrant and reference angle.",
+      "answers": [
+        "quadrant III, reference angle π/3; cos = -1/2, sin = -√3/2",
+        "QIII; (-1/2, -√3/2), reference π/3"
+      ],
+      "hint": "4π/3 = π + π/3, so both coordinates of the unit-circle point are negative."
+    }
+  ],
+  "check": {
+    "prompt": "Two students convert 150°. One writes 150 × π/180 = 5π/6. The other writes 150 × 180/π ≈ 8594°. Which is correct, why is radian measure dimensionless, and how does the unit circle give sin(5π/6) and cos(5π/6) without a calculator?",
+    "answers": [
+      "The first conversion is correct: 150° × π/180 = 5π/6 radians, about 2.618. The second multiplies by the reciprocal and produces a meaningless number. A radian is arc length divided by radius, so its units cancel and the measure is dimensionless. The angle 5π/6 is in quadrant II with reference angle π/6, so its unit-circle point is (-√3/2, 1/2). Therefore cos(5π/6) = -√3/2 and sin(5π/6) = 1/2; the signs come from the quadrant, and x² + y² = 1 checks the point.",
+      "150 × π/180 = 5π/6 is correct; 150 × 180/π applies the reverse factor to a degree value and produces a meaningless number. Radians are dimensionless because θ = s/r is a ratio of two lengths. 5π/6 = π - π/6 sits in quadrant II, so the QI point (√3/2, 1/2) reflects to (-√3/2, 1/2): cos = -√3/2, sin = 1/2."
+    ],
+    "hint": "Use the conversion factor π/180 for degrees to radians. Locate 5π/6 as π − π/6 and reflect the quadrant-I point across the y-axis."
+  }
+}

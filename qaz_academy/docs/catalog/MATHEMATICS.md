@@ -338,7 +338,7 @@ A complete mathematics ladder from place value through algebra, geometry, functi
 
 | Lesson | Title | Focus | Task | Evidence | Min | Pack |
 |---|---|---|---|---|---|---|
-| MATH-L3-01-01 | Factoring and Roots | Factoring turns a product into a set of zero conditions; a product is zero only if a factor is zero. | Factor six quadratics and solve each by the zero-product property. | Six factorisations with root checks. | 55 | yes |
+| MATH-L3-01-01 | Factoring and Roots | Factoring rewrites a sum as a product; the zero-product property then turns that product into a set of zero conditions. | Factor six quadratics and solve each by the zero-product property. | Six factorisations with root checks. | 55 | yes |
 | MATH-L3-01-02 | Completing the Square | Completing the square rewrites a quadratic as a shifted square, exposing the vertex and the roots. | Complete the square for three quadratics and derive the quadratic formula once. | Three completed-square forms and the formula derivation. | 60 | yes |
 | MATH-L3-01-03 | The Discriminant and Models | The discriminant classifies the roots without solving; the model's domain decides whether those roots mean anything. | Classify four quadratics by discriminant, then solve one applied problem and reject an invalid root. | A discriminant table and an applied solution with a rejected root. | 60 | yes |
 
@@ -390,7 +390,7 @@ A complete mathematics ladder from place value through algebra, geometry, functi
 |---|---|---|---|---|---|---|
 | MATH-L3-03-01 | Right-Triangle Ratios | Sine, cosine and tangent are ratios relative to a chosen angle, not fixed sides. | Solve four right triangles using the correct ratio and check with Pythagoras. | Four solutions with the ratio choice justified. | 55 | yes |
 | MATH-L3-03-02 | Radians and the Unit Circle | A radian is an arc-length ratio; the unit circle turns angle into coordinates. | Convert six angles and find exact sine/cosine for four unit-circle points. | A conversion table and a unit-circle diagram. | 60 | yes |
-| MATH-L3-03-03 | Periodic Models | Amplitude, period, phase and midline describe a periodic model before any data are fitted. | Model a daily temperature cycle, graph it and interpret each parameter. | A function, a graph and a parameter interpretation. | 60 | yes |
+| MATH-L3-03-03 | Periodic Models | Amplitude, period, phase and midline describe a periodic model before any data are fitted. | Build two sinusoidal models from a graph and a table, then interpret their amplitude, period and midline. | Two equations, a labelled graph and a one-paragraph interpretation. | 60 | yes |
 
 ### MATH-L3-04 — Sequences and Series
 

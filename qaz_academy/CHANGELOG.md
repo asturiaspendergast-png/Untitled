@@ -1,5 +1,192 @@
 # QAZ Academy — version record
 
+## 5.4.38 — 2026-11-01 · finite sums pair, shift and subtract
+
+`MATH-L3-04-02` (Finite Series) now has an authored pack and delivery script. It derives the
+arithmetic sum by pairing terms, applies the geometric sum formula through a shifted subtraction,
+handles term counts and the special case `r = 1`, and totals two 20-year salary offers.
+
+- `data/teaching/MATH-L3-04-02.json` — four worked examples, four practice items with hints, and a
+  check that solves for an arithmetic term count before evaluating a geometric sum.
+- The lesson has ten reference terms, including partial sum, summation notation and closed form for
+  a sum.
+- The teaching-script total is 38; Sequences and Series now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L3-04-03` (Induction and
+Proof).
+
+## 5.4.37 — 2026-11-01 · sequences distinguish adding from multiplying
+
+`MATH-L3-04-01` (Arithmetic and Geometric Sequences) now has an authored pack and delivery
+script. It derives recurrence and closed forms from constant differences and ratios, distinguishes
+linear from exponential growth, classifies sequences that are neither, and compares two salary
+offers whose long-run ordering reverses.
+
+- `data/teaching/MATH-L3-04-01.json` — four worked examples, four practice items with hints, and a
+  check finding the first term above 500 in an arithmetic and a geometric sequence.
+- The lesson has ten reference terms, including common difference, common ratio, recurrence and
+  closed form.
+- The teaching-script total is 37; Sequences and Series now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L3-04-02` (Finite
+Series).
+
+## 5.4.36 — 2026-11-01 · periodic models close the trigonometry module
+
+`MATH-L3-03-03` (Periodic Models) now has an authored pack and delivery script. It reads amplitude,
+period, midline and phase shift from a sinusoidal equation, builds models from tide and temperature
+extrema, solves a Ferris-wheel height equation within one cycle, and predicts a value from a fitted
+daily cycle. The mastery check asks for a model from a maximum and minimum and every midline crossing
+in a closed interval.
+
+- `data/teaching/MATH-L3-03-03.json` — four worked examples, four practice items with hints, and a
+  check connecting amplitude, period, phase and midline.
+- The lesson has ten reference terms, including cycle, frequency, phase shift and angular frequency.
+- All three trigonometry lessons are now authored; the teaching-script total is 36.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L3-04-01` (Arithmetic and
+Geometric Sequences).
+
+## 5.4.35 — 2026-11-01 · audit the authored mathematics lessons
+
+An eight-lesson audit checked every delivery script, generated pack, practice answer and worked
+numeric claim across the authored L3 mathematics sequence. Three defects were repaired:
+
+- `MATH-L3-01-03` had been left as a self-referential `deep=` stub. It now generates a full
+  13-part pack with four worked examples, four practice items and ten terminology entries.
+- The factoring capability said that factoring turns a product into zero conditions. It now says
+  that factoring rewrites a sum as a product and that the zero-product property creates the zero
+  conditions. The quadratic definition also states explicitly that `a` is not zero.
+- The radian check no longer calls the reciprocal-factor error a simple reverse conversion; it now
+  says that applying the reverse factor to a degree value produces a meaningless number.
+
+All eight authored packs now have four worked examples, four practice items, a check and all 13
+sections. Numeric checks passed, as did the full QAZ suite (131 tests), catalog validation
+(0 errors, 0 warnings) and `git diff --check`. The catalog remains at 120 modules and 368 lessons.
+
+## 5.4.34 — 2026-11-01 · radians make the unit circle a coordinate map
+
+`MATH-L3-03-02` (Radians and the Unit Circle) now has an authored pack and a delivery script. The
+lesson converts six angles between degrees and radians, finds exact sine and cosine for four
+unit-circle points across all four quadrants, derives arc length from `s = rθ`, and uses a coterminal
+angle to evaluate a negative angle. Its closing check distinguishes the two conversion factors and
+explains why radian measure is dimensionless because it is arc length divided by radius.
+
+- `data/teaching/MATH-L3-03-02.json` — opening question, four worked examples, four practice items
+  with hints, and a mastery check connecting conversion, reference angles and coordinates.
+- The teaching-script test covers all 35 scripts; Trigonometry now has two authored lessons.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons. The next lesson
+is `MATH-L3-03-03` (Periodic Models).
+
+## 5.4.33 — 2026-11-01 · right-triangle ratios stay fixed when the triangle scales
+
+`MATH-L3-03-01` (Right-Triangle Ratios) now has an authored pack and a delivery script, opening the
+authored Trigonometry sequence. The lesson defines sine, cosine and tangent relative to a chosen
+acute angle, solves four right triangles with different known quantities, and checks every result
+with Pythagoras. It uses a 30-60-90 triangle, a 7-24-25 triangle, a 12° ramp and a 9-12-15 triangle;
+the closing check explains why a 5 m and a 10 m ramp at the same angle have the same sine even though
+their opposite sides differ.
+
+- `data/teaching/MATH-L3-03-01.json` — opening question, four worked examples, four practice items
+  with hints, and a similarity check on scaling.
+- The teaching-script test covers all 34 scripts; Trigonometry now has its first authored lesson.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons. The next lesson
+is `MATH-L3-03-02` (Radians and the Unit Circle).
+
+## 5.4.32 — 2026-11-01 · growth and decay become straight lines when ratios are logged
+
+`MATH-L3-02-03` (Growth, Decay and Log Scales) now has an authored pack and a delivery script,
+completing the authored lessons in Exponentials and Logarithms. The lesson models 5% growth and 15%
+decay, solves doubling and half-life times with logarithms, and compares `G(t) = 100 * 2^t` with
+`D(t) = 100 * (1/2)^t` on a base-10 log plot. Their slopes are `+0.301` and `-0.301` per step: equal
+ratios occupy equal distances, so a straight log plot means exponential change rather than linear
+growth.
+
+- `data/teaching/MATH-L3-02-03.json` — opening question, four worked examples, four practice items
+  with hints, and a mastery check interpreting log-plot slopes.
+- The teaching-script test covers all 33 scripts; all three lessons in the module now have authored
+  packs and delivery scripts.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons. The next
+mathematics module is Trigonometry, beginning with `MATH-L3-03-01` (Right-Triangle Ratios).
+
+## 5.4.31 — 2026-11-01 · logarithms restate exponents before evaluating
+
+`MATH-L3-02-02` (Logarithms) now has an authored pack and a delivery script. The lesson converts
+between exponential and logarithmic form, evaluates exact logs without a calculator, distinguishes
+common and natural logarithms, and keeps the domain conditions `b > 0`, `b != 1` and `x > 0`
+visible. It uses the mistaken claim `log_2(-8) = 3` to show why a negative argument cannot be
+repaired by switching to a negative base.
+
+- `data/teaching/MATH-L3-02-02.json` — opening question, four worked examples, four practice items
+  with hints, and a mastery check on the logarithm domain.
+- Exponentials and Logarithms now has two authored lessons; the teaching-script test covers all
+  32 scripts.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons.
+
+## 5.4.30 — 2026-11-01 · exponent laws count factors before applying shortcuts
+
+`MATH-L3-02-01` (Exponent Laws) now has an authored pack and a delivery script. The pack derives the
+product, quotient and power laws from repeated multiplication, applies zero and negative exponents,
+and keeps the matching-base and nonzero-denominator restrictions visible. It also shows why
+`((-3)^2)^(1/2)` is `3`, while `(-3)^(2 * 1/2)` is `-3`, so the power-of-a-power law needs a domain
+check for fractional exponents. It defines base, exponent, product law, quotient law,
+power-of-a-power law, negative exponent, zero exponent and rational exponent.
+
+- `data/teaching/MATH-L3-02-01.json` — opening question, four worked examples, four practice items
+  with hints, and a mastery check comparing `((-3)^2)^(1/2)` with `(-3)^(2 * 1/2)`.
+- Exponentials and Logarithms now has its first lesson authored; the teaching-script test covers all
+  31 scripts.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons.
+
+## 5.4.29 — 2026-11-01 · the discriminant classifies before the model judges
+
+`MATH-L3-01-03` (The Discriminant and Models) now has a delivery script for its existing deep pack.
+It classifies quadratics with zero, negative and positive discriminants, connects each sign to the
+number of x-intercepts, solves a projectile model, and rejects a negative time because it lies outside
+the model's domain. It defines discriminant, standard form, repeated root, domain, extraneous root and
+projectile model.
+
+- `data/teaching/MATH-L3-01-03.json` — opening question, four worked examples, four practice items
+  with hints, and a mastery check solving `-5t^2 + 20t + 25 = 0` as `t = 5`, rejecting `t = -1`.
+- Quadratics now has all three lessons authored, with a delivery script for each; the teaching-script
+  test covers all 30 scripts.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons.
+
+## 5.4.28 — 2026-11-01 · completing the square exposes the vertex
+
+`MATH-L3-01-02` (Completing the Square) now has an authored pack and a delivery script. The pack
+builds perfect-square trinomials, balances the added term, handles a non-monic quadratic by factoring
+first, reads vertex form, derives the quadratic formula from `ax^2 + bx + c = 0`, and checks exact
+roots. It defines completing the square, perfect-square trinomial, vertex form, vertex, axis of
+symmetry and the square-root property.
+
+- `data/teaching/MATH-L3-01-02.json` — opening question, four worked examples, four practice items
+  with hints, and a mastery check solving `x^2 - 6x + 2 = 0` as `3 ± sqrt(7)`.
+- Quadratics now has two of its three lessons authored; the teaching-script test covers all 29
+  scripts.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons.
+
+## 5.4.27 — 2026-11-01 · quadratics begin by factoring before solving
+
+`MATH-L3-01-01` (Factoring and Roots) now has an authored pack and a delivery script. The pack
+factors monic and non-monic trinomials, recognises a difference of squares, factors out a common
+term before applying the zero-product property, and explains why dividing by a variable can discard
+a root. It defines quadratic, factor, root, zero-product property, difference of squares and greatest
+common factor.
+
+- `data/teaching/MATH-L3-01-01.json` — opening question, four worked examples, four practice items
+  with hints, and a mastery check solving `x^2 - x - 12 = 0` as `4` or `-3`.
+- Quadratics now has its first authored lesson; the teaching-script test covers all 28 scripts.
+
+The catalog still has 368 lessons; this release adds teaching material, not lessons.
+
 ## 5.4.26 — 2026-10-30 · feasible regions are intersections, not collections of shaded sides
 
 `MATH-L2-04-03` (Inequalities and Feasible Regions) now has an authored pack and a delivery script.

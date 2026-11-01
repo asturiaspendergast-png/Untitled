@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "MATH-L3-04-02",
+  "title": "Finite Series",
+  "track": "mathematics",
+  "level": "L3",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L3-04-02.md",
+  "opening": "A sequence lists terms; a series adds them. Why can pairing the first and last terms turn a long arithmetic sum into a short formula, and why does a geometric sum need a different move?",
+  "worked": [
+    {
+      "prompt": "Find the sum 3 + 7 + 11 + ... + 99.",
+      "steps": [
+        "The terms form an arithmetic sequence with a_1 = 3 and common difference d = 4.",
+        "Find the number of terms: n = (99 - 3)/4 + 1 = 25.",
+        "Use S_n = n/2(a_1 + a_n): S_25 = 25/2(3 + 99) = 25/2(102).",
+        "So S_25 = 25 × 51 = 1275.",
+        "Check by pairing: 3 + 99 = 102, 7 + 95 = 102, and so on. There are 12 pairs plus the middle term 51, giving 12 × 102 + 51 = 1275."
+      ],
+      "answer": "1275"
+    },
+    {
+      "prompt": "Find the sum of the first 20 terms of the arithmetic sequence 7, 11, 15, ... .",
+      "steps": [
+        "The first term is 7 and the common difference is 4.",
+        "The 20th term is a_20 = 7 + 4(20 - 1) = 83.",
+        "Use S_n = n/2(a_1 + a_n): S_20 = 20/2(7 + 83) = 10 × 90.",
+        "The sum is 900.",
+        "Check with the equivalent form: S_20 = 20/2(2 × 7 + 19 × 4) = 10(14 + 76) = 900."
+      ],
+      "answer": "900"
+    },
+    {
+      "prompt": "Evaluate the finite geometric series 3 + 6 + 12 + ... + 1536.",
+      "steps": [
+        "The first term is 3 and the common ratio is 2.",
+        "Write 1536 = 3 × 2^9, so the last term is a_10 and there are 10 terms.",
+        "Use S_n = a_1(1 - r^n)/(1 - r): S_10 = 3(1 - 2^10)/(1 - 2).",
+        "Since 2^10 = 1024 and 1 - 2 = -1, S_10 = 3(1 - 1024)/(-1) = 3 × 1023.",
+        "The sum is 3069. Check that the last term is 3 × 2^9 = 1536 and that the formula used n = 10, not n = 9."
+      ],
+      "answer": "3069"
+    },
+    {
+      "prompt": "Two 20-year salary offers both start at $40,000. Offer A rises by $2,000 each year; Offer B rises by 4% each year. Find the total salary under each offer over 20 years.",
+      "steps": [
+        "Offer A is arithmetic with a_1 = 40,000 and a_20 = 40,000 + 2,000(19) = 78,000.",
+        "Its total is S_A = 20/2(40,000 + 78,000) = 10 × 118,000 = 1,180,000 dollars.",
+        "Offer B is geometric with a_1 = 40,000, r = 1.04 and n = 20.",
+        "Its total is S_B = 40,000(1.04^20 - 1)/(1.04 - 1). Since 1.04^20 ≈ 2.1911, S_B ≈ 40,000(1.1911/0.04) ≈ 1,191,123 dollars.",
+        "The geometric offer pays about $11,123 more over 20 years, even though the arithmetic offer is higher in the early years. The geometric total is the sum of the terms, not the 20th term alone."
+      ],
+      "answer": "Offer A: $1,180,000; Offer B: approximately $1,191,123"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Find the sum 4 + 9 + 14 + ... + 64.",
+      "answers": [
+        "13 terms; sum = 442",
+        "n = (64 - 4)/5 + 1 = 13; S = 13/2(68) = 442"
+      ],
+      "hint": "Find the number of terms first: n = (last - first)/difference + 1."
+    },
+    {
+      "prompt": "Find the sum of the first 8 terms of the geometric series 2 + 6 + 18 + ... .",
+      "answers": [
+        "6560",
+        "a_1 = 2, r = 3, n = 8; S_8 = 2(3^8 - 1)/(3 - 1) = 6560"
+      ],
+      "hint": "Use S_n = a_1(1 - r^n)/(1 - r), or its equivalent with r - 1 in numerator and denominator."
+    },
+    {
+      "prompt": "Evaluate the sum from k = 1 to 20 of (3k + 2).",
+      "answers": [
+        "670",
+        "3(1 + 2 + ... + 20) + 20(2) = 3(210) + 40 = 670"
+      ],
+      "hint": "Split the sum into a multiple of the first 20 positive integers and 20 copies of 2."
+    },
+    {
+      "prompt": "A theatre has 24 rows. The first row has 18 seats, and each row has 2 more seats than the row before it. How many seats are in the theatre?",
+      "answers": [
+        "984 seats",
+        "last row = 18 + 2(23) = 64; S = 24/2(18 + 64) = 984"
+      ],
+      "hint": "This is an arithmetic series with 24 terms, first term 18 and difference 2."
+    }
+  ],
+  "check": {
+    "prompt": "The arithmetic series 5 + 8 + 11 + ... has sum 1550. Find the number of terms and the last term. Then compute the sum of the first 6 terms of the geometric series 2 + 10 + 50 + ... .",
+    "answers": [
+      "For the arithmetic series, S_n = n/2(2(5) + (n - 1)3) = n/2(3n + 7). Setting this equal to 1550 gives 3n² + 7n - 3100 = 0, whose positive solution is n = 31. The last term is 5 + 3(30) = 95, and 31/2(5 + 95) = 1550. For the geometric series, r = 5 and S_6 = 2(5^6 - 1)/(5 - 1) = 2(15,624)/4 = 7812.",
+      "Arithmetic: n = 31 terms, last term 95. Geometric: S_6 = 7812."
+    ],
+    "hint": "Write the arithmetic sum in terms of n, solve the quadratic, then check the last term. For the geometric sum use a_1 = 2, r = 5 and n = 6."
+  }
+}

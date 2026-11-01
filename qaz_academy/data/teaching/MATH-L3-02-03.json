@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "id": "MATH-L3-02-03",
+  "title": "Growth, Decay and Log Scales",
+  "track": "mathematics",
+  "level": "L3",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L3-02-03.md",
+  "opening": "A doubling process and a halving process both become straight lines on a log plot. Why, and how does the sign of the slope distinguish them?",
+  "worked": [
+    {
+      "prompt": "A town has 20,000 people and grows 5% per year. Write an exponential model and check the first two years.",
+      "steps": [
+        "A 5% increase multiplies the current population by 1 + 0.05 = 1.05.",
+        "Let t be years after the start: P(t) = 20000(1.05)^t.",
+        "P(0) = 20000, P(1) = 21000, and P(2) = 22050.",
+        "Check the ratios: 21000 / 20000 = 1.05 and 22050 / 21000 = 1.05. The increase is 5% of the current value, not 5% of the original value every year."
+      ],
+      "answer": "P(t) = 20000(1.05)^t; 21,000 after 1 year and 22,050 after 2 years"
+    },
+    {
+      "prompt": "A machine worth $12,000 loses 15% of its value each year. Write a decay model and find its value after two years.",
+      "steps": [
+        "Losing 15% leaves 85% of the value, so the multiplier is 1 - 0.15 = 0.85.",
+        "Let t be years after purchase: V(t) = 12000(0.85)^t.",
+        "V(1) = 10200 and V(2) = 8670.",
+        "Check the ratio: 8670 / 10200 = 0.85, so each year multiplies the previous value by the same factor."
+      ],
+      "answer": "V(t) = 12000(0.85)^t; $8,670 after 2 years"
+    },
+    {
+      "prompt": "Use logarithms to find the doubling time at 5% annual growth and the half-life at 15% annual decay.",
+      "steps": [
+        "Doubling means solving 1.05^t = 2. Take natural logs: t = ln 2 / ln 1.05.",
+        "t is approximately 14.2 years, so the population doubles about every 14.2 years.",
+        "Halving means solving 0.85^t = 0.5. Take natural logs: t = ln 0.5 / ln 0.85.",
+        "t is approximately 4.27 years, so the machine's value halves about every 4.27 years. Check: 1.05^14.2 is approximately 2, and 0.85^4.27 is approximately 0.5."
+      ],
+      "answer": "Doubling time is about 14.2 years; half-life is about 4.27 years."
+    },
+    {
+      "prompt": "Put G(t) = 100 * 2^t and D(t) = 100 * (1/2)^t on a base-10 log scale. What are the slopes, and what do they mean?",
+      "steps": [
+        "Take base-10 logs: log10 G(t) = log10 100 + t log10 2 = 2 + 0.301t.",
+        "Likewise, log10 D(t) = 2 - 0.301t.",
+        "At t = 0 both logs are 2; at t = 1 they are 2.301 and 1.699; at t = 2 they are 2.602 and 1.398. Equal time steps add or subtract the same vertical amount.",
+        "Both graphs are straight lines. The positive slope means doubling per step; the negative slope means halving per step. Equal ratios occupy equal distances."
+      ],
+      "answer": "Slopes are +0.301 and -0.301 per step; the first doubles each step, the second halves each step."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A culture starts with 800 cells and grows 7% per hour. Write the model and find the population after 3 hours.",
+      "answers": [
+        "N(t) = 800(1.07)^t; N(3) = 800(1.07)^3 is approximately 980 cells",
+        "N(t) = 800(1.07)^t; about 980 cells"
+      ],
+      "hint": "A 7% increase multiplies by 1.07. Substitute t = 3 and round only at the end."
+    },
+    {
+      "prompt": "A car worth $25,000 loses 20% of its value each year. Write the model and find its value after 2 years.",
+      "answers": ["V(t) = 25000(0.8)^t; $16,000"],
+      "hint": "Keeping 80% of the value means multiplying by 0.8 each year."
+    },
+    {
+      "prompt": "Find the doubling time for 4% annual growth and the half-life for 12% annual decay.",
+      "answers": [
+        "ln 2 / ln 1.04 is approximately 17.7 years; ln 0.5 / ln 0.88 is approximately 5.42 years",
+        "About 17.7 years to double; about 5.42 years to halve"
+      ],
+      "hint": "Solve 1.04^t = 2 and 0.88^t = 0.5 by taking natural logarithms."
+    },
+    {
+      "prompt": "A log plot has a slope of 0.4 per year. What constant factor does that represent, and is the quantity growing or decaying?",
+      "answers": [
+        "10^0.4 is approximately 2.51, so the quantity grows by about 151% per year",
+        "About 2.51 times per year; growth because the slope is positive"
+      ],
+      "hint": "The slope is log10 b. Undo the log with b = 10^0.4."
+    }
+  ],
+  "check": {
+    "prompt": "A student claims that a straight line on a log plot means the quantity is growing linearly. Correct the claim, explain what the slope measures, and interpret slopes of +0.301 and -0.301 per year.",
+    "answers": [
+      "A straight line on a log-y plot means log y changes linearly, so y is multiplied by the same factor each year, not increased by the same amount. The slope is log10 b: +0.301 means b = 10^0.301 is approximately 2, so the quantity doubles each year; -0.301 means b is approximately 1/2, so it halves each year. Both are exponential; linear growth would curve on a log plot.",
+      "The line is exponential, not linear. The slope is the logarithm of the constant factor: +0.301 doubles and -0.301 halves per year."
+    ],
+    "hint": "Translate the slope back through the logarithm: b = 10^slope."
+  }
+}
