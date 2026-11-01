@@ -1,5 +1,21 @@
 # QAZ Academy — version record
 
+## 5.4.46 — 2026-11-01 · probability rules respect the sample space
+
+`MATH-L4-03-01` (Probability Rules) now has an authored pack and delivery script. It counts a
+two-dice sample space, applies the addition rule to overlapping card events, conditions on a
+two-way table, and samples counters without replacement. The mastery check separates overlap from
+independence and uses the product test.
+
+- `data/teaching/MATH-L4-03-01.json` — four worked examples, four practice items with hints, and a
+  check that states the sample space before using union, conditional and independence rules.
+- The lesson has ten reference terms, including complement, mutually exclusive, conditional
+  probability, multiplication rule and independence.
+- The teaching-script total is 46; Probability and Statistics now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L4-03-02` (Describing
+Data).
+
 ## 5.4.45 — 2026-11-01 · substitution reverses chains, parts reverse products
 
 `MATH-L4-02-03` (Substitution and Parts) now has an authored pack and delivery script. It evaluates

@@ -3057,7 +3057,86 @@ def build() -> dict[str, Any]:
                    "Probability is a measure on outcomes; conditional probability changes the sample space.",
                    "Solve five probability problems, including one conditional and one independence check.",
                    "Five solutions with the sample space stated.",
-                   minutes=60, tags=["probability", "engine:e_prob"]),
+                   minutes=60, tags=["probability", "engine:e_prob"],
+                   why=(
+                       """A probability model starts with a sample space Ω, the set of all
+                       possible outcomes, and assigns a number between 0 and 1 to every event.
+                       The whole sample space has probability 1, and disjoint events add. When
+                       outcomes are equally likely, an event's probability is its number of
+                       outcomes divided by the size of the sample space. The complement rule,
+                       P(A') = 1 - P(A), is often the shortest route when “at least one” or “not”
+                       is easier to count. The addition rule,
+                       P(A ∪ B) = P(A) + P(B) - P(A ∩ B), subtracts the overlap so it is not
+                       counted twice; mutually exclusive events have empty intersection and need
+                       no subtraction. Conditional probability restricts the sample space to B:
+                       P(A|B) = P(A ∩ B)/P(B), provided P(B) > 0. This is not the same as
+                       P(B|A); the condition changes the denominator and the interpretation. The
+                       multiplication rule rearranges the definition:
+                       P(A ∩ B) = P(A|B)P(B). Events are independent exactly when
+                       P(A ∩ B) = P(A)P(B), equivalently P(A|B) = P(A) when the condition has
+                       positive probability. Independence is a mathematical relationship, not a
+                       claim that one event causes or excludes the other. Mutually exclusive events
+                       with positive probability are not independent: if one occurs, the other
+                       cannot. A two-way table organises counts and makes the relevant row,
+                       column and total denominators visible. Sampling without replacement changes
+                       the denominator and often the numerator, so later probabilities are
+                       conditional on earlier draws. Check that every probability lies in [0,1],
+                       that a union does not exceed 1, and that the sample space and event
+                       definitions are stated before calculating."""
+                   ),
+                   example=(
+                       """**Example 1 - count a sample space.** Roll two fair six-sided dice. The
+                       sample space has 36 ordered outcomes. The sum is 7 in the six pairs
+                       (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) and (6, 1), so
+                       P(sum = 7) = 6/36 = 1/6. By the complement rule,
+                       P(sum ≠ 7) = 1 - 1/6 = 5/6. The order matters: (1, 6) and (6, 1) are
+                       distinct outcomes in the sample space.
+
+                       **Example 2 - subtract the overlap.** Draw one card from a standard
+                       52-card deck. Let H be “heart” and K be “king.” There are 13 hearts and
+                       4 kings, but the king of hearts is in both events. Therefore
+                       P(H ∪ K) = P(H) + P(K) - P(H ∩ K)
+                       = 13/52 + 4/52 - 1/52 = 16/52 = 4/13. Without the subtraction, the
+                       king of hearts would be counted twice.
+
+                       **Example 3 - condition on a row or column.** In a group of 100 students,
+                       60 study mathematics, 45 study science, and 30 study both. The conditional
+                       probability of mathematics given science is P(M|S) = 30/45 = 2/3, because
+                       the denominator is now the 45 science students, not all 100. The reverse
+                       conditional is P(S|M) = 30/60 = 1/2. The events are not independent:
+                       P(M)P(S) = 0.60 · 0.45 = 0.27, while P(M ∩ S) = 0.30. Equivalently,
+                       P(M|S) = 0.666... differs from P(M) = 0.60.
+
+                       **Example 4 - sample without replacement.** A bag has 5 red and 3 blue
+                       counters. Draw two without replacement. The first draw is red with
+                       probability 5/8. Given that the first is red, 4 red and 3 blue remain, so
+                       P(second red | first red) = 4/7. The multiplication rule gives
+                       P(both red) = (5/8)(4/7) = 20/56 = 5/14. The second draw is conditional
+                       because the first draw changed the composition of the bag.
+
+                       **Procedure.** Define the sample space and each event before calculating.
+                       Count equally likely outcomes when that model is justified. Use the
+                       complement for “not” or “at least one,” and the addition rule when events
+                       overlap. For a conditional probability, restrict the denominator to the
+                       conditioning event. For a joint probability, multiply along a branch or use
+                       the two-way table. To test independence, compare P(A ∩ B) with P(A)P(B),
+                       or compare P(A|B) with P(A). Keep mutually exclusive and independent
+                       separate, and update the denominator when sampling without replacement.
+                       Finish by checking that the result is between 0 and 1 and that it answers
+                       the event actually asked for."""
+                   ),
+                   terms=[
+                       ("sample space", "the set Ω of all possible outcomes of an experiment"),
+                       ("event", "a subset of the sample space, such as “the sum is 7”"),
+                       ("probability measure", "a rule assigning each event a number in [0, 1], with P(Ω) = 1 and disjoint events adding"),
+                       ("complement", "the event that A does not occur, with P(A') = 1 - P(A)"),
+                       ("mutually exclusive", "events with empty intersection, so they cannot occur together"),
+                       ("addition rule", "the rule P(A ∪ B) = P(A) + P(B) - P(A ∩ B)"),
+                       ("conditional probability", "the probability of A given B, P(A|B) = P(A ∩ B)/P(B) when P(B) > 0"),
+                       ("multiplication rule", "the rule P(A ∩ B) = P(A|B)P(B) = P(B|A)P(A)"),
+                       ("independence", "the relationship P(A ∩ B) = P(A)P(B), equivalently P(A|B) = P(A) when defined"),
+                       ("two-way table", "a cross-tabulation of counts or probabilities for two categorical variables"),
+                   ]),
             lesson("MATH-L4-03", 2, "Describing Data",
                    "Centre and spread answer different questions; a mean without a spread can mislead.",
                    "Compute mean, median, range and standard deviation for two datasets and compare them.",

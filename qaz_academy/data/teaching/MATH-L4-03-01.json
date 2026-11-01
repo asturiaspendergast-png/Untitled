@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "MATH-L4-03-01",
+  "title": "Probability Rules",
+  "track": "mathematics",
+  "level": "L4",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L4-03-01.md",
+  "opening": "A probability is always relative to a sample space. Why does conditioning shrink that space, and why is an overlap not evidence of independence?",
+  "worked": [
+    {
+      "prompt": "Two fair six-sided dice are rolled. Find P(sum = 7) and P(sum ≠ 7).",
+      "steps": [
+        "The sample space has 36 ordered outcomes, because each die has six faces.",
+        "The sum is 7 in the six pairs (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) and (6, 1).",
+        "Therefore P(sum = 7) = 6/36 = 1/6.",
+        "By the complement rule, P(sum ≠ 7) = 1 - 1/6 = 5/6."
+      ],
+      "answer": "P(sum = 7) = 1/6; P(sum ≠ 7) = 5/6."
+    },
+    {
+      "prompt": "One card is drawn from a standard 52-card deck. Find the probability that it is a heart or a king.",
+      "steps": [
+        "There are 13 hearts and 4 kings, but the king of hearts belongs to both events.",
+        "Apply the addition rule: P(H ∪ K) = P(H) + P(K) - P(H ∩ K).",
+        "Substitute: 13/52 + 4/52 - 1/52 = 16/52.",
+        "Simplify: 16/52 = 4/13."
+      ],
+      "answer": "4/13"
+    },
+    {
+      "prompt": "In a group of 100 students, 60 study mathematics, 45 study science, and 30 study both. Find P(mathematics | science), P(science | mathematics), and test whether the events are independent.",
+      "steps": [
+        "Conditioning on science restricts the sample space to the 45 science students: P(M|S) = 30/45 = 2/3.",
+        "Conditioning on mathematics uses the 60 mathematics students: P(S|M) = 30/60 = 1/2.",
+        "For independence, compare P(M ∩ S) with P(M)P(S).",
+        "P(M ∩ S) = 30/100 = 0.30, while P(M)P(S) = 0.60 · 0.45 = 0.27.",
+        "The values differ, so the events are not independent. Equivalently, P(M|S) = 0.666... differs from P(M) = 0.60."
+      ],
+      "answer": "P(M|S) = 2/3; P(S|M) = 1/2; the events are not independent because 0.30 ≠ 0.27."
+    },
+    {
+      "prompt": "A bag has 5 red and 3 blue counters. Two are drawn without replacement. Find the probability that both are red.",
+      "steps": [
+        "The first draw is red with probability 5/8.",
+        "Given a red first draw, 4 red and 3 blue remain, so P(second red | first red) = 4/7.",
+        "Use the multiplication rule: P(both red) = P(first red) · P(second red | first red).",
+        "Compute: (5/8)(4/7) = 20/56 = 5/14."
+      ],
+      "answer": "5/14"
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A fair six-sided die is rolled. Find the probability that the result is even or greater than 4.",
+      "answers": [
+        "2/3",
+        "Even outcomes are {2, 4, 6}, outcomes greater than 4 are {5, 6}, and the overlap is {6}. The union has 4 outcomes: 3/6 + 2/6 - 1/6 = 4/6 = 2/3."
+      ],
+      "hint": "Use the addition rule and subtract the outcome that belongs to both events."
+    },
+    {
+      "prompt": "One card is drawn from a standard deck. Find the probability that it is a face card or a spade.",
+      "answers": [
+        "11/26",
+        "There are 12 face cards and 13 spades, with 3 face cards that are spades. The probability is 12/52 + 13/52 - 3/52 = 22/52 = 11/26."
+      ],
+      "hint": "The jack, queen and king of spades are counted in both categories."
+    },
+    {
+      "prompt": "In a survey of 200 customers, 120 drink coffee, 80 drink tea, and 50 drink both. Find P(coffee | tea) and decide whether coffee and tea are independent.",
+      "answers": [
+        "P(coffee | tea) = 5/8; the events are not independent because 0.25 ≠ 0.24.",
+        "Condition on tea: 50/80 = 5/8. For independence, compare P(C ∩ T) = 50/200 = 0.25 with P(C)P(T) = (120/200)(80/200) = 0.6 · 0.4 = 0.24. They differ, so the events are dependent."
+      ],
+      "hint": "Use the tea drinkers as the denominator for the conditional probability, then compare the joint probability with the product."
+    },
+    {
+      "prompt": "A bag has 4 white and 6 black counters. Two are drawn without replacement. Find the probability that both are white.",
+      "answers": [
+        "2/15",
+        "The first white has probability 4/10. Given that, 3 white and 6 black remain, so the second white has probability 3/9. The product is (4/10)(3/9) = 12/90 = 2/15."
+      ],
+      "hint": "Both the numerator and denominator change after the first draw."
+    }
+  ],
+  "check": {
+    "prompt": "In a group of 120 students, 70 study Spanish, 50 study French, and 45 study both. Find P(Spanish ∪ French) and P(Spanish | French), then test whether the events are independent. Finally diagnose this claim: “Because 45 students study both languages, the events are independent.”",
+    "answers": [
+      "The sample space has 120 students. By the addition rule, P(S ∪ F) = 70/120 + 50/120 - 45/120 = 75/120 = 5/8.",
+      "Conditioning on French restricts the denominator to the 50 French students: P(S|F) = 45/50 = 9/10. The unconditional probability is P(S) = 70/120 = 7/12.",
+      "Independence requires P(S ∩ F) = P(S)P(F). Here P(S ∩ F) = 45/120 = 3/8 = 54/144, while P(S)P(F) = (70/120)(50/120) = 3500/14400 = 35/144. These are not equal, so the events are dependent. Equivalently, P(S|F) = 0.9 differs from P(S) ≈ 0.583.",
+      "The claim is false. A nonempty overlap does not imply independence; independent events usually overlap too. Independence is the specific product relationship, or the equality of a conditional and an unconditional probability. The 45 students are evidence about the joint event, not a test of independence by themselves."
+    ],
+    "hint": "State the full sample space, use 120 as the denominator for the union and joint probability, and use 50 for the conditional. Compare the joint probability with the product of the marginal probabilities."
+  }
+}
