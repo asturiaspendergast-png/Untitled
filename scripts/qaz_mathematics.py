@@ -4354,7 +4354,42 @@ def build() -> dict[str, Any]:
                    "A quadrature rule approximates area with a finite sample; the error depends on the rule and the function.",
                    "Compare trapezoid and Simpson rules on a smooth and a peaked function.",
                    "Two implementations and an error comparison.",
-                   minutes=75, tags=["numerical", "integration"]),
+                   minutes=75, tags=["numerical", "integration"],
+                   why=(
+                       """A definite integral is a limit of Riemann sums. A quadrature rule replaces that limit with a finite weighted sample of the integrand. On [a, b], choose n subintervals of width h = (b - a)/n and nodes x_i = a + ih. The composite trapezoid rule joins consecutive samples by straight lines:
+                       T_n = h[f_0/2 + f_1 + ... + f_{n-1} + f_n/2].
+                       If f is twice differentiable, its error is -(b - a)h^2 f''(ξ)/12 for some ξ in the interval. The rule is exact for linear functions and its error is second order in h. The composite Simpson rule fits a parabola through each consecutive pair of panels:
+                       S_n = h/3 [f_0 + 4f_1 + 2f_2 + 4f_3 + ... + 2f_{n-2} + 4f_{n-1} + f_n],
+                       with n even. For a four-times differentiable f, its error is -(b - a)h^4 f^(4)(ξ)/180. Simpson is exact for polynomials through degree three and is fourth order in h.
+
+                       The order is asymptotic, not a promise at every grid size. A narrow peak can be missed by a coarse Simpson grid, and a coarse high-order rule may be worse than the trapezoid rule even though its error decays faster once h is small enough. The error formulas also require the stated derivatives; an endpoint singularity such as sqrt(x) invalidates the fourth-order prediction even though values remain finite. Adaptive quadrature compares a rule on a panel with the same rule after subdivision. For Simpson, |S_{2n} - S_n|/15 estimates the error of S_{2n}; panels with large estimates are refined. A fair comparison reports h, the number of function evaluations, the reference value, the actual error and the observed convergence order, not just the number of panels.
+                       """
+                   ),
+                   example=(
+                       """**Example 1 - trapezoid on a parabola.** For f(x) = x^2 on [0, 1] with n = 2, h = 0.5 and the nodes are 0, 0.5 and 1. Then T_2 = 0.5[0/2 + 0.25 + 1/2] = 0.375. The exact integral is 1/3 ≈ 0.333333, so the error is 0.041667. Halving h again would reduce this error by roughly a factor of four for a smooth quadratic.
+
+                       **Example 2 - Simpson on the same parabola.** With n = 2, S_2 = (0.5/3)[0 + 4(0.25) + 1] = (0.5/3)(2) = 1/3. Simpson is exact here because the integrand is a polynomial of degree at most three. This is not evidence that every Simpson result is exact: it reflects the rule's degree of exactness, while the trapezoid rule is exact only through degree one.
+
+                       **Example 3 - a smooth exponential.** For f(x) = e^x on [0, 1] with n = 4, h = 0.25. The trapezoid value is 1.727221905 and the Simpson value is 1.718318842. The exact value is e - 1 ≈ 1.718281828. The errors are about 8.94 × 10^-3 for trapezoid and 3.70 × 10^-5 for Simpson. Both rules use five function values, but Simpson's fourth-order error is much smaller on this smooth integrand.
+
+                       **Example 4 - a narrow peak.** Let f(x) = 1/(1 + 25(x - 1/2)^2) on [0, 1]. Its exact integral is (2/5) arctan(2.5) ≈ 0.47611598. With n = 4, the trapezoid value is 0.479604710, with error 0.00348873, while Simpson gives 0.449817774, with error -0.02629821. Simpson is worse at this coarse grid because the peak is poorly resolved and the high-order asymptotic has not taken over. At n = 8 Simpson still has error -0.00272961; by n = 16 its error is -2.04 × 10^-5, now better than trapezoid's -3.09 × 10^-4. Refinement or adaptivity, not the label “higher order,” decides the result.
+
+                       **Procedure.** Choose an even n for Simpson and record h, nodes and weights. Evaluate the integrand once per node and form the weighted sum. Compare with an exact value when available; otherwise use a refined reference and report the difference. Double n and check that the error falls at the predicted rate, but plot or inspect the integrand first, because a peak or endpoint singularity can postpone or destroy the asymptotic order. For adaptive work, estimate each panel's error, refine only the expensive panels, and stop when the total estimated error meets tolerance. Report the method, n, h, evaluations, error and the reference used.
+                       """
+                   ),
+                   terms=[
+                       ("definite integral", "the signed area between a curve and an axis, defined as a limit of Riemann sums"),
+                       ("quadrature", "a numerical approximation of a definite integral using a finite weighted sample of the integrand"),
+                       ("trapezoid rule", "a quadrature rule that approximates each panel by a trapezoid and is exact for linear functions"),
+                       ("Simpson's rule", "a composite quadrature rule that fits parabolas through pairs of panels, requires an even n, and is exact through cubics"),
+                       ("composite rule", "a quadrature rule applied repeatedly on subintervals and summed over the whole interval"),
+                       ("step size", "the width h = (b - a)/n of each subinterval in a composite rule"),
+                       ("degree of exactness", "the largest polynomial degree that a quadrature rule integrates exactly"),
+                       ("truncation error", "the difference between a quadrature rule and the exact integral, excluding floating-point round-off"),
+                       ("adaptive quadrature", "a method that estimates panel errors and refines only the panels that need it"),
+                       ("convergence order", "the exponent p in an error bound O(h^p) as the step size h tends to zero"),
+                   ]),
+
             lesson("MATH-L5-04", 3, "Optimisation and Stability",
                    "An optimiser follows a local signal; scaling and conditioning decide whether that signal is trustworthy.",
                    "Solve a linear program graphically and run gradient descent at two learning rates.",

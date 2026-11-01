@@ -1,5 +1,21 @@
 # QAZ Academy — version record
 
+## 5.4.62 — 2026-11-01 · sample, weight, refine
+
+`MATH-L5-04-02` (Numerical Integration) now has an authored pack and delivery script. It derives
+composite trapezoid and Simpson weights, compares their truncation errors on a smooth exponential,
+and shows a narrow peak where coarse Simpson loses to trapezoid before the asymptotic order takes
+over.
+
+- `data/teaching/MATH-L5-04-02.json` — four worked examples, four practice items with hints, and a
+  mastery check integrating 1/(1+x) against ln 2 while diagnosing the peaked case.
+- The lesson has ten reference terms, including quadrature, composite rule, degree of exactness,
+  truncation error, adaptive quadrature and convergence order.
+- The teaching-script total is 62; Numerical Methods and Optimisation now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-04-03`
+(Optimisation and Stability).
+
 ## 5.4.61 — 2026-11-01 · bracket, then accelerate
 
 `MATH-L5-04-01` (Root Finding) now has an authored pack and delivery script. It runs bisection and

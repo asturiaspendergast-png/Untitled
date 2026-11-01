@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-04-02",
+  "title": "Numerical Integration",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-04-02.md",
+  "opening": "A quadrature rule turns an area into a weighted list of samples. Why can a fourth-order rule lose to a trapezoid rule on the same five points?",
+  "worked": [
+    {
+      "prompt": "Use the composite trapezoid rule with n = 2 on [0, 1] to approximate the integral of f(x) = x^2. Compare with the exact value.",
+      "steps": [
+        "With n = 2, h = (1 - 0)/2 = 0.5 and the nodes are 0, 0.5 and 1.",
+        "The weights are 1/2 at both endpoints and 1 at the middle node: T_2 = 0.5[f(0)/2 + f(0.5) + f(1)/2].",
+        "Substitute: T_2 = 0.5[0 + 0.25 + 0.5] = 0.375.",
+        "The exact integral is [x^3/3] from 0 to 1, which is 1/3 ≈ 0.333333.",
+        "The error is 0.041667. For a smooth quadratic, quartering h would reduce the trapezoid error by about a factor of four."
+      ],
+      "answer": "T_2 = 0.375, compared with the exact value 1/3; the error is 0.041667."
+    },
+    {
+      "prompt": "Apply Simpson's rule with n = 2 to the same integral of x^2 on [0, 1]. Explain why the result is exact.",
+      "steps": [
+        "Simpson's composite rule with n = 2 uses h = 0.5 and the pattern h/3[f_0 + 4f_1 + f_2].",
+        "Substitute: S_2 = (0.5/3)[0 + 4(0.25) + 1].",
+        "The bracket is 0 + 1 + 1 = 2, so S_2 = (0.5/3)(2) = 1/3.",
+        "The exact integral is also 1/3, so the error is zero.",
+        "Simpson's degree of exactness is three: it integrates every polynomial of degree at most three exactly. This example is a consequence of that property, not a general guarantee for arbitrary functions."
+      ],
+      "answer": "S_2 = 1/3 exactly, because Simpson's rule is exact for polynomials through degree three."
+    },
+    {
+      "prompt": "Compare trapezoid and Simpson with n = 4 for f(x) = e^x on [0, 1]. Use the exact value e - 1.",
+      "steps": [
+        "Here h = 0.25 and the five nodes are 0, 0.25, 0.5, 0.75 and 1.",
+        "The trapezoid value is 1.727221905; the exact value is e - 1 ≈ 1.718281828, so its error is about 0.00894008.",
+        "Simpson's value is 1.718318842, with error about 0.0000370135.",
+        "Both rules use the same five function values, but Simpson's error is about 242 times smaller on this smooth function.",
+        "The comparison is fair in evaluations and interval, and it shows the benefit of the higher-order weights when the integrand is resolved."
+      ],
+      "answer": "T_4 ≈ 1.727221905 with error 8.94 × 10^-3; S_4 ≈ 1.718318842 with error 3.70 × 10^-5; both use five evaluations."
+    },
+    {
+      "prompt": "For f(x) = 1/(1 + 25(x - 1/2)^2) on [0, 1], compute trapezoid and Simpson at n = 4. Explain why Simpson is worse than trapezoid and what happens at n = 16.",
+      "steps": [
+        "The exact integral is (2/5) arctan(2.5) ≈ 0.476115980.",
+        "At n = 4, trapezoid gives 0.479604710, error 0.00348873, while Simpson gives 0.449817774, error -0.02629821.",
+        "The peak is narrow relative to h = 0.25. Simpson's parabolic panels undershoot the peak even though its asymptotic error is fourth order.",
+        "At n = 8, trapezoid error is -0.00117502 and Simpson error is -0.00272961; Simpson is still worse.",
+        "At n = 16, Simpson error is -2.04 × 10^-5, now better than trapezoid's -3.09 × 10^-4.",
+        "The high-order convergence is asymptotic: it applies once the grid resolves the function's variation. Adaptive refinement targets the peak instead of refining the whole interval uniformly."
+      ],
+      "answer": "T_4 ≈ 0.479604710 (error +0.00348873) and S_4 ≈ 0.449817774 (error -0.02629821); Simpson loses at this coarse grid but becomes better by n = 16."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Use the composite trapezoid rule with n = 2 to approximate the integral of f(x) = x^3 on [0, 1]. Compare with the exact value.",
+      "answers": [
+        "T_2 = 0.3125; exact value 0.25; error 0.0625",
+        "With h = 0.5, the nodes are 0, 0.5 and 1, and f(0) = 0, f(0.5) = 0.125, f(1) = 1. Thus T_2 = 0.5[0/2 + 0.125 + 1/2] = 0.5(0.625) = 0.3125. The exact integral is 1/4 = 0.25, so the error is 0.0625. Trapezoid is not exact for cubics."
+      ],
+      "hint": "Use weights 1/2, 1, 1/2 at the three nodes, then integrate x^3 exactly."
+    },
+    {
+      "prompt": "Use Simpson's rule with n = 2 on the same integral of x^3 over [0, 1]. What does the result demonstrate?",
+      "answers": [
+        "S_2 = 0.25, exactly the true integral; Simpson is exact for cubics",
+        "Simpson's formula is S_2 = (0.5/3)[f(0) + 4f(0.5) + f(1)] = (0.5/3)[0 + 4(0.125) + 1] = (0.5/3)(1.5) = 0.25. The exact integral is 0.25, so the error is zero. This demonstrates Simpson's degree of exactness three: it integrates every polynomial of degree at most three exactly."
+      ],
+      "hint": "The Simpson weights are 1, 4, 1; compare the result with 1/4."
+    },
+    {
+      "prompt": "A smooth function has trapezoid error about 8 × 10^-4 at n = 16. Predict the trapezoid error at n = 32 and the Simpson error behavior if Simpson's error is 3 × 10^-6 at n = 16 and both asymptotic orders hold.",
+      "answers": [
+        "Trapezoid error about 2 × 10^-4; Simpson error about 1.875 × 10^-7",
+        "Doubling n halves h. Trapezoid error is O(h^2), so the new error is roughly 8 × 10^-4/4 = 2 × 10^-4. Simpson error is O(h^4), so it is roughly 3 × 10^-6/16 = 1.875 × 10^-7. These predictions assume the asymptotic regime, sufficient smoothness and negligible round-off."
+      ],
+      "hint": "Doubling n divides h by 2; raise that factor to the order of each error term."
+    },
+    {
+      "prompt": "For e^x on [0, 1], S_4 ≈ 1.718318842 and S_8 ≈ 1.718284155. Use the adaptive Simpson estimate |S_8 - S_4|/15 and compare it with the true error of S_8.",
+      "answers": [
+        "Estimated error about 2.31 × 10^-6; true error about 2.33 × 10^-6",
+        "S_8 - S_4 ≈ -0.000034687, whose absolute value divided by 15 is about 2.312 × 10^-6. Since e - 1 ≈ 1.718281828, the true error of S_8 is about 2.326 × 10^-6. The estimate is close because the integrand is smooth and the asymptotic error model is already accurate on this interval."
+      ],
+      "hint": "Subtract the two Simpson values, take the absolute value and divide by 15; then compare with e - 1."
+    }
+  ],
+  "check": {
+    "prompt": "For ∫_0^1 1/(1+x) dx: (i) compute T_4 and S_4; (ii) compare both with ln 2 and report the errors; (iii) explain why Simpson is expected to do better on this smooth integrand; (iv) explain why the peaked function in the lesson can reverse that ranking at n = 4. Recommend a practical strategy for the peaked case.",
+    "answers": [
+      "(i) The nodes are 0, 0.25, 0.5, 0.75 and 1, with values 1, 0.8, 2/3, 4/7 and 0.5. T_4 = 0.25[0.5(1 + 0.5) + 0.8 + 2/3 + 4/7] ≈ 0.697023810. S_4 = (0.25/3)[1 + 0.5 + 4(0.8 + 4/7) + 2(2/3)] ≈ 0.693253968.",
+      "(ii) ln 2 ≈ 0.693147181. The trapezoid error is about 0.00387663, while the Simpson error is about 0.00010679. Both are above the exact value in this case.",
+      "(iii) The integrand is smooth on [0, 1], so the fourth-derivative term in Simpson's error is well behaved and the h^4 rate applies once the grid is modest. Simpson is exact through cubics, while trapezoid is only exact through linears. Simpson therefore has a much smaller error at the same number of nodes.",
+      "(iv) For 1/(1 + 25(x - 1/2)^2), the peak is narrow relative to h = 0.25. Simpson's weighted parabola can undershoot it, while trapezoid's local linear pieces happen to average the samples better. The fourth-order term is asymptotic and has not become dominant at n = 4; at n = 8 Simpson is still worse, and only at n = 16 does it win. Use adaptive Simpson or another adaptive rule: estimate each panel's error with |S_2n - S_n|/15, subdivide the panels with the largest estimates, and stop on a global tolerance. Inspect or plot the integrand before trusting a convergence order.",
+      "The fair comparison reports five function evaluations for both rules, the exact ln 2 reference, the errors and the observed refinement behavior. A single coarse Simpson result is not automatically better than trapezoid; the smoothness and resolution assumptions behind the error formula matter."
+    ],
+    "hint": "For T_4 and S_4, list the five node values first and keep fractions until the final sum. For the peaked case, compare the peak width with h, then double n and inspect the errors."
+  }
+}
