@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "MATH-L4-02-01",
+  "title": "Antiderivatives",
+  "track": "mathematics",
+  "level": "L4",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L4-02-01.md",
+  "opening": "Differentiation erases constants, so reversing it recovers a family of curves. Why does every indefinite integral carry a C, and how does one initial value select a single curve?",
+  "worked": [
+    {
+      "prompt": "Find the general antiderivative of f(x) = 6x² - 4x + 5 and verify it by differentiating.",
+      "steps": [
+        "Raise each exponent by one and divide by the new exponent: ∫6x² dx = 2x³.",
+        "∫-4x dx = -2x² and ∫5 dx = 5x.",
+        "Add one constant: F(x) = 2x³ - 2x² + 5x + C.",
+        "Differentiate: F'(x) = 6x² - 4x + 5, which is the original integrand. The constant differentiates to zero, so it cannot be recovered from the derivative."
+      ],
+      "answer": "F(x) = 2x³ - 2x² + 5x + C."
+    },
+    {
+      "prompt": "Find ∫(3/x² + 2√x) dx.",
+      "steps": [
+        "Rewrite the integrand as 3x^(-2) + 2x^(1/2).",
+        "∫3x^(-2) dx = 3x^(-1)/(-1) = -3/x.",
+        "∫2x^(1/2) dx = 2x^(3/2)/(3/2) = (4/3)x^(3/2).",
+        "Add the constant: F(x) = -3/x + (4/3)x^(3/2) + C.",
+        "Check: the derivative of -3/x is 3/x², and the derivative of (4/3)x^(3/2) is 2√x."
+      ],
+      "answer": "F(x) = -3/x + (4/3)x^(3/2) + C."
+    },
+    {
+      "prompt": "Solve f'(x) = 4x - 3 with f(1) = 5.",
+      "steps": [
+        "Integrate: f(x) = 2x² - 3x + C.",
+        "Substitute x = 1 and f(1) = 5: 2 - 3 + C = 5.",
+        "Therefore C = 6, so f(x) = 2x² - 3x + 6.",
+        "Check: f'(x) = 4x - 3 and f(1) = 2 - 3 + 6 = 5."
+      ],
+      "answer": "f(x) = 2x² - 3x + 6."
+    },
+    {
+      "prompt": "Solve f''(x) = 12x with f'(0) = 2 and f(1) = 5.",
+      "steps": [
+        "Integrate once: f'(x) = 6x² + C. The condition f'(0) = 2 gives C = 2, so f'(x) = 6x² + 2.",
+        "Integrate again: f(x) = 2x³ + 2x + D.",
+        "Use f(1) = 5: 2 + 2 + D = 5, so D = 1.",
+        "Therefore f(x) = 2x³ + 2x + 1.",
+        "Check: f'(x) = 6x² + 2, f'(0) = 2, f''(x) = 12x, and f(1) = 5."
+      ],
+      "answer": "f(x) = 2x³ + 2x + 1."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Find the general antiderivative of f(x) = 8x³ - 6x + 1.",
+      "answers": [
+        "F(x) = 2x⁴ - 3x² + x + C",
+        "Reverse the power rule term by term: 8x³ → 2x⁴, -6x → -3x², 1 → x, then add C."
+      ],
+      "hint": "Increase each exponent by one and divide by the new exponent; include one constant."
+    },
+    {
+      "prompt": "Find ∫(5/x² + 3√x) dx.",
+      "answers": [
+        "F(x) = -5/x + 2x^(3/2) + C",
+        "Rewrite as 5x^(-2) + 3x^(1/2). Integrate: 5x^(-1)/(-1) + 3x^(3/2)/(3/2) + C."
+      ],
+      "hint": "Rewrite the reciprocal and radical as powers before reversing the power rule."
+    },
+    {
+      "prompt": "Solve f'(x) = 6x² - 4 with f(2) = 10.",
+      "answers": [
+        "f(x) = 2x³ - 4x + 2",
+        "Integrate: f(x) = 2x³ - 4x + C. Then f(2) = 16 - 8 + C = 10, so C = 2."
+      ],
+      "hint": "Integrate first, then substitute x = 2 and solve for the constant."
+    },
+    {
+      "prompt": "Solve f''(x) = 6x with f'(1) = 4 and f(0) = 2.",
+      "answers": [
+        "f(x) = x³ + x + 2",
+        "Integrate once: f'(x) = 3x² + C. Since f'(1) = 4, C = 1. Integrate again: f(x) = x³ + x + D. Since f(0) = 2, D = 2."
+      ],
+      "hint": "Use one condition after each integration: f'(1) fixes the first constant, f(0) fixes the second."
+    }
+  ],
+  "check": {
+    "prompt": "Find the general antiderivative of f(x) = 9x² - 4/x² + 6√x. Then solve f'(x) = 6x - 2 with f(3) = 10. Finally explain why x³ and x³ + 5 are both antiderivatives of 3x², and why a particular solution needs an initial condition.",
+    "answers": [
+      "Rewrite f as 9x² - 4x^(-2) + 6x^(1/2). Reverse the power rule: 9x² → 3x³; -4x^(-2) → 4x^(-1) = 4/x; 6x^(1/2) → 6x^(3/2)/(3/2) = 4x^(3/2). Therefore F(x) = 3x³ + 4/x + 4x^(3/2) + C.",
+      "For f'(x) = 6x - 2, integrate: f(x) = 3x² - 2x + C. Use f(3) = 10: 27 - 6 + C = 10, so C = -11. The particular antiderivative is f(x) = 3x² - 2x - 11.",
+      "Both x³ and x³ + 5 differentiate to 3x², because the derivative of the constant 5 is zero. They belong to the same family and differ by a constant. An initial condition such as F(1) = 4 selects the member with x³ + 3, while a different condition selects a different vertical shift."
+    ],
+    "hint": "For the general antiderivative, rewrite every term as a power. For the initial-value problem, integrate before substituting x = 3. For the final part, compare the derivatives and identify the role of C."
+  }
+}

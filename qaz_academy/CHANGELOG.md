@@ -1,5 +1,22 @@
 # QAZ Academy — version record
 
+## 5.4.43 — 2026-11-01 · antiderivatives recover a family, conditions pick one
+
+`MATH-L4-02-01` (Antiderivatives) now has an authored pack and delivery script. It reverses the
+power rule, rewrites reciprocals and radicals as powers, solves first- and second-order
+initial-value problems, and verifies every result by differentiating. The mastery check combines a
+general antiderivative, a particular solution, and the reason two antiderivatives differ by a
+constant.
+
+- `data/teaching/MATH-L4-02-01.json` — four worked examples, four practice items with hints, and a
+  check that fixes constants from initial conditions.
+- The lesson has ten reference terms, including indefinite integral, constant of integration,
+  particular antiderivative and second-order antiderivative.
+- The teaching-script total is 43; Integrals now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L4-02-02` (Definite
+Integrals and Area).
+
 ## 5.4.42 — 2026-11-01 · constraints turn optimisation into one variable
 
 `MATH-L4-01-03` (Optimisation and Related Rates) now has a full generated pack and delivery script,
