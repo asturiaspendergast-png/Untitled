@@ -3586,7 +3586,85 @@ def build() -> dict[str, Any]:
                    "A partial derivative holds other variables fixed; the gradient collects all first-order change.",
                    "Compute gradients for three functions and interpret one at a point.",
                    "Three gradients and a directional interpretation.",
-                   minutes=75, tags=["calculus", "multivariable"]),
+                   minutes=75, tags=["calculus", "multivariable"],
+                   why=(
+                       """A function of several variables has a graph with many slopes. The
+                       partial derivative with respect to x differentiates while holding the
+                       other variables fixed, so f_x(a, b) is the slope of the slice in the
+                       x-direction at (a, b); f_y is the slope of the perpendicular slice. The
+                       gradient collects these partial derivatives into one vector,
+                       ∇f = (f_x, f_y) in two variables or (f_x, f_y, f_z) in three. The
+                       gradient lives in the input space, not on the graph. For a differentiable
+                       function, the directional derivative in a unit direction u is
+                       D_u f = ∇f · u. The gradient points in the direction of greatest
+                       increase, and its magnitude is the maximum directional derivative. It is
+                       perpendicular to the level curve f(x, y) = c, or the level surface in
+                       three variables, because moving along a level set produces zero
+                       first-order change. The tangent plane at (a, b) is
+                       z = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b), and the same
+                       gradient is its normal vector. This plane is the linearisation of the
+                       surface near the point. A critical point occurs where the gradient is
+                       zero or undefined; the gradient alone does not classify it, because a
+                       saddle can have a zero gradient too. When interpreting a gradient, state
+                       the point, the coordinate directions and the units: a large component
+                       means a steep slice in that direction, not necessarily the steepest
+                       overall direction. Contour spacing gives a visual check—closely spaced
+                       contours mean a large gradient. Continuous partial derivatives are
+                       sufficient for differentiability, but their mere existence at a point is
+                       not."""
+                   ),
+                   example=(
+                       """**Example 1 - a polynomial gradient.** For
+                       f(x, y) = x²y + 3xy², differentiate with respect to x while holding y
+                       fixed: f_x = 2xy + 3y². Differentiate with respect to y while holding x
+                       fixed: f_y = x² + 6xy. At (1, 2),
+                       ∇f = (2(1)(2) + 3(2²), 1² + 6(1)(2)) = (4 + 12, 1 + 12) = (16, 13).
+                       The value is f(1, 2) = 2 + 12 = 14. The gradient points toward the
+                       greatest local increase, with maximum rate √425 = 5√17.
+
+                       **Example 2 - an exponential gradient and a level curve.** For
+                       g(x, y) = e^(xy), g_x = y e^(xy) and g_y = x e^(xy). At (0, 1),
+                       ∇g = (1, 0), so the greatest increase is currently in the positive
+                       x-direction and the y-component is flat to first order. The level curve
+                       through the point is e^(xy) = 1, or xy = 0; near (0, 1) it is the vertical
+                       line x = 0. The horizontal gradient is perpendicular to that vertical
+                       level curve.
+
+                       **Example 3 - a three-variable gradient.** For
+                       h(x, y, z) = x²y + yz², h_x = 2xy, h_y = x² + z² and h_z = 2yz.
+                       At (1, 2, 3), ∇h = (4, 1 + 9, 12) = (4, 10, 12). The gradient is a
+                       vector in three-dimensional input space and is normal to the level
+                       surface h = 20 through that point.
+
+                       **Example 4 - directional derivative and tangent plane.** For
+                       f(x, y) = x² + y² at (1, 2), ∇f = (2, 4) and f(1, 2) = 5. In the unit
+                       direction u = (3/5, 4/5), the directional derivative is
+                       ∇f · u = 2(3/5) + 4(4/5) = 22/5. The steepest ascent direction is
+                       (2, 4)/√20 = (1, 2)/√5, with maximum rate 2√5. The tangent plane is
+                       z = 5 + 2(x - 1) + 4(y - 2). The level curve through the point is the
+                       circle x² + y² = 5, and the gradient is its outward normal.
+
+                       **Procedure.** Identify the variables and the point. Differentiate one
+                       variable at a time, treating the others as constants, and assemble the
+                       gradient vector. Evaluate every component at the point. For a directional
+                       derivative, normalize the direction before taking the dot product. Use
+                       the gradient to state the steepest-ascent direction and maximum rate,
+                       and write the tangent plane with the gradient as normal. Check the result
+                       against a contour plot: the gradient should cross the level curve at a
+                       right angle and point toward increasing values."""
+                   ),
+                   terms=[
+                       ("partial derivative", "the derivative with respect to one variable while all other variables are held fixed"),
+                       ("gradient", "the vector of all first partial derivatives of a function"),
+                       ("directional derivative", "the rate of change in a specified unit direction, equal to the gradient dotted with that direction"),
+                       ("level curve", "a curve f(x, y) = c in the domain where a two-variable function has a constant value"),
+                       ("level surface", "a surface f(x, y, z) = c where a three-variable function has a constant value"),
+                       ("tangent plane", "the plane through a surface point with the gradient as a normal vector, giving the best linear approximation there"),
+                       ("linearisation", "the local affine approximation f(a) + ∇f(a) · (x - a)"),
+                       ("steepest ascent", "the direction of the gradient, in which the function increases most rapidly"),
+                       ("unit vector", "a vector of length 1, required when computing a directional derivative"),
+                       ("critical point", "a point where the gradient is zero or undefined, candidate for a local extremum or saddle"),
+                   ]),
             lesson("MATH-L5-01", 2, "Constrained Optimisation",
                    "A constraint reduces the feasible set; Lagrange multipliers find where the objective's gradient is parallel to the constraint's.",
                    "Solve one constrained optimisation and check the boundary.",

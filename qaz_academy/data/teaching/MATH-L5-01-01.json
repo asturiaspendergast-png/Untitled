@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-01-01",
+  "title": "Partial Derivatives and Gradient",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-01-01.md",
+  "opening": "A surface has a slope in every direction. How does the gradient collect those slopes, and why does it point toward the steepest increase?",
+  "worked": [
+    {
+      "prompt": "For f(x, y) = x²y + 3xy², compute the partial derivatives and the gradient at (1, 2).",
+      "steps": [
+        "Differentiate with respect to x while treating y as constant: f_x = 2xy + 3y².",
+        "Differentiate with respect to y while treating x as constant: f_y = x² + 6xy.",
+        "At (1, 2), f_x = 2(1)(2) + 3(2²) = 4 + 12 = 16.",
+        "At (1, 2), f_y = 1² + 6(1)(2) = 1 + 12 = 13.",
+        "Thus ∇f(1, 2) = (16, 13). The function value is f(1, 2) = 2 + 12 = 14; the gradient gives the direction of greatest local increase, with maximum rate √(16² + 13²) = 5√17."
+      ],
+      "answer": "f_x = 2xy + 3y², f_y = x² + 6xy, and ∇f(1, 2) = (16, 13)."
+    },
+    {
+      "prompt": "For g(x, y) = e^(xy), compute the gradient at (0, 1) and describe the level curve through that point.",
+      "steps": [
+        "Differentiate with respect to x: g_x = y e^(xy).",
+        "Differentiate with respect to y: g_y = x e^(xy).",
+        "At (0, 1), g_x = 1(e⁰) = 1 and g_y = 0(e⁰) = 0, so ∇g(0, 1) = (1, 0).",
+        "The function value is e⁰ = 1, so the level curve is e^(xy) = 1, or xy = 0.",
+        "Near (0, 1), the relevant branch is the vertical line x = 0. The horizontal gradient is perpendicular to that vertical level curve and points toward increasing x."
+      ],
+      "answer": "∇g(0, 1) = (1, 0); the level curve is xy = 0, locally the vertical line x = 0."
+    },
+    {
+      "prompt": "For h(x, y, z) = x²y + yz², compute the gradient at (1, 2, 3).",
+      "steps": [
+        "Differentiate with respect to x: h_x = 2xy.",
+        "Differentiate with respect to y: h_y = x² + z².",
+        "Differentiate with respect to z: h_z = 2yz.",
+        "At (1, 2, 3), h_x = 2(1)(2) = 4.",
+        "At the same point, h_y = 1² + 3² = 10 and h_z = 2(2)(3) = 12.",
+        "Thus ∇h(1, 2, 3) = (4, 10, 12). The function value is 20, and the gradient is normal to the level surface h = 20."
+      ],
+      "answer": "∇h(1, 2, 3) = (4, 10, 12), normal to the level surface h = 20."
+    },
+    {
+      "prompt": "For f(x, y) = x² + y² at (1, 2), find the directional derivative in the direction (3, 4), the steepest-ascent direction and rate, and the tangent plane.",
+      "steps": [
+        "The gradient is ∇f = (2x, 2y), so ∇f(1, 2) = (2, 4).",
+        "The direction (3, 4) has length 5, so its unit vector is u = (3/5, 4/5).",
+        "The directional derivative is ∇f · u = 2(3/5) + 4(4/5) = 6/5 + 16/5 = 22/5.",
+        "The steepest-ascent direction is ∇f/|∇f| = (2, 4)/√20 = (1, 2)/√5, and the maximum rate is |∇f| = 2√5.",
+        "The tangent plane at (1, 2, 5) is z = 5 + 2(x - 1) + 4(y - 2). The level curve x² + y² = 5 is a circle, and the gradient is normal to it."
+      ],
+      "answer": "D_u f = 22/5 in the unit direction (3/5, 4/5); steepest ascent is (1, 2)/√5 with rate 2√5; tangent plane z = 5 + 2(x - 1) + 4(y - 2)."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "For f(x, y) = x³y - 2xy, compute the gradient at (2, 1).",
+      "answers": [
+        "∇f(2, 1) = (10, 4)",
+        "f_x = 3x²y - 2y, so f_x(2, 1) = 3(4)(1) - 2 = 10. f_y = x³ - 2x, so f_y(2, 1) = 8 - 4 = 4. Therefore ∇f(2, 1) = (10, 4)."
+      ],
+      "hint": "Differentiate one variable at a time and substitute only after both partial derivatives are found."
+    },
+    {
+      "prompt": "For g(x, y, z) = x² + y² + z², compute the gradient at (1, -1, 2).",
+      "answers": [
+        "∇g(1, -1, 2) = (2, -2, 4)",
+        "g_x = 2x, g_y = 2y and g_z = 2z. Evaluating at (1, -1, 2) gives (2(1), 2(-1), 2(2)) = (2, -2, 4). The gradient points radially outward from the sphere's centre."
+      ],
+      "hint": "The partial derivative with respect to each variable only sees that variable's squared term."
+    },
+    {
+      "prompt": "For f(x, y) = x²y at (1, 2), find the directional derivative in the unit direction (3/5, 4/5) and the maximum rate of increase.",
+      "answers": [
+        "D_u f = 16/5; maximum rate √17",
+        "∇f = (2xy, x²), so ∇f(1, 2) = (4, 1). Then D_u f = 4(3/5) + 1(4/5) = 16/5. The maximum rate is |∇f| = √(4² + 1²) = √17, attained in the direction (4, 1)/√17."
+      ],
+      "hint": "Normalize the direction first; the gradient already points in the steepest-ascent direction."
+    },
+    {
+      "prompt": "Find the tangent plane to f(x, y) = x² + y² at (2, 1).",
+      "answers": [
+        "z = 5 + 4(x - 2) + 2(y - 1), or z = 4x + 2y - 5",
+        "f(2, 1) = 5, f_x = 2x so f_x(2, 1) = 4, and f_y = 2y so f_y(2, 1) = 2. The tangent plane is z = 5 + 4(x - 2) + 2(y - 1), which simplifies to z = 4x + 2y - 5."
+      ],
+      "hint": "Use the function value and the two partial derivatives at the point as the plane's height and slopes."
+    }
+  ],
+  "check": {
+    "prompt": "For f(x, y) = x²y - y³ at (2, 1), compute the gradient and the function value. Find the directional derivative in the unit direction (1, 2)/√5, the steepest-ascent direction and maximum rate, and the tangent plane. Finally, give a direction tangent to the level curve at the point.",
+    "answers": [
+      "f_x = 2xy and f_y = x² - 3y². At (2, 1), ∇f = (4, 1), and f(2, 1) = 4 - 1 = 3.",
+      "The unit direction is u = (1/√5, 2/√5), so D_u f = 4(1/√5) + 1(2/√5) = 6/√5.",
+      "Steepest ascent is in the direction (4, 1)/√17, with maximum rate |∇f| = √17.",
+      "The tangent plane is z = 3 + 4(x - 2) + 1(y - 1), which simplifies to z = 4x + y - 6.",
+      "A tangent direction to the level curve must be perpendicular to the gradient. One choice is (-1, 4), since (4, 1) · (-1, 4) = 0."
+    ],
+    "hint": "Compute both partials before evaluating. For the tangent direction, choose a nonzero vector whose dot product with the gradient is zero."
+  }
+}

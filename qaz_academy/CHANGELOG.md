@@ -1,5 +1,21 @@
 # QAZ Academy — version record
 
+## 5.4.52 — 2026-11-01 · the gradient points uphill
+
+`MATH-L5-01-01` (Partial Derivatives and Gradient) now has an authored pack and delivery script. It
+computes partial derivatives and gradients in two and three variables, evaluates directional
+derivatives, identifies steepest ascent, writes tangent planes, and connects the gradient to level
+curves and surfaces.
+
+- `data/teaching/MATH-L5-01-01.json` — four worked examples, four practice items with hints, and a
+  check combining a gradient, a directional derivative, steepest ascent and a tangent plane.
+- The lesson has ten reference terms, including directional derivative, level surface, tangent
+  plane, linearisation and critical point.
+- The teaching-script total is 52; Multivariable Calculus now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-01-02` (Constrained
+Optimisation).
+
 ## 5.4.51 — 2026-11-01 · eigenvectors keep their direction; eigenvalues scale it
 
 `MATH-L4-04-03` (Eigenvalues and Eigenvectors) now has an authored pack and delivery script. It
