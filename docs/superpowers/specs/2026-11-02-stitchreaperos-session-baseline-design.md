@@ -1,6 +1,7 @@
 # StitchReaperOS Session Baseline — Design
 
-**Status:** Draft for owner approval
+**Status:** Approved — 3D avatar included in the first slice
+**Approved:** 2026-11-02
 **Date:** 2026-11-02
 **Version:** 0.1
 **Prepared for:** Thomas R. Gilbert II (StitchReaper)
@@ -32,7 +33,8 @@ What exists and is proven:
   VT parser, screen model, 46 commands, pipelines, VFS mounts, boot chain.
 - `stitchreaperos/boot/` — deterministic 5×7 bitmap boot frames and a manifest.
 - `vera_bishop/limbs/godot_project/` — a Godot 4.3 GL Compatibility avatar
-  project with a verified loopback bridge.
+  project with a 4.4 MB rigged body and a verified loopback bridge. It becomes
+  the canonical shell host in this design; the body is not copied.
 - `docs/volumes/V10.08_os_foundation.md` — Debian stable + `live-build` is the
   eventual image direction, with `greetd`/`cage` for the kiosk session.
 - Locked visual preference: refined dark editorial UI, left dock, window
@@ -43,6 +45,8 @@ What does not exist:
 - desktop, dock, login, window layer, session state;
 - an app registry or application lifecycle;
 - a bridge between the terminal process and a graphical shell;
+- a 3D stage inside a session shell (the body exists, but only in its
+  standalone room);
 - a 20-layer `os/` scaffold or installable image.
 
 The `boot/` directory is a boot **animation**, not a bootloader. The existing
@@ -54,15 +58,17 @@ not kernel initialization. This design does not change that.
 The baseline is a **session shell**, not an operating system distribution.
 
 It starts as a normal desktop process on the host, opens a Godot window, plays
-the boot sequence, presents a login/profile gate, shows a dark editorial desktop,
-and launches the real StitchRIP shell inside a framed terminal window.
+the boot sequence, presents a login/profile gate over the existing 3D Vera
+stage, shows a dark editorial desktop, and launches the real StitchRIP shell
+inside a framed terminal window.
 
 The first slice deliberately does **not** include:
 
 - a kernel, init system, disk installer, ISO, or partition tool;
 - multi-user accounts or password security claims;
 - free window placement, physics, collision, or companion simulation;
-- the 3D Vera avatar inside the shell;
+- a live Vera motor/AI feed; the body renders, but the shell does not invent
+  her motion or start a second Vera loop;
 - Android, Termux, or APK packaging;
 - a second terminal implementation.
 
@@ -79,8 +85,10 @@ The first slice deliberately does **not** include:
 7. The Python core is testable headlessly; Godot is a replaceable view.
 8. The shell honors the locked visual direction: dark editorial palette, left
    dock, window frames, restrained typography, no neon/emoji clutter.
-9. The design leaves a clean seam for the future 3D avatar, Vera panel, Debian
-   image, and Android host.
+9. The existing 3D Vera body is visible behind login and desktop from the first
+   slice; no second copy of the body or its assets is made.
+10. The design leaves a clean seam for a live Vera feed, a shared art layer, the
+    Debian image, and the Android host.
 
 ## 5. Non-Goals
 
@@ -89,8 +97,8 @@ The first slice deliberately does **not** include:
 - Multi-user profiles, remote login, or authentication security.
 - A general-purpose window manager.
 - Reimplementing ANSI parsing or shell dispatch in GDScript.
-- Shipping the full 3D avatar or the game layer.
-- Moving the existing Vera Godot project or duplicating its `.glb` assets.
+- Shipping a live Vera motor/AI feed or the full game layer.
+- Moving the canonical Vera Godot project or duplicating its `.glb` assets.
 - Internet access, telemetry, or a hosted service.
 
 ## 6. Anti-Goals
@@ -133,8 +141,9 @@ path to the Debian `cage` session. It also keeps the UI replaceable: a future
 web or TUI shell can speak the same session protocol.
 
 **Trade-off:** two runtimes, a new protocol, and a custom terminal view in Godot.
-Godot 4.3 must be installed. The 3D avatar is not in the first slice because it
-lives in a separate Godot project and must not be duplicated.
+Godot 4.3 must be installed. The 3D body is included by adding the OS scenes to
+the existing Godot project rather than copying it. The cost is coupling: the
+shell and Vera share a project until a shared art layer is extracted.
 
 ### B. Web desktop + Python session core
 
@@ -157,7 +166,8 @@ harness and a fallback for machines without Godot.
 
 ```
 ┌──────────────────────────────┐
-│ Godot shell (4.3)            │
+│ Godot shell host (4.3)       │
+│ existing 3D Vera stage       │
 │ boot · login · desktop       │
 │ dock · window frame          │
 │ terminal cell renderer       │
@@ -179,6 +189,11 @@ the saved window geometry is. The terminal child starts with `--no-boot` in
 0.1; the `FIRMWARE → KERNEL → VFS → SESSION → SHELL` chain remains available
 for the future image rather than running twice.
 
+The existing `vera_bishop/limbs/godot_project/` is the canonical Godot host.
+`res://main.tscn` remains the body's room and rig; the shell is added under
+`res://os/`, and `AvatarStage` instances `main.tscn` in a `SubViewport`. No
+`.glb`, scene, or script is copied.
+
 ### 9.1 New files
 
 ```
@@ -192,28 +207,35 @@ stitchreaperos/session/
 ├── protocol.py        # JSON-line message validation
 └── server.py          # loopback listener, token, client loop
 
-stitchreaperos/shell/
-├── project.godot      # Godot 4.3, GL Compatibility, 1280×720
-├── scenes/
-│   ├── session.tscn   # root state host
-│   ├── boot.tscn
-│   ├── login.tscn
-│   ├── desktop.tscn
-│   ├── dock.tscn
-│   └── terminal_window.tscn
-├── scripts/
-│   ├── session_client.gd
-│   ├── session_shell.gd
-│   ├── boot_player.gd
-│   ├── terminal_view.gd
-│   └── window_frame.gd
-├── assets/boot/       # generated PNG sequence, not hand-authored
-└── tests/smoke.gd
+vera_bishop/limbs/godot_project/
+├── project.godot      # existing project; main scene -> res://os/scenes/session.tscn
+├── main.tscn          # existing canonical 3D stage: Vera's room and body
+├── main.gd / vera_avatar.gd / vera_bridge.gd
+├── assets/characters/…  # existing rigged body; no copies
+└── os/
+    ├── scenes/
+    │   ├── session.tscn      # root state host
+    │   ├── boot.tscn
+    │   ├── login.tscn
+    │   ├── desktop.tscn
+    │   ├── avatar_stage.tscn
+    │   ├── dock.tscn
+    │   └── terminal_window.tscn
+    ├── scripts/
+    │   ├── session_client.gd
+    │   ├── session_shell.gd
+    │   ├── boot_player.gd
+    │   ├── terminal_view.gd
+    │   └── window_frame.gd
+    ├── assets/boot/          # generated PNG sequence
+    └── tests/smoke.gd
 ```
 
-The existing `vera_bishop/limbs/godot_project/` remains untouched. The OS shell
-does not import it. A later slice may introduce a shared `art/` asset contract
-for the avatar; copying the `.glb` or scenes into the shell is forbidden.
+`project.godot` points its main scene at `res://os/scenes/session.tscn`; the
+existing `res://main.tscn` stays available as the standalone body demo.
+`AvatarStage` instances `main.tscn` in a `SubViewport`, hides the demo HUD/probe,
+and renders the body behind login and desktop. Copying the `.glb` or scenes is
+forbidden; a later slice may extract a shared `art/` layer.
 
 ### 9.2 State machine
 
@@ -320,11 +342,16 @@ scrollback.
 - **Boot:** plays the PNG sequence generated by `stitchreaperos/boot` at 12 fps,
   skips on key/click, then sends `boot_complete`. Generate the assets with a
   documented build target; do not hand-edit them.
-- **Login:** a dark editorial card with the profile name and a single Continue
-  action. 0.1 has no password; the screen says it is a profile gate, not an
-  authentication boundary.
-- **Desktop:** charcoal/ink background, subtle paper grain if it is a cheap
-  shader, left dock, top status strip. No neon gradients or emoji.
+- **Login:** a dark editorial card over a dimmed 3D stage, with the profile name
+  and a single Continue action. 0.1 has no password; the screen says it is a
+  profile gate, not an authentication boundary.
+- **Desktop:** Vera's room as a full-bleed background, a dim scrim for terminal
+  readability, left dock, top status strip. No neon gradients or emoji.
+- **Avatar stage:** `desktop.tscn` and `login.tscn` host `avatar_stage.tscn` in a
+  `SubViewport`. It instances `res://main.tscn` (the canonical body), hides the
+  demo HUD and probe, and disables the 8765 auto-connect by default. If a Vera
+  server is present it can be enabled; without one the body holds its rest pose.
+  The shell never fabricates movement.
 - **Dock:** vertical, left edge, one icon for Terminal in 0.1. Running state is
   a small marker, not an animated badge.
 - **Window frame:** title bar with app name, close control, focus border. A
@@ -352,10 +379,11 @@ python -m stitchreaperos.session --launch-godot
 ```
 
 `make session` starts the Python service, writes the endpoint, resolves
-`GODOT`/`godot4`, and opens `stitchreaperos/shell`. If Godot is missing, it
-prints the exact install/setup message and leaves the service stopped. The
-service owns the Godot child: a Godot exit saves state and closes the terminal;
-a service exit leaves Godot on its disconnected/retry screen.
+`GODOT`/`godot4`, and opens `vera_bishop/limbs/godot_project` at
+`res://os/scenes/session.tscn`. If Godot is missing, it prints the exact
+install/setup message and leaves the service stopped. The service owns the Godot
+child: a Godot exit saves state and closes the terminal; a service exit leaves
+Godot on its disconnected/retry screen.
 
 The future Debian image starts the Python service and launches Godot under
 `cage`; the image is out of scope here. A `--headless` session mode runs the
@@ -375,10 +403,11 @@ Python:
 
 Godot:
 
-- headless smoke: load `session.tscn`, instantiate boot/login/desktop/terminal,
-  assert dock and window nodes exist;
-- manual visual pass at 1280×720: boot, login, desktop, terminal `ver`, `ls`,
-  logout, relaunch;
+- headless smoke: load `os/scenes/session.tscn`, instantiate boot/login/desktop/
+  terminal, assert dock, window, `AvatarStage`, and the `main.tscn` body
+  instance exist; assert the capsule fallback is used when the GLB cannot load;
+- manual visual pass at 1280×720: boot, login with Vera visible, desktop with
+  terminal over the 3D room, terminal `ver`, `ls`, logout, relaunch;
 - no screenshot is committed unless it is generated by a documented command.
 
 Existing terminal suite:
@@ -387,7 +416,9 @@ Existing terminal suite:
 python -m unittest discover -s stitchreaperos/tests -t .
 ```
 
-must remain **391 passing**. The new suite is additive.
+must remain **391 passing**. The existing Vera suite must also remain green:
+`python -m unittest discover -s vera_bishop/tests -t .` (689 tests). The new
+session suite is additive.
 
 ## 15. First Slice
 
@@ -395,17 +426,20 @@ The first shippable slice is deliberately narrow:
 
 1. Python session service with state, store, protocol, and a real PTY.
 2. Godot boot → login → desktop → one terminal window → logout.
-3. Window geometry and profile persist across restart.
-4. Terminal input/output covers ordinary commands and Ctrl-C.
-5. Headless Python integration test plus Godot smoke test.
+3. The 3D Vera stage behind login and desktop, using the existing body.
+4. Window geometry and profile persist across restart.
+5. Terminal input/output covers ordinary commands and Ctrl-C.
+6. Headless Python integration test plus Godot smoke test.
 
-Not in the first slice: Vera panel, 3D avatar, multiple windows, free resize,
+Not in the first slice: a live Vera motor/AI feed, multiple windows, free resize,
 physics, notifications, settings app, file manager, Android, ISO.
 
 ## 16. Exit Criteria
 
 - `make session` opens the shell on a machine with Godot 4.3.
 - Boot sequence reaches login; Continue reaches desktop.
+- The desktop renders the existing 3D Vera body; when the GLB is unavailable,
+  the verified capsule fallback appears instead of a crash.
 - Terminal opens StitchRIP, runs `ver` and a pipeline, and accepts Ctrl-C.
 - Logout returns to login; terminal child is gone.
 - Relaunch restores profile and terminal frame geometry.
@@ -422,7 +456,8 @@ physics, notifications, settings app, file manager, Android, ISO.
 | Terminal frame volume | Dirty-row runs, 20–30 fps cap, full frame only on attach. |
 | Font/wide-character alignment | Monospace `SystemFont` first; test ASCII and a few wide glyphs; bundle a font only if needed. |
 | Profile gate mistaken for security | Label it as a profile gate; real authentication belongs to `greetd` in the image. |
-| 3D avatar lives in a separate Godot project | Do not copy it; defer to a shared `art/` contract. 0.1 uses no avatar. |
+| Shell and Vera share one Godot project | Add OS scenes under `res://os/`; no asset copies; extract a shared `art/` layer later. |
+| 3D stage costs render time | 1280×720 SubViewport; pause when login/desktop is not visible; the body is one 4.4 MB GLB. |
 | Free window management expands scope | 0.1: one draggable terminal window, fixed initial size, clamped geometry. |
 | Boot asset drift | Generate PNGs from `boot/frames.py`; never hand-edit. |
 | Protocol compatibility | `protocol: 1` in `hello`; reject mismatches with a clear error. |
@@ -431,19 +466,19 @@ Builder calls made in this draft (owner may override):
 
 - no password in 0.1;
 - 1280×720 design canvas;
-- no 3D avatar in 0.1;
+- 3D avatar included in 0.1, rendered from the canonical
+  `vera_bishop/limbs/godot_project`;
 - one terminal window, draggable but not freely resizable;
 - monospace `SystemFont` rather than a bundled font;
-- `stitchreaperos/shell/` rather than `06_GAME/` for the OS chrome. The latter
-  remains the long-term hierarchy name; this is the working location.
+- `vera_bishop/limbs/godot_project/os/` is the working shell location; the
+  long-term `06_GAME/` hierarchy can absorb it later.
 
 ## 18. What This Unlocks
 
 Once this session contract exists, the next slices can attach without rewriting
 the shell:
 
-- a Vera panel reading `state()`;
-- the 3D avatar in a shared art project;
+- a live Vera feed and a shared art layer;
 - a files app over the VFS;
 - settings and a profile picker;
 - the Debian `cage` image;
