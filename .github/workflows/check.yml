@@ -12,6 +12,10 @@
 #
 # The Godot tests skip themselves when no binary is present — that is the
 # suite's own behaviour, not something this workflow papers over.
+#
+# `math_claims` is deliberately separate from the QAZ suite: it names the
+# registry check in the checks list and fails fast when an audited example
+# drifts from its teaching script, lesson pack or generated catalog.
 
 name: check
 
@@ -61,6 +65,19 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: suite
         run: make test-qaz
+
+  math_claims:
+    name: audited math claims
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: validate registry JSON
+        run: python -m json.tool qaz_academy/tests/data/math_claim_registry.json > /dev/null
+      - name: check claims against every artifact
+        run: python -m unittest qaz_academy.tests.test_teaching_scripts -v
 
   catalog:
     runs-on: ubuntu-latest
