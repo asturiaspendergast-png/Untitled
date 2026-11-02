@@ -1,5 +1,14 @@
 # QAZ Academy — version record
 
+## 5.4.88 — 2026-11-02 · audit the mathematics track without flattening it
+
+A full mathematics audit checked every lesson, teaching script, generated pack, bridge mapping and engine generator. All 87 lessons and 29 modules resolve, every JSON and Python/JavaScript file parses, and the workbook audits remain clean.
+
+- Preserve paragraph breaks and Markdown tables in generated `Why` and `Worked example` sections. The previous prose normaliser flattened four worked examples, and the radical table, into one dense paragraph.
+- Restore the decimal approximations in `MATH-L2-02-02`'s six-radical worked answer; its prompt asked for both exact forms and one-decimal estimates.
+- The audit found no missing lessons, modules, citations, workbook targets or bridge entries. It did find depth variation in the older material: 10 lessons use two or three worked examples, 10 use three practice items, and 32 terminology tables have five to eight entries. Those are recorded as review work rather than silently rewritten here.
+- The academy catalog data remains at schema/release `5.2.0`; the package version is separate and is now `5.4.88`.
+
 ## 5.4.87 — 2026-11-02 · every composite has a prime skeleton
 
 `MATH-L0-03-03` (Factors and Primes) now has an authored pack and delivery script. It lists factor pairs, applies divisibility tests, classifies primes and composites, uses the square-root bound to justify a prime claim, and decomposes composites into prime factors.

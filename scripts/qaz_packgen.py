@@ -10,6 +10,7 @@ registry rather than in generic filler.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -255,6 +256,18 @@ def _safe(text: str) -> str:
     return " ".join(str(text).split())
 
 
+def _prose(text: str) -> str:
+    """Normalise prose without destroying paragraph breaks or Markdown tables."""
+    blocks: list[str] = []
+    for raw in re.split(r"\n\s*\n", str(text or "").strip()):
+        lines = [line.rstrip() for line in raw.splitlines() if line.strip()]
+        if len(lines) > 1 and any(line.lstrip().startswith("|") for line in lines):
+            blocks.append("\n".join(lines))
+        elif raw.strip():
+            blocks.append(" ".join(raw.split()))
+    return "\n\n".join(blocks)
+
+
 def _article(text: str) -> str:
     return text if text else "the current lesson"
 
@@ -375,7 +388,7 @@ def render_pack(
 
 ## 3. Why
 
-{_safe(lesson.get('why') or module['big_idea'])}
+{_prose(lesson.get('why') or module['big_idea'])}
 
 {TRACK_RATIONALE[track['id']]}
 
@@ -399,7 +412,7 @@ This lesson is one move inside that module, not a separate subject. It prepares 
 
 **Lesson-scale run.** {_safe(lesson['task'])}
 
-{_safe(lesson.get('example', ''))}
+{_prose(lesson.get('example', ''))}
 
 A complete run leaves four things in the log: (1) the prompt or input, (2) your first attempt, (3) the exact difference between that attempt and the acceptance test, and (4) the revision that closes the difference. If you skip step 3, you have a product but not a lesson.
 

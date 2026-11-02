@@ -28,7 +28,7 @@
         "sqrt(75) = sqrt(25 x 3) = 5 sqrt(3), about 8.7.",
         "sqrt(80) = sqrt(16 x 5) = 4 sqrt(5), about 8.9."
       ],
-      "answer": "4 sqrt(2), 5 sqrt(2), 3 sqrt(2), 4 sqrt(3), 5 sqrt(3), 4 sqrt(5)"
+      "answer": "4 sqrt(2) ≈ 5.7, 5 sqrt(2) ≈ 7.1, 3 sqrt(2) ≈ 4.2, 4 sqrt(3) ≈ 6.9, 5 sqrt(3) ≈ 8.7, 4 sqrt(5) ≈ 8.9"
     },
     {
       "prompt": "Estimate sqrt(50) to one decimal place without a calculator.",

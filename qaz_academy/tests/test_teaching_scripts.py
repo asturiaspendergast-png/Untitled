@@ -33,6 +33,8 @@ class TeachingScriptTest(unittest.TestCase):
                 self.assertGreaterEqual(len(data["practice"]), 2)
                 for item in data["practice"]:
                     self.assertTrue(item["answers"], item["prompt"])
+                    self.assertTrue(item["hint"].strip(), item["prompt"])
+                self.assertTrue(data["check"]["prompt"].strip())
                 self.assertTrue(data["check"]["answers"])
                 self.assertTrue(data["check"]["hint"].strip())
 
