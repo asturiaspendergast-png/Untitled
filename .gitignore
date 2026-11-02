@@ -47,3 +47,6 @@ artifacts/verify/parts_037.psv
 
 # Local source cache for the Juniper's Breeze rebuild
 .juniper_source/
+
+# Generated session boot frames (recreate with `make boot-frames`).
+vera_bishop/limbs/godot_project/os/assets/boot/

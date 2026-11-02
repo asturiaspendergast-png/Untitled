@@ -6,7 +6,7 @@
 
 PY ?= $(shell command -v python3 >/dev/null 2>&1 && echo python3 || echo python)
 
-.PHONY: help test test-vera test-stitch test-qaz ci validate probes dupes pack deliver drive push status build export docs docs-check intake check
+.PHONY: help test test-vera test-stitch test-qaz ci validate probes dupes pack deliver drive push status build export docs docs-check intake check session boot-frames
 
 help:
 	@echo "make test        every package suite (vera_bishop, stitchreaperos, qaz_academy)"
@@ -27,6 +27,8 @@ help:
 	@echo "make docs-check  verify the volumes match the tree (writes nothing)"
 	@echo "make intake      extract a pull into intake/ and refresh the census"
 	@echo "make check       everything a push must pass: test, probes, docs-check"
+	@echo "make session     generate boot frames, start the Python service, launch Godot"
+	@echo "make boot-frames regenerate the shell's boot PNGs"
 
 test: test-vera test-stitch test-qaz
 
@@ -85,3 +87,9 @@ status:
 	$(PY) scripts/push_all.py --status
 
 check: test validate probes docs-check dupes pack deliver drive
+
+session: boot-frames
+	$(PY) -m stitchreaperos.session --launch-godot
+
+boot-frames:
+	$(PY) -m stitchreaperos.boot --out vera_bishop/limbs/godot_project/os/assets/boot --frames 16 --width 1280 --height 720
