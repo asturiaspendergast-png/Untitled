@@ -1,0 +1,73 @@
+﻿2026-11-02T04:27:32.5329529Z ##[group]Run actions/checkout@v4
+2026-11-02T04:27:32.5330515Z with:
+2026-11-02T04:27:32.5331192Z   repository: asturiaspendergast-png/Untitled
+2026-11-02T04:27:32.5335496Z   token: ***
+2026-11-02T04:27:32.5335946Z   ssh-strict: true
+2026-11-02T04:27:32.5336399Z   ssh-user: git
+2026-11-02T04:27:32.5336837Z   persist-credentials: true
+2026-11-02T04:27:32.5337329Z   clean: true
+2026-11-02T04:27:32.5337794Z   sparse-checkout-cone-mode: true
+2026-11-02T04:27:32.5338918Z   fetch-depth: 1
+2026-11-02T04:27:32.5339389Z   fetch-tags: false
+2026-11-02T04:27:32.5339828Z   show-progress: true
+2026-11-02T04:27:32.5340316Z   lfs: false
+2026-11-02T04:27:32.5340751Z   submodules: false
+2026-11-02T04:27:32.5341172Z   set-safe-directory: true
+2026-11-02T04:27:32.5341682Z   allow-unsafe-pr-checkout: false
+2026-11-02T04:27:32.5342541Z ##[endgroup]
+2026-11-02T04:27:32.8039388Z Syncing repository: asturiaspendergast-png/Untitled
+2026-11-02T04:27:32.8043980Z ##[group]Getting Git version info
+2026-11-02T04:27:32.8048678Z Working directory is '/home/runner/work/Untitled/Untitled'
+2026-11-02T04:27:32.8054764Z [command]/usr/bin/git version
+2026-11-02T04:27:32.8055691Z git version 2.56.0
+2026-11-02T04:27:32.8058593Z ##[endgroup]
+2026-11-02T04:27:32.8064763Z Temporarily overriding HOME='/home/runner/work/_temp/d1c1b06f-6139-47a3-8d30-3cf4495aba80' before making global git config changes
+2026-11-02T04:27:32.8066969Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-02T04:27:32.8069036Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Untitled/Untitled
+2026-11-02T04:27:32.8121998Z Deleting the contents of '/home/runner/work/Untitled/Untitled'
+2026-11-02T04:27:32.8124385Z ##[group]Initializing the repository
+2026-11-02T04:27:32.8126381Z [command]/usr/bin/git init /home/runner/work/Untitled/Untitled
+2026-11-02T04:27:32.8191094Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-02T04:27:32.8194106Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-02T04:27:32.8196140Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-02T04:27:32.8197612Z hint: call:
+2026-11-02T04:27:32.8198522Z hint:
+2026-11-02T04:27:32.8199486Z hint: 	git config --global init.defaultBranch <name>
+2026-11-02T04:27:32.8212212Z hint:
+2026-11-02T04:27:32.8219955Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-02T04:27:32.8221419Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-02T04:27:32.8222536Z hint:
+2026-11-02T04:27:32.8223250Z hint: 	git branch -m <name>
+2026-11-02T04:27:32.8224063Z hint:
+2026-11-02T04:27:32.8224955Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-02T04:27:32.8226379Z Initialized empty Git repository in /home/runner/work/Untitled/Untitled/.git/
+2026-11-02T04:27:32.8229134Z [command]/usr/bin/git remote add origin https://github.com/asturiaspendergast-png/Untitled
+2026-11-02T04:27:32.8309544Z ##[endgroup]
+2026-11-02T04:27:32.8346752Z ##[group]Disabling automatic garbage collection
+2026-11-02T04:27:32.8351819Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-02T04:27:32.8360096Z ##[endgroup]
+2026-11-02T04:27:32.8361158Z ##[group]Setting up auth
+2026-11-02T04:27:32.8362129Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T04:27:32.8419949Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T04:27:32.8863628Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T04:27:32.8891174Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T04:27:32.9085908Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T04:27:32.9114174Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T04:27:32.9330586Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-02T04:27:32.9362373Z ##[endgroup]
+2026-11-02T04:27:32.9363861Z ##[group]Fetching the repository
+2026-11-02T04:27:32.9370910Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +764cbca72dce44969544afaf6b95a15914e90d18:refs/remotes/origin/catalog-pass
+2026-11-02T04:27:35.9475296Z From https://github.com/asturiaspendergast-png/Untitled
+2026-11-02T04:27:35.9477809Z  * [new ref]         764cbca72dce44969544afaf6b95a15914e90d18 -> origin/catalog-pass
+2026-11-02T04:27:35.9485691Z ##[endgroup]
+2026-11-02T04:27:35.9488762Z ##[group]Determining the checkout info
+2026-11-02T04:27:35.9491165Z ##[endgroup]
+2026-11-02T04:27:35.9492873Z [command]/usr/bin/git sparse-checkout disable
+2026-11-02T04:27:36.0474321Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-02T04:27:36.0604732Z ##[group]Checking out the ref
+2026-11-02T04:27:36.0607761Z [command]/usr/bin/git checkout --progress --force -B catalog-pass refs/remotes/origin/catalog-pass
+2026-11-02T04:27:36.6494758Z Switched to a new branch 'catalog-pass'
+2026-11-02T04:27:36.6511835Z branch 'catalog-pass' set up to track 'origin/catalog-pass'.
+2026-11-02T04:27:36.6521499Z ##[endgroup]
+2026-11-02T04:27:36.7029601Z [command]/usr/bin/git log -1 --format=%H
+2026-11-02T04:27:36.7063836Z 764cbca72dce44969544afaf6b95a15914e90d18

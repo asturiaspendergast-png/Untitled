@@ -1,0 +1,506 @@
+﻿2026-11-02T04:27:37.2555510Z ##[group]Run make test-vera
+2026-11-02T04:27:37.2556114Z [36;1mmake test-vera[0m
+2026-11-02T04:27:37.2615742Z shell: /usr/bin/bash -e {0}
+2026-11-02T04:27:37.2616196Z env:
+2026-11-02T04:27:37.2616654Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-11-02T04:27:37.2617437Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib/pkgconfig
+2026-11-02T04:27:37.2618189Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-11-02T04:27:37.2618891Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-11-02T04:27:37.2619577Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-11-02T04:27:37.2620265Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib
+2026-11-02T04:27:37.2621081Z ##[endgroup]
+2026-11-02T04:27:37.2965854Z python3 -m unittest discover -s vera_bishop/tests -t .
+2026-11-02T04:27:39.7952885Z ..............................................................................................................s.....  absent  no recovered documents in the corpus; rebuild it with `python -m vera_bishop.tools.corpus --rebuild`
+2026-11-02T04:28:11.4189796Z ....................................................................................................s....................................................................................................................................................................................ss......................................................EEEEEEEEEEEEEEEEEEEEEs............archive_extract/vera_core_v1/SMOKE.json is current
+2026-11-02T04:28:12.8652660Z .............................................................................................1 modules current in /tmp/vera-extract-uk1f7qrh/out
+2026-11-02T04:28:12.8661844Z stale extraction:
+2026-11-02T04:28:12.8662549Z   core/learning/eta.py
+2026-11-02T04:28:14.7746330Z ...................s.ss.ss...............................................................................
+2026-11-02T04:28:14.7747780Z ======================================================================
+2026-11-02T04:28:14.7750018Z ERROR: test_a_chunked_part_is_cited_with_its_stored_offsets (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_a_chunked_part_is_cited_with_its_stored_offsets)
+2026-11-02T04:28:14.7752185Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.7753170Z mapping   /home/runner/work/Untitled/Untitled/qaz_academy/data/lesson_resources.json
+2026-11-02T04:28:14.7754132Z Traceback (most recent call last):
+2026-11-02T04:28:14.7763844Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.7765253Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.7766003Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7767026Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.7767996Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.7768633Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7769575Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.7771035Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.7772145Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7773163Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.7774383Z     parts = persona()
+2026-11-02T04:28:14.7774919Z             ^^^^^^^^^
+2026-11-02T04:28:14.7775786Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.7776707Z     raise RuntimeError(
+2026-11-02T04:28:14.7777759Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.7778767Z 
+2026-11-02T04:28:14.7779128Z ======================================================================
+2026-11-02T04:28:14.7781304Z ERROR: test_a_completion_shortens_the_track_and_names_the_met_prerequisite (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_a_completion_shortens_the_track_and_names_the_met_prerequisite)
+2026-11-02T04:28:14.7782770Z {
+2026-11-02T04:28:14.7783419Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.7784189Z Traceback (most recent call last):
+2026-11-02T04:28:14.7785262Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.7786358Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.7787091Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7788054Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.7788994Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.7789617Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7790522Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.7791938Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.7792929Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7793949Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.7794853Z     parts = persona()
+2026-11-02T04:28:14.7795378Z             ^^^^^^^^^
+2026-11-02T04:28:14.7796207Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.7797271Z     raise RuntimeError(
+2026-11-02T04:28:14.7798373Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.7799401Z 
+2026-11-02T04:28:14.7799778Z ======================================================================
+2026-11-02T04:28:14.7801287Z ERROR: test_a_lab_action_is_refused_while_disabled (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_a_lab_action_is_refused_while_disabled)
+2026-11-02T04:28:14.7802411Z   "compaction": null,
+2026-11-02T04:28:14.7803092Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.7803846Z Traceback (most recent call last):
+2026-11-02T04:28:14.7804852Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.7805916Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.7806623Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7807584Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.7808534Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.7809170Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7810073Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.7811510Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.7812485Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7813534Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.7814671Z     parts = persona()
+2026-11-02T04:28:14.7815228Z             ^^^^^^^^^
+2026-11-02T04:28:14.7816062Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.7816974Z     raise RuntimeError(
+2026-11-02T04:28:14.7818095Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.7819077Z 
+2026-11-02T04:28:14.7819447Z ======================================================================
+2026-11-02T04:28:14.7821289Z ERROR: test_a_refused_request_still_answers_through_the_builtin (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_a_refused_request_still_answers_through_the_builtin)
+2026-11-02T04:28:14.7822501Z   "corpus": {
+2026-11-02T04:28:14.7823121Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.7823900Z Traceback (most recent call last):
+2026-11-02T04:28:14.7824977Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.7826051Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.7826941Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7827993Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.7828966Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.7829588Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7830463Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.7831898Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.7832857Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7833985Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.7834892Z     parts = persona()
+2026-11-02T04:28:14.7835406Z             ^^^^^^^^^
+2026-11-02T04:28:14.7836222Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.7837126Z     raise RuntimeError(
+2026-11-02T04:28:14.7838169Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.7839192Z 
+2026-11-02T04:28:14.7839550Z ======================================================================
+2026-11-02T04:28:14.7841018Z ERROR: test_an_roe_outside_the_fixture_target_is_refused (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_an_roe_outside_the_fixture_target_is_refused)
+2026-11-02T04:28:14.7846651Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.7847188Z     "durable": false,
+2026-11-02T04:28:14.7848226Z Traceback (most recent call last):
+2026-11-02T04:28:14.7849271Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.7850366Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.7851519Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7852487Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.7853444Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.7854123Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7855041Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.7856218Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.7857222Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7858259Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.7859198Z     parts = persona()
+2026-11-02T04:28:14.7860047Z             ^^^^^^^^^
+2026-11-02T04:28:14.7861124Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.7861858Z     "home": "/tmp/tmpvm6y9936/corpus",
+2026-11-02T04:28:14.7862569Z     raise RuntimeError(
+2026-11-02T04:28:14.7863630Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.7864642Z 
+2026-11-02T04:28:14.7865048Z ======================================================================
+2026-11-02T04:28:14.7866744Z ERROR: test_an_unknown_completion_is_refused_and_writes_nothing (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_an_unknown_completion_is_refused_and_writes_nothing)
+2026-11-02T04:28:14.7868221Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.7869009Z Traceback (most recent call last):
+2026-11-02T04:28:14.7870039Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.7871427Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.7872157Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7873119Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.7874069Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.7874729Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7875624Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.7876805Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.7877808Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7878808Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.7879721Z     parts = persona()
+2026-11-02T04:28:14.7880285Z             ^^^^^^^^^
+2026-11-02T04:28:14.7881097Z     "missing_markers": [
+2026-11-02T04:28:14.7882001Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.7882958Z     raise RuntimeError(
+2026-11-02T04:28:14.7884011Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.7885008Z 
+2026-11-02T04:28:14.7885404Z ======================================================================
+2026-11-02T04:28:14.7886867Z ERROR: test_an_unknown_lesson_refuses_rather_than_inventing_a_citation (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_an_unknown_lesson_refuses_rather_than_inventing_a_citation)
+2026-11-02T04:28:14.7888389Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.7889132Z Traceback (most recent call last):
+2026-11-02T04:28:14.7890099Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.7891364Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.7892079Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7893007Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.7893942Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.7894578Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7895457Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.7896612Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.7897592Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7898569Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.7899456Z     parts = persona()
+2026-11-02T04:28:14.7900248Z             ^^^^^^^^^
+2026-11-02T04:28:14.7901297Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.7902554Z       "file:qaz_academy/lessons/languages/LANG-L0-01-01.md  (0 of 1 records; the syllabus's first lesson must resolve to a stored record)",
+2026-11-02T04:28:14.7903718Z     raise RuntimeError(
+2026-11-02T04:28:14.7904780Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.7906023Z 
+2026-11-02T04:28:14.7906427Z ======================================================================
+2026-11-02T04:28:14.7907857Z ERROR: test_completion_is_stored_in_her_own_scope_not_the_academy (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_completion_is_stored_in_her_own_scope_not_the_academy)
+2026-11-02T04:28:14.7909357Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.7910140Z Traceback (most recent call last):
+2026-11-02T04:28:14.7911349Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.7912457Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.7913189Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7914146Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.7915268Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.7915905Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7916820Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.7918008Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.7918979Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7919953Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.7921082Z     parts = persona()
+2026-11-02T04:28:14.7922086Z       "file:qaz_education/Project_QAZ_Science_Master_Compendium_All_Files_v7.md#part-  (0 of 28 records; the 3.27 MB science compendium is stored whole, not truncated)",
+2026-11-02T04:28:14.7923814Z       "file:qaz_education/drive2_pdf_text/QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE.md#part-  (0 of 18 records; the 905-page charter PDF's extracted text is stored)"
+2026-11-02T04:28:14.7924878Z     ],
+2026-11-02T04:28:14.7925181Z     "ok": false,
+2026-11-02T04:28:14.7925487Z     "reasons": [
+2026-11-02T04:28:14.7925914Z       "no records in scope 'qaz-academy' at /tmp/tmpvm6y9936/corpus"
+2026-11-02T04:28:14.7926423Z     ],
+2026-11-02T04:28:14.7926687Z     "records": 0,
+2026-11-02T04:28:14.7926983Z     "sources": 0
+2026-11-02T04:28:14.7927260Z   },
+2026-11-02T04:28:14.7927513Z   "cost": null,
+2026-11-02T04:28:14.7927797Z   "results": [
+2026-11-02T04:28:14.7928073Z     {
+2026-11-02T04:28:14.7928346Z       "created": 0,
+2026-11-02T04:28:14.7928824Z       "discovered": 0,
+2026-11-02T04:28:14.7929423Z             ^^^^^^^^^
+2026-11-02T04:28:14.7930259Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.7931478Z     raise RuntimeError(
+2026-11-02T04:28:14.7932551Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.7933571Z 
+2026-11-02T04:28:14.7933950Z ======================================================================
+2026-11-02T04:28:14.7935206Z ERROR: test_completion_survives_a_fresh_session (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_completion_survives_a_fresh_session)
+2026-11-02T04:28:14.7936531Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.7937285Z Traceback (most recent call last):
+2026-11-02T04:28:14.7938272Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.7939569Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.7940294Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7941231Z       "error": "the declared source is not in this checkout",
+2026-11-02T04:28:14.7942215Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.7943198Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.7943850Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7944984Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.7946146Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.7947194Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7948248Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.7949297Z     parts = persona()
+2026-11-02T04:28:14.7949853Z             ^^^^^^^^^
+2026-11-02T04:28:14.7950981Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.7951991Z     raise RuntimeError(
+2026-11-02T04:28:14.7953101Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.7954160Z 
+2026-11-02T04:28:14.7954557Z ======================================================================
+2026-11-02T04:28:14.7955916Z ERROR: test_enablement_plus_roe_runs_the_simulator_only (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_enablement_plus_roe_runs_the_simulator_only)
+2026-11-02T04:28:14.7957450Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.7958213Z Traceback (most recent call last):
+2026-11-02T04:28:14.7959230Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.7960328Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.7961065Z       "failed": 0,
+2026-11-02T04:28:14.7961400Z       "label": "gone",
+2026-11-02T04:28:14.7961776Z       "path": "/tmp/tmpvm6y9936/not-here",
+2026-11-02T04:28:14.7962222Z       "records_after": 0,
+2026-11-02T04:28:14.7962601Z       "scope": "qaz-academy",
+2026-11-02T04:28:14.7962987Z       "status": "missing",
+2026-11-02T04:28:14.7963351Z       "unchanged": 0
+2026-11-02T04:28:14.7963698Z     }
+2026-11-02T04:28:14.7964033Z   ],
+2026-11-02T04:28:14.7964548Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7965481Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.7966352Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.7966936Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7967778Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.7968891Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.7969813Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7970947Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.7971823Z     parts = persona()
+2026-11-02T04:28:14.7972325Z             ^^^^^^^^^
+2026-11-02T04:28:14.7973100Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.7973979Z     raise RuntimeError(
+2026-11-02T04:28:14.7974978Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.7975929Z 
+2026-11-02T04:28:14.7976268Z ======================================================================
+2026-11-02T04:28:14.7977564Z ERROR: test_enabling_without_an_roe_still_refuses_an_action (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_enabling_without_an_roe_still_refuses_an_action)
+2026-11-02T04:28:14.7979167Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.7980002Z Traceback (most recent call last):
+2026-11-02T04:28:14.7981166Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.7981974Z   "retention": null,
+2026-11-02T04:28:14.7982580Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.7983580Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7984538Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.7985481Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.7986096Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7986988Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.7988167Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.7989157Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.7990152Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.7991275Z     parts = persona()
+2026-11-02T04:28:14.7991807Z             ^^^^^^^^^
+2026-11-02T04:28:14.7992632Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.7993547Z     raise RuntimeError(
+2026-11-02T04:28:14.7994589Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.7995570Z 
+2026-11-02T04:28:14.7995926Z ======================================================================
+2026-11-02T04:28:14.7997188Z ERROR: test_one_tutor_turn_goes_through_the_builtin (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_one_tutor_turn_goes_through_the_builtin)
+2026-11-02T04:28:14.7998544Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.7999271Z Traceback (most recent call last):
+2026-11-02T04:28:14.8000393Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.8001417Z   "sources": [
+2026-11-02T04:28:14.8002042Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.8002741Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8003665Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.8004613Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.8005224Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8006096Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.8007269Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.8008254Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8009526Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.8010460Z     parts = persona()
+2026-11-02T04:28:14.8011235Z             ^^^^^^^^^
+2026-11-02T04:28:14.8012077Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.8013012Z     raise RuntimeError(
+2026-11-02T04:28:14.8014049Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.8015031Z 
+2026-11-02T04:28:14.8015391Z ======================================================================
+2026-11-02T04:28:14.8016818Z ERROR: test_opening_goes_through_the_builtin_and_names_the_scope (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_opening_goes_through_the_builtin_and_names_the_scope)
+2026-11-02T04:28:14.8018495Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.8019227Z Traceback (most recent call last):
+2026-11-02T04:28:14.8020187Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.8021187Z     {
+2026-11-02T04:28:14.8021757Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.8022443Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8023597Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.8024540Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.8025152Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8026041Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.8027191Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.8028168Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8029190Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.8030050Z     parts = persona()
+2026-11-02T04:28:14.8030554Z             ^^^^^^^^^
+2026-11-02T04:28:14.8031659Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.8032586Z     raise RuntimeError(
+2026-11-02T04:28:14.8033620Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.8034605Z 
+2026-11-02T04:28:14.8034962Z ======================================================================
+2026-11-02T04:28:14.8036388Z ERROR: test_the_builtin_is_registered_once_and_vera_still_registers (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_builtin_is_registered_once_and_vera_still_registers)
+2026-11-02T04:28:14.8037876Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.8038603Z Traceback (most recent call last):
+2026-11-02T04:28:14.8039568Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.8040597Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.8041308Z       "exclude": [],
+2026-11-02T04:28:14.8041867Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8042790Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.8043724Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.8044341Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8045253Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.8046401Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.8047372Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8048346Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.8049222Z     parts = persona()
+2026-11-02T04:28:14.8049739Z             ^^^^^^^^^
+2026-11-02T04:28:14.8050533Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.8051647Z     raise RuntimeError(
+2026-11-02T04:28:14.8052678Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.8053649Z 
+2026-11-02T04:28:14.8054007Z ======================================================================
+2026-11-02T04:28:14.8055081Z ERROR: test_the_lab_is_off_by_default (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_lab_is_off_by_default)
+2026-11-02T04:28:14.8056454Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.8057177Z Traceback (most recent call last):
+2026-11-02T04:28:14.8058134Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.8059160Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.8059842Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8060945Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.8061869Z       "exists": false,
+2026-11-02T04:28:14.8062449Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.8063053Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8063942Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.8065088Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.8066136Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8067098Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.8067975Z     parts = persona()
+2026-11-02T04:28:14.8068494Z             ^^^^^^^^^
+2026-11-02T04:28:14.8069287Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.8070188Z     raise RuntimeError(
+2026-11-02T04:28:14.8071596Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.8072641Z 
+2026-11-02T04:28:14.8072994Z ======================================================================
+2026-11-02T04:28:14.8074341Z ERROR: test_the_next_lesson_citation_names_an_ingested_record (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_next_lesson_citation_names_an_ingested_record)
+2026-11-02T04:28:14.8075746Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.8076470Z Traceback (most recent call last):
+2026-11-02T04:28:14.8077411Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.8078423Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.8079101Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8080006Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.8081126Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.8081565Z       "expected_files": 1,
+2026-11-02T04:28:14.8082118Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8082997Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.8084132Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.8085148Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8086120Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.8086996Z     parts = persona()
+2026-11-02T04:28:14.8087507Z             ^^^^^^^^^
+2026-11-02T04:28:14.8088320Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.8089244Z     raise RuntimeError(
+2026-11-02T04:28:14.8090283Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.8091492Z 
+2026-11-02T04:28:14.8091845Z ======================================================================
+2026-11-02T04:28:14.8093067Z ERROR: test_the_persona_cannot_read_veras_scope (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_persona_cannot_read_veras_scope)
+2026-11-02T04:28:14.8094360Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.8095319Z Traceback (most recent call last):
+2026-11-02T04:28:14.8096289Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.8097348Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.8098047Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8098981Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.8099923Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.8100935Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8101371Z       "label": "gone",
+2026-11-02T04:28:14.8102203Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.8103367Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.8104344Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8105345Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.8106236Z     parts = persona()
+2026-11-02T04:28:14.8106740Z             ^^^^^^^^^
+2026-11-02T04:28:14.8107547Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.8108443Z     raise RuntimeError(
+2026-11-02T04:28:14.8109479Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.8110485Z 
+2026-11-02T04:28:14.8111012Z ======================================================================
+2026-11-02T04:28:14.8112570Z ERROR: test_the_persona_cannot_see_veras_records_even_without_the_argument (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_persona_cannot_see_veras_records_even_without_the_argument)
+2026-11-02T04:28:14.8114176Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.8114920Z Traceback (most recent call last):
+2026-11-02T04:28:14.8115910Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.8116969Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.8117663Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8118620Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.8119581Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.8120200Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8121300Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.8122091Z       "path": "/tmp/tmpvm6y9936/not-here",
+2026-11-02T04:28:14.8123100Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.8124093Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8125084Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.8125957Z     parts = persona()
+2026-11-02T04:28:14.8126475Z             ^^^^^^^^^
+2026-11-02T04:28:14.8127319Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.8128262Z     raise RuntimeError(
+2026-11-02T04:28:14.8129345Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.8130382Z 
+2026-11-02T04:28:14.8130981Z ======================================================================
+2026-11-02T04:28:14.8132277Z ERROR: test_the_track_is_prerequisite_ordered (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_track_is_prerequisite_ordered)
+2026-11-02T04:28:14.8133608Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.8134774Z Traceback (most recent call last):
+2026-11-02T04:28:14.8135823Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.8136914Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.8137636Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8138609Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.8139583Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.8140527Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8141228Z       "scope": "qaz-academy"
+2026-11-02T04:28:14.8142134Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.8143368Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.8144381Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8145350Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.8146189Z     parts = persona()
+2026-11-02T04:28:14.8146743Z             ^^^^^^^^^
+2026-11-02T04:28:14.8147516Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.8148389Z     raise RuntimeError(
+2026-11-02T04:28:14.8149402Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.8150369Z 
+2026-11-02T04:28:14.8150894Z ======================================================================
+2026-11-02T04:28:14.8152271Z ERROR: test_the_track_survives_an_unknown_target_by_refusing (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_track_survives_an_unknown_target_by_refusing)
+2026-11-02T04:28:14.8153648Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.8154352Z Traceback (most recent call last):
+2026-11-02T04:28:14.8155337Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.8156331Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.8156997Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8157902Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.8158819Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.8159430Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8160325Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.8161252Z     }
+2026-11-02T04:28:14.8162016Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.8162996Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8164001Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.8164911Z     parts = persona()
+2026-11-02T04:28:14.8165424Z             ^^^^^^^^^
+2026-11-02T04:28:14.8166237Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.8167316Z     raise RuntimeError(
+2026-11-02T04:28:14.8168367Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.8169401Z 
+2026-11-02T04:28:14.8169753Z ======================================================================
+2026-11-02T04:28:14.8171150Z ERROR: test_vera_cannot_see_the_academy_records (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_vera_cannot_see_the_academy_records)
+2026-11-02T04:28:14.8172490Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.8173225Z Traceback (most recent call last):
+2026-11-02T04:28:14.8174394Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/tests/test_qaz_binding.py", line 109, in setUp
+2026-11-02T04:28:14.8175438Z     self.qaz = qaz_limb.install(self.shell, self.home)
+2026-11-02T04:28:14.8176125Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8177033Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 580, in install
+2026-11-02T04:28:14.8177943Z     return attach(shell, codex_home=home)
+2026-11-02T04:28:14.8178540Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8179592Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 491, in attach
+2026-11-02T04:28:14.8180987Z     session = QazAtThePrompt.open(codex_home=codex_home if codex_home else _home_for(shell))
+2026-11-02T04:28:14.8181716Z   ]
+2026-11-02T04:28:14.8182261Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-02T04:28:14.8183234Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 262, in open
+2026-11-02T04:28:14.8184131Z     parts = persona()
+2026-11-02T04:28:14.8184641Z             ^^^^^^^^^
+2026-11-02T04:28:14.8185441Z   File "/home/runner/work/Untitled/Untitled/vera_bishop/limbs/qaz.py", line 165, in persona
+2026-11-02T04:28:14.8186558Z     raise RuntimeError(
+2026-11-02T04:28:14.8187606Z RuntimeError: the qaz-persona checkout is not present; set QAZ_PERSONA_HOME to it (expected split_repos/qaz-persona beside vera_bishop)
+2026-11-02T04:28:14.8188626Z 
+2026-11-02T04:28:14.8189032Z ----------------------------------------------------------------------
+2026-11-02T04:28:14.8189754Z Ran 684 tests in 36.445s
+2026-11-02T04:28:14.8190170Z 
+2026-11-02T04:28:14.8190510Z FAILED (errors=21, skipped=10)
+2026-11-02T04:28:14.8211558Z }
+2026-11-02T04:28:14.8212232Z scanned 2 python files under /tmp/vera-baseline-_adgp9jy
+2026-11-02T04:28:14.8213040Z   identical files: 0 group(s)
+2026-11-02T04:28:14.8213659Z   identical function shapes: 1 group(s)
+2026-11-02T04:28:14.8214584Z     3 statements × 2 sites — alpha / beta
+2026-11-02T04:28:14.8215256Z       /tmp/vera-baseline-_adgp9jy/one.py:1 alpha
+2026-11-02T04:28:14.8215925Z       /tmp/vera-baseline-_adgp9jy/two.py:1 beta
+2026-11-02T04:28:14.8216896Z   no baseline at /tmp/vera-baseline-_adgp9jy/absent.json; record one with --write-baseline
+2026-11-02T04:28:14.8218065Z scanned 2 python files under /tmp/vera-baseline-fh0gte5c
+2026-11-02T04:28:14.8218818Z   identical files: 0 group(s)
+2026-11-02T04:28:14.8219445Z   identical function shapes: 1 group(s)
+2026-11-02T04:28:14.8220195Z     3 statements × 2 sites — alpha / beta
+2026-11-02T04:28:14.8221133Z       /tmp/vera-baseline-fh0gte5c/one.py:1 alpha
+2026-11-02T04:28:14.8221902Z       /tmp/vera-baseline-fh0gte5c/two.py:1 beta
+2026-11-02T04:28:14.8222627Z   gate: 1 current, 1 accepted, 0 new, 0 stale
+2026-11-02T04:28:14.8223371Z no tests match 'zzz-no-such-test'
+2026-11-02T04:28:14.8224266Z recovered 1 modules, 59 lines (1 parse clean) into /tmp/vera-extract-uk1f7qrh/out
+2026-11-02T04:28:14.8225414Z   ok   907  core/learning/eta.py                                59 lines  x.txt
+2026-11-02T04:28:14.9244690Z make: *** [Makefile:34: test-vera] Error 1
+2026-11-02T04:28:14.9264426Z ##[error]Process completed with exit code 2.

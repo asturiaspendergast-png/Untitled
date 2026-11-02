@@ -1,0 +1,11 @@
+﻿2026-11-02T04:46:13.2854103Z ##[group]Run python -m json.tool qaz_academy/tests/data/math_claim_registry.json > /dev/null
+2026-11-02T04:46:13.2855627Z [36;1mpython -m json.tool qaz_academy/tests/data/math_claim_registry.json > /dev/null[0m
+2026-11-02T04:46:13.2934892Z shell: /usr/bin/bash -e {0}
+2026-11-02T04:46:13.2935560Z env:
+2026-11-02T04:46:13.2936179Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.2937137Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib/pkgconfig
+2026-11-02T04:46:13.2938078Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.2938926Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.2939772Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.2940643Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib
+2026-11-02T04:46:13.2941378Z ##[endgroup]

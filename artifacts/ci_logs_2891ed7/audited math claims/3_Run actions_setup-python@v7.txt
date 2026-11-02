@@ -1,0 +1,13 @@
+﻿2026-11-02T04:46:13.1144846Z ##[group]Run actions/setup-python@v7
+2026-11-02T04:46:13.1145311Z with:
+2026-11-02T04:46:13.1145596Z   python-version: 3.12
+2026-11-02T04:46:13.1145911Z   check-latest: false
+2026-11-02T04:46:13.1148969Z   token: ***
+2026-11-02T04:46:13.1149397Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-11-02T04:46:13.1149917Z   update-environment: true
+2026-11-02T04:46:13.1150268Z   allow-prereleases: false
+2026-11-02T04:46:13.1150587Z   freethreaded: false
+2026-11-02T04:46:13.1150883Z ##[endgroup]
+2026-11-02T04:46:13.2418718Z ##[group]Installed versions
+2026-11-02T04:46:13.2524916Z Successfully set up CPython (3.12.15)
+2026-11-02T04:46:13.2526766Z ##[endgroup]

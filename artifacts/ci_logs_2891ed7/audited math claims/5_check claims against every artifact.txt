@@ -1,0 +1,23 @@
+﻿2026-11-02T04:46:13.4064945Z ##[group]Run python -m unittest qaz_academy.tests.test_teaching_scripts -v
+2026-11-02T04:46:13.4065782Z [36;1mpython -m unittest qaz_academy.tests.test_teaching_scripts -v[0m
+2026-11-02T04:46:13.4097620Z shell: /usr/bin/bash -e {0}
+2026-11-02T04:46:13.4098043Z env:
+2026-11-02T04:46:13.4098459Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.4099093Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib/pkgconfig
+2026-11-02T04:46:13.4099726Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.4100304Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.4100909Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.4101515Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib
+2026-11-02T04:46:13.4102041Z ##[endgroup]
+2026-11-02T04:46:13.5554847Z test_audited_math_claims_stay_aligned (qaz_academy.tests.test_teaching_scripts.TeachingScriptTest.test_audited_math_claims_stay_aligned)
+2026-11-02T04:46:14.2050711Z Every registered anchor and numeric value must survive in every form. ... ok
+2026-11-02T04:46:14.2370992Z test_every_script_describes_a_catalog_lesson (qaz_academy.tests.test_teaching_scripts.TeachingScriptTest.test_every_script_describes_a_catalog_lesson) ... ok
+2026-11-02T04:46:14.2373855Z test_math_claim_formula_evaluator_refuses_executable_formula (qaz_academy.tests.test_teaching_scripts.TeachingScriptTest.test_math_claim_formula_evaluator_refuses_executable_formula) ... ok
+2026-11-02T04:46:14.2619367Z test_math_claim_registry_is_well_formed (qaz_academy.tests.test_teaching_scripts.TeachingScriptTest.test_math_claim_registry_is_well_formed) ... ok
+2026-11-02T04:46:14.2702041Z test_mathematics_packs_have_four_labelled_examples (qaz_academy.tests.test_teaching_scripts.TeachingScriptTest.test_mathematics_packs_have_four_labelled_examples) ... ok
+2026-11-02T04:46:14.2745727Z test_mathematics_packs_have_no_literal_paragraph_markers (qaz_academy.tests.test_teaching_scripts.TeachingScriptTest.test_mathematics_packs_have_no_literal_paragraph_markers) ... ok
+2026-11-02T04:46:14.2747476Z 
+2026-11-02T04:46:14.2748370Z ----------------------------------------------------------------------
+2026-11-02T04:46:14.2749252Z Ran 6 tests in 0.721s
+2026-11-02T04:46:14.2750135Z 
+2026-11-02T04:46:14.2750620Z OK

@@ -1,0 +1,32 @@
+﻿2026-11-02T04:46:45.9046263Z Post job cleanup.
+2026-11-02T04:46:45.9727912Z [command]/usr/bin/git version
+2026-11-02T04:46:45.9797270Z git version 2.56.0
+2026-11-02T04:46:45.9867966Z Temporarily overriding HOME='/home/runner/work/_temp/06c5eec2-9e25-4d7e-a862-d56f687c4436' before making global git config changes
+2026-11-02T04:46:45.9868814Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-02T04:46:45.9888662Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Untitled/Untitled
+2026-11-02T04:46:45.9928615Z Removing SSH command configuration
+2026-11-02T04:46:45.9948637Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T04:46:45.9989313Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T04:46:46.0378450Z Removing HTTP extra header
+2026-11-02T04:46:46.0379721Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T04:46:46.0382728Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T04:46:46.0668258Z Removing includeIf entries pointing to credentials config files
+2026-11-02T04:46:46.0671283Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T04:46:46.0697904Z includeif.gitdir:/home/runner/work/Untitled/Untitled/.git.path
+2026-11-02T04:46:46.0698547Z includeif.gitdir:/home/runner/work/Untitled/Untitled/.git/worktrees/*.path
+2026-11-02T04:46:46.0699071Z includeif.gitdir:/github/workspace/.git.path
+2026-11-02T04:46:46.0699530Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-02T04:46:46.0701677Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Untitled/Untitled/.git.path
+2026-11-02T04:46:46.0723416Z /home/runner/work/_temp/git-credentials-28bf0382-4de7-4bd8-85d3-cc9bcc8e37a1.config
+2026-11-02T04:46:46.0732999Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Untitled/Untitled/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-28bf0382\-4de7\-4bd8\-85d3\-cc9bcc8e37a1\.config
+2026-11-02T04:46:46.0765413Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Untitled/Untitled/.git/worktrees/*.path
+2026-11-02T04:46:46.0794163Z /home/runner/work/_temp/git-credentials-28bf0382-4de7-4bd8-85d3-cc9bcc8e37a1.config
+2026-11-02T04:46:46.0799341Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Untitled/Untitled/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-28bf0382\-4de7\-4bd8\-85d3\-cc9bcc8e37a1\.config
+2026-11-02T04:46:46.0859471Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-02T04:46:46.0881012Z /github/runner_temp/git-credentials-28bf0382-4de7-4bd8-85d3-cc9bcc8e37a1.config
+2026-11-02T04:46:46.0893386Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-28bf0382\-4de7\-4bd8\-85d3\-cc9bcc8e37a1\.config
+2026-11-02T04:46:46.0916541Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-02T04:46:46.0937378Z /github/runner_temp/git-credentials-28bf0382-4de7-4bd8-85d3-cc9bcc8e37a1.config
+2026-11-02T04:46:46.0948673Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-28bf0382\-4de7\-4bd8\-85d3\-cc9bcc8e37a1\.config
+2026-11-02T04:46:46.0974488Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T04:46:46.1205208Z Removing credentials config '/home/runner/work/_temp/git-credentials-28bf0382-4de7-4bd8-85d3-cc9bcc8e37a1.config'

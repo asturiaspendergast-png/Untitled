@@ -1,0 +1,33 @@
+﻿2026-11-02T04:27:32.5403221Z Current runner version: '2.338.2'
+2026-11-02T04:27:32.5474016Z ##[group]Runner Image Provisioner
+2026-11-02T04:27:32.5475504Z Hosted Compute Agent
+2026-11-02T04:27:32.5497151Z Version: 20261021.618
+2026-11-02T04:27:32.5498350Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-11-02T04:27:32.5499700Z Build Date: 2026-10-21T00:45:21Z
+2026-11-02T04:27:32.5501124Z Worker ID: {79fcbc4e-d0a1-42bf-a945-32856a60db4f}
+2026-11-02T04:27:32.5502373Z Region: westus
+2026-11-02T04:27:32.5503360Z Cloud: Azure
+2026-11-02T04:27:32.5504248Z ##[endgroup]
+2026-11-02T04:27:32.5507294Z ##[group]Operating System
+2026-11-02T04:27:32.5508472Z Ubuntu
+2026-11-02T04:27:32.5509315Z 26.04.1
+2026-11-02T04:27:32.5510135Z LTS
+2026-11-02T04:27:32.5511074Z ##[endgroup]
+2026-11-02T04:27:32.5512048Z ##[group]Runner Image
+2026-11-02T04:27:32.5513209Z Image: ubuntu-26.04
+2026-11-02T04:27:32.5514219Z Version: 20261025.179.1
+2026-11-02T04:27:32.5536558Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261025.179/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-02T04:27:32.5539981Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261025.179
+2026-11-02T04:27:32.5541746Z ##[endgroup]
+2026-11-02T04:27:32.5543561Z ##[group]GITHUB_TOKEN Permissions
+2026-11-02T04:27:32.5547240Z Contents: read
+2026-11-02T04:27:32.5548212Z Metadata: read
+2026-11-02T04:27:32.5549110Z ##[endgroup]
+2026-11-02T04:27:32.5553320Z Secret source: Actions
+2026-11-02T04:27:32.5554895Z Cache mode: write
+2026-11-02T04:27:32.5597548Z Prepare workflow directory
+2026-11-02T04:27:32.6212570Z Prepare all required actions
+2026-11-02T04:27:32.6281133Z Getting action download info
+2026-11-02T04:27:32.9829954Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-02T04:27:33.0834931Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-02T04:27:33.2658565Z Complete job name: audited math claims

@@ -1,0 +1,84 @@
+﻿2026-11-02T04:46:13.4287715Z ##[group]Run make test-vera
+2026-11-02T04:46:13.4288086Z [36;1mmake test-vera[0m
+2026-11-02T04:46:13.4343743Z shell: /usr/bin/bash -e {0}
+2026-11-02T04:46:13.4344115Z env:
+2026-11-02T04:46:13.4344397Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.4344806Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib/pkgconfig
+2026-11-02T04:46:13.4345227Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.4345737Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.4346178Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.4346594Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib
+2026-11-02T04:46:13.4347078Z ##[endgroup]
+2026-11-02T04:46:13.4449815Z python3 -m unittest discover -s vera_bishop/tests -t .
+2026-11-02T04:46:15.4050583Z ..............................................................................................................s.....  absent  no recovered documents in the corpus; rebuild it with `python -m vera_bishop.tools.corpus --rebuild`
+2026-11-02T04:46:42.0083820Z ....................................................................................................s....................................................................................................................................................................................ss......................................................ssssssssssssssssssssss............archive_extract/vera_core_v1/SMOKE.json is current
+2026-11-02T04:46:42.8737946Z .............................................................................................1 modules current in /tmp/vera-extract-76x4hjag/out
+2026-11-02T04:46:42.8748895Z stale extraction:
+2026-11-02T04:46:42.8749290Z   core/learning/eta.py
+2026-11-02T04:46:45.6830848Z ...................s.ss.ss...............................................................................
+2026-11-02T04:46:45.6831552Z mapping   /home/runner/work/Untitled/Untitled/qaz_academy/data/lesson_resources.json
+2026-11-02T04:46:45.6832215Z ----------------------------------------------------------------------
+2026-11-02T04:46:45.6832715Z Ran 684 tests in 31.556s
+2026-11-02T04:46:45.6833406Z 
+2026-11-02T04:46:45.6839195Z OK (skipped=31)
+2026-11-02T04:46:45.6847350Z {
+2026-11-02T04:46:45.6847921Z   "compaction": null,
+2026-11-02T04:46:45.6861525Z   "corpus": {
+2026-11-02T04:46:45.6861955Z     "durable": false,
+2026-11-02T04:46:45.6862371Z     "home": "/tmp/tmpb0dogv0f/corpus",
+2026-11-02T04:46:45.6862785Z     "missing_markers": [
+2026-11-02T04:46:45.6874009Z       "file:qaz_academy/lessons/languages/LANG-L0-01-01.md  (0 of 1 records; the syllabus's first lesson must resolve to a stored record)",
+2026-11-02T04:46:45.6874972Z       "file:qaz_education/Project_QAZ_Science_Master_Compendium_All_Files_v7.md#part-  (0 of 28 records; the 3.27 MB science compendium is stored whole, not truncated)",
+2026-11-02T04:46:45.6875934Z       "file:qaz_education/drive2_pdf_text/QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE.md#part-  (0 of 18 records; the 905-page charter PDF's extracted text is stored)"
+2026-11-02T04:46:45.6876603Z     ],
+2026-11-02T04:46:45.6877056Z     "ok": false,
+2026-11-02T04:46:45.6877349Z     "reasons": [
+2026-11-02T04:46:45.6877708Z       "no records in scope 'qaz-academy' at /tmp/tmpb0dogv0f/corpus"
+2026-11-02T04:46:45.6878108Z     ],
+2026-11-02T04:46:45.6878388Z     "records": 0,
+2026-11-02T04:46:45.6878678Z     "sources": 0
+2026-11-02T04:46:45.6878961Z   },
+2026-11-02T04:46:45.6879237Z   "cost": null,
+2026-11-02T04:46:45.6879536Z   "results": [
+2026-11-02T04:46:45.6879817Z     {
+2026-11-02T04:46:45.6880092Z       "created": 0,
+2026-11-02T04:46:45.6880392Z       "discovered": 0,
+2026-11-02T04:46:45.6880745Z       "error": "the declared source is not in this checkout",
+2026-11-02T04:46:45.6881124Z       "failed": 0,
+2026-11-02T04:46:45.6881416Z       "label": "gone",
+2026-11-02T04:46:45.6881739Z       "path": "/tmp/tmpb0dogv0f/not-here",
+2026-11-02T04:46:45.6882094Z       "records_after": 0,
+2026-11-02T04:46:45.6882713Z       "scope": "qaz-academy",
+2026-11-02T04:46:45.6883330Z       "status": "missing",
+2026-11-02T04:46:45.6883720Z       "unchanged": 0
+2026-11-02T04:46:45.6884019Z     }
+2026-11-02T04:46:45.6884288Z   ],
+2026-11-02T04:46:45.6884570Z   "retention": null,
+2026-11-02T04:46:45.6884875Z   "sources": [
+2026-11-02T04:46:45.6885157Z     {
+2026-11-02T04:46:45.6885428Z       "exclude": [],
+2026-11-02T04:46:45.6885722Z       "exists": false,
+2026-11-02T04:46:45.6886033Z       "expected_files": 1,
+2026-11-02T04:46:45.6886342Z       "label": "gone",
+2026-11-02T04:46:45.6886656Z       "path": "/tmp/tmpb0dogv0f/not-here",
+2026-11-02T04:46:45.6887113Z       "scope": "qaz-academy"
+2026-11-02T04:46:45.6887433Z     }
+2026-11-02T04:46:45.6887702Z   ]
+2026-11-02T04:46:45.6887986Z }
+2026-11-02T04:46:45.6888318Z scanned 2 python files under /tmp/vera-baseline-n3lv3zm2
+2026-11-02T04:46:45.6888722Z   identical files: 0 group(s)
+2026-11-02T04:46:45.6889069Z   identical function shapes: 1 group(s)
+2026-11-02T04:46:45.6889725Z     3 statements × 2 sites — alpha / beta
+2026-11-02T04:46:45.6890108Z       /tmp/vera-baseline-n3lv3zm2/one.py:1 alpha
+2026-11-02T04:46:45.6890514Z       /tmp/vera-baseline-n3lv3zm2/two.py:1 beta
+2026-11-02T04:46:45.6891020Z   no baseline at /tmp/vera-baseline-n3lv3zm2/absent.json; record one with --write-baseline
+2026-11-02T04:46:45.6891551Z scanned 2 python files under /tmp/vera-baseline-oigkre7e
+2026-11-02T04:46:45.6891942Z   identical files: 0 group(s)
+2026-11-02T04:46:45.6892283Z   identical function shapes: 1 group(s)
+2026-11-02T04:46:45.6892696Z     3 statements × 2 sites — alpha / beta
+2026-11-02T04:46:45.6893063Z       /tmp/vera-baseline-oigkre7e/one.py:1 alpha
+2026-11-02T04:46:45.6893457Z       /tmp/vera-baseline-oigkre7e/two.py:1 beta
+2026-11-02T04:46:45.6893848Z   gate: 1 current, 1 accepted, 0 new, 0 stale
+2026-11-02T04:46:45.6894217Z no tests match 'zzz-no-such-test'
+2026-11-02T04:46:45.6894654Z recovered 1 modules, 59 lines (1 parse clean) into /tmp/vera-extract-76x4hjag/out
+2026-11-02T04:46:45.6895185Z   ok   907  core/learning/eta.py                                59 lines  x.txt

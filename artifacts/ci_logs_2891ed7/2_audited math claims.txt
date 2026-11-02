@@ -1,0 +1,200 @@
+﻿2026-11-02T04:46:09.8799602Z Current runner version: '2.338.2'
+2026-11-02T04:46:09.8837179Z ##[group]Runner Image Provisioner
+2026-11-02T04:46:09.8838603Z Hosted Compute Agent
+2026-11-02T04:46:09.8839754Z Version: 20261021.618
+2026-11-02T04:46:09.8840943Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-11-02T04:46:09.8842327Z Build Date: 2026-10-21T00:45:21Z
+2026-11-02T04:46:09.8843595Z Worker ID: {33efbaf3-687a-4a43-a7e8-5c9a13c11d85}
+2026-11-02T04:46:09.8845165Z Region: eastus
+2026-11-02T04:46:09.8846253Z Cloud: Azure
+2026-11-02T04:46:09.8847183Z ##[endgroup]
+2026-11-02T04:46:09.8849975Z ##[group]Operating System
+2026-11-02T04:46:09.8851258Z Ubuntu
+2026-11-02T04:46:09.8852297Z 26.04.1
+2026-11-02T04:46:09.8853208Z LTS
+2026-11-02T04:46:09.8854565Z ##[endgroup]
+2026-11-02T04:46:09.8855688Z ##[group]Runner Image
+2026-11-02T04:46:09.8856730Z Image: ubuntu-26.04
+2026-11-02T04:46:09.8857951Z Version: 20261025.179.1
+2026-11-02T04:46:09.8860140Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261025.179/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-02T04:46:09.8863051Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261025.179
+2026-11-02T04:46:09.8865050Z ##[endgroup]
+2026-11-02T04:46:09.8867196Z ##[group]GITHUB_TOKEN Permissions
+2026-11-02T04:46:09.8869766Z Contents: read
+2026-11-02T04:46:09.8870865Z Metadata: read
+2026-11-02T04:46:09.8871831Z ##[endgroup]
+2026-11-02T04:46:09.8875355Z Secret source: Actions
+2026-11-02T04:46:09.8876857Z Cache mode: write
+2026-11-02T04:46:09.8878112Z Prepare workflow directory
+2026-11-02T04:46:09.9600328Z Prepare all required actions
+2026-11-02T04:46:09.9713396Z Getting action download info
+2026-11-02T04:46:10.1545373Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-02T04:46:10.2754721Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-11-02T04:46:10.5644882Z Complete job name: audited math claims
+2026-11-02T04:46:10.6554677Z ##[group]Run actions/checkout@v7
+2026-11-02T04:46:10.6555655Z with:
+2026-11-02T04:46:10.6556156Z   repository: asturiaspendergast-png/Untitled
+2026-11-02T04:46:10.6560432Z   token: ***
+2026-11-02T04:46:10.6560883Z   ssh-strict: true
+2026-11-02T04:46:10.6561337Z   ssh-user: git
+2026-11-02T04:46:10.6561801Z   persist-credentials: true
+2026-11-02T04:46:10.6562305Z   clean: true
+2026-11-02T04:46:10.6562759Z   sparse-checkout-cone-mode: true
+2026-11-02T04:46:10.6563293Z   fetch-depth: 1
+2026-11-02T04:46:10.6563910Z   fetch-tags: false
+2026-11-02T04:46:10.6564377Z   show-progress: true
+2026-11-02T04:46:10.6564842Z   lfs: false
+2026-11-02T04:46:10.6565256Z   submodules: false
+2026-11-02T04:46:10.6565711Z   set-safe-directory: true
+2026-11-02T04:46:10.6566228Z   allow-unsafe-pr-checkout: false
+2026-11-02T04:46:10.6567012Z ##[endgroup]
+2026-11-02T04:46:11.0118355Z Syncing repository: asturiaspendergast-png/Untitled
+2026-11-02T04:46:11.0122477Z ##[group]Getting Git version info
+2026-11-02T04:46:11.0124554Z Working directory is '/home/runner/work/Untitled/Untitled'
+2026-11-02T04:46:11.0127203Z [command]/usr/bin/git version
+2026-11-02T04:46:11.0128615Z git version 2.56.0
+2026-11-02T04:46:11.0228671Z ##[endgroup]
+2026-11-02T04:46:11.0237703Z Temporarily overriding HOME='/home/runner/work/_temp/ea0d643f-a5f0-42e7-b274-24d39e29da92' before making global git config changes
+2026-11-02T04:46:11.0241495Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-02T04:46:11.0244377Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Untitled/Untitled
+2026-11-02T04:46:11.0308645Z Deleting the contents of '/home/runner/work/Untitled/Untitled'
+2026-11-02T04:46:11.0310837Z ##[group]Determining repository object format
+2026-11-02T04:46:11.0312926Z ##[endgroup]
+2026-11-02T04:46:11.0315085Z ##[group]Initializing the repository
+2026-11-02T04:46:11.0316918Z [command]/usr/bin/git init /home/runner/work/Untitled/Untitled
+2026-11-02T04:46:11.0492710Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-02T04:46:11.0495537Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-02T04:46:11.0497965Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-02T04:46:11.0499313Z hint: call:
+2026-11-02T04:46:11.0500113Z hint:
+2026-11-02T04:46:11.0501076Z hint: 	git config --global init.defaultBranch <name>
+2026-11-02T04:46:11.0502263Z hint:
+2026-11-02T04:46:11.0503349Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-02T04:46:11.0509319Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-02T04:46:11.0526717Z hint:
+2026-11-02T04:46:11.0532230Z hint: 	git branch -m <name>
+2026-11-02T04:46:11.0534084Z hint:
+2026-11-02T04:46:11.0536124Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-02T04:46:11.0539190Z Initialized empty Git repository in /home/runner/work/Untitled/Untitled/.git/
+2026-11-02T04:46:11.0548787Z [command]/usr/bin/git remote add origin https://github.com/asturiaspendergast-png/Untitled
+2026-11-02T04:46:11.0574436Z ##[endgroup]
+2026-11-02T04:46:11.0576349Z ##[group]Disabling automatic garbage collection
+2026-11-02T04:46:11.0578182Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-02T04:46:11.0629819Z ##[endgroup]
+2026-11-02T04:46:11.0632404Z ##[group]Setting up auth
+2026-11-02T04:46:11.0635938Z Removing SSH command configuration
+2026-11-02T04:46:11.0637242Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T04:46:11.0717560Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T04:46:11.1369776Z Removing HTTP extra header
+2026-11-02T04:46:11.1372741Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T04:46:11.1412261Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T04:46:11.1712031Z Removing includeIf entries pointing to credentials config files
+2026-11-02T04:46:11.1714288Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T04:46:11.1756028Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T04:46:11.2062862Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-bb852064-5dcc-48dc-b0d9-7b128ca8c923.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-02T04:46:11.2098817Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Untitled/Untitled/.git.path /home/runner/work/_temp/git-credentials-bb852064-5dcc-48dc-b0d9-7b128ca8c923.config
+2026-11-02T04:46:11.2134222Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Untitled/Untitled/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-bb852064-5dcc-48dc-b0d9-7b128ca8c923.config
+2026-11-02T04:46:11.2176403Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-bb852064-5dcc-48dc-b0d9-7b128ca8c923.config
+2026-11-02T04:46:11.2211608Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-bb852064-5dcc-48dc-b0d9-7b128ca8c923.config
+2026-11-02T04:46:11.2248293Z ##[endgroup]
+2026-11-02T04:46:11.2250117Z ##[group]Fetching the repository
+2026-11-02T04:46:11.2256952Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2891ed761f378b04c34f244546c7de5f1102f44d:refs/remotes/origin/main
+2026-11-02T04:46:12.6081943Z From https://github.com/asturiaspendergast-png/Untitled
+2026-11-02T04:46:12.6083595Z  * [new ref]         2891ed761f378b04c34f244546c7de5f1102f44d -> origin/main
+2026-11-02T04:46:12.6098789Z [command]/usr/bin/git branch --list --remote origin/main
+2026-11-02T04:46:12.6119268Z   origin/main
+2026-11-02T04:46:12.6130712Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-11-02T04:46:12.6159009Z 2891ed761f378b04c34f244546c7de5f1102f44d
+2026-11-02T04:46:12.6166007Z ##[endgroup]
+2026-11-02T04:46:12.6168392Z ##[group]Determining the checkout info
+2026-11-02T04:46:12.6171888Z ##[endgroup]
+2026-11-02T04:46:12.6174007Z [command]/usr/bin/git sparse-checkout disable
+2026-11-02T04:46:12.6229614Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-02T04:46:12.6268027Z ##[group]Checking out the ref
+2026-11-02T04:46:12.6271702Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-02T04:46:13.0708629Z Switched to a new branch 'main'
+2026-11-02T04:46:13.0712694Z branch 'main' set up to track 'origin/main'.
+2026-11-02T04:46:13.0749805Z ##[endgroup]
+2026-11-02T04:46:13.0808189Z [command]/usr/bin/git log -1 --format=%H
+2026-11-02T04:46:13.0840246Z 2891ed761f378b04c34f244546c7de5f1102f44d
+2026-11-02T04:46:13.1144872Z ##[group]Run actions/setup-python@v7
+2026-11-02T04:46:13.1145315Z with:
+2026-11-02T04:46:13.1145600Z   python-version: 3.12
+2026-11-02T04:46:13.1145914Z   check-latest: false
+2026-11-02T04:46:13.1148973Z   token: ***
+2026-11-02T04:46:13.1149401Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-11-02T04:46:13.1149921Z   update-environment: true
+2026-11-02T04:46:13.1150272Z   allow-prereleases: false
+2026-11-02T04:46:13.1150590Z   freethreaded: false
+2026-11-02T04:46:13.1150886Z ##[endgroup]
+2026-11-02T04:46:13.2418816Z ##[group]Installed versions
+2026-11-02T04:46:13.2524953Z Successfully set up CPython (3.12.15)
+2026-11-02T04:46:13.2526788Z ##[endgroup]
+2026-11-02T04:46:13.2854146Z ##[group]Run python -m json.tool qaz_academy/tests/data/math_claim_registry.json > /dev/null
+2026-11-02T04:46:13.2855636Z [36;1mpython -m json.tool qaz_academy/tests/data/math_claim_registry.json > /dev/null[0m
+2026-11-02T04:46:13.2934932Z shell: /usr/bin/bash -e {0}
+2026-11-02T04:46:13.2935568Z env:
+2026-11-02T04:46:13.2936186Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.2937145Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib/pkgconfig
+2026-11-02T04:46:13.2938085Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.2938932Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.2939779Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.2940651Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib
+2026-11-02T04:46:13.2941385Z ##[endgroup]
+2026-11-02T04:46:13.4064975Z ##[group]Run python -m unittest qaz_academy.tests.test_teaching_scripts -v
+2026-11-02T04:46:13.4065786Z [36;1mpython -m unittest qaz_academy.tests.test_teaching_scripts -v[0m
+2026-11-02T04:46:13.4097635Z shell: /usr/bin/bash -e {0}
+2026-11-02T04:46:13.4098047Z env:
+2026-11-02T04:46:13.4098464Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.4099097Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib/pkgconfig
+2026-11-02T04:46:13.4099730Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.4100307Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.4100912Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:46:13.4101519Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib
+2026-11-02T04:46:13.4102044Z ##[endgroup]
+2026-11-02T04:46:13.5554987Z test_audited_math_claims_stay_aligned (qaz_academy.tests.test_teaching_scripts.TeachingScriptTest.test_audited_math_claims_stay_aligned)
+2026-11-02T04:46:14.2050750Z Every registered anchor and numeric value must survive in every form. ... ok
+2026-11-02T04:46:14.2371033Z test_every_script_describes_a_catalog_lesson (qaz_academy.tests.test_teaching_scripts.TeachingScriptTest.test_every_script_describes_a_catalog_lesson) ... ok
+2026-11-02T04:46:14.2373871Z test_math_claim_formula_evaluator_refuses_executable_formula (qaz_academy.tests.test_teaching_scripts.TeachingScriptTest.test_math_claim_formula_evaluator_refuses_executable_formula) ... ok
+2026-11-02T04:46:14.2619417Z test_math_claim_registry_is_well_formed (qaz_academy.tests.test_teaching_scripts.TeachingScriptTest.test_math_claim_registry_is_well_formed) ... ok
+2026-11-02T04:46:14.2702072Z test_mathematics_packs_have_four_labelled_examples (qaz_academy.tests.test_teaching_scripts.TeachingScriptTest.test_mathematics_packs_have_four_labelled_examples) ... ok
+2026-11-02T04:46:14.2745806Z test_mathematics_packs_have_no_literal_paragraph_markers (qaz_academy.tests.test_teaching_scripts.TeachingScriptTest.test_mathematics_packs_have_no_literal_paragraph_markers) ... ok
+2026-11-02T04:46:14.2747500Z 
+2026-11-02T04:46:14.2748382Z ----------------------------------------------------------------------
+2026-11-02T04:46:14.2749260Z Ran 6 tests in 0.721s
+2026-11-02T04:46:14.2750145Z 
+2026-11-02T04:46:14.2750626Z OK
+2026-11-02T04:46:14.2988796Z Post job cleanup.
+2026-11-02T04:46:14.4727255Z Post job cleanup.
+2026-11-02T04:46:14.6023171Z [command]/usr/bin/git version
+2026-11-02T04:46:14.6058460Z git version 2.56.0
+2026-11-02T04:46:14.6124880Z Temporarily overriding HOME='/home/runner/work/_temp/10299839-f552-4ba3-9962-295b10a76255' before making global git config changes
+2026-11-02T04:46:14.6364101Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-02T04:46:14.6365953Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Untitled/Untitled
+2026-11-02T04:46:14.6532852Z Removing SSH command configuration
+2026-11-02T04:46:14.6594787Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-02T04:46:14.6663354Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-02T04:46:14.6674802Z Removing HTTP extra header
+2026-11-02T04:46:14.6676030Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-02T04:46:14.6680844Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T04:46:14.7123099Z Removing includeIf entries pointing to credentials config files
+2026-11-02T04:46:14.7125074Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T04:46:14.7144586Z includeif.gitdir:/home/runner/work/Untitled/Untitled/.git.path
+2026-11-02T04:46:14.7146895Z includeif.gitdir:/home/runner/work/Untitled/Untitled/.git/worktrees/*.path
+2026-11-02T04:46:14.7150931Z includeif.gitdir:/github/workspace/.git.path
+2026-11-02T04:46:14.7152602Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-02T04:46:14.7157035Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Untitled/Untitled/.git.path
+2026-11-02T04:46:14.7172469Z /home/runner/work/_temp/git-credentials-bb852064-5dcc-48dc-b0d9-7b128ca8c923.config
+2026-11-02T04:46:14.7188963Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Untitled/Untitled/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-bb852064\-5dcc\-48dc\-b0d9\-7b128ca8c923\.config
+2026-11-02T04:46:14.7251781Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Untitled/Untitled/.git/worktrees/*.path
+2026-11-02T04:46:14.7276039Z /home/runner/work/_temp/git-credentials-bb852064-5dcc-48dc-b0d9-7b128ca8c923.config
+2026-11-02T04:46:14.7294343Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Untitled/Untitled/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-bb852064\-5dcc\-48dc\-b0d9\-7b128ca8c923\.config
+2026-11-02T04:46:14.7327170Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-02T04:46:14.7352351Z /github/runner_temp/git-credentials-bb852064-5dcc-48dc-b0d9-7b128ca8c923.config
+2026-11-02T04:46:14.7361203Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-bb852064\-5dcc\-48dc\-b0d9\-7b128ca8c923\.config
+2026-11-02T04:46:14.7412482Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-02T04:46:14.7440069Z /github/runner_temp/git-credentials-bb852064-5dcc-48dc-b0d9-7b128ca8c923.config
+2026-11-02T04:46:14.7456406Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-bb852064\-5dcc\-48dc\-b0d9\-7b128ca8c923\.config
+2026-11-02T04:46:14.7488744Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T04:46:14.7925956Z Removing credentials config '/home/runner/work/_temp/git-credentials-bb852064-5dcc-48dc-b0d9-7b128ca8c923.config'
+2026-11-02T04:46:14.8084680Z Cleaning up orphan processes

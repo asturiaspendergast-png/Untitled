@@ -1,0 +1,14 @@
+﻿2026-11-02T04:27:36.5960944Z ##[group]Run actions/setup-python@v5
+2026-11-02T04:27:36.5961426Z with:
+2026-11-02T04:27:36.5961817Z   python-version: 3.11
+2026-11-02T04:27:36.5962194Z   check-latest: false
+2026-11-02T04:27:36.5964567Z   token: ***
+2026-11-02T04:27:36.5965015Z   update-environment: true
+2026-11-02T04:27:36.5965401Z   allow-prereleases: false
+2026-11-02T04:27:36.5965947Z   freethreaded: false
+2026-11-02T04:27:36.5966306Z ##[endgroup]
+2026-11-02T04:27:36.7261763Z ##[group]Installed versions
+2026-11-02T04:27:36.7501628Z (node:2038) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-02T04:27:36.7503543Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-02T04:27:36.7527229Z Successfully set up CPython (3.11.17)
+2026-11-02T04:27:36.7528550Z ##[endgroup]

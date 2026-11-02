@@ -1,0 +1,33 @@
+﻿2026-11-02T04:27:32.0886277Z Current runner version: '2.338.2'
+2026-11-02T04:27:32.0918106Z ##[group]Runner Image Provisioner
+2026-11-02T04:27:32.0919160Z Hosted Compute Agent
+2026-11-02T04:27:32.0919901Z Version: 20261021.618
+2026-11-02T04:27:32.0920702Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-11-02T04:27:32.0921574Z Build Date: 2026-10-21T00:45:21Z
+2026-11-02T04:27:32.0922422Z Worker ID: {55e5c39e-729e-4dd2-ad5b-583c9cff88f9}
+2026-11-02T04:27:32.0923221Z Region: centralus
+2026-11-02T04:27:32.0924236Z Cloud: Azure
+2026-11-02T04:27:32.0924905Z ##[endgroup]
+2026-11-02T04:27:32.0927026Z ##[group]Operating System
+2026-11-02T04:27:32.0927880Z Ubuntu
+2026-11-02T04:27:32.0928501Z 26.04.1
+2026-11-02T04:27:32.0929118Z LTS
+2026-11-02T04:27:32.0929759Z ##[endgroup]
+2026-11-02T04:27:32.0930385Z ##[group]Runner Image
+2026-11-02T04:27:32.0931092Z Image: ubuntu-26.04
+2026-11-02T04:27:32.0931729Z Version: 20261025.179.1
+2026-11-02T04:27:32.0933059Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261025.179/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-02T04:27:32.0935329Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261025.179
+2026-11-02T04:27:32.0936465Z ##[endgroup]
+2026-11-02T04:27:32.0937804Z ##[group]GITHUB_TOKEN Permissions
+2026-11-02T04:27:32.0941198Z Contents: read
+2026-11-02T04:27:32.0941963Z Metadata: read
+2026-11-02T04:27:32.0942747Z ##[endgroup]
+2026-11-02T04:27:32.0945661Z Secret source: Actions
+2026-11-02T04:27:32.0946964Z Cache mode: write
+2026-11-02T04:27:32.0948351Z Prepare workflow directory
+2026-11-02T04:27:32.1255267Z Prepare all required actions
+2026-11-02T04:27:32.1321899Z Getting action download info
+2026-11-02T04:27:32.3721264Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-02T04:27:32.4715146Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-02T04:27:32.6979832Z Complete job name: vera_bishop (3.12)

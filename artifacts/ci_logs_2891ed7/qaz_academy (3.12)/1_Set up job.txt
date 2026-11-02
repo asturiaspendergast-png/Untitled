@@ -1,0 +1,33 @@
+﻿2026-11-02T04:46:09.6919522Z Current runner version: '2.338.2'
+2026-11-02T04:46:09.7013849Z ##[group]Runner Image Provisioner
+2026-11-02T04:46:09.7015346Z Hosted Compute Agent
+2026-11-02T04:46:09.7016379Z Version: 20261021.618
+2026-11-02T04:46:09.7017530Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-11-02T04:46:09.7018960Z Build Date: 2026-10-21T00:45:21Z
+2026-11-02T04:46:09.7020281Z Worker ID: {1c3f5900-befc-4194-a286-e1cbcb1a0d6f}
+2026-11-02T04:46:09.7041993Z Region: eastus2
+2026-11-02T04:46:09.7042915Z Cloud: Azure
+2026-11-02T04:46:09.7043916Z ##[endgroup]
+2026-11-02T04:46:09.7046347Z ##[group]Operating System
+2026-11-02T04:46:09.7047466Z Ubuntu
+2026-11-02T04:46:09.7048358Z 26.04.1
+2026-11-02T04:46:09.7049196Z LTS
+2026-11-02T04:46:09.7050977Z ##[endgroup]
+2026-11-02T04:46:09.7052119Z ##[group]Runner Image
+2026-11-02T04:46:09.7053289Z Image: ubuntu-26.04
+2026-11-02T04:46:09.7054317Z Version: 20261025.179.1
+2026-11-02T04:46:09.7056192Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261025.179/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-02T04:46:09.7059345Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261025.179
+2026-11-02T04:46:09.7081571Z ##[endgroup]
+2026-11-02T04:46:09.7083634Z ##[group]GITHUB_TOKEN Permissions
+2026-11-02T04:46:09.7086988Z Contents: read
+2026-11-02T04:46:09.7088061Z Metadata: read
+2026-11-02T04:46:09.7089280Z ##[endgroup]
+2026-11-02T04:46:09.7092894Z Secret source: Actions
+2026-11-02T04:46:09.7111664Z Cache mode: write
+2026-11-02T04:46:09.7113406Z Prepare workflow directory
+2026-11-02T04:46:09.7683324Z Prepare all required actions
+2026-11-02T04:46:09.7758568Z Getting action download info
+2026-11-02T04:46:09.9798252Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-02T04:46:10.1012405Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-11-02T04:46:10.4036601Z Complete job name: qaz_academy (3.12)

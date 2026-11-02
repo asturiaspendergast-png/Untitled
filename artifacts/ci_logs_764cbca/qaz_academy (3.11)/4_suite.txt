@@ -1,0 +1,20 @@
+﻿2026-11-02T04:27:36.8778268Z ##[group]Run make test-qaz
+2026-11-02T04:27:36.8778949Z [36;1mmake test-qaz[0m
+2026-11-02T04:27:36.8810427Z shell: /usr/bin/bash -e {0}
+2026-11-02T04:27:36.8810916Z env:
+2026-11-02T04:27:36.8811343Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-11-02T04:27:36.8811920Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib/pkgconfig
+2026-11-02T04:27:36.8812493Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-11-02T04:27:36.8813052Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-11-02T04:27:36.8813561Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.17/x64
+2026-11-02T04:27:36.8814213Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.17/x64/lib
+2026-11-02T04:27:36.8814693Z ##[endgroup]
+2026-11-02T04:27:36.9869858Z python3 -m unittest discover -s qaz_academy/tests -t .
+2026-11-02T04:27:38.1960538Z ...../home/runner/work/Untitled/Untitled/qaz_academy/tests/test_bank.py:58: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/runner/work/Untitled/Untitled/catalog/CI02_ID_MAP.csv' mode='r' encoding='utf-8'>
+2026-11-02T04:27:38.1962818Z   rows = {row["ci02_id"]: row for row in csv.DictReader(MAP.open(encoding="utf-8"))}
+2026-11-02T04:27:38.1964290Z ResourceWarning: Enable tracemalloc to get the object allocation traceback
+2026-11-02T04:27:42.6089540Z ..................................................................................................................................
+2026-11-02T04:27:42.6091622Z ----------------------------------------------------------------------
+2026-11-02T04:27:42.6092616Z Ran 135 tests in 4.538s
+2026-11-02T04:27:42.6114402Z 
+2026-11-02T04:27:42.6134989Z OK

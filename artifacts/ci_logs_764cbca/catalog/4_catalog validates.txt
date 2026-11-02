@@ -1,0 +1,14 @@
+﻿2026-11-02T04:27:37.4741933Z ##[group]Run make validate
+2026-11-02T04:27:37.4742961Z [36;1mmake validate[0m
+2026-11-02T04:27:37.4957495Z shell: /usr/bin/bash -e {0}
+2026-11-02T04:27:37.4958088Z env:
+2026-11-02T04:27:37.4959733Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:27:37.4960665Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib/pkgconfig
+2026-11-02T04:27:37.4961499Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:27:37.4962285Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:27:37.4963045Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.15/x64
+2026-11-02T04:27:37.4963821Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.15/x64/lib
+2026-11-02T04:27:37.4964479Z ##[endgroup]
+2026-11-02T04:27:37.5471769Z python3 -m qaz_academy validate
+2026-11-02T04:27:38.4020148Z 
+2026-11-02T04:27:38.4021122Z 0 error(s), 0 warning(s)
