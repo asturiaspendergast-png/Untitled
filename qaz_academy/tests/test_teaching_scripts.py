@@ -8,7 +8,12 @@ from pathlib import Path
 
 from qaz_academy import load_catalog
 
-TEACHING = Path(__file__).resolve().parents[1] / "data" / "teaching"
+PACKAGE = Path(__file__).resolve().parents[1]
+ROOT = PACKAGE.parent
+TEACHING = PACKAGE / "data" / "teaching"
+PACKS = PACKAGE / "lessons" / "mathematics"
+CATALOG = PACKAGE / "data" / "academy.json"
+MATHEMATICS_SOURCE = ROOT / "scripts" / "qaz_mathematics.py"
 
 
 class TeachingScriptTest(unittest.TestCase):
@@ -38,6 +43,41 @@ class TeachingScriptTest(unittest.TestCase):
                 self.assertTrue(data["check"]["prompt"].strip())
                 self.assertTrue(data["check"]["answers"])
                 self.assertTrue(data["check"]["hint"].strip())
+
+    def test_audited_symbolic_corrections_stay_aligned(self):
+        """The corrected audit claims must survive in every generated form."""
+        claims = {
+            "MATH-L0-01-01": {
+                "required": ("3,508", "3,058"),
+                "forbidden": ("35,008",),
+            },
+            "MATH-L5-03-03": {
+                "required": ("start from n even and conclude n^3 even",),
+                "forbidden": (
+                    "every even integer is a cube",
+                    "every even number is a cube",
+                ),
+            },
+        }
+        shared = {
+            "generator": MATHEMATICS_SOURCE.read_text(encoding="utf-8"),
+            "catalog": CATALOG.read_text(encoding="utf-8"),
+        }
+
+        for lesson_id, claim in claims.items():
+            artifacts = {
+                **shared,
+                "teaching script": (TEACHING / f"{lesson_id}.json").read_text(
+                    encoding="utf-8"
+                ),
+                "pack": (PACKS / f"{lesson_id}.md").read_text(encoding="utf-8"),
+            }
+            for artifact, text in artifacts.items():
+                with self.subTest(lesson=lesson_id, artifact=artifact):
+                    for phrase in claim["required"]:
+                        self.assertIn(phrase, text)
+                    for phrase in claim["forbidden"]:
+                        self.assertNotIn(phrase, text)
 
     def test_mathematics_packs_have_no_literal_paragraph_markers(self):
         pack_root = Path(__file__).resolve().parents[1] / "lessons" / "mathematics"
