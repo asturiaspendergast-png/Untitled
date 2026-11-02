@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L0-03-01",
+  "title": "Equal Groups and Arrays",
+  "track": "mathematics",
+  "level": "L0",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L0-03-01.md",
+  "opening": "Three groups of four and four groups of three look different, yet both make twelve. What does an array reveal about multiplication that a total alone cannot show?",
+  "worked": [
+    {
+      "prompt": "Show 3 groups of 4 counters as repeated addition and as multiplication. Name the factors and the product, then write the commutative partner.",
+      "steps": [
+        "Draw 3 bags or circles and put 4 counters in each one. The groups are equal because every bag contains 4.",
+        "Write the repeated addition: 4 + 4 + 4 = 12.",
+        "Replace the repeated addition with multiplication: 3 groups of 4 is 3 × 4 = 12. The factors are 3 and 4, and the product is 12.",
+        "The commutative partner is 4 × 3 = 12, which describes 4 groups of 3. The product is the same, but the grouping story is different.",
+        "Check by arranging the 12 counters into 3 rows of 4 and counting the array in the other direction: 4 columns of 3."
+      ],
+      "answer": "3 × 4 = 12, with factors 3 and 4 and product 12. Repeated addition is 4 + 4 + 4 = 12; the commutative partner is 4 × 3 = 12."
+    },
+    {
+      "prompt": "Draw a 3-by-4 array, write its multiplication equation, rotate it, and explain why the product does not change.",
+      "steps": [
+        "Draw 3 rows with 4 dots in each row. The dimensions are 3 rows by 4 columns.",
+        "Count by rows: 4 + 4 + 4 = 12, so the product is 3 × 4 = 12.",
+        "Rotate the paper a quarter turn. The same dots now appear as 4 rows with 3 dots in each row.",
+        "The rotated array gives 4 × 3 = 12. No dot was added or removed, so the product is unchanged.",
+        "The factors changed roles: 3 groups of 4 became 4 groups of 3. Multiplication commutes, but the physical grouping has changed."
+      ],
+      "answer": "A 3-by-4 array has 12 dots: 3 × 4 = 12. Rotating it gives a 4-by-3 array with 4 × 3 = 12. The dimensions swap, the product stays the same, and the grouping story changes."
+    },
+    {
+      "prompt": "A 2-by-6 egg carton holds eggs in 2 rows of 6. Write two multiplication equations for the carton, explain the dimensions, and check the total by counting.",
+      "steps": [
+        "The carton has 2 rows and 6 columns, so its dimensions are 2 by 6. The product is 2 × 6 = 12 eggs.",
+        "Turn the carton a quarter turn. It now has 6 rows of 2, giving 6 × 2 = 12 eggs.",
+        "Both equations describe the same 12 cups. The factors are the dimensions of the rectangular array.",
+        "Count the cups row by row to check: six groups of two or two groups of six both total twelve.",
+        "The unit is eggs or cups, not just 12. A product without its unit does not answer the carton question."
+      ],
+      "answer": "2 × 6 = 12 and 6 × 2 = 12 eggs. The dimensions are 2 rows by 6 columns, or 6 rows by 2 after rotation; the array contains 12 cups."
+    },
+    {
+      "prompt": "A tray has 3 rows containing 4, 5 and 4 muffins. Can it be described by a single multiplication fact? Explain and find the total.",
+      "steps": [
+        "Check the equal-groups condition. The rows contain 4, 5 and 4 muffins, so the row sizes are not equal.",
+        "The total is 4 + 5 + 4 = 13 muffins, but there is no single row size to use as a factor.",
+        "3 × 4 = 12 would ignore the middle row, and 3 × 5 = 15 would invent two muffins. Neither describes the tray.",
+        "The tray is not a rectangular array because one row has a different length. It can still be counted, but not with one multiplication fact.",
+        "If one muffin is removed from the middle row, the tray becomes 3 rows of 4 and 3 × 4 = 12 describes it. Equal groups are required for multiplication."
+      ],
+      "answer": "No single multiplication fact describes the tray because the rows are unequal. The total is 13 muffins; 3 × 4 = 12 and 3 × 5 = 15 both misrepresent the shape. After removing one muffin, 3 × 4 = 12 applies."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Show 5 groups of 3 as repeated addition and multiplication. Name the factors and the product.",
+      "answers": [
+        "3 + 3 + 3 + 3 + 3 = 15, so 5 × 3 = 15. The factors are 5 and 3, and the product is 15.",
+        "15; factors 5 and 3; repeated addition 3 + 3 + 3 + 3 + 3."
+      ],
+      "hint": "Count the groups and the size of each group separately. Repeated addition should have five equal addends."
+    },
+    {
+      "prompt": "Draw a 4-by-6 array. How many cells does it have? Write two multiplication equations for it.",
+      "answers": [
+        "4 rows of 6 give 4 × 6 = 24 cells; rotating gives 6 × 4 = 24.",
+        "24 cells; 4 × 6 = 6 × 4 = 24."
+      ],
+      "hint": "Multiply the number of rows by the number of columns, then swap the dimensions for the commutative partner."
+    },
+    {
+      "prompt": "A muffin tray has 3 rows with 8 muffins in each row. Write the multiplication fact, the repeated addition, and the total.",
+      "answers": [
+        "3 × 8 = 24 muffins; 8 + 8 + 8 = 24.",
+        "24 muffins; factors 3 and 8; repeated addition 8 + 8 + 8."
+      ],
+      "hint": "Every row must have the same size. Multiply the row count by the number in each row."
+    },
+    {
+      "prompt": "A tile picture has 3 rows with 4, 5 and 4 tiles. Can you write 3 × 4 for the total? Explain and find the total.",
+      "answers": [
+        "No. The rows are not equal, so there is no single group size. The total is 4 + 5 + 4 = 13 tiles. 3 × 4 would give 12 and ignore the middle row.",
+        "No; total 13; the unequal rows are not a rectangular array."
+      ],
+      "hint": "Check whether every row has the same number before choosing a multiplication fact."
+    }
+  ],
+  "check": {
+    "prompt": "(i) Show 7 groups of 2 as repeated addition and multiplication. (ii) Draw a 5-by-3 array, find its product and write both multiplication equations. (iii) A 4-by-6 egg carton holds 24 eggs. Write two multiplication equations and two different grouping stories. (iv) Explain why 7 × 2 and 2 × 7 have the same product but can describe different groups. (v) A learner says 6 rows of 4 chairs contain 6 + 4 = 10 chairs. Diagnose the error and give the correct product with a check.",
+    "answers": [
+      "(i) 2 + 2 + 2 + 2 + 2 + 2 + 2 = 14, so 7 × 2 = 14. The factors are 7 and 2; the product is 14.",
+      "(ii) A 5-by-3 array has 5 rows of 3, so 5 × 3 = 15. Rotated, it has 3 rows of 5, so 3 × 5 = 15.",
+      "(iii) 4 × 6 = 24 and 6 × 4 = 24 eggs. One story is 4 rows of 6 eggs; the other is 6 rows of 4 eggs. The dimensions swap while the total stays 24.",
+      "(iv) The product is 14 in both cases, but 7 × 2 describes 7 groups of 2 while 2 × 7 describes 2 groups of 7. The rotated arrays have the same number of cells but different dimensions.",
+      "(v) The learner added the factors instead of multiplying them. Six rows of 4 contain 4 + 4 + 4 + 4 + 4 + 4 = 24 chairs, so 6 × 4 = 24. The product counts all the chairs, not the row count plus the row size."
+    ],
+    "hint": "Check that the groups are equal, multiply the dimensions, and use repeated addition or rotation as the check. The factors name the grouping; the product counts the objects."
+  }
+}

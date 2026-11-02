@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.85 — 2026-11-02 · rows and groups tell the same story
+
+`MATH-L0-03-01` (Equal Groups and Arrays) now has an authored pack and delivery script. It connects repeated addition to multiplication, names factors and products, uses arrays to make commutativity visible, and rejects unequal rows where a single multiplication fact would misrepresent the total.
+
+- `data/teaching/MATH-L0-03-01.json` — four worked examples, four practice items with hints, and a mastery check on equal groups, array dimensions, rotation, real-world arrays and the additive error 6 × 4 = 10.
+- The lesson has ten reference terms, including equal groups, factor, product, repeated addition, array, row, column and commutativity.
+- The teaching-script total is 85; Multiplication and Division now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next unauthored mathematics lesson is `MATH-L0-03-02` (Division and Remainders); two lessons remain in `MATH-L0-03`.
+
 ## 5.4.84 — 2026-11-02 · let the relationship choose the operation
 
 `MATH-L0-02-03` (Word Problems and Inverse Checks) now has an authored pack and delivery script. It models result, change and start unknowns, writes two different stories for one equation, distinguishes a missing part from a removal, and checks every answer with the inverse operation.
