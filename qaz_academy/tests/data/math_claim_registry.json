@@ -1,17 +1,28 @@
 {
-  "schema": 1,
+  "schema": 2,
   "claims": [
     {
       "id": "MATH-L0-01-01-zero-removal",
       "lesson": "MATH-L0-01-01",
       "example": 2,
       "summary": "Removing the thousands zero gives 3,508; removing the tens zero gives 3,058.",
-      "required": [
-        "3,508",
-        "3,058"
-      ],
+      "required": [],
       "forbidden": [
         "35,008"
+      ],
+      "checks": [
+        {
+          "type": "number",
+          "label": "30,508 without the thousands zero",
+          "expected": 3508,
+          "tolerance": 0
+        },
+        {
+          "type": "number",
+          "label": "30,508 without the tens zero",
+          "expected": 3058,
+          "tolerance": 0
+        }
       ]
     },
     {
@@ -25,18 +36,32 @@
       "forbidden": [
         "every even integer is a cube",
         "every even number is a cube"
-      ]
+      ],
+      "checks": []
     },
     {
       "id": "MATH-L3-04-02-salary-totals",
       "lesson": "MATH-L3-04-02",
       "example": 4,
       "summary": "The 20-year totals are 1,180,000 for the arithmetic offer and 1,191,123 for the geometric offer.",
-      "required": [
-        "1,180,000",
-        "1,191,123"
-      ],
-      "forbidden": []
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "arithmetic 20-year total",
+          "expected": 1180000,
+          "tolerance": 0.5,
+          "formula": "20/2*(40000 + (40000 + 2000*19))"
+        },
+        {
+          "type": "number",
+          "label": "geometric 20-year total",
+          "expected": 1191123,
+          "tolerance": 0.5,
+          "formula": "40000*(1.04**20 - 1)/(1.04 - 1)"
+        }
+      ]
     },
     {
       "id": "MATH-L5-06-02-hamming-block-error",
@@ -44,11 +69,25 @@
       "example": 4,
       "summary": "Hamming(7,4) at p = 0.1 has success about 0.8503 and block error about 0.1497.",
       "required": [
-        "Hamming(7,4)",
-        "0.8503",
-        "0.1497"
+        "Hamming(7,4)"
       ],
-      "forbidden": []
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "success probability for zero or one flipped bit",
+          "expected": 0.8503,
+          "tolerance": 0.00005,
+          "formula": "0.9**7 + 7*0.1*0.9**6"
+        },
+        {
+          "type": "number",
+          "label": "block error probability",
+          "expected": 0.1497,
+          "tolerance": 0.00005,
+          "formula": "1 - (0.9**7 + 7*0.1*0.9**6)"
+        }
+      ]
     },
     {
       "id": "MATH-L5-07-01-spherical-distance",
@@ -56,11 +95,25 @@
       "example": 3,
       "summary": "The spherical law of cosines gives arccos(sqrt(2)/4) about 1.2094, shorter than the Euclidean 1.3090.",
       "required": [
-        "arccos(√2/4)",
-        "1.2094",
-        "1.3090"
+        "arccos(√2/4)"
       ],
-      "forbidden": []
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "spherical geodesic",
+          "expected": 1.2094,
+          "tolerance": 0.00005,
+          "formula": "acos(sqrt(2)/4)"
+        },
+        {
+          "type": "number",
+          "label": "Euclidean hypotenuse",
+          "expected": 1.3090,
+          "tolerance": 0.00005,
+          "formula": "sqrt((pi/3)**2 + (pi/4)**2)"
+        }
+      ]
     },
     {
       "id": "MATH-L5-07-01-hyperbolic-side",
@@ -68,10 +121,18 @@
       "example": 4,
       "summary": "The hyperbolic equilateral triangle with angles pi/4 has side arcosh(1 + sqrt(2)) about 1.529.",
       "required": [
-        "arcosh(1 + √2)",
-        "1.529"
+        "arcosh(1 + √2)"
       ],
-      "forbidden": []
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "equilateral side",
+          "expected": 1.529,
+          "tolerance": 0.0005,
+          "formula": "acosh(1 + sqrt(2))"
+        }
+      ]
     },
     {
       "id": "MATH-L5-07-03-torus-curvature",
@@ -80,21 +141,42 @@
       "summary": "The torus has curvature 1/4 at the outer equator and -1/2 at the inner equator.",
       "required": [
         "outer equator",
-        "inner equator",
-        "1/4",
-        "-1/2"
+        "inner equator"
       ],
-      "forbidden": []
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "outer-equator curvature",
+          "expected": 0.25,
+          "tolerance": 0,
+          "formula": "1/(1*(3+1))"
+        },
+        {
+          "type": "number",
+          "label": "inner-equator curvature",
+          "expected": -0.5,
+          "tolerance": 0,
+          "formula": "-1/(1*(3-1))"
+        }
+      ]
     },
     {
       "id": "MATH-L5-09-03-dyadic-entropy",
       "lesson": "MATH-L5-09-03",
       "example": 1,
       "summary": "The dyadic source has entropy 1.75 bits and its prefix code meets the bound exactly.",
-      "required": [
-        "1.75 bits"
-      ],
-      "forbidden": []
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "dyadic entropy in bits",
+          "expected": 1.75,
+          "tolerance": 0,
+          "formula": "(1/2)*1 + (1/4)*2 + (1/8)*3 + (1/8)*3"
+        }
+      ]
     },
     {
       "id": "MATH-L5-09-03-bsc-capacity",
@@ -102,32 +184,98 @@
       "example": 4,
       "summary": "At crossover 0.1 the mutual information is 0.531004 bits per use and capacity is 0.531 bits per use.",
       "required": [
-        "0.531004",
-        "0.531 bits per use"
+        "bits per use"
       ],
-      "forbidden": []
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "BSC capacity in bits per use",
+          "expected": 0.531004,
+          "tolerance": 0.0000005,
+          "formula": "1 + 0.1*log2(0.1) + 0.9*log2(0.9)"
+        }
+      ]
     },
     {
       "id": "MATH-L5-09-01-weather-stationary",
       "lesson": "MATH-L5-09-01",
       "example": 2,
       "summary": "The weather chain has stationary distribution (13/46,19/46,14/46), approximately (0.28261,0.41304,0.30435).",
-      "required": [
-        "(13/46,19/46,14/46)",
-        "(0.28261,0.41304,0.30435)"
-      ],
-      "forbidden": []
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "stationary sunny probability",
+          "expected": 0.28261,
+          "tolerance": 0.000005,
+          "formula": "13/46"
+        },
+        {
+          "type": "number",
+          "label": "stationary cloudy probability",
+          "expected": 0.41304,
+          "tolerance": 0.000005,
+          "formula": "19/46"
+        },
+        {
+          "type": "number",
+          "label": "stationary rainy probability",
+          "expected": 0.30435,
+          "tolerance": 0.000005,
+          "formula": "14/46"
+        }
+      ]
     },
     {
       "id": "MATH-L5-09-01-weather-simulation",
       "lesson": "MATH-L5-09-01",
       "example": 4,
       "summary": "The seed-2026 batch means (0.28284,0.41599,0.30118) agree with the exact stationary values (0.28261,0.41304,0.30435).",
-      "required": [
-        "(0.28284,0.41599,0.30118)",
-        "(0.28261,0.41304,0.30435)"
-      ],
-      "forbidden": []
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "seed-2026 sunny batch mean",
+          "expected": 0.28284,
+          "tolerance": 0.000005
+        },
+        {
+          "type": "number",
+          "label": "seed-2026 cloudy batch mean",
+          "expected": 0.41599,
+          "tolerance": 0.000005
+        },
+        {
+          "type": "number",
+          "label": "seed-2026 rainy batch mean",
+          "expected": 0.30118,
+          "tolerance": 0.000005
+        },
+        {
+          "type": "number",
+          "label": "exact stationary sunny probability",
+          "expected": 0.28261,
+          "tolerance": 0.000005,
+          "formula": "13/46"
+        },
+        {
+          "type": "number",
+          "label": "exact stationary cloudy probability",
+          "expected": 0.41304,
+          "tolerance": 0.000005,
+          "formula": "19/46"
+        },
+        {
+          "type": "number",
+          "label": "exact stationary rainy probability",
+          "expected": 0.30435,
+          "tolerance": 0.000005,
+          "formula": "14/46"
+        }
+      ]
     }
   ]
 }
