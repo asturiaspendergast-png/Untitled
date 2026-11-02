@@ -35,6 +35,16 @@
         "Check: -3(-3) + 4 = 9 + 4 = 13."
       ],
       "answer": "-3"
+    },
+    {
+      "prompt": "Solve x/4 - 2 = 3.",
+      "steps": [
+        "Add 2 to both sides to undo the subtraction: x/4 = 5.",
+        "Multiply both sides by 4 to undo the division: x = 20.",
+        "Check in the original equation: 20/4 - 2 = 5 - 2 = 3.",
+        "The operations were undone in reverse order, and each was applied to the whole side."
+      ],
+      "answer": "20"
     }
   ],
   "practice": [
@@ -52,6 +62,11 @@
       "prompt": "Solve -2x + 7 = 1.",
       "answers": ["3"],
       "hint": "Subtract 7 from both sides first, then divide by -2."
+    },
+    {
+      "prompt": "Solve 3x - 7 = -1.",
+      "answers": ["2", "x = 2"],
+      "hint": "Add 7 to both sides, then divide by 3."
     }
   ],
   "check": {

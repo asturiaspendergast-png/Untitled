@@ -37,6 +37,16 @@
         "Check with the expanded form 2n + 8: 2(-1) + 8 = -2 + 8 = 6."
       ],
       "answer": "6"
+    },
+    {
+      "prompt": "Translate 'five less than three times a number n' and 'the sum of n and four, doubled'. Evaluate both at n = -1.",
+      "steps": [
+        "'Three times n' is 3n; 'five less than' subtracts 5 after that, giving 3n - 5.",
+        "'The sum of n and four' is n + 4; 'doubled' multiplies the whole sum, giving 2(n + 4).",
+        "At n = -1: 3(-1) - 5 = -3 - 5 = -8.",
+        "2((-1) + 4) = 2(3) = 6. The parentheses are essential: 2n + 4 would give 2, not 6."
+      ],
+      "answer": "3n - 5 = -8; 2(n + 4) = 6"
     }
   ],
   "practice": [
@@ -54,6 +64,11 @@
       "prompt": "Evaluate (x - 1)^2 at x = -2.",
       "answers": ["9"],
       "hint": "Substitute first: (-2 - 1)^2. Evaluate the parentheses, then square the result."
+    },
+    {
+      "prompt": "Evaluate 3(2x - 1) at x = -2.",
+      "answers": ["-15"],
+      "hint": "Substitute (-2) first: 3(2(-2) - 1). Evaluate the parentheses before multiplying by 3."
     }
   ],
   "check": {

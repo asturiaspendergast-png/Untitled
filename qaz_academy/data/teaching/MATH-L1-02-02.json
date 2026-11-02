@@ -36,6 +36,16 @@
         "Check by dividing: -16 / (-2) = 8, which returns the group's value."
       ],
       "answer": "-16"
+    },
+    {
+      "prompt": "Evaluate -3^2 + 4 and (-3)^2 + 4. Explain why the answers differ.",
+      "steps": [
+        "In -3^2 there are no parentheses around -3, so the exponent applies to 3 first: 3^2 = 9.",
+        "Apply the unary minus: -9 + 4 = -5.",
+        "In (-3)^2 the parentheses make -3 the base: (-3) x (-3) = 9, so 9 + 4 = 13.",
+        "The parentheses change the base, not merely the order of writing."
+      ],
+      "answer": "-3^2 + 4 = -5; (-3)^2 + 4 = 13"
     }
   ],
   "practice": [
@@ -53,6 +63,11 @@
       "prompt": "Evaluate 20 / 5 x 2.",
       "answers": ["8"],
       "hint": "Division and multiplication have the same rank, so work left to right: 20 / 5 first."
+    },
+    {
+      "prompt": "Evaluate 18 / (-3) x 2.",
+      "answers": ["-12"],
+      "hint": "Division and multiplication share a rank. Work left to right: 18 / (-3), then multiply by 2."
     }
   ],
   "check": {

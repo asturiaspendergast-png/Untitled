@@ -534,6 +534,11 @@ def build() -> dict[str, Any]:
                        "is 6, so divide both by 6: 18/24 = 3/4. Check: 18 x 4 = 72 and 24 x 3 = 72.\n\n"
                        "**Example 3 — decide equivalence.** Are 4/6 and 6/9 the same value? Simplify both: "
                        "4/6 = 2/3 and 6/9 = 2/3, so yes. Cross-check: 4 x 9 = 36 and 6 x 6 = 36.\n\n"
+                       "**Example 4 — diagnose an invalid rename.** A learner writes 1/2 = 4/5 because "
+                       "1 + 3 = 4 and 2 + 3 = 5. Cross-multiply: 1 x 5 = 5 and 2 x 4 = 8, so the "
+                       "fractions are not equal. Adding the same amount to both parts changes the "
+                       "proportion; only multiplying or dividing both parts by the same non-zero "
+                       "factor preserves the value. A correct rename is 1/2 = 3/6.\n\n"
                        "**The general test.** a/b = c/d exactly when a x d = b x c, provided b and d are "
                        "not zero. Use the cross product to check, and the common factor to explain."
                    ),
@@ -543,6 +548,10 @@ def build() -> dict[str, Any]:
                        ("denominator", "the number below the line, naming how many equal parts the whole is divided into"),
                        ("simplest form", "the equivalent fraction whose numerator and denominator share no common factor greater than 1"),
                        ("cross-multiplication", "comparing a/b with c/d by checking a x d = b x c"),
+                       ("common factor", "a number that divides two or more numbers with no remainder"),
+                       ("greatest common divisor", "the largest common factor of two or more numbers, used to simplify a fraction in one step"),
+                       ("non-zero denominator", "the condition that a fraction's denominator cannot be zero, because division by zero is undefined"),
+                       ("proper fraction", "a fraction whose numerator is less than its denominator, so its value is between 0 and 1"),
                    ]),
             lesson("MATH-L0-04", 2, "Add and Subtract Fractions",
                    "Unlike denominators require a common unit before the numerators can be combined.",
@@ -572,6 +581,10 @@ def build() -> dict[str, Any]:
                        "common multiple of 4 and 6 is 12, so 3/4 = 9/12 and 5/6 = 10/12. Then "
                        "9/12 - 10/12 = -1/12. The negative sign is meaningful: the result is below "
                        "zero, not an error. Check: 0.75 - 0.833 = -0.083, and -1/12 is about -0.083.\n\n"
+                       "**Example 4 — borrow from the whole.** Subtract 3 1/4 - 1 5/6. Rename with "
+                       "denominator 12: 3 3/12 - 1 10/12. The fractional parts cannot be subtracted "
+                       "directly, so borrow one whole: 3 3/12 = 2 15/12. Then 2 15/12 - 1 10/12 = "
+                       "1 5/12. Check by adding back: 1 5/12 + 1 10/12 = 2 15/12 = 3 1/4.\n\n"
                        "**The general rule.** For b and d nonzero, a/b + c/d = (a x d + c x b)/(b x d). "
                        "Using the least common denominator is the same rule with smaller numbers. "
                        "Always simplify, and always check the magnitude by estimation."
@@ -582,6 +595,10 @@ def build() -> dict[str, Any]:
                        ("least common multiple", "the smallest positive number that is a multiple of each of the given numbers"),
                        ("mixed number", "a whole number and a proper fraction written together, such as 1 4/15"),
                        ("simplest form", "the equivalent fraction whose numerator and denominator share no common factor greater than 1"),
+                       ("improper fraction", "a fraction whose numerator is at least its denominator, such as 19/15"),
+                       ("equivalent fractions", "fractions that name the same value and can be combined only after matching denominators"),
+                       ("estimate", "a nearby value used to check whether an exact answer has the right magnitude"),
+                       ("fraction bar", "the line in a/b that means division of a by b"),
                    ]),
             lesson("MATH-L0-04", 3, "Decimals and Percents",
                    "A percent is a fraction with denominator 100; a decimal is a base-10 representation of the same value.",
@@ -612,6 +629,10 @@ def build() -> dict[str, Any]:
                        "decimals: 7% = 0.07, 0.7 stays 0.7, and 7/10 = 0.7. Therefore "
                        "7% < 0.7 = 7/10. Comparing the written numbers without converting would wrongly "
                        "put 7 above 0.7.\n\n"
+                       "**Example 4 — a repeating decimal.** Write 5/6 as a decimal and a percent. "
+                       "Dividing 5 by 6 gives 0.8333..., because the remainder 2 repeats. The block 3 "
+                       "repeats forever, so write 0.8 with a bar over the 3, and 83 1/3%. Check: "
+                       "(5/6) x 6 = 5; the decimal never terminates, so the bar is required.\n\n"
                        "**The moves.** Percent to decimal: divide by 100. Decimal to percent: multiply "
                        "by 100. Fraction to decimal: divide numerator by denominator. Decimal to "
                        "fraction: use the place value (0.375 = 375/1000) and simplify. Always state "
@@ -623,6 +644,10 @@ def build() -> dict[str, Any]:
                        ("place value", "the meaning a digit has because of its position in the numeral"),
                        ("terminating decimal", "a decimal that ends because the division reaches remainder zero"),
                        ("repeating decimal", "a decimal in which a digit or block repeats forever, written with a bar or ellipsis"),
+                       ("fraction", "a quotient written as a/b, where b is not zero"),
+                       ("decimal place", "the position after the decimal point that names tenths, hundredths, thousandths and so on"),
+                       ("bar notation", "a bar over the repeating block of digits in a decimal"),
+                       ("rational number", "a number that can be written as a fraction of two integers with a nonzero denominator"),
                    ]),
         ],
     ))
@@ -667,6 +692,10 @@ def build() -> dict[str, Any]:
                        "**Example 3 — speed as a rate.** A train covers 240 km in 3 hours, so its unit "
                        "rate is 240 / 3 = 80 km/h. At that rate it covers 80 x 4.5 = 360 km in 4.5 "
                        "hours. Check: 360 / 4.5 = 80.\n\n"
+                       "**Example 4 — part-to-part versus part-to-whole.** A paint mix uses 3 litres "
+                       "of blue to 2 litres of yellow. The whole is 3 + 2 = 5 litres, so blue is 3/5 "
+                       "of the mixture, while the blue-to-yellow ratio is 3:2. Check: yellow is 2/5, "
+                       "and 3/5 + 2/5 = 1. The two answers describe different comparisons.\n\n"
                        "**The move.** Write the ratio with labels, divide both quantities by the same "
                        "factor to simplify, and divide the measured quantity by the unit quantity to "
                        "get a unit rate. A bare number cannot tell dollars per kilogram from kilograms "
@@ -678,6 +707,10 @@ def build() -> dict[str, Any]:
                        ("unit rate", "a rate rewritten as an amount per one unit of the second quantity"),
                        ("unit price", "the cost of one unit of an item, found by dividing total cost by quantity"),
                        ("simplest form", "a ratio whose parts share no common factor greater than 1"),
+                       ("part-to-part ratio", "a ratio comparing one part of a whole with another part, such as blue to yellow"),
+                       ("part-to-whole ratio", "a ratio comparing one part with the total, such as blue to the full mixture"),
+                       ("equivalent ratios", "ratios that describe the same relationship, related by multiplying or dividing both parts by the same nonzero factor"),
+                       ("proportion", "an equation stating that two ratios are equal"),
                    ]),
             lesson("MATH-L1-01", 2, "Proportions and Scaling",
                    "Scaling preserves a relationship only when every part is multiplied by the same factor.",
@@ -707,6 +740,11 @@ def build() -> dict[str, Any]:
                        "**Example 3 — scale a map.** A map uses 1 cm to represent 5 km. A measured "
                        "7.5 cm represents 7.5 x 5 = 37.5 km. Check: 37.5 / 5 = 7.5, so the scale is "
                        "unchanged.\n\n"
+                       "**Example 4 — test a table for proportionality.** A recipe uses 2 cups of "
+                       "flour to 3 cups of milk. The rows (2,3), (4,6) and (6,10) look plausible, but "
+                       "the ratios are 1.5, 1.5 and about 1.667. The last row breaks the proportion: "
+                       "6 cups of flour need 6 x 1.5 = 9 cups of milk, not 10. Adding 4 to both "
+                       "quantities would also fail. Check: 6/9 = 2/3.\n\n"
                        "**The move.** Name the two ratios with units, find the factor that takes one "
                        "known quantity to its partner, apply that same factor to the other quantity, "
                        "and substitute back to check. Cross-multiplication is a check, not a "
@@ -718,6 +756,10 @@ def build() -> dict[str, Any]:
                        ("equivalent ratios", "ratios that describe the same relationship, related by multiplying or dividing both parts by the same non-zero factor"),
                        ("cross-multiplication", "checking a/b = c/d by testing a x d = b x c, with b and d nonzero"),
                        ("scale drawing", "a drawing in which every length is multiplied by the same factor"),
+                       ("direct proportion", "a relationship in which both quantities are multiplied by the same factor"),
+                       ("constant of proportionality", "the fixed ratio y/x in a direct proportion"),
+                       ("additive change", "a change made by adding the same amount, which does not preserve a ratio"),
+                       ("unit rate", "a rate expressed per one unit, useful for checking a scaled result"),
                    ]),
             lesson("MATH-L1-01", 3, "Percent Change",
                    "Percent change compares the change to the original amount, not the new amount.",
@@ -759,6 +801,10 @@ def build() -> dict[str, Any]:
                        ("percent increase", "a positive percent change, computed as (new - old) / old x 100"),
                        ("percent decrease", "a negative percent change, whose magnitude is the fall relative to the original amount"),
                        ("growth factor", "the multiplier 1 + r for an increase or 1 - r for a decrease; successive changes multiply their factors"),
+                       ("multiplier", "the factor 1 + r or 1 - r that applies a percent change in one multiplication"),
+                       ("original amount", "the base value before a change; the denominator of percent change"),
+                       ("final amount", "the value after a change, equal to the original multiplied by the growth factor"),
+                       ("percentage point", "the arithmetic difference between two percentages, not a percent change of a percent"),
                    ],
                    minutes=45, tags=["percent", "engine:a4_percentwhat"]),
         ],
@@ -822,6 +868,10 @@ def build() -> dict[str, Any]:
                        ("absolute value", "the distance of a number from zero, written |a| and never negative"),
                        ("sign", "whether a number is positive, negative or zero; the sign is part of the number's direction"),
                        ("sign rule", "for multiplication or division, same signs give a positive result and different signs give a negative result"),
+                       ("additive inverse", "the opposite of a number; adding it gives zero"),
+                       ("multiplicative inverse", "the reciprocal of a nonzero number; multiplying by it gives one"),
+                       ("quotient", "the result of a division"),
+                       ("zero pair", "two numbers such as 3 and -3 whose sum is zero"),
                    ]),
             lesson("MATH-L1-02", 2, "Order of Operations with Signs",
                    "Grouping, exponents, multiplication/division and addition/subtraction are ranked, not read left to right.",
@@ -871,6 +921,10 @@ def build() -> dict[str, Any]:
                        ("base", "the number or grouped expression that an exponent applies to"),
                        ("unary minus", "a minus that means 'the opposite of' rather than subtraction, as in -3 or -(-5)"),
                        ("left-to-right rule", "when operations share a rank, evaluate them in the order written"),
+                       ("nested grouping", "grouping symbols inside other grouping symbols, evaluated from the innermost outward"),
+                       ("negative base", "a base enclosed with its minus sign, as in (-3)^2, so the exponent applies to the negative number"),
+                       ("evaluate", "replace an expression with its single numerical value"),
+                       ("expression", "a combination of numbers, operations and grouping symbols without an equals sign"),
                    ]),
             lesson("MATH-L1-02", 3, "Expressions and Substitution",
                    "An expression is a structure; substitution is only valid if every occurrence of the variable is replaced.",
@@ -920,6 +974,10 @@ def build() -> dict[str, Any]:
                        ("coefficient", "the number multiplying a variable in a term, such as 3 in 3x"),
                        ("like terms", "terms with the same variable and exponent; only their coefficients combine"),
                        ("substitution", "replacing a variable with a value, using parentheses when the value is negative or grouped"),
+                       ("distributive property", "a(b + c) = ab + ac, used to remove a bracket before collecting terms"),
+                       ("constant term", "a term with no variable, such as 7 in 2x + 7"),
+                       ("evaluate", "substitute given values and compute the expression's single value"),
+                       ("algebraic expression", "an expression containing at least one variable"),
                    ]),
         ],
     ))
@@ -982,6 +1040,10 @@ def build() -> dict[str, Any]:
                        ("isolate the variable", "use inverse operations to leave the variable alone on one side of the equation"),
                        ("balance", "the requirement that every operation be applied to both entire sides of an equation"),
                        ("coefficient", "the number multiplying the variable, including its sign"),
+                       ("one-step equation", "an equation solvable by a single inverse operation"),
+                       ("two-step equation", "an equation requiring two inverse operations, usually undoing addition or subtraction before multiplication or division"),
+                       ("equivalent equations", "equations with exactly the same solution set, produced by valid operations on both sides"),
+                       ("linear equation", "an equation in which the variable appears to the first power and no variable is multiplied by another"),
                    ]),
             lesson("MATH-L1-03", 2, "Variables on Both Sides",
                    "Collecting variables on one side is a choice that should reduce the number of terms, not increase it.",

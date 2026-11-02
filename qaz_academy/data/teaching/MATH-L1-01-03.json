@@ -36,6 +36,16 @@
         "Check by multiplying the factors: 1.2 x 0.8 = 0.96, the same 4% decrease."
       ],
       "answer": "No; it ends at 96, a 4% net decrease"
+    },
+    {
+      "prompt": "After a 25% increase, a price is $75. What was the original price?",
+      "steps": [
+        "A 25% increase makes the new price 125% of the original, so the multiplier is 1.25.",
+        "Divide the new price by the multiplier: 75 / 1.25 = 60.",
+        "The original price was $60.",
+        "Check: 60 x 1.25 = 75, and the increase is 15, which is 25% of 60."
+      ],
+      "answer": "$60"
     }
   ],
   "practice": [
@@ -53,6 +63,11 @@
       "prompt": "A price increases by 10%, then by 10% again. What is the total percent increase?",
       "answers": ["21%", "21"],
       "hint": "Multiply the growth factors: 1.1 x 1.1. Do not add the percentages."
+    },
+    {
+      "prompt": "After a 20% decrease, a price is $64. What was the original price?",
+      "answers": ["$80", "80", "$80.00"],
+      "hint": "A 20% decrease leaves 80% of the original, so divide $64 by 0.8."
     }
   ],
   "check": {

@@ -36,6 +36,16 @@
         "Keep the units: the answer is 80 km/h and 360 km, not bare numbers."
       ],
       "answer": "80 km/h; 360 km"
+    },
+    {
+      "prompt": "A paint mix uses 3 litres of blue paint to 2 litres of yellow paint. What fraction of the mixture is blue, and what is the blue-to-yellow ratio?",
+      "steps": [
+        "Add the parts to find the whole: 3 + 2 = 5 litres.",
+        "Blue is 3 of the 5 litres, so the part-to-whole fraction is 3/5.",
+        "The part-to-part ratio compares blue directly with yellow: 3:2.",
+        "Check: yellow is 2/5, and 3/5 + 2/5 = 1. The two ratios answer different questions."
+      ],
+      "answer": "3/5 of the mixture is blue; blue:yellow = 3:2"
     }
   ],
   "practice": [
@@ -53,6 +63,11 @@
       "prompt": "A cyclist rides 36 km in 3 hours. What is the unit rate in km/h?",
       "answers": ["12 km/h", "12"],
       "hint": "Divide distance by time, then keep the units."
+    },
+    {
+      "prompt": "A cleaner is mixed in the ratio 4 parts water to 1 part concentrate. What fraction of the mixture is concentrate?",
+      "answers": ["1/5", "20%"],
+      "hint": "The whole has 4 + 1 = 5 equal parts. Concentrate is one of them."
     }
   ],
   "check": {

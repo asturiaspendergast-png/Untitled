@@ -1,5 +1,19 @@
 # QAZ Academy — version record
 
+## 5.4.89 — 2026-11-02 · give the arithmetic bridge four full runs
+
+The ten mathematics delivery scripts that still had two or three worked examples now carry four worked cases and four practice items. Five cases were already present in the generated packs and have been synchronized back into the scripts; five new cases close conceptual gaps in fraction equivalence, mixed-number borrowing, repeating decimals, part-to-whole ratios and proportional tables.
+
+- `MATH-L0-04-01` adds an invalid-renaming diagnosis: adding the same amount to numerator and denominator does not preserve a fraction.
+- `MATH-L0-04-02` adds borrowing across a whole in `3 1/4 - 1 5/6`.
+- `MATH-L0-04-03` adds the repeating decimal `5/6 = 0.8333... = 83 1/3%`.
+- `MATH-L1-01-01` separates part-to-part from part-to-whole using a paint mix.
+- `MATH-L1-01-02` tests a table and rejects an additive row that breaks a proportion.
+- The five packs whose fourth case already existed now have that case in their delivery script too. Every one of the ten scripts has four practice items.
+- The ten terminology tables now carry nine or ten entries. New terms include common factor, improper fraction, bar notation, part-to-whole ratio, constant of proportionality, percentage point, additive inverse, negative base and equivalent equations.
+- The teaching-script test now requires four worked cases and four practice items, so the floor cannot regress.
+- The academy catalog data remains at schema/release `5.2.0`; the package version is now `5.4.89`.
+
 ## 5.4.88 — 2026-11-02 · audit the mathematics track without flattening it
 
 A full mathematics audit checked every lesson, teaching script, generated pack, bridge mapping and engine generator. All 87 lessons and 29 modules resolve, every JSON and Python/JavaScript file parses, and the workbook audits remain clean.

@@ -36,6 +36,16 @@
         "Check by division: 12 / (-3) = -4, which returns the other factor."
       ],
       "answer": "12"
+    },
+    {
+      "prompt": "Evaluate (-2)^2 and (-2)^3, then explain why the signs differ.",
+      "steps": [
+        "(-2)^2 means (-2) x (-2). Two negative factors give +4.",
+        "(-2)^3 means (-2) x (-2) x (-2). The first pair gives +4, then +4 x (-2) = -8.",
+        "An even number of negative factors gives a positive product; an odd number gives a negative product.",
+        "Check the cube by grouping: (-2)^3 = (-2) x (-2)^2 = (-2) x 4 = -8."
+      ],
+      "answer": "4 and -8"
     }
   ],
   "practice": [
@@ -53,6 +63,11 @@
       "prompt": "Multiply (-5) x 4.",
       "answers": ["-20"],
       "hint": "The factors have opposite signs, so the product is negative."
+    },
+    {
+      "prompt": "Evaluate (-36) / 6.",
+      "answers": ["-6"],
+      "hint": "The signs differ, so the quotient is negative. Divide the magnitudes."
     }
   ],
   "check": {

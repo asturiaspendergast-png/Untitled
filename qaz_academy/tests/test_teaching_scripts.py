@@ -26,11 +26,11 @@ class TeachingScriptTest(unittest.TestCase):
                 self.assertEqual(data["track"], "mathematics")
                 self.assertEqual(data["citation"], f"file:{lesson.deep}")
                 self.assertTrue(data["opening"].strip())
-                self.assertGreaterEqual(len(data["worked"]), 1)
+                self.assertGreaterEqual(len(data["worked"]), 4)
                 for worked in data["worked"]:
                     self.assertTrue(worked["steps"])
                     self.assertTrue(worked["answer"].strip())
-                self.assertGreaterEqual(len(data["practice"]), 2)
+                self.assertGreaterEqual(len(data["practice"]), 4)
                 for item in data["practice"]:
                     self.assertTrue(item["answers"], item["prompt"])
                     self.assertTrue(item["hint"].strip(), item["prompt"])
