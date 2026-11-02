@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "id": "MATH-L0-01-03",
+  "title": "Estimation and Reasonableness",
+  "track": "mathematics",
+  "level": "L0",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L0-01-03.md",
+  "opening": "An estimate is useful only if it can tell you when an answer is impossible. How can rounding and a range turn a quick approximation into a reasonableness check, and what can that check still miss?",
+  "worked": [
+    {
+      "prompt": "Estimate 4,873 + 3,149 by rounding each addend to the nearest hundred. Compute the exact sum, the error and a nearest-hundred range that should contain the exact sum.",
+      "steps": [
+        "Round 4,873 to 4,900 because the tens digit is 7. Round 3,149 to 3,100 because the tens digit is 4. The estimate is 4,900 + 3,100 = 8,000.",
+        "Compute the exact sum: 4,873 + 3,149 = 8,022. The estimate is 22 below the exact value, so it is an underestimate.",
+        "Explain the miss from the rounded changes. The first addend rose by 27 and the second fell by 49, a net change of 27 - 49 = -22. The estimate is therefore 22 low.",
+        "Build a range with the same precision. The first addend lies between 4,800 and 4,900; the second lies between 3,100 and 3,200. The lower sum is 4,800 + 3,100 = 7,900, and the upper sum is 4,900 + 3,200 = 8,100.",
+        "The exact sum 8,022 lies inside 7,900 to 8,100. The estimate 8,000 is close, but the range is the stronger check because any claim outside it is impossible at this precision."
+      ],
+      "answer": "4,873 + 3,149 ≈ 8,000 to the nearest hundred. The exact sum is 8,022, so the estimate is 22 low. A nearest-hundred range is 7,900 to 8,100, and 8,022 lies inside it."
+    },
+    {
+      "prompt": "Estimate five sums to the nearest hundred, compute each exact sum, and record the error and its direction.",
+      "steps": [
+        "398 + 207: the estimate is 400 + 200 = 600. The exact sum is 605, so the estimate is 5 low. The rounded changes are +2 and -7, a net -5.",
+        "512 + 389: the estimate is 500 + 400 = 900. The exact sum is 901, so the estimate is 1 low. The rounded changes are -12 and +11, a net -1.",
+        "1,246 + 2,781: the estimate is 1,200 + 2,800 = 4,000. The exact sum is 4,027, so the estimate is 27 low. The changes are -46 and +19, a net -27.",
+        "6,875 + 1,198: the estimate is 6,900 + 1,200 = 8,100. The exact sum is 8,073, so the estimate is 27 high. The changes are +25 and +2, a net +27.",
+        "9,950 + 4,075: the estimate is 10,000 + 4,100 = 14,100. The exact sum is 14,025, so the estimate is 75 high. The changes are +50 and +25, a net +75; 9,950 is halfway and is rounded up by convention.",
+        "All five estimates are within 75 of the exact values, and every error is small relative to the size of the sum. The signs vary because rounded changes can cancel when one addend moves up and the other moves down."
+      ],
+      "answer": "The five estimates and exact sums are 600/605 (5 low), 900/901 (1 low), 4,000/4,027 (27 low), 8,100/8,073 (27 high) and 14,100/14,025 (75 high). All estimates are within 75 of the exact sums."
+    },
+    {
+      "prompt": "Use the nearest ten to build a lower and upper bound for 398 + 207. Compute the exact sum and explain what a claim outside the range would mean.",
+      "steps": [
+        "398 lies between 390 and 400. 207 lies between 200 and 210.",
+        "For a sum, add the lower bounds to get the smallest possible value: 390 + 200 = 590. Add the upper bounds to get the largest possible value: 400 + 210 = 610.",
+        "The exact sum must lie between 590 and 610. The exact calculation is 398 + 207 = 605, which is inside the range.",
+        "The single estimate 600 is close, but the range gives a stronger test: a claim below 590 or above 610 cannot be correct at this precision.",
+        "A claim inside the range is consistent with the bounds, but it still might not equal the exact value. The range limits where the answer can be; it does not identify the answer."
+      ],
+      "answer": "398 + 207 lies between 590 and 610 by nearest-ten bounds. The exact sum is 605. A claim outside 590 to 610 is impossible at this precision; a claim inside is only consistent, not proved."
+    },
+    {
+      "prompt": "A learner claims 4,873 + 3,149 = 8,032. The estimate is 8,000 and the nearest-hundred range is 7,900 to 8,100. Does the claim pass the reasonableness check? Is it correct? What does the result show about estimation?",
+      "steps": [
+        "Compare the claim with the estimate: 8,032 is 32 above 8,000, which is close for a nearest-hundred estimate.",
+        "Compare the claim with the range: 8,032 lies between 7,900 and 8,100, so it passes this range check as well.",
+        "Compute the exact sum: 4,873 + 3,149 = 8,022. The claim is 10 too high, so it is not correct.",
+        "Check the contrast with other claims. 1,022 is below 7,900 and 8,222 is above 8,100, so those claims are rejected immediately by the range.",
+        "The example shows that estimation catches large place-value or magnitude errors, but an answer inside the estimate or range can still be wrong by a small amount. The exact calculation is still required."
+      ],
+      "answer": "8,032 passes the estimate and the range, but the exact sum is 8,022, so the claim is wrong by 10. Estimation is a reasonableness filter, not a proof of the exact answer."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Estimate 698 + 204 by rounding each addend to the nearest hundred. Then compute the exact sum and state whether the estimate is high or low.",
+      "answers": [
+        "700 + 200 = 900. The exact sum is 902, so the estimate is 2 low.",
+        "900; exact 902; underestimate by 2."
+      ],
+      "hint": "Look at the tens digit of each addend before rounding. Then compare the estimate with the exact sum."
+    },
+    {
+      "prompt": "Estimate 3,847 + 2,169 to the nearest hundred. Compute the exact sum and the error.",
+      "answers": [
+        "3,800 + 2,200 = 6,000. The exact sum is 6,016, so the estimate is 16 low.",
+        "6,000; exact 6,016; underestimate 16."
+      ],
+      "hint": "Round to the same place for both addends. A change in one addend can partly cancel a change in the other."
+    },
+    {
+      "prompt": "A learner claims 6,875 + 1,198 = 7,073. Use a nearest-hundred estimate to decide whether the claim is reasonable, then give the exact sum.",
+      "answers": [
+        "6,900 + 1,200 = 8,100. The claim 7,073 is about 1,000 below the estimate, so it is not reasonable. The exact sum is 8,073.",
+        "Estimate 8,100; reject 7,073; exact 8,073."
+      ],
+      "hint": "Compare the claim with the estimate first. A difference of about one thousand is a place-value-sized error, not a small rounding miss."
+    },
+    {
+      "prompt": "Estimate 812 - 296 by rounding to the nearest hundred. Compute the exact difference and explain why the estimate is low.",
+      "answers": [
+        "800 - 300 = 500. The exact difference is 516, so the estimate is 16 low. Rounding 812 down to 800 lowers the starting value, and rounding 296 up to 300 subtracts more; both changes push the estimate down.",
+        "500; exact 516; underestimate 16 because both roundings lower the result."
+      ],
+      "hint": "For a difference, rounding the number being subtracted up makes the estimate smaller. Check the direction of both changes."
+    }
+  ],
+  "check": {
+    "prompt": "(i) Estimate 5,487 + 2,936 to the nearest hundred, then compute the exact sum and the error. (ii) Use nearest-ten bounds to give a range for 398 + 207, and compute the exact sum. (iii) Estimate 812 - 296 to the nearest hundred, compute the exact difference, and explain the direction of the error. (iv) A learner claims 4,873 + 3,149 = 8,032. The nearest-hundred estimate is 8,000 and the range is 7,900 to 8,100. Does the claim pass? Is it correct, and what does that show? (v) A learner uses front-end estimation to write 3,998 + 4,007 ≈ 7,000. Is this useful for checking 8,005? Explain and improve the estimate.",
+    "answers": [
+      "(i) 5,487 rounds to 5,500 and 2,936 rounds to 2,900, so the estimate is 8,400. The exact sum is 8,423, so the estimate is 23 low. The rounded changes are +13 and -36, a net -23.",
+      "(ii) 398 lies between 390 and 400, and 207 lies between 200 and 210. The lower bound is 590 and the upper bound is 610, so the exact sum is between them. The exact sum is 605.",
+      "(iii) 812 - 296 ≈ 800 - 300 = 500. The exact difference is 516, so the estimate is 16 low. Rounding the starting number down lowers the result, and rounding the number being subtracted up subtracts more; both changes lower the estimate.",
+      "(iv) The claim 8,032 passes both the estimate 8,000 and the range 7,900 to 8,100, but the exact sum is 8,022. The claim is 10 too high. Estimation catches gross errors but cannot prove the last few units, so an exact calculation is still needed.",
+      "(v) The front-end estimate 3,000 + 4,000 = 7,000 ignores the remaining 998 + 7, which is about 1,005, so it is about 1,000 low. Adjusting gives about 8,000. Since 8,005 is very close to 8,000, it is reasonable. A better estimate is 4,000 + 4,000 = 8,000 by rounding both numbers to the nearest thousand; the improved estimate supports 8,005, though the exact sum still has to be computed."
+    ],
+    "hint": "Round all addends to the same place. For a range, add the lower bounds and then the upper bounds. For a difference, track both changes carefully. An estimate or range can reject a gross error, but only the exact calculation proves the answer."
+  }
+}

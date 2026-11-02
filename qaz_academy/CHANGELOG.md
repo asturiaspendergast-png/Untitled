@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.81 — 2026-11-02 · estimate before you trust
+
+`MATH-L0-01-03` (Estimation and Reasonableness) now has an authored pack and delivery script. It estimates sums and differences by rounding to a common place, records error direction, builds lower and upper bounds, and uses those checks to reject claims that are the wrong size. It also shows the limit of the method: an answer can pass an estimate and a range yet still be wrong by a small amount.
+
+- `data/teaching/MATH-L0-01-03.json` — four worked examples, four practice items with hints, and a mastery check on five-sum estimation, bounds, difference direction, a plausible-looking wrong claim and front-end adjustment.
+- The lesson has ten reference terms, including estimate, exact value, reasonableness, friendly number, front-end estimation, compensation, underestimation and range.
+- The teaching-script total is 81; Place Value and Number Sense is complete with three authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next unauthored mathematics lesson is `MATH-L0-02-01` (Facts and Strategies); six lessons remain across `MATH-L0-02` and `MATH-L0-03`.
+
 ## 5.4.80 — 2026-11-02 · compare first, round second
 
 `MATH-L0-01-02` (Compare, Order and Round) now has an authored pack and delivery script. It compares numbers place by place, orders sets on a number line, and rounds to the nearest ten, hundred and thousand using the test-digit rule. It also separates exact comparison from approximate values: rounding can merge two distinct numbers into a tie, but it cannot reverse their exact order.
