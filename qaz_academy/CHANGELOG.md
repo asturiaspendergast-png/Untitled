@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.71 — 2026-11-02 · invariants survive the stretching
+
+`MATH-L5-07-02` (Topology: Continuity and Invariants) now has an authored pack and delivery script. It computes Euler characteristic from cell decompositions, classifies five surfaces by orientability and boundary, proves separation from an invariant, and shows why a continuous bijection need not be a homeomorphism.
+
+- `data/teaching/MATH-L5-07-02.json` — four worked examples, four practice items with hints, and a mastery check on genus, crosscap number, boundary components and compactness.
+- The lesson has ten reference terms, including homeomorphism, compactness, orientability, Euler characteristic, genus and connected sum.
+- The teaching-script total is 71; Geometry, Topology and Invariants now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-07-03` (Manifolds, Curvature and the Shape of Space).
+
 ## 5.4.70 — 2026-11-02 · angle sums reveal curvature
 
 `MATH-L5-07-01` (From Euclid to Curved Space) now has an authored pack and delivery script. It compares Euclidean, spherical and hyperbolic geometry through the parallel postulate, geodesics, angular excess and defect, Gauss–Bonnet, and the three distance laws.

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-07-02",
+  "title": "Topology: Continuity and Invariants",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-07-02.md",
+  "opening": "A coffee cup and a doughnut are the same to a topologist, but a sphere and a torus are not. What exactly is preserved, and how can a number prove that no stretching can succeed?",
+  "worked": [
+    {
+      "prompt": "Use a cell decomposition to compute the Euler characteristic of a sphere and a torus, then prove they are not homeomorphic.",
+      "steps": [
+        "Model the sphere as the surface of a cube. It has V = 8 vertices, E = 12 edges and F = 6 faces, so χ = V - E + F = 8 - 12 + 6 = 2.",
+        "Model the torus as a 3 by 3 grid with opposite sides identified. It has V = 9 vertices, E = 18 edges and F = 9 faces, so χ = 9 - 18 + 9 = 0.",
+        "Euler characteristic is a topological invariant: any two finite cell decompositions of the same surface give the same value, and a homeomorphism preserves it.",
+        "Suppose a homeomorphism from the sphere to the torus existed. It would have to preserve χ, but 2 ≠ 0, a contradiction.",
+        "Therefore no homeomorphism exists. The differing number is a proof, not a picture: it survives every allowed continuous deformation."
+      ],
+      "answer": "The sphere has χ = 2 and the torus has χ = 0. Since Euler characteristic is a homeomorphism invariant, the surfaces are not homeomorphic."
+    },
+    {
+      "prompt": "The torus and the Klein bottle are both closed connected surfaces with Euler characteristic 0. Show that they are not homeomorphic.",
+      "steps": [
+        "A torus is obtained from a square by identifying opposite edges in the same direction. It is orientable and has χ = 1 - 2 + 1 = 0 in its minimal cell decomposition.",
+        "A Klein bottle is obtained from a square by identifying one pair of opposite edges with a reversal. It also has one vertex, two edges and one face, so χ = 0.",
+        "Euler characteristic therefore cannot separate these two closed surfaces; equality of χ is necessary but not sufficient for a homeomorphism.",
+        "Orientability is another topological invariant. The torus admits a consistent orientation, while the Klein bottle does not: it contains a Möbius-band-like reversal.",
+        "Since a homeomorphism would preserve orientability, the orientable torus cannot be homeomorphic to the nonorientable Klein bottle. The pair demonstrates why a classification needs more than one invariant."
+      ],
+      "answer": "Both have χ = 0, but the torus is orientable and the Klein bottle is not. Orientability is a homeomorphism invariant, so they are not homeomorphic."
+    },
+    {
+      "prompt": "Classify the sphere, torus, disk, Möbius band and Klein bottle by orientability, number of boundary components and Euler characteristic.",
+      "steps": [
+        "For a compact connected orientable surface, χ = 2 - 2g - b, where g is the genus (number of handles) and b is the number of boundary components.",
+        "For a compact connected nonorientable surface, χ = 2 - k - b, where k is the number of crosscaps, equivalently the number of projective planes in its connected sum.",
+        "Sphere: orientable, b = 0, g = 0, so χ = 2. Torus: orientable, b = 0, g = 1, so χ = 0.",
+        "Disk: orientable, b = 1, g = 0, so χ = 2 - 0 - 1 = 1. Möbius band: nonorientable, b = 1, k = 1, so χ = 2 - 1 - 1 = 0.",
+        "Klein bottle: nonorientable, b = 0, k = 2, so χ = 2 - 2 - 0 = 0. The data separate all five: the disk has a boundary and χ = 1; the Möbius band has a boundary and is nonorientable; the Klein bottle is closed and nonorientable."
+      ],
+      "answer": "Sphere (O, b0, χ2), torus (O, b0, χ0), disk (O, b1, χ1), Möbius band (N, b1, χ0), Klein bottle (N, b0, χ0). The letters O and N mean orientable and nonorientable."
+    },
+    {
+      "prompt": "Show that f: [0,1) → S¹, f(t) = e^{2πit}, is a continuous bijection but not a homeomorphism.",
+      "steps": [
+        "The map is continuous because sine and cosine are continuous. It is onto the unit circle, and on the half-open interval of length 1 it is injective: distinct parameters give distinct angles modulo 2π.",
+        "The interval [0,1) is not compact. The sequence t_n = 1 - 1/n lies in it, but its only possible limit is 1, which is not in the domain.",
+        "The circle S¹ is compact: it is closed and bounded in R².",
+        "A homeomorphism preserves compactness. If f were a homeomorphism, [0,1) would be compact because S¹ is compact, which is false.",
+        "Equivalently, the inverse fails to be continuous at (1,0). Small open arcs around that point have preimages that are not open in [0,1). A continuous bijection alone does not guarantee a continuous inverse."
+      ],
+      "answer": "f is a continuous bijection, but [0,1) is not compact while S¹ is. A homeomorphism would preserve compactness, so f is not a homeomorphism."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Compute the Euler characteristic of the surface of a tetrahedron and of a cube. What surface is each, and why do the two computations agree?",
+      "answers": [
+        "Both have χ = 2; both are spheres",
+        "A tetrahedron has V = 4, E = 6 and F = 4, so χ = 4 - 6 + 4 = 2. A cube has V = 8, E = 12 and F = 6, so χ = 8 - 12 + 6 = 2. Both boundaries are homeomorphic to the sphere, and Euler characteristic is independent of the chosen cell decomposition. Agreement of χ is consistent with the classification, but by itself χ does not prove that an arbitrary pair of spaces is homeomorphic."
+      ],
+      "hint": "Count vertices, edges and faces on each boundary, then use V - E + F. Compare the results with the sphere's value."
+    },
+    {
+      "prompt": "Use χ = 2 - 2g - b for orientable surfaces and χ = 2 - k - b for nonorientable surfaces. Classify (a) a closed orientable surface with χ = -4 and (b) a closed nonorientable surface with χ = -2.",
+      "answers": [
+        "(a) orientable genus 3; (b) connected sum of four projective planes",
+        "For (a), b = 0 and -4 = 2 - 2g, so 2g = 6 and g = 3: a sphere with three handles. For (b), b = 0 and -2 = 2 - k, so k = 4. The surface is the connected sum of four projective planes, also described as nonorientable genus 4."
+      ],
+      "hint": "Set b = 0 for a closed surface, then solve the appropriate formula for g or k."
+    },
+    {
+      "prompt": "The annulus and the Möbius band both have Euler characteristic 0. Are they homeomorphic? Use boundary and orientability to justify your answer.",
+      "answers": [
+        "No. The annulus has two boundary components and is orientable; the Möbius band has one boundary component and is nonorientable",
+        "Both surfaces are compact and connected with χ = 0, so Euler characteristic alone does not distinguish them. The annulus has b = 2, since its inner and outer circles are separate boundary components. The Möbius band has b = 1, because its single edge is one boundary circle. The annulus is orientable, while the Möbius band is not. Boundary count and orientability are topological invariants, so the surfaces are not homeomorphic."
+      ],
+      "hint": "Trace the boundary circles and ask whether a consistent side can be chosen across the whole surface."
+    },
+    {
+      "prompt": "Give a continuous bijection that is not a homeomorphism, and identify the topological invariant that rules out a homeomorphism.",
+      "answers": [
+        "f: [0,1) → S¹, f(t) = e^{2πit}; compactness is not preserved",
+        "The map is a continuous bijection onto the unit circle. The domain [0,1) is not compact, while S¹ is compact. A homeomorphism preserves compactness, so no continuous inverse can exist. The inverse fails at (1,0), where a one-sided interval in the domain is not an open neighbourhood in the circle. This is why the definition of homeomorphism requires both f and f⁻¹ to be continuous, not merely f."
+      ],
+      "hint": "Use a half-open interval and wrap it once around the circle. Compare compactness of the domain and codomain."
+    }
+  ],
+  "check": {
+    "prompt": "Use χ = 2 - 2g - b for orientable surfaces and χ = 2 - k - b for nonorientable surfaces. (i) Classify a closed orientable surface with χ = -2. (ii) Classify a compact orientable surface with b = 2 and χ = -2. (iii) Classify a closed nonorientable surface with χ = -1. (iv) Prove that a sphere and a torus are not homeomorphic. (v) Explain why f: [0,1) → S¹, f(t) = e^{2πit}, is a continuous bijection but not a homeomorphism.",
+    "answers": [
+      "(i) With b = 0, -2 = 2 - 2g, so g = 2. The surface is a sphere with two handles, equivalently the connected sum of two tori.",
+      "(ii) With b = 2, -2 = 2 - 2g - 2 = -2g, so g = 1. The surface is a torus with two boundary components (a torus with two open disks removed).",
+      "(iii) With b = 0, -1 = 2 - k, so k = 3. The surface is the connected sum of three projective planes, the closed nonorientable surface of crosscap number 3.",
+      "(iv) The sphere has χ = 2 and the torus has χ = 0. Euler characteristic is preserved by homeomorphism, so a homeomorphism would force 2 = 0. Since that is false, no homeomorphism exists.",
+      "(v) The map wraps the half-open interval once around the circle. It is continuous and bijective, but [0,1) is not compact whereas S¹ is compact. A homeomorphism preserves compactness, so f cannot have a continuous inverse. The failure is visible at (1,0), where the inverse is discontinuous."
+    ],
+    "hint": "Set b = 0 for closed surfaces and b = 2 where stated. For the proof, name the invariant and state why homeomorphisms preserve it. For the map, compare compactness rather than trying to draw the inverse."
+  }
+}
