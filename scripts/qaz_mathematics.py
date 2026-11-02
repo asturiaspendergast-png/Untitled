@@ -134,7 +134,39 @@ def build() -> dict[str, Any]:
                    "Each digit's value is its face value multiplied by a power of ten.",
                    "Build three numbers with place-value cards and write each in expanded form.",
                    "Three expanded forms and one number with a zero in a non-trivial place.",
-                   minutes=35, tags=["number", "engine:a1_add"]),
+                   minutes=35, tags=["number", "engine:a1_add"],
+                   why=(
+                       """A numeral is not a pile of digits; each position carries a value. In base ten there are ten digit symbols, 0 through 9. Starting at the right, the places are ones, tens, hundreds, thousands, ten-thousands, and so on. Each place is ten times the place on its right: 10 ones make 1 ten, 10 tens make 1 hundred, and 10 hundreds make 1 thousand. Moving a digit one place left multiplies its value by ten; moving it one place right divides its value by ten. The digit itself is its face value. Its place value is the face value times the value of its position, so the 7 in 4,706 is worth 700, while the 4 is worth 4,000.
+
+                       A place-value chart keeps the positions aligned. Reading from the chart gives the standard form, such as 30,508. Expanded form unpacks the same number as a sum: 30,000 + 500 + 8. The zero in the thousands place and the zero in the tens place are not decoration. They hold those columns open so the 3 stays in ten-thousands and the 5 stays in hundreds. Drop a zero and the number changes: 3,058 and 35,008 are different numbers. A zero can be a placeholder, and the number 0 itself is the count of an empty collection; neither use means that zero is nothing.
+
+                       Regrouping is the exchange behind the written algorithm. Ten units in one place can be traded for one unit in the place to its left, and one unit can be traded for ten in the place to its right. This is why 2,000 can be rewritten as 1 thousand plus 10 hundreds, and why a column sum that reaches ten is recorded with a carry. The standard form usually uses one digit from 0 to 9 in each place, but the same quantity admits many nonstandard decompositions. A representation is correct when its values add back to the original number.
+
+                       Two checks catch most place-value errors. First, align the digits under labelled columns and compare the expanded sum with the standard form. Second, estimate the size: 50,006 is about fifty thousand, not five thousand, because the 5 sits in the ten-thousands place. Reading the number aloud, writing the expanded form and recomposing it are three representations of one value. The next lesson compares and rounds numbers; both depend on knowing which place controls the size."""
+                   ),
+                   example=(
+                       """**Example 1 - read 4,706 with a chart.** Label the columns thousands, hundreds, tens and ones. The digits align as 4 in thousands, 7 in hundreds, 0 in tens and 6 in ones. The face values are 4, 7, 0 and 6. Their place values are 4,000, 700, 0 and 6. The expanded form is 4,000 + 700 + 0 + 6 = 4,706. The zero holds the tens place open, so the 7 remains in hundreds; without that zero the digits would form 476, a different value.
+
+                       **Example 2 - build 30,508 from place-value cards.** Use 3 ten-thousand cards, 0 thousand cards, 5 hundred cards, 0 ten cards and 8 one cards. Reading the cards left to right gives the digits 3, 0, 5, 0 and 8, so the standard form is 30,508. The expanded form is 30,000 + 500 + 8. If either zero is left out, the digits shift: 3,058 is three thousand fifty-eight, and 35,008 is thirty-five thousand eight. Say the number as thirty thousand, five hundred eight, then recompose the cards to check that the value is unchanged.
+
+                       **Example 3 - turn an expanded sum into standard form.** Add the parts 60,000 + 4,000 + 0 + 0 + 2. The columns are ten-thousands, thousands, hundreds, tens and ones, so the digits are 6, 4, 0, 0 and 2. The standard form is 64,002. The two zeros are doing different jobs from the 6 and the 4: they mark empty hundreds and empty tens. Dropping both zeros would leave 642, which is far smaller. Recompute 60,000 + 4,000 + 2 = 64,002 as the check.
+
+                       **Example 4 - shift a digit and exchange ten for one.** The digit 7 means 7 in the ones place, 70 in the tens place, 700 in the hundreds place and 7,000 in the thousands place. Each move one place left multiplies its value by ten, so 7,000 is 10 times 700 and 100 times 70. Now build 305 as 3 hundreds, 0 tens and 5 ones. Exchange 1 hundred for 10 tens: the representation becomes 2 hundreds + 10 tens + 5 ones. Its value is 200 + 100 + 5 = 305, the same number in a nonstandard form. The exchange changes how the value is grouped, not the value itself.
+
+                       **Procedure.** Write the number, then label the columns from right to left. Match each digit to its face value and place value, and write the expanded sum with a term for every place, including zeros. Recompose the sum to check the standard form. To test a shift, move one digit left and multiply by ten; to test an exchange, trade ten units for one unit in the next place left. State whether the representation is standard or nonstandard, and always compare the final value with the original."""
+                   ),
+                   terms=[
+                       ("digit", "one of the ten symbols 0, 1, 2, 3, 4, 5, 6, 7, 8 or 9 used to write a numeral"),
+                       ("base-ten system", "a place-value system in which each place is ten times the place to its right"),
+                       ("place", "the position of a digit in a numeral, such as ones, tens, hundreds or thousands"),
+                       ("face value", "the digit itself, before its position is taken into account"),
+                       ("place value", "the value a digit has because of its position: its face value multiplied by the value of the place"),
+                       ("place-value chart", "a table with labelled columns that keeps each digit aligned with its place"),
+                       ("standard form", "a number written with digits in their usual positions, such as 30,508"),
+                       ("expanded form", "a number written as the sum of each digit's place value, such as 30,000 + 500 + 8"),
+                       ("zero placeholder", "a zero that holds an empty place so the other digits keep their correct values"),
+                       ("regrouping", "exchanging ten units in one place for one unit in the next place left, or the reverse"),
+                   ]),
             lesson("MATH-L0-01", 2, "Compare, Order and Round",
                    "Comparison is a relation; rounding is a choice about which precision matters.",
                    "Order eight numbers, then round them to the nearest ten and hundred.",

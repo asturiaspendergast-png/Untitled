@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.79 — 2026-11-02 · the value of a position
+
+`MATH-L0-01-01` (Place Value) now has an authored pack and delivery script. It reads and builds four- and five-digit numbers, separates face value from place value, treats zero as a placeholder, converts between standard and expanded form, and demonstrates ten-for-one regrouping.
+
+- `data/teaching/MATH-L0-01-01.json` — four worked examples, four practice items with hints, and a mastery check on expanded form, composing from place-value parts, zero placeholders, shifts and exchanges.
+- The lesson has ten reference terms, including digit, base-ten system, face value, place value, place-value chart, expanded form and zero placeholder.
+- The teaching-script total is 79; Place Value and Number Sense now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next unauthored mathematics lesson is `MATH-L0-01-02` (Compare, Order and Round); eight lessons remain across the three open L0 modules.
+
 ## 5.4.78 — 2026-11-02 · information has a floor
 
 `MATH-L5-09-03` (Entropy, Coding and Information) now has an authored pack and delivery script. It computes entropy, builds and checks Huffman trees, applies Kraft's inequality, contrasts optimal codes when ties leave the tree non-unique, introduces entropy rate for sources with memory, and computes binary symmetric channel capacity.

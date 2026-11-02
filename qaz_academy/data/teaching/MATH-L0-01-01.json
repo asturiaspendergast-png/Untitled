@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L0-01-01",
+  "title": "Place Value",
+  "track": "mathematics",
+  "level": "L0",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L0-01-01.md",
+  "opening": "The numeral 4,706 uses only four digits, but each digit means something different because of where it sits. What changes when a digit moves one place to the left, and what work is a zero doing?",
+  "worked": [
+    {
+      "prompt": "Read 4,706 with a place-value chart. Name each digit's face value and place value, then write the number in expanded form.",
+      "steps": [
+        "Draw five columns labelled thousands, hundreds, tens and ones. Align the digits: 4 in thousands, 7 in hundreds, 0 in tens and 6 in ones.",
+        "The face values are simply the digits 4, 7, 0 and 6. The place values multiply each face value by its column: 4,000, 700, 0 and 6.",
+        "Write the expanded form with one term for every place: 4,000 + 700 + 0 + 6. The zero term may be omitted in speech, but writing it makes the empty tens place visible.",
+        "Add the parts: 4,000 + 700 + 6 = 4,706, which matches the original numeral. The zero is holding the tens place so the 7 stays in hundreds.",
+        "If the zero were removed, the remaining digits would form 476, which is four hundred seventy-six rather than four thousand seven hundred six. The placeholder changes the value of every digit to its left."
+      ],
+      "answer": "The place values are 4,000, 700, 0 and 6, so 4,706 = 4,000 + 700 + 0 + 6. The 7 is in the hundreds place and is worth 700; the zero keeps that place empty."
+    },
+    {
+      "prompt": "Build 30,508 from place-value cards, write it in expanded form, and explain why both zeros are necessary.",
+      "steps": [
+        "Use 3 ten-thousand cards, 0 thousand cards, 5 hundred cards, 0 ten cards and 8 one cards. The cards give the digits 3, 0, 5, 0 and 8 in that order.",
+        "Read the standard form as 30,508. The 3 is in the ten-thousands place, the 5 is in the hundreds place, and the 8 is in the ones place.",
+        "Expand the number: 30,000 + 500 + 8. There is no thousands contribution and no tens contribution, so both are zero.",
+        "Check the zeros by changing one. Without the thousands zero, 3,058 means three thousand fifty-eight; without the tens zero, 35,008 means thirty-five thousand eight. Both are different from 30,508.",
+        "Recompose the cards and add 30,000 + 500 + 8 = 30,508. The value matches, and the places of the 3, 5 and 8 are preserved."
+      ],
+      "answer": "30,508 = 30,000 + 500 + 8. The zero in the thousands place and the zero in the tens place are placeholders; removing either one changes the value."
+    },
+    {
+      "prompt": "Write 60,000 + 4,000 + 0 + 0 + 2 in standard form and check the result.",
+      "steps": [
+        "List the columns from left to right: ten-thousands, thousands, hundreds, tens and ones.",
+        "Match each addend to its column: 60,000 gives 6 ten-thousands, 4,000 gives 4 thousands, the first 0 gives 0 hundreds, the second 0 gives 0 tens, and 2 gives 2 ones.",
+        "Write the digits in column order: 6, 4, 0, 0, 2. With the comma after the thousands group, the standard form is 64,002.",
+        "The two zeros are not interchangeable decoration: the first holds the hundreds place and the second holds the tens place. Removing them would collapse the numeral to 642.",
+        "Check by adding the nonzero parts: 60,000 + 4,000 = 64,000, and 64,000 + 2 = 64,002. The expanded sum and the standard form agree."
+      ],
+      "answer": "60,000 + 4,000 + 0 + 0 + 2 = 64,002. The digits 6, 4, 0, 0 and 2 occupy the ten-thousands, thousands, hundreds, tens and ones places respectively."
+    },
+    {
+      "prompt": "Explain how the value of the digit 7 changes across 7, 70, 700 and 7,000. Then rewrite 305 by exchanging one hundred for ten tens, and show that the value is unchanged.",
+      "steps": [
+        "In 7, the digit is in the ones place, so its value is 7. In 70 it is in the tens place, so its value is 70. In 700 it is in the hundreds place, so its value is 700. In 7,000 it is in the thousands place, so its value is 7,000.",
+        "Each move one place to the left multiplies the value by 10: 7 x 10 = 70, 70 x 10 = 700, and 700 x 10 = 7,000. Moving right divides by 10.",
+        "Write 305 in the standard chart as 3 hundreds, 0 tens and 5 ones. Exchange 1 hundred for 10 tens. The hundreds digit becomes 2 and the tens digit becomes 10, giving 2 hundreds + 10 tens + 5 ones.",
+        "Add the regrouped values: 200 + 100 + 5 = 305. The representation is nonstandard because the tens entry is 10 rather than a single digit from 0 to 9, but the value is the same.",
+        "Return to standard form by reversing the exchange: 10 tens become 1 hundred, so the chart reads 3 hundreds, 0 tens and 5 ones, or 305."
+      ],
+      "answer": "The 7 is worth 7, 70, 700 and 7,000 as it moves left through the places, each move multiplying by 10. Also, 305 = 2 hundreds + 10 tens + 5 ones, because 10 tens were exchanged for the original hundred; both forms total 305."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Write 8,305 in expanded form and state the place value of the digit 3.",
+      "answers": [
+        "8,305 = 8,000 + 300 + 0 + 5. The 3 is in the hundreds place, so its place value is 300.",
+        "8,000 + 300 + 5; the 3 is worth 300."
+      ],
+      "hint": "Label the columns thousands, hundreds, tens and ones. Keep a term for the empty tens place if it helps you see the zero."
+    },
+    {
+      "prompt": "Write the standard form of 40,000 + 6,000 + 0 + 90 + 7.",
+      "answers": [
+        "46,097",
+        "46,097 because the hundreds place is zero."
+      ],
+      "hint": "Match each addend to a column from ten-thousands down to ones. Do not let the zero hundreds place disappear without recording it."
+    },
+    {
+      "prompt": "A number has 5 hundred-thousands, 0 ten-thousands, 2 thousands, 7 hundreds, 0 tens and 4 ones. Write it in standard form.",
+      "answers": [
+        "502,704",
+        "502,704 because the ten-thousands and tens places are zero."
+      ],
+      "hint": "Write the six digits in order, using a zero wherever the count is zero."
+    },
+    {
+      "prompt": "How many times larger is the 7 in 7,000 than the 7 in 70? Explain using place value.",
+      "answers": [
+        "100 times. The 7 in 7,000 is in the thousands place, two places left of the tens place, so it is 10 x 10 = 100 times larger. Check: 70 x 100 = 7,000.",
+        "100 times larger; 7,000 / 70 = 100."
+      ],
+      "hint": "Count how many place-value steps separate the thousands place from the tens place. Each step left multiplies by 10."
+    }
+  ],
+  "check": {
+    "prompt": "(i) Write 6,405 in expanded form and identify the place value of every digit. (ii) Build 70,208 from 70,000 + 200 + 8 and explain the two zeros. (iii) How many times larger is the 9 in 9,000 than the 9 in 900? (iv) Show that 3,012 can be written as 2,000 + 10 hundreds + 1 ten + 2 ones, and name the exchange used. (v) A learner says 50,006 = 5,000 + 6. Diagnose the error and give the correct expanded form.",
+    "answers": [
+      "(i) 6,405 = 6,000 + 400 + 0 + 5. The place values are 6,000 (thousands), 400 (hundreds), 0 (tens) and 5 (ones). The zero holds the tens place, so the 4 stays in hundreds.",
+      "(ii) The digits are 7 ten-thousands, 0 thousands, 2 hundreds, 0 tens and 8 ones, so the standard form is 70,208. The zero in the thousands place and the zero in the tens place are placeholders; without them the numeral would not preserve the positions of the 7, 2 and 8.",
+      "(iii) The 9 in 9,000 is 10 times larger than the 9 in 900. The thousands place is one place to the left of the hundreds place, so its value is multiplied by 10. Check: 900 x 10 = 9,000.",
+      "(iv) 2,000 + 10 hundreds + 1 ten + 2 ones = 2,000 + 1,000 + 10 + 2 = 3,012. The exchange replaced 1 thousand with 10 hundreds. The standard form is 3 thousands, 0 hundreds, 1 ten and 2 ones.",
+      "(v) The learner placed the 5 in the thousands place instead of the ten-thousands place. In 50,006 the 5 is worth 50,000, so the correct expansion is 50,000 + 6. The claimed 5,000 + 6 equals 5,006, which has only four digits before the comma and a different value."
+    ],
+    "hint": "Label every column from right to left, including the empty ones. For a shift, count place steps and multiply by 10 for each step left; for an exchange, check that the regrouped parts add back to the original value."
+  }
+}
