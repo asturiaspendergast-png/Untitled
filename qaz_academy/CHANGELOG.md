@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.83 — 2026-11-02 · make every exchange visible
+
+`MATH-L0-02-02` (Column Algorithms) now has an authored pack and delivery script. It aligns numbers by place value, performs column addition with carries and subtraction with borrows, and annotates the borrow chain through zeros. Six worked problems are checked with inverse operations.
+
+- `data/teaching/MATH-L0-02-02.json` — four worked examples, four practice items with hints, and a mastery check on carries, borrows through zero, inverse checks and a smaller-from-larger digit error.
+- The lesson has ten reference terms, including column algorithm, place-value column, regroup, carry, borrow, decompose and inverse operation.
+- The teaching-script total is 83; Addition and Subtraction now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next unauthored mathematics lesson is `MATH-L0-02-03` (Word Problems and Inverse Checks); four lessons remain across `MATH-L0-02` and `MATH-L0-03`.
+
 ## 5.4.82 — 2026-11-02 · make the unknown fact familiar
 
 `MATH-L0-02-01` (Facts and Strategies) now has an authored pack and delivery script. It teaches number facts through make-ten, near doubles and fact families, records a 20-fact strategy log, distinguishes addition's commutativity from subtraction's direction, and uses marked facts for spaced review.
