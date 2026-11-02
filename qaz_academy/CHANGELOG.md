@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.78 — 2026-11-02 · information has a floor
+
+`MATH-L5-09-03` (Entropy, Coding and Information) now has an authored pack and delivery script. It computes entropy, builds and checks Huffman trees, applies Kraft's inequality, contrasts optimal codes when ties leave the tree non-unique, introduces entropy rate for sources with memory, and computes binary symmetric channel capacity.
+
+- `data/teaching/MATH-L5-09-03.json` — four worked examples, four practice items with hints, and a mastery check on entropy, Huffman coding, Kraft feasibility, mutual information and compression limits.
+- The lesson has ten reference terms, including entropy, self-information, joint and conditional entropy, mutual information, prefix code, Kraft inequality, Huffman code, entropy rate and channel capacity.
+- The teaching-script total is 78; Stochastic Processes and Information is complete with three authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next unauthored mathematics lesson is `MATH-L0-01-01` (Place Value); the three L0 modules `MATH-L0-01` through `MATH-L0-03` remain open.
+
 ## 5.4.77 — 2026-11-02 · fair games still wander
 
 `MATH-L5-09-02` (Random Walks, Martingales and Brownian Motion) now has an authored pack and delivery script. It simulates symmetric walks, checks mean-zero and √n variance scaling, proves the compensated-square martingale, distinguishes time and scale in martingale tests, derives Brownian covariance and quadratic variation, and shows why optional stopping fails at the first hit of 1.

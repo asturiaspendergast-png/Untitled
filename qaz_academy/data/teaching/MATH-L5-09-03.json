@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-09-03",
+  "title": "Entropy, Coding and Information",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-09-03.md",
+  "opening": "A message can be uncertain without being long, and a long message can be nearly predictable. What is the irreducible information in a source, and how close can a code come to that limit?",
+  "worked": [
+    {
+      "prompt": "Compute the entropy of the source with probabilities (1/2,1/4,1/8,1/8), build a binary prefix code and compare its expected length with the entropy.",
+      "steps": [
+        "Compute each self-information: -log2(1/2) = 1, -log2(1/4) = 2, and -log2(1/8) = 3 bits. Weight by the probabilities: H = (1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3) = 0.5 + 0.5 + 0.375 + 0.375 = 1.75 bits.",
+        "Build the tree by merging the two least probable symbols C and D at 1/8 each, then merging their node at 1/4 with B, then merging that node at 1/2 with A. This gives A=0, B=10, C=110 and D=111.",
+        "The code is prefix-free: A is the only word starting with 0, B is the only word starting with 10, and C and D diverge after 11. Kraft's sum is 1/2 + 1/4 + 1/8 + 1/8 = 1, so the tree uses every available branch.",
+        "The expected length is L = (1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3) = 1.75 bits, exactly equal to H. This equality happens because each probability is a negative power of two, so every ideal length -log2 p_i is an integer.",
+        "If the probabilities were not dyadic, the same tree construction would generally give L strictly above H. The source coding theorem guarantees H ≤ L < H+1 for an optimal binary prefix code, not equality in every case."
+      ],
+      "answer": "H = 1.75 bits. The code A=0, B=10, C=110, D=111 has lengths 1,2,3,3 and expected length L = 1.75, meeting the entropy bound. Kraft's sum is 1, so the prefix tree is complete."
+    },
+    {
+      "prompt": "Construct a Huffman code for p = (0.4,0.2,0.2,0.1,0.1), compute its expected length, and compare it with the entropy and the H+1 upper bound.",
+      "steps": [
+        "List the five probabilities in descending order: A=0.4, B=0.2, C=0.2, D=0.1, E=0.1. Huffman repeatedly merges the two least probable nodes.",
+        "Merge D and E to make a node of weight 0.2. Merge B and C to make a node of weight 0.4. Merge A with the D+E node to make 0.6. Finally merge the B+C node (0.4) with the A+D+E node (0.6).",
+        "This tree gives lengths 2 for A, B and C, and 3 for D and E. One valid assignment is A=10, B=00, C=01, D=110, E=111. Check prefix-freeness directly: the only length-2 words are 00, 01 and 10; 11 is an internal branch leading to 110 and 111.",
+        "Compute L = 0.4(2) + 0.2(2) + 0.2(2) + 0.1(3) + 0.1(3) = 0.8 + 0.4 + 0.4 + 0.3 + 0.3 = 2.2 bits.",
+        "Compute H = -0.4 log2 0.4 - 2(0.2 log2 0.2) - 2(0.1 log2 0.1) = 2.12193 bits. The code satisfies H ≤ L < H+1, with L - H = 0.07807 bits. Kraft's sum is 3/4 + 2/8 = 1."
+      ],
+      "answer": "One optimal code is A=10, B=00, C=01, D=110, E=111, with lengths 2,2,2,3,3 and L = 2.2 bits. H = 2.12193 bits and H+1 = 3.12193, so the Huffman code is within the guaranteed one-bit gap."
+    },
+    {
+      "prompt": "For three equally likely symbols, build an optimal binary prefix code, compute its expected length and entropy, and explain why the code is not unique.",
+      "steps": [
+        "Huffman starts with three nodes of weight 1/3. Merge two of them to make a node of weight 2/3, then merge that node with the remaining symbol. The two symbols inside the first merge have length 2; the symbol merged last has length 1.",
+        "One assignment is A=0, B=10, C=11. The lengths are 1,2,2 and Kraft's sum is 1/2 + 1/4 + 1/4 = 1. The code is prefix-free.",
+        "The entropy is log2 3 = 1.58496 bits. The expected length is (1/3)(1) + (1/3)(2) + (1/3)(2) = 5/3 = 1.66667 bits, so the gap is about 0.0817 bits.",
+        "Swapping B and C gives A=0, B=11, C=10, which is also optimal. Complementing every bit gives 1, 01, 00, again with the same lengths. The tree shape and lengths are what determine optimality; the labels are a convention.",
+        "A code such as A=0, B=01, C=1 is not prefix-free because 0 is a prefix of 01. It may still be uniquely decodable in some special cases, but it does not have the immediate-decodability property used here. Kraft's inequality is a feasibility test, not a guarantee that every assignment of those lengths is prefix-free."
+      ],
+      "answer": "A=0, B=10, C=11 has lengths 1,2,2, L = 5/3 ≈ 1.667 bits and H = log2 3 ≈ 1.585 bits. Swapping B and C or complementing all bits gives another optimal code, so the representation is not unique. Kraft's sum is 1."
+    },
+    {
+      "prompt": "For a binary symmetric channel with crossover probability q = 0.1, compute the mutual information for a uniform input and the channel capacity. Explain the limiting cases q = 0 and q = 0.5.",
+      "steps": [
+        "Let X be a uniform input bit and Y the output. Since the channel flips X with probability 0.1, Y is also uniform, so H(Y) = 1 bit.",
+        "Given X, the remaining uncertainty is whether a flip occurred. That is a Bernoulli variable with probability 0.1, so H(Y|X) = H_2(0.1) = -0.1 log2 0.1 - 0.9 log2 0.9 = 0.468996 bits.",
+        "Mutual information is I(X;Y) = H(Y) - H(Y|X) = 1 - 0.468996 = 0.531004 bits per channel use. The uniform input maximizes this expression, so the capacity is C = 1 - H_2(0.1) = 0.531 bits per use.",
+        "At q = 0, the channel is noiseless: H_2(0) = 0, C = 1 bit per use, and the input passes through. At q = 0.5, the output is independent of the input: H_2(0.5) = 1, C = 0, and no information can be transmitted reliably.",
+        "Capacity is an asymptotic rate limit. It says that reliable codes exist with rates below C, not that every block code achieves C or that a single transmission is error-free. The calculation assumes the channel is memoryless and the noise probability is known."
+      ],
+      "answer": "For q = 0.1, H_2(0.1) = 0.468996 and C = 1 - H_2(0.1) = 0.531004 bits per channel use with a uniform input. At q = 0 the capacity is 1; at q = 0.5 it is 0, because the output is independent of the input."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Compute the entropy of p = (1/2,1/4,1/4), construct a Huffman code and compute its expected length. Does it meet the entropy bound?",
+      "answers": [
+        "H = (1/2)(1) + (1/4)(2) + (1/4)(2) = 1.5 bits. Merge the two 1/4 symbols, then merge their node with the 1/2 symbol. The code A=0, B=10, C=11 has lengths 1,2,2 and L = (1/2)(1) + (1/4)(2) + (1/4)(2) = 1.5 bits. Kraft's sum is 1/2 + 1/4 + 1/4 = 1.",
+        "The code meets the bound exactly because the probabilities are dyadic. The three symbols cannot all have length 1: Kraft would give 3/2 > 1. The Huffman tree uses one short codeword for the most probable symbol and two longer codewords for the others. Swapping B and C or complementing all bits gives another optimal assignment."
+      ],
+      "hint": "Compute -log2 p for each symbol. Merge the two least probable symbols first, then compute the weighted length."
+    },
+    {
+      "prompt": "For p = (0.35,0.25,0.2,0.1,0.1), compute the entropy and a Huffman code's expected length. Is the code within the one-bit bound?",
+      "answers": [
+        "H = -0.35 log2 0.35 - 0.25 log2 0.25 - 0.2 log2 0.2 - 2(0.1 log2 0.1) = 2.15887 bits. One Huffman merge sequence gives lengths 2,2,2,3,3, for example A=00, B=01, C=10, D=110, E=111. Then L = 0.35(2) + 0.25(2) + 0.2(2) + 0.1(3) + 0.1(3) = 2.2 bits.",
+        "The gap is L - H = 2.2 - 2.15887 = 0.04113 bits, and H+1 = 3.15887, so the code is within the guaranteed bound. The probabilities do not have to be powers of two; the integer lengths force some rounding. Ties at 0.1 or 0.2 can produce a different tree, but the minimum expected length is unchanged."
+      ],
+      "hint": "Use the two smallest probabilities for the first merge. Compute H with base-2 logarithms and compare L with both H and H+1."
+    },
+    {
+      "prompt": "Can lengths (1,2,3,3) form a binary prefix code? Can lengths (1,1,2) or (2,2,2,3)? Use Kraft's inequality and give an example where possible.",
+      "answers": [
+        "For (1,2,3,3), the Kraft sum is 1/2 + 1/4 + 1/8 + 1/8 = 1, so a complete prefix code exists. One example is 0, 10, 110, 111. For (1,1,2), the sum is 1/2 + 1/2 + 1/4 = 1.25 > 1, so no binary prefix code with those lengths exists. For (2,2,2,3), the sum is 3/4 + 1/8 = 0.875 ≤ 1, so a prefix code exists, but it is not complete and leaves some branches unused.",
+        "Kraft's inequality is necessary and sufficient for the existence of a binary prefix code with the stated lengths. A sum equal to 1 means the code tree is full; a sum below 1 means there is unused capacity. The lengths alone do not determine the actual bit strings, so multiple prefix codes can share a feasible length profile."
+      ],
+      "hint": "For binary lengths, compute Σ 2^{-ℓ}. A value above 1 is impossible; a value at most 1 can be realized by a prefix tree."
+    },
+    {
+      "prompt": "A binary symmetric channel has crossover probability q = 0.25. Compute its capacity and explain why the answer is not 1 bit per use.",
+      "answers": [
+        "H_2(0.25) = -0.25 log2 0.25 - 0.75 log2 0.75 = 0.811278 bits. The capacity is C = 1 - H_2(0.25) = 0.188722 bits per channel use. The noise destroys most of the one-bit input uncertainty, so only about 0.189 bits of information can pass reliably per use.",
+        "The mutual information is I(X;Y) = H(Y) - H(Y|X). With a uniform input, H(Y) = 1 because the output is uniform, and H(Y|X) = H_2(0.25) because the only uncertainty given the input is whether a flip occurred. Capacity is the maximum of this expression. A rate below 0.1887 can be made reliable with a suitable code; a rate above it cannot. The capacity is not the same as the entropy of the source or the raw bit rate."
+      ],
+      "hint": "Use H_2(q) = -q log2 q - (1-q) log2(1-q). Capacity for the binary symmetric channel is 1 - H_2(q)."
+    }
+  ],
+  "check": {
+    "prompt": "(i) Compute the entropy of p = (0.4,0.2,0.2,0.1,0.1) and give a Huffman code with its expected length. (ii) State Kraft's inequality and explain why it matters for prefix codes. (iii) Explain why a source with memory may need an entropy rate rather than H(X_1). (iv) For a binary symmetric channel with q = 0.1, compute H(Y|X), I(X;Y) for uniform X, and the capacity. (v) Why can a uniform source not be compressed below its entropy, and what practical assumptions can make a claimed compression result misleading?",
+    "answers": [
+      "(i) H = 2.12193 bits. One Huffman code is A=10, B=00, C=01, D=110, E=111, with lengths 2,2,2,3,3 and L = 2.2 bits. The gap is about 0.078 bits, and H ≤ L < H+1.",
+      "(ii) Kraft's inequality is Σ 2^{-ℓ_i} ≤ 1 for binary prefix codeword lengths ℓ_i. It is necessary because the binary tree branches consumed by the codewords cannot overlap; it is sufficient because a tree can be pruned to realize any feasible lengths. It lets us test a length profile before constructing the code.",
+      "(iii) A source with memory has dependence between symbols, so the uncertainty of a long block is less than the sum of the single-symbol entropies. The entropy rate is lim H(X_1,...,X_n)/n; for a stationary Markov chain it is -Σ_i π_i Σ_j P_ij log2 P_ij. Compression should target the entropy rate, not H(X_1), when the model has memory.",
+      "(iv) Given X, the only uncertainty is the noise, so H(Y|X) = H_2(0.1) = 0.468996 bits. With uniform X, H(Y) = 1, so I(X;Y) = 1 - 0.468996 = 0.531004 bits per use. The uniform input maximizes mutual information, so C = 0.531004 bits per use.",
+      "(v) For n equally likely symbols, H = log2 n. Any uniquely decodable binary code has expected length at least H, so no lossless scheme can average fewer than log2 n bits per symbol; a shorter code for some messages forces longer codes for others. A compression claim can mislead if the source probabilities are estimated from the same data used to test the code, if the source is nonstationary, if the codebook or headers are omitted from the bit count, or if the comparison ignores error-correction and decoding costs. Entropy is a lower bound under a model, not a promise about every file."
+    ],
+    "hint": "Use base-2 logarithms. For a code, check prefix-freeness and Kraft before computing the weighted length. For a channel, condition on the input to isolate the noise entropy; for memory, compare block entropy with the sum of single-symbol entropies."
+  }
+}
