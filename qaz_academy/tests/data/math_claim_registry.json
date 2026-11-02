@@ -77,14 +77,14 @@
           "type": "number",
           "label": "success probability for zero or one flipped bit",
           "expected": 0.8503,
-          "tolerance": 0.00005,
+          "tolerance": 5e-05,
           "formula": "0.9**7 + 7*0.1*0.9**6"
         },
         {
           "type": "number",
           "label": "block error probability",
           "expected": 0.1497,
-          "tolerance": 0.00005,
+          "tolerance": 5e-05,
           "formula": "1 - (0.9**7 + 7*0.1*0.9**6)"
         }
       ]
@@ -103,14 +103,14 @@
           "type": "number",
           "label": "spherical geodesic",
           "expected": 1.2094,
-          "tolerance": 0.00005,
+          "tolerance": 5e-05,
           "formula": "acos(sqrt(2)/4)"
         },
         {
           "type": "number",
           "label": "Euclidean hypotenuse",
-          "expected": 1.3090,
-          "tolerance": 0.00005,
+          "expected": 1.309,
+          "tolerance": 5e-05,
           "formula": "sqrt((pi/3)**2 + (pi/4)**2)"
         }
       ]
@@ -192,7 +192,7 @@
           "type": "number",
           "label": "BSC capacity in bits per use",
           "expected": 0.531004,
-          "tolerance": 0.0000005,
+          "tolerance": 5e-07,
           "formula": "1 + 0.1*log2(0.1) + 0.9*log2(0.9)"
         }
       ]
@@ -209,21 +209,21 @@
           "type": "number",
           "label": "stationary sunny probability",
           "expected": 0.28261,
-          "tolerance": 0.000005,
+          "tolerance": 5e-06,
           "formula": "13/46"
         },
         {
           "type": "number",
           "label": "stationary cloudy probability",
           "expected": 0.41304,
-          "tolerance": 0.000005,
+          "tolerance": 5e-06,
           "formula": "19/46"
         },
         {
           "type": "number",
           "label": "stationary rainy probability",
           "expected": 0.30435,
-          "tolerance": 0.000005,
+          "tolerance": 5e-06,
           "formula": "14/46"
         }
       ]
@@ -240,40 +240,403 @@
           "type": "number",
           "label": "seed-2026 sunny batch mean",
           "expected": 0.28284,
-          "tolerance": 0.000005
+          "tolerance": 5e-06
         },
         {
           "type": "number",
           "label": "seed-2026 cloudy batch mean",
           "expected": 0.41599,
-          "tolerance": 0.000005
+          "tolerance": 5e-06
         },
         {
           "type": "number",
           "label": "seed-2026 rainy batch mean",
           "expected": 0.30118,
-          "tolerance": 0.000005
+          "tolerance": 5e-06
         },
         {
           "type": "number",
           "label": "exact stationary sunny probability",
           "expected": 0.28261,
-          "tolerance": 0.000005,
+          "tolerance": 5e-06,
           "formula": "13/46"
         },
         {
           "type": "number",
           "label": "exact stationary cloudy probability",
           "expected": 0.41304,
-          "tolerance": 0.000005,
+          "tolerance": 5e-06,
           "formula": "19/46"
         },
         {
           "type": "number",
           "label": "exact stationary rainy probability",
           "expected": 0.30435,
-          "tolerance": 0.000005,
+          "tolerance": 5e-06,
           "formula": "14/46"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L0-01-01-expanded-form",
+      "lesson": "MATH-L0-01-01",
+      "example": 3,
+      "summary": "60,000 + 4,000 + 0 + 0 + 2 composes to 64,002.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "standard form of 60,000 + 4,000 + 2",
+          "expected": 64002,
+          "tolerance": 0,
+          "formula": "60000 + 4000 + 2"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L0-01-03-estimation-error",
+      "lesson": "MATH-L0-01-03",
+      "example": 1,
+      "summary": "4,873 + 3,149 is 8,022; rounding to 4,900 + 3,100 gives 8,000, which is 22 too high.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "exact sum",
+          "expected": 8022,
+          "tolerance": 0,
+          "formula": "4873 + 3149"
+        },
+        {
+          "type": "number",
+          "label": "nearest-hundred estimate",
+          "expected": 8000,
+          "tolerance": 0,
+          "formula": "4900 + 3100"
+        },
+        {
+          "type": "number",
+          "label": "signed estimate error",
+          "expected": -22,
+          "tolerance": 0,
+          "formula": "(4900 + 3100) - (4873 + 3149)"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L0-02-02-borrow-through-zero",
+      "lesson": "MATH-L0-02-02",
+      "example": 3,
+      "summary": "Subtracting 278 from 603 across the zero tens place gives 325.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "difference",
+          "expected": 325,
+          "tolerance": 0,
+          "formula": "603 - 278"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L0-03-02-division-remainder",
+      "lesson": "MATH-L0-03-02",
+      "example": 2,
+      "summary": "14 divided by 3 is 4 remainder 2, equivalently 4 2/3.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "division identity 3 times 4 plus 2",
+          "expected": 14,
+          "tolerance": 0,
+          "formula": "3*4 + 2"
+        },
+        {
+          "type": "number",
+          "label": "fractional remainder",
+          "expected": 0.666667,
+          "tolerance": 5e-07,
+          "formula": "2/3"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L0-04-01-simplify-fraction",
+      "lesson": "MATH-L0-04-01",
+      "example": 2,
+      "summary": "18/24 simplifies to 3/4, whose decimal value is 0.75.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "decimal value of 18/24",
+          "expected": 0.75,
+          "tolerance": 0,
+          "formula": "18/24"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L1-01-01-train-unit-rate",
+      "lesson": "MATH-L1-01-01",
+      "example": 3,
+      "summary": "240 km in 3 hours is 80 km/h; 4.5 hours at that rate covers 360 km.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "unit rate in km per hour",
+          "expected": 80,
+          "tolerance": 0,
+          "formula": "240/3"
+        },
+        {
+          "type": "number",
+          "label": "distance in 4.5 hours",
+          "expected": 360,
+          "tolerance": 0,
+          "formula": "(240/3)*4.5"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L3-04-02-arithmetic-series-1275",
+      "lesson": "MATH-L3-04-02",
+      "example": 1,
+      "summary": "The arithmetic series 3 + 7 + ... + 99 has 25 terms and sums to 1,275.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "arithmetic series total",
+          "expected": 1275,
+          "tolerance": 0,
+          "formula": "25/2*(3 + 99)"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L3-04-02-arithmetic-series-900",
+      "lesson": "MATH-L3-04-02",
+      "example": 2,
+      "summary": "The first 20 terms of 7, 11, 15, ... sum to 900.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "arithmetic series total",
+          "expected": 900,
+          "tolerance": 0,
+          "formula": "20/2*(7 + 83)"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L3-04-02-geometric-series-3069",
+      "lesson": "MATH-L3-04-02",
+      "example": 3,
+      "summary": "The geometric series 3 + 6 + ... + 1536 has 10 terms and sums to 3,069.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "geometric series total",
+          "expected": 3069,
+          "tolerance": 0,
+          "formula": "3*(1 - 2**10)/(1 - 2)"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L5-06-02-dyadic-entropy",
+      "lesson": "MATH-L5-06-02",
+      "example": 1,
+      "summary": "The dyadic source has entropy 1.75 bits and fixed-length redundancy 0.25 bits.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "entropy in bits",
+          "expected": 1.75,
+          "tolerance": 0,
+          "formula": "(1/2)*1 + (1/4)*2 + (1/8)*3 + (1/8)*3"
+        },
+        {
+          "type": "number",
+          "label": "fixed-length redundancy",
+          "expected": 0.25,
+          "tolerance": 0,
+          "formula": "2 - 1.75"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L5-06-02-repetition-error",
+      "lesson": "MATH-L5-06-02",
+      "example": 3,
+      "summary": "Threefold repetition at crossover 0.1 fails when at least two bits flip, with probability 0.028.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "repetition-3 error probability",
+          "expected": 0.028,
+          "tolerance": 5e-07,
+          "formula": "3*0.1**2*0.9 + 0.1**3"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L5-07-03-sphere-curvatures",
+      "lesson": "MATH-L5-07-03",
+      "example": 1,
+      "summary": "A sphere of radius 2 has principal curvatures 1/2, Gaussian curvature 1/4 and mean curvature 1/2.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "Gaussian curvature",
+          "expected": 0.25,
+          "tolerance": 0,
+          "formula": "(1/2)*(1/2)"
+        },
+        {
+          "type": "number",
+          "label": "mean curvature",
+          "expected": 0.5,
+          "tolerance": 0,
+          "formula": "(1/2 + 1/2)/2"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L5-07-03-cylinder-curvatures",
+      "lesson": "MATH-L5-07-03",
+      "example": 2,
+      "summary": "A cylinder of radius 2 has Gaussian curvature 0 and mean curvature 1/4.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "mean curvature",
+          "expected": 0.25,
+          "tolerance": 0,
+          "formula": "(1/2 + 0)/2"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L5-09-01-two-step-weather",
+      "lesson": "MATH-L5-09-01",
+      "example": 1,
+      "summary": "The weather chain moves (1/2,3/10,1/5) to (0.38,0.38,0.24), then to (0.328,0.400,0.272).",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "one-step sunny probability",
+          "expected": 0.38,
+          "tolerance": 5e-07,
+          "formula": "0.5*0.6 + 0.3*0.2 + 0.2*0.1"
+        },
+        {
+          "type": "number",
+          "label": "one-step cloudy probability",
+          "expected": 0.38,
+          "tolerance": 5e-07,
+          "formula": "0.5*0.3 + 0.3*0.5 + 0.2*0.4"
+        },
+        {
+          "type": "number",
+          "label": "one-step rainy probability",
+          "expected": 0.24,
+          "tolerance": 5e-07,
+          "formula": "0.5*0.1 + 0.3*0.3 + 0.2*0.5"
+        },
+        {
+          "type": "number",
+          "label": "two-step sunny probability",
+          "expected": 0.328,
+          "tolerance": 5e-07,
+          "formula": "0.38*0.6 + 0.38*0.2 + 0.24*0.1"
+        },
+        {
+          "type": "number",
+          "label": "two-step cloudy probability",
+          "expected": 0.4,
+          "tolerance": 5e-07,
+          "formula": "0.38*0.3 + 0.38*0.5 + 0.24*0.4"
+        },
+        {
+          "type": "number",
+          "label": "two-step rainy probability",
+          "expected": 0.272,
+          "tolerance": 5e-07,
+          "formula": "0.38*0.1 + 0.38*0.3 + 0.24*0.5"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L5-09-03-huffman-average",
+      "lesson": "MATH-L5-09-03",
+      "example": 2,
+      "summary": "The five-symbol Huffman code has average length 2.2 bits and entropy 2.12193 bits.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "Huffman average length",
+          "expected": 2.2,
+          "tolerance": 5e-07,
+          "formula": "0.4*2 + 0.2*2 + 0.2*2 + 0.1*3 + 0.1*3"
+        },
+        {
+          "type": "number",
+          "label": "source entropy",
+          "expected": 2.12193,
+          "tolerance": 5e-06,
+          "formula": "-0.4*log2(0.4) - 2*0.2*log2(0.2) - 2*0.1*log2(0.1)"
+        }
+      ]
+    },
+    {
+      "id": "MATH-L5-09-03-three-symbol-code",
+      "lesson": "MATH-L5-09-03",
+      "example": 3,
+      "summary": "Three equally likely symbols give average length 5/3, about 1.66667 bits, and entropy log2(3), about 1.58496 bits.",
+      "required": [],
+      "forbidden": [],
+      "checks": [
+        {
+          "type": "number",
+          "label": "average code length",
+          "expected": 1.66667,
+          "tolerance": 5e-06,
+          "formula": "(1/3)*1 + (1/3)*2 + (1/3)*2"
+        },
+        {
+          "type": "number",
+          "label": "entropy log2(3)",
+          "expected": 1.58496,
+          "tolerance": 5e-06,
+          "formula": "log2(3)"
         }
       ]
     }

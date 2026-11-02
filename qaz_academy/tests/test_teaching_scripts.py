@@ -6,6 +6,7 @@ import json
 import math
 import re
 import unittest
+from copy import deepcopy
 from pathlib import Path
 
 from qaz_academy import load_catalog
@@ -106,6 +107,64 @@ def _numeric_values(text: str) -> list[float]:
         except ValueError:
             continue
     return values
+
+
+def _formula_errors(registry: dict) -> list[str]:
+    errors: list[str] = []
+    for claim in registry["claims"]:
+        for check in claim["checks"]:
+            formula = check.get("formula")
+            if formula is None:
+                continue
+            try:
+                actual = _evaluate_formula(formula)
+            except ValueError as exc:
+                errors.append(f"{claim['id']} / {check['label']}: {exc}")
+                continue
+            expected = float(check["expected"])
+            tolerance = float(check["tolerance"])
+            if abs(actual - expected) > tolerance:
+                errors.append(
+                    f"{claim['id']} / {check['label']}: formula gives "
+                    f"{actual!r}, expected {expected!r} +/- {tolerance!r}"
+                )
+    return errors
+
+
+def _artifact_texts(lesson_id: str, shared_text: dict[str, str]) -> dict[str, str]:
+    return {
+        **shared_text,
+        "teaching script": (TEACHING / f"{lesson_id}.json").read_text(
+            encoding="utf-8"
+        ),
+        "pack": (PACKS / f"{lesson_id}.md").read_text(encoding="utf-8"),
+    }
+
+
+def _claim_evidence_errors(
+    claim: dict, texts: dict[str, str], numbers: dict[str, list[float]]
+) -> list[tuple[str, str]]:
+    errors: list[tuple[str, str]] = []
+    for artifact, text in texts.items():
+        for phrase in claim["required"]:
+            if phrase not in text:
+                errors.append((artifact, f"missing required phrase: {phrase!r}"))
+        for phrase in claim["forbidden"]:
+            if phrase in text:
+                errors.append((artifact, f"found forbidden phrase: {phrase!r}"))
+    for check in claim["checks"]:
+        expected = float(check["expected"])
+        tolerance = float(check["tolerance"])
+        for artifact, values in numbers.items():
+            if not any(abs(value - expected) <= tolerance for value in values):
+                errors.append(
+                    (
+                        artifact,
+                        f"{check['label']}: expected {expected} "
+                        f"within {tolerance}",
+                    )
+                )
+    return errors
 
 
 class TeachingScriptTest(unittest.TestCase):
@@ -210,12 +269,9 @@ class TeachingScriptTest(unittest.TestCase):
                     if "formula" in check:
                         self.assertIsInstance(check["formula"], str)
                         self.assertTrue(check["formula"].strip())
-                        actual = _evaluate_formula(check["formula"])
-                        self.assertLessEqual(
-                            abs(actual - check["expected"]),
-                            check["tolerance"],
-                            f"{check['label']}: formula gives {actual!r}",
-                        )
+
+        formula_errors = _formula_errors(registry)
+        self.assertEqual(formula_errors, [], "\n".join(formula_errors))
 
     def test_audited_math_claims_stay_aligned(self):
         """Every registered anchor and numeric value must survive in every form."""
@@ -224,52 +280,85 @@ class TeachingScriptTest(unittest.TestCase):
             "generator": MATHEMATICS_SOURCE.read_text(encoding="utf-8"),
             "catalog": CATALOG.read_text(encoding="utf-8"),
         }
-        shared_numbers = {
-            name: _numeric_values(text) for name, text in shared_text.items()
-        }
 
         for claim in registry["claims"]:
-            lesson_id = claim["lesson"]
-            texts = {
-                **shared_text,
-                "teaching script": (
-                    TEACHING / f"{lesson_id}.json"
-                ).read_text(encoding="utf-8"),
-                "pack": (PACKS / f"{lesson_id}.md").read_text(encoding="utf-8"),
-            }
+            texts = _artifact_texts(claim["lesson"], shared_text)
             numbers = {
-                **shared_numbers,
-                "teaching script": _numeric_values(texts["teaching script"]),
-                "pack": _numeric_values(texts["pack"]),
+                artifact: _numeric_values(text)
+                for artifact, text in texts.items()
             }
-            for artifact, text in texts.items():
-                with self.subTest(claim=claim["id"], artifact=artifact):
-                    for phrase in claim["required"]:
-                        self.assertIn(phrase, text)
-                    for phrase in claim["forbidden"]:
-                        self.assertNotIn(phrase, text)
-
-            for check in claim["checks"]:
-                expected = float(check["expected"])
-                tolerance = float(check["tolerance"])
-                for artifact, values in numbers.items():
-                    with self.subTest(
-                        claim=claim["id"],
-                        artifact=artifact,
-                        check=check["label"],
-                    ):
-                        self.assertTrue(
-                            any(
-                                abs(value - expected) <= tolerance
-                                for value in values
-                            ),
-                            f"{check['label']}: expected {expected} "
-                            f"within {tolerance} in {artifact}",
-                        )
+            errors = _claim_evidence_errors(claim, texts, numbers)
+            with self.subTest(claim=claim["id"]):
+                self.assertFalse(
+                    errors,
+                    "\n".join(
+                        f"{artifact}: {message}" for artifact, message in errors
+                    ),
+                )
 
     def test_math_claim_formula_evaluator_refuses_executable_formula(self):
         with self.assertRaises(ValueError):
             _evaluate_formula("__import__('os').system('false')")
+
+    def test_math_claim_gate_rejects_corrupted_formula(self):
+        registry = deepcopy(_load_claim_registry())
+        claim = next(
+            claim
+            for claim in registry["claims"]
+            if claim["id"] == "MATH-L3-04-02-salary-totals"
+        )
+        check = next(
+            check
+            for check in claim["checks"]
+            if check["label"] == "geometric 20-year total"
+        )
+        check["formula"] = "40000*(1.04**20 - 1)/(1.04 + 1)"
+
+        errors = _formula_errors(registry)
+        self.assertTrue(
+            any(
+                claim["id"] in error and check["label"] in error
+                for error in errors
+            ),
+            errors,
+        )
+
+    def test_math_claim_gate_rejects_corrupted_lesson_value(self):
+        claim = next(
+            claim
+            for claim in _load_claim_registry()["claims"]
+            if claim["id"] == "MATH-L0-01-01-zero-removal"
+        )
+        shared_text = {
+            "generator": MATHEMATICS_SOURCE.read_text(encoding="utf-8"),
+            "catalog": CATALOG.read_text(encoding="utf-8"),
+        }
+        texts = _artifact_texts(claim["lesson"], shared_text)
+        numbers = {
+            artifact: _numeric_values(text)
+            for artifact, text in texts.items()
+        }
+        self.assertEqual(_claim_evidence_errors(claim, texts, numbers), [])
+
+        original = "3,508"
+        self.assertIn(original, texts["teaching script"])
+        texts["teaching script"] = texts["teaching script"].replace(
+            original, "3,500"
+        )
+        numbers["teaching script"] = _numeric_values(texts["teaching script"])
+        errors = _claim_evidence_errors(claim, texts, numbers)
+        self.assertEqual(
+            {artifact for artifact, _ in errors},
+            {"teaching script"},
+            errors,
+        )
+        self.assertTrue(
+            any(
+                "without the thousands zero" in message
+                for _, message in errors
+            ),
+            errors,
+        )
 
     def test_mathematics_packs_have_no_literal_paragraph_markers(self):
         pack_root = Path(__file__).resolve().parents[1] / "lessons" / "mathematics"

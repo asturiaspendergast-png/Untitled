@@ -8,7 +8,8 @@ The symbolic audit reviewed all 155 worked examples that had no numeric equality
 - `MATH-L5-03-03` now states the actual converse: n even implies n^3 even.
 - Targeted numeric checks reproduced the salary, Hamming, spherical, hyperbolic, torus, entropy, capacity and Markov-chain values.
 - A JSON claim registry now drives the consistency test across the generator, teaching scripts, packs and catalog; it is seeded with the two corrections and nine high-risk verified claims from the salary, Hamming, curvature, entropy, capacity and Markov-chain checks.
-- Registry schema 2 adds numeric assertions with executable formulas and explicit tolerances; the test evaluates the arithmetic and finds each value in every artifact without depending on one exact text format. Textual anchors remain only where the wording carries the claim.
+- Registry schema 2 adds numeric assertions with executable formulas and explicit tolerances; it now carries 27 claims and 51 checks across 13 lessons, including 16 additional audited worked examples. The test evaluates the arithmetic and finds each value in every artifact without depending on one exact text format. Textual anchors remain only where the wording carries the claim.
+- Mutation tests corrupt one salary formula and one teaching-script value and require the claim gate to reject both, so the failure path is covered rather than assumed.
 - The academy catalog data remains at `5.2.0`; the package version is now `5.4.93`.
 
 ## 5.4.92 — 2026-11-02 · reconcile every mathematics worked-example set
