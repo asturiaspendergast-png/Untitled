@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-08-03",
+  "title": "Computability, Halting and Gödel",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-08-03.md",
+  "opening": "A computer can follow any finite set of mechanical rules. Can it decide, for every program and input, whether the program eventually stops, and what does that limit imply for formal proof?",
+  "worked": [
+    {
+      "prompt": "Trace the binary-successor machine from the lesson on inputs 101 and 111. Record the state, tape and head position at each step, and explain why the trace is a check on the transition table.",
+      "steps": [
+        "Fix the alphabet as {0,1,␣}, the states as q0, q1 and qH, and cell 0 as the leftmost cell. In q0, reading 0 or 1 leaves the symbol unchanged and moves right; reading blank enters q1 and moves left. In q1, reading 1 writes 0 and moves left; reading 0 writes 1, moves right and enters qH; reading blank writes 1, moves right and enters qH. qH has no transitions.",
+        "For input 101, start with tape ␣101␣ and the head at cell 1. The q0 transitions visit cells 1, 2 and 3 and then read the blank at cell 4. The blank transition moves left to cell 3 and enters q1.",
+        "At cell 3, q1 reads 1, writes 0 and moves left to cell 2. At cell 2 it reads 0, writes 1, moves right to cell 3 and enters qH. The final tape is ␣110␣; the head is at cell 3. Since qH has no outgoing transition, the machine halts and the output is 110, which is 6 in binary.",
+        "For input 111, q0 scans to the blank at cell 4 and enters q1 at cell 3. q1 reads the three 1s in cells 3, 2 and 1, writing 0 each time and moving left. The tape becomes ␣000␣ with the head at the blank in cell 0. The blank transition writes 1 and moves right, entering qH, so the tape is 1000␣ and the output is 1000, which is 8 in binary.",
+        "Each row of the trace follows exactly one transition, so a reader can check the run without trusting a summary. The two inputs also test both the no-carry case and the full carry case. The trace does not prove that the machine adds one for every binary input; that requires an invariant or induction over the carry."
+      ],
+      "answer": "101 ends in state qH with tape ␣110␣, and 111 ends with tape 1000␣. The first adds one without a carry; the second carries through every 1 and prepends a new leading 1. The step-by-step configurations are the evidence for those claims."
+    },
+    {
+      "prompt": "Prove that HALT = {⟨M,w⟩ : M halts on w} is undecidable by assuming a total decider and constructing a machine that contradicts it.",
+      "steps": [
+        "Suppose H is a Turing machine that decides HALT. On every encoded pair ⟨M,w⟩ it halts and prints yes if M halts on w, and no if M does not halt on w. It is a total decider, not a simulator that might loop.",
+        "Construct a new machine D. On input ⟨M⟩, D runs H on ⟨M⟩ and ⟨M⟩. If H answers yes, D deliberately enters an infinite loop. If H answers no, D halts immediately. Every branch of D is determined by a halting H, so D is itself a well-defined machine.",
+        "Now run D on its own description ⟨D⟩. If D halts on ⟨D⟩, then H answered yes for that pair, so the construction of D says it loops. If D loops on ⟨D⟩, then H answered no, so the construction says it halts.",
+        "Both cases contradict the assumption that H gives the correct answer. There is no possible consistent value for H(⟨D⟩,⟨D⟩). Therefore no total decider for HALT exists.",
+        "The proof is diagonal. List machines as rows and inputs as columns; the diagonal entry is the behaviour of M on ⟨M⟩. D is designed to disagree with H at every diagonal entry, so H cannot represent the table completely. The argument does not rely on a shortage of time or memory."
+      ],
+      "answer": "Assume H decides HALT. Build D that loops when H says D halts and halts when H says D loops. Then D's behaviour on its own code contradicts H's answer in both cases, so HALT is undecidable."
+    },
+    {
+      "prompt": "Reduce HALT to HALTε = {⟨M⟩ : M halts on the empty input ε}. Write the reduction as a computable function and prove that it preserves both yes and no answers.",
+      "steps": [
+        "Given an encoded pair ⟨M,w⟩, construct the description of a new machine M_w. On any input, M_w first erases its tape, writes the fixed string w, and then simulates M on w. The construction edits the finite description of M and hard-codes w; it does not run M while building M_w.",
+        "Define f(⟨M,w⟩) = ⟨M_w⟩. This is a computable function of the input string: a Turing machine can inspect the encoding, copy w into the new machine's table and produce the new description.",
+        "If M halts on w, M_w reaches the simulation and halts on ε, so f(⟨M,w⟩) belongs to HALTε. If M loops on w, M_w loops in the simulation on ε, so f(⟨M,w⟩) does not belong to HALTε.",
+        "Thus ⟨M,w⟩ ∈ HALT exactly when f(⟨M,w⟩) ∈ HALTε. Suppose a decider D existed for HALTε. Then D(f(⟨M,w⟩)) would decide HALT, contradicting the undecidability of HALT. Therefore HALTε is undecidable.",
+        "The wrapper M_w ignores its own input, which is why the empty input is enough. The reduction preserves both directions; showing only that halting M produces halting M_w would not rule out a decider that also accepts some non-halting cases."
+      ],
+      "answer": "Map ⟨M,w⟩ to the machine M_w that erases its input, writes w and simulates M. Then M_w halts on ε iff M halts on w, so HALT ≤_m HALTε. A decider for HALTε would decide HALT, hence HALTε is undecidable."
+    },
+    {
+      "prompt": "Explain how Gödel's first incompleteness theorem is proved with a diagonal sentence, and how the halting problem gives a complementary route to the same boundary. State the hypotheses carefully.",
+      "steps": [
+        "Encode symbols, formulas and finite proofs as natural numbers. For an effectively axiomatized theory F with enough arithmetic, the predicate Prf_F(p, ⌜φ⌝), meaning that p codes a proof of φ, is primitive recursive and therefore mechanically checkable. Define Prov_F(x) as ∃p Prf_F(p,x).",
+        "The diagonal lemma produces a sentence G such that F proves G ↔ ¬Prov_F(⌜G⌝). Informally, G says that G is not provable in F. This is self-reference through an arithmetical code, not a paradox in English.",
+        "Assume F is consistent and proves G. Then some p codes a proof of G, so F proves Prf_F(p, ⌜G⌝) and hence proves Prov_F(⌜G⌝). The equivalence then makes F prove ¬G, contradicting consistency. Therefore F does not prove G.",
+        "Because G asserts precisely that it is not provable, and we have shown that no proof exists, G is true in the standard model. If F is Σ1-sound, it cannot prove ¬G either, so G is independent. The second incompleteness theorem says a consistent F of this kind cannot prove its own consistency.",
+        "For the halting route, suppose F is also complete and sound. To decide whether M halts on w, enumerate proofs until one proves the halting statement or its negation. Completeness guarantees that one appears; effectiveness makes the search mechanical; soundness makes the result correct. That would decide HALT, so no such F exists. The diagonal lemma is sharper because it produces a specific true unprovable sentence, while the halting argument rules out a complete sound effective theory."
+      ],
+      "answer": "A consistent effectively axiomatized theory F containing enough arithmetic has a Gödel sentence G that says it is unprovable and is itself unprovable; it is true in the standard model, and independent if F is Σ1-sound. A complete sound effective F would decide HALT by proof search, which is impossible. Consistency alone gives unprovability of G; Σ1-soundness is needed for independence in this formulation."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Design a deterministic one-tape Turing machine that accepts binary strings of even length and rejects binary strings of odd length. Give its states and transitions, then trace it on 1011 and 101.",
+      "answers": [
+        "Use states q0 for even parity, q1 for odd parity, qA for accept and qR for reject. On 0 or 1, q0 goes to q1 and q1 goes to q0, leaving the symbol and moving right. On blank, q0 goes to qA and q1 goes to qR. qA and qR have no transitions.",
+        "The machine scans once from left to right and never needs to move back. For 1011 the states are q0, q1, q0, q1, q0 at the blank, so it accepts. For 101 the states are q0, q1, q0, q1 at the blank, so it rejects. Every input reaches a blank because the tape is finite on the left and unbounded on the right; both halting states stop the machine. The construction proves the language is decidable because it halts with the correct yes or no answer on every binary string."
+      ],
+      "hint": "Let the state remember the parity of the number of symbols read so far. Decide only when the head reaches the blank after the input."
+    },
+    {
+      "prompt": "Reduce HALT to HALT_ANY = {⟨M⟩ : M halts on at least one input}. Give the wrapper construction and prove that it preserves the answer.",
+      "answers": [
+        "Map ⟨M,w⟩ to a machine M_w that ignores its own input, writes w on the tape and then simulates M on w. Then M_w halts on every input exactly when M halts on w, and loops on every input exactly when M loops on w, so in particular it halts on some input exactly when M halts on w.",
+        "The map f(⟨M,w⟩) = ⟨M_w⟩ is computable because it only rewrites the finite description and inserts w. If M halts on w, M_w halts on ε, so f(⟨M,w⟩) is in HALT_ANY. If M loops on w, M_w loops on every input, so it is not in HALT_ANY. Thus HALT ≤_m HALT_ANY. A decider for HALT_ANY would decide HALT by composition, so HALT_ANY is undecidable. The wrapper is more decisive than necessary: it makes the answer independent of the new machine's input."
+      ],
+      "hint": "The new machine may ignore its input entirely. Ask what happens on the empty input, and then note that the same behaviour occurs on every input."
+    },
+    {
+      "prompt": "Is the complement of HALT recognizable? Prove your answer using the relationship between recognizability and decidability.",
+      "answers": [
+        "No. HALT is recognizable, but if its complement were also recognizable, running the two recognizers in parallel would decide HALT. Since HALT is undecidable, the complement is not recognizable.",
+        "A recognizer for HALT simulates the universal machine and accepts when the simulation halts. For the complement, a recognizer would have to accept exactly the pairs on which the simulation never halts. If both recognizers existed, run them in parallel on the same input, one step at a time. One must eventually accept because every input is either in HALT or in its complement. That gives a total decider for HALT, contradicting the halting theorem. Waiting longer on a single simulation is not a recognizer for non-halting, because a finite wait never proves that the machine will run forever."
+      ],
+      "hint": "Assume recognizers for a language and its complement. Interleave their steps and see what happens when one accepts."
+    },
+    {
+      "prompt": "State the hypotheses and conclusion of Gödel's first incompleteness theorem. Explain why it does not say that every true arithmetic sentence is unprovable, and why Σ1-soundness matters for the independence claim.",
+      "answers": [
+        "For a consistent, effectively axiomatized theory that contains enough arithmetic, there is a Gödel sentence G that is true in the standard model but not provable in the theory. If the theory is Σ1-sound, its negation is also unprovable, so G is independent. The theorem does not say that all truths are unprovable; many arithmetical sentences have ordinary proofs. It exhibits a specific diagonal sentence that escapes the theory.",
+        "The proof encodes provability as an arithmetical predicate and uses the diagonal lemma to construct G with G ↔ ¬Prov_F(⌜G⌝). Consistency rules out a proof of G. To rule out a proof of ¬G, one needs more than consistency: Σ1-soundness ensures that if F proved ¬G, its proof of Prov_F(⌜G⌝) would correspond to an actual proof of G, contradicting consistency. Rosser's trick gives an independent sentence from consistency alone under the usual hypotheses, but that is a different construction. The theorem is about the limits of a formal theory, not about the limits of mathematical truth or of human reasoning."
+      ],
+      "hint": "List consistency, effective axiomatization and sufficient arithmetic as hypotheses. Separate the unprovability of G from the unprovability of its negation."
+    }
+  ],
+  "check": {
+    "prompt": "(i) Define decidable and recognizable, and classify HALT. (ii) Prove that the complement of HALT is not recognizable. (iii) Reduce HALT to HALTε and prove both directions. (iv) State Gödel's first incompleteness theorem with its hypotheses and explain truth versus provability. (v) A team claims a static analyser can decide termination for every Python program. Explain why that claim is impossible and describe two legitimate restricted alternatives.",
+    "answers": [
+      "(i) A language is decidable when a Turing machine halts on every input and answers yes exactly for members; it is recognizable when a machine accepts every member but may loop on non-members. HALT is recognizable by universal simulation and undecidable by the diagonal argument, so it is not decidable.",
+      "(ii) A recognizer for HALT accepts when a simulation halts. If the complement were also recognizable, interleave the two simulations step by step; one recognizer must eventually accept because every pair either halts or does not. That would decide HALT. Since HALT is undecidable, the complement cannot be recognizable. A finite wait cannot certify non-halting.",
+      "(iii) For ⟨M,w⟩, build M_w that erases its input, writes w and simulates M. Then M_w halts on ε iff M halts on w, so f(⟨M,w⟩)=⟨M_w⟩ is a computable many-one reduction HALT ≤_m HALTε. If HALTε had a decider, composing it with f would decide HALT, contradiction. Both the yes and no cases are preserved by the construction.",
+      "(iv) If F is consistent, effectively axiomatized and strong enough for arithmetic, there is a sentence G with F ⊢ G ↔ ¬Prov_F(⌜G⌝); F does not prove G, and G is true in the standard model. If F is Σ1-sound, F does not prove ¬G either, so G is independent. The theorem identifies a specific true unprovable sentence, not a failure of all proof.",
+      "(v) A total termination decider for Python would decide HALT: encode a machine and input as a program that simulates it, then ask the analyser whether that program halts. Python's finite syntax and universal simulation are enough to make the encoding computable. The claim is therefore impossible for all programs and all inputs. Legitimate alternatives include a sound analyser for a restricted fragment that answers “unknown” outside the fragment, a bounded model checker that searches for termination or a counterexample up to a stated depth, a type system that rejects some valid programs but guarantees termination for accepted ones, or a proof assistant in which each termination proof is checked. Each alternative must state its input class and acceptable errors."
+    ],
+    "hint": "Use universal simulation for recognizability, parallel simulation for complements, a wrapper machine for reductions, and a proof predicate for Gödel. For the analyser claim, encode halting and separate a sound partial answer from a total decision."
+  }
+}

@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.75 — 2026-11-02 · some questions have no algorithm
+
+`MATH-L5-08-03` (Computability, Halting and Gödel) now has an authored pack and delivery script. It traces a binary-successor Turing machine, proves the halting problem undecidable by diagonalization, reduces HALT to HALTε, and explains Gödel's incompleteness through the proof predicate and diagonal lemma.
+
+- `data/teaching/MATH-L5-08-03.json` — four worked examples, four practice items with hints, and a mastery check on decidability, recognizability, reduction, incompleteness and termination analysis.
+- The lesson has ten reference terms, including Turing machine, configuration, decidable and recognizable languages, halting problem, many-one reduction, universal Turing machine and Gödel sentence.
+- The teaching-script total is 75; Logic, Sets and Computability is complete with three authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next module is `MATH-L5-09` (Stochastic Processes and Information); its first lesson is `MATH-L5-09-01` (Markov Chains and Stationary Distributions).
+
 ## 5.4.74 — 2026-11-02 · validity is not truth
 
 `MATH-L5-08-02` (Propositional and Predicate Logic) now has an authored pack and delivery script. It builds truth tables, distinguishes validity from soundness, refutes invalid arguments with countermodels, tracks quantifier scope, and formalises ambiguous natural-language claims.
