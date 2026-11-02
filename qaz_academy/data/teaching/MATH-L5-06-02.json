@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-06-02",
+  "title": "Information Theory and Coding",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-06-02.md",
+  "opening": "A message can be compressed, protected from noise, or kept secret, but those are different jobs. What does uncertainty tell us about the limits of each?",
+  "worked": [
+    {
+      "prompt": "A source emits four symbols with probabilities 1/2, 1/4, 1/8 and 1/8. Compute its entropy and compare it with fixed-length coding.",
+      "steps": [
+        "Check that the probabilities sum to 1: 1/2 + 1/4 + 1/8 + 1/8 = 1. The source model is therefore complete.",
+        "The self-informations are -log2(1/2) = 1, -log2(1/4) = 2, and -log2(1/8) = 3 bits. The two rare symbols each carry 3 bits of surprise.",
+        "Weight each value by its probability: H = (1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3).",
+        "The sum is 0.5 + 0.5 + 0.375 + 0.375 = 1.75 bits per symbol.",
+        "A fixed-length binary code for four symbols needs 2 bits per symbol. Its redundancy is 2 - 1.75 = 0.25 bits per symbol because it ignores the skew toward the common symbol."
+      ],
+      "answer": "H = 1.75 bits per symbol. Fixed-length coding uses 2 bits per symbol, leaving 0.25 bits per symbol of avoidable redundancy."
+    },
+    {
+      "prompt": "Construct a Huffman code for probabilities 1/2, 1/4, 1/8 and 1/8. Give the code lengths, average length and efficiency.",
+      "steps": [
+        "Combine the two least probable symbols, each with probability 1/8, into a node of probability 1/4.",
+        "The active nodes now have probabilities 1/4 (the original symbol), 1/4 (the combined pair) and 1/2. Combine the two 1/4 nodes into a node of probability 1/2.",
+        "Combine the two 1/2 nodes at the root. Assign 0 to the common symbol, 10 to the 1/4 symbol, and 110 and 111 to the two 1/8 symbols.",
+        "The expected length is (1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3) = 1.75 bits per symbol.",
+        "Check the Kraft sum: 2^-1 + 2^-2 + 2^-3 + 2^-3 = 1/2 + 1/4 + 1/8 + 1/8 = 1. The code is complete and prefix-free, and its efficiency is H/L = 1.75/1.75 = 100%."
+      ],
+      "answer": "Lengths 1, 2, 3 and 3; for example 0, 10, 110 and 111. The average is 1.75 bits per symbol, so the Huffman code attains the entropy bound exactly."
+    },
+    {
+      "prompt": "A binary symmetric channel has crossover probability p = 0.1. Compute its capacity, then analyze a threefold repetition code.",
+      "steps": [
+        "For a BSC, the capacity is C = 1 - H(p), where H is the binary entropy function in bits.",
+        "Compute H(0.1) = -0.1 log2(0.1) - 0.9 log2(0.9) ≈ 0.469 bits. Hence C ≈ 1 - 0.469 = 0.531 bits per channel use.",
+        "A threefold repetition code sends each bit three times and decodes by majority. It fails when at least two of the three transmitted bits flip.",
+        "Its error probability is C(3,2)(0.1)^2(0.9) + (0.1)^3 = 0.027 + 0.001 = 0.028.",
+        "The repetition code has rate 1/3 ≈ 0.333, below capacity, but its residual error is still 0.028. Capacity says that sufficiently long block codes can make error arbitrarily small at rates below 0.531; it does not say that this short repetition code already does so."
+      ],
+      "answer": "C ≈ 0.531 bits per channel use. The repetition-3 code has rate 1/3 and error probability 0.028; it is below capacity but far from achieving the asymptotic promise."
+    },
+    {
+      "prompt": "For a binary Hamming(7,4) code on a BSC with p = 0.1, compute the rate, state its distance guarantees, and estimate its block error probability under nearest-codeword decoding.",
+      "steps": [
+        "The code carries 4 data bits in a block of 7, so its rate is 4/7 ≈ 0.571 bits per channel use.",
+        "Its minimum Hamming distance is 3. It can correct floor((3 - 1)/2) = 1 error, or detect up to 2 errors if used only as a detector. The standard single-error decoder can mis-correct a double error.",
+        "The decoder returns the original codeword only when 0 or 1 of the 7 bits flip. That probability is (0.9)^7 + 7(0.1)(0.9)^6 = 0.4782969 + 0.3720087 = 0.8503056.",
+        "The block error probability is therefore about 1 - 0.8503056 = 0.1496944, or 14.97%.",
+        "The rate 4/7 ≈ 0.571 exceeds the channel capacity 0.531 at p = 0.1. The noisy-channel coding theorem therefore says this rate cannot support arbitrarily reliable communication at this crossover, so the large observed error is not a contradiction."
+      ],
+      "answer": "Rate 4/7, minimum distance 3, and block error probability about 0.1497 under single-error decoding. The rate is above capacity 0.531 for p = 0.1, so this code cannot be asymptotically reliable there."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A source emits five symbols with probabilities 1/2, 1/4, 1/8, 1/16 and 1/16. Compute its entropy and compare it with a fixed-length binary code.",
+      "answers": [
+        "H = 1.875 bits per symbol; fixed-length coding needs 3 bits per symbol",
+        "The self-informations are 1, 2, 3, 4 and 4 bits. Weighting by probability gives H = (1/2)(1) + (1/4)(2) + (1/8)(3) + (1/16)(4) + (1/16)(4) = 1.875 bits per symbol. A fixed-length code for five symbols needs ceil(log2 5) = 3 bits per symbol, so it wastes 1.125 bits per symbol relative to the entropy lower bound."
+      ],
+      "hint": "Compute -log2 p for each probability, then take the probability-weighted average. Compare with ceil(log2 5)."
+    },
+    {
+      "prompt": "Construct a Huffman code for probabilities 1/2, 1/4 and 1/4. Give the expected length and explain why it cannot be improved.",
+      "answers": [
+        "A = 0, B = 10, C = 11; average length 1.5 bits per symbol",
+        "Combine the two 1/4 symbols into a node of probability 1/2, then combine that node with the original 1/2 symbol. Assign 0 to the 1/2 symbol and 10, 11 to the two 1/4 symbols. The expected length is (1/2)(1) + (1/4)(2) + (1/4)(2) = 1.5 bits. The entropy is also (1/2)(1) + (1/4)(2) + (1/4)(2) = 1.5 bits, so no prefix code can have a smaller average length."
+      ],
+      "hint": "Merge the two least probable symbols first, then assign branch labels. Compare the resulting average with the entropy."
+    },
+    {
+      "prompt": "Can a binary prefix code have four codewords with lengths 1, 2, 2 and 2? Use the Kraft inequality to justify your answer.",
+      "answers": [
+        "No; the Kraft sum is 1.25, which exceeds 1",
+        "For binary codewords of lengths 1, 2, 2 and 2, the Kraft sum is 2^-1 + 2^-2 + 2^-2 + 2^-2 = 1/2 + 1/4 + 1/4 + 1/4 = 1.25. A binary prefix code must satisfy the Kraft inequality, so these lengths are impossible. Intuitively, a one-bit codeword consumes half of the binary tree, leaving only two length-2 slots rather than the three that would be needed."
+      ],
+      "hint": "Evaluate the sum of 2 to the power negative each length, and recall that a binary prefix code requires the sum to be at most 1."
+    },
+    {
+      "prompt": "A BSC has crossover probability 0.01. Compute its capacity and the error probability of a fivefold repetition code with majority decoding.",
+      "answers": [
+        "C ≈ 0.919 bits per use; repetition-5 error ≈ 9.85 × 10^-6",
+        "The binary entropy is H(0.01) ≈ 0.0808 bits, so C = 1 - H(0.01) ≈ 0.9192 bits per channel use. Fivefold repetition fails when at least three bits flip: C(5,3)(0.01)^3(0.99)^2 + C(5,4)(0.01)^4(0.99) + (0.01)^5 ≈ 9.8506 × 10^-6. The code rate is only 1/5, so this reliability costs substantial bandwidth."
+      ],
+      "hint": "Use C = 1 - H(p), then sum the binomial probabilities of 3, 4 and 5 flips out of 5."
+    }
+  ],
+  "check": {
+    "prompt": "A source has probabilities (1/2, 1/4, 1/8, 1/8) and is sent over a binary symmetric channel with crossover p = 0.1. (i) Compute its entropy and compare it with a fixed-length code. (ii) Give a Huffman code, its lengths, average length and efficiency. (iii) Verify the Kraft equality and explain why the code is uniquely decodable. (iv) Analyze a repetition-3 code and compute the channel capacity. (v) For a Hamming(7,4) code, give the rate and minimum distance, state what it can correct or detect, and compare its rate with capacity.",
+    "answers": [
+      "(i) H = (1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3) = 1.75 bits per symbol. A fixed-length code for four symbols needs 2 bits per symbol, so its redundancy is 0.25 bits per symbol.",
+      "(ii) A Huffman tree merges the two 1/8 symbols into 1/4, merges the two 1/4 nodes into 1/2, and then merges the two 1/2 nodes. One code is 0, 10, 110, 111 with lengths 1, 2, 3, 3. The average is 0.5 + 0.5 + 0.375 + 0.375 = 1.75 bits, so L = H = 1.75 and the efficiency is 100%.",
+      "(iii) The Kraft sum is 2^-1 + 2^-2 + 2^-3 + 2^-3 = 1, the maximum possible. No codeword is a prefix of another, so the decoder can consume one complete codeword at a time; the lengths and tree therefore define a uniquely decodable prefix code.",
+      "(iv) Threefold repetition has rate 1/3 and fails when at least two bits flip: 3(0.1)^2(0.9) + (0.1)^3 = 0.028. The BSC capacity is 1 - H(0.1) ≈ 1 - 0.469 = 0.531 bits per use. The rate 1/3 is below capacity, but this short code still has a 2.8% error probability.",
+      "(v) Hamming(7,4) carries 4 data bits in 7, so its rate is 4/7 ≈ 0.571. Its minimum distance is 3, so it can correct one error, or detect two errors if used only as a detector; a single-error decoder can mis-correct a double error. Its rate exceeds the capacity 0.531 at p = 0.1, so no scheme at this rate can be asymptotically reliable on this channel. Capacity is an asymptotic bound, while the Hamming guarantee is worst-case and its average error must be computed separately."
+    ],
+    "hint": "Keep entropy in bits per source symbol and capacity in bits per channel use. For the code, check the Kraft sum and compute the probability-weighted length. For the channel, separate worst-case distance guarantees from average block error and from the asymptotic meaning of capacity."
+  }
+}

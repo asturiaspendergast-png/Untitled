@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.68 — 2026-11-02 · uncertainty has a price
+
+`MATH-L5-06-02` (Information Theory and Coding) now has an authored pack and delivery script. It computes entropy for skewed sources, builds Huffman codes, checks the Kraft inequality, evaluates a binary symmetric channel, and separates Hamming-distance guarantees from observed block error.
+
+- `data/teaching/MATH-L5-06-02.json` — four worked examples, four practice items with hints, and a mastery check connecting entropy, optimal coding, repetition and a Hamming(7,4) code.
+- The lesson has ten reference terms, including self-information, entropy, prefix code, Kraft inequality, channel capacity and Hamming distance.
+- The teaching-script total is 68; Complex Analysis and Mathematical Modelling now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-06-03` (Mathematical Modelling and Sensitivity).
+
 ## 5.4.67 — 2026-11-01 · analytic is stronger than smooth
 
 `MATH-L5-06-01` (Complex Functions and Residues) now has an authored pack and delivery script. It tests the Cauchy–Riemann equations on z² and z̄, computes simple and higher-order residues, evaluates contour integrals, and turns a real trigonometric integral into a residue calculation.
