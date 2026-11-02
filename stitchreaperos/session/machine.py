@@ -1,0 +1,94 @@
+"""The session machine: phase transitions and the one open app per window.
+
+Godot does not decide whether login succeeded or which apps are running. It
+sends intents; this class validates the phase, updates the snapshot, and saves
+it through the store.
+"""
+from __future__ import annotations
+
+from .apps import AppRegistry
+from .state import Phase, SessionState, WindowState
+from .store import Store
+
+
+class SessionMachine:
+    def __init__(self, store: Store, apps: AppRegistry) -> None:
+        self.store = store
+        self.apps = apps
+        self._state = store.load_session()
+        self._state.phase = Phase.BOOTING
+        if not self._state.dock:
+            self._state.dock = ["terminal"]
+
+    @property
+    def state(self) -> SessionState:
+        return self._state
+
+    def payload(self) -> dict:
+        return self._state.payload()
+
+    def _save(self) -> None:
+        self.store.save_session(self._state)
+
+    def boot_complete(self) -> None:
+        if self._state.phase is not Phase.BOOTING:
+            raise ValueError("boot_complete is only valid while booting")
+        self._state.phase = Phase.LOGIN
+        self._save()
+
+    def login(self, profile: str = "default") -> None:
+        if self._state.phase is not Phase.LOGIN:
+            raise ValueError("login is only valid at the login screen")
+        configured = self.store.load_profile().name
+        if profile != configured:
+            raise ValueError("unknown profile")
+        self._state.profile = profile
+        if self._state.windows:
+            for window in list(self._state.windows):
+                self.apps.open(window.app, window)
+            self._state.phase = Phase.DESKTOP
+        else:
+            self._state.phase = Phase.DESKTOP
+            self.launch("terminal")
+        self._save()
+        self.store.mark_login()
+
+    def launch(self, app: str) -> WindowState:
+        if self._state.phase is not Phase.DESKTOP:
+            raise ValueError("apps can only launch from the desktop")
+        used = {window.id for window in self._state.windows}
+        number = 1
+        while f"win-{number}" in used:
+            number += 1
+        window = WindowState(f"win-{number}", app).clamped()
+        self.apps.open(app, window)
+        self._state.windows.append(window)
+        self._state.last_app = app
+        self._save()
+        return window
+
+    def close(self, window_id: str) -> None:
+        if self._state.phase is not Phase.DESKTOP:
+            raise ValueError("windows can only close from the desktop")
+        window = self._state.window(window_id)
+        if window is None:
+            raise ValueError("unknown window")
+        self.apps.close(window_id)
+        self._state.windows = [
+            item for item in self._state.windows if item.id != window_id
+        ]
+        if self._state.windows:
+            self._state.last_app = self._state.windows[-1].app
+        self._save()
+
+    def logout(self) -> None:
+        if self._state.phase is not Phase.DESKTOP:
+            raise ValueError("logout is only valid from the desktop")
+        self.apps.close_all()
+        self._state.phase = Phase.LOGIN
+        self._save()
+
+    def shutdown(self) -> None:
+        self.apps.close_all()
+        self._state.phase = Phase.EXITING
+        self._save()
