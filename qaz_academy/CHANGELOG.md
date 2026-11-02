@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.73 — 2026-11-02 · some infinities cannot be listed
+
+`MATH-L5-08-01` (Sets, Relations and Functions) now has an authored pack and delivery script. It checks equivalence relations, separates injections, surjections and bijections, constructs an explicit bijection from N to Z, enumerates N × N, and proves that (0,1) and P(N) are uncountable by diagonalization.
+
+- `data/teaching/MATH-L5-08-01.json` — four worked examples, four practice items with hints, and a mastery check combining finite function counts, countability, diagonalization and equivalence classes.
+- The lesson has ten reference terms, including relation, equivalence relation, injection, surjection, bijection, cardinality and diagonal argument.
+- The teaching-script total is 73; Logic, Sets and Computability now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-08-02` (Propositional and Predicate Logic).
+
 ## 5.4.72 — 2026-11-02 · curvature from the inside
 
 `MATH-L5-07-03` (Manifolds, Curvature and the Shape of Space) now has an authored pack and delivery script. It computes principal and Gaussian curvature for spheres, cylinders and tori, separates intrinsic from extrinsic curvature, applies the Theorema Egregium to map distortion, and uses Gauss–Bonnet to connect curvature to Euler characteristic.

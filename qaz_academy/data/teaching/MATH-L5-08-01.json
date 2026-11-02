@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-08-01",
+  "title": "Sets, Relations and Functions",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-08-01.md",
+  "opening": "Some infinities can be listed and some cannot. What does it mean for two sets to have the same size when neither can be counted in finite time?",
+  "worked": [
+    {
+      "prompt": "Define a relation on the integers by a ~ b exactly when 3 divides a - b. Show that it is an equivalence relation and describe its classes.",
+      "steps": [
+        "Reflexivity: 3 divides a - a = 0 for every integer a, so a ~ a.",
+        "Symmetry: if 3 divides a - b, then 3 divides -(a - b) = b - a, so b ~ a.",
+        "Transitivity: if 3 divides a - b and 3 divides b - c, then 3 divides their sum (a - b) + (b - c) = a - c, so a ~ c.",
+        "The class of 0 is all multiples of 3. The class of 1 is all integers congruent to 1 modulo 3, and the class of 2 is all integers congruent to 2 modulo 3.",
+        "Every integer belongs to exactly one of these three classes. The equivalence relation therefore partitions Z into [0], [1] and [2]."
+      ],
+      "answer": "Congruence modulo 3 is reflexive, symmetric and transitive. Its three equivalence classes are the residue classes 0, 1 and 2 modulo 3, and they form a partition of Z."
+    },
+    {
+      "prompt": "Compare f: N → N, f(n) = n + 1; g: Z → Z, g(n) = n + 3; and h: R → [0, ∞), h(x) = x². Classify each as injective, surjective or bijective.",
+      "steps": [
+        "f(n) = n + 1 is injective: f(m) = f(n) implies m + 1 = n + 1, so m = n. It is not surjective because 0 has no preimage in N.",
+        "g(n) = n + 3 is injective by the same argument. For any m in Z, g(m - 3) = m, so it is surjective. Therefore g is bijective, with inverse g⁻¹(m) = m - 3.",
+        "h(x) = x² is not injective on R because h(2) = h(-2) = 4. It is surjective onto [0, ∞): every y ≥ 0 equals (√y)².",
+        "The three examples separate the properties: f is injective only, h is surjective only, and g is both. A bijection is exactly a function with a two-sided inverse.",
+        "Composition preserves injectivity and surjectivity separately: a composition of injections is injective, and a composition of surjections is surjective. A composition of bijections is bijective."
+      ],
+      "answer": "f is injective not surjective; g is bijective with inverse n ↦ n - 3; h is surjective not injective. A bijection has both properties and an inverse function."
+    },
+    {
+      "prompt": "Prove that the integers are countably infinite by constructing an explicit bijection from N to Z. Then explain why the even integers have the same cardinality as N.",
+      "steps": [
+        "Define f(0) = 0. For n > 0, map even n to n/2 and odd n to -(n + 1)/2.",
+        "List the values: f(0)=0, f(1)=-1, f(2)=1, f(3)=-2, f(4)=2, f(5)=-3, and so on. Every integer appears exactly once.",
+        "Surjectivity: a nonnegative integer m is f(2m), and a negative integer -m is f(2m - 1) for m ≥ 1. Injectivity follows because the even and odd inputs produce nonnegative and negative outputs respectively, with strictly increasing magnitudes.",
+        "The map e: N → E, e(n) = 2n, is a bijection onto the even integers E. Thus a proper subset of N has the same cardinality as N.",
+        "This is not a contradiction for infinite sets. It is the defining feature of an infinite set in cardinal arithmetic: it can be put in bijection with a proper subset of itself, as the Hilbert hotel shift n ↦ n + 1 also shows."
+      ],
+      "answer": "f: N → Z with f(0)=0, f(2m)=m and f(2m-1)=-m is a bijection, so Z is countably infinite. The map n ↦ 2n is a bijection N → even integers, so the evens have the same cardinality as N."
+    },
+    {
+      "prompt": "Use Cantor's diagonal argument to prove that the open interval (0,1) is uncountable.",
+      "steps": [
+        "Suppose, for contradiction, that every real in (0,1) can be listed as x₁, x₂, x₃, ... . Write xₙ as a decimal 0.dₙ₁dₙ₂dₙ₃... .",
+        "Construct y = 0.e₁e₂e₃... by choosing eₙ = 1 when dₙₙ ≠ 1 and eₙ = 2 when dₙₙ = 1.",
+        "For every n, the nth digit of y differs from the nth digit of xₙ, so y cannot equal xₙ. The digits 1 and 2 avoid the ambiguity between terminating decimals and expansions ending in 9s.",
+        "Thus y is a real number in (0,1) missing from the proposed list. No enumeration can contain every real in the interval, so (0,1) is uncountable.",
+        "The same cardinality argument extends to R: the map x ↦ tan(π(x - 1/2)) is a bijection from (0,1) onto R. A power set is also strictly larger than its base set, by the diagonal set {a ∈ A : a ∉ f(a)}."
+      ],
+      "answer": "(0,1) is uncountable: any list of decimals can be diagonalized to produce a number outside the list. The interval is in bijection with R, so R is uncountable as well."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "On A = {1,2,3,4}, define R = {(1,1),(3,3),(1,3),(3,1),(2,2),(4,4),(2,4),(4,2)}. Is R an equivalence relation? If so, give its equivalence classes.",
+      "answers": [
+        "Yes; the classes are {1,3} and {2,4}",
+        "Every element is related to itself, so R is reflexive. Each listed pair has its reverse listed, so R is symmetric. The only nontrivial links are 1 with 3 and 2 with 4, and both links are transitive within their pairs; no pair crosses the two classes. Thus R is an equivalence relation. The class of 1 is {1,3}, the class of 2 is {2,4}, and these two disjoint classes partition A."
+      ],
+      "hint": "Check reflexivity, symmetry and transitivity directly from the listed pairs. Then collect everything related to each element."
+    },
+    {
+      "prompt": "On the positive integers, let a R b mean a divides b. Which relation properties hold? Is R an equivalence relation or a partial order?",
+      "answers": [
+        "Reflexive, antisymmetric and transitive; a partial order, not an equivalence relation",
+        "Every positive integer divides itself, so R is reflexive. If a divides b and b divides a, then a = b for positive integers, so R is antisymmetric. If a divides b and b divides c, then a divides c, so R is transitive. It is not symmetric: 2 divides 4 but 4 does not divide 2. Therefore R is a partial order, not an equivalence relation."
+      ],
+      "hint": "Check the three equivalence properties first, then antisymmetry. A single failure of symmetry is enough to rule out equivalence."
+    },
+    {
+      "prompt": "Let A = {1,2,3} and B = {a,b}. Count the functions A → B, the injections A → B, the surjections A → B and the bijections A → B.",
+      "answers": [
+        "8 functions, 0 injections, 6 surjections, 0 bijections",
+        "Each of the three domain elements has two independent choices, so there are 2³ = 8 functions. An injection from a 3-element set into a 2-element set is impossible, so there are 0 injections and 0 bijections. A function is non-surjective exactly when it misses a or misses b, which means it maps all three elements to one value; there are 2 such constant functions. Hence 8 - 2 = 6 surjections."
+      ],
+      "hint": "Count all choices first. Use the pigeonhole principle for injections, and subtract the two constant functions for surjections."
+    },
+    {
+      "prompt": "Show that N × N is countable by describing a diagonal enumeration, and explain why this makes the rational numbers countable.",
+      "answers": [
+        "List pairs by increasing m + n, then increasing n; this covers every pair once. Rationals are quotients of integer pairs, so they form the image of a countable set",
+        "Enumerate (0,0), (1,0), (0,1), (2,0), (1,1), (0,2), and so on: for each diagonal m + n = k, list the finitely many pairs in order of n. Every pair appears at exactly one finite stage, so the enumeration is a bijection from N to N × N. A rational number can be written as p/q with p ∈ Z and q ∈ N, q > 0. The set of such pairs is countable, and reducing or allowing duplicates only takes an image of a countable set, so Q is countable. Density in R does not make Q uncountable."
+      ],
+      "hint": "Order the pairs by the sum of their coordinates. Map a rational to a pair of integers and account for signs and duplicates."
+    }
+  ],
+  "check": {
+    "prompt": "Let A = {1,2,3}, B = {a,b,c}, and define f: A → B by f(1)=a, f(2)=b, f(3)=b. (i) Is f injective, surjective or bijective? Count all functions A → B, all injections, all surjections and all bijections. (ii) Prove that Z is countable. (iii) Prove that (0,1) is uncountable by diagonalization. (iv) Explain why the power set P(N) is uncountable. (v) Define an equivalence relation on {1,2,3,4} whose classes are {1,3} and {2,4}, and verify the three defining properties.",
+    "answers": [
+      "(i) f is not injective because f(2)=f(3)=b, and it is not surjective because c is missing. There are 3³ = 27 functions A → B. Injections are the 3! = 6 bijections; bijections are also 6. Surjections are exactly the bijections here, since a surjection from a 3-element set onto a 3-element set is bijective, so there are 6 surjections.",
+      "(ii) Define f(0)=0, f(2m)=m for m ≥ 1, and f(2m-1)=-m for m ≥ 1. The values are 0,-1,1,-2,2,-3,3,...; every integer appears exactly once. This is a bijection N → Z, so Z is countably infinite.",
+      "(iii) Suppose (0,1) is listed as x₁,x₂,... with decimal digits dₙₖ. Choose eₙ = 1 if dₙₙ ≠ 1 and eₙ = 2 if dₙₙ = 1. Then y = 0.e₁e₂... differs from xₙ at the nth digit for every n. The digits 1 and 2 avoid the 0.999... ambiguity, so y is not on the list. Contradiction: (0,1) is uncountable.",
+      "(iv) If P(N) were countable, list its subsets A₁,A₂,... . Define D = {n ∈ N : n ∉ Aₙ}. For every n, D differs from Aₙ at n, so D is not in the list. This is Cantor's diagonal argument applied to characteristic functions; hence P(N) is uncountable and strictly larger than N.",
+      "(v) Define a ~ b exactly when a ≡ b (mod 2). Reflexivity holds because a - a is even. Symmetry holds because if a - b is even, so is b - a. Transitivity holds because the sum of two even differences is even. The classes are {1,3} and {2,4}, which partition {1,2,3,4}."
+    ],
+    "hint": "Separate the function properties from the cardinality proofs. For countability, give an explicit bijection or enumeration. For uncountability, construct an object that differs from the nth listed object at the nth position."
+  }
+}
