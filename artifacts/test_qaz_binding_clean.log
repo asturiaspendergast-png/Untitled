@@ -1,0 +1,27 @@
+test_a_chunked_part_is_cited_with_its_stored_offsets (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_a_chunked_part_is_cited_with_its_stored_offsets) ... skipped 'the qaz-persona checkout is not present'
+test_a_completion_shortens_the_track_and_names_the_met_prerequisite (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_a_completion_shortens_the_track_and_names_the_met_prerequisite) ... skipped 'the qaz-persona checkout is not present'
+test_a_lab_action_is_refused_while_disabled (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_a_lab_action_is_refused_while_disabled) ... skipped 'the qaz-persona checkout is not present'
+test_a_refused_request_still_answers_through_the_builtin (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_a_refused_request_still_answers_through_the_builtin) ... skipped 'the qaz-persona checkout is not present'
+test_an_roe_outside_the_fixture_target_is_refused (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_an_roe_outside_the_fixture_target_is_refused) ... skipped 'the qaz-persona checkout is not present'
+test_an_unknown_completion_is_refused_and_writes_nothing (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_an_unknown_completion_is_refused_and_writes_nothing) ... skipped 'the qaz-persona checkout is not present'
+test_an_unknown_lesson_refuses_rather_than_inventing_a_citation (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_an_unknown_lesson_refuses_rather_than_inventing_a_citation) ... skipped 'the qaz-persona checkout is not present'
+test_completion_is_stored_in_her_own_scope_not_the_academy (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_completion_is_stored_in_her_own_scope_not_the_academy) ... skipped 'the qaz-persona checkout is not present'
+test_completion_survives_a_fresh_session (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_completion_survives_a_fresh_session) ... skipped 'the qaz-persona checkout is not present'
+test_enablement_plus_roe_runs_the_simulator_only (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_enablement_plus_roe_runs_the_simulator_only) ... skipped 'the qaz-persona checkout is not present'
+test_enabling_without_an_roe_still_refuses_an_action (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_enabling_without_an_roe_still_refuses_an_action) ... skipped 'the qaz-persona checkout is not present'
+test_one_tutor_turn_goes_through_the_builtin (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_one_tutor_turn_goes_through_the_builtin) ... skipped 'the qaz-persona checkout is not present'
+test_opening_goes_through_the_builtin_and_names_the_scope (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_opening_goes_through_the_builtin_and_names_the_scope) ... skipped 'the qaz-persona checkout is not present'
+test_the_builtin_is_registered_once_and_vera_still_registers (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_builtin_is_registered_once_and_vera_still_registers) ... skipped 'the qaz-persona checkout is not present'
+test_the_lab_is_off_by_default (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_lab_is_off_by_default) ... skipped 'the qaz-persona checkout is not present'
+test_the_next_lesson_citation_names_an_ingested_record (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_next_lesson_citation_names_an_ingested_record) ... skipped 'the qaz-persona checkout is not present'
+test_the_persona_cannot_read_veras_scope (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_persona_cannot_read_veras_scope) ... skipped 'the qaz-persona checkout is not present'
+test_the_persona_cannot_see_veras_records_even_without_the_argument (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_persona_cannot_see_veras_records_even_without_the_argument) ... skipped 'the qaz-persona checkout is not present'
+test_the_track_is_prerequisite_ordered (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_track_is_prerequisite_ordered) ... skipped 'the qaz-persona checkout is not present'
+test_the_track_survives_an_unknown_target_by_refusing (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_the_track_survives_an_unknown_target_by_refusing) ... skipped 'the qaz-persona checkout is not present'
+test_vera_cannot_see_the_academy_records (vera_bishop.tests.test_qaz_binding.TestQazBuiltin.test_vera_cannot_see_the_academy_records) ... skipped 'the qaz-persona checkout is not present'
+test_the_scope_names_are_the_shared_contract (vera_bishop.tests.test_qaz_binding.TestQazScopeConstants.test_the_scope_names_are_the_shared_contract) ... skipped 'the persona checkout is not present'
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.001s
+
+OK (skipped=22)

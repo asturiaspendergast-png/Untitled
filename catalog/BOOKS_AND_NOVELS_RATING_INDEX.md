@@ -117,6 +117,8 @@ The log's content note is explicit that nothing needed special handling: a high-
 
 **A note on the protagonist's age.** The title is logged `PG-13` with `S1` — romantic tension only. That is only defensible because the text contains no sexual content involving a minor. If a future draft changes that, this entry must be revised downward and the passage quarantined; there is no version of that content this index will ever catalogue as anything but a hard stop.
 
+**Rebuild note — 2026-10-30.** The planned three-volume rebuild is **mature / R-equivalent**, with an envelope of **S0–S1 / V2–V3**. The higher band is for stalking, identity theft, psychological horror, digital hallucinations and a staged murder, not for sexual content or gore. This is a plan, not a screening of a finished manuscript. The PG-13 band above describes the older draft only and must not be inherited by the rebuild.
+
 ---
 
 ### `00_Pre-Catalog_Origin_Materials` — dracula origin set

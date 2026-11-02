@@ -1,0 +1,72 @@
+..............................................................................................................s.....  absent  no recovered documents in the corpus; rebuild it with `python -m vera_bishop.tools.corpus --rebuild`
+....................................................................................................s....................................................................................................................................................................................ss......................................................ssssssssssssssssssssss............archive_extract/vera_core_v1/SMOKE.json is current
+.............................................................................................1 modules current in /tmp/vera-extract-tv1nj9gh/out
+stale extraction:
+  core/learning/eta.py
+...................s.ss.ss...............................................................................
+----------------------------------------------------------------------
+Ran 684 tests in 37.188s
+
+OK (skipped=31)
+mapping   /workspace/chats/8c34f76425c3fa75a3290502/artifacts/ci_clean_clone/qaz_academy/data/lesson_resources.json
+{
+  "compaction": null,
+  "corpus": {
+    "durable": false,
+    "home": "/tmp/tmpg4hfw48j/corpus",
+    "missing_markers": [
+      "file:qaz_academy/lessons/languages/LANG-L0-01-01.md  (0 of 1 records; the syllabus's first lesson must resolve to a stored record)",
+      "file:qaz_education/Project_QAZ_Science_Master_Compendium_All_Files_v7.md#part-  (0 of 28 records; the 3.27 MB science compendium is stored whole, not truncated)",
+      "file:qaz_education/drive2_pdf_text/QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE.md#part-  (0 of 18 records; the 905-page charter PDF's extracted text is stored)"
+    ],
+    "ok": false,
+    "reasons": [
+      "no records in scope 'qaz-academy' at /tmp/tmpg4hfw48j/corpus"
+    ],
+    "records": 0,
+    "sources": 0
+  },
+  "cost": null,
+  "results": [
+    {
+      "created": 0,
+      "discovered": 0,
+      "error": "the declared source is not in this checkout",
+      "failed": 0,
+      "label": "gone",
+      "path": "/tmp/tmpg4hfw48j/not-here",
+      "records_after": 0,
+      "scope": "qaz-academy",
+      "status": "missing",
+      "unchanged": 0
+    }
+  ],
+  "retention": null,
+  "sources": [
+    {
+      "exclude": [],
+      "exists": false,
+      "expected_files": 1,
+      "label": "gone",
+      "path": "/tmp/tmpg4hfw48j/not-here",
+      "scope": "qaz-academy"
+    }
+  ]
+}
+scanned 2 python files under /tmp/vera-baseline-ylmwvdpg
+  identical files: 0 group(s)
+  identical function shapes: 1 group(s)
+    3 statements × 2 sites — alpha / beta
+      /tmp/vera-baseline-ylmwvdpg/one.py:1 alpha
+      /tmp/vera-baseline-ylmwvdpg/two.py:1 beta
+  no baseline at /tmp/vera-baseline-ylmwvdpg/absent.json; record one with --write-baseline
+scanned 2 python files under /tmp/vera-baseline-kcke919b
+  identical files: 0 group(s)
+  identical function shapes: 1 group(s)
+    3 statements × 2 sites — alpha / beta
+      /tmp/vera-baseline-kcke919b/one.py:1 alpha
+      /tmp/vera-baseline-kcke919b/two.py:1 beta
+  gate: 1 current, 1 accepted, 0 new, 0 stale
+no tests match 'zzz-no-such-test'
+recovered 1 modules, 59 lines (1 parse clean) into /tmp/vera-extract-tv1nj9gh/out
+  ok   907  core/learning/eta.py                                59 lines  x.txt

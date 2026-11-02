@@ -44,3 +44,6 @@ artifacts/verify/parts_037.psv
 
 # Packaging metadata written by `pip install .`
 *.egg-info/
+
+# Local source cache for the Juniper's Breeze rebuild
+.juniper_source/

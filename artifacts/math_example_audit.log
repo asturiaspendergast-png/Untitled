@@ -1,0 +1,164 @@
+worked examples: 348
+steps: 1641
+equation chains: 1471
+numeric comparisons: 513
+skipped comparisons: 1353
+examples with no numeric comparison: 155
+FAILURES: 0
+
+Examples without a numeric check:
+  MATH-L0-01-01 #1: Read 4,706 with a place-value chart. Name each digit's face value and place value, then write the number in expanded form.
+  MATH-L0-01-01 #2: Build 30,508 from place-value cards, write it in expanded form, and explain why both zeros are necessary.
+  MATH-L0-01-01 #3: Write 60,000 + 4,000 + 0 + 0 + 2 in standard form and check the result.
+  MATH-L0-01-02 #1: Compare 5,307 with 5,370 using a place-value chart. Then compare 4,982 with 5,003 and explain which place decides each answer.
+  MATH-L0-01-02 #2: Put 3,098, 3,809, 3,890 and 3,908 in ascending order. Check the result with neighbouring pairs and state the descending order.
+  MATH-L0-01-02 #3: Round 4,672 to the nearest ten, nearest hundred and nearest thousand. Show the rounding place, the test digit and a distance check for each.
+  MATH-L0-01-02 #4: Round 1,295 and 1,304 to the nearest ten. Explain why the rounded values tie even though the exact values do not, and state what that means for comparing them.
+  MATH-L0-01-03 #1: Estimate 4,873 + 3,149 by rounding each addend to the nearest hundred. Compute the exact sum, the error and a nearest-hundred range that should contain the exact sum.
+  MATH-L0-01-03 #3: Use the nearest ten to build a lower and upper bound for 398 + 207. Compute the exact sum and explain what a claim outside the range would mean.
+  MATH-L0-01-03 #4: A learner claims 4,873 + 3,149 = 8,032. The estimate is 8,000 and the nearest-hundred range is 7,900 to 8,100. Does the claim pass the reasonableness check? Is it correct? What does the result show about estimation?
+  MATH-L0-03-01 #4: A tray has 3 rows containing 4, 5 and 4 muffins. Can it be described by a single multiplication fact? Explain and find the total.
+  MATH-L0-03-02 #1: Divide 12 by 3 using an array. Name the dividend, divisor and quotient, and check with multiplication.
+  MATH-L0-03-02 #2: Divide 14 by 3. Find the quotient and remainder, write the division relationship, and express the result as a fraction.
+  MATH-L0-03-02 #3: Seventeen cookies are packed 4 to a bag. Find the quotient and remainder, then answer both questions: how many full bags are there, and how many bags are needed to pack every cookie?
+  MATH-L0-03-02 #4: Solve the six division problems 12 ÷ 3, 14 ÷ 3, 17 ÷ 4, 23 ÷ 5, 35 ÷ 6 and 50 ÷ 7. Record quotient, remainder, fraction form and a multiplication check.
+  MATH-L0-03-03 #4: Build a ten-number factor audit for 12, 17, 24, 29, 36, 47, 49, 51, 60 and 97. List factor pairs, classify each number, and count the primes and composites.
+  MATH-L0-04-01 #4: A learner claims 1/2 = 4/5 because 1 + 3 = 4 and 2 + 3 = 5. Diagnose the error and give a correct equivalent fraction for 1/2.
+  MATH-L0-04-03 #1: Convert 3/8 to a decimal and a percent.
+  MATH-L0-04-03 #4: Write 5/6 as a decimal and a percent. Use bar notation for any repeating block.
+  MATH-L1-03-02 #4: Solve 3x + 2 = 3x + 7. Then classify 2(x + 3) = 2x + 6.
+  MATH-L1-04-01 #1: Plot and classify (3, 2), (-3, 2), (-3, -2) and (3, -2).
+  MATH-L1-04-01 #2: Reflect (3, -2) across the x-axis, across the y-axis, and through the origin.
+  MATH-L1-04-02 #3: A van has value V = 24,000 - 3,000t after t years. Interpret the slope and intercept, then find the value after 4 years.
+  MATH-L1-04-02 #4: Describe the slope and intercept of y = 3 and x = 2.
+  MATH-L1-04-03 #3: Compute the residuals for h = 2w + 3 against the four observed heights.
+  MATH-L1-04-03 #4: Predict the height at week 10 and state why the prediction may fail.
+  MATH-L2-02-02 #2: Simplify and estimate to one decimal place: sqrt(32), sqrt(50), sqrt(18), sqrt(48), sqrt(75), sqrt(80).
+  MATH-L2-02-02 #4: Simplify sqrt(18) + sqrt(8).
+  MATH-L2-02-03 #1: Derive the distance formula from the Pythagorean theorem.
+  MATH-L2-02-03 #3: Find the exact distance between (0, 0) and (2, 3), then approximate it.
+  MATH-L2-03-01 #3: For h(x) = |x - 3|, evaluate h(-2) and h(2). Explain why h(-2) is not h times -2.
+  MATH-L2-03-02 #1: Find the domain and range of f(x) = 2x + 1.
+  MATH-L2-03-02 #2: Find the domain and range of g(x) = x^2.
+  MATH-L2-03-02 #3: Find the domain and range of h(x) = sqrt(x - 3).
+  MATH-L2-03-02 #4: A ticket cost is C(n) = 8n + 15 dollars for n tickets. Find the domain and range.
+  MATH-L2-03-03 #1: Graph the parent function f(x) = x^2 and list its vertex and four symmetric points.
+  MATH-L2-03-03 #2: Describe and sketch y = x^2 + 3 from the parent graph.
+  MATH-L2-03-03 #3: Describe and sketch y = (x - 2)^2 from the parent graph.
+  MATH-L2-03-03 #4: Describe y = 2(x - 1)^2 + 3 and compare it with y = 2((x - 1)^2 + 3).
+  MATH-L2-04-01 #3: Solve y = 2x + 1 and y = 2x - 3. Classify the system.
+  MATH-L2-04-02 #1: Solve 2x + 3y = 12 and 4x - 3y = 6 by elimination.
+  MATH-L2-04-02 #3: Solve 2x + y = 5 and 4x + 2y = 12. Classify the system.
+  MATH-L2-04-03 #1: Graph y <= 2x + 1 and test (0, 0), (2, 0) and (0, 3).
+  MATH-L2-04-03 #2: Graph x + y <= 5 with x >= 0 and y >= 0. Find the feasible region and test (1, 1), (4, 3) and (5, 0).
+  MATH-L2-04-03 #3: A budget is 3x + 5y <= 30 with x >= 0 and y >= 0. Test (4, 3), (6, 3) and (0, 6).
+  MATH-L2-04-03 #4: Graph y > x - 2 and test (0, 0), (0, -3) and (0, -2).
+  MATH-L3-01-02 #4: Derive the quadratic formula by completing the square, then solve x^2 + 3x - 1 = 0 exactly.
+  MATH-L3-01-03 #1: Classify the roots of x^2 - 6x + 9 = 0 using the discriminant, then solve.
+  MATH-L3-01-03 #2: Classify the roots of 2x^2 + 3x + 5 = 0 using the discriminant.
+  MATH-L3-01-03 #3: Classify the roots of x^2 - 4x - 5 = 0, then solve and relate the result to the graph.
+  MATH-L3-02-02 #4: Explain why log_2(-8) and log_1 7 are undefined.
+  MATH-L3-02-03 #3: Use logarithms to find the doubling time at 5% annual growth and the half-life at 15% annual decay.
+  MATH-L3-02-03 #4: Put G(t) = 100 * 2^t and D(t) = 100 * (1/2)^t on a base-10 log scale. What are the slopes, and what do they mean?
+  MATH-L3-03-01 #3: A straight ramp rises at 12° to the horizontal over a horizontal run of 6 m. Find the height gained, the ramp length and the other acute angle, then check the result.
+  MATH-L3-03-02 #1: Convert 0°, 30°, 45°, 60°, 90° and 180° to radians, then convert π/6, π/4 and π/3 back to degrees.
+  MATH-L3-04-01 #3: Classify each sequence as arithmetic, geometric or neither, and give its closed form when possible: (a) 5, 9, 13, 17, ...; (b) 5, 15, 45, 135, ...; (c) 1, 4, 9, 16, ... .
+  MATH-L3-04-01 #4: Two salary offers both start at $40,000. Offer A rises by $2,000 each year; Offer B rises by 4% each year. Compare the salaries in years 10 and 20.
+  MATH-L3-04-02 #4: Two 20-year salary offers both start at $40,000. Offer A rises by $2,000 each year; Offer B rises by 4% each year. Find the total salary under each offer over 20 years.
+  MATH-L3-04-03 #3: Prove by induction that 2^n > n² for every n ≥ 5.
+  MATH-L3-04-03 #4: Diagnose the claim that every horse in a group of n horses has the same colour, for every n ≥ 1, using the standard base case and removal argument.
+  MATH-L4-01-01 #2: Evaluate lim_{x→0} (√(x + 4) - 2)/x.
+  MATH-L4-01-02 #1: Differentiate f(x) = 3x⁴ - 2x³ + 5x - 7.
+  MATH-L4-01-02 #2: Differentiate f(x) = (x² + 1)(3x - 4) using the product rule, then check by expanding.
+  MATH-L4-01-02 #3: Differentiate f(x) = (2x + 1)/(x² + 3).
+  MATH-L4-01-02 #4: Differentiate f(x) = (3x² + 1)⁵ and g(x) = √(x² + 3x + 1).
+  MATH-L4-01-03 #3: A 5 m ladder leans against a wall. The bottom slides away at 0.6 m/s. How fast is the top falling when the bottom is 3 m from the wall?
+  MATH-L4-01-03 #4: A spherical balloon inflates at 100 cm³/s. How fast is its radius increasing when the radius is 5 cm?
+  MATH-L4-02-01 #1: Find the general antiderivative of f(x) = 6x² - 4x + 5 and verify it by differentiating.
+  MATH-L4-02-01 #2: Find ∫(3/x² + 2√x) dx.
+  MATH-L4-02-01 #4: Solve f''(x) = 12x with f'(0) = 2 and f(1) = 5.
+  MATH-L4-02-03 #1: Evaluate ∫2x(x² + 1)^5 dx by substitution.
+  MATH-L4-02-03 #2: Evaluate ∫_0^2 x√(x² + 1) dx.
+  MATH-L4-02-03 #3: Evaluate ∫x e^x dx by integration by parts.
+  MATH-L4-02-03 #4: Evaluate ∫ln x dx for x > 0 by integration by parts.
+  MATH-L4-03-01 #1: Two fair six-sided dice are rolled. Find P(sum = 7) and P(sum ≠ 7).
+  MATH-L4-03-03 #3: An ice-cream shop finds that drowning deaths are higher on days with higher ice-cream sales. Can it conclude that ice cream causes drowning?
+  MATH-L4-03-03 #4: A tutoring programme randomly assigns 120 volunteers to tutoring or a control group. The tutored group gains 4.0 points more on average, with a 95% confidence interval of [1.2, 6.8]. Write a conclusion that is causal but appropriately scoped.
+  MATH-L4-04-01 #4: Using R and S above, apply SR and RS to (1, 1) and describe the two paths in a diagram.
+  MATH-L4-04-02 #1: For A = [[3, 1], [2, 4]], compute the determinant, interpret it as an area scale, and find the inverse.
+  MATH-L4-04-02 #4: Both systems have coefficient matrix [[1, 2], [2, 4]]. Classify x + 2y = 3, 2x + 4y = 6 and x + 2y = 3, 2x + 4y = 8.
+  MATH-L4-04-03 #2: Find the eigenpairs of A = [[3, 0], [0, -1]] and explain the geometry of the negative eigenvalue.
+  MATH-L4-04-03 #3: Find the eigenvalues and eigenvectors of A = [[2, 1], [0, 2]]. Why is it defective?
+  MATH-L5-01-01 #2: For g(x, y) = e^(xy), compute the gradient at (0, 1) and describe the level curve through that point.
+  MATH-L5-01-02 #1: Maximise f(x, y) = xy subject to x + y = 10 with x, y ≥ 0. Find the Lagrange point and check the boundary.
+  MATH-L5-01-02 #4: Maximise f(x, y) = √(xy) subject to 2x + 3y = 12 with x, y ≥ 0. Find the Lagrange point and check the boundary.
+  MATH-L5-01-03 #2: Evaluate ∬_T x dA over the triangle 0 ≤ y ≤ x ≤ 1, then reverse the order of integration.
+  MATH-L5-01-03 #3: Evaluate ∬_D (x² + y²) dA over the unit disk using polar coordinates.
+  MATH-L5-02-01 #1: Solve dy/dx = 2xy with y(0) = 3.
+  MATH-L5-02-01 #2: Solve dy/dx = x/y with y(0) = 2.
+  MATH-L5-02-01 #3: Solve dy/dx = y² with y(0) = 1 and state the interval of validity.
+  MATH-L5-02-01 #4: A body at 90°C cools in a room at 20°C according to dT/dt = -k(T - 20), with k > 0 and T(0) = 90. Find T(t).
+  MATH-L5-02-02 #1: Solve y'' - 5y' + 6y = 0 with y(0) = 1 and y'(0) = 0. State the basis.
+  MATH-L5-02-02 #2: Solve y'' - 4y' + 4y = 0 with y(0) = 2 and y'(0) = 1. State the basis and explain the repeated root.
+  MATH-L5-02-02 #3: Solve y'' + 4y = 0 with y(0) = 1 and y'(0) = 2.
+  MATH-L5-02-02 #4: Solve y'' + 4y' + 5y = 0 with y(0) = 1 and y'(0) = 0. Describe the long-term behaviour.
+  MATH-L5-02-03 #1: Construct and read a direction field for y' = x + y. Describe the isoclines, the nullcline, and the slopes at (0, 0), (1, 1) and (-1, 0).
+  MATH-L5-02-03 #4: Sketch the direction field for y' = y(1 - y) and describe its equilibria and solution behaviour without solving the equation.
+  MATH-L5-03-01 #1: Let P be “it is raining” and Q be “the ground is wet.” Build the truth table for P → Q, then compare the converse Q → P and the contrapositive ¬Q → ¬P.
+  MATH-L5-03-01 #2: Let S(s, a) mean “student s submitted assignment a.” Translate and negate: (a) every student submitted at least one assignment; (b) some student submitted every assignment; (c) no student submitted every assignment.
+  MATH-L5-03-01 #3: Over the real numbers, explain why ∀x ∃y (y > x) is true but ∃y ∀x (y > x) is false.
+  MATH-L5-03-01 #4: Explain why ∀x ∈ R (x² < 0 → x = 7) is true, and why ∀n ∈ Z (n² > n) is false. Then negate both.
+  MATH-L5-03-02 #1: A four-character code may use 26 uppercase letters or 10 digits. Count the codes with repetition allowed, without repetition, and with at least one digit.
+  MATH-L5-03-02 #4: A connected graph has vertices A, B, C, D and E and edges AB, AC, AD, AE, BC, CD and DE. Find the degrees, decide whether an Euler trail or circuit exists, and give a trail if one does.
+  MATH-L5-03-03 #1: Prove directly that the product of two odd integers is odd. State the definitions you use and identify the conclusion.
+  MATH-L5-03-03 #2: Prove that for every integer n, if n^3 is even then n is even. Use the contrapositive and explain why that method is valid.
+  MATH-L5-03-03 #3: Prove by contradiction that √3 is irrational.
+  MATH-L5-03-03 #4: Prove combinatorially that for every integer n ≥ 1, C(n + 1, 2) = C(n, 2) + n.
+  MATH-L5-04-01 #1: Run four bisection iterations for f(x) = x^2 - 2 on [1, 2]. Report each bracket, the final width and the actual error of the last midpoint.
+  MATH-L5-04-01 #4: Explain why bisection cannot find the root of f(x) = (x - 1)^2, then run three Newton iterations from x_0 = 2 and identify the convergence order.
+  MATH-L5-04-02 #3: Compare trapezoid and Simpson with n = 4 for f(x) = e^x on [0, 1]. Use the exact value e - 1.
+  MATH-L5-04-02 #4: For f(x) = 1/(1 + 25(x - 1/2)^2) on [0, 1], compute trapezoid and Simpson at n = 4. Explain why Simpson is worse than trapezoid and what happens at n = 16.
+  MATH-L5-04-03 #1: Maximise P = 3x + 2y subject to x + y ≤ 4, x ≤ 2, y ≤ 3 and x, y ≥ 0. Find the feasible vertices and the optimum.
+  MATH-L5-04-03 #2: Minimise C = 2x + 3y subject to x + y ≥ 4, x + 2y ≥ 6 and x, y ≥ 0. Explain why the unbounded feasible region still has a minimum.
+  MATH-L5-04-03 #3: For f(x) = x^2, compare gradient descent from x_0 = 1 with learning rates α = 0.1 and α = 1.1. Derive the stability condition.
+  MATH-L5-05-01 #1: Show that a_n = (2n + 3)/(n + 1) converges to 2, and find N for ε = 0.01.
+  MATH-L5-05-01 #2: Show that A = {q ∈ Q : q > 0 and q² < 2} is nonempty and bounded above in Q, but has no least upper bound in Q.
+  MATH-L5-05-01 #3: Prove that every Cauchy sequence of real numbers converges, using boundedness and the Bolzano–Weierstrass theorem.
+  MATH-L5-05-01 #4: Let a_n = (-1)^n(1 + 1/n). Show that it is bounded, find its subsequential limits, and prove that it is not Cauchy.
+  MATH-L5-05-02 #1: Show that (Z/6Z, +) is an abelian group. Give its identity and the inverse of every element.
+  MATH-L5-05-02 #3: Verify that Q is a field by checking the field axioms and the inverse of a nonzero rational.
+  MATH-L5-05-03 #1: Use the Euclidean algorithm to find gcd(252, 105), then express it as an integer combination of 252 and 105.
+  MATH-L5-05-03 #2: Find the inverse of 17 modulo 101, and verify it by direct multiplication.
+  MATH-L5-06-01 #1: Test f(z) = z² and g(z) = z̄ for analyticity using the Cauchy–Riemann equations.
+  MATH-L5-06-01 #2: Evaluate ∮_{|z|=1} (z + 2)/z dz with positive orientation.
+  MATH-L5-06-01 #3: Evaluate ∮_{|z|=2} e^z/(z - 1)² dz with positive orientation.
+  MATH-L5-06-01 #4: Evaluate I = ∫_0^{2π} dθ/(2 + cos θ) using a contour integral.
+  MATH-L5-06-02 #4: For a binary Hamming(7,4) code on a BSC with p = 0.1, compute the rate, state its distance guarantees, and estimate its block error probability under nearest-codeword decoding.
+  MATH-L5-06-03 #3: At the baseline a = 10, b = 2 and x = 8, suppose independent uncertainties are σ_a = 0.5 and σ_b = 0.2. Estimate the standard uncertainty in y by first-order propagation.
+  MATH-L5-07-01 #1: Compare the angle sums of a Euclidean triangle, a spherical octant and a hyperbolic equilateral triangle with angles π/4.
+  MATH-L5-07-01 #2: Verify Gauss–Bonnet for the octant triangle on a unit sphere and then for the same angular triangle on a sphere of radius 2.
+  MATH-L5-07-01 #3: On the unit sphere, a triangle has sides a = π/3 and b = π/4 with included angle C = π/2. Find the third side c using the spherical law of cosines and compare it with the Euclidean result for the same side lengths.
+  MATH-L5-07-01 #4: In hyperbolic geometry with curvature -1, an equilateral triangle has angles π/4. Find its defect and area, and contrast its parallel behaviour with the Euclidean and spherical cases.
+  MATH-L5-07-02 #1: Use a cell decomposition to compute the Euler characteristic of a sphere and a torus, then prove they are not homeomorphic.
+  MATH-L5-07-02 #4: Show that f: [0,1) → S¹, f(t) = e^{2πit}, is a continuous bijection but not a homeomorphism.
+  MATH-L5-07-03 #3: For a torus with major radius R = 3 and minor radius r = 1, compute K at the outer equator, inner equator and top circle. Explain the signs and the Gauss–Bonnet integral.
+  MATH-L5-07-03 #4: Use the Theorema Egregium to explain why no flat map of a sphere of radius 6371 km can preserve all distances, even locally.
+  MATH-L5-08-01 #1: Define a relation on the integers by a ~ b exactly when 3 divides a - b. Show that it is an equivalence relation and describe its classes.
+  MATH-L5-08-01 #2: Compare f: N → N, f(n) = n + 1; g: Z → Z, g(n) = n + 3; and h: R → [0, ∞), h(x) = x². Classify each as injective, surjective or bijective.
+  MATH-L5-08-01 #3: Prove that the integers are countably infinite by constructing an explicit bijection from N to Z. Then explain why the even integers have the same cardinality as N.
+  MATH-L5-08-01 #4: Use Cantor's diagonal argument to prove that the open interval (0,1) is uncountable.
+  MATH-L5-08-02 #1: Use a truth table to show that (P → Q) ↔ (¬P ∨ Q) is a tautology.
+  MATH-L5-08-02 #2: Test the argument P → Q, Q, therefore P. If it is invalid, give a countermodel. Compare it with P → Q, ¬Q, therefore ¬P.
+  MATH-L5-08-02 #3: Let the domain be people {a,b}, and let L(x,y) mean x loves y. Suppose L(a,b) and L(b,a) are true and all other pairs are false. Compare ∀x∃y L(x,y) with ∃y∀x L(x,y).
+  MATH-L5-08-02 #4: Formalise the two readings of “All that glitters is not gold” and explain why they are not equivalent.
+  MATH-L5-08-03 #1: Trace the binary-successor machine from the lesson on inputs 101 and 111. Record the state, tape and head position at each step, and explain why the trace is a check on the transition table.
+  MATH-L5-08-03 #2: Prove that HALT = {⟨M,w⟩ : M halts on w} is undecidable by assuming a total decider and constructing a machine that contradicts it.
+  MATH-L5-08-03 #3: Reduce HALT to HALTε = {⟨M⟩ : M halts on the empty input ε}. Write the reduction as a computable function and prove that it preserves both yes and no answers.
+  MATH-L5-08-03 #4: Explain how Gödel's first incompleteness theorem is proved with a diagonal sentence, and how the halting problem gives a complementary route to the same boundary. State the hypotheses carefully.
+  MATH-L5-09-01 #2: Solve πP = π for the weather chain, normalize the result, and verify it by substitution. Then check whether the chain satisfies detailed balance.
+  MATH-L5-09-01 #3: Show why a stationary distribution need not be a limiting distribution. Use a periodic chain and a reducible chain, and state which theorem hypotheses each one violates.
+  MATH-L5-09-01 #4: Explain how to use a seeded simulation to check the weather chain, report an uncertainty interval, and state what the simulation does and does not establish.
+  MATH-L5-09-02 #2: Show that S_n is a martingale and that S_n² − n is a martingale. Then explain why S_n/√n is not a martingale when n changes, while S_k/√N is a martingale in k for fixed N.
+  MATH-L5-09-02 #4: Use the symmetric walk to show why optional stopping can fail. Explain the role of recurrence and the missing uniform-integrability condition.
+  MATH-L5-09-03 #1: Compute the entropy of the source with probabilities (1/2,1/4,1/8,1/8), build a binary prefix code and compare its expected length with the entropy.
+  MATH-L5-09-03 #4: For a binary symmetric channel with crossover probability q = 0.1, compute the mutual information for a uniform input and the channel capacity. Explain the limiting cases q = 0 and q = 0.5.

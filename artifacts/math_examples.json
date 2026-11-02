@@ -1,0 +1,1642 @@
+[
+  {
+    "lesson": "MATH-L0-01-01",
+    "n": 1,
+    "text": "**Example 1 - read 4,706 with a chart.** Label the columns thousands, hundreds, tens and ones. The digits align as 4 in thousands, 7 in hundreds, 0 in tens and 6 in ones. The face values are 4, 7, 0 and 6. Their place values are 4,000, 700, 0 and 6. The expanded form is 4,000 + 700 + 0 + 6 = 4,706. The zero holds the tens place open, so the 7 remains in hundreds; without that zero the digits would form 476, a different value."
+  },
+  {
+    "lesson": "MATH-L0-01-01",
+    "n": 2,
+    "text": "**Example 2 - build 30,508 from place-value cards.** Use 3 ten-thousand cards, 0 thousand cards, 5 hundred cards, 0 ten cards and 8 one cards. Reading the cards left to right gives the digits 3, 0, 5, 0 and 8, so the standard form is 30,508. The expanded form is 30,000 + 500 + 8. If either zero is left out, the digits shift: 3,058 is three thousand fifty-eight, and 35,008 is thirty-five thousand eight. Say the number as thirty thousand, five hundred eight, then recompose the cards to check that the value is unchanged."
+  },
+  {
+    "lesson": "MATH-L0-01-01",
+    "n": 3,
+    "text": "**Example 3 - turn an expanded sum into standard form.** Add the parts 60,000 + 4,000 + 0 + 0 + 2. The columns are ten-thousands, thousands, hundreds, tens and ones, so the digits are 6, 4, 0, 0 and 2. The standard form is 64,002. The two zeros are doing different jobs from the 6 and the 4: they mark empty hundreds and empty tens. Dropping both zeros would leave 642, which is far smaller. Recompute 60,000 + 4,000 + 2 = 64,002 as the check."
+  },
+  {
+    "lesson": "MATH-L0-01-01",
+    "n": 4,
+    "text": "**Example 4 - shift a digit and exchange ten for one.** The digit 7 means 7 in the ones place, 70 in the tens place, 700 in the hundreds place and 7,000 in the thousands place. Each move one place left multiplies its value by ten, so 7,000 is 10 times 700 and 100 times 70. Now build 305 as 3 hundreds, 0 tens and 5 ones. Exchange 1 hundred for 10 tens: the representation becomes 2 hundreds + 10 tens + 5 ones. Its value is 200 + 100 + 5 = 305, the same number in a nonstandard form. The exchange changes how the value is grouped, not the value itself."
+  },
+  {
+    "lesson": "MATH-L0-01-02",
+    "n": 1,
+    "text": "**Example 1 - compare 5,307 and 5,370.** Align the digits: both numbers have 5 thousands and 3 hundreds. The tens digits are 0 and 7, and 0 < 7, so 5,307 < 5,370. The ones digits, 7 and 0, do not decide the comparison because the tens place already differs. Read the symbol as is less than. As a second check, compare 4,982 with 5,003: the thousands digits are 4 and 5, so 4,982 < 5,003 even though the remaining digits of 4,982 look larger. The highest place where the digits differ controls the answer."
+  },
+  {
+    "lesson": "MATH-L0-01-02",
+    "n": 2,
+    "text": "**Example 2 - order four numbers.** Put 3,098, 3,809, 3,890 and 3,908 in ascending order. All four have 3 thousands. Their hundreds digits are 0, 8, 8 and 9, so 3,098 comes first. Between 3,809 and 3,890, the hundreds digits match at 8, but the tens digits are 0 and 9, so 3,809 < 3,890. The last number is 3,908 because its hundreds digit 9 is larger than 8. The ascending order is 3,098 < 3,809 < 3,890 < 3,908. The descending order reverses the list. Check neighbouring pairs after sorting instead of trusting the first pass."
+  },
+  {
+    "lesson": "MATH-L0-01-02",
+    "n": 3,
+    "text": "**Example 3 - round 4,672 to three places.** To round to the nearest ten, the rounding place is the 7 in the tens column and the test digit is the 2 in the ones column. Since 2 < 5, keep the 7 and write 0 in the ones place: 4,672 ≈ 4,670. To round to the nearest hundred, the rounding place is the 6 in the hundreds column and the test digit is the 7 in the tens column. Since 7 ≥ 5, increase the 6 to 7 and zero the tens and ones: 4,672 ≈ 4,700. To round to the nearest thousand, the rounding place is the 4 in the thousands column and the test digit is the 6 in the hundreds column. Since 6 ≥ 5, increase the 4 to 5 and zero the hundreds, tens and ones: 4,672 ≈ 5,000. The differences from the original are 2, 28 and 328, and each rounded value is the closest multiple of its place."
+  },
+  {
+    "lesson": "MATH-L0-01-02",
+    "n": 4,
+    "text": "**Example 4 - rounding can create a tie.** Round 1,295 and 1,304 to the nearest ten. For 1,295, the rounding place is the 9 in the tens column and the test digit is 5. Increasing 9 would make 10 tens, so the tens digit becomes 0, 1 is carried into the hundreds place, and the 2 hundreds become 3 hundreds: 1,295 ≈ 1,300. For 1,304, the tens digit is 0 and the test digit is 4, so the tens digit stays 0 and the ones place becomes 0: 1,304 ≈ 1,300. Both rounded values are 1,300 even though 1,295 < 1,304 exactly. Rounding has erased a real difference, not reversed it. If the question asks which number is larger, compare the exact values rather than the rounded ones."
+  },
+  {
+    "lesson": "MATH-L0-01-03",
+    "n": 1,
+    "text": "**Example 1 - estimate a sum to the nearest hundred.** For 4,873 + 3,149, round each addend to the nearest hundred: 4,873 becomes 4,900 and 3,149 becomes 3,100. The estimate is 4,900 + 3,100 = 8,000. The exact sum is 4,873 + 3,149 = 8,022, so the estimate is 22 low. The rounded changes explain the miss: 4,873 rose by 27 and 3,149 fell by 49, a net change of -22. A nearest-hundred range is 4,800 + 3,100 = 7,900 to 4,900 + 3,200 = 8,100, and 8,022 lies inside it. The estimate and the range both say that 8,000 is the right size."
+  },
+  {
+    "lesson": "MATH-L0-01-03",
+    "n": 2,
+    "text": "**Example 2 - five sums, five checks.** Estimate each sum to the nearest hundred, then compute the exact value and the error. For 398 + 207, the estimate is 400 + 200 = 600 and the exact sum is 605, so the estimate is 5 low. For 512 + 389, the estimate is 500 + 400 = 900 and the exact sum is 901, one low. For 1,246 + 2,781, the estimate is 1,200 + 2,800 = 4,000 and the exact sum is 4,027, 27 low. For 6,875 + 1,198, the estimate is 6,900 + 1,200 = 8,100 and the exact sum is 8,073, so it is 27 high. For 9,950 + 4,075, the estimate is 10,000 + 4,100 = 14,100 and the exact sum is 14,025, so it is 75 high. All five estimates are within 75 of the exact value. The signs differ because some rounded changes cancel and others reinforce: in the last row, 9,950 is halfway and rounds up by 50, while 4,075 rounds up by 25."
+  },
+  {
+    "lesson": "MATH-L0-01-03",
+    "n": 3,
+    "text": "**Example 3 - build a range.** Use the nearest ten to bound 398 + 207. The first addend is between 390 and 400; the second is between 200 and 210. The lower bound of the sum is 390 + 200 = 590, and the upper bound is 400 + 210 = 610. The exact sum must therefore be between 590 and 610, and the exact calculation gives 605. The estimate 600 is inside the range and close to the exact value, but the range is the stronger evidence: any claim below 590 or above 610 is impossible at this precision. The range is not a proof of the exact value; 605 still has to be computed."
+  },
+  {
+    "lesson": "MATH-L0-01-03",
+    "n": 4,
+    "text": "**Example 4 - a reasonable-looking wrong answer.** A learner claims 4,873 + 3,149 = 8,032. The nearest-hundred estimate is 8,000, and the nearest-hundred range is 7,900 to 8,100, so the claim passes both checks. The exact sum is 8,022, however, so the claim is 10 too high. By contrast, 1,022 is below the range and 8,222 is above it, so both are rejected immediately. Estimation is a filter for gross place-value and magnitude errors, not a proof of the last few units. A result that passes the estimate must still be computed exactly or checked by another exact method."
+  },
+  {
+    "lesson": "MATH-L0-02-01",
+    "n": 1,
+    "text": "**Example 1 - make ten in both directions.** For 8 + 5, bond 5 as 2 + 3 because 8 + 2 = 10. Then 8 + 5 = 8 + 2 + 3 = 10 + 3 = 13. Check with the inverse: 13 - 5 = 8. To subtract through ten, bond 5 as 3 + 2 because 13 - 3 = 10; then 13 - 5 = 13 - 3 - 2 = 10 - 2 = 8. The same number bond links the addition and the subtraction."
+  },
+  {
+    "lesson": "MATH-L0-02-01",
+    "n": 2,
+    "text": "**Example 2 - doubles and near doubles.** 6 + 6 = 12, so 6 + 7 is one more: 13. 8 + 8 = 16, so 8 + 9 is one more: 17. 5 + 5 = 10, so 5 + 6 is 11. A near double is not a guess; it is a known double plus or minus a small adjustment. The adjustment must be added or subtracted exactly once."
+  },
+  {
+    "lesson": "MATH-L0-02-01",
+    "n": 3,
+    "text": "**Example 3 - one fact family.** Start with 7 + 5 = 12. Addition commutes, so 5 + 7 = 12. The inverse operations give 12 - 7 = 5 and 12 - 5 = 7. The four facts use the same three numbers and are checked by substituting: 12 - 7 = 5 because 7 + 5 = 12. A statement such as 8 - 5 = 3 is not in this family because it uses a different total and different parts."
+  },
+  {
+    "lesson": "MATH-L0-02-01",
+    "n": 4,
+    "text": "**Example 4 - a 20-fact strategy log.** Use make ten for eight facts: 8 + 5 = 13, 9 + 6 = 15, 5 + 8 = 13, 9 + 7 = 16, 7 + 5 = 12, 8 + 4 = 12, 7 + 4 = 11 and 6 + 9 = 15. Use near doubles for four facts: 7 + 6 = 13, 6 + 7 = 13, 8 + 9 = 17 and 5 + 6 = 11. Use fact families for eight subtraction facts: 13 - 5 = 8, 13 - 8 = 5, 15 - 6 = 9, 15 - 9 = 6, 12 - 5 = 7, 12 - 7 = 5, 14 - 6 = 8 and 14 - 8 = 6. That is 8 + 4 + 8 = 20 facts. Mark 9 + 7, 15 - 6 and 14 - 8 as facts that still needed rebuilding; each has a related fact already known. Revisit those three after a day and keep the rest warm with a short mixed check."
+  },
+  {
+    "lesson": "MATH-L0-02-02",
+    "n": 1,
+    "text": "**Example 1 - addition with one carry.** Add 47 + 38. Align ones under ones and tens under tens. In the ones column, 7 + 8 = 15: write 5 and carry 1 ten above the tens column. In the tens column, 4 + 3 + 1 = 8. The sum is 85. Check by subtracting an addend: 85 - 38 = 47, which returns the other addend."
+  },
+  {
+    "lesson": "MATH-L0-02-02",
+    "n": 2,
+    "text": "**Example 2 - addition with two carries.** Add 356 + 287. The ones column gives 6 + 7 = 13: write 3 and carry 1 ten. The tens column gives 5 + 8 + 1 = 14: write 4 and carry 1 hundred. The hundreds column gives 3 + 2 + 1 = 6. The sum is 643. A rounded estimate, 400 + 300 = 700, confirms the magnitude. Check: 643 - 287 = 356."
+  },
+  {
+    "lesson": "MATH-L0-02-02",
+    "n": 3,
+    "text": "**Example 3 - subtraction through zero.** Subtract 603 - 278. The ones column needs 3 - 8, which is not possible without regrouping. The tens digit is 0, so borrow from the hundreds: 6 hundreds become 5 hundreds and 0 tens become 10 tens. Then borrow 1 ten: 9 tens remain and the ones become 13. Now subtract: 13 - 8 = 5, 9 - 7 = 2, 5 - 2 = 3. The difference is 325. Check by adding: 325 + 278 = 603."
+  },
+  {
+    "lesson": "MATH-L0-02-02",
+    "n": 4,
+    "text": "**Example 4 - six problems with every regroup annotated.** For 47 + 38, the ones sum is 15: write 5, carry 1, and the answer is 85. For 356 + 287, the ones sum is 13 and the tens sum is 14: carry from both columns, and the answer is 643. For 1,406 + 2,378, the ones sum is 14: carry 1 ten, and the answer is 3,784. For 52 - 27, borrow 1 ten to make 12 ones; 12 - 7 = 5 and 4 - 2 = 2, so the difference is 25. For 603 - 278, borrow through the zero as in Example 3; the answer is 325. For 4,002 - 1,568, borrow through both zeros: 4,002 becomes 3 thousands, 9 hundreds, 9 tens and 12 ones; subtract to get 2,434. The inverse checks are 85 - 38 = 47, 643 - 287 = 356, 3,784 - 2,378 = 1,406, 25 + 27 = 52, 325 + 278 = 603 and 2,434 + 1,568 = 4,002."
+  },
+  {
+    "lesson": "MATH-L0-02-03",
+    "n": 1,
+    "text": "**Example 1 - result unknown.** A library has 268 books and receives 147 more. How many books does it have now? The bar model has two parts, 268 and 147, with the total unknown. The equation is 268 + 147 = 415. Check by subtracting a part: 415 - 147 = 268, which returns the original quantity. The answer is 415 books."
+  },
+  {
+    "lesson": "MATH-L0-02-03",
+    "n": 2,
+    "text": "**Example 2 - change unknown.** A shop had 500 cards and sold some. There are 238 left. How many were sold? The total 500 is known, one part 238 is known, and the sold part is unknown. The equation is 500 - ? = 238, so ? = 500 - 238 = 262. Check by adding the part back: 262 + 238 = 500. The answer is 262 cards sold."
+  },
+  {
+    "lesson": "MATH-L0-02-03",
+    "n": 3,
+    "text": "**Example 3 - start unknown.** After 126 tickets were used, 274 remain. How many tickets were there at the start? The start is unknown, 126 were removed, and 274 remain. The equation is ? - 126 = 274, so ? = 274 + 126 = 400. Check by subtracting the change: 400 - 126 = 274. The answer is 400 tickets."
+  },
+  {
+    "lesson": "MATH-L0-02-03",
+    "n": 4,
+    "text": "**Example 4 - one relationship, two stories.** The equation 245 + 178 = 423 can describe a library with 245 fiction books and 178 nonfiction books, or a theater with 245 seats on one side and 178 on the other. Both stories ask for the total. The same relationship also answers a missing-part story: a box has 423 tiles, 245 are red, and the rest are blue; the blue part is 423 - 245 = 178. A different story says 423 markers are in a box and 178 are taken; the remaining number is 423 - 178 = 245, not 423 + 178. The question and the model decide the operation. Every answer is checked by the inverse: 423 - 178 = 245 and 245 + 178 = 423."
+  },
+  {
+    "lesson": "MATH-L0-03-01",
+    "n": 1,
+    "text": "**Example 1 - three equal groups.** Put 4 counters in each of 3 bags. The repeated addition is 4 + 4 + 4 = 12, and the multiplication is 3 × 4 = 12. The factors are 3 and 4; the product is 12. The first factor counts the groups and the second counts the size of each group. Reversing the factors gives 4 × 3 = 12, which describes 4 groups of 3. The product is the same, but the grouping story is different."
+  },
+  {
+    "lesson": "MATH-L0-03-01",
+    "n": 2,
+    "text": "**Example 2 - rotate an array.** Draw 3 rows with 4 dots in each row. Count by rows: 4 + 4 + 4 = 12, so 3 × 4 = 12. Rotate the paper a quarter turn. The same dots now form 4 rows with 3 dots in each row, so 4 × 3 = 12. No dot was added or removed; only the viewing direction changed. This is why multiplication commutes, and why both factors describe dimensions of the same rectangle."
+  },
+  {
+    "lesson": "MATH-L0-03-01",
+    "n": 3,
+    "text": "**Example 3 - an egg carton.** A carton has 2 rows of 6 eggs. Its dimensions are 2 by 6, and 2 × 6 = 12 eggs. Turn the carton: it has 6 rows of 2, and 6 × 2 = 12. The array check is a direct count of the 12 cups. A real carton is a physical model of the same product, not a different multiplication rule."
+  },
+  {
+    "lesson": "MATH-L0-03-01",
+    "n": 4,
+    "text": "**Example 4 - when the rows are not equal.** A tray is described as 3 rows containing 4, 5 and 4 muffins. The total is 4 + 5 + 4 = 13, but there is no single factor for the row size: the rows are not equal. Writing 3 × 4 = 12 would ignore the middle row, and 3 × 5 = 15 would invent muffins. The shape is not a rectangular array. If one muffin is removed from the middle row, the tray becomes 3 rows of 4 and the multiplication 3 × 4 = 12 applies. Equal groups are a condition for multiplication, not an optional decoration."
+  },
+  {
+    "lesson": "MATH-L0-03-02",
+    "n": 1,
+    "text": "**Example 1 - exact division.** Divide 12 by 3. Make 3 equal groups: each group gets 4, so 12 ÷ 3 = 4 with remainder 0. The array is 3 rows of 4, and the inverse check is 3 × 4 = 12. Because no counters remain, 12 is divisible by 3."
+  },
+  {
+    "lesson": "MATH-L0-03-02",
+    "n": 2,
+    "text": "**Example 2 - a nonzero remainder.** Divide 14 by 3. Three groups of 4 use 12 counters, leaving 2, so 14 ÷ 3 = 4 remainder 2. The relationship is 14 = 3 × 4 + 2. The remainder 2 is less than the divisor 3. As a fraction, 14 ÷ 3 = 4 2/3 because the 2 leftover counters form two-thirds of another group of 3. The inverse check is 3 × 4 + 2 = 14."
+  },
+  {
+    "lesson": "MATH-L0-03-02",
+    "n": 3,
+    "text": "**Example 3 - quotient versus number of groups needed.** Seventeen cookies are packed 4 to a bag. Four bags hold 16 cookies, leaving 1 cookie. The quotient is 4 and the remainder is 1, so there are 4 full bags and 1 cookie left. If every cookie must be packed, a fifth bag is needed. The arithmetic answer is 4 remainder 1; the contextual answer depends on whether the question asks for full bags or for enough bags to hold all the cookies."
+  },
+  {
+    "lesson": "MATH-L0-03-02",
+    "n": 4,
+    "text": "**Example 4 - six division checks.** Compute and check each quotient and remainder: 12 ÷ 3 = 4 remainder 0; 14 ÷ 3 = 4 remainder 2; 17 ÷ 4 = 4 remainder 1; 23 ÷ 5 = 4 remainder 3; 35 ÷ 6 = 5 remainder 5; and 50 ÷ 7 = 7 remainder 1. The checks are 3 × 4 + 0 = 12, 3 × 4 + 2 = 14, 4 × 4 + 1 = 17, 5 × 4 + 3 = 23, 6 × 5 + 5 = 35 and 7 × 7 + 1 = 50. Their fraction forms are 4, 4 2/3, 4 1/4, 4 3/5, 5 5/6 and 7 1/7. In every case the remainder is smaller than the divisor; if it were not, another whole group could be made."
+  },
+  {
+    "lesson": "MATH-L0-03-03",
+    "n": 1,
+    "text": "**Example 1 - factor pairs of 18.** Test factors in order: 1 × 18 = 18, 2 × 9 = 18 and 3 × 6 = 18. The factors are 1, 2, 3, 6, 9 and 18, so 18 has six factors and is composite. The pairs stop when the next candidate would repeat a factor already used. An odd number of factors would signal a perfect square, but 18 is not one."
+  },
+  {
+    "lesson": "MATH-L0-03-03",
+    "n": 2,
+    "text": "**Example 2 - a perfect square and its prime factorization.** For 36, the pairs are 1 × 36, 2 × 18, 3 × 12, 4 × 9 and 6 × 6. The factor 6 repeats in the middle, so 36 is a perfect square, 6². Its factor list is 1, 2, 3, 4, 6, 9, 12, 18 and 36. Factoring further gives 36 = 2 × 2 × 3 × 3 = 2² × 3². The prime factorization multiplies back to 36 and uses only primes."
+  },
+  {
+    "lesson": "MATH-L0-03-03",
+    "n": 3,
+    "text": "**Example 3 - testing a prime claim.** Is 97 prime? Its square root is between 9 and 10, so it is enough to test the primes 2, 3, 5 and 7. It is odd, so 2 does not divide it; its digit sum is 9 + 7 = 16, not a multiple of 3; it does not end in 0 or 5; and 7 × 13 = 91 while 7 × 14 = 98, so 7 does not divide it. No prime up to the square root divides 97, so 97 is prime. By contrast, 91 looks similar but 91 = 7 × 13, so 91 is composite."
+  },
+  {
+    "lesson": "MATH-L0-03-03",
+    "n": 4,
+    "text": "**Example 4 - a ten-number factor audit.** The factor pairs are: 12 = 1×12, 2×6, 3×4; 17 = 1×17; 24 = 1×24, 2×12, 3×8, 4×6; 29 = 1×29; 36 = 1×36, 2×18, 3×12, 4×9, 6×6; 47 = 1×47; 49 = 1×49, 7×7; 51 = 1×51, 3×17; 60 = 1×60, 2×30, 3×20, 4×15, 5×12, 6×10; and 97 = 1×97. The primes are 17, 29, 47 and 97. The composites are 12, 24, 36, 49, 51 and 60. Factor counts confirm the classification: primes have exactly two factors, while each composite has at least three."
+  },
+  {
+    "lesson": "MATH-L0-04-01",
+    "n": 1,
+    "text": "**Example 1 — build an equivalent fraction.** Write 2/3 with denominator 12. Since 12 = 3 x 4, multiply numerator and denominator by 4: 2/3 = (2 x 4)/(3 x 4) = 8/12. Check by cross-multiplication: 2 x 12 = 24 and 3 x 8 = 24, so the two fractions are equal."
+  },
+  {
+    "lesson": "MATH-L0-04-01",
+    "n": 2,
+    "text": "**Example 2 — simplify.** Reduce 18/24. The greatest common divisor of 18 and 24 is 6, so divide both by 6: 18/24 = 3/4. Check: 18 x 4 = 72 and 24 x 3 = 72."
+  },
+  {
+    "lesson": "MATH-L0-04-01",
+    "n": 3,
+    "text": "**Example 3 — decide equivalence.** Are 4/6 and 6/9 the same value? Simplify both: 4/6 = 2/3 and 6/9 = 2/3, so yes. Cross-check: 4 x 9 = 36 and 6 x 6 = 36."
+  },
+  {
+    "lesson": "MATH-L0-04-01",
+    "n": 4,
+    "text": "**Example 4 — diagnose an invalid rename.** A learner writes 1/2 = 4/5 because 1 + 3 = 4 and 2 + 3 = 5. Cross-multiply: 1 x 5 = 5 and 2 x 4 = 8, so the fractions are not equal. Adding the same amount to both parts changes the proportion; only multiplying or dividing both parts by the same non-zero factor preserves the value. A correct rename is 1/2 = 3/6."
+  },
+  {
+    "lesson": "MATH-L0-04-02",
+    "n": 1,
+    "text": "**Example 1 — unlike denominators.** Add 2/3 + 1/4. The least common multiple of 3 and 4 is 12, so 2/3 = 8/12 and 1/4 = 3/12. Then 8/12 + 3/12 = 11/12. Check: 2/3 + 1/4 is about 0.667 + 0.250 = 0.917, and 11/12 is about 0.917. Because 11 is prime and does not divide 12, 11/12 is already simplest."
+  },
+  {
+    "lesson": "MATH-L0-04-02",
+    "n": 2,
+    "text": "**Example 2 — mixed numbers.** Add 1 1/2 + 2 2/3. The denominators 2 and 3 meet at 6, so 1/2 = 3/6 and 2/3 = 4/6. Add the whole parts (1 + 2 = 3) and the fractions (3/6 + 4/6 = 7/6 = 1 1/6) to get 4 1/6. Check by estimation: 1.5 + 2.667 = 4.167, and 4 1/6 is about 4.167."
+  },
+  {
+    "lesson": "MATH-L0-04-02",
+    "n": 3,
+    "text": "**Example 3 — subtraction can go below zero.** Subtract 3/4 - 5/6. The least common multiple of 4 and 6 is 12, so 3/4 = 9/12 and 5/6 = 10/12. Then 9/12 - 10/12 = -1/12. The negative sign is meaningful: the result is below zero, not an error. Check: 0.75 - 0.833 = -0.083, and -1/12 is about -0.083."
+  },
+  {
+    "lesson": "MATH-L0-04-02",
+    "n": 4,
+    "text": "**Example 4 — borrow from the whole.** Subtract 3 1/4 - 1 5/6. Rename with denominator 12: 3 3/12 - 1 10/12. The fractional parts cannot be subtracted directly, so borrow one whole: 3 3/12 = 2 15/12. Then 2 15/12 - 1 10/12 = 1 5/12. Check by adding back: 1 5/12 + 1 10/12 = 2 15/12 = 3 1/4."
+  },
+  {
+    "lesson": "MATH-L0-04-03",
+    "n": 1,
+    "text": "**Example 1 — fraction to decimal to percent.** Convert 3/8. Divide: 3 / 8 = 0.375, a terminating decimal because the remainder reaches zero. Multiply by 100: 0.375 x 100 = 37.5, so 3/8 = 0.375 = 37.5%. Check: 37.5/100 = 0.375 and 8 x 0.375 = 3."
+  },
+  {
+    "lesson": "MATH-L0-04-03",
+    "n": 2,
+    "text": "**Example 2 — a small percent.** Write 0.6% as a decimal and a fraction. 0.6% = 0.6/100. Dividing by 100 moves the point two places left: 0.006. As a fraction, 0.6/100 = 6/1000 = 3/500. Check: 3 / 500 = 0.006. The answer is near zero, as a fraction of one percent must be."
+  },
+  {
+    "lesson": "MATH-L0-04-03",
+    "n": 3,
+    "text": "**Example 3 — compare mixed notations.** Order 7%, 0.7 and 7/10. Convert to decimals: 7% = 0.07, 0.7 stays 0.7, and 7/10 = 0.7. Therefore 7% < 0.7 = 7/10. Comparing the written numbers without converting would wrongly put 7 above 0.7."
+  },
+  {
+    "lesson": "MATH-L0-04-03",
+    "n": 4,
+    "text": "**Example 4 — a repeating decimal.** Write 5/6 as a decimal and a percent. Dividing 5 by 6 gives 0.8333..., because the remainder 2 repeats. The block 3 repeats forever, so write 0.8 with a bar over the 3, and 83 1/3%. Check: (5/6) x 6 = 5; the decimal never terminates, so the bar is required."
+  },
+  {
+    "lesson": "MATH-L1-01-01",
+    "n": 1,
+    "text": "**Example 1 — simplify a ratio.** Simplify 18:24. The greatest common divisor of 18 and 24 is 6, so 18:24 = 3:4. Check: 18/24 = 3/4, and 18 x 4 = 24 x 3 = 72."
+  },
+  {
+    "lesson": "MATH-L1-01-01",
+    "n": 2,
+    "text": "**Example 2 — compare unit prices.** A 3 kg bag costs $7.50, so its unit price is 7.50 / 3 = $2.50 per kg. A 5 kg bag at $11.00 is 11.00 / 5 = $2.20 per kg. The larger bag is cheaper per kilogram even though its total price is higher. Check: 3 x 2.50 = 7.50 and 5 x 2.20 = 11.00."
+  },
+  {
+    "lesson": "MATH-L1-01-01",
+    "n": 3,
+    "text": "**Example 3 — speed as a rate.** A train covers 240 km in 3 hours, so its unit rate is 240 / 3 = 80 km/h. At that rate it covers 80 x 4.5 = 360 km in 4.5 hours. Check: 360 / 4.5 = 80."
+  },
+  {
+    "lesson": "MATH-L1-01-01",
+    "n": 4,
+    "text": "**Example 4 — part-to-part versus part-to-whole.** A paint mix uses 3 litres of blue to 2 litres of yellow. The whole is 3 + 2 = 5 litres, so blue is 3/5 of the mixture, while the blue-to-yellow ratio is 3:2. Check: yellow is 2/5, and 3/5 + 2/5 = 1. The two answers describe different comparisons."
+  },
+  {
+    "lesson": "MATH-L1-01-02",
+    "n": 1,
+    "text": "**Example 1 — solve by scaling.** Solve 3/4 = x/12. Since 4 x 3 = 12, multiply the numerator by the same 3: x = 3 x 3 = 9. Check by cross-multiplication: 3 x 12 = 36 and 4 x 9 = 36."
+  },
+  {
+    "lesson": "MATH-L1-01-02",
+    "n": 2,
+    "text": "**Example 2 — scale a recipe.** A recipe uses 2 cups of flour to 3 cups of milk for 12 muffins. For 30 muffins the scaling factor is 30 / 12 = 2.5, so flour = 2 x 2.5 = 5 cups and milk = 3 x 2.5 = 7.5 cups. Check the ratio: 5/7.5 = 2/3, the same relationship as 2/3."
+  },
+  {
+    "lesson": "MATH-L1-01-02",
+    "n": 3,
+    "text": "**Example 3 — scale a map.** A map uses 1 cm to represent 5 km. A measured 7.5 cm represents 7.5 x 5 = 37.5 km. Check: 37.5 / 5 = 7.5, so the scale is unchanged."
+  },
+  {
+    "lesson": "MATH-L1-01-02",
+    "n": 4,
+    "text": "**Example 4 — test a table for proportionality.** A recipe uses 2 cups of flour to 3 cups of milk. The rows (2,3), (4,6) and (6,10) look plausible, but the ratios are 1.5, 1.5 and about 1.667. The last row breaks the proportion: 6 cups of flour need 6 x 1.5 = 9 cups of milk, not 10. Adding 4 to both quantities would also fail. Check: 6/9 = 2/3."
+  },
+  {
+    "lesson": "MATH-L1-01-03",
+    "n": 1,
+    "text": "**Example 1 — percent increase.** A price rises from $40 to $50. The change is 50 - 40 = 10, and 10 / 40 = 0.25, so the increase is 25%. Check: 40 x 1.25 = 50."
+  },
+  {
+    "lesson": "MATH-L1-01-03",
+    "n": 2,
+    "text": "**Example 2 — percent decrease.** A value falls from 80 to 60. The change is 60 - 80 = -20, and -20 / 80 = -0.25, so the change is a 25% decrease. Check: 80 x 0.75 = 60."
+  },
+  {
+    "lesson": "MATH-L1-01-03",
+    "n": 3,
+    "text": "**Example 3 — successive changes multiply.** Start at 100. A 20% rise gives 120; a 20% fall from 120 removes 24 and leaves 96. The factors multiply: 1.2 x 0.8 = 0.96, a 4% net decrease. Check: 96 / 100 = 0.96."
+  },
+  {
+    "lesson": "MATH-L1-01-03",
+    "n": 4,
+    "text": "**Example 4 — reverse a change.** After a 25% increase a price is $75. The new price is 125% of the original, so the original is 75 / 1.25 = $60. Check: 60 x 1.25 = 75."
+  },
+  {
+    "lesson": "MATH-L1-02-01",
+    "n": 1,
+    "text": "**Example 1 — add on the number line.** Start at -7 and add 3. Move three units right: -7, -6, -5, -4. So -7 + 3 = -4. Check with the inverse: -4 - 3 = -7."
+  },
+  {
+    "lesson": "MATH-L1-02-01",
+    "n": 2,
+    "text": "**Example 2 — subtract a negative.** 2 - (-5). Subtracting -5 is the same as adding its opposite, +5: 2 + 5 = 7. On the number line, the distance from -5 to 2 is 7 units. Check by substitution: 7 + (-5) = 2."
+  },
+  {
+    "lesson": "MATH-L1-02-01",
+    "n": 3,
+    "text": "**Example 3 — multiply two negatives.** (-4) x (-3) = 12. The factors have the same sign, so the product is positive. Check by division: 12 / (-3) = -4, which returns the other factor."
+  },
+  {
+    "lesson": "MATH-L1-02-01",
+    "n": 4,
+    "text": "**Example 4 — exponents repeat multiplication.** (-2)^2 = (-2) x (-2) = 4, while (-2)^3 = (-2) x (-2) x (-2) = -8. An even number of negative factors gives a positive product; an odd number gives a negative product."
+  },
+  {
+    "lesson": "MATH-L1-02-02",
+    "n": 1,
+    "text": "**Example 1 — multiplication before addition.** Evaluate -3 + 4 x (-2). Multiply first: 4 x (-2) = -8. Then add: -3 + (-8) = -11. A common error is to add -3 and 4 first, getting 1 x (-2) = -2; that changes the expression."
+  },
+  {
+    "lesson": "MATH-L1-02-02",
+    "n": 2,
+    "text": "**Example 2 — exponent before subtraction.** Evaluate (-2)^3 - 3 x (-4). The exponent gives (-2)^3 = -8. The product is 3 x (-4) = -12. Subtract: -8 - (-12) = -8 + 12 = 4. Check by reversing the subtraction: 4 + 3 x (-4) = 4 - 12 = -8."
+  },
+  {
+    "lesson": "MATH-L1-02-02",
+    "n": 3,
+    "text": "**Example 3 — innermost group first.** Evaluate -2 x (3 - (-5)). The parentheses contain 3 - (-5) = 3 + 5 = 8. Then multiply: -2 x 8 = -16. Check by dividing: -16 / (-2) = 8."
+  },
+  {
+    "lesson": "MATH-L1-02-02",
+    "n": 4,
+    "text": "**Example 4 — the exponent's base.** Evaluate -3^2 + 4. There are no parentheses around -3, so the exponent applies to 3 first: 3^2 = 9. Then apply the unary minus: -9 + 4 = -5. By contrast, (-3)^2 + 4 = 9 + 4 = 13. The parentheses change the base."
+  },
+  {
+    "lesson": "MATH-L1-02-03",
+    "n": 1,
+    "text": "**Example 1 — substitute a negative value.** Evaluate 3x + 5 at x = -2. Replace x with (-2): 3(-2) + 5 = -6 + 5 = -1. The parentheses keep the multiplication visible; writing 3 - 2 would subtract instead of multiply and produce 1."
+  },
+  {
+    "lesson": "MATH-L1-02-03",
+    "n": 2,
+    "text": "**Example 2 — combine like terms.** Simplify 4x + 3 - 2x + 7. The x-terms are 4x and -2x, giving 2x; the constants are 3 + 7 = 10, so the result is 2x + 10. Check at x = 2: the original gives 8 + 3 - 4 + 7 = 14, and the simplified form gives 4 + 10 = 14."
+  },
+  {
+    "lesson": "MATH-L1-02-03",
+    "n": 3,
+    "text": "**Example 3 — evaluate a grouped expression.** Evaluate 2(x - 3)^2 at x = 1. Inside the parentheses: 1 - 3 = -2. Square: (-2)^2 = 4. Multiply: 2 x 4 = 8. Check by expanding: 2(x^2 - 6x + 9) = 2x^2 - 12x + 18, which at x = 1 gives 2 - 12 + 18 = 8."
+  },
+  {
+    "lesson": "MATH-L1-02-03",
+    "n": 4,
+    "text": "**Example 4 — translate the structure.** 'Five less than three times a number n' is 3n - 5, not 5 - 3n; the order follows the phrase. 'The sum of n and four, doubled' is 2(n + 4), not 2n + 4. At n = -1, 3n - 5 = -8, while 2(n + 4) = 6. Parentheses encode which operation happens first."
+  },
+  {
+    "lesson": "MATH-L1-03-01",
+    "n": 1,
+    "text": "**Example 1 — one step.** Solve x + 7 = 12. The inverse of adding 7 is subtracting 7. Subtract 7 from both sides: x = 5. Check: 5 + 7 = 12."
+  },
+  {
+    "lesson": "MATH-L1-03-01",
+    "n": 2,
+    "text": "**Example 2 — two steps.** Solve 2x + 5 = 17. Subtraction undoes the addition: 2x = 12. Division undoes the multiplication: x = 6. Check: 2(6) + 5 = 17. Dividing first would give x + 2.5 = 8.5; subtracting 2.5 then gives the same x = 6, but the route is longer."
+  },
+  {
+    "lesson": "MATH-L1-03-01",
+    "n": 3,
+    "text": "**Example 3 — a negative coefficient.** Solve -3x + 4 = 13. Subtract 4 from both sides: -3x = 9. Divide both sides by -3: x = -3. Check: -3(-3) + 4 = 9 + 4 = 13. The negative sign belongs to the coefficient, so it must be divided as well, not dropped."
+  },
+  {
+    "lesson": "MATH-L1-03-01",
+    "n": 4,
+    "text": "**Example 4 — undoing division.** Solve x/4 - 2 = 3. Add 2 to both sides: x/4 = 5. Multiply both sides by 4: x = 20. Check: 20/4 - 2 = 5 - 2 = 3."
+  },
+  {
+    "lesson": "MATH-L1-03-02",
+    "n": 1,
+    "text": "**Example 1 — collect to the side with the smaller coefficient.** Solve 5x - 3 = 2x + 9. Subtract 2x from both sides: 5x - 2x - 3 = 9, so 3x - 3 = 9. Add 3: 3x = 12. Divide by 3: x = 4. Check both sides of the original: 5(4) - 3 = 17 and 2(4) + 9 = 17. Subtracting 5x instead gives -3 = -3x + 9, then -12 = -3x, then x = 4. It is valid, but it leaves a negative coefficient and more sign-sensitive arithmetic. Choosing the move that leaves a positive coefficient is a convenience, not a rule."
+  },
+  {
+    "lesson": "MATH-L1-03-02",
+    "n": 2,
+    "text": "**Example 2 — compare two routes.** Solve 2x + 7 = 5x - 8. Route A subtracts 2x: 7 = 3x - 8, then 15 = 3x, so x = 5. Route B subtracts 5x: -3x + 7 = -8, then -3x = -15, so x = 5. Check: 2(5) + 7 = 17 and 5(5) - 8 = 17. Both routes are valid. Route A avoids a negative coefficient; Route B requires dividing by -3. A route-comparison note should name the operation applied to both sides and say why one route was chosen."
+  },
+  {
+    "lesson": "MATH-L1-03-02",
+    "n": 3,
+    "text": "**Example 3 — expand before collecting.** Solve 4(x - 1) = x + 11. Expand the left side: 4x - 4 = x + 11. Subtract x: 3x - 4 = 11. Add 4: 3x = 15. Divide by 3: x = 5. Check: 4(5 - 1) = 16 and 5 + 11 = 16. The bracket must be expanded before collecting because the x inside is multiplied by 4, not merely added."
+  },
+  {
+    "lesson": "MATH-L1-03-02",
+    "n": 4,
+    "text": "**Example 4 — when the variables cancel.** Solve 3x + 2 = 3x + 7. Subtract 3x from both sides: 2 = 7. This is false for every x, so the equation has no solution. Now solve 2(x + 3) = 2x + 6. Expand: 2x + 6 = 2x + 6. Subtract 2x: 6 = 6. This is true for every real number, so the equation is an identity and every real number is a solution. The two cases look similar after collecting, but the constant statement decides: false means no solution; true means every value works. Do not write x = 2 = 7 or x = 6 = 6."
+  },
+  {
+    "lesson": "MATH-L1-03-03",
+    "n": 1,
+    "text": "**Example 1 — fixed charge plus rate.** A taxi charges $3.50 plus $1.25 per mile. A ride costs $16.00. Let m be the distance in miles, with m >= 0. The fare is 3.50 + 1.25m, and the total supplies the equation 3.50 + 1.25m = 16.00. Subtract 3.50: 1.25m = 12.50. Divide by 1.25: m = 10. Check: 3.50 + 1.25(10) = 16.00. The ride was 10 miles; the units match and m is nonnegative."
+  },
+  {
+    "lesson": "MATH-L1-03-03",
+    "n": 2,
+    "text": "**Example 2 — set two plans equal.** Plan A costs $18 per month plus $2 per class. Plan B costs $30 per month plus $1 per class. Let c be the number of classes. The costs are 18 + 2c and 30 + c. Set them equal: 18 + 2c = 30 + c. Subtract c: 18 + c = 30, so c = 12. Check: 18 + 2(12) = 42 and 30 + 12 = 42. At 12 classes both plans cost $42. The equation finds the boundary between the plans, not automatically the better plan: below 12 classes Plan A is cheaper, above 12 Plan B is cheaper."
+  },
+  {
+    "lesson": "MATH-L1-03-03",
+    "n": 3,
+    "text": "**Example 3 — translate a geometry relationship.** A rectangle is 3 cm longer than twice its width. Its perimeter is 36 cm. Let w be the width in centimetres; then the length is 2w + 3. Perimeter gives 2(w + 2w + 3) = 36. Simplify: 2(3w + 3) = 36, then 6w + 6 = 36, then 6w = 30, so w = 5. The length is 2(5) + 3 = 13 cm. Check: 2(5 + 13) = 36. The domain requires w > 0, and 5 is valid."
+  },
+  {
+    "lesson": "MATH-L1-03-03",
+    "n": 4,
+    "text": "**Example 4 — a boundary condition changes the answer.** A hall charges a fixed $150 plus $8 per guest. The budget is $350, but the room holds at most 20 guests. Let g be the number of guests. The budget equation is 150 + 8g = 350, so 8g = 200 and g = 25. Algebra gives 25, but the capacity boundary is g <= 20, so 25 is outside the domain. At capacity, 150 + 8(20) = 310, which is within budget. The greatest feasible number is 20 guests. The equation answered a different question: how many guests would use the entire budget."
+  },
+  {
+    "lesson": "MATH-L1-04-01",
+    "n": 1,
+    "text": "**Example 1 — read eight points.** Start at the origin (0, 0). Move right or left by the x-coordinate, then up or down by the y-coordinate."
+  },
+  {
+    "lesson": "MATH-L1-04-01",
+    "n": 2,
+    "text": "**Example 2 — reflect one point three ways.** Reflect (3, -2) across the x-axis: the horizontal position stays, the vertical sign flips, giving (3, 2). Reflect across the y-axis: the vertical position stays, the horizontal sign flips, giving (-3, -2). Reflect through the origin: both signs flip, giving (-3, 2). The reflected point is the same distance from the axis, on the opposite side."
+  },
+  {
+    "lesson": "MATH-L1-04-01",
+    "n": 3,
+    "text": "**Example 3 — distance on a row or column.** Find the distance between (-2, 1) and (4, 1). Both points have y = 1, so the segment is horizontal. The horizontal difference is 4 - (-2) = 6, and the distance is |6| = 6 units. For (1, -3) and (1, 2), the x-coordinates match, the vertical difference is 2 - (-3) = 5, and the distance is 5 units. Subtract in either order and take the absolute value."
+  },
+  {
+    "lesson": "MATH-L1-04-01",
+    "n": 4,
+    "text": "**Example 4 — a diagonal preview.** The distance from (0, 0) to (3, 4) is not 3 + 4 = 7. The horizontal and vertical moves form a right triangle with legs 3 and 4. Using a^2 + b^2 = c^2: 3^2 + 4^2 = 9 + 16 = 25, so c = 5. The distance is 5 units. Axis-aligned distance is a single subtraction; diagonal distance needs the two legs and the Pythagorean relationship."
+  },
+  {
+    "lesson": "MATH-L1-04-02",
+    "n": 1,
+    "text": "**Example 1 — slope from two points.** Find the slope and y-intercept of the line through (1, 3) and (4, 9). Use m = (y2 - y1)/(x2 - x1): (9 - 3)/(4 - 1) = 6/3 = 2. The rise is 6 and the run is 3. Substitute (1, 3) into y = mx + b: 3 = 2(1) + b, so b = 1. The equation is y = 2x + 1. Check the other point: 2(4) + 1 = 9. Reversing both differences gives (3 - 9)/(1 - 4) = -6/-3 = 2, the same slope; reversing only one would give -2."
+  },
+  {
+    "lesson": "MATH-L1-04-02",
+    "n": 2,
+    "text": "**Example 2 — slope from a table.** The table gives x = 0, 2, 4, 6 and y = 5, 9, 13, 17. Each increase of 2 in x produces an increase of 4 in y, so m = 4/2 = 2. At x = 0, y = 5, so the y-intercept is 5. The equation is y = 2x + 5. Check x = 6: 2(6) + 5 = 17. Constant first differences are the table's evidence for a constant rate."
+  },
+  {
+    "lesson": "MATH-L1-04-02",
+    "n": 3,
+    "text": "**Example 3 — interpret both parameters.** A delivery van has value V = 24,000 - 3,000t after t years. The slope is -3,000 dollars per year: the van loses $3,000 of value each year. The intercept is 24,000 dollars, the value when t = 0, or the value when new. After 4 years, V = 24,000 - 12,000 = 12,000. The negative sign is part of the rate and must be interpreted, not dropped."
+  },
+  {
+    "lesson": "MATH-L1-04-02",
+    "n": 4,
+    "text": "**Example 4 — horizontal and vertical lines.** The line y = 3 has slope 0: y does not change as x changes, and the y-intercept is 3. The line x = 2 is vertical: its run is 0, so its slope is undefined. It has no y-intercept because it never crosses the y-axis, and it cannot be written as y = mx + b. 'No slope' is not the same as 'slope 0'."
+  },
+  {
+    "lesson": "MATH-L1-04-03",
+    "n": 1,
+    "text": "**Example 1 — fit four points.** A plant is 3.0 cm at week 0, 5.1 cm at week 1, 7.0 cm at week 2 and 8.8 cm at week 3. A line through (0, 3) and (2, 7) has m = (7 - 3)/(2 - 0) = 2 cm per week and b = 3 cm, so h = 2w + 3. Its predictions are 3, 5, 7 and 9 cm. This is one reasonable line, not a uniquely correct one."
+  },
+  {
+    "lesson": "MATH-L1-04-03",
+    "n": 2,
+    "text": "**Example 2 — interpret.** The slope is 2 cm per week: about 2 cm of growth each week. The intercept is 3 cm: the height at week 0, not the growth. At week 1.5, h = 2(1.5) + 3 = 6 cm. Because 1.5 is inside 0 to 3, this is interpolation."
+  },
+  {
+    "lesson": "MATH-L1-04-03",
+    "n": 3,
+    "text": "**Example 3 — residuals.** Actual minus predicted gives 0, +0.1, 0 and -0.2 cm. The largest absolute miss is 0.2 cm; the residuals are small and show no clear curve, so the line is plausible inside the observed range. No line passes through all four points because they are not exactly collinear."
+  },
+  {
+    "lesson": "MATH-L1-04-03",
+    "n": 4,
+    "text": "**Example 4 — scope.** At week 10 the model predicts 23 cm, but the data stop at week 3. This is extrapolation. It assumes the same growth continues; growth may slow as the plant matures, the pot may limit roots, or the season may change. The scope is 0 <= w <= 3, and 23 cm is a hypothesis, not a measurement."
+  },
+  {
+    "lesson": "MATH-L2-01-01",
+    "n": 1,
+    "text": "**Example 1 - rectangle.** A rectangle is 8 cm by 5 cm. Perimeter: P = 2(8 + 5) = 26 cm. Area: A = 8 x 5 = 40 cm^2. The perimeter is a length; the area is a square measure. Doubling the side lengths would double the perimeter but multiply the area by four, not two."
+  },
+  {
+    "lesson": "MATH-L2-01-01",
+    "n": 2,
+    "text": "**Example 2 - triangle.** A triangle has base 12 cm and perpendicular height 7 cm. Area: A = 1/2 x 12 x 7 = 42 cm^2. The perimeter cannot be found from the base and height alone: the two slanted side lengths are missing. Base and height determine area, not boundary length."
+  },
+  {
+    "lesson": "MATH-L2-01-01",
+    "n": 3,
+    "text": "**Example 3 - rectangular prism.** A box is 6 cm by 4 cm by 3 cm. Its base area is 6 x 4 = 24 cm^2; multiplying by the height gives V = 24 x 3 = 72 cm^3, the same as 6 x 4 x 3. The answer is cubic because three lengths are multiplied."
+  },
+  {
+    "lesson": "MATH-L2-01-01",
+    "n": 4,
+    "text": "**Example 4 - convert before multiplying.** A rectangle is 1.2 m by 50 cm. Convert 50 cm to 0.5 m. Then P = 2(1.2 + 0.5) = 3.4 m and A = 1.2 x 0.5 = 0.6 m^2. In centimetres the sides are 120 cm and 50 cm, so A = 6,000 cm^2; 0.6 m^2 x 10,000 = 6,000 cm^2, which agrees. Mixing metres and centimetres without converting would produce a meaningless number."
+  },
+  {
+    "lesson": "MATH-L2-01-02",
+    "n": 1,
+    "text": "**Example 1 - triangle.** A triangle has interior angles 48 degrees and 63 degrees. The known total is 48 + 63 = 111 degrees. Since the interior angles total 180 degrees, x = 180 - 111 = 69 degrees. Check: 48 + 63 + 69 = 180. A triangle labelled 100, 90 and 20 degrees would total 210 degrees and cannot exist, no matter how it is drawn."
+  },
+  {
+    "lesson": "MATH-L2-01-02",
+    "n": 2,
+    "text": "**Example 2 - quadrilateral.** A quadrilateral has angles 95, 110, 78 and x degrees. The known total is 95 + 110 + 78 = 283 degrees. A quadrilateral's interior angles total 360 degrees, so x = 360 - 283 = 77 degrees. Check: 283 + 77 = 360. The same n - 2 rule gives (4 - 2) x 180 = 360."
+  },
+  {
+    "lesson": "MATH-L2-01-02",
+    "n": 3,
+    "text": "**Example 3 - parallel lines.** Two parallel lines are cut by a transversal. A marked angle is 115 degrees. Its co-interior partner on the same side of the transversal is x, so x = 180 - 115 = 65 degrees. Its alternate interior partner is y, and alternate interior angles are equal, so y = 115 degrees. Check: 65 + 115 = 180. If the lines were not stated to be parallel, none of these equalities would be licensed."
+  },
+  {
+    "lesson": "MATH-L2-01-02",
+    "n": 4,
+    "text": "**Example 4 - regular hexagon.** A hexagon has n = 6 sides. Its interior angle sum is (6 - 2) x 180 = 4 x 180 = 720 degrees. In a regular hexagon every interior angle is equal, so each is 720 / 6 = 120 degrees. Its exterior angle is 180 - 120 = 60 degrees, and six exterior angles total 360 degrees, which checks. Regularity is an extra condition: the sum alone does not make all angles equal."
+  },
+  {
+    "lesson": "MATH-L2-01-03",
+    "n": 1,
+    "text": "**Example 1 - split an L-shape.** A room is a 10 m by 8 m rectangle with a 4 m by 3 m rectangular cutout at one corner. Split the remaining shape into a 6 m by 8 m rectangle and a 4 m by 5 m rectangle: 48 + 20 = 68 m^2. The cutout removes 12 m^2 from the 80 m^2 outer rectangle, so 80 - 12 = 68 m^2. A horizontal split gives 10 x 5 = 50 and 6 x 3 = 18, again 68 m^2. All three accounts agree because they cover the same region exactly once."
+  },
+  {
+    "lesson": "MATH-L2-01-03",
+    "n": 2,
+    "text": "**Example 2 - do not double-count an overlap.** Two rectangles have areas 6 x 4 = 24 m^2 and 4 x 3 = 12 m^2, and their 2 m by 2 m intersection lies inside both. Adding gives 36 m^2, but the overlap has been counted twice. Subtract it once: 36 - 4 = 32 m^2. The union is 32 m^2, not 36 m^2. The subtraction is licensed only because the overlap dimensions are known."
+  },
+  {
+    "lesson": "MATH-L2-01-03",
+    "n": 3,
+    "text": "**Example 3 - rectangle plus triangle.** A shed has a 6 m by 4 m rectangular body and a triangular roof with base 6 m and perpendicular height 3 m. Rectangle: 24 m^2. Triangle: 1/2 x 6 x 3 = 9 m^2. Total: 33 m^2. The roof height is perpendicular to the base, not the slanted roof edge. The perimeter cannot be completed from these labels because the two roof slopes are unknown."
+  },
+  {
+    "lesson": "MATH-L2-02-01",
+    "n": 1,
+    "text": "**Example 1 - verify two triples.** For sides 3, 4 and hypotenuse 5: 3^2 + 4^2 = 9 + 16 = 25 = 5^2. For sides 5, 12 and hypotenuse 13: 5^2 + 12^2 = 25 + 144 = 169 = 13^2. Both satisfy the theorem. The table confirms these two cases; a general proof needs an argument that covers every right triangle, not two examples."
+  },
+  {
+    "lesson": "MATH-L2-02-01",
+    "n": 2,
+    "text": "**Example 2 - find the hypotenuse.** A right triangle has legs 6 cm and 8 cm. c^2 = 6^2 + 8^2 = 36 + 64 = 100, so c = 10 cm. The positive root is required because a length cannot be negative. Check: 6^2 + 8^2 = 10^2."
+  },
+  {
+    "lesson": "MATH-L2-02-01",
+    "n": 3,
+    "text": "**Example 3 - find a missing leg.** A right triangle has hypotenuse 13 m and one leg 5 m. Then 5^2 + b^2 = 13^2, so 25 + b^2 = 169 and b^2 = 144. Thus b = 12 m; the negative root is rejected. Check: 5^2 + 12^2 = 25 + 144 = 169. The hypotenuse is not a leg; substituting 13 as a leg would reverse the equation."
+  },
+  {
+    "lesson": "MATH-L2-02-01",
+    "n": 4,
+    "text": "**Example 4 - classify by the converse.** Order each triple so c is longest. For 6, 8, 10: 36 + 64 = 100 = 10^2, so it is right. For 5, 6, 8: 25 + 36 = 61 < 64 = 8^2, so the angle opposite 8 is obtuse and the triangle is obtuse. For 4, 5, 6: 16 + 25 = 41 > 36 = 6^2, so all three angles are acute and the triangle is acute. Equality, less-than and greater-than give three different classifications."
+  },
+  {
+    "lesson": "MATH-L2-02-02",
+    "n": 1,
+    "text": "**Example 1 - extract the largest square.** Simplify sqrt(72). Since 72 = 36 x 2 and 36 is a perfect square, sqrt(72) = sqrt(36) x sqrt(2) = 6 sqrt(2). Check by squaring: (6 sqrt(2))^2 = 36 x 2 = 72. The decimal sqrt(72) is about 8.5, but 6 sqrt(2) is the exact form."
+  },
+  {
+    "lesson": "MATH-L2-02-02",
+    "n": 2,
+    "text": "**Example 2 - six-radical table.**"
+  },
+  {
+    "lesson": "MATH-L2-02-02",
+    "n": 3,
+    "text": "**Example 3 - estimate without a calculator.** Estimate sqrt(50) to one decimal place. Since 7^2 = 49 and 8^2 = 64, the root lies between 7 and 8 and is close to 7. Now 7.1^2 = 50.41 and 7.05^2 = 49.70, so the root is between 7.05 and 7.1. To one decimal place it is 7.1. The exact form is 5 sqrt(2)."
+  },
+  {
+    "lesson": "MATH-L2-02-02",
+    "n": 4,
+    "text": "**Example 4 - add only like radicals.** Simplify sqrt(18) + sqrt(8). First write sqrt(18) = 3 sqrt(2) and sqrt(8) = 2 sqrt(2). The radicals are alike, so add the coefficients: 3 sqrt(2) + 2 sqrt(2) = 5 sqrt(2), about 7.1. Adding the radicands gives sqrt(26), about 5.1, which is not equal; radicals are not added by adding the numbers underneath."
+  },
+  {
+    "lesson": "MATH-L2-02-03",
+    "n": 1,
+    "text": "**Example 1 — a 3-4-5 pair.** Find the distance between `(1, 2)` and `(4, 6)`. The horizontal difference is `4 - 1 = 3`; the vertical difference is `6 - 2 = 4`. Then `d = sqrt(3^2 + 4^2) = sqrt(25) = 5` units. The sign of a difference does not affect the square."
+  },
+  {
+    "lesson": "MATH-L2-02-03",
+    "n": 2,
+    "text": "**Example 2 — a non-integer distance.** Find the distance between `(0, 0)` and `(2, 3)`. The differences are `2` and `3`, so `d = sqrt(2^2 + 3^2) = sqrt(13)`. The exact distance is `sqrt(13)` units, approximately `3.6` units. Do not replace `sqrt(13)` with `3.6` unless an approximation is requested."
+  },
+  {
+    "lesson": "MATH-L2-02-03",
+    "n": 3,
+    "text": "**Example 3 — a vertical segment.** Find the distance between `(4, -1)` and `(4, 5)`. The horizontal difference is `0`; the vertical difference is `5 - (-1) = 6`. Thus `d = sqrt(0^2 + 6^2) = 6` units. The general formula reduces to the absolute difference of the y-coordinates. A horizontal segment works the same way with the x-coordinates."
+  },
+  {
+    "lesson": "MATH-L2-03-01",
+    "n": 1,
+    "text": "**Example 1 - a four-function table.** For x = -1, 0 and 4: f(x) = 3x - 2 gives -5, -2 and 10; g(x) = x^2 + 1 gives 2, 1 and 17; h(x) = |x - 3| gives 4, 3 and 1; p(x) = 7 gives 7, 7 and 7. Each column is one input, and each entry is the output of that named rule.\\n\\n**Example 2 - solve backward.** If f(x) = 3x - 2 and f(x) = 13, then 3x - 2 = 13. Add 2: 3x = 15. Divide by 3: x = 5. Check f(5) = 15 - 2 = 13. The backward problem asks for the input that produces a given output.\\n\\n**Example 3 - notation is not multiplication.** For h(x) = |x - 3|, h(-2) = |-2 - 3| = 5 and h(2) = |2 - 3| = 1. The notation h(-2) does not mean h times -2. Substituting a negative input requires parentheses so the sign is included in the calculation.\\n\\n**Example 4 - a contextual rule.** A delivery charge is C(n) = 4n + 10 dollars for n items. C(6) = 24 + 10 = 34 dollars. If C(n) = 50, then 4n + 10 = 50, so 4n = 40 and n = 10 items. The input and output carry different units.\\n\\n**Procedure.** Identify the function name and the input. Substitute the input for every x, using parentheses for negatives. Follow the order of operations. For a backward problem, set the rule equal to the output and solve. State the input and output with their units, and check by substituting the result."
+  },
+  {
+    "lesson": "MATH-L2-03-02",
+    "n": 1,
+    "text": "**Example 1 - a line.** For f(x) = 2x + 1, every real x is allowed and every real y is produced. Domain: all real numbers. Range: all real numbers. The graph continues in both directions, so there is no endpoint to exclude.\\n\\n**Example 2 - a parabola.** For g(x) = x^2, every real x is allowed. The square is never negative and reaches 0 at x = 0, so the range is y >= 0. Domain: all real numbers; range: y >= 0. The graph has a minimum at (0, 0), not a maximum.\\n\\n**Example 3 - a square root.** For h(x) = sqrt(x - 3), the radicand must be non-negative: x - 3 >= 0, so x >= 3. The principal square root is non-negative, so the range is y >= 0. The graph starts at (3, 0). An input such as x = 2 is excluded because sqrt(-1) is not real.\\n\\n**Example 4 - a restricted context.** A ticket cost is C(n) = 8n + 15 dollars for n tickets. Since tickets are counted in whole non-negative numbers, the domain is n = 0, 1, 2, ...; the graph is a set of points, not a continuous line. The range is 15, 23, 31, ... dollars. Negative n is meaningless even though the formula could evaluate it.\\n\\n**Procedure.** Identify excluded inputs from denominators, even roots and context. State the domain. Inspect the graph or rule for the smallest and largest produced outputs, including whether endpoints are included. Use the vertical line test before calling a graph a function. Write domain and range with inequalities or interval notation and justify every exclusion."
+  },
+  {
+    "lesson": "MATH-L2-03-03",
+    "n": 1,
+    "text": "**Example 1 - the parent graph.** For f(x) = x^2, the table is x = -2, -1, 0, 1, 2 and y = 4, 1, 0, 1, 4. The vertex is (0, 0) and the graph opens upward. Every transformation can be checked by tracking this vertex and one or two symmetric points."
+  },
+  {
+    "lesson": "MATH-L2-03-03",
+    "n": 2,
+    "text": "**Example 2 - a vertical shift.** y = f(x) + 3 = x^2 + 3 adds 3 to every output. The vertex moves from (0, 0) to (0, 3), and the points (-2, 4) and (2, 4) move to (-2, 7) and (2, 7). The shape and horizontal position are unchanged. A subtraction would shift the graph down instead."
+  },
+  {
+    "lesson": "MATH-L2-03-03",
+    "n": 3,
+    "text": "**Example 3 - a horizontal shift.** y = f(x - 2) = (x - 2)^2 replaces x by x - 2. The vertex moves from (0, 0) to (2, 0), so the graph shifts right 2, not left. Check x = 0: (0 - 2)^2 = 4, the same height the parent had at x = -2. For f(x + 3), the shift is left 3 because x + 3 = x - (-3)."
+  },
+  {
+    "lesson": "MATH-L2-03-03",
+    "n": 4,
+    "text": "**Example 4 - a combined transformation.** y = 2(x - 1)^2 + 3 starts from x^2. Shift right 1: vertex (1, 0). Stretch vertically by 2: the points one unit from the vertex rise from 1 to 2. Shift up 3: vertex (1, 3), and x = 0 and x = 2 both give y = 5. The order is horizontal shift, vertical stretch, vertical shift. By contrast, 2((x - 1)^2 + 3) gives vertex (1, 6), because the upward shift is doubled. The parentheses change the result."
+  },
+  {
+    "lesson": "MATH-L2-04-01",
+    "n": 1,
+    "text": "**Example 1 - graphing.** Solve y = 2x + 1 and y = -x + 4. The first line passes through (0, 1) and (1, 3); the second passes through (0, 4) and (1, 3). They intersect at (1, 3). Check: 3 = 2(1) + 1 and 3 = -1 + 4. The intersection is the one ordered pair that satisfies both equations.\\n\\n**Example 2 - substitution.** Solve x + y = 5 and 2x - y = 1. From the first equation, y = 5 - x. Substitute into the second, not the first: 2x - (5 - x) = 1. Then 3x - 5 = 1, so 3x = 6 and x = 2. Back-substitute: y = 5 - 2 = 3. The solution is (2, 3). Check: 2 + 3 = 5 and 4 - 3 = 1.\\n\\n**Example 3 - no solution.** Solve y = 2x + 1 and y = 2x - 3. Both lines have slope 2, so they are parallel. Substitution gives 2x + 1 = 2x - 3, then 1 = -3, a contradiction. No ordered pair can satisfy both equations, so the system has no solution. Do not force a value for x from a false statement.\\n\\n**Example 4 - infinitely many solutions.** Solve y = 2x + 1 and 2y = 4x + 2. Substitute y into the second: 2(2x + 1) = 4x + 2, so 4x + 2 = 4x + 2 and 0 = 0. The equations describe the same line; every point on it is a solution. A true identity means infinitely many solutions, not one arbitrary point.\\n\\n**Procedure.** Put both equations in a convenient form. For graphing, make a small table for each line, plot and read the intersection. For substitution, isolate one variable, substitute into the other equation, solve, then back-substitute. Check in both original equations. If the variables cancel, classify the constant statement: false means no solution, true means infinitely many."
+  },
+  {
+    "lesson": "MATH-L2-04-02",
+    "n": 1,
+    "text": "**Example 1 - add opposite coefficients.** Solve 2x + 3y = 12 and 4x - 3y = 6. The y-coefficients are opposites. Add the equations: 6x = 18, so x = 3. Substitute into the first: 2(3) + 3y = 12, so 3y = 6 and y = 2. Check the second: 4(3) - 3(2) = 12 - 6 = 6. The unique solution is (3, 2).\\n\\n**Example 2 - multiply one equation.** Solve 3x + 2y = 16 and x - y = 2. Multiply the second equation by 2: 2x - 2y = 4. Add to the first: 5x = 20, so x = 4. Substitute into x - y = 2: 4 - y = 2, so y = 2. Check the first: 3(4) + 2(2) = 16. The unique solution is (4, 2).\\n\\n**Example 3 - no solution.** Solve 2x + y = 5 and 4x + 2y = 12. Multiply the first equation by 2: 4x + 2y = 10. Subtracting the second gives 0 = -2, which is false. The lines are parallel, so there is no solution. Do not divide by a variable or invent a value for x.\\n\\n**Example 4 - infinitely many solutions.** Solve 2x + y = 5 and 4x + 2y = 10. Multiplying the first by 2 gives exactly the second: 4x + 2y = 10. The variables cancel and leave 0 = 0, a true statement. The equations describe the same line, so there are infinitely many solutions.\\n\\n| System | Result after elimination | Classification |\\n|---|---|---|\\n| 2x + 3y = 12; 4x - 3y = 6 | 6x = 18 | one solution: (3, 2) |\\n| 3x + 2y = 16; x - y = 2 | 5x = 20 | one solution: (4, 2) |\\n| 2x + y = 5; 4x + 2y = 12 | 0 = -2 | no solution |\\n| 2x + y = 5; 4x + 2y = 10 | 0 = 0 | infinitely many solutions |\\n\\n**Procedure.** Write both equations with like terms aligned. Choose the variable whose coefficients are easiest to make opposite. Multiply entire equations by nonzero constants, add, and solve the resulting equation. Back-substitute into an original equation. If both variables vanish, read the constant statement: false means inconsistent, true means coincident. Check the ordered pair in both originals when a unique solution exists."
+  },
+  {
+    "lesson": "MATH-L2-04-03",
+    "n": 1,
+    "text": "**Example 1 - one half-plane.** Graph y <= 2x + 1. The boundary y = 2x + 1 is solid because equality is allowed. Test (0, 0): 0 <= 1 is true, so shade the side containing the origin. The point (2, 0) is feasible because 0 <= 5; (0, 3) is not because 3 <= 1 is false.\\n\\n**Example 2 - a system.** Graph x + y <= 5 with x >= 0 and y >= 0. The boundary x + y = 5 meets the axes at (5, 0) and (0, 5); the axes bound the other two sides. The feasible region is the triangle with vertices (0, 0), (5, 0) and (0, 5). Test (1, 1): 2 <= 5, feasible. Test (4, 3): 7 <= 5, not feasible. Test (5, 0): 5 <= 5, feasible on the boundary.\\n\\n**Example 3 - a budget region.** A budget is 3x + 5y <= 30 with x >= 0 and y >= 0. The boundary meets the axes at (10, 0) and (0, 6), so the feasible region is a triangle. Test (4, 3): 12 + 15 = 27 <= 30, feasible. Test (6, 3): 18 + 15 = 33 > 30, not feasible. Test (0, 6): 0 + 30 = 30, feasible on the boundary. The three-point table records both the substitution and the decision.\\n\\n**Example 4 - a strict boundary.** Graph y > x - 2. The boundary is dashed because points on y = x - 2 are excluded. Test (0, 0): 0 > -2 is true, so shade above the line. The point (0, -3) is not feasible because -3 > -2 is false, and (0, -2) is on the excluded boundary.\\n\\n**Procedure.** Rearrange each constraint into a convenient form. Draw its boundary with the correct solid or dashed style. Test a point not on the boundary and shade the half-plane. Repeat for every constraint; the feasible region is the overlap. Check candidate points in every inequality, state whether each is interior, boundary or outside, and label the vertices of the final region."
+  },
+  {
+    "lesson": "MATH-L3-01-01",
+    "n": 1,
+    "text": "**Example 1 - a monic quadratic.** Solve x^2 - 5x + 6 = 0. Find two numbers with product 6 and sum -5: -2 and -3. So x^2 - 5x + 6 = (x - 2)(x - 3). The zero-product property gives x - 2 = 0 or x - 3 = 0, so x = 2 or x = 3. Check: 2^2 - 5(2) + 6 = 4 - 10 + 6 = 0, and 3^2 - 5(3) + 6 = 9 - 15 + 6 = 0."
+  },
+  {
+    "lesson": "MATH-L3-01-01",
+    "n": 2,
+    "text": "**Example 2 - a non-monic quadratic.** Solve 2x^2 + 7x + 3 = 0. Here a = 2, b = 7 and c = 3, so ac = 6. The factors 6 and 1 add to 7. Split the middle term: 2x^2 + 6x + x + 3 = 2x(x + 3) + 1(x + 3) = (2x + 1)(x + 3). Therefore x = -1/2 or x = -3. Check -1/2: 2(1/4) + 7(-1/2) + 3 = 0.5 - 3.5 + 3 = 0. Check -3: 18 - 21 + 3 = 0."
+  },
+  {
+    "lesson": "MATH-L3-01-01",
+    "n": 3,
+    "text": "**Example 3 - difference of squares.** Solve x^2 - 49 = 0. This is a difference of two squares: x^2 - 7^2 = (x - 7)(x + 7). So x = 7 or x = -7. Check both: 49 - 49 = 0."
+  },
+  {
+    "lesson": "MATH-L3-01-01",
+    "n": 4,
+    "text": "**Example 4 - factor out the common term first.** Solve 3x^2 - 12x = 0. The common factor is 3x, so 3x(x - 4) = 0. Thus x = 0 or x = 4. Dividing by x at the start would lose x = 0; factor instead. Check 0 and 4 in the original equation."
+  },
+  {
+    "lesson": "MATH-L3-01-02",
+    "n": 1,
+    "text": "**Example 1 - solve a monic quadratic.** Solve x^2 + 6x + 5 = 0. Move the constant: x^2 + 6x = -5. Half of 6 is 3, and 3^2 = 9, so add 9 to both sides: x^2 + 6x + 9 = 4. The left side is (x + 3)^2, so (x + 3)^2 = 4. Taking both square roots gives x + 3 = 2 or x + 3 = -2, so x = -1 or x = -5. Check: (-1)^2 + 6(-1) + 5 = 0 and (-5)^2 + 6(-5) + 5 = 0."
+  },
+  {
+    "lesson": "MATH-L3-01-02",
+    "n": 2,
+    "text": "**Example 2 - read the vertex.** Rewrite x^2 - 4x + 7 in vertex form. Half of -4 is -2, and (-2)^2 = 4. Add and subtract 4: x^2 - 4x + 4 + 7 - 4 = (x - 2)^2 + 3. The vertex is (2, 3). The square is never negative, so the minimum value is 3 and the graph has no x-intercepts."
+  },
+  {
+    "lesson": "MATH-L3-01-02",
+    "n": 3,
+    "text": "**Example 3 - when a is not 1.** Rewrite 2x^2 + 8x + 3 in vertex form. Factor 2 from the x terms: 2(x^2 + 4x) + 3. Half of 4 is 2, and 2^2 = 4, so add and subtract 4 inside the parentheses: 2(x^2 + 4x + 4) - 8 + 3 = 2(x + 2)^2 - 5. The balancing term is 2 * 4 = 8 because it is inside the factor 2. The vertex is (-2, -5)."
+  },
+  {
+    "lesson": "MATH-L3-01-02",
+    "n": 4,
+    "text": "**Example 4 - derive the formula.** Start with ax^2 + bx + c = 0 and divide by a: x^2 + (b/a)x + c/a = 0. Move the constant: x^2 + (b/a)x = -c/a. Half of b/a is b/(2a), whose square is b^2/(4a^2); add it to both sides. The left side becomes (x + b/(2a))^2 and the right side becomes (b^2 - 4ac)/(4a^2). Taking both square roots gives x + b/(2a) = ±sqrt(b^2 - 4ac)/(2a), so x = (-b ± sqrt(b^2 - 4ac))/(2a). For x^2 + 3x - 1 = 0, this gives x = (-3 ± sqrt(13))/2, approximately 0.303 and -3.303."
+  },
+  {
+    "lesson": "MATH-L3-01-03",
+    "n": 1,
+    "text": "**Example 1 - a repeated root.** Solve x² - 6x + 9 = 0. Here a = 1, b = -6 and c = 9, so D = (-6)² - 4(1)(9) = 36 - 36 = 0. A zero discriminant means one repeated real root. Factor: (x - 3)² = 0, so x = 3. The graph touches the x-axis at (3, 0) and turns around; it does not cross."
+  },
+  {
+    "lesson": "MATH-L3-01-03",
+    "n": 2,
+    "text": "**Example 2 - no real roots.** Classify 2x² + 3x + 5 = 0. D = 3² - 4(2)(5) = 9 - 40 = -31. A negative discriminant means no real roots. Completing the square shows why: 2x² + 3x + 5 = 2(x + 3/4)² + 31/8. The square is never negative and 31/8 is positive, so the expression can never equal zero."
+  },
+  {
+    "lesson": "MATH-L3-01-03",
+    "n": 3,
+    "text": "**Example 3 - two real roots.** Solve x² - 4x - 5 = 0 and relate the result to its graph. D = (-4)² - 4(1)(-5) = 16 + 20 = 36 > 0, so there are two distinct real roots. Factor: (x - 5)(x + 1) = 0, so x = 5 or x = -1. The graph crosses the x-axis at (-1, 0) and (5, 0)."
+  },
+  {
+    "lesson": "MATH-L3-01-03",
+    "n": 4,
+    "text": "**Example 4 - reject a root outside the model.** A ball's height is h(t) = -5t² + 15t + 20 metres after t seconds. Set h(t) = 0: -5t² + 15t + 20 = 0. The discriminant is 15² - 4(-5)(20) = 225 + 400 = 625, so there are two real roots. Divide by -5: t² - 3t - 4 = 0, so (t - 4)(t + 1) = 0 and t = 4 or t = -1. The model begins at launch, so t >= 0. Reject t = -1 because negative elapsed time is outside the model's domain. The ball hits the ground at t = 4 seconds. Check: -5(16) + 15(4) + 20 = 0."
+  },
+  {
+    "lesson": "MATH-L3-02-01",
+    "n": 1,
+    "text": "**Example 1 - same-base product.** Simplify 2^3 * 2^4. The bases match, so add the exponents: 2^(3+4) = 2^7 = 128. Expand to check: 8 * 16 = 128."
+  },
+  {
+    "lesson": "MATH-L3-02-01",
+    "n": 2,
+    "text": "**Example 2 - quotient and domain.** Simplify x^5 / x^2 for x != 0. Subtract the exponents: x^(5-2) = x^3. Check x = 2: 32 / 4 = 8 = 2^3. The restriction x != 0 is part of the answer because the original denominator is zero there."
+  },
+  {
+    "lesson": "MATH-L3-02-01",
+    "n": 3,
+    "text": "**Example 3 - power of a product.** Simplify (3x^2)^3. Distribute the exponent: 3^3 * (x^2)^3 = 27x^6. Check x = 2: (3 * 4)^3 = 12^3 = 1728 and 27 * 64 = 1728. The coefficient 3 is cubed, and the inner exponent 2 is multiplied by 3."
+  },
+  {
+    "lesson": "MATH-L3-02-01",
+    "n": 4,
+    "text": "**Example 4 - zero and negative exponents.** Simplify (2^-3 * 2^5) / 2^0. Combine the numerator: 2^(-3+5) = 2^2. Since 2^0 = 1, the result is 2^2 = 4. Equivalently, 2^(-3+5-0) = 2^2. The base is nonzero, so the zero exponent is 1; 0^0 is undefined."
+  },
+  {
+    "lesson": "MATH-L3-02-02",
+    "n": 1,
+    "text": "**Example 1 - exponential to logarithmic.** Rewrite 2^5 = 32. The base is 2 and the exponent is 5, so log_2 32 = 5. Check: 2^5 = 32."
+  },
+  {
+    "lesson": "MATH-L3-02-02",
+    "n": 2,
+    "text": "**Example 2 - logarithmic to exponential.** Rewrite log_3(1/9) = -2. The base is 3 and the logarithm's value is the exponent: 3^-2 = 1/9. Check: 3^-2 = 1/3^2 = 1/9."
+  },
+  {
+    "lesson": "MATH-L3-02-02",
+    "n": 3,
+    "text": "**Example 3 - two more conversions.** 10^-3 = 0.001 becomes log_10 0.001 = -3. Also log_5 1 = 0 becomes 5^0 = 1. In each direction, the base stays the base, the exponent becomes the log value, and the result becomes the argument."
+  },
+  {
+    "lesson": "MATH-L3-02-02",
+    "n": 4,
+    "text": "**Example 4 - exact evaluation and domain.** log_4 64 = 3 because 4^3 = 64. log_5(1/125) = -3 because 5^-3 = 1/125, and log_4 2 = 1/2 because 4^(1/2) = 2. Domain checks come first: log_2(-8) is undefined because 2^y is positive for every real y, and log_1 7 is undefined because 1^y = 1 for every y. The definition requires b > 0, b != 1 and x > 0."
+  },
+  {
+    "lesson": "MATH-L3-02-03",
+    "n": 1,
+    "text": "**Example 1 - growth model.** A town starts with 20,000 people and grows 5% per year. A 5% increase multiplies by 1 + 0.05 = 1.05, so P(t) = 20000(1.05)^t. Check: P(0) = 20000, P(1) = 21000, P(2) = 22050. Each year's value is 1.05 times the previous value, not 5% of the original 20,000."
+  },
+  {
+    "lesson": "MATH-L3-02-03",
+    "n": 2,
+    "text": "**Example 2 - decay model.** A machine worth $12,000 loses 15% of its value each year. Keeping 85% means multiplying by 0.85, so V(t) = 12000(0.85)^t. Check: V(1) = 10200 and V(2) = 8670. The ratio V(2)/V(1) = 0.85, so the model decays by the same factor each year."
+  },
+  {
+    "lesson": "MATH-L3-02-03",
+    "n": 3,
+    "text": "**Example 3 - solve for time.** At 5% growth, solve 1.05^t = 2. Taking natural logs gives t = ln 2 / ln 1.05, approximately 14.2 years, the doubling time. At 15% decay, solve 0.85^t = 0.5: t = ln 0.5 / ln 0.85, approximately 4.27 years, the half-life. Check by substitution: 1.05^14.2 is approximately 2 and 0.85^4.27 is approximately 0.5."
+  },
+  {
+    "lesson": "MATH-L3-02-03",
+    "n": 4,
+    "text": "**Example 4 - a log-scale comparison.** Let G(t) = 100 * 2^t and D(t) = 100 * (1/2)^t. At t = 0 both are 100; at t = 1 they are 200 and 50; at t = 2 they are 400 and 25. On a base-10 log plot, log10 G = 2 + 0.301t and log10 D = 2 - 0.301t. Both are straight lines. Equal time steps add or subtract log10 2, approximately 0.301, so equal ratios occupy equal vertical distances. The positive slope is doubling; the negative slope is halving. A linear process would curve on this plot."
+  },
+  {
+    "lesson": "MATH-L3-03-01",
+    "n": 1,
+    "text": "**Example 1 - angle and hypotenuse.** A right triangle has a 30° angle and hypotenuse 10 cm. Relative to 30°, the unknown legs are opposite and adjacent. sin 30° = opposite/10, so opposite = 10 sin 30° = 10(1/2) = 5 cm. cos 30° = adjacent/10, so adjacent = 10 cos 30° = 10(√3/2) = 5√3 cm, approximately 8.66 cm. The other acute angle is 60°. Check: 5² + (5√3)² = 25 + 75 = 100 = 10², and the hypotenuse is the longest side."
+  },
+  {
+    "lesson": "MATH-L3-03-01",
+    "n": 2,
+    "text": "**Example 2 - leg and hypotenuse.** A right triangle has opposite side 7 and hypotenuse 25 relative to angle θ. sin θ = 7/25, so θ = sin^-1(0.28), approximately 16.26°. The adjacent side is sqrt(25² - 7²) = sqrt(625 - 49) = sqrt(576) = 24. The other acute angle is approximately 73.74°. Check: 7² + 24² = 49 + 576 = 625 = 25²."
+  },
+  {
+    "lesson": "MATH-L3-03-01",
+    "n": 3,
+    "text": "**Example 3 - angle and adjacent side.** A straight ramp rises at 12° to the horizontal over a horizontal run of 6 m. The height gained is opposite the 12° angle, so tan 12° = height/6 and height = 6 tan 12°, approximately 1.28 m. The ramp length is the hypotenuse: cos 12° = 6/length, so length = 6/cos 12°, approximately 6.13 m. The other acute angle is 78°. Check before rounding: sqrt(6² + (6 tan 12°)²) = 6/cos 12°, because 1 + tan²θ = 1/cos²θ. The rounded values agree within the rounding error."
+  },
+  {
+    "lesson": "MATH-L3-03-01",
+    "n": 4,
+    "text": "**Example 4 - two legs.** A right triangle has opposite side 9 and adjacent side 12 relative to angle θ. tan θ = 9/12 = 0.75, so θ = tan^-1(0.75), approximately 36.87°. The hypotenuse is sqrt(9² + 12²) = sqrt(81 + 144) = sqrt(225) = 15, and the other acute angle is approximately 53.13°. Check: 9² + 12² = 15²."
+  },
+  {
+    "lesson": "MATH-L3-03-02",
+    "n": 1,
+    "text": "**Example 1 - convert six angles.** A full turn is 360° = 2π radians, so degrees to radians uses the factor π/180. The six conversions are 0° = 0, 30° = π/6, 45° = π/4, 60° = π/3, 90° = π/2 and 180° = π. Reverse the factor to recover degrees: π/6 = 30°, π/4 = 45° and π/3 = 60°. Check the addition: 30° + 60° = 90° becomes π/6 + π/3 = π/2, and 180° = π."
+  },
+  {
+    "lesson": "MATH-L3-03-02",
+    "n": 2,
+    "text": "**Example 2 - four unit-circle points.** For π/6, the reference angle is π/6 in quadrant I, so (cos, sin) = (√3/2, 1/2). For 3π/4, the reference angle is π/4 in quadrant II; x is negative and y is positive, so the point is (-√2/2, √2/2). For 7π/6, the reference angle is π/6 in quadrant III; both coordinates are negative, so the point is (-√3/2, -1/2). For 5π/3, the reference angle is π/3 in quadrant IV; x is positive and y is negative, so the point is (1/2, -√3/2). Check each one on x² + y² = 1: 3/4 + 1/4 = 1, 1/2 + 1/2 = 1, 3/4 + 1/4 = 1 and 1/4 + 3/4 = 1."
+  },
+  {
+    "lesson": "MATH-L3-03-02",
+    "n": 3,
+    "text": "**Example 3 - arc length.** A circle has radius 12 cm and a central angle of 150°. Convert first: 150 × π/180 = 5π/6 radians. Then s = rθ = 12(5π/6) = 10π cm, approximately 31.42 cm. Check by the fraction of the circumference: 150/360 = 5/12, and (5/12)(2π × 12) = 10π cm. The formula s = rθ would give a different number if 150 were left in degrees."
+  },
+  {
+    "lesson": "MATH-L3-03-02",
+    "n": 4,
+    "text": "**Example 4 - negative and coterminal angles.** For θ = -π/3, add one full turn: -π/3 + 2π = 5π/3. That angle is in quadrant IV with reference angle π/3, so its unit-circle point is (1/2, -√3/2). Therefore cos(-π/3) = 1/2, sin(-π/3) = -√3/2 and tan(-π/3) = -√3. Check: (1/2)² + (-√3/2)² = 1."
+  },
+  {
+    "lesson": "MATH-L3-03-03",
+    "n": 1,
+    "text": "**Example 1 - read the parameters.** For y = 5 cos(π(t - 2)/8) + 10, compare with y = A cos(B(t - C)) + D: A = 5, B = π/8, C = 2 and D = 10. The amplitude is 5, the period is 2π/(π/8) = 16, the midline is y = 10, and the phase shift is 2 units right. The maximum is 15 at t = 2; the minimum is 5 at t = 10, half a period later, because cos(π) = -1. The graph rises 5 units above and falls 5 units below the midline."
+  },
+  {
+    "lesson": "MATH-L3-03-03",
+    "n": 2,
+    "text": "**Example 2 - build a tide model.** A tide is high at 4.2 m at t = 2 hours and low at 1.0 m at t = 8 hours. The high-to-low interval is half a period, so T = 12 hours and B = 2π/12 = π/6. The amplitude is (4.2 - 1.0)/2 = 1.6 m and the midline is (4.2 + 1.0)/2 = 2.6 m. Put the maximum at t = 2: h(t) = 2.6 + 1.6 cos(π(t - 2)/6). Check h(2) = 4.2, h(8) = 1.0 and h(14) = 4.2."
+  },
+  {
+    "lesson": "MATH-L3-03-03",
+    "n": 3,
+    "text": "**Example 3 - solve within a cycle.** A Ferris wheel has radius 10 m, centre height 12 m, and one revolution every 40 s. At t = 0 the rider is at the lowest point. The height is h(t) = 12 - 10 cos(πt/20): the negative cosine starts at the minimum, and B = 2π/40 = π/20. At h = 17, cos(πt/20) = -1/2, so the first two angles are 2π/3 and 4π/3. Thus t = 40/3 ≈ 13.3 s and t = 80/3 ≈ 26.7 s. Check: 12 - 10(-1/2) = 17."
+  },
+  {
+    "lesson": "MATH-L3-03-03",
+    "n": 4,
+    "text": "**Example 4 - model a daily cycle.** The temperature is 8°C at 04:00 and 20°C at 16:00, with a 24-hour cycle. The amplitude is 6°C and the midline is 14°C. With B = 2π/24 = π/12 and the maximum at t = 16, T(t) = 14 + 6 cos(π(t - 16)/12). Check T(16) = 20 and T(4) = 8. At 10:00, T(10) = 14 + 6 cos(-π/2) = 14°C; the temperature is also 14°C at 22:00."
+  },
+  {
+    "lesson": "MATH-L3-04-01",
+    "n": 1,
+    "text": "**Example 1 - arithmetic from a closed form.** For a_n = 7 + 4(n - 1), the first five terms are 7, 11, 15, 19 and 23. The common difference is d = 4 and a_1 = 7, so the recurrence is a_1 = 7, a_{n+1} = a_n + 4. The 20th term is a_20 = 7 + 4(19) = 83. Check backwards: a_20 - a_19 = 83 - 79 = 4."
+  },
+  {
+    "lesson": "MATH-L3-04-01",
+    "n": 2,
+    "text": "**Example 2 - geometric growth and a threshold.** The sequence 3, 6, 12, 24, ... has common ratio r = 2 because 6/3 = 12/6 = 2. With a_1 = 3, a_n = 3 · 2^(n - 1) and a_{n+1} = 2a_n. The 10th term is a_10 = 3 · 2^9 = 3 · 512 = 1536. The 9th term is 768, so the first term above 1000 is a_10."
+  },
+  {
+    "lesson": "MATH-L3-04-01",
+    "n": 3,
+    "text": "**Example 3 - classify, then write the form.** The sequence 5, 9, 13, 17 has common difference 4, so it is arithmetic with a_n = 4n + 1. The sequence 5, 15, 45, 135 has common ratio 3, so it is geometric with a_n = 5 · 3^(n - 1). The sequence 1, 4, 9, 16 has differences 3, 5, 7 and ratios 4, 2.25, about 1.78; it is neither. The squares fit a_n = n², but a finite list can be fitted by more than one rule, so classify from the constant difference or ratio rather than from a single guessed pattern."
+  },
+  {
+    "lesson": "MATH-L3-04-01",
+    "n": 4,
+    "text": "**Example 4 - compare salary offers.** Both offers start at $40,000. Offer A adds $2,000 per year: A_n = 40000 + 2000(n - 1). Offer B multiplies by 1.04: B_n = 40000(1.04)^(n - 1). In year 10, A = $58,000 and B ≈ $56,932, so A is higher. In year 20, A = $78,000 and B ≈ $84,274, so B has overtaken it. The arithmetic offer adds a fixed amount; the geometric offer compounds, so its long-run growth is faster."
+  },
+  {
+    "lesson": "MATH-L3-04-02",
+    "n": 1,
+    "text": "**Example 1 - pair an arithmetic series.** Find 3 + 7 + 11 + ... + 99. The difference is 4, so there are n = (99 - 3)/4 + 1 = 25 terms. The average of the first and last terms is (3 + 99)/2 = 51, and S_25 = 25 × 51 = 1275. Check by pairing: 3 + 99 = 102, 7 + 95 = 102, and so on; 12 pairs contribute 12 × 102 = 1224, and the middle term 51 gives 1275."
+  },
+  {
+    "lesson": "MATH-L3-04-02",
+    "n": 2,
+    "text": "**Example 2 - use the first term and difference.** Find the sum of the first 20 terms of 7, 11, 15, ... . Here a_1 = 7 and d = 4, so a_20 = 7 + 4(19) = 83. Then S_20 = 20/2(7 + 83) = 10 × 90 = 900. The equivalent formula gives S_20 = 20/2(2 × 7 + 19 × 4) = 10(14 + 76) = 900."
+  },
+  {
+    "lesson": "MATH-L3-04-02",
+    "n": 3,
+    "text": "**Example 3 - subtract a shifted geometric sum.** Evaluate 3 + 6 + 12 + ... + 1536. The ratio is 2, and 1536 = 3 × 2^9, so this is a 10-term series. Use S_n = a_1(1 - r^n)/(1 - r): S_10 = 3(1 - 2^10)/(1 - 2) = 3(1 - 1024)/(-1) = 3069. Check that the last term is 3 × 2^9 = 1536 and that the exponent is n = 10, not 9."
+  },
+  {
+    "lesson": "MATH-L3-04-02",
+    "n": 4,
+    "text": "**Example 4 - total a salary offer.** Two 20-year offers both start at $40,000. Offer A adds $2,000 each year, so its last salary is 40,000 + 2,000(19) = 78,000 and its total is S_A = 20/2(40,000 + 78,000) = $1,180,000. Offer B multiplies by 1.04 each year: S_B = 40,000(1.04^20 - 1)/(0.04) ≈ $1,191,123. The geometric offer pays about $11,123 more over 20 years, even though the arithmetic offer is higher early on. The total is a sum of terms, not the final term alone."
+  },
+  {
+    "lesson": "MATH-L3-04-03",
+    "n": 1,
+    "text": "**Example 1 - sum of the first n odd numbers.** Claim: for every n ≥ 1, 1 + 3 + 5 + ... + (2n - 1) = n². Base: n = 1 gives 1 = 1². Inductive hypothesis: assume for some k ≥ 1 that 1 + 3 + ... + (2k - 1) = k². Step: the next odd number is 2(k + 1) - 1 = 2k + 1, so the sum to k + 1 is k² + 2k + 1 = (k + 1)². The algebra uses the hypothesis exactly once. By induction, the claim holds for every n ≥ 1. Check n = 4: 1 + 3 + 5 + 7 = 16 = 4²."
+  },
+  {
+    "lesson": "MATH-L3-04-03",
+    "n": 2,
+    "text": "**Example 2 - divisibility.** Claim: 3 divides n³ - n for every n ≥ 1. Base: n = 1 gives 1 - 1 = 0 = 3 · 0. Hypothesis: assume k³ - k = 3m for some integer m. Step: (k + 1)³ - (k + 1) = k³ + 3k² + 3k + 1 - k - 1 = (k³ - k) + 3(k² + k) = 3m + 3(k² + k) = 3(m + k² + k). Since m + k² + k is an integer, 3 divides the k + 1 case. By induction, the claim holds for every n ≥ 1. Check n = 4: 64 - 4 = 60 = 3 · 20."
+  },
+  {
+    "lesson": "MATH-L3-04-03",
+    "n": 3,
+    "text": "**Example 3 - an inequality with a threshold.** Claim: 2^n > n² for every n ≥ 5. Base: n = 5 gives 32 > 25. Hypothesis: assume 2^k > k² for some k ≥ 5. Step: 2^(k + 1) = 2 · 2^k > 2k². For k ≥ 5, 2k² - (k + 1)² = k² - 2k - 1 = (k - 1)² - 2 > 0, so 2k² > (k + 1)². Therefore 2^(k + 1) > (k + 1)². By induction, the claim holds for every n ≥ 5. Note that the claim is false at n = 2 (4 = 4), n = 3 (8 < 9) and n = 4 (16 = 16), while it is true at n = 1. That is why the base must be 5 and the domain must be stated."
+  },
+  {
+    "lesson": "MATH-L3-04-03",
+    "n": 4,
+    "text": "**Example 4 - diagnose a flawed induction.** Claim: every horse in a group of n horses has the same colour, for every n ≥ 1. Base: n = 1 is trivial. Step: assume any group of k horses is monochromatic. Take k + 1 horses and remove one; the remaining k are monochromatic. Remove a different one; those k are also monochromatic. The two groups overlap, so all k + 1 horses have the same colour. The flaw appears at k = 1: removing one horse from a pair leaves a group of one, and removing the other leaves the other group of one. Two singleton groups need not overlap, so there is no common horse to force equal colours. The transition from P(1) to P(2) therefore fails, and the universal claim is false: two horses can differ. The base case is not enough; the step must work for every k in the domain, including k = 1."
+  },
+  {
+    "lesson": "MATH-L4-01-01",
+    "n": 1,
+    "text": "**Example 1 - factor a removable hole.** Evaluate lim_{x→3} (x² - 9)/(x - 3). Substitution gives 0/0. Factor the numerator: (x² - 9)/(x - 3) = (x - 3)(x + 3)/(x - 3) = x + 3 for x ≠ 3. The limit is 3 + 3 = 6. The original function is undefined at x = 3, so its graph has a hole at (3, 6); defining f(3) = 6 removes the discontinuity."
+  },
+  {
+    "lesson": "MATH-L4-01-01",
+    "n": 2,
+    "text": "**Example 2 - rationalize a radical.** Evaluate lim_{x→0} (√(x + 4) - 2)/x. Substitution gives 0/0. Multiply numerator and denominator by the conjugate √(x + 4) + 2: [(√(x + 4) - 2)(√(x + 4) + 2)]/[x(√(x + 4) + 2)] = [(x + 4) - 4]/[x(√(x + 4) + 2)] = x/[x(√(x + 4) + 2)]. For x ≠ 0, cancel x, leaving 1/(√(x + 4) + 2). The limit is 1/(√4 + 2) = 1/4."
+  },
+  {
+    "lesson": "MATH-L4-01-01",
+    "n": 3,
+    "text": "**Example 3 - compare one-sided limits.** Let f(x) = x + 1 for x < 2, and f(x) = x² for x ≥ 2. As x approaches 2 from the left, f(x) approaches 2 + 1 = 3. As x approaches 2 from the right, f(x) approaches 2² = 4. The one-sided limits disagree, so the two-sided limit does not exist. Also f(2) = 4, but that value cannot repair the mismatch. The graph has a jump discontinuity at x = 2."
+  },
+  {
+    "lesson": "MATH-L4-01-01",
+    "n": 4,
+    "text": "**Example 4 - infinite behaviour and a limit at infinity.** For lim_{x→2} 1/(x - 2)², the denominator is positive and approaches 0 from either side, so the reciprocal grows without bound: the limit is ∞. The function is undefined at 2, and the line x = 2 is a vertical asymptote. By contrast, lim_{x→2} 1/(x - 2) does not exist: it is -∞ from the left and +∞ from the right. For lim_{x→∞} (3x² + 2)/(x² - 5), divide numerator and denominator by x²: (3 + 2/x²)/(1 - 5/x²) → 3/1 = 3. The line y = 3 is a horizontal asymptote. The symbol ∞ describes unbounded growth, not a real limit."
+  },
+  {
+    "lesson": "MATH-L4-01-02",
+    "n": 1,
+    "text": "**Example 1 - power and sum rules.** Differentiate f(x) = 3x⁴ - 2x³ + 5x - 7. Differentiate each term: d/dx(3x⁴) = 12x³, d/dx(-2x³) = -6x², d/dx(5x) = 5, and d/dx(-7) = 0. Therefore f'(x) = 12x³ - 6x² + 5. The power rule lowers each exponent by one and multiplies by the old exponent; the constant term disappears."
+  },
+  {
+    "lesson": "MATH-L4-01-02",
+    "n": 2,
+    "text": "**Example 2 - product rule.** Differentiate f(x) = (x² + 1)(3x - 4). Let u = x² + 1 and v = 3x - 4, so u' = 2x and v' = 3. The product rule gives f' = u'v + uv' = 2x(3x - 4) + (x² + 1)(3) = 6x² - 8x + 3x² + 3 = 9x² - 8x + 3. Expand first as a check: f = 3x³ - 4x² + 3x - 4, whose derivative is 9x² - 8x + 3. The two methods agree."
+  },
+  {
+    "lesson": "MATH-L4-01-02",
+    "n": 3,
+    "text": "**Example 3 - quotient rule.** Differentiate f(x) = (2x + 1)/(x² + 3). Let u = 2x + 1 and v = x² + 3, so u' = 2 and v' = 2x. Then f' = (u'v - uv')/v² = [2(x² + 3) - (2x + 1)(2x)]/(x² + 3)² = (2x² + 6 - 4x² - 2x)/(x² + 3)² = (-2x² - 2x + 6)/(x² + 3)² = -2(x² + x - 3)/(x² + 3)². Check at x = 0: the quotient is 1/3 and the derivative is 6/9 = 2/3."
+  },
+  {
+    "lesson": "MATH-L4-01-02",
+    "n": 4,
+    "text": "**Example 4 - chain rule, including a radical.** Differentiate f(x) = (3x² + 1)⁵. The outer function is u⁵ and the inner function is u = 3x² + 1. The chain rule gives f'(x) = 5(3x² + 1)⁴ · d/dx(3x² + 1) = 5(3x² + 1)⁴ · 6x = 30x(3x² + 1)⁴. For g(x) = √(x² + 3x + 1), rewrite the radical as (x² + 3x + 1)^(1/2). Then g'(x) = (1/2)(x² + 3x + 1)^(-1/2) · (2x + 3) = (2x + 3)/(2√(x² + 3x + 1)). In both cases the inner derivative is part of the answer; omitting it is the most common chain-rule error."
+  },
+  {
+    "lesson": "MATH-L4-01-03",
+    "n": 1,
+    "text": "**Example 1 - optimise a pen with a fixed fence.** A rectangular pen uses a barn wall as one side and 40 m of fence for the other three sides. Let x be the length of each side perpendicular to the wall; the side parallel to the wall is 40 - 2x. The area is A(x) = x(40 - 2x) = 40x - 2x², with domain 0 < x < 20. Differentiate: A'(x) = 40 - 4x. Setting A' = 0 gives x = 10, and the parallel side is 40 - 20 = 20 m. The area is A(10) = 10 · 20 = 200 m². Since A''(x) = -4 < 0, the critical point is a maximum. As x approaches 0 or 20, the area approaches 0, so this is the global maximum on the feasible domain."
+  },
+  {
+    "lesson": "MATH-L4-01-03",
+    "n": 2,
+    "text": "**Example 2 - optimise an open-top box.** A 12 cm square sheet has an x cm square cut from each corner, and the flaps are folded up. The base is 12 - 2x on each side, so V(x) = x(12 - 2x)², with 0 < x < 6. Expand: V = 4x³ - 48x² + 144x. Then V'(x) = 12x² - 96x + 144 = 12(x² - 8x + 12) = 12(x - 2)(x - 6). The only critical point inside the domain is x = 2. The volume is V(2) = 2 · 8² = 128 cm³. Since V''(x) = 24x - 96 and V''(2) = -48 < 0, this is a maximum. The endpoints x = 0 and x = 6 give zero volume, so the critical point wins."
+  },
+  {
+    "lesson": "MATH-L4-01-03",
+    "n": 3,
+    "text": "**Example 3 - a sliding ladder.** A 5 m ladder leans against a vertical wall. The bottom slides away at 0.6 m/s. Let x be the distance from the wall to the bottom and y the height of the top. Then x² + y² = 25. When x = 3, y = 4. Differentiate with respect to time: 2x dx/dt + 2y dy/dt = 0, so dy/dt = -(x/y) dx/dt. Substituting x = 3, y = 4 and dx/dt = 0.6 gives dy/dt = -(3/4)(0.6) = -0.45 m/s. The top is falling at 0.45 m/s. The negative sign records the direction; the speed is 0.45 m/s."
+  },
+  {
+    "lesson": "MATH-L4-01-03",
+    "n": 4,
+    "text": "**Example 4 - an inflating balloon.** A spherical balloon inflates at 100 cm³/s. Its volume is V = (4/3)πr³. Differentiate with respect to time: dV/dt = 4πr² dr/dt. At r = 5 cm, 100 = 4π(25) dr/dt = 100π dr/dt, so dr/dt = 1/π ≈ 0.318 cm/s. The radius is increasing. Notice that V was differentiated while r was still a variable; substituting r = 5 into V first would produce a constant and a false rate of zero."
+  },
+  {
+    "lesson": "MATH-L4-02-01",
+    "n": 1,
+    "text": "**Example 1 - reverse the power rule term by term.** Find the general antiderivative of f(x) = 6x² - 4x + 5. Raise each exponent by one and divide by the new exponent: ∫6x² dx = 2x³, ∫-4x dx = -2x², and ∫5 dx = 5x. Therefore F(x) = 2x³ - 2x² + 5x + C. Differentiate to verify: F'(x) = 6x² - 4x + 5. The derivative of C is zero, so the check cannot recover C; that is why the family is necessary."
+  },
+  {
+    "lesson": "MATH-L4-02-01",
+    "n": 2,
+    "text": "**Example 2 - rewrite powers before integrating.** Find ∫(3/x² + 2√x) dx. Rewrite the integrand as 3x^(-2) + 2x^(1/2). Then ∫3x^(-2) dx = 3x^(-1)/(-1) = -3/x, and ∫2x^(1/2) dx = 2x^(3/2)/(3/2) = (4/3)x^(3/2). Thus F(x) = -3/x + (4/3)x^(3/2) + C. Differentiate: 3/x² + 2√x, because the derivative of (4/3)x^(3/2) is 2x^(1/2)."
+  },
+  {
+    "lesson": "MATH-L4-02-01",
+    "n": 3,
+    "text": "**Example 3 - use an initial condition.** Solve f'(x) = 4x - 3 with f(1) = 5. Integrate: f(x) = 2x² - 3x + C. Substitute the condition: f(1) = 2 - 3 + C = 5, so C = 6. The particular antiderivative is f(x) = 2x² - 3x + 6. Check both conditions: f'(x) = 4x - 3 and f(1) = 2 - 3 + 6 = 5."
+  },
+  {
+    "lesson": "MATH-L4-02-01",
+    "n": 4,
+    "text": "**Example 4 - integrate twice.** Solve f''(x) = 12x with f'(0) = 2 and f(1) = 5. First integrate: f'(x) = 6x² + C. The condition f'(0) = 2 gives C = 2, so f'(x) = 6x² + 2. Integrate again: f(x) = 2x³ + 2x + D. The condition f(1) = 5 gives 2 + 2 + D = 5, so D = 1. Therefore f(x) = 2x³ + 2x + 1. Verify: f'(x) = 6x² + 2, f'(0) = 2, f''(x) = 12x, and f(1) = 5."
+  },
+  {
+    "lesson": "MATH-L4-02-02",
+    "n": 1,
+    "text": "**Example 1 - evaluate a polynomial.** Evaluate ∫_1^4 (2x + 1) dx. An antiderivative is F(x) = x² + x. By the fundamental theorem, F(4) - F(1) = (16 + 4) - (1 + 1) = 20 - 2 = 18. Check with geometry: the graph is a trapezium with parallel vertical sides 3 and 9 and width 3, so its area is (3 + 9)/2 · 3 = 18."
+  },
+  {
+    "lesson": "MATH-L4-02-02",
+    "n": 2,
+    "text": "**Example 2 - integrate a radical.** Evaluate ∫_0^4 √x dx. Rewrite √x = x^(1/2), so F(x) = (2/3)x^(3/2). Then F(4) - F(0) = (2/3)(4^(3/2)) - 0 = (2/3)(8) = 16/3. The value is positive because the graph lies above the axis on the interval."
+  },
+  {
+    "lesson": "MATH-L4-02-02",
+    "n": 3,
+    "text": "**Example 3 - read a negative signed integral.** Evaluate ∫_0^3 (x² - 4) dx. An antiderivative is F(x) = x³/3 - 4x. Then F(3) - F(0) = (9 - 12) - 0 = -3. The function is negative on 0 < x < 2 and positive on 2 < x < 3. The negative part contributes -16/3 and the positive part contributes 7/3, so the net signed area is -3. The total geometric area is 16/3 + 7/3 = 23/3; the integral is not that total because the signs cancel."
+  },
+  {
+    "lesson": "MATH-L4-02-02",
+    "n": 4,
+    "text": "**Example 4 - integrate an absolute value by splitting.** Evaluate ∫_0^2 |x - 1| dx. Split at x = 1, where the sign changes: ∫_0^1 (1 - x) dx + ∫_1^2 (x - 1) dx. The first antiderivative is x - x²/2, evaluated from 0 to 1 gives 1/2. The second is x²/2 - x, evaluated from 1 to 2 gives (2 - 2) - (1/2 - 1) = 1/2. The integral is 1, the total area of two triangles with base 1 and height 1."
+  },
+  {
+    "lesson": "MATH-L4-02-03",
+    "n": 1,
+    "text": "**Example 1 - substitute an inner polynomial.** Evaluate ∫2x(x² + 1)^5 dx. Let u = x² + 1, so du = 2x dx. The integral becomes ∫u^5 du = u^6/6 + C. Back-substitute: (x² + 1)^6/6 + C. Differentiate to verify: 6(x² + 1)^5(2x)/6 = 2x(x² + 1)^5."
+  },
+  {
+    "lesson": "MATH-L4-02-03",
+    "n": 2,
+    "text": "**Example 2 - change the limits in a definite integral.** Evaluate ∫_0^2 x√(x² + 1) dx. Let u = x² + 1, so du = 2x dx and x dx = du/2. When x = 0, u = 1; when x = 2, u = 5. The integral becomes (1/2)∫_1^5 u^(1/2) du = (1/2)(2/3)[u^(3/2)]_1^5 = (1/3)(5√5 - 1). The answer is positive because the integrand is positive on the interval."
+  },
+  {
+    "lesson": "MATH-L4-02-03",
+    "n": 3,
+    "text": "**Example 3 - integrate a product by parts.** Evaluate ∫x e^x dx. Choose u = x and dv = e^x dx, so du = dx and v = e^x. Then ∫x e^x dx = x e^x - ∫e^x dx = x e^x - e^x + C = e^x(x - 1) + C. Differentiate: e^x(x - 1) + e^x = x e^x."
+  },
+  {
+    "lesson": "MATH-L4-02-03",
+    "n": 4,
+    "text": "**Example 4 - integrate a logarithm by parts.** Evaluate ∫ln x dx for x > 0. Choose u = ln x and dv = dx, so du = dx/x and v = x. Then ∫ln x dx = x ln x - ∫1 dx = x ln x - x + C. Differentiate: ln x + 1 - 1 = ln x. Taking dv = dx is the key move when the integrand is a logarithm alone."
+  },
+  {
+    "lesson": "MATH-L4-03-01",
+    "n": 1,
+    "text": "**Example 1 - count a sample space.** Roll two fair six-sided dice. The sample space has 36 ordered outcomes. The sum is 7 in the six pairs (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) and (6, 1), so P(sum = 7) = 6/36 = 1/6. By the complement rule, P(sum ≠ 7) = 1 - 1/6 = 5/6. The order matters: (1, 6) and (6, 1) are distinct outcomes in the sample space."
+  },
+  {
+    "lesson": "MATH-L4-03-01",
+    "n": 2,
+    "text": "**Example 2 - subtract the overlap.** Draw one card from a standard 52-card deck. Let H be “heart” and K be “king.” There are 13 hearts and 4 kings, but the king of hearts is in both events. Therefore P(H ∪ K) = P(H) + P(K) - P(H ∩ K) = 13/52 + 4/52 - 1/52 = 16/52 = 4/13. Without the subtraction, the king of hearts would be counted twice."
+  },
+  {
+    "lesson": "MATH-L4-03-01",
+    "n": 3,
+    "text": "**Example 3 - condition on a row or column.** In a group of 100 students, 60 study mathematics, 45 study science, and 30 study both. The conditional probability of mathematics given science is P(M|S) = 30/45 = 2/3, because the denominator is now the 45 science students, not all 100. The reverse conditional is P(S|M) = 30/60 = 1/2. The events are not independent: P(M)P(S) = 0.60 · 0.45 = 0.27, while P(M ∩ S) = 0.30. Equivalently, P(M|S) = 0.666... differs from P(M) = 0.60."
+  },
+  {
+    "lesson": "MATH-L4-03-01",
+    "n": 4,
+    "text": "**Example 4 - sample without replacement.** A bag has 5 red and 3 blue counters. Draw two without replacement. The first draw is red with probability 5/8. Given that the first is red, 4 red and 3 blue remain, so P(second red | first red) = 4/7. The multiplication rule gives P(both red) = (5/8)(4/7) = 20/56 = 5/14. The second draw is conditional because the first draw changed the composition of the bag."
+  },
+  {
+    "lesson": "MATH-L4-03-02",
+    "n": 1,
+    "text": "**Example 1 - centre with an outlier.** The values 4, 6, 6, 8, 10, 12, 40 have mean 86/7 ≈ 12.29, median 8, mode 6 and range 40 - 4 = 36. The value 40 pulls the mean above six of the seven observations, while the median stays at 8. Reporting only “mean 12.29” would misrepresent a typical observation; the median and the outlier together tell the more honest story."
+  },
+  {
+    "lesson": "MATH-L4-03-02",
+    "n": 2,
+    "text": "**Example 2 - sample standard deviation.** For 2, 2, 4, 6, 6, the mean is 4. The deviations are -2, -2, 0, 2, 2, and their squares sum to 16. With n = 5, the sample variance is 16/(5 - 1) = 4 and the sample standard deviation is s = 2. The values are in the original units; the variance would be in squared units."
+  },
+  {
+    "lesson": "MATH-L4-03-02",
+    "n": 3,
+    "text": "**Example 3 - five-number summary and IQR.** For 3, 5, 7, 8, 9, 11, 13, 15, the median is (8 + 9)/2 = 8.5. The lower half is 3, 5, 7, 8, so Q1 = (5 + 7)/2 = 6. The upper half is 9, 11, 13, 15, so Q3 = (11 + 13)/2 = 12. The IQR is 12 - 6 = 6 and the range is 15 - 3 = 12. The outlier fences are 6 - 1.5(6) = -3 and 12 + 1.5(6) = 21; every observation lies inside, so the 1.5 × IQR rule flags no outlier."
+  },
+  {
+    "lesson": "MATH-L4-03-02",
+    "n": 4,
+    "text": "**Example 4 - same centre, different spread.** Dataset A is 2, 2, 4, 6, 6 and dataset B is 3, 3, 4, 5, 5. Both have mean 4 and median 4. A has range 4 and sample standard deviation 2; B has range 2 and sample standard deviation 1. B is more consistent around the shared centre. The matching means alone would hide that difference, which is why centre and spread must be reported together."
+  },
+  {
+    "lesson": "MATH-L4-03-03",
+    "n": 1,
+    "text": "**Example 1 - a small-sample confidence interval.** A random sample of nine students studies a mean of 6.2 hours per week with sample standard deviation 1.5 hours. The standard error is 1.5/√9 = 0.5. For 95% confidence with 8 degrees of freedom, t* = 2.306. The margin of error is 2.306(0.5) = 1.153, so the interval is 6.2 ± 1.153, or about [5.05, 7.35] hours. We are 95% confident in the procedure that produced this interval; we do not say there is a 95% probability that the fixed population mean lies between those numbers."
+  },
+  {
+    "lesson": "MATH-L4-03-03",
+    "n": 2,
+    "text": "**Example 2 - confidence level changes width.** Using the same nine observations, a 90% interval has t* = 1.860 and margin 1.860(0.5) = 0.93, giving [5.27, 7.13]. The 95% interval is wider because it demands more coverage. The confidence level is a property of the method across repeated samples, not a score attached to one interval."
+  },
+  {
+    "lesson": "MATH-L4-03-03",
+    "n": 3,
+    "text": "**Example 3 - an association with a confounder.** An ice-cream shop observes that drowning deaths rise on days with higher ice-cream sales. The association is real in the data, but ice cream does not cause drowning. Hot weather increases both ice-cream sales and swimming, so temperature is a confounder. An observational association alone cannot separate the effect of ice cream from the effect of weather."
+  },
+  {
+    "lesson": "MATH-L4-03-03",
+    "n": 4,
+    "text": "**Example 4 - a randomized trial supports a scoped causal claim.** A tutoring programme randomly assigns 120 volunteers to tutoring or a control group. The tutored group gains 4.0 points more on average, with a 95% confidence interval of [1.2, 6.8]. Because assignment was random, the groups are balanced in expectation on measured and unmeasured confounders, so a causal conclusion is defensible for this population: “In this trial, tutoring caused an average gain of 4.0 points (95% CI 1.2 to 6.8) for students like those enrolled.” The result does not prove the same effect for every school, and compliance, blinding and test alignment still need to be reported."
+  },
+  {
+    "lesson": "MATH-L4-04-01",
+    "n": 1,
+    "text": "**Example 1 - matrix-vector multiplication.** Let A = [[2, -1], [3, 0]] and v = (1, 2). Then Av = (2(1) + (-1)(2), 3(1) + 0(2)) = (0, 3). The same result is the column combination 1(2, 3) + 2(-1, 0) = (0, 3), which shows that the columns of A are where the basis vectors are sent."
+  },
+  {
+    "lesson": "MATH-L4-04-01",
+    "n": 2,
+    "text": "**Example 2 - addition and scalar multiplication.** With A = [[2, -1], [3, 0]] and B = [[1, 4], [-2, 5]], A + B = [[3, 3], [1, 5]]. Also 2A - B = [[4, -2], [6, 0]] - [[1, 4], [-2, 5]] = [[3, -6], [8, -5]]. Addition is entrywise and requires equal dimensions; the scalar 2 multiplies every entry of A."
+  },
+  {
+    "lesson": "MATH-L4-04-01",
+    "n": 3,
+    "text": "**Example 3 - matrix multiplication is composition.** Let R = [[0, -1], [1, 0]] be a 90° counterclockwise rotation and S = [[2, 0], [0, 1]] be a horizontal stretch. Then SR = [[0, -2], [1, 0]] and RS = [[0, -1], [2, 0]]. The products are different. In SR, R acts first; in RS, S acts first. The notation is read from the inside out when applied to a column vector: (SR)v = S(Rv)."
+  },
+  {
+    "lesson": "MATH-L4-04-01",
+    "n": 4,
+    "text": "**Example 4 - verifying the composition with a diagram.** Apply both products to (1, 1). For SR, rotate first: (1, 1) → (-1, 1), then stretch horizontally: (-1, 1) → (-2, 1). For RS, stretch first: (1, 1) → (2, 1), then rotate: (2, 1) → (-1, 2). A diagram with arrows shows two different paths and two different endpoints: SR: (1, 1) --R--> (-1, 1) --S--> (-2, 1); RS: (1, 1) --S--> (2, 1) --R--> (-1, 2). The matrix product agrees with the diagram, and the order matters."
+  },
+  {
+    "lesson": "MATH-L4-04-02",
+    "n": 1,
+    "text": "**Example 1 - a 2 × 2 determinant and area.** For A = [[3, 1], [2, 4]], det(A) = 3(4) - 1(2) = 10. The columns (3, 2) and (1, 4) span a parallelogram of area 10, so the map scales area by 10. Since the determinant is nonzero, A is invertible: A⁻¹ = (1/10)[[4, -1], [-2, 3]]. Multiplying A by this matrix gives the identity, confirming the inverse."
+  },
+  {
+    "lesson": "MATH-L4-04-02",
+    "n": 2,
+    "text": "**Example 2 - a 3 × 3 determinant.** For A = [[2, 1, 0], [1, 3, 1], [0, 1, 2]], expand along the first row: det(A) = 2 det([[3, 1], [1, 2]]) - 1 det([[1, 1], [0, 2]]) + 0 det([[1, 3], [0, 1]]) = 2(6 - 1) - 1(2 - 0) + 0 = 8. The determinant is nonzero, so the columns are independent and the map scales signed volume by 8."
+  },
+  {
+    "lesson": "MATH-L4-04-02",
+    "n": 3,
+    "text": "**Example 3 - a unique solution from a determinant.** Solve 2x + y = 5 and x + 3y = 10. The coefficient determinant is D = 2(3) - 1(1) = 5. By Cramer's rule, D_x = det([[5, 1], [10, 3]]) = 15 - 10 = 5 and D_y = det([[2, 5], [1, 10]]) = 20 - 5 = 15. Thus x = 5/5 = 1 and y = 15/5 = 3. Checking: 2(1) + 3 = 5 and 1 + 3(3) = 10."
+  },
+  {
+    "lesson": "MATH-L4-04-02",
+    "n": 4,
+    "text": "**Example 4 - zero determinant still needs consistency.** The system x + 2y = 3, 2x + 4y = 6 has coefficient determinant 1(4) - 2(2) = 0. The second equation is twice the first, so the solutions are x = 3 - 2t, y = t for any real t: infinitely many. By contrast, x + 2y = 3, 2x + 4y = 8 also has determinant zero, but the second equation would require 6 = 8; there is no solution. The zero determinant rules out uniqueness, while the augmented system decides between the two remaining cases."
+  },
+  {
+    "lesson": "MATH-L4-04-03",
+    "n": 1,
+    "text": "**Example 1 - distinct real eigenpairs.** For A = [[4, 1], [2, 3]], tr(A) = 7 and det(A) = 10, so the characteristic equation is λ² - 7λ + 10 = 0, giving λ = 5 and λ = 2. For λ = 5, A - 5I = [[-1, 1], [2, -2]], so -x + y = 0 and v = (1, 1). For λ = 2, A - 2I = [[2, 1], [2, 1]], so 2x + y = 0 and v = (1, -2). Check: A(1, 1) = (5, 5) = 5(1, 1), and A(1, -2) = (2, -4) = 2(1, -2). A sketch shows the invariant lines y = x and y = -2x; each arrow stays on its line and is scaled."
+  },
+  {
+    "lesson": "MATH-L4-04-03",
+    "n": 2,
+    "text": "**Example 2 - a negative eigenvalue.** For the diagonal matrix A = [[3, 0], [0, -1]], the eigenvalues are 3 and -1, with eigenvectors e₁ = (1, 0) and e₂ = (0, 1). The x-direction is stretched by 3; the y-direction is reflected and left the same length because λ = -1. Both coordinate axes are invariant lines, but the y-arrow points the opposite way after the map."
+  },
+  {
+    "lesson": "MATH-L4-04-03",
+    "n": 3,
+    "text": "**Example 3 - a repeated eigenvalue with one direction.** For A = [[2, 1], [0, 2]], the characteristic equation is (2 - λ)² = 0, so λ = 2 has algebraic multiplicity 2. But A - 2I = [[0, 1], [0, 0]] forces y = 0, leaving only the eigenspace spanned by (1, 0). The geometric multiplicity is 1, so the matrix is defective. The map is a shear: most vectors acquire a vertical component and leave their original line."
+  },
+  {
+    "lesson": "MATH-L4-04-03",
+    "n": 4,
+    "text": "**Example 4 - a rotation with no real eigenvector.** For A = [[0, -1], [1, 0]], tr(A) = 0 and det(A) = 1, so λ² + 1 = 0. There are no real eigenvalues; the complex roots are ±i. The map is a 90° rotation, and every nonzero real vector changes direction. No real line through the origin is mapped to itself, so a real eigenvector sketch is impossible."
+  },
+  {
+    "lesson": "MATH-L5-01-01",
+    "n": 1,
+    "text": "**Example 1 - a polynomial gradient.** For f(x, y) = x²y + 3xy², differentiate with respect to x while holding y fixed: f_x = 2xy + 3y². Differentiate with respect to y while holding x fixed: f_y = x² + 6xy. At (1, 2), ∇f = (2(1)(2) + 3(2²), 1² + 6(1)(2)) = (4 + 12, 1 + 12) = (16, 13). The value is f(1, 2) = 2 + 12 = 14. The gradient points toward the greatest local increase, with maximum rate √425 = 5√17."
+  },
+  {
+    "lesson": "MATH-L5-01-01",
+    "n": 2,
+    "text": "**Example 2 - an exponential gradient and a level curve.** For g(x, y) = e^(xy), g_x = y e^(xy) and g_y = x e^(xy). At (0, 1), ∇g = (1, 0), so the greatest increase is currently in the positive x-direction and the y-component is flat to first order. The level curve through the point is e^(xy) = 1, or xy = 0; near (0, 1) it is the vertical line x = 0. The horizontal gradient is perpendicular to that vertical level curve."
+  },
+  {
+    "lesson": "MATH-L5-01-01",
+    "n": 3,
+    "text": "**Example 3 - a three-variable gradient.** For h(x, y, z) = x²y + yz², h_x = 2xy, h_y = x² + z² and h_z = 2yz. At (1, 2, 3), ∇h = (4, 1 + 9, 12) = (4, 10, 12). The gradient is a vector in three-dimensional input space and is normal to the level surface h = 20 through that point."
+  },
+  {
+    "lesson": "MATH-L5-01-01",
+    "n": 4,
+    "text": "**Example 4 - directional derivative and tangent plane.** For f(x, y) = x² + y² at (1, 2), ∇f = (2, 4) and f(1, 2) = 5. In the unit direction u = (3/5, 4/5), the directional derivative is ∇f · u = 2(3/5) + 4(4/5) = 22/5. The steepest ascent direction is (2, 4)/√20 = (1, 2)/√5, with maximum rate 2√5. The tangent plane is z = 5 + 2(x - 1) + 4(y - 2). The level curve through the point is the circle x² + y² = 5, and the gradient is its outward normal."
+  },
+  {
+    "lesson": "MATH-L5-01-02",
+    "n": 1,
+    "text": "**Example 1 - a product with a sum constraint.** Maximise f(x, y) = xy subject to x + y = 10 with x, y ≥ 0. Here ∇f = (y, x) and ∇g = (1, 1), so y = λ and x = λ. Thus x = y, and the constraint gives x = y = 5. The value is f(5, 5) = 25 and λ = 5. The boundary endpoints (0, 10) and (10, 0) give f = 0, so the interior point is the global maximum. On a contour plot, the hyperbola xy = 25 is tangent to the line x + y = 10 at (5, 5)."
+  },
+  {
+    "lesson": "MATH-L5-01-02",
+    "n": 2,
+    "text": "**Example 2 - closest point to the origin.** Minimise f(x, y) = x² + y² subject to x + 2y = 5. The condition (2x, 2y) = λ(1, 2) gives 2x = λ and 2y = 2λ, so y = 2x. Substituting into the constraint gives x + 4x = 5, hence x = 1 and y = 2. The minimum value is f(1, 2) = 5, and λ = 2. Geometrically, the circle x² + y² = 5 is tangent to the line at (1, 2), the closest point on the line to the origin."
+  },
+  {
+    "lesson": "MATH-L5-01-02",
+    "n": 3,
+    "text": "**Example 3 - checking the boundary.** Maximise f(x, y) = x²y subject to x + y = 6 with x, y ≥ 0. The conditions are 2xy = λ and x² = λ, so 2xy = x². Thus x = 0 or x = 2y. The case x = 0 lies on the boundary and gives f = 0. The interior case x = 2y, together with x + y = 6, gives y = 2 and x = 4. Then f(4, 2) = 32 and λ = 16. The endpoints (0, 6) and (6, 0) also give 0, so (4, 2) is the global maximum."
+  },
+  {
+    "lesson": "MATH-L5-01-02",
+    "n": 4,
+    "text": "**Example 4 - a Cobb-Douglas objective.** Maximise f(x, y) = √(xy) subject to 2x + 3y = 12 with x, y ≥ 0. The gradients are ∇f = (√y/(2√x), √x/(2√y)) and ∇g = (2, 3). Equating the ratios gives 3y = 2x. Substituting into the budget gives 2x + 2x = 12, so x = 3 and y = 2. The maximum value is √6, with λ = √6/12. The boundary axes give f = 0, so the interior tangency is the maximum. The contour xy = 6 is tangent to the budget line at (3, 2)."
+  },
+  {
+    "lesson": "MATH-L5-01-03",
+    "n": 1,
+    "text": "**Example 1 - a double integral over a rectangle.** Evaluate ∬_R (x + 2y) dA over R = [0, 2] × [0, 1]. Integrating in y first, the inner integral is xy + y² from y = 0 to y = 1, which gives x + 1. Then ∫₀² (x + 1) dx = x²/2 + x evaluated from 0 to 2, which is 2 + 2 = 4. Reversing the order gives the same result: ∫₀¹ (x²/2 + 2xy) from x = 0 to 2 is ∫₀¹ (2 + 4y) dy = 4."
+  },
+  {
+    "lesson": "MATH-L5-01-03",
+    "n": 2,
+    "text": "**Example 2 - a triangular region and a change of order.** Evaluate ∬_T x dA over the triangle 0 ≤ y ≤ x ≤ 1. With y first, the bounds are y = 0 to y = x and x = 0 to x = 1: ∫₀¹ ∫₀ˣ x dy dx = ∫₀¹ x² dx = 1/3. Reversing the order, x runs from y to 1 while y runs from 0 to 1: ∫₀¹ ∫_y¹ x dx dy = (1/2)∫₀¹ (1 - y²) dy = 1/2(1 - 1/3) = 1/3. The two descriptions cover the same triangle, so the values agree."
+  },
+  {
+    "lesson": "MATH-L5-01-03",
+    "n": 3,
+    "text": "**Example 3 - polar coordinates on a disk.** Evaluate ∬_D (x² + y²) dA over the unit disk. In polar coordinates x² + y² = r² and dA = r dr dθ, so the integral is ∫₀^{2π} ∫₀¹ r³ dr dθ = 2π(1/4) = π/2. The extra factor r is part of the area element; omitting it would give 2π/3, not π/2."
+  },
+  {
+    "lesson": "MATH-L5-01-03",
+    "n": 4,
+    "text": "**Example 4 - divergence and curl at two points.** For F(x, y) = (x², y), ∇ · F = 2x + 1 and ∇ × F = (0 - 0)k = 0. At (1, 2), the divergence is 3, so a small region there is a net source. At (-2, 1), the divergence is -3, so the same field is a net sink there. The arrows near (1, 2) spread apart in the x-direction, while those near (-2, 1) crowd together as x increases. The curl is zero everywhere, so the field has no local rotation; because the plane is simply connected, it is conservative, with potential x³/3 + y²/2."
+  },
+  {
+    "lesson": "MATH-L5-02-01",
+    "n": 1,
+    "text": "**Example 1 - exponential growth.** Solve dy/dx = 2xy with y(0) = 3. Separate: dy/y = 2x dx, so ln|y| = x² + C and y = Ce^{x²}. The equilibrium y = 0 was lost when dividing by y. The initial condition gives 3 = Ce⁰, so C = 3 and y = 3e^{x²}. This is valid for all real x, and differentiating gives y' = 6x e^{x²} = 2x(3e^{x²})."
+  },
+  {
+    "lesson": "MATH-L5-02-01",
+    "n": 2,
+    "text": "**Example 2 - an implicit family.** Solve dy/dx = x/y with y(0) = 2. Separate: y dy = x dx, so y²/2 = x²/2 + C, or y² - x² = K. The initial condition gives 4 - 0 = K, so y² - x² = 4. The positive branch satisfying y(0) = 2 is y = √(x² + 4), defined for all real x. The implicit relation contains both branches; the initial value selects one."
+  },
+  {
+    "lesson": "MATH-L5-02-01",
+    "n": 3,
+    "text": "**Example 3 - a finite-time blow-up.** Solve dy/dx = y² with y(0) = 1. Separate: dy/y² = dx, so -1/y = x + C and y = -1/(x + C). The equilibrium y = 0 is lost in the division. Using y(0) = 1 gives 1 = -1/C, so C = -1 and y = 1/(1 - x). The largest interval containing x = 0 is (-∞, 1); the solution tends to infinity as x approaches 1 from the left and is not defined at x = 1."
+  },
+  {
+    "lesson": "MATH-L5-02-01",
+    "n": 4,
+    "text": "**Example 4 - Newton cooling.** A body at 90°C cools in a room at 20°C according to dT/dt = -k(T - 20), with k > 0 and T(0) = 90. Separate: dT/(T - 20) = -k dt, so ln|T - 20| = -kt + C and T = 20 + Ce^{-kt}. The initial condition gives 90 = 20 + C, so C = 70 and T(t) = 20 + 70e^{-kt}. On t ≥ 0 the temperature decreases toward the room temperature 20°C, and the solution remains above 20°C."
+  },
+  {
+    "lesson": "MATH-L5-02-02",
+    "n": 1,
+    "text": "**Example 1 - distinct real roots.** Solve y'' - 5y' + 6y = 0 with y(0) = 1 and y'(0) = 0. The characteristic equation is r² - 5r + 6 = (r - 2)(r - 3) = 0, so r = 2 or r = 3. The basis is e^{2x}, e^{3x}, and y = C₁e^{2x} + C₂e^{3x}. The initial conditions give C₁ + C₂ = 1 and 2C₁ + 3C₂ = 0. Solving gives C₁ = 3 and C₂ = -2, so y = 3e^{2x} - 2e^{3x}. It satisfies y(0) = 1 and y'(0) = 6 - 6 = 0."
+  },
+  {
+    "lesson": "MATH-L5-02-02",
+    "n": 2,
+    "text": "**Example 2 - a repeated root.** Solve y'' - 4y' + 4y = 0 with y(0) = 2 and y'(0) = 1. The characteristic equation is r² - 4r + 4 = (r - 2)² = 0, so r = 2 is repeated. The basis is e^{2x}, xe^{2x}, and y = (C₁ + C₂x)e^{2x}. The first condition gives C₁ = 2. Differentiating gives y' = (2C₁ + C₂ + 2C₂x)e^{2x}, so y'(0) = 2C₁ + C₂ = 1. Thus 4 + C₂ = 1 and C₂ = -3, giving y = (2 - 3x)e^{2x}."
+  },
+  {
+    "lesson": "MATH-L5-02-02",
+    "n": 3,
+    "text": "**Example 3 - complex roots.** Solve y'' + 4y = 0 with y(0) = 1 and y'(0) = 2. The characteristic equation is r² + 4 = 0, so r = ±2i. The real basis is cos 2x, sin 2x, and y = C₁cos 2x + C₂sin 2x. The initial conditions give C₁ = 1 and 2C₂ = 2, so y = cos 2x + sin 2x. This is a pure oscillation with period π."
+  },
+  {
+    "lesson": "MATH-L5-02-02",
+    "n": 4,
+    "text": "**Example 4 - damped oscillation.** Solve y'' + 4y' + 5y = 0 with y(0) = 1 and y'(0) = 0. The characteristic equation is r² + 4r + 5 = 0, whose roots are -2 ± i. The basis is e^{-2x}cos x, e^{-2x}sin x, and y = e^{-2x}(C₁cos x + C₂sin x). The first condition gives C₁ = 1. Differentiating and evaluating at 0 gives -2C₁ + C₂ = 0, so C₂ = 2. Thus y = e^{-2x}(cos x + 2sin x), a damped oscillation tending to 0."
+  },
+  {
+    "lesson": "MATH-L5-02-03",
+    "n": 1,
+    "text": "**Example 1 - reading a direction field.** For y' = x + y, the segment at (0, 0) has slope 0, at (1, 1) it has slope 2, and at (-1, 0) it has slope -1. The isoclines are the lines x + y = c, on which every segment has slope c; the nullcline x + y = 0 consists of horizontal segments. A sketch shows solution curves crossing these lines with the indicated slopes. The general solution is y = Ce^x - x - 1, so the field's curves approach the particular line y = -x - 1 only when C = 0; other solutions bend away exponentially."
+  },
+  {
+    "lesson": "MATH-L5-02-03",
+    "n": 2,
+    "text": "**Example 2 - Euler versus the exact exponential.** Solve y' = y numerically from y(0) = 1 on [0, 1]. With h = 0.5, Euler gives y(0.5) = 1.5 and y(1) = 2.25, while e ≈ 2.71828, so the error at x = 1 is about 0.468. With h = 0.25, the values are 1.25, 1.5625, 1.953125 and 2.441406, giving an error of about 0.277. Halving the step nearly halves the final error, consistent with first-order global error. The approximation is always below the exact solution here because the tangent-line steps underestimate the convex exponential."
+  },
+  {
+    "lesson": "MATH-L5-02-03",
+    "n": 3,
+    "text": "**Example 3 - stability of a decaying solution.** For y' = -2y with y(0) = 1, the exact solution is e^{-2x}. Euler with h = 0.5 gives y(0.5) = 0, while the exact value is about 0.368, an error of 0.368. With h = 0.25, Euler gives 0.5 then 0.25, an error of about 0.118. The Euler multiplier is 1 - 2h: it is 0 at h = 0.5 and 0.5 at h = 0.25. If h > 1, the multiplier has magnitude greater than 1, so the numerical solution oscillates and grows even though the exact solution decays."
+  },
+  {
+    "lesson": "MATH-L5-02-03",
+    "n": 4,
+    "text": "**Example 4 - a logistic direction field.** For y' = y(1 - y), the equilibria are y = 0 and y = 1. Between them, y' is positive, so solutions rise toward 1; above 1, y' is negative, so they fall back toward 1; below 0, y' is negative, so they move away from 0. The isoclines satisfy y(1 - y) = c, with horizontal segments at the two equilibria and maximum slope 1/4 at y = 1/2. The field shows the characteristic logistic approach to 1 without solving the equation."
+  },
+  {
+    "lesson": "MATH-L5-03-01",
+    "n": 1,
+    "text": "**Example 1 - the implication truth table.** Let P be “it is raining” and Q be “the ground is wet.” The claim P → Q is false only in the row where P is true and Q is false. Its contrapositive, ¬Q → ¬P (“if the ground is not wet, it is not raining”), has the same truth values. The converse Q → P (“if the ground is wet, it is raining”) differs when the ground is wet for another reason, so it is not equivalent to the original."
+  },
+  {
+    "lesson": "MATH-L5-03-01",
+    "n": 2,
+    "text": "**Example 2 - negating quantified statements.** Let S(s, a) mean “student s submitted assignment a.” “Every student submitted at least one assignment” is ∀s ∃a S(s, a). Its negation is ∃s ∀a ¬S(s, a): some student submitted no assignment. “Some student submitted every assignment” is ∃s ∀a S(s, a); its negation is ∀s ∃a ¬S(s, a): every student missed at least one. These negations are not interchangeable. “No student submitted every assignment” is ∀s ∃a ¬S(s, a), whose negation is ∃s ∀a S(s, a)."
+  },
+  {
+    "lesson": "MATH-L5-03-01",
+    "n": 3,
+    "text": "**Example 3 - quantifier order changes the claim.** Over the real numbers, ∀x ∃y (y > x) is true: for any x, choose y = x + 1. The reversed claim ∃y ∀x (y > x) is false, because no real number is larger than every real number. In the first sentence y depends on x; in the second a single y must work for all x."
+  },
+  {
+    "lesson": "MATH-L5-03-01",
+    "n": 4,
+    "text": "**Example 4 - vacuous truth and a counterexample.** Over the real numbers, ∀x (x² < 0 → x = 7) is true vacuously: x² < 0 is never true, so the implication is true at every x. Its negation, ∃x (x² < 0 ∧ x ≠ 7), is false. By contrast, ∀n ∈ Z (n² > n) is false; n = 0 is a counterexample because 0² = 0 is not greater than 0. Its negation, ∃n ∈ Z (n² ≤ n), is true."
+  },
+  {
+    "lesson": "MATH-L5-03-02",
+    "n": 1,
+    "text": "**Example 1 - order, replacement and a complement.** A four-character code uses 26 uppercase letters or 10 digits. With replacement, each position has 36 choices, so there are 36^4 = 1,679,616 codes. Without replacement, the choices fall: 36 · 35 · 34 · 33 = 1,413,720. To count codes with at least one digit, count all codes and subtract codes made only of letters: 36^4 - 26^4 = 1,679,616 - 456,976 = 1,222,640. Counting the complement avoids splitting into the cases of one, two, three or four digits."
+  },
+  {
+    "lesson": "MATH-L5-03-02",
+    "n": 2,
+    "text": "**Example 2 - a committee is not a ranking.** From 10 students, the number of ways to choose a president, vice-president and secretary is P(10, 3) = 10 · 9 · 8 = 720. The number of ways to choose a three-person committee is C(10, 3) = 720/3! = 120, because each committee has 3! = 6 assignments of the three roles. More generally, P(n, r) = r! C(n, r). If two particular students refuse to serve together, subtract the committees containing both: C(8, 1) = 8, so 120 - 8 = 112 committees remain. The forbidden case is one subtraction rather than several cases."
+  },
+  {
+    "lesson": "MATH-L5-03-02",
+    "n": 3,
+    "text": "**Example 3 - repeated letters and lattice paths.** The letters of BANANA are six symbols with A repeated three times, N twice and B once. The number of distinct strings is 6!/(3! 2! 1!) = 720/(6 · 2) = 60. The division is necessary because swapping the three A's, or the two N's, gives the same word. The same multinomial count describes lattice paths: from (0, 0) to (4, 3) using only right and up steps, a path is a word with four R's and three U's, so there are C(7, 4) = 35 paths, equivalently 7!/(4! 3!) = 35."
+  },
+  {
+    "lesson": "MATH-L5-03-02",
+    "n": 4,
+    "text": "**Example 4 - a bridge inspection as a graph.** Let vertices A, B, C, D and E be junctions and let edges AB, AC, AD, AE, BC, CD and DE be roads. The degrees are deg(A) = 4, deg(B) = 2, deg(C) = 3, deg(D) = 3 and deg(E) = 2. Their sum is 14 = 2 · 7, matching seven edges. The graph is connected and has exactly two odd-degree vertices, C and D, so an Euler trail must start at one of them and end at the other. One such trail is C-A-B-C-D-A-E-D; it uses each edge once. No Euler circuit exists, because a circuit requires every degree to be even. Adding a road between C and D would make every degree even and create a circuit."
+  },
+  {
+    "lesson": "MATH-L5-03-03",
+    "n": 1,
+    "text": "**Example 1 - a direct proof.** Let a and b be odd integers. By definition, a = 2m + 1 and b = 2n + 1 for integers m and n. Then ab = (2m + 1)(2n + 1) = 4mn + 2m + 2n + 1 = 2(2mn + m + n) + 1. Since 2mn + m + n is an integer, ab has the form 2k + 1 and is odd. The proof assumes only the definitions of odd and integer multiplication, and it ends with the claimed parity. **Example 2 - a proof by contrapositive.** Claim: for every integer n, if n^3 is even, then n is even. The contrapositive is: if n is odd, then n^3 is odd. Let n = 2k + 1. Then n^3 = 8k^3 + 12k^2 + 6k + 1 = 2(4k^3 + 6k^2 + 3k) + 1, which is odd. The contrapositive is true, so the original implication is true. This argument does not prove that every even number is a cube; that would be the converse, which is false. **Example 3 - a proof by contradiction.** Claim: √3 is irrational. Suppose otherwise that √3 = a/b, where a and b are positive integers with gcd(a, b) = 1. Squaring gives 3b^2 = a^2, so 3 divides a^2. Because 3 is prime, 3 divides a; write a = 3k. Substituting gives 3b^2 = 9k^2, so b^2 = 3k^2. Then 3 divides b^2, hence 3 divides b. Thus 3 divides both a and b, contradicting gcd(a, b) = 1. No such reduced fraction exists, so √3 is irrational. **Example 4 - a combinatorial proof.** Claim: for every integer n ≥ 1, C(n + 1, 2) = C(n, 2) + n. Let S = {1, 2, ..., n + 1}. The left side counts the two-element subsets of S. Partition these subsets according to whether they contain n + 1. A two-element subset not containing n + 1 is a pair from {1, ..., n}, giving C(n, 2). A two-element subset containing n + 1 is determined by choosing its other member from the n remaining elements, giving n. The two cases are disjoint and exhaust all pairs, so the counts add to the left side. **Procedure.** Write the claim with its quantifiers and domain. Name the method and the assumptions. For a direct proof, unwind definitions and derive the conclusion. For a contrapositive, write the negated conclusion as the new hypothesis and the negated hypothesis as the new conclusion. For a contradiction, state the exact negation you assume and identify the impossible consequence. For cases, prove that the cases are exhaustive and handle each one. For induction, verify the base and use the inductive hypothesis explicitly in the step. For a combinatorial proof, define the set being counted and show that the two counts are complete and non-overlapping. Finish by checking that the last line is the original claim, not its converse or a special case."
+  },
+  {
+    "lesson": "MATH-L5-04-01",
+    "n": 1,
+    "text": "**Example 1 - bisection on x^2 - 2.** On [1, 2], f(1) = -1 and f(2) = 2, so a root is bracketed. The first midpoint is 1.5, where f(1.5) = 0.25, so the new bracket is [1, 1.5]. The next midpoints are 1.25, 1.375 and 1.4375, with brackets [1.25, 1.5], [1.375, 1.5] and [1.375, 1.4375]. After four halvings the bracket width is 0.0625, so every point in it is within 0.0625 of √2. The last midpoint 1.4375 has actual error about 0.0233, while √2 ≈ 1.41421356. Each additional halving reduces the bracket and the guaranteed error by a factor of two."
+  },
+  {
+    "lesson": "MATH-L5-04-01",
+    "n": 2,
+    "text": "**Example 2 - Newton on the same root.** Start at x_0 = 2. Since f'(x) = 2x, the iteration is x_{n+1} = x_n - (x_n^2 - 2)/(2x_n). The iterates are 1.5, 1.41666667, 1.41421569 and 1.41421356, with errors about 0.0858, 0.00245, 2.12 × 10^-6 and 1.6 × 10^-12. Four Newton steps reach far beyond the accuracy of four bisection steps, but each Newton step needs both f and f'. The improvement is quadratic because the root is simple and the derivative is nonzero there."
+  },
+  {
+    "lesson": "MATH-L5-04-01",
+    "n": 3,
+    "text": "**Example 3 - a Newton cycle.** For f(x) = x^3 - 2x + 2 and f'(x) = 3x^2 - 2, start at x_0 = 0. Then x_1 = 0 - 2/(-2) = 1. At x_1 = 1, f(1) = 1 and f'(1) = 1, so x_2 = 0. The iterates alternate 0, 1, 0, 1 and never approach the real root near -1.769. The tangent steps are well defined, so this is not a derivative-zero failure; it is a bad basin of attraction. A bracketed safeguard would reject the jump and fall back to bisection."
+  },
+  {
+    "lesson": "MATH-L5-04-01",
+    "n": 4,
+    "text": "**Example 4 - a double root.** Let f(x) = (x - 1)^2. The root is 1, but f(x) ≥ 0 everywhere, so no interval has a sign change and bisection cannot start. Newton from x_0 = 2 gives x_{n+1} = x_n - (x_n - 1)^2/(2(x_n - 1)) = (x_n + 1)/2, producing 1.5, 1.25, 1.125 and 1.0625. The distance to the root halves at every step: convergence is linear, not quadratic, because the root has multiplicity two. If the multiplicity is known, the modified step x - 2f(x)/f'(x) restores quadratic convergence."
+  },
+  {
+    "lesson": "MATH-L5-04-02",
+    "n": 1,
+    "text": "**Example 1 - trapezoid on a parabola.** For f(x) = x^2 on [0, 1] with n = 2, h = 0.5 and the nodes are 0, 0.5 and 1. Then T_2 = 0.5[0/2 + 0.25 + 1/2] = 0.375. The exact integral is 1/3 ≈ 0.333333, so the error is 0.041667. Halving h again would reduce this error by roughly a factor of four for a smooth quadratic."
+  },
+  {
+    "lesson": "MATH-L5-04-02",
+    "n": 2,
+    "text": "**Example 2 - Simpson on the same parabola.** With n = 2, S_2 = (0.5/3)[0 + 4(0.25) + 1] = (0.5/3)(2) = 1/3. Simpson is exact here because the integrand is a polynomial of degree at most three. This is not evidence that every Simpson result is exact: it reflects the rule's degree of exactness, while the trapezoid rule is exact only through degree one."
+  },
+  {
+    "lesson": "MATH-L5-04-02",
+    "n": 3,
+    "text": "**Example 3 - a smooth exponential.** For f(x) = e^x on [0, 1] with n = 4, h = 0.25. The trapezoid value is 1.727221905 and the Simpson value is 1.718318842. The exact value is e - 1 ≈ 1.718281828. The errors are about 8.94 × 10^-3 for trapezoid and 3.70 × 10^-5 for Simpson. Both rules use five function values, but Simpson's fourth-order error is much smaller on this smooth integrand."
+  },
+  {
+    "lesson": "MATH-L5-04-02",
+    "n": 4,
+    "text": "**Example 4 - a narrow peak.** Let f(x) = 1/(1 + 25(x - 1/2)^2) on [0, 1]. Its exact integral is (2/5) arctan(2.5) ≈ 0.47611598. With n = 4, the trapezoid value is 0.479604710, with error 0.00348873, while Simpson gives 0.449817774, with error -0.02629821. Simpson is worse at this coarse grid because the peak is poorly resolved and the high-order asymptotic has not taken over. At n = 8 Simpson still has error -0.00272961; by n = 16 its error is -2.04 × 10^-5, now better than trapezoid's -3.09 × 10^-4. Refinement or adaptivity, not the label “higher order,” decides the result."
+  },
+  {
+    "lesson": "MATH-L5-04-03",
+    "n": 1,
+    "text": "**Example 1 - a bounded linear program.** Maximise P = 3x + 2y subject to x + y ≤ 4, x ≤ 2, y ≤ 3 and x, y ≥ 0. The feasible vertices are (0, 0), (2, 0), (2, 2), (1, 3) and (0, 3). The objective values are 0, 6, 10, 9 and 6, so the maximum is 10 at (2, 2). Both x + y = 4 and x = 2 are binding there. Checking the vertices is sufficient because the feasible region is a bounded polygon and the objective is linear."
+  },
+  {
+    "lesson": "MATH-L5-04-03",
+    "n": 2,
+    "text": "**Example 2 - an unbounded feasible region.** Minimise C = 2x + 3y subject to x + y ≥ 4, x + 2y ≥ 6 and x, y ≥ 0. The feasible region is unbounded toward the upper right, but the positive objective still has a minimum. Its vertices are (0, 4), (2, 2) and (6, 0), with costs 12, 10 and 12. The minimum is 10 at (2, 2). Unboundedness of the region is not the same as unboundedness of the objective."
+  },
+  {
+    "lesson": "MATH-L5-04-03",
+    "n": 3,
+    "text": "**Example 3 - one-dimensional gradient descent.** For f(x) = x^2, the gradient is 2x and the iteration is x_{k+1} = (1 - 2α)x_k. With α = 0.1, the factor is 0.8: starting at 1 gives 1, 0.8, 0.64, 0.512, a slow geometric decrease. With α = 1.1, the factor is -1.2: the iterates are 1, -1.2, 1.44, -1.728, so they oscillate and grow. The stability condition |1 - 2α| < 1 is 0 < α < 1. At α = 1 the iterates cycle between 1 and -1."
+  },
+  {
+    "lesson": "MATH-L5-04-03",
+    "n": 4,
+    "text": "**Example 4 - one step, two curvatures.** For f(x, y) = x^2 + 4y^2, the gradient is (2x, 8y). With α = 0.1 and start (1, 1), the iterates are (0.8, 0.2), then (0.64, 0.04): x decreases slowly while y collapses quickly. With α = 0.3, the first step is (0.4, -1.4), then (0.16, 1.96): x still decays, but y alternates and grows. The stability limit is α < 2/8 = 0.25, set by the steep y curvature. A single learning rate cannot be chosen from the shallow direction alone."
+  },
+  {
+    "lesson": "MATH-L5-05-01",
+    "n": 1,
+    "text": "**Example 1 - a monotone sequence and its supremum.** Let a_n = 1 - 1/n for n ≥ 1. The terms are 0, 1/2, 2/3, 3/4, ...; they increase because a_{n+1} - a_n = 1/[n(n+1)] > 0, and a_n < 1 for every n. The set S = {a_n} is nonempty and bounded above, so completeness gives L = sup S. For ε > 0, choose N > 1/ε; then a_N = 1 - 1/N > 1 - ε, so L cannot be below 1; since 1 is an upper bound, L = 1. Equivalently, for n ≥ N, |a_n - 1| = 1/n ≤ 1/N < ε. The supremum is not attained: no finite n gives a_n = 1. This is the monotone convergence theorem in a concrete case, with completeness used only to produce the supremum."
+  },
+  {
+    "lesson": "MATH-L5-05-01",
+    "n": 2,
+    "text": "**Example 2 - a rational set with no rational supremum.** Let A = {q ∈ Q : q > 0 and q^2 < 2}. It is nonempty (1 ∈ A) and bounded above in Q by 2. Suppose u ∈ Q is an upper bound. If u^2 < 2, choose a rational δ > 0 small enough that (u + δ)^2 < 2; then u + δ ∈ A, so u is not an upper bound. For instance, take δ < (2 - u^2)/(2u + 1). If u^2 = 2, then u is a rational whose square is 2, which is impossible. Hence every rational upper bound has u^2 > 2. But then for a sufficiently small rational δ > 0, v = u - δ is still positive and v^2 > 2: expanding gives v^2 = u^2 - 2uδ + δ^2 > u^2 - 2uδ, and choosing δ < (u^2 - 2)/(2u) makes this greater than 2. Thus v is a smaller rational upper bound, contradicting that u was least. So A has no least upper bound in Q. The same gap appears in the sequence of decimal truncations of sqrt(2): it increases, is bounded above, is Cauchy, and has no rational limit."
+  },
+  {
+    "lesson": "MATH-L5-05-01",
+    "n": 3,
+    "text": "**Example 3 - a recurrence that produces sqrt(2).** Define x_1 = 2 and x_{n+1} = (x_n + 2/x_n)/2. The first terms are 2, 1.5, 17/12 ≈ 1.4166667 and 577/408 ≈ 1.4142157. Every term is positive, and x_n > 1: x_1 = 2, and if x > 1 then x + 2/x - 2 = ((x - 1)^2 + 1)/x > 0, so (x + 2/x)/2 > 1. If x_n^2 > 2, then x_{n+1}^2 - 2 = ((x_n^2 - 2)/(2x_n))^2 > 0, and x_{n+1} < x_n because the inequality (x_n + 2/x_n)/2 < x_n is equivalent to x_n^2 > 2. Since x_1^2 = 4 > 2, induction gives x_n^2 > 2 and x_{n+1} < x_n for every n. The sequence is decreasing and bounded below by 1, so completeness gives a limit L. Taking limits in the recurrence gives L = (L + 2/L)/2, hence L^2 = 2. Because L ≥ 1, L = sqrt(2). The limit is not assumed in advance: completeness supplies it, and the algebra identifies it. In Q the same rational terms form a Cauchy sequence with no rational limit."
+  },
+  {
+    "lesson": "MATH-L5-05-01",
+    "n": 4,
+    "text": "**Example 4 - bounded is not Cauchy.** Let a_n = (-1)^n. It is bounded between -1 and 1, but |a_{n+1} - a_n| = 2 for every n. With ε = 1, no N can make all later terms within 1 of one another, so the sequence is not Cauchy. It also has no limit: the even subsequence is constantly 1 and the odd subsequence is constantly -1. Completeness guarantees that Cauchy sequences converge; it does not guarantee that bounded sequences do. Bolzano–Weierstrass supplies a convergent subsequence here, not convergence of the whole sequence."
+  },
+  {
+    "lesson": "MATH-L5-05-02",
+    "n": 1,
+    "text": "**Example 1 - Z is a ring, not a field.** Under addition, Z has identity 0 and inverse -n; addition is associative and commutative, so (Z, +) is an abelian group. Under multiplication, 1 is an identity and multiplication is associative and distributive over addition, so Z is a commutative ring with identity. But 2 has no inverse: if 2x = 1 with x ∈ Z, the left side is even and the right side odd. Thus Z is not a field. The units are only 1 and -1."
+  },
+  {
+    "lesson": "MATH-L5-05-02",
+    "n": 2,
+    "text": "**Example 2 - Q is a field.** Addition is an abelian group with identity 0 and inverse -a/b. Multiplication of nonzero rationals is associative and commutative, with identity 1; the inverse of a/b ≠ 0 is b/a, also rational. Distributivity holds. For nonzero a/b and c/d, (a/b)(c/d) = 0 would imply ac = 0; since a and c are nonzero, ac ≠ 0. Thus Q has no zero divisors, every nonzero element is a unit, and Q is a field."
+  },
+  {
+    "lesson": "MATH-L5-05-02",
+    "n": 3,
+    "text": "**Example 3 - Z/6Z is a ring with zero divisors.** The classes are 0, 1, 2, 3, 4 and 5, with addition and multiplication modulo 6. Addition has identity 0 and inverses -a; multiplication is associative, commutative and distributive. The identity is 1. But 2·3 = 6 ≡ 0, so 2 and 3 are zero divisors and cancellation by 2 fails: 2·0 ≡ 2·3. The class 2 has no inverse because 2k is even modulo 6, while 1 is odd; checking k = 0, 1, 2, 3, 4, 5 confirms none works. The units are 1 and 5. Therefore Z/6Z is neither an integral domain nor a field."
+  },
+  {
+    "lesson": "MATH-L5-05-02",
+    "n": 4,
+    "text": "**Example 4 - Z/5Z is a field.** The nonzero classes are 1, 2, 3 and 4. Their inverses are 1, 3, 2 and 4 because 2·3 = 6 ≡ 1 and 4·4 = 16 ≡ 1. Every nonzero element has an inverse, multiplication is commutative and distributive over addition, and 1 ≠ 0. Hence Z/5Z is a field. The contrast with 6 is not about size: 4 is composite, and Z/4Z fails because 2·2 = 4 ≡ 0. For n > 1, the residue ring Z/nZ is a field exactly when n is prime."
+  },
+  {
+    "lesson": "MATH-L5-05-03",
+    "n": 1,
+    "text": "**Example 1 - Euclid and Bézout.** Compute gcd(252, 105). The divisions are 252 = 2·105 + 42, 105 = 2·42 + 21 and 42 = 2·21 + 0, so the gcd is 21. Back-substitution gives 21 = 105 - 2·42 = 105 - 2(252 - 2·105) = 5·105 - 2·252. The coefficients 5 and -2 certify the gcd as an integer combination; this is what makes the inverse computation in the next example possible."
+  },
+  {
+    "lesson": "MATH-L5-05-03",
+    "n": 2,
+    "text": "**Example 2 - a modular inverse.** Find 17^{-1} mod 101. Euclid gives 101 = 5·17 + 16 and 17 = 1·16 + 1. Back-substituting, 1 = 17 - 16 = 17 - (101 - 5·17) = 6·17 - 101. Therefore 6·17 ≡ 1 (mod 101), so the inverse is 6. Direct multiplication verifies 17·6 = 102 ≡ 1. The inverse exists because gcd(17, 101) = 1; for example, 6 has no inverse modulo 9 because gcd(6, 9) = 3."
+  },
+  {
+    "lesson": "MATH-L5-05-03",
+    "n": 3,
+    "text": "**Example 3 - a toy RSA round trip.** Take p = 61, q = 53, so n = 3233 and φ(n) = 60·52 = 3120. Choose e = 17, which is coprime to 3120. The extended Euclidean algorithm gives d = 2753, and 17·2753 = 46801 = 15·3120 + 1. Encrypt m = 65: c ≡ 65^17 ≡ 2790 (mod 3233). Decrypt: 2790^2753 ≡ 65 (mod 3233). The arithmetic works, but n is tiny; an attacker can factor it immediately, and raw RSA is deterministic."
+  },
+  {
+    "lesson": "MATH-L5-05-03",
+    "n": 4,
+    "text": "**Example 4 - a toy Diffie–Hellman exchange.** Let p = 23, g = 5, Alice's secret a = 6 and Bob's secret b = 15. Alice sends A = 5^6 ≡ 8 (mod 23), and Bob sends B = 5^15 ≡ 19. Alice computes 19^6 ≡ 2, and Bob computes 8^15 ≡ 2, so both share the key 2. An eavesdropper can find a or b by trying all exponents because p is small. A real protocol needs a large standardized group, fresh ephemeral secrets, authentication and a careful threat model; without authentication, a man-in-the-middle can establish separate keys with each party."
+  },
+  {
+    "lesson": "MATH-L5-06-01",
+    "n": 1,
+    "text": "**Example 1 - z² is entire.** For f(z) = z², write u = x² - y² and v = 2xy. Then u_x = 2x = v_y and u_y = -2y = -v_x, so the Cauchy–Riemann equations hold at every point. The partial derivatives are continuous, so f is analytic on the whole plane. Differentiating gives f'(z) = 2z. The complex derivative exists from every direction, not just along the real and imaginary axes."
+  },
+  {
+    "lesson": "MATH-L5-06-01",
+    "n": 2,
+    "text": "**Example 2 - z̄ is nowhere analytic.** For g(z) = z̄ = x - iy, u = x and v = -y. Then u_x = 1, u_y = 0, v_x = 0 and v_y = -1. The equation u_x = v_y would require 1 = -1, so the Cauchy–Riemann equations fail at every point. The function is real differentiable, with real Jacobian [[1,0],[0,-1]], but it has no complex derivative anywhere. A real Jacobian is not enough; the linear map must be multiplication by a complex number."
+  },
+  {
+    "lesson": "MATH-L5-06-01",
+    "n": 3,
+    "text": "**Example 3 - two simple poles.** Evaluate ∮_{|z|=2} (z + 1)/(z² + 1) dz counterclockwise. The poles are z = i and z = -i, both inside the contour. The residue at i is (i + 1)/(2i) = (1 - i)/2, and the residue at -i is (1 + i)/2. Their sum is 1, so the residue theorem gives 2πi. The individual residues are complex, but their sum is real in this example."
+  },
+  {
+    "lesson": "MATH-L5-06-01",
+    "n": 4,
+    "text": "**Example 4 - a real integral by residues.** Evaluate I = ∫_0^{2π} dθ/(5 + 4cos θ). Put z = e^{iθ}, so cos θ = (z + z^{-1})/2 and dθ = dz/(iz). The denominator becomes (2z² + 5z + 2)/z, and the integral becomes (1/i)∮ dz/[(2z + 1)(z + 2)] over the unit circle. Only z = -1/2 lies inside. The residue of 1/(2z² + 5z + 2) at -1/2 is 1/(4z + 5) evaluated there, which is 1/3. Hence I = (1/i)·2πi·(1/3) = 2π/3. The pole at z = -2 is outside and contributes nothing."
+  },
+  {
+    "lesson": "MATH-L5-06-02",
+    "n": 1,
+    "text": "**Example 1 - entropy of a skewed source.** A source emits four symbols with probabilities 1/2, 1/4, 1/8 and 1/8. The self-informations are 1, 2, 3 and 3 bits, so H = (1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3) = 0.5 + 0.5 + 0.375 + 0.375 = 1.75 bits per symbol. A fixed-length code for four symbols uses 2 bits per symbol, so it has 0.25 bits per symbol of redundancy. The entropy is below log2 4 = 2 because the source is not uniform; the skew is exactly what a variable-length code can exploit."
+  },
+  {
+    "lesson": "MATH-L5-06-02",
+    "n": 2,
+    "text": "**Example 2 - Huffman coding reaches the bound.** For the same probabilities, merge the two 1/8 symbols into a 1/4 node, merge the two 1/4 nodes into a 1/2 node, and merge the two 1/2 nodes at the root. Assigning 0, 10, 110 and 111 gives lengths 1, 2, 3 and 3. The expected length is (1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3) = 1.75 bits per symbol, exactly H. The Kraft sum is 1/2 + 1/4 + 1/8 + 1/8 = 1, so the code is complete and prefix-free. Compared with fixed-length coding, it saves 0.25 bits per symbol, but only because the probabilities were known and stable."
+  },
+  {
+    "lesson": "MATH-L5-06-02",
+    "n": 3,
+    "text": "**Example 3 - a noisy channel and repetition.** A BSC has crossover p = 0.1. Its binary entropy is H(0.1) = -0.1 log2(0.1) - 0.9 log2(0.9) ≈ 0.469 bits, so its capacity is C = 1 - H(0.1) ≈ 0.531 bits per channel use. A threefold repetition code sends each bit three times and decodes by majority. It fails when at least two bits flip, with probability 3(0.1)^2(0.9) + (0.1)^3 = 0.027 + 0.001 = 0.028. The code rate is 1/3, below capacity, yet the residual error is still 2.8%. The theorem promises that some long block code can approach capacity; it does not certify this short repetition scheme."
+  },
+  {
+    "lesson": "MATH-L5-06-02",
+    "n": 4,
+    "text": "**Example 4 - Hamming distance and a block code.** A Hamming(7,4) code carries four data bits in seven, at rate 4/7 ≈ 0.571, and has minimum Hamming distance 3. Distance 3 corrects one error, or detects two if the receiver only detects rather than corrects. Under single-error decoding at p = 0.1, the block is correct only when 0 or 1 bit flips: (0.9)^7 + 7(0.1)(0.9)^6 ≈ 0.8503. The block error probability is therefore about 0.1497. Since 0.571 exceeds the capacity 0.531 at p = 0.1, this rate cannot be asymptotically reliable on this channel. The large finite-block error is consistent with the converse, not a violation of it."
+  },
+  {
+    "lesson": "MATH-L5-06-03",
+    "n": 1,
+    "text": "**Example 1 - two parameters, one baseline.** Take y = ax/(b + x) with a = 10, b = 2 and x = 8. Then y = 80/10 = 8. The partial derivatives are ∂y/∂a = x/(b + x) = 0.8 and ∂y/∂b = -ax/(b + x)^2 = -80/100 = -0.8. Their magnitudes are equal, but their elasticities are not: E_a = (0.8)(10/8) = 1 and E_b = (-0.8)(2/8) = -0.2. A 1% increase in a changes y by about 1%, while a 1% increase in b changes y by about -0.2%. The raw derivative compares one unit of each parameter; the elasticity compares one percent."
+  },
+  {
+    "lesson": "MATH-L5-06-03",
+    "n": 2,
+    "text": "**Example 2 - a 10% one-at-a-time table.** Around the same baseline, a = 9 gives y = 7.2, a -10% change, and a = 11 gives 8.8, a +10% change. For b, b = 1.8 gives 80/9.8 = 8.163265, a +2.0408% change, while b = 2.2 gives 80/10.2 = 7.843137, a -1.9608% change. The ranking by absolute percentage effect is a at 10%, then b at about 2%. The two b perturbations are not exactly symmetric because the response is curved and 10% is not infinitesimal. The local elasticity -0.2 correctly predicts the sign and approximate size, but the exact finite changes show the asymmetry that a tangent hides."
+  },
+  {
+    "lesson": "MATH-L5-06-03",
+    "n": 3,
+    "text": "**Example 3 - sensitivity versus uncertainty.** At the baseline, σ_a = 0.5 and σ_b = 0.2, assumed independent. The first-order variance is (0.8)^2(0.5)^2 + (-0.8)^2(0.2)^2 = 0.16 + 0.0256 = 0.1856, so σ_y ≈ 0.431, or about 5.39% of y = 8. Although b has a 10% relative uncertainty and a has only 5%, a still dominates because its elasticity is five times larger. The calculation is local: it linearizes the model, ignores correlations and assumes small errors. A parameter can be sensitive without being uncertain, and uncertain without being influential."
+  },
+  {
+    "lesson": "MATH-L5-06-03",
+    "n": 4,
+    "text": "**Example 4 - the operating point changes the answer.** For b = 2, E_b = -b/(b + x). At x = 0.5, E_b = -0.8; a 10% increase in b lowers y from 2 to about 1.85185, a drop of 7.41%. At x = 2, E_b = -0.5 and the 10% change lowers y from 5 to about 4.7619, a drop of 4.76%. At x = 98, E_b = -0.02 and the same percentage change lowers y from 9.8 to about 9.78044, a drop of only 0.20%. High-input data sit near the plateau and mostly identify a; low-input data lie on the rising part and carry more information about b. A calibration range that covers only the plateau can leave b weakly identified even if the fitted curve looks smooth."
+  },
+  {
+    "lesson": "MATH-L5-07-01",
+    "n": 1,
+    "text": "**Example 1 - the Euclidean baseline.** A right triangle with legs 3 and 4 has hypotenuse 5, area 6 and angle sum π. Its Gaussian curvature is 0, so Gauss–Bonnet gives zero excess. Through a point not on a given line there is exactly one parallel. These facts are not universal laws of all surfaces; they are consequences of the Euclidean metric and the parallel postulate."
+  },
+  {
+    "lesson": "MATH-L5-07-01",
+    "n": 2,
+    "text": "**Example 2 - a spherical octant.** On the unit sphere, take the triangle with vertices e1, e2 and e3. Its sides lie on great circles, each of length π/2, and each interior angle is π/2. The angle sum is 3π/2, so the excess is π/2. The octant is one eighth of the sphere, with area 4π/8 = π/2. Since K = 1, Gauss–Bonnet gives K·area = π/2, matching the excess. Every pair of great circles intersects, so the sphere has no parallel geodesics."
+  },
+  {
+    "lesson": "MATH-L5-07-01",
+    "n": 3,
+    "text": "**Example 3 - a spherical distance calculation.** On the unit sphere, take a = π/3, b = π/4 and included angle C = π/2. The spherical law of cosines gives cos c = cos(π/3)cos(π/4) + sin(π/3)sin(π/4)cos(π/2) = (1/2)(√2/2) = √2/4. Thus c = arccos(√2/4) ≈ 1.2094. The Euclidean hypotenuse with the same numeric side lengths would be sqrt((π/3)^2 + (π/4)^2) ≈ 1.3090. Positive curvature makes this geodesic shorter, and the triangle's angle sum is greater than π."
+  },
+  {
+    "lesson": "MATH-L5-07-01",
+    "n": 4,
+    "text": "**Example 4 - hyperbolic defect and parallels.** In hyperbolic geometry with K = -1, an equilateral triangle with angles π/4 has sum 3π/4 and defect π/4. Gauss–Bonnet gives (-1)·area = -π/4, so the area is π/4. Its side length is arcosh(1 + √2) ≈ 1.529. Through a point not on a geodesic there are infinitely many geodesics that do not meet the original one. The Poincaré disk can draw the configuration, but it distorts lengths; angles are preserved while geodesic distances are not ordinary Euclidean distances in the drawing."
+  },
+  {
+    "lesson": "MATH-L5-07-02",
+    "n": 1,
+    "text": "**Example 1 - sphere versus torus.** The surface of a cube has V = 8, E = 12 and F = 6, so χ = 8 - 12 + 6 = 2. A torus made from a 3 by 3 grid with opposite sides identified has V = 9, E = 18 and F = 9, so χ = 9 - 18 + 9 = 0. Euler characteristic is a homeomorphism invariant. If the sphere and torus were homeomorphic, their Euler characteristics would be equal; since 2 ≠ 0, no homeomorphism exists. The cube is not special: any cell decomposition of the sphere gives 2."
+  },
+  {
+    "lesson": "MATH-L5-07-02",
+    "n": 2,
+    "text": "**Example 2 - the torus and the Klein bottle.** Both are closed connected surfaces with χ = 0, so Euler characteristic cannot separate them. A torus is orientable, while a Klein bottle is not. In a square model, identify opposite edges in the same direction to obtain a torus, or reverse one pair to obtain a Klein bottle; the reversal creates a Möbius-like orientation flip. Orientability is a topological invariant, so the two surfaces are not homeomorphic. This is the key warning: a difference in an invariant proves separation, but equality of one invariant proves nothing."
+  },
+  {
+    "lesson": "MATH-L5-07-02",
+    "n": 3,
+    "text": "**Example 3 - five surfaces in one table.** Sphere: orientable, b = 0, g = 0, χ = 2. Torus: orientable, b = 0, g = 1, χ = 0. Disk: orientable, b = 1, g = 0, χ = 1. Möbius band: nonorientable, b = 1, k = 1, χ = 0. Klein bottle: nonorientable, b = 0, k = 2, χ = 0. The formulas χ = 2 - 2g - b and χ = 2 - k - b produce these values. The sphere and torus differ by genus; the disk and Möbius band both have one boundary but differ in orientability; the Möbius band and Klein bottle are both nonorientable but differ in boundary and crosscap number."
+  },
+  {
+    "lesson": "MATH-L5-07-02",
+    "n": 4,
+    "text": "**Example 4 - a continuous bijection that is not a homeomorphism.** Define f: [0,1) → S¹ by f(t) = e^{2πit}. It wraps the interval once around the circle, so it is continuous and bijective. The domain is not compact, because the sequence 1 - 1/n has no limit inside [0,1), while the circle is compact. A homeomorphism preserves compactness, so f cannot be a homeomorphism. The inverse fails at (1,0): a small arc around that point pulls back to a one-sided interval, which is not open in [0,1). Continuity of the map does not automatically give continuity of the inverse."
+  },
+  {
+    "lesson": "MATH-L5-07-03",
+    "n": 1,
+    "text": "**Example 1 - a sphere of radius 2.** Parametrize the sphere by X(θ,φ) = 2(sinφ cosθ, sinφ sinθ, cosφ). Its principal curvatures are k1 = k2 = 1/2 with the outward normal. Thus K = 1/4 and H = 1/2. The area is 4πR² = 16π, so ∫K dA = (1/4)(16π) = 4π. Since χ = 2, Gauss–Bonnet gives 2πχ = 4π as well. Positive curvature is spread uniformly, and its total is fixed by the topology."
+  },
+  {
+    "lesson": "MATH-L5-07-03",
+    "n": 2,
+    "text": "**Example 2 - a cylinder of radius 2.** Parametrize the cylinder by (2cosθ, 2sinθ, z). The circumferential principal curvature is 1/2 and the axial one is 0, so K = 0 and H = 1/4. The metric is 4dθ² + dz². Mapping (θ,z) to the plane coordinates (2θ,z) preserves this metric exactly. A helix (2cos 3t, 2sin 3t, t) unrolls to the straight line (6t, t), so it is a geodesic. The cylinder looks curved from outside, but its intrinsic Gaussian curvature is zero."
+  },
+  {
+    "lesson": "MATH-L5-07-03",
+    "n": 3,
+    "text": "**Example 3 - a torus with R = 3 and r = 1.** For the parametrization x = (R + r cos v)cos u, y = (R + r cos v)sin u, z = r sin v, the Gaussian curvature is K = cos v/[r(R + r cos v)]. At the outer equator v = 0, K = 1/4. At the inner equator v = π, K = -1/2. At the top circle v = π/2, K = 0. The outer half is positively curved, the inner half negatively curved, and the total integral is zero because χ = 0. The sign changes are real features of the surface, not artifacts of a drawing."
+  },
+  {
+    "lesson": "MATH-L5-07-03",
+    "n": 4,
+    "text": "**Example 4 - why a flat map must distort.** A sphere of radius 6371 km has K = 1/R² ≈ 2.46 × 10^-8 km^-2. The plane has K = 0. If a map preserved all distances on an open patch, it would be a local isometry and the Theorema Egregium would force the two Gaussian curvatures to agree. They do not. Therefore every flat map distorts distance somewhere. A projection may preserve angles, preserve area, or keep a chosen family of curves simple, but it cannot preserve the full metric. The obstruction is local, so it cannot be removed by choosing a clever global layout."
+  },
+  {
+    "lesson": "MATH-L5-08-01",
+    "n": 1,
+    "text": "**Example 1 - congruence partitions the integers.** Define a ~ b on Z when 3 divides a - b. Reflexivity is immediate because a - a = 0. Symmetry follows by negating a - b, and transitivity follows because (a - b) + (b - c) = a - c. The equivalence classes are [0], [1] and [2], the three residue classes modulo 3. Every integer lies in exactly one class, so the relation partitions Z. This relation is not a function: one input has many related outputs."
+  },
+  {
+    "lesson": "MATH-L5-08-01",
+    "n": 2,
+    "text": "**Example 2 - three functions, three behaviours.** Let f: N → N be f(n) = n + 1. It is injective, because n + 1 = m + 1 implies n = m, but it is not surjective because 0 is not in its image. Let g: Z → Z be g(n) = n + 3. It is bijective, with inverse g⁻¹(m) = m - 3. Let h: R → [0,∞) be h(x) = x². It is surjective, since every y ≥ 0 is (√y)², but it is not injective because h(2) = h(-2). A bijection is precisely a function that has a two-sided inverse."
+  },
+  {
+    "lesson": "MATH-L5-08-01",
+    "n": 3,
+    "text": "**Example 3 - the integers and evens are countable.** Define f: N → Z by f(0) = 0, f(2m) = m and f(2m - 1) = -m for m ≥ 1. The values are 0, -1, 1, -2, 2, -3, 3, ...; every integer appears exactly once, so f is a bijection. The map e: N → E, e(n) = 2n, is a bijection onto the even integers, so a proper subset E has the same cardinality as N. The Hilbert hotel shift n ↦ n + 1 is another bijection from N onto its positive elements. Infinite sets can absorb new guests without changing cardinality."
+  },
+  {
+    "lesson": "MATH-L5-08-01",
+    "n": 4,
+    "text": "**Example 4 - Cantor's diagonal argument.** Suppose the reals in (0,1) can be listed as x₁, x₂, x₃, ... and write xₙ = 0.dₙ₁dₙ₂dₙ₃... . Construct y = 0.e₁e₂e₃... by setting eₙ = 1 when dₙₙ ≠ 1, and eₙ = 2 when dₙₙ = 1. Then y differs from xₙ at the nth decimal place for every n, so y is not on the list. The digits 1 and 2 avoid the ambiguity between, for example, 0.4999... and 0.5000... . Therefore no enumeration of (0,1) is complete. Since x ↦ tan(π(x - 1/2)) is a bijection (0,1) → R, the real line is uncountable. The power set P(N) is also uncountable: the diagonal set differs from every proposed subset at its own index."
+  },
+  {
+    "lesson": "MATH-L5-08-02",
+    "n": 1,
+    "text": "**Example 1 - a truth-table equivalence.** For P → Q and ¬P ∨ Q, the four rows are: P true Q true gives T and T; P true Q false gives F and F; P false Q true gives T and T; P false Q false gives T and T. The two columns agree, so (P → Q) ↔ (¬P ∨ Q) is a tautology. This equivalence explains why the conditional is false only in the row with a true antecedent and a false consequent."
+  },
+  {
+    "lesson": "MATH-L5-08-02",
+    "n": 2,
+    "text": "**Example 2 - a countermodel.** The argument P → Q, Q, therefore P is invalid. Choose P false and Q true. Then P → Q is true because its antecedent is false, and Q is true, but the conclusion P is false. This assignment satisfies both premises and falsifies the conclusion, so it is a countermodel. By contrast, P → Q, ¬Q, therefore ¬P is valid by modus tollens: if P were true, Q would be true, contradicting ¬Q. The difference is the direction of the inference, not the truth of the conditional alone."
+  },
+  {
+    "lesson": "MATH-L5-08-02",
+    "n": 3,
+    "text": "**Example 3 - quantifier order.** Let the domain be {a,b}, and let L(x,y) mean x loves y. Suppose L(a,b) and L(b,a) are true, while the self-pairs are false. Then ∀x∃y L(x,y) is true: a loves b and b loves a. But ∃y∀x L(x,y) is false: no single person is loved by both a and b. The first formula lets the loved person depend on the lover; the second requires one universal witness. Negating the first gives ∃x∀y ¬L(x,y), meaning some person loves nobody."
+  },
+  {
+    "lesson": "MATH-L5-08-02",
+    "n": 4,
+    "text": "**Example 4 - scope in a proverb.** “All that glitters is not gold” can be formalised as ∀x(G(x) → ¬A(x)), meaning nothing that glitters is gold. It can also be read as ¬∀x(G(x) → A(x)), equivalent to ∃x(G(x) ∧ ¬A(x)), meaning at least one glittering thing is not gold. The first excludes all glittering gold; the second permits some. If there are no glittering objects, the first is vacuously true while the second is false, so the readings are not equivalent. The ambiguity belongs to the English sentence; the formal formulas are precise."
+  },
+  {
+    "lesson": "MATH-L5-08-03",
+    "n": 1,
+    "text": "**Example 1 — tracing a binary successor.** Let M have states q0, q1 and qH, alphabet {0,1,␣}, with q0 scanning right over 0 and 1 and moving to q1 on blank. In q1, a 1 is changed to 0 and the head moves left, a 0 is changed to 1 and qH is entered while the head moves right, and a blank is changed to 1 with qH entered and the head moved right. qH has no transitions. Write a configuration as tape, state and head index, with cell 0 at the left. On 101 the tape starts as ␣101␣ at head 1. q0 scans the three bits to the blank at index 4, q1 reads the final 1, writes 0 and moves left, then reads the 0 at index 2, writes 1 and halts at qH. The final tape is ␣110␣. On 111, q1 carries through all three 1s and leaves ␣000␣, reads the blank at index 0, writes 1 and halts with tape 1000␣. The trace is a proof of this run because each row follows one transition, and every row can be checked independently."
+  },
+  {
+    "lesson": "MATH-L5-08-03",
+    "n": 2,
+    "text": "**Example 2 — the halting contradiction.** Assume a total decider H for HALT. Define D(⟨M⟩) to loop forever when H(⟨M⟩,⟨M⟩) says M halts, and to halt at once when H says M loops. Ask whether D halts on ⟨D⟩. If it halts, H classified it as looping, so by construction it loops. If it loops, H classified it as halting, so by construction it halts. Both branches contradict the assumption that H is a correct decider. Therefore no such H exists. The diagonal is explicit: H's table would have a row and column for D, and D is built to flip the diagonal entry."
+  },
+  {
+    "lesson": "MATH-L5-08-03",
+    "n": 3,
+    "text": "**Example 3 — reduction from HALT to HALTε.** Let HALTε = {⟨M⟩ : M halts on the empty input ε}. Given ⟨M,w⟩, construct M_w that erases whatever is on its tape, writes w, and then simulates M. The construction is a finite edit of the description and does not depend on running M. If M halts on w, then M_w reaches the simulation and halts on ε; if M loops on w, then M_w loops on ε. Thus ⟨M,w⟩ ∈ HALT exactly when ⟨M_w⟩ ∈ HALTε. If HALTε were decidable, composing its decider with the computable map ⟨M,w⟩ ↦ ⟨M_w⟩ would decide HALT. Since HALT is undecidable, HALTε is undecidable. The reduction preserves both answers; proving only that halting maps to halting would not be enough."
+  },
+  {
+    "lesson": "MATH-L5-08-03",
+    "n": 4,
+    "text": "**Example 4 — why arithmetic cannot be both complete and sound.** Let F be an effectively axiomatized theory strong enough to represent primitive recursive functions, and suppose F is consistent, complete and sound. To decide whether M halts on w, enumerate proofs in F until one proves “M halts on w” or “M does not halt on w”. Completeness guarantees that one appears, effectiveness makes the search mechanical, and soundness guarantees that the answer is true. That would decide HALT, which is impossible. Gödel's diagonal lemma makes the gap sharper. Let Prov_F(x) mean that some number codes a proof of the formula with code x. The lemma gives G with F ⊢ G ↔ ¬Prov_F(⌜G⌝). If F proves G, the proof makes Prov_F(⌜G⌝) provable, so the equivalence proves ¬G, contradicting consistency. Hence F does not prove G; because G says exactly that, G is true in the standard model. If F is Σ1-sound, it cannot prove ¬G either, so G is independent. The same encoding yields the second theorem: a consistent F of this kind cannot prove its own consistency. Incompleteness is not the claim that every true sentence is unprovable; it identifies a specific sentence that escapes the system."
+  },
+  {
+    "lesson": "MATH-L5-09-01",
+    "n": 1,
+    "text": "**Example 1 — a two-step weather distribution.** Let the states be S (sunny), C (cloudy) and R (rainy), with rows indexed by the current state: P = [[0.6,0.3,0.1],[0.2,0.5,0.3],[0.1,0.4,0.5]]. Every row sums to 1. Start with π0 = (1/2,3/10,1/5). Then π1 = π0P = (19/50,19/50,6/25) = (0.38,0.38,0.24). Applying P again gives π2 = π1P = (41/125,2/5,34/125) = (0.328,0.400,0.272). As an independent check, P² = [[43/100,37/100,1/5],[1/4,43/100,8/25],[19/100,43/100,19/50]], and π0P² gives the same vector. The matrix P² collects two-step transition probabilities by summing over the unobserved intermediate state; that is why the matrix product is needed."
+  },
+  {
+    "lesson": "MATH-L5-09-01",
+    "n": 2,
+    "text": "**Example 2 — solving for the stationary law.** Write π = (s,c,r). The equation πP = π gives 0.4s = 0.2c + 0.1r, 0.5c = 0.3s + 0.4r and 0.5r = 0.1s + 0.3c. The first equation gives r = 4s - 2c, while the third gives r = 0.2s + 0.6c. Equating them gives 3.8s = 2.6c, so c = 19s/13. Then r = 14s/13. Thus s:c:r = 13:19:14, and normalization gives π = (13/46,19/46,14/46) = (0.28261,0.41304,0.30435). Check the first column: 0.6(13/46) + 0.2(19/46) + 0.1(14/46) = (7.8 + 3.8 + 1.4)/46 = 13/46. The other columns give 19/46 and 14/46. The chain is not reversible: π_S P_SC = 3.9/46 while π_C P_CS = 3.8/46, so detailed balance fails even though stationarity holds."
+  },
+  {
+    "lesson": "MATH-L5-09-01",
+    "n": 3,
+    "text": "**Example 3 — why the convergence hypotheses matter.** The deterministic three-cycle Q = [[0,1,0],[0,0,1],[1,0,0]] has the uniform stationary distribution (1/3,1/3,1/3), because πQ rotates the coordinates and uniform is unchanged. But from (1,0,0) the law is (0,1,0) after one step, (0,0,1) after two and (1,0,0) after three. It never converges, because the chain has period 3. The reducible chain R = [[1/2,1/2,0],[1/2,1/2,0],[0,0,1]] stays in the first two states if it starts there and stays at the third state if it starts there. Its stationary distributions are (1-t)(1/2,1/2,0) + t(0,0,1) for 0 ≤ t ≤ 1, so the stationary law is not unique and the long-run answer depends on the initial class. These examples show why irreducible and aperiodic are hypotheses, not decoration."
+  },
+  {
+    "lesson": "MATH-L5-09-01",
+    "n": 4,
+    "text": "**Example 4 — a simulation check with uncertainty.** For the weather chain, run 40 independent batches of 2,000 steps after a 500-step burn-in, starting at S, with random seed 2026. The batch means average to (0.28284,0.41599,0.30118) for (S,C,R). Their standard errors are (0.00267,0.00154,0.00226), giving approximate 95% intervals (0.2776,0.2881), (0.4130,0.4190) and (0.2967,0.3056). All three intervals contain the exact stationary values (0.28261,0.41304,0.30435). The batches reduce the dependence problem, but batch means are not perfectly independent and the intervals are approximate. A single long run would need an autocorrelation-aware standard error. The simulation supports the implementation and the order of magnitude; it does not prove the convergence theorem."
+  },
+  {
+    "lesson": "MATH-L5-09-02",
+    "n": 1,
+    "text": "**Example 1 — simulation of mean displacement.** Simulate independent simple symmetric walks with random seed 2026. For n = 100 and 20,000 paths, the sample mean displacement is 0.1328, the sample standard deviation is 10.0081, and the standard error is 10.0081/√20000 = 0.0708. The approximate 95% interval is (-0.0059, 0.2715), which contains 0. The sample standard deviation is close to √100 = 10. For n = 400 with 10,000 paths, the mean is 0.2390 and the standard deviation is 19.9530, so the scaled standard deviation is 19.9530/20 = 0.9976. For n = 1600 with 4,000 paths, the mean is 0.5690, the standard deviation is 40.2982, and the scaled standard deviation is 40.2982/40 = 1.0075. The means for the larger runs are within their standard errors of 0. The simulation supports the mean-zero and √n-variance predictions; it does not prove recurrence or a distributional limit."
+  },
+  {
+    "lesson": "MATH-L5-09-02",
+    "n": 2,
+    "text": "**Example 2 — two martingales and a bad scale.** Let X_{n+1} be the next ±1 increment. Then E[S_{n+1} | F_n] = S_n + E[X_{n+1}] = S_n, so S_n is a martingale. For the square, E[S_{n+1}² - (n+1) | F_n] = S_n² + 2S_n(0) + 1 - n - 1 = S_n² - n, so the compensated square is a martingale. The square alone is a submartingale: its conditional expectation is S_n² + 1. The exponential e^{θS_n}/(cosh θ)^n is a martingale because E[e^{θX}] = cosh θ. By contrast, E[S_{n+1}/√(n+1) | F_n] = S_n/√(n+1), which differs from S_n/√n unless S_n = 0. The scaled sequence is therefore not a martingale in n. For fixed N, S_k/√N is a martingale in k, which is the normalization used in the Brownian limit."
+  },
+  {
+    "lesson": "MATH-L5-09-02",
+    "n": 3,
+    "text": "**Example 3 — Brownian scaling.** Simulate N = 10,000 steps and scale the path by 1/√N = 1/100. A seeded path ends at 244, has maximum 247 and minimum -39; after scaling its endpoint is 2.44 and its range is from -0.39 to 2.47. An N(0,1) endpoint of 2.44 is large but plausible for one path. The limit process has covariance E[B_sB_t] = min(s,t) and quadratic variation 1 over [0,1]. The discrete path has jumps of size 1/100 after scaling, while the limit is continuous; Donsker's theorem supplies the convergence in distribution, not a claim that one simulated path is a Brownian path. Brownian paths are almost surely nowhere differentiable, so a smooth interpolation drawn through the points is a visualization device, not the mathematical object."
+  },
+  {
+    "lesson": "MATH-L5-09-02",
+    "n": 4,
+    "text": "**Example 4 — recurrence without finite expected time.** Let τ be the first n with S_n = 1. The walk reaches 1 with probability 1, but E[τ] = ∞. If optional stopping applied, it would give E[S_τ] = E[S_0] = 0, while S_τ = 1. The contradiction identifies a missing hypothesis: τ is not bounded, and the stopped martingale is not uniformly integrable. The walk returns to every state almost surely, but the expected waiting time is infinite. A simulation that stops when it first reaches 1 will show many successes, but it cannot estimate the infinite mean by averaging finite runs. Recurrence is a statement about probability 1, not a promise about a short wait."
+  },
+  {
+    "lesson": "MATH-L5-09-03",
+    "n": 1,
+    "text": "**Example 1 — a dyadic source that meets the bound exactly.** Let p = (1/2,1/4,1/8,1/8). The entropy is H = (1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3) = 1.75 bits. The prefix code A=0, B=10, C=110, D=111 has lengths 1,2,3,3. Its expected length is L = (1/2)(1) + (1/4)(2) + (1/8)(3) + (1/8)(3) = 1.75, exactly H. Kraft's sum is 1/2 + 1/4 + 1/8 + 1/8 = 1, so the code tree is full. The equality is special: the probabilities are negative powers of two, so every ideal length -log2 p_i is already an integer."
+  },
+  {
+    "lesson": "MATH-L5-09-03",
+    "n": 2,
+    "text": "**Example 2 — a Huffman code with a positive gap.** Let p = (0.4,0.2,0.2,0.1,0.1) for A through E. One Huffman merge sequence is D+E = 0.2, B+C = 0.4, A+(D+E) = 0.6, then the two remaining nodes. This gives lengths 2,2,2,3,3; one assignment is A=10, B=00, C=01, D=110, E=111. The expected length is L = 0.4(2) + 0.2(2) + 0.2(2) + 0.1(3) + 0.1(3) = 2.2 bits. The entropy is H = 2.12193 bits, so H ≤ L < H+1 and the gap is about 0.078 bits. Swapping B and C, complementing every bit, or choosing another tie at a merge produces a different optimal tree with the same expected length."
+  },
+  {
+    "lesson": "MATH-L5-09-03",
+    "n": 3,
+    "text": "**Example 3 — integer lengths and non-uniqueness.** For three equally likely symbols, H = log2 3 = 1.58496 bits. A Huffman tree combines two symbols, then combines that node with the third, producing lengths 1,2,2. The code A=0, B=10, C=11 has L = (1+2+2)/3 = 5/3 = 1.66667 bits, so the gap is about 0.0817 bits. Kraft's sum is 1/2 + 1/4 + 1/4 = 1. The code B=0, A=10, C=11 is another optimal assignment, and complementing all bits gives another. A non-prefix code such as A=0, B=01, C=1 is not valid because the decoder cannot tell whether a leading 0 is A or the start of B. The tree, not the particular labels, determines feasibility."
+  },
+  {
+    "lesson": "MATH-L5-09-03",
+    "n": 4,
+    "text": "**Example 4 — information through a noisy channel.** Let X be a uniform input bit and let a binary symmetric channel flip it with probability q = 0.1. The output Y is uniform, so H(Y) = 1 bit. Given X, the only uncertainty is whether a flip occurred, so H(Y|X) = H_2(0.1) = 0.468996 bits. Therefore I(X;Y) = 1 - 0.468996 = 0.531004 bits per channel use. Maximizing over input distributions gives the same value, so the capacity is C = 1 - H_2(q) = 0.531 bits per use. At q = 0.5 the output is independent of the input and C = 0; at q = 0 the channel is noiseless and C = 1. Capacity is a rate limit, not a guarantee that a particular code achieves it without error."
+  }
+]
