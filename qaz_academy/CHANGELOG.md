@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.82 — 2026-11-02 · make the unknown fact familiar
+
+`MATH-L0-02-01` (Facts and Strategies) now has an authored pack and delivery script. It teaches number facts through make-ten, near doubles and fact families, records a 20-fact strategy log, distinguishes addition's commutativity from subtraction's direction, and uses marked facts for spaced review.
+
+- `data/teaching/MATH-L0-02-01.json` — four worked examples, four practice items with hints, and a mastery check on make ten, near doubles, complete fact families, strategy classification and a commutative-subtraction error.
+- The lesson has ten reference terms, including number fact, addend, doubles, near doubles, make ten, number bond, fact family and inverse operations.
+- The teaching-script total is 82; Addition and Subtraction now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next unauthored mathematics lesson is `MATH-L0-02-02` (Column Algorithms); five lessons remain across `MATH-L0-02` and `MATH-L0-03`.
+
 ## 5.4.81 — 2026-11-02 · estimate before you trust
 
 `MATH-L0-01-03` (Estimation and Reasonableness) now has an authored pack and delivery script. It estimates sums and differences by rounding to a common place, records error direction, builds lower and upper bounds, and uses those checks to reject claims that are the wrong size. It also shows the limit of the method: an answer can pass an estimate and a range yet still be wrong by a small amount.

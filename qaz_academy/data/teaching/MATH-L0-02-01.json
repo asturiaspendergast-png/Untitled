@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L0-02-01",
+  "title": "Facts and Strategies",
+  "track": "mathematics",
+  "level": "L0",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L0-02-01.md",
+  "opening": "Some number facts come back instantly; others still need to be rebuilt. How can doubles, number bonds and fact families turn an unknown fact into one you already know?",
+  "worked": [
+    {
+      "prompt": "Use make ten to solve 8 + 5 and 13 - 5. Show the number bonds and check that the two answers are inverses.",
+      "steps": [
+        "For 8 + 5, complete ten first. The number bond 5 = 2 + 3 uses the 2 needed to turn 8 into 10.",
+        "Add in two steps: 8 + 5 = 8 + 2 + 3 = 10 + 3 = 13.",
+        "For 13 - 5, move back through ten. The bond 5 = 3 + 2 uses the 3 needed to turn 13 into 10.",
+        "Subtract in two steps: 13 - 5 = 13 - 3 - 2 = 10 - 2 = 8.",
+        "Check the inverse relationship: 8 + 5 = 13 and 13 - 5 = 8. The same three numbers form a fact family, so the check is not a second unrelated calculation."
+      ],
+      "answer": "8 + 5 = 13 by making ten with 5 = 2 + 3. 13 - 5 = 8 by going back through ten with 5 = 3 + 2. The inverse check is 8 + 5 = 13."
+    },
+    {
+      "prompt": "Use doubles and near doubles to solve 6 + 7, 8 + 9 and 5 + 6. Explain the adjustment in each case.",
+      "steps": [
+        "Start with 6 + 6 = 12. Since 7 is one more than 6, 6 + 7 is one more than the double: 12 + 1 = 13.",
+        "Start with 8 + 8 = 16. Since 9 is one more than 8, 8 + 9 is one more: 16 + 1 = 17.",
+        "Start with 5 + 5 = 10. Since 6 is one more than 5, 5 + 6 is one more: 10 + 1 = 11.",
+        "Check each result with a different strategy or the inverse. For example, 13 - 7 = 6, 17 - 9 = 8 and 11 - 6 = 5.",
+        "The adjustment is applied exactly once. A near double is not simply the double; it is the double plus or minus the difference between the addends."
+      ],
+      "answer": "6 + 7 = 13 because 6 + 6 = 12 plus 1. 8 + 9 = 17 because 8 + 8 = 16 plus 1. 5 + 6 = 11 because 5 + 5 = 10 plus 1."
+    },
+    {
+      "prompt": "Starting from 7 + 5 = 12, write the complete fact family and check each subtraction with an addition.",
+      "steps": [
+        "The three numbers in the family are 7, 5 and 12. The addition facts are 7 + 5 = 12 and its commutative partner 5 + 7 = 12.",
+        "The subtraction facts use the total first: 12 - 7 = 5 and 12 - 5 = 7.",
+        "Check 12 - 7 = 5 by adding the part back: 5 + 7 = 12.",
+        "Check 12 - 5 = 7 by adding the part back: 7 + 5 = 12.",
+        "Do not include 8 - 5 = 3 or 7 - 5 = 2. They use different totals and are not part of this family. Addition commutes, but subtraction does not: 5 - 7 is not the same as 7 - 5."
+      ],
+      "answer": "The family is 7 + 5 = 12, 5 + 7 = 12, 12 - 7 = 5 and 12 - 5 = 7. The two subtractions are checked by adding the part back to the other part."
+    },
+    {
+      "prompt": "Build a 20-fact strategy log using make ten, near doubles and fact families. Mark three facts for review and explain how the log supports the next practice session.",
+      "steps": [
+        "Make-ten facts (8): 8 + 5 = 13, 9 + 6 = 15, 5 + 8 = 13, 9 + 7 = 16, 7 + 5 = 12, 8 + 4 = 12, 7 + 4 = 11 and 6 + 9 = 15.",
+        "Near-double facts (4): 7 + 6 = 13, 6 + 7 = 13, 8 + 9 = 17 and 5 + 6 = 11.",
+        "Fact-family subtraction facts (8): 13 - 5 = 8, 13 - 8 = 5, 15 - 6 = 9, 15 - 9 = 6, 12 - 5 = 7, 12 - 7 = 5, 14 - 6 = 8 and 14 - 8 = 6.",
+        "Count the log: 8 + 4 + 8 = 20 facts. Mark 9 + 7, 15 - 6 and 14 - 8 because those required rebuilding rather than immediate recall.",
+        "Choose the next session from the marks. Revisit the three marked facts after a day, using their related facts as anchors, and keep the other facts warm with a short mixed sample. Do not simply repeat all twenty in the same order; that can hide which facts are still uncertain."
+      ],
+      "answer": "The log contains 20 facts across three strategies. The three marked facts are 9 + 7 = 16, 15 - 6 = 9 and 14 - 8 = 6; those are the review set, while the remaining facts stay in a short mixed check."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Use make ten to solve 7 + 5 and 12 - 5. Show the number bonds.",
+      "answers": [
+        "7 + 5 = 7 + 3 + 2 = 10 + 2 = 12. Also 12 - 5 = 12 - 2 - 3 = 10 - 3 = 7.",
+        "12 and 7; bonds 5 = 3 + 2 for the addition and 5 = 2 + 3 for the subtraction."
+      ],
+      "hint": "For 7 + 5, split 5 so that 7 reaches 10. For 12 - 5, split 5 so that 12 reaches 10 first."
+    },
+    {
+      "prompt": "Use near doubles to solve 6 + 7 and 8 + 9. State the double you started from.",
+      "answers": [
+        "6 + 7 = 13 because 6 + 6 = 12 and 7 is one more. 8 + 9 = 17 because 8 + 8 = 16 and 9 is one more.",
+        "13 from double 12; 17 from double 16."
+      ],
+      "hint": "Find the double with the smaller addend, then add the extra 1."
+    },
+    {
+      "prompt": "Given 9 + 7 = 16, write the complete fact family.",
+      "answers": [
+        "9 + 7 = 16, 7 + 9 = 16, 16 - 9 = 7 and 16 - 7 = 9.",
+        "The family is 9 + 7 = 16, 7 + 9 = 16, 16 - 9 = 7, 16 - 7 = 9."
+      ],
+      "hint": "Keep the same three numbers. Put the total first in each subtraction."
+    },
+    {
+      "prompt": "A learner recalls 8 + 5 = 13 but cannot answer 13 - 8. Which strategy connects the facts, and what should the learner practise next?",
+      "answers": [
+        "Use the fact family: 13 - 8 = 5 because 5 + 8 = 13. Practise 13 - 8 and 13 - 5 together with 8 + 5, then retest them after a day.",
+        "Fact family/inverse operations; answer 5; practise the related subtraction pair, not the whole sheet."
+      ],
+      "hint": "The addition fact names the two parts and the total. Subtraction asks for the missing part."
+    }
+  ],
+  "check": {
+    "prompt": "(i) Use make ten to solve 9 + 6 and 15 - 6. (ii) Use near doubles to solve 7 + 6 and 8 + 9. (iii) Write the complete fact family for 7 + 5 = 12. (iv) Classify 6 + 9, 5 + 6 and 14 - 8 by the most natural strategy and solve each. (v) A learner says that because 5 + 8 = 13, the related subtraction fact is 8 - 5 = 13. Diagnose the error and write the correct fact family.",
+    "answers": [
+      "(i) 9 + 6 = 9 + 1 + 5 = 10 + 5 = 15. 15 - 6 = 15 - 5 - 1 = 10 - 1 = 9. The bond 6 = 1 + 5 completes ten.",
+      "(ii) 7 + 6 = 13 because 6 + 6 = 12 and one more is 13. 8 + 9 = 17 because 8 + 8 = 16 and one more is 17.",
+      "(iii) 7 + 5 = 12, 5 + 7 = 12, 12 - 7 = 5 and 12 - 5 = 7. Addition commutes; subtraction uses the total minus one part.",
+      "(iv) 6 + 9 = 15 by make ten (9 + 1 + 5) or turnaround; 5 + 6 = 11 by near double (5 + 5 + 1); 14 - 8 = 6 by the fact family 8 + 6 = 14.",
+      "(v) The learner kept the smaller addend first and treated subtraction as commutative. Addition gives 5 + 8 = 13 and 8 + 5 = 13, but the subtraction facts are 13 - 5 = 8 and 13 - 8 = 5. The statement 8 - 5 = 3 is a different fact using the numbers 8, 5 and 3."
+    ],
+    "hint": "Look for a ten or a double before counting from one. Keep the total first in subtraction, and check each subtraction by adding the part back."
+  }
+}
