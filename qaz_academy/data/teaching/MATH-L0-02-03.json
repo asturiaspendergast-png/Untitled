@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L0-02-03",
+  "title": "Word Problems and Inverse Checks",
+  "track": "mathematics",
+  "level": "L0",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L0-02-03.md",
+  "opening": "A story can hide the quantity you need behind a relationship rather than a keyword. How do you turn the situation into an equation, and how can the inverse operation prove that the answer fits?",
+  "worked": [
+    {
+      "prompt": "A library has 268 books and receives 147 more. Draw a bar model, write an equation and find the new total. Check the answer by subtraction.",
+      "steps": [
+        "Name the known parts: 268 books already there and 147 new books. The unknown is the total, measured in books.",
+        "Draw a bar split into two parts, 268 and 147, with a bracket over the whole bar for the unknown total.",
+        "The relationship is part + part = total, so write 268 + 147 = ?. Compute 268 + 147 = 415.",
+        "Check with the inverse operation: 415 - 147 = 268. The result returns the other known part, so the addition is consistent.",
+        "Answer in a sentence with the unit: the library has 415 books."
+      ],
+      "answer": "268 + 147 = 415, so the library has 415 books. Check: 415 - 147 = 268."
+    },
+    {
+      "prompt": "A shop had 500 cards and sold some. There are 238 cards left. How many were sold? Write an equation with the unknown change and check it.",
+      "steps": [
+        "The start is 500 cards, the result is 238 cards, and the change is the unknown number sold.",
+        "The relationship is start minus change equals result: 500 - ? = 238.",
+        "Solve for the unknown change by subtracting the result from the start: 500 - 238 = 262. The shop sold 262 cards.",
+        "Check by adding the change back: 262 + 238 = 500. This restores the known starting quantity.",
+        "Answer in context: 262 cards were sold. The subtraction answer matches the original total when the inverse check is applied."
+      ],
+      "answer": "500 - 262 = 238, so 262 cards were sold. Check: 262 + 238 = 500."
+    },
+    {
+      "prompt": "After 126 tickets were used, 274 remain. How many tickets were there at the start? Represent the unknown start and check by subtraction.",
+      "steps": [
+        "The change is 126 tickets used, the result is 274 remaining, and the start is unknown.",
+        "Write the start-change-result equation: ? - 126 = 274.",
+        "Recover the start with the inverse operation: ? = 274 + 126 = 400.",
+        "Check by substituting the start into the original relationship: 400 - 126 = 274. The result matches the number remaining.",
+        "Answer in a sentence: there were 400 tickets at the start. The inverse addition was necessary because the start, not the change, was hidden."
+      ],
+      "answer": "? - 126 = 274, so ? = 274 + 126 = 400. There were 400 tickets. Check: 400 - 126 = 274."
+    },
+    {
+      "prompt": "Write two different word problems for 245 + 178 = 423. Then use the same relationship for a missing-part problem and a removal problem, and check each answer with the inverse operation.",
+      "steps": [
+        "Story 1: a library has 245 fiction books and 178 nonfiction books; the total is 245 + 178 = 423 books.",
+        "Story 2: a theater has 245 seats on one side and 178 seats on the other; the total is 245 + 178 = 423 seats.",
+        "Missing part: a box has 423 tiles, 245 are red and the rest are blue. The blue part is 423 - 245 = 178. The same fact family contains 245 + 178 = 423.",
+        "Removal: 423 markers are in a box and 178 are taken. The remaining number is 423 - 178 = 245, not 423 + 178. The question asks for what remains.",
+        "Check both inverse directions: 423 - 178 = 245 and 245 + 178 = 423. The context changes the story, but the relationship among 245, 178 and 423 stays the same."
+      ],
+      "answer": "Two addition stories are 245 fiction plus 178 nonfiction books, and 245 seats on one side plus 178 on the other. The missing part is 423 - 245 = 178; the removal result is 423 - 178 = 245. Both are checked by 245 + 178 = 423."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "A farmer has 348 apples and picks 276 more. How many apples are there now? Write an equation and check by subtraction.",
+      "answers": [
+        "348 + 276 = 624 apples. Check: 624 - 276 = 348.",
+        "624; equation 348 + 276 = 624; inverse check 624 - 276 = 348."
+      ],
+      "hint": "The two groups are parts of the new total. Add the parts, then subtract one part from the total to check."
+    },
+    {
+      "prompt": "A jar had 600 coins. 257 were removed. How many coins remain? Write an equation and check by addition.",
+      "answers": [
+        "600 - 257 = 343 coins. Check: 343 + 257 = 600.",
+        "343; inverse check 343 + 257 = 600."
+      ],
+      "hint": "The start is 600 and the change removes 257. The unknown is the result."
+    },
+    {
+      "prompt": "After 148 seats are filled, 352 seats remain empty. How many seats are there in total? Draw the relationship and check.",
+      "answers": [
+        "148 + 352 = 500 seats. Check: 500 - 148 = 352 and 500 - 352 = 148.",
+        "500 seats; the two parts are 148 filled and 352 empty."
+      ],
+      "hint": "The filled and empty seats are parts of the same total. The total is the unknown."
+    },
+    {
+      "prompt": "Maya has 84 stickers. She has 27 more than Leo. How many stickers does Leo have? Explain why addition would be wrong.",
+      "answers": [
+        "Leo has 84 - 27 = 57 stickers. Maya's 84 is the larger amount, and 27 is the difference, so the smaller amount is found by subtraction. Check: 57 + 27 = 84.",
+        "57; Maya has more, so subtract the difference; 57 + 27 = 84."
+      ],
+      "hint": "Draw a comparison bar. Maya is the larger bar, Leo is the smaller bar, and 27 is the extra piece."
+    }
+  ],
+  "check": {
+    "prompt": "(i) A store has 385 boxes and receives 247 more. How many boxes does it have? Write the equation and check. (ii) A tank held 700 litres and lost some water; 268 litres remain. How much was lost? (iii) After 195 people leave a hall, 308 remain. How many were there at the start? (iv) Write two different word problems for 176 + 249 = 425, then check the relationship with subtraction. (v) A learner reads that 423 markers are in a box and 178 are taken, then writes 423 + 178 = 601. Diagnose the error and give the correct answer with a check.",
+    "answers": [
+      "(i) 385 + 247 = 632 boxes. Check: 632 - 247 = 385.",
+      "(ii) 700 - ? = 268, so the lost amount is 700 - 268 = 432 litres. Check: 432 + 268 = 700.",
+      "(iii) ? - 195 = 308, so the starting number is 308 + 195 = 503 people. Check: 503 - 195 = 308.",
+      "(iv) Sample stories: 176 students in one hall and 249 in another have 425 students in total; a shop has 176 red pens and 249 blue pens, giving 425 pens. Check: 425 - 249 = 176 and 425 - 176 = 249.",
+      "(v) The learner added because the numbers appeared in the story, but the 178 markers are being removed, so the relationship is 423 - 178 = 245. Check: 245 + 178 = 423. The addition answer 601 would mean the box gained markers instead of losing them."
+    ],
+    "hint": "Draw the bar model before choosing an operation. Name the known parts and the unknown, write the relationship, then check with the inverse. A keyword is a clue, not a rule."
+  }
+}

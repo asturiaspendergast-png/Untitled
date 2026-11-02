@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.84 — 2026-11-02 · let the relationship choose the operation
+
+`MATH-L0-02-03` (Word Problems and Inverse Checks) now has an authored pack and delivery script. It models result, change and start unknowns, writes two different stories for one equation, distinguishes a missing part from a removal, and checks every answer with the inverse operation.
+
+- `data/teaching/MATH-L0-02-03.json` — four worked examples, four practice items with hints, and a mastery check on part-part-whole models, unknown changes and starts, two stories for one relationship, and a keyword-driven addition error.
+- The lesson has ten reference terms, including word problem, quantity, unknown, equation, bar model, inverse operation and unit.
+- The teaching-script total is 84; Addition and Subtraction is complete with three authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next unauthored mathematics lesson is `MATH-L0-03-01` (Equal Groups and Arrays); three lessons remain in `MATH-L0-03`.
+
 ## 5.4.83 — 2026-11-02 · make every exchange visible
 
 `MATH-L0-02-02` (Column Algorithms) now has an authored pack and delivery script. It aligns numbers by place value, performs column addition with carries and subtraction with borrows, and annotates the borrow chain through zeros. Six worked problems are checked with inverse operations.
