@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.80 — 2026-11-02 · compare first, round second
+
+`MATH-L0-01-02` (Compare, Order and Round) now has an authored pack and delivery script. It compares numbers place by place, orders sets on a number line, and rounds to the nearest ten, hundred and thousand using the test-digit rule. It also separates exact comparison from approximate values: rounding can merge two distinct numbers into a tie, but it cannot reverse their exact order.
+
+- `data/teaching/MATH-L0-01-02.json` — four worked examples, four practice items with hints, and a mastery check on comparison symbols, ascending and descending order, rounding at three precisions, halfway ties and a carried round.
+- The lesson has ten reference terms, including compare, ascending order, descending order, number line, rounding place and test digit.
+- The teaching-script total is 80; Place Value and Number Sense now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next unauthored mathematics lesson is `MATH-L0-01-03` (Estimation and Reasonableness); seven lessons remain across the three open L0 modules.
+
 ## 5.4.79 — 2026-11-02 · the value of a position
 
 `MATH-L0-01-01` (Place Value) now has an authored pack and delivery script. It reads and builds four- and five-digit numbers, separates face value from place value, treats zero as a placeholder, converts between standard and expanded form, and demonstrates ten-for-one regrouping.

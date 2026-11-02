@@ -171,7 +171,39 @@ def build() -> dict[str, Any]:
                    "Comparison is a relation; rounding is a choice about which precision matters.",
                    "Order eight numbers, then round them to the nearest ten and hundred.",
                    "An ordered list and a rounding table with one case where rounding changes the order.",
-                   minutes=35, tags=["number", "estimation"]),
+                   minutes=35, tags=["number", "estimation"],
+                   why=(
+                       """Comparison is a relation between values, not a guess based on how a numeral looks. Align whole numbers by their place-value columns and start at the highest place. If the digits differ, the larger digit names the larger number. If they match, move one place right and repeat. For whole numbers written without leading zeros, a number with more digits is larger, but that shortcut is not the comparison rule. The symbols are < for is less than, > for is greater than, and = for is equal to; the open end faces the larger value. Thus 4,982 < 5,003 because 4 thousands is less than 5 thousands, even though 982 looks larger than 003. Likewise, 5,307 < 5,370 because the tens digits decide the comparison: 0 is less than 7.
+
+                       Ordering places numbers on a number line from least to greatest. Ascending order starts with the smallest value and ends with the largest; descending order does the reverse. To order a set, compare the highest place first and break ties one place at a time. Writing the numbers in aligned columns makes the deciding place visible. After sorting, check every neighbouring pair: each value should be no larger than the one after it in ascending order. A number line gives a second check because values increase from left to right.
+
+                       Rounding replaces a number with the nearest multiple of a chosen place. The rounding place is the digit to keep. Look only at the digit immediately to its right, called the test digit. If the test digit is 0, 1, 2, 3 or 4, keep the rounding digit and replace every place to its right with zero. If the test digit is 5, 6, 7, 8 or 9, add one to the rounding digit, carry if it was 9, and again replace the places to the right with zero. For 4,672, the nearest ten is 4,670, the nearest hundred is 4,700 and the nearest thousand is 5,000. Each answer is the closest multiple of that place.
+
+                       A test digit of 5 is the exact halfway case: the number is equally close to the multiple below and the multiple above. The usual school convention is to round halfway values up. That is a convention, not a consequence of place value, so it should be stated when it matters. A rounded answer is approximate and can be written with the symbol ≈; it is not equal to the original number. Rounding can make distinct values look equal: 1,249 and 1,251 both round to 1,250 at the nearest ten. It can therefore hide a difference, but it cannot reverse the exact order. Use exact values to decide an exact order, and use rounded values only for the precision the question requests."""
+                   ),
+                   example=(
+                       """**Example 1 - compare 5,307 and 5,370.** Align the digits: both numbers have 5 thousands and 3 hundreds. The tens digits are 0 and 7, and 0 < 7, so 5,307 < 5,370. The ones digits, 7 and 0, do not decide the comparison because the tens place already differs. Read the symbol as is less than. As a second check, compare 4,982 with 5,003: the thousands digits are 4 and 5, so 4,982 < 5,003 even though the remaining digits of 4,982 look larger. The highest place where the digits differ controls the answer.
+
+                       **Example 2 - order four numbers.** Put 3,098, 3,809, 3,890 and 3,908 in ascending order. All four have 3 thousands. Their hundreds digits are 0, 8, 8 and 9, so 3,098 comes first. Between 3,809 and 3,890, the hundreds digits match at 8, but the tens digits are 0 and 9, so 3,809 < 3,890. The last number is 3,908 because its hundreds digit 9 is larger than 8. The ascending order is 3,098 < 3,809 < 3,890 < 3,908. The descending order reverses the list. Check neighbouring pairs after sorting instead of trusting the first pass.
+
+                       **Example 3 - round 4,672 to three places.** To round to the nearest ten, the rounding place is the 7 in the tens column and the test digit is the 2 in the ones column. Since 2 < 5, keep the 7 and write 0 in the ones place: 4,672 ≈ 4,670. To round to the nearest hundred, the rounding place is the 6 in the hundreds column and the test digit is the 7 in the tens column. Since 7 ≥ 5, increase the 6 to 7 and zero the tens and ones: 4,672 ≈ 4,700. To round to the nearest thousand, the rounding place is the 4 in the thousands column and the test digit is the 6 in the hundreds column. Since 6 ≥ 5, increase the 4 to 5 and zero the hundreds, tens and ones: 4,672 ≈ 5,000. The differences from the original are 2, 28 and 328, and each rounded value is the closest multiple of its place.
+
+                       **Example 4 - rounding can create a tie.** Round 1,295 and 1,304 to the nearest ten. For 1,295, the rounding place is the 9 in the tens column and the test digit is 5. Increasing 9 would make 10 tens, so the tens digit becomes 0, 1 is carried into the hundreds place, and the 2 hundreds become 3 hundreds: 1,295 ≈ 1,300. For 1,304, the tens digit is 0 and the test digit is 4, so the tens digit stays 0 and the ones place becomes 0: 1,304 ≈ 1,300. Both rounded values are 1,300 even though 1,295 < 1,304 exactly. Rounding has erased a real difference, not reversed it. If the question asks which number is larger, compare the exact values rather than the rounded ones.
+
+                       **Procedure.** Align numbers in a place-value chart and compare from the left, stopping at the first differing digit. Use <, > or = and say the relation in words. To sort, put the values on a number line or in aligned columns, then check every neighbouring pair. To round, underline the rounding place, circle the test digit immediately to its right, keep or increase the rounding digit using the 0-to-4 and 5-to-9 rules, and fill every place to the right with zero. State the precision, use ≈ for the rounded value, and check which of the two neighbouring multiples is closer."""
+                   ),
+                   terms=[
+                       ("compare", "decide whether one value is less than, greater than or equal to another"),
+                       ("less than", "the relation a < b, meaning a has a smaller value than b"),
+                       ("greater than", "the relation a > b, meaning a has a larger value than b"),
+                       ("equal", "the relation a = b, meaning the two expressions name the same value"),
+                       ("ascending order", "an ordering from the smallest value to the largest value"),
+                       ("descending order", "an ordering from the largest value to the smallest value"),
+                       ("number line", "a line on which numbers are placed so that values increase from left to right"),
+                       ("rounding", "replacing a number with the nearest multiple of a chosen place, producing an approximate value"),
+                       ("rounding place", "the place value to which a number is being rounded; its digit is kept or increased"),
+                       ("test digit", "the digit immediately to the right of the rounding place, which decides whether to keep or increase the rounding digit"),
+                   ]),
             lesson("MATH-L0-01", 3, "Estimation and Reasonableness",
                    "An estimate is an argument about magnitude; it should be close enough to catch a wrong answer.",
                    "Estimate five sums before calculating, then compare and explain each miss.",
