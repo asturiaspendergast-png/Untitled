@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-09-02",
+  "title": "Random Walks, Martingales and Brownian Motion",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-09-02.md",
+  "opening": "A fair coin walk has no predictable drift, yet its typical distance from the start grows without bound. What exactly does “no drift” mean, and how does a discrete walk become a continuous Brownian path?",
+  "worked": [
+    {
+      "prompt": "Simulate the simple symmetric random walk for several horizons and estimate the mean displacement. Check the standard error and the √n scaling of the standard deviation.",
+      "steps": [
+        "Generate each path from independent increments X_i ∈ {−1,+1} with equal probability. For each horizon n, use independent paths and record S_n. The theoretical mean is 0 and the theoretical variance is n, so the standard deviation is √n.",
+        "For n = 100 and 20,000 paths with seed 2026, the sample mean is 0.1328 and the sample standard deviation is 10.0081. The standard error of the mean is 10.0081/√20000 = 0.0708, and the approximate 95% interval is (-0.0059,0.2715), which contains 0. The sample standard deviation is close to √100 = 10.",
+        "For n = 400 and 10,000 paths, the mean is 0.2390 and the standard deviation is 19.9530. Dividing by √400 = 20 gives a scaled standard deviation of 0.9976. For n = 1600 and 4,000 paths, the mean is 0.5690, the standard deviation is 40.2982, and the scaled standard deviation is 40.2982/40 = 1.0075.",
+        "The means for the larger runs are within their standard errors of 0, and the scaled standard deviations are close to 1. This is the expected variance scaling: Var(S_n) = n, so S_n/√n has variance 1 at every horizon.",
+        "The simulation checks the finite-dimensional mean and variance predictions, but it does not prove a distributional limit or almost-sure recurrence. It also cannot establish that a single path will return to the origin; that is a theorem about the whole process."
+      ],
+      "answer": "At n = 100 the mean is 0.1328 with standard error 0.0708; at n = 400 the scaled standard deviation is 0.9976; at n = 1600 it is 1.0075. The estimates agree with mean 0 and Var(S_n) = n, but finite simulation is evidence about the model, not a proof of its limiting behaviour."
+    },
+    {
+      "prompt": "Show that S_n is a martingale and that S_n² − n is a martingale. Then explain why S_n/√n is not a martingale when n changes, while S_k/√N is a martingale in k for fixed N.",
+      "steps": [
+        "Let F_n record the first n increments, and let X_{n+1} be the next independent ±1 increment. Then E[X_{n+1} | F_n] = 0 and E[X_{n+1}² | F_n] = 1. Also E[S_{n+1} | F_n] = S_n + E[X_{n+1} | F_n] = S_n, so S_n is a martingale.",
+        "For the square, expand: E[S_{n+1}² | F_n] = S_n² + 2S_nE[X_{n+1} | F_n] + E[X_{n+1}² | F_n] = S_n² + 1. Therefore E[S_{n+1}² − (n+1) | F_n] = S_n² + 1 − n − 1 = S_n² − n, so the compensated square is a martingale.",
+        "The exponential is also a martingale: E[e^{θS_{n+1}} | F_n] = e^{θS_n}E[e^{θX}] = e^{θS_n}cosh θ, so dividing by (cosh θ)^{n+1} leaves the current value e^{θS_n}/(cosh θ)^n.",
+        "Now consider S_n/√n. Its conditional expectation is E[S_{n+1}/√(n+1) | F_n] = S_n/√(n+1), which is not S_n/√n unless S_n = 0. Changing the denominator with n destroys the martingale identity, even though the normalization makes the variance stable.",
+        "For a fixed horizon N, set k = 0,...,N and look at S_k/√N. The denominator is constant in k, so E[S_{k+1}/√N | F_k] = S_k/√N. This is the martingale used in the path scaling S_{⌊Nt⌋}/√N that converges to Brownian motion."
+      ],
+      "answer": "S_n and S_n² − n are martingales, as is e^{θS_n}/(cosh θ)^n. S_n/√n is not a martingale in n because its conditional mean is S_n/√(n+1). For fixed N, S_k/√N is a martingale in k, which is the normalization used in the Brownian scaling limit."
+    },
+    {
+      "prompt": "Explain the Brownian scaling limit, its covariance and quadratic variation, and what a finite simulation of a scaled walk can and cannot show.",
+      "steps": [
+        "Let N be the number of discrete steps and consider the path at times t = k/N, with values S_k/√N. For a fixed set of times, the central limit theorem makes the joint distribution approximately Gaussian with covariance min(s,t). Donsker's theorem extends this to convergence in distribution of the whole path.",
+        "Brownian motion has independent increments B_t − B_s ~ N(0,t−s), continuous paths, and covariance E[B_sB_t] = min(s,t). It is a martingale, and B_t² − t is a martingale, mirroring S_n and S_n² − n in discrete time.",
+        "A simulated path with N = 10,000 and seed 2026 ends at 244 before scaling, so its scaled endpoint is 244/100 = 2.44. Its maximum is 247 and minimum -39, giving a scaled range from -0.39 to 2.47. One endpoint of 2.44 is plausible under a standard normal law, but it is still one observation.",
+        "The discrete path has jumps of size 1/√N, while the Brownian limit is continuous. Brownian paths are almost surely nowhere differentiable; their total variation is infinite and their quadratic variation over [0,1] is 1. Connecting simulation points with straight segments is a plotting convenience, not a claim that the limit is piecewise linear.",
+        "A finite simulation can compare the empirical covariance and quadratic variation with the theory, but it cannot prove convergence in distribution or establish almost-sure path properties. Those require Donsker's theorem and the definition of Brownian motion."
+      ],
+      "answer": "The scaled walk S_{⌊Nt⌋}/√N converges in distribution to Brownian motion, with Gaussian independent increments, covariance min(s,t), continuous nowhere-differentiable paths and quadratic variation t. A finite path can look plausible and illustrate the scaling, but it is not a proof of the limit or of almost-sure path behaviour."
+    },
+    {
+      "prompt": "Use the symmetric walk to show why optional stopping can fail. Explain the role of recurrence and the missing uniform-integrability condition.",
+      "steps": [
+        "Let τ be the first n at which S_n = 1. For the one-dimensional symmetric walk, P(τ < ∞) = 1: the walk reaches 1 with probability 1. Nevertheless E[τ] = ∞, so the expected wait is infinite.",
+        "The walk S_n is a martingale with S_0 = 0, and S_τ = 1 on the event that τ is finite, which has probability 1. If optional stopping were valid, it would imply E[S_τ] = E[S_0] = 0, contradicting E[S_τ] = 1.",
+        "The optional stopping theorem requires conditions such as a bounded stopping time or uniform integrability of the stopped martingale. Here τ is unbounded, and the stopped process is not uniformly integrable; it can go arbitrarily negative before eventually reaching 1.",
+        "Recurrence says the walk returns to a state with probability 1, not that it returns in finite expected time. The distinction is why “it must come back” is compatible with “the expected wait is infinite.” A simulation that stops at the first hit shows the event happens often, but averaging finite stopping times cannot reveal an infinite expectation.",
+        "The same caution applies to Brownian hitting times and to stopping rules in finance or gambling. Before replacing a conditional expectation by a fixed value at a random time, state and verify the boundedness or integrability hypothesis."
+      ],
+      "answer": "The first hitting time of 1 is finite almost surely but has infinite expectation. Since S_τ = 1 while E[S_0] = 0, optional stopping would give a contradiction. The theorem fails because τ is unbounded and the stopped martingale is not uniformly integrable. Recurrence almost surely does not imply finite expected return time."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "For a simple symmetric random walk S_n with S_0 = 0, compute E[S_4], Var(S_4), and P(S_4 = 2). Then state why S_n is a martingale.",
+      "answers": [
+        "Each increment has mean 0 and variance 1, so E[S_4] = 0 and Var(S_4) = 4. To have S_4 = 2, exactly three of the four increments must be +1 and one must be −1; there are C(4,3) = 4 such paths out of 16 equally likely paths, so P(S_4 = 2) = 4/16 = 1/4.",
+        "The martingale property is conditional, not merely E[S_n] = 0: E[S_{n+1} | F_n] = S_n + E[X_{n+1} | F_n] = S_n because the next increment is independent of the past and has mean 0. The variance grows linearly because the increments are independent: Var(S_4) = 1 + 1 + 1 + 1 = 4. The distribution is symmetric, so P(S_4 = −2) is also 1/4."
+      ],
+      "hint": "Count the sequences with three +1 and one −1. For the martingale property, condition on the first n increments."
+    },
+    {
+      "prompt": "Verify directly that M_n = S_n² − n is a martingale for the simple symmetric walk.",
+      "answers": [
+        "Let X be the next increment. Then E[(S_n+X)² − (n+1) | F_n] = S_n² + 2S_nE[X] + E[X²] − n − 1 = S_n² + 1 − n − 1 = S_n² − n. Thus E[M_{n+1} | F_n] = M_n.",
+        "The square alone is not a martingale: E[S_{n+1}² | F_n] = S_n² + 1, so it has a predictable positive increase. Subtracting n removes exactly that accumulated increase. The martingale difference is 2S_nX_{n+1} + X_{n+1}² − 1, whose conditional expectation is 0. The decomposition S_n² = (S_n² − n) + n separates a martingale from a deterministic compensator."
+      ],
+      "hint": "Expand (S_n + X)² and use E[X | F_n] = 0 and E[X² | F_n] = 1."
+    },
+    {
+      "prompt": "For Brownian motion B, compute the distribution of B_2 − B_1, the covariance E[B_1B_3], and the conditional expectation E[B_2 | B_1]. Explain why B_t is a martingale.",
+      "answers": [
+        "B_2 − B_1 ~ N(0,1) because the increment over one time unit has variance 1. E[B_1B_3] = min(1,3) = 1. Conditional on B_1, B_2 = B_1 + (B_2 − B_1), where the increment is independent of B_1 and has mean 0, so E[B_2 | B_1] = B_1.",
+        "For s < t, E[B_t | F_s] = E[B_s + (B_t − B_s) | F_s] = B_s + 0 = B_s. The covariance formula follows from independent increments: E[B_sB_t] = E[B_s(B_s + (B_t − B_s))] = E[B_s²] + 0 = s = min(s,t). Brownian motion is a martingale with zero drift, and B_t² − t is also a martingale."
+      ],
+      "hint": "Split B_t into the value at time s plus the independent increment. Use Var(B_s) = s and E[B_t − B_s] = 0."
+    },
+    {
+      "prompt": "A single simulated symmetric walk of 10,000 steps ends at 244. Does this contradict E[S_10000] = 0? Explain using the standard deviation and state what a proper Monte Carlo check would report.",
+      "answers": [
+        "No. The standard deviation of S_10000 is √10000 = 100, so 244 is 2.44 standard deviations from the mean. An endpoint of that size is unusual but entirely possible for one path. The expectation is an average over the whole ensemble, not a prediction that every path ends near zero.",
+        "A proper check would simulate many independent paths, report the sample mean, the sample standard deviation, and the standard error s/√R. For example, with 20,000 paths, the standard error of the mean would be about 100/√20000 = 0.707. The interval should be compared with 0, and the empirical variance should be compared with 10,000. One path cannot estimate the ensemble mean, and a path that ends far from 0 is not evidence against the martingale property."
+      ],
+      "hint": "Compute the standard deviation of S_n first. A single path is one draw from a distribution with spread √n, not an estimate of the mean."
+    }
+  ],
+  "check": {
+    "prompt": "(i) For a simple symmetric walk, compute E[S_4], Var(S_4), and P(S_4 = 2). (ii) Show that S_n² − n is a martingale. (iii) State the covariance, increment law and quadratic variation of Brownian motion, and explain the scaling limit. (iv) Explain why optional stopping fails for the first hitting time of 1. (v) Design a simulation check of the mean and variance of S_100, including what the simulation cannot prove.",
+    "answers": [
+      "(i) E[S_4] = 0 and Var(S_4) = 4. S_4 = 2 requires three +1 increments and one −1 increment, so P(S_4 = 2) = C(4,3)/2^4 = 4/16 = 1/4. The distribution is symmetric and has support −4, −2, 0, 2, 4.",
+      "(ii) E[(S_{n+1})² − (n+1) | F_n] = S_n² + 2S_nE[X_{n+1}] + E[X_{n+1}²] − n − 1 = S_n² + 1 − n − 1 = S_n² − n. The square alone is a submartingale; subtracting n removes the predictable increase.",
+      "(iii) Brownian motion has B_t − B_s ~ N(0,t−s), covariance E[B_sB_t] = min(s,t), and quadratic variation t on [0,t]. Donsker's theorem says S_{⌊Nt⌋}/√N converges in distribution to B_t. Brownian paths are continuous but almost surely nowhere differentiable, with infinite total variation.",
+      "(iv) Let τ be the first time S_n = 1. It is finite almost surely but E[τ] = ∞. Since S_τ = 1 and E[S_0] = 0, optional stopping would give 1 = 0. The hypothesis fails because τ is unbounded and the stopped martingale is not uniformly integrable. Almost-sure recurrence does not imply finite expected return time.",
+      "(v) Simulate R independent paths of 100 steps, record S_100 for each, and report the sample mean with standard error s/√R, the sample variance, and an approximate 95% interval for the mean. Compare the variance with 100 and the standardized values with N(0,1). Use enough replications and a fixed seed for reproducibility. The simulation checks the finite-dimensional model and the code; it does not prove recurrence, Donsker's theorem, or almost-sure path properties."
+    ],
+    "hint": "For the walk, use independent increments and condition on the first n steps. For Brownian motion, split an increment into the value at s plus the independent increment. For optional stopping, check boundedness or uniform integrability before taking expectations."
+  }
+}

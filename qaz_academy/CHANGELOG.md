@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.77 — 2026-11-02 · fair games still wander
+
+`MATH-L5-09-02` (Random Walks, Martingales and Brownian Motion) now has an authored pack and delivery script. It simulates symmetric walks, checks mean-zero and √n variance scaling, proves the compensated-square martingale, distinguishes time and scale in martingale tests, derives Brownian covariance and quadratic variation, and shows why optional stopping fails at the first hit of 1.
+
+- `data/teaching/MATH-L5-09-02.json` — four worked examples, four practice items with hints, and a mastery check on walk distributions, quadratic martingales, Brownian scaling, optional stopping and simulation design.
+- The lesson has ten reference terms, including random walk, martingale, filtration, quadratic variation, Brownian motion, Donsker's theorem, optional stopping, recurrence and scaling limit.
+- The teaching-script total is 77; Stochastic Processes and Information now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-09-03` (Entropy, Coding and Information).
+
 ## 5.4.76 — 2026-11-02 · the long run is a fixed vector
 
 `MATH-L5-09-01` (Markov Chains and Stationary Distributions) now has an authored pack and delivery script. It builds a three-state weather chain, computes one- and two-step distributions, solves and checks a stationary law, contrasts periodic and reducible chains, and compares the algebra with a seeded batch simulation.
