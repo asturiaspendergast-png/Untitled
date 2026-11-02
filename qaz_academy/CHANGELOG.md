@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.69 — 2026-11-02 · know which parameter matters
+
+`MATH-L5-06-03` (Mathematical Modelling and Sensitivity) now has an authored pack and delivery script. It defines a two-parameter saturating model, derives local sensitivities and elasticities, builds a 10% one-at-a-time table, propagates independent uncertainty, and shows how the operating point changes identifiability.
+
+- `data/teaching/MATH-L5-06-03.json` — four worked examples, four practice items with hints, and a mastery check combining elasticity, finite perturbations, uncertainty and calibration design.
+- The lesson has ten reference terms, including parameter, calibration, validation, elasticity, one-at-a-time analysis, uncertainty propagation and identifiability.
+- The teaching-script total is 69; Complex Analysis and Mathematical Modelling is complete with three authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next module is `MATH-L5-07` (Geometry, Topology and Invariants); its first lesson is `MATH-L5-07-01` (From Euclid to Curved Space).
+
 ## 5.4.68 — 2026-11-02 · uncertainty has a price
 
 `MATH-L5-06-02` (Information Theory and Coding) now has an authored pack and delivery script. It computes entropy for skewed sources, builds Huffman codes, checks the Kraft inequality, evaluates a binary symmetric channel, and separates Hamming-distance guarantees from observed block error.

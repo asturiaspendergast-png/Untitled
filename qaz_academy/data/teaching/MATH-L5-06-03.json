@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-06-03",
+  "title": "Mathematical Modelling and Sensitivity",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-06-03.md",
+  "opening": "A model can fit the data and still support the wrong decision. Which parameters, assumptions and operating ranges does the conclusion actually depend on?",
+  "worked": [
+    {
+      "prompt": "For the saturating model y = ax/(b + x), use a = 10, b = 2 and x = 8. Compute the output, the two partial derivatives and the two elasticities.",
+      "steps": [
+        "Substitute the baseline values: y = (10)(8)/(2 + 8) = 80/10 = 8. The output and a share the same units, while b and x share the same units.",
+        "Differentiate with respect to a: ∂y/∂a = x/(b + x) = 8/10 = 0.8. A one-unit increase in a raises y by about 0.8 units near this baseline.",
+        "Differentiate with respect to b: ∂y/∂b = -ax/(b + x)^2 = -(10)(8)/100 = -0.8. A one-unit increase in b lowers y by about 0.8 units near this baseline.",
+        "The raw derivatives have equal magnitude, but the parameters have different scales. The elasticity with respect to a is (∂y/∂a)(a/y) = (0.8)(10/8) = 1.",
+        "The elasticity with respect to b is (∂y/∂b)(b/y) = (-0.8)(2/8) = -0.2. Thus a 1% increase in a changes y by about 1%, while a 1% increase in b changes y by only about -0.2%."
+      ],
+      "answer": "y = 8, ∂y/∂a = 0.8, ∂y/∂b = -0.8, E_a = 1 and E_b = -0.2. The normalized comparison shows that a is five times more influential for equal percentage changes."
+    },
+    {
+      "prompt": "Using the same baseline, vary a and b one at a time by plus and minus 10%. Build the sensitivity table, rank the effects and explain any asymmetry.",
+      "steps": [
+        "For a = 9, y = (9)(8)/(2 + 8) = 7.2, a change of -10%. For a = 11, y = (11)(8)/(2 + 8) = 8.8, a change of +10%; the response to a is exactly proportional.",
+        "For b = 1.8, y = (10)(8)/(1.8 + 8) = 80/9.8 = 8.163265, a change of +2.0408% from 8.",
+        "For b = 2.2, y = 80/10.2 = 7.843137, a change of -1.9608% from 8.",
+        "The ranking by absolute percentage change is a at 10%, then b at about 2%. The equal raw derivatives did not imply equal practical influence because the parameters differ in baseline scale.",
+        "The two b perturbations are not exactly symmetric: +10% gives +2.0408%, while -10% gives -1.9608%. A local derivative is a tangent approximation, and a 10% change is finite, so curvature produces a small asymmetry."
+      ],
+      "answer": "a: -10% gives -10%, +10% gives +10%. b: -10% gives +2.0408%, +10% gives -1.9608%. Rank a first, then b; the b asymmetry is a finite-change curvature effect."
+    },
+    {
+      "prompt": "At the baseline a = 10, b = 2 and x = 8, suppose independent uncertainties are σ_a = 0.5 and σ_b = 0.2. Estimate the standard uncertainty in y by first-order propagation.",
+      "steps": [
+        "Use the local derivatives from the baseline: ∂y/∂a = 0.8 and ∂y/∂b = -0.8.",
+        "For independent inputs, the first-order variance is σ_y^2 ≈ (∂y/∂a)^2 σ_a^2 + (∂y/∂b)^2 σ_b^2.",
+        "Substitute: (0.8)^2(0.5)^2 + (-0.8)^2(0.2)^2 = 0.64(0.25) + 0.64(0.04) = 0.16 + 0.0256 = 0.1856.",
+        "Therefore σ_y ≈ sqrt(0.1856) = 0.4308 output units. Relative to y = 8, this is about 5.39%.",
+        "The a uncertainty is 5% of a and the b uncertainty is 10% of b, but a still dominates the output uncertainty because its elasticity is five times larger in magnitude. Correlated errors would require covariance terms and could increase or decrease this estimate."
+      ],
+      "answer": "σ_y ≈ 0.431 output units, or about 5.39%. The result is local: it assumes small independent errors and a linear response near the baseline."
+    },
+    {
+      "prompt": "Use the elasticity E_b = -b/(b + x) to compare the information provided by measurements at x = 0.5, x = 2 and x = 98 when a = 10 and b = 2.",
+      "steps": [
+        "At x = 0.5, E_b = -2/(2.5) = -0.8. A 10% increase in b changes y from 2 to 5/2.7 ≈ 1.85185, a decrease of about 7.41%.",
+        "At x = 2 = b, E_b = -2/4 = -0.5. The output is a/2 = 5; a 10% increase in b gives 20/4.2 ≈ 4.7619, a decrease of about 4.76%.",
+        "At x = 98, E_b = -2/100 = -0.02. The output is 9.8; a 10% increase in b gives 980/100.2 ≈ 9.78044, a decrease of only about 0.20%.",
+        "The sensitivity to b falls as x grows because the response saturates at a. High-x data mostly identify the plateau a, while low-x data carry much more information about b.",
+        "A calibration design should therefore include concentrations near or below b if b is the target. Fitting only the plateau can leave b weakly identified even when the curve looks visually convincing."
+      ],
+      "answer": "E_b is -0.8, -0.5 and -0.02 at the three operating points. Low-x data identify b; high-x data identify the plateau a. Sensitivity depends on where the model is evaluated."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "For y = A e^{-kt}, use A = 100, k = 0.2 and t = 5. Compute the elasticities with respect to A and k, then compare 10% increases in each parameter.",
+      "answers": [
+        "E_A = 1; E_k = -kt = -1. A 10% increase in A raises y by 10%; a 10% increase in k lowers y by about 9.52%",
+        "The baseline output is 100e^-1 ≈ 36.7879. Because y is proportional to A, E_A = 1 and a 10% increase in A gives exactly 10%. For k, ∂y/∂k = -At e^{-kt}, so E_k = (∂y/∂k)(k/y) = -kt = -1. Increasing k to 0.22 gives 100e^-1.1 ≈ 33.2871, a decrease of about 9.52% rather than exactly 10% because the change is finite and exponential."
+      ],
+      "hint": "Take logarithms or differentiate directly. Multiply the partial derivative by the parameter and divide by y to obtain a dimensionless elasticity."
+    },
+    {
+      "prompt": "For y = ax/(b + x), use a = 20, b = 5 and x = 5. Compute the elasticities and the output changes for 10% increases in a and b.",
+      "answers": [
+        "E_a = 1 and E_b = -0.5; y rises from 10 to 11 for a, and falls to about 9.524 for b",
+        "At the baseline, y = (20)(5)/10 = 10. The derivatives are ∂y/∂a = x/(b + x) = 0.5 and ∂y/∂b = -ax/(b + x)^2 = -100/100 = -1. Thus E_a = 0.5(20/10) = 1 and E_b = -1(5/10) = -0.5. Increasing a by 10% gives 11, a 10% rise. Increasing b by 10% gives 100/10.5 ≈ 9.5238, a 4.76% fall. The local elasticity predicts about -5%, close to the finite-change result."
+      ],
+      "hint": "Evaluate the output first, then the two partial derivatives. Normalize each derivative by the parameter and output baselines."
+    },
+    {
+      "prompt": "For y = ax/(b + x), use a = 50, b = 5 and x = 10, with independent uncertainties σ_a = 2 and σ_b = 0.5. Estimate σ_y and the relative uncertainty.",
+      "answers": [
+        "σ_y ≈ 1.736, or about 5.21% of y = 33.333",
+        "The baseline is y = 500/15 = 33.3333. The derivatives are ∂y/∂a = 10/15 = 0.6667 and ∂y/∂b = -500/225 = -2.2222. The variance is (0.6667)^2(2)^2 + (-2.2222)^2(0.5)^2 = 1.7778 + 1.2346 = 3.0123, so σ_y ≈ 1.7356. Relative uncertainty is 1.7356/33.3333 ≈ 0.05207, or 5.21%."
+      ],
+      "hint": "Use the independent-input propagation formula, square each derivative-times-uncertainty contribution, add, then take the square root."
+    },
+    {
+      "prompt": "For y = ax/(b + x), find the operating point where the elasticity with respect to b is -0.5. Interpret the result for experimental design.",
+      "answers": [
+        "x = b; measurements at or below the half-saturation concentration are most informative about b",
+        "The elasticity is E_b = -b/(b + x). Setting its magnitude equal to 0.5 gives b/(b + x) = 1/2, hence x = b. At that point the output is a/2. For |E_b| to be at least 0.5, x must be at most b. If b is the parameter of interest, the calibration range should therefore include x values near or below the half-saturation point rather than only the saturated plateau."
+      ],
+      "hint": "Set b/(b + x) equal to one half and solve. Relate the result to where the curve is still rising rather than flat."
+    }
+  ],
+  "check": {
+    "prompt": "A saturating model is y = ax/(b + x). Use a = 40, b = 10 and x = 30. (i) Compute y, both partial derivatives and both elasticities. (ii) Compute the output changes for separate 10% increases in a and b, and rank them. (iii) With independent uncertainties σ_a = 2 and σ_b = 1, estimate σ_y and the relative uncertainty. (iv) Compute y when both parameters increase by 10% and compare the result with the sum of the separate effects. (v) Explain how the choice of measurement range affects identifiability of a and b.",
+    "answers": [
+      "(i) y = (40)(30)/40 = 30. The partial derivatives are ∂y/∂a = 30/40 = 0.75 and ∂y/∂b = -(40)(30)/1600 = -0.75. The elasticities are E_a = 0.75(40/30) = 1 and E_b = -0.75(10/30) = -0.25.",
+      "(ii) Increasing a by 10% gives a = 44 and y = 1320/40 = 33, a +10% change. Increasing b by 10% gives b = 11 and y = 1200/41 ≈ 29.2683, a change of about -2.439%. The ranking is a first, then b.",
+      "(iii) The variance is (0.75)^2(2)^2 + (-0.75)^2(1)^2 = 2.25 + 0.5625 = 2.8125, so σ_y ≈ 1.677 output units. Relative to y = 30, this is 5.59%. The estimate assumes independent, small, approximately linear errors.",
+      "(iv) With a = 44 and b = 11, y = 1320/41 ≈ 32.1951, a +7.317% change. The separate percentage effects sum to +10% - 2.439% = +7.561%, so the interaction is about -0.244 percentage points. One-at-a-time effects do not add exactly in a nonlinear model.",
+      "(v) As x becomes large relative to b, y approaches a, so high-x data identify the plateau a but contain little information about b. Near x = b, the output is a/2 and the b-elasticity is -0.5, making b easier to identify. At x much smaller than b, y is approximately (a/b)x, so b strongly controls the initial slope. A calibration design must cover the region relevant to the parameter and to the decision; extrapolation beyond that range is a model claim, not a measurement."
+    ],
+    "hint": "Use the quotient rule for both partial derivatives, then normalize. For part (iv), compute the joint case exactly rather than adding the two one-at-a-time percentages. For part (v), relate elasticity to the flat and rising parts of the curve."
+  }
+}
