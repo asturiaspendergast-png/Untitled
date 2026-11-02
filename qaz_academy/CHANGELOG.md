@@ -1,5 +1,14 @@
 # QAZ Academy — version record
 
+## 5.4.91 — 2026-11-02 · restore paragraph breaks in five mathematics packs
+
+Five L2 lesson examples carried double-escaped newlines, so their four examples and procedure ran together as one paragraph. The source strings now use real newlines, and a regression test rejects literal `\n\n` in any mathematics pack.
+
+- `MATH-L2-03-01`, `MATH-L2-03-02`, `MATH-L2-04-01`, `MATH-L2-04-02` and `MATH-L2-04-03` now render separate example paragraphs.
+- No wording or arithmetic changed.
+- All 87 mathematics packs keep four structured worked examples and at least nine glossary terms.
+- The academy catalog data remains at `5.2.0`; the package version is now `5.4.91`.
+
 ## 5.4.90 — 2026-11-02 · give every mathematics glossary a working minimum
 
 The remaining 22 mathematics term tables that held five to eight entries now carry nine or ten. Additions are limited to terms the lessons already use or need to distinguish: coefficients and like terms, per-unit rates, coordinate axes, zero and undefined slope, trends, perpendicular height, angle relationships, Pythagorean triples, the product property of square roots, function domain and range, endpoints, rigid transformations, consistent and inconsistent systems, back-substitution, quadratic standard form and the quadratic formula, power laws, logarithmic domain restrictions, and exponential growth and decay.

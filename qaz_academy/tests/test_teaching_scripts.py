@@ -38,6 +38,16 @@ class TeachingScriptTest(unittest.TestCase):
                 self.assertTrue(data["check"]["answers"])
                 self.assertTrue(data["check"]["hint"].strip())
 
+    def test_mathematics_packs_have_no_literal_paragraph_markers(self):
+        pack_root = Path(__file__).resolve().parents[1] / "lessons" / "mathematics"
+        for path in sorted(pack_root.glob("MATH-*.md")):
+            with self.subTest(pack=path.name):
+                self.assertNotIn(
+                    r"\n\n",
+                    path.read_text(encoding="utf-8"),
+                    f"{path.name} contains literal escaped paragraph markers",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
