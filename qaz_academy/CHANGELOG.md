@@ -1,5 +1,14 @@
 # QAZ Academy — version record
 
+## 5.4.92 — 2026-11-02 · reconcile every mathematics worked-example set
+
+Two hand-authored packs exposed three labelled examples while their structured scripts carried four worked entries. `MATH-L2-01-03` now separates its first account into Examples 1 and 2, and `MATH-L2-02-03` labels its existing distance-formula derivation as Example 1 before renumbering the three applications.
+
+- All 87 mathematics packs now show four labelled worked examples, matching their structured teaching scripts.
+- A regression test enforces exactly four labels in every mathematics pack's worked-example section.
+- No arithmetic or explanatory wording changed; the composite figure and distance calculations remain the same.
+- The academy catalog data remains at `5.2.0`; the package version is now `5.4.92`.
+
 ## 5.4.91 — 2026-11-02 · restore paragraph breaks in five mathematics packs
 
 Five L2 lesson examples carried double-escaped newlines, so their four examples and procedure ran together as one paragraph. The source strings now use real newlines, and a regression test rejects literal `\n\n` in any mathematics pack.

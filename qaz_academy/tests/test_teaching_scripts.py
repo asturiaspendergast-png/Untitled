@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -46,6 +47,22 @@ class TeachingScriptTest(unittest.TestCase):
                     r"\n\n",
                     path.read_text(encoding="utf-8"),
                     f"{path.name} contains literal escaped paragraph markers",
+                )
+
+    def test_mathematics_packs_have_four_labelled_examples(self):
+        pack_root = Path(__file__).resolve().parents[1] / "lessons" / "mathematics"
+        for path in sorted(pack_root.glob("MATH-*.md")):
+            with self.subTest(pack=path.name):
+                text = path.read_text(encoding="utf-8")
+                section = re.search(
+                    r"## 5\. Work(?:ed|ing) example\s*(.*?)\n## 6\.", text, re.S
+                )
+                self.assertIsNotNone(section, f"{path.name} has no worked-example section")
+                labels = re.findall(r"\*\*Example\s+\d+\b", section.group(1))
+                self.assertEqual(
+                    len(labels),
+                    4,
+                    f"{path.name} has {len(labels)} labelled examples, expected 4",
                 )
 
 
