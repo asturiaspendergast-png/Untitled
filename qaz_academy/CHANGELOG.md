@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.70 — 2026-11-02 · angle sums reveal curvature
+
+`MATH-L5-07-01` (From Euclid to Curved Space) now has an authored pack and delivery script. It compares Euclidean, spherical and hyperbolic geometry through the parallel postulate, geodesics, angular excess and defect, Gauss–Bonnet, and the three distance laws.
+
+- `data/teaching/MATH-L5-07-01.json` — four worked examples, four practice items with hints, and a mastery check on spherical area scaling, hyperbolic defect, triangle classification and a spherical distance calculation.
+- The lesson has ten reference terms, including parallel postulate, geodesic, Gaussian curvature, angular excess, angular defect and Gauss–Bonnet.
+- The teaching-script total is 70; Geometry, Topology and Invariants now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-07-02` (Topology: Continuity and Invariants).
+
 ## 5.4.69 — 2026-11-02 · know which parameter matters
 
 `MATH-L5-06-03` (Mathematical Modelling and Sensitivity) now has an authored pack and delivery script. It defines a two-parameter saturating model, derives local sensitivities and elasticities, builds a 10% one-at-a-time table, propagates independent uncertainty, and shows how the operating point changes identifiability.
