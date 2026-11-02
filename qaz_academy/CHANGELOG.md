@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.74 — 2026-11-02 · validity is not truth
+
+`MATH-L5-08-02` (Propositional and Predicate Logic) now has an authored pack and delivery script. It builds truth tables, distinguishes validity from soundness, refutes invalid arguments with countermodels, tracks quantifier scope, and formalises ambiguous natural-language claims.
+
+- `data/teaching/MATH-L5-08-02.json` — four worked examples, four practice items with hints, and a mastery check on De Morgan, hypothetical syllogism, a countermodel, quantified negation and soundness.
+- The lesson has ten reference terms, including proposition, truth table, tautology, logical equivalence, valid argument, countermodel, predicate, quantifier and scope.
+- The teaching-script total is 74; Logic, Sets and Computability now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-08-03` (Computability, Halting and Gödel).
+
 ## 5.4.73 — 2026-11-02 · some infinities cannot be listed
 
 `MATH-L5-08-01` (Sets, Relations and Functions) now has an authored pack and delivery script. It checks equivalence relations, separates injections, surjections and bijections, constructs an explicit bijection from N to Z, enumerates N × N, and proves that (0,1) and P(N) are uncountable by diagonalization.

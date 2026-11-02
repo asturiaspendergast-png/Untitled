@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-08-02",
+  "title": "Propositional and Predicate Logic",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-08-02.md",
+  "opening": "A sentence can be grammatical, persuasive and still invalid. What makes an argument valid, and when does a change in quantifier scope change its meaning?",
+  "worked": [
+    {
+      "prompt": "Use a truth table to show that (P → Q) ↔ (¬P ∨ Q) is a tautology.",
+      "steps": [
+        "List the four truth assignments for P and Q. Evaluate the conditional P → Q in each row.",
+        "The conditional is false only when P is true and Q is false: T→T = T, T→F = F, F→T = T, F→F = T.",
+        "Evaluate ¬P ∨ Q. When P is true, ¬P is false, so the disjunction has the value of Q; when P is false, ¬P is true, so the disjunction is true.",
+        "In every row, ¬P ∨ Q has the same value as P → Q. Therefore the biconditional (P → Q) ↔ (¬P ∨ Q) is true in all four rows.",
+        "A formula true under every truth assignment is a tautology. The equivalence also explains why the contrapositive ¬Q → ¬P is equivalent to P → Q, while the converse Q → P is not."
+      ],
+      "answer": "Both P → Q and ¬P ∨ Q have the values T, F, T, T across the four assignments. Their biconditional is true everywhere, so it is a tautology and the two formulas are logically equivalent."
+    },
+    {
+      "prompt": "Test the argument P → Q, Q, therefore P. If it is invalid, give a countermodel. Compare it with P → Q, ¬Q, therefore ¬P.",
+      "steps": [
+        "Validity asks whether there is any interpretation in which all premises are true and the conclusion is false.",
+        "For the first argument, choose P false and Q true. Then P → Q is true because a false antecedent makes the conditional true; Q is true; but P is false.",
+        "This assignment makes both premises true and the conclusion false, so the argument is invalid. It commits the fallacy of affirming the consequent.",
+        "For the second argument, suppose the premises P → Q and ¬Q are true. If P were true, modus ponens would force Q to be true, contradicting ¬Q. Therefore P must be false, and ¬P follows.",
+        "The second form is modus tollens and is valid. The first form is not made valid by replacing the conditional with its converse; a single countermodel is enough to refute a universal validity claim."
+      ],
+      "answer": "P → Q, Q ⊢ P is invalid: P false, Q true makes the premises true and the conclusion false. P → Q, ¬Q ⊢ ¬P is valid by modus tollens."
+    },
+    {
+      "prompt": "Let the domain be people {a,b}, and let L(x,y) mean x loves y. Suppose L(a,b) and L(b,a) are true and all other pairs are false. Compare ∀x∃y L(x,y) with ∃y∀x L(x,y).",
+      "steps": [
+        "For x = a, choose y = b; for x = b, choose y = a. Thus every person loves someone, so ∀x∃y L(x,y) is true.",
+        "For the second formula, check whether some fixed person is loved by everyone. If y = a, then b loves a, but a does not love a. If y = b, then a loves b, but b does not love b.",
+        "Therefore no single person is loved by everyone, and ∃y∀x L(x,y) is false in this model.",
+        "The first formula allows the witness y to depend on x; the second requires one witness y to work for every x. This is why quantifier order changes meaning.",
+        "Negating the first formula gives ¬∀x∃y L(x,y), which is equivalent to ∃x∀y ¬L(x,y): there is some person who loves nobody. Negation moves across a quantifier and flips it, while the inner negation applies to the predicate."
+      ],
+      "answer": "∀x∃y L(x,y) is true; ∃y∀x L(x,y) is false. The first lets the loved person depend on the lover, while the second demands one person loved by everyone."
+    },
+    {
+      "prompt": "Formalise the two readings of “All that glitters is not gold” and explain why they are not equivalent.",
+      "steps": [
+        "Let G(x) mean x glitters and A(x) mean x is gold. One reading is ∀x(G(x) → ¬A(x)): everything that glitters is not gold.",
+        "The other reading is ¬∀x(G(x) → A(x)): it is not the case that everything that glitters is gold.",
+        "The second is equivalent to ∃x(G(x) ∧ ¬A(x)): at least one glittering thing is not gold. It allows some glittering things to be gold.",
+        "The first is stronger: it says no glittering thing is gold. If the domain contains no glittering objects, the first is vacuously true, while the second is false because the universal claim it negates is vacuously true.",
+        "Natural language leaves the scope of “not” ambiguous. Formalisation forces a choice, and the two formulas have different truth conditions. The ambiguity is in the sentence, not in classical logic."
+      ],
+      "answer": "The readings are ∀x(G(x) → ¬A(x)) and ¬∀x(G(x) → A(x)), equivalent to ∃x(G(x) ∧ ¬A(x)). The first excludes all glittering gold; the second only denies that all glittering things are gold."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Show that P ∨ (Q ∧ ¬P) is logically equivalent to P ∨ Q. You may use a truth table or algebraic equivalences.",
+      "answers": [
+        "They have the same truth value under every assignment, so they are logically equivalent",
+        "Distribute: P ∨ (Q ∧ ¬P) ≡ (P ∨ Q) ∧ (P ∨ ¬P). Since P ∨ ¬P is a tautology, the conjunction reduces to P ∨ Q. Equivalently, check the four assignments: both formulas are false only when P and Q are both false, and true in the other three rows."
+      ],
+      "hint": "Either expand the expression using distributivity or compare the four-row truth table. Both formulas should agree in every row."
+    },
+    {
+      "prompt": "Test the argument P → Q, ¬P, therefore ¬Q. Is it valid? Give a countermodel if it is not.",
+      "answers": [
+        "Invalid; P false and Q true makes the premises true and the conclusion false",
+        "This is the fallacy of denying the antecedent. Choose P false and Q true. Then P → Q is true because the antecedent is false, and ¬P is true, but ¬Q is false. That single assignment is a countermodel, so the argument form is invalid. The valid contrapositive form is P → Q, ¬Q ⊢ ¬P, which denies the consequent rather than the antecedent."
+      ],
+      "hint": "Try to make P false while keeping Q true. Check the conditional and the conclusion in that assignment."
+    },
+    {
+      "prompt": "Negate ∀x(P(x) → ∃y Q(x,y)) and simplify the result so that negations sit only in front of predicates.",
+      "answers": [
+        "∃x(P(x) ∧ ∀y ¬Q(x,y))",
+        "Negating a universal gives an existential: ¬∀x(P(x) → ∃y Q(x,y)) ≡ ∃x ¬(P(x) → ∃y Q(x,y)). Since ¬(A → B) ≡ A ∧ ¬B, this becomes ∃x(P(x) ∧ ¬∃y Q(x,y)). Finally, ¬∃y Q(x,y) ≡ ∀y ¬Q(x,y), so the result is ∃x(P(x) ∧ ∀y ¬Q(x,y))."
+      ],
+      "hint": "Move the negation inward one quantifier at a time. Remember that the negation of A → B is A ∧ ¬B."
+    },
+    {
+      "prompt": "Formalise “Every student has a supervisor” and “There is one supervisor for every student.” Use S(x), T(y) and R(y,x) for “y supervises x,” and explain whether the formulas are equivalent.",
+      "answers": [
+        "∀x(S(x) → ∃y(T(y) ∧ R(y,x))) versus ∃y(T(y) ∧ ∀x(S(x) → R(y,x))); the second implies the first, but not conversely",
+        "The first formula lets the supervisor depend on the student: every student has some supervisor. The second requires a single supervisor y who supervises every student. If such a universal supervisor exists, every student certainly has one, so the second implies the first. The first can hold with different students assigned to different supervisors, so it does not imply the second. Quantifier order changes the dependencies."
+      ],
+      "hint": "Ask whether the existential witness is chosen after x or before x. Keep the direction of R fixed while comparing the two formulas."
+    }
+  ],
+  "check": {
+    "prompt": "(i) Use a truth table or known equivalences to show ¬(P ∧ Q) ≡ ¬P ∨ ¬Q. (ii) Is P → Q, Q → R, therefore P → R valid? Explain. (iii) Test P → Q, Q → R, therefore R → P; give a countermodel if invalid. (iv) Negate ∀x∃y(P(x,y) ∧ Q(y)) and simplify. (v) Distinguish validity from soundness, and explain how quantifier scope affects formalisation.",
+    "answers": [
+      "(i) The formulas agree in all four rows. When P and Q are both true, both sides are false; otherwise at least one of P or Q is false, so ¬P ∨ ¬Q is true and ¬(P ∧ Q) is also true. This is De Morgan's law.",
+      "(ii) It is valid by hypothetical syllogism. If P is true, P → Q forces Q; then Q → R forces R. There is no assignment with P true, both conditionals true, and R false.",
+      "(iii) It is invalid. Choose P false, Q false and R true. Then P → Q is true (false antecedent), Q → R is true (false antecedent), but R → P is false because R is true and P is false. This is a countermodel to the proposed conclusion.",
+      "(iv) ¬∀x∃y(P(x,y) ∧ Q(y)) ≡ ∃x¬∃y(P(x,y) ∧ Q(y)) ≡ ∃x∀y¬(P(x,y) ∧ Q(y)) ≡ ∃x∀y(¬P(x,y) ∨ ¬Q(y)).",
+      "(v) Validity is a property of form: no interpretation makes all premises true and the conclusion false. Soundness is validity plus the actual truth of the premises. A valid argument can have false premises, so validity alone does not establish the conclusion. Quantifier scope determines which variable a quantifier binds and whether a witness can depend on an earlier variable; ∀x∃y and ∃y∀x therefore have different meanings."
+    ],
+    "hint": "Use truth tables or short semantic arguments for the propositional parts. For the quantified negation, move inward one quantifier at a time. For soundness, separate form from the truth of the premises."
+  }
+}
