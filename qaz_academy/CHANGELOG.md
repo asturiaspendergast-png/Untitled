@@ -1,5 +1,14 @@
 # QAZ Academy — version record
 
+## 5.4.90 — 2026-11-02 · give every mathematics glossary a working minimum
+
+The remaining 22 mathematics term tables that held five to eight entries now carry nine or ten. Additions are limited to terms the lessons already use or need to distinguish: coefficients and like terms, per-unit rates, coordinate axes, zero and undefined slope, trends, perpendicular height, angle relationships, Pythagorean triples, the product property of square roots, function domain and range, endpoints, rigid transformations, consistent and inconsistent systems, back-substitution, quadratic standard form and the quadratic formula, power laws, logarithmic domain restrictions, and exponential growth and decay.
+
+- All 87 mathematics lessons now have at least nine reference terms.
+- No worked example or practice item was changed in this pass; it is a glossary-only patch.
+- The teaching-script floor remains four worked examples and four practice items.
+- The academy catalog data remains at schema/release `5.2.0`; the package version is now `5.4.90`.
+
 ## 5.4.89 — 2026-11-02 · give the arithmetic bridge four full runs
 
 The ten mathematics delivery scripts that still had two or three worked examples now carry four worked cases and four practice items. Five cases were already present in the generated packs and have been synchronized back into the scripts; five new cases close conceptual gaps in fraction equivalence, mixed-number borrowing, repeating decimals, part-to-whole ratios and proportional tables.
