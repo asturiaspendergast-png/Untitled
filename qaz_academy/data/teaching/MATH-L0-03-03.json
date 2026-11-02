@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L0-03-03",
+  "title": "Factors and Primes",
+  "track": "mathematics",
+  "level": "L0",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L0-03-03.md",
+  "opening": "A number can look unremarkable and still hide a precise structure: factors pair up, primes have exactly two, and composites break into primes. How can a factor search prove that a number is prime rather than merely look like one?",
+  "worked": [
+    {
+      "prompt": "List every factor pair of 18, count the factors, and classify 18 as prime or composite.",
+      "steps": [
+        "Start with 1 and the number: 1 × 18 = 18.",
+        "Test 2: 18 is even, so 2 × 9 = 18. Test 3: 18 ÷ 3 = 6, so 3 × 6 = 18.",
+        "The next candidate is 4, but 18 ÷ 4 is not whole. The pairs would now repeat in reverse, so stop.",
+        "The factors are 1, 2, 3, 6, 9 and 18. There are six factors, more than the two required for a prime.",
+        "18 is composite. Its factor pairs are (1,18), (2,9) and (3,6); multiplying each pair returns 18."
+      ],
+      "answer": "The factor pairs are 1 × 18, 2 × 9 and 3 × 6. The factors are 1, 2, 3, 6, 9 and 18, so 18 is composite."
+    },
+    {
+      "prompt": "List the factor pairs of 36, identify the repeated middle factor, and write its prime factorization.",
+      "steps": [
+        "Test factors in order: 1 × 36, 2 × 18, 3 × 12 and 4 × 9.",
+        "The next candidate, 6, gives 6 × 6 = 36. The factor meets itself, so 36 is a perfect square and the search can stop.",
+        "The complete factor list is 1, 2, 3, 4, 6, 9, 12, 18 and 36. There are nine factors, so 36 is composite.",
+        "Break 36 into primes: 36 = 2 × 18 = 2 × 2 × 9 = 2 × 2 × 3 × 3.",
+        "Write the prime factorization as 2² × 3² and check by multiplying: 4 × 9 = 36."
+      ],
+      "answer": "36 has factor pairs (1,36), (2,18), (3,12), (4,9) and (6,6), so it is a perfect square. Its prime factorization is 2² × 3² = 36."
+    },
+    {
+      "prompt": "Decide whether 97 is prime. State the square-root bound, test the necessary primes, and compare 97 with 91.",
+      "steps": [
+        "The square root of 97 is between 9 and 10, so test only the primes up to 9: 2, 3, 5 and 7.",
+        "97 is odd, so 2 does not divide it. Its digit sum is 16, which is not a multiple of 3, so 3 does not divide it.",
+        "It does not end in 0 or 5, so 5 does not divide it. For 7, 7 × 13 = 91 and 7 × 14 = 98, so 7 does not divide it.",
+        "No prime up to the square root divides 97, so 97 is prime. Its only factors are 1 and 97.",
+        "The nearby number 91 is composite because 91 = 7 × 13. Visual similarity to 97 does not settle primality; the factor test does."
+      ],
+      "answer": "97 is prime. Since 9² = 81 and 10² = 100, only 2, 3, 5 and 7 need testing; none divides 97. By contrast, 91 = 7 × 13 is composite."
+    },
+    {
+      "prompt": "Build a ten-number factor audit for 12, 17, 24, 29, 36, 47, 49, 51, 60 and 97. List factor pairs, classify each number, and count the primes and composites.",
+      "steps": [
+        "12: 1×12, 2×6, 3×4; composite. 17: 1×17; prime. 24: 1×24, 2×12, 3×8, 4×6; composite.",
+        "29: 1×29; prime. 36: 1×36, 2×18, 3×12, 4×9, 6×6; composite. 47: 1×47; prime.",
+        "49: 1×49, 7×7; composite. 51: 1×51, 3×17; composite. 60: 1×60, 2×30, 3×20, 4×15, 5×12, 6×10; composite.",
+        "97: 1×97; prime, because no prime up to 9 divides it.",
+        "The primes are 17, 29, 47 and 97. The composites are 12, 24, 36, 49, 51 and 60. Each prime has exactly two factors; each composite has more."
+      ],
+      "answer": "The primes are 17, 29, 47 and 97; the composites are 12, 24, 36, 49, 51 and 60. The factor pairs are listed in the audit, and every prime claim is supported by a complete factor search."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "List all factor pairs of 24 and classify 24 as prime or composite.",
+      "answers": [
+        "1×24, 2×12, 3×8, 4×6. The factors are 1, 2, 3, 4, 6, 8, 12 and 24, so 24 is composite.",
+        "Pairs (1,24), (2,12), (3,8), (4,6); composite."
+      ],
+      "hint": "Test factors in order and stop when the pairs begin to repeat. A composite has more than two factors."
+    },
+    {
+      "prompt": "Is 57 prime? Support the answer with a factor.",
+      "answers": [
+        "57 is composite because 57 = 3 × 19. Its digit sum is 12, a multiple of 3.",
+        "No; 3 × 19 = 57."
+      ],
+      "hint": "Use the digit-sum test for 3 before doing any longer division."
+    },
+    {
+      "prompt": "Is 83 prime? State the primes you must test and give the conclusion.",
+      "answers": [
+        "83 is prime. Its square root is between 9 and 10, so test 2, 3, 5 and 7. It is odd, its digit sum 11 is not a multiple of 3, it does not end in 0 or 5, and 7 × 11 = 77 while 7 × 12 = 84.",
+        "Prime; test 2, 3, 5, 7; none divides 83."
+      ],
+      "hint": "Find the largest integer whose square is below 83. Test only the primes up to that bound."
+    },
+    {
+      "prompt": "Write the prime factorization of 60 and check it by multiplication.",
+      "answers": [
+        "60 = 2 × 30 = 2 × 2 × 15 = 2 × 2 × 3 × 5 = 2² × 3 × 5. Check: 4 × 3 × 5 = 60.",
+        "2² × 3 × 5 = 60."
+      ],
+      "hint": "Divide by the smallest prime factor repeatedly. Stop when the remaining factor is prime."
+    }
+  ],
+  "check": {
+    "prompt": "(i) List all factors of 42 and classify it. (ii) Is 91 prime? Give a factor pair. (iii) Is 97 prime? State the square-root bound and test the necessary primes. (iv) Write the prime factorization of 72. (v) A learner says 1 is prime and 2 is composite. Diagnose both claims and give the correct classifications.",
+    "answers": [
+      "(i) 42 = 1 × 42, 2 × 21, 3 × 14 and 6 × 7. The factors are 1, 2, 3, 6, 7, 14, 21 and 42; 42 is composite.",
+      "(ii) 91 = 7 × 13, so 91 is composite, not prime.",
+      "(iii) 97 is prime. Its square root is between 9 and 10; test 2, 3, 5 and 7. None divides 97, so it has no factor other than 1 and itself.",
+      "(iv) 72 = 2 × 36 = 2 × 2 × 18 = 2 × 2 × 2 × 9 = 2³ × 3². Check: 8 × 9 = 72.",
+      "(v) 1 has only one factor, 1, so it is neither prime nor composite. 2 has exactly two factors, 1 and 2, so it is prime, not composite; it is also the only even prime."
+    ],
+    "hint": "List factors in pairs and stop at the square root. A prime has exactly two factors; a composite has more than two. Test every prime up to the square-root bound before calling a number prime."
+  }
+}

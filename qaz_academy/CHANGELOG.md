@@ -1,5 +1,16 @@
 # QAZ Academy — version record
 
+## 5.4.87 — 2026-11-02 · every composite has a prime skeleton
+
+`MATH-L0-03-03` (Factors and Primes) now has an authored pack and delivery script. It lists factor pairs, applies divisibility tests, classifies primes and composites, uses the square-root bound to justify a prime claim, and decomposes composites into prime factors.
+
+- `data/teaching/MATH-L0-03-03.json` — four worked examples, four practice items with hints, and a mastery check on factor lists, 91 and 97, prime factorization and the status of 1 and 2.
+- The lesson has ten reference terms, including factor, factor pair, prime, composite, prime factorization, divisibility test and perfect square.
+- The teaching-script total is 87; Multiplication and Division is complete with three authored lessons.
+- The mathematics track is complete: 87/87 lessons are authored and 29/29 modules are complete.
+
+The catalog remains at 120 modules and 368 lessons. No mathematics lesson remains unauthored. Authored status is not the same as specialist review, so the remaining work is review, piloting and correction rather than first-draft coverage.
+
 ## 5.4.86 — 2026-11-02 · whole groups, honest leftovers
 
 `MATH-L0-03-02` (Division and Remainders) now has an authored pack and delivery script. It distinguishes equal sharing from grouping, records quotient and remainder, enforces remainder < divisor, converts remainders to fractional form, and interprets a leftover differently when a problem asks for full groups or for enough groups to hold everything.

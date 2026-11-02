@@ -462,7 +462,39 @@ def build() -> dict[str, Any]:
                    "A prime has exactly two factors; a composite can be decomposed into primes.",
                    "List factor pairs for ten numbers and identify the primes with a divisibility argument.",
                    "A factor table and a prime/composite classification.",
-                   minutes=40, tags=["factors", "primes", "engine:f_gcflcm"]),
+                   minutes=40, tags=["factors", "primes", "engine:f_gcflcm"],
+                   why=(
+                       """A factor is a number that divides another number with no remainder. Factors occur in pairs because multiplication commutes: 1 × 18 = 18, 2 × 9 = 18 and 3 × 6 = 18, so the factor pairs of 18 are (1,18), (2,9) and (3,6). Every whole number greater than 1 has at least the factors 1 and itself. A prime has exactly two different factors, 1 and itself. A composite has more than two factors. The number 1 has only one factor, so it is neither prime nor composite; 2 is prime and is the only even prime. Every even number greater than 2 has 2 as a factor and is therefore composite.
+
+                       Factor pairs are symmetric around the square root. To list every factor of a number, test 1, 2, 3 and so on until the pairs start to repeat; there is no need to test beyond the square root. For 36, the pairs are 1 × 36, 2 × 18, 3 × 12, 4 × 9 and 6 × 6. Once 6 meets itself, the later pairs would only reverse the earlier ones. Divisibility tests speed up the search: a number is divisible by 2 if it is even, by 3 if its digit sum is a multiple of 3, and by 5 if its last digit is 0 or 5. For larger primes, divide directly.
+
+                       Composite numbers can be broken into prime factors. For example, 36 = 2 × 18 = 2 × 2 × 9 = 2 × 2 × 3 × 3 = 2² × 3². The order of the factors does not matter, and the prime factorization is unique apart from that order. This is the Fundamental Theorem of Arithmetic. A prime factorization is a compact fingerprint of a composite number and a useful check on a factor list.
+
+                       Common errors are calling 1 prime, calling 2 composite, assuming every odd number is prime, or stopping after finding one factor. Odd composites such as 9, 15, 21 and 27 show why a number must be tested, not classified by appearance. A ten-number audit should list the factor pairs, count the factors, classify the number, and defend a prime claim by testing every prime up to the square root. The classification is only as good as the factor search behind it."""
+                   ),
+                   example=(
+                       """**Example 1 - factor pairs of 18.** Test factors in order: 1 × 18 = 18, 2 × 9 = 18 and 3 × 6 = 18. The factors are 1, 2, 3, 6, 9 and 18, so 18 has six factors and is composite. The pairs stop when the next candidate would repeat a factor already used. An odd number of factors would signal a perfect square, but 18 is not one.
+
+                       **Example 2 - a perfect square and its prime factorization.** For 36, the pairs are 1 × 36, 2 × 18, 3 × 12, 4 × 9 and 6 × 6. The factor 6 repeats in the middle, so 36 is a perfect square, 6². Its factor list is 1, 2, 3, 4, 6, 9, 12, 18 and 36. Factoring further gives 36 = 2 × 2 × 3 × 3 = 2² × 3². The prime factorization multiplies back to 36 and uses only primes.
+
+                       **Example 3 - testing a prime claim.** Is 97 prime? Its square root is between 9 and 10, so it is enough to test the primes 2, 3, 5 and 7. It is odd, so 2 does not divide it; its digit sum is 9 + 7 = 16, not a multiple of 3; it does not end in 0 or 5; and 7 × 13 = 91 while 7 × 14 = 98, so 7 does not divide it. No prime up to the square root divides 97, so 97 is prime. By contrast, 91 looks similar but 91 = 7 × 13, so 91 is composite.
+
+                       **Example 4 - a ten-number factor audit.** The factor pairs are: 12 = 1×12, 2×6, 3×4; 17 = 1×17; 24 = 1×24, 2×12, 3×8, 4×6; 29 = 1×29; 36 = 1×36, 2×18, 3×12, 4×9, 6×6; 47 = 1×47; 49 = 1×49, 7×7; 51 = 1×51, 3×17; 60 = 1×60, 2×30, 3×20, 4×15, 5×12, 6×10; and 97 = 1×97. The primes are 17, 29, 47 and 97. The composites are 12, 24, 36, 49, 51 and 60. Factor counts confirm the classification: primes have exactly two factors, while each composite has at least three.
+
+                       **Procedure.** Start with 1 and the number itself, then test factors in increasing order. Write each divisor with its partner, and stop when the pair meets or passes the square root. Apply divisibility tests for 2, 3 and 5; divide directly for other primes. Count the factors and classify: one factor means neither prime nor composite, exactly two means prime, and more than two means composite. For a composite, continue until every factor in the product is prime, then check by multiplying the prime factorization back to the original number."""
+                   ),
+                   terms=[
+                       ("factor", "a number that divides another number with no remainder"),
+                       ("factor pair", "two factors whose product is the given number, such as 6 and 7 for 42"),
+                       ("product", "the result of multiplying factors"),
+                       ("prime number", "a whole number greater than 1 with exactly two different factors, 1 and itself"),
+                       ("composite number", "a whole number greater than 1 with more than two factors"),
+                       ("prime factorization", "a product of prime factors equal to a composite number, such as 36 = 2² × 3²"),
+                       ("divisible", "having remainder zero when divided by a given number"),
+                       ("divisibility test", "a quick rule for checking whether one number divides another, such as the digit-sum test for 3"),
+                       ("square root", "a number that, when multiplied by itself, gives the stated number"),
+                       ("perfect square", "a number made by multiplying an integer by itself, such as 36 = 6²"),
+                   ]),
         ],
     ))
 
