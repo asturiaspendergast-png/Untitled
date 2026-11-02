@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.86 — 2026-11-02 · whole groups, honest leftovers
+
+`MATH-L0-03-02` (Division and Remainders) now has an authored pack and delivery script. It distinguishes equal sharing from grouping, records quotient and remainder, enforces remainder < divisor, converts remainders to fractional form, and interprets a leftover differently when a problem asks for full groups or for enough groups to hold everything.
+
+- `data/teaching/MATH-L0-03-02.json` — four worked examples, four practice items with hints, and a mastery check on exact division, six quotient/remainder calculations, fractional forms, inverse checks and a packing decision.
+- The lesson has ten reference terms, including dividend, divisor, quotient, remainder, equal sharing, grouping, divisible and fractional part.
+- The teaching-script total is 86; Multiplication and Division now has two authored lessons.
+
+The catalog remains at 120 modules and 368 lessons. The next unauthored mathematics lesson is `MATH-L0-03-03` (Factors and Primes); one lesson remains in `MATH-L0-03`.
+
 ## 5.4.85 — 2026-11-02 · rows and groups tell the same story
 
 `MATH-L0-03-01` (Equal Groups and Arrays) now has an authored pack and delivery script. It connects repeated addition to multiplication, names factors and products, uses arrays to make commutativity visible, and rejects unequal rows where a single multiplication fact would misrepresent the total.

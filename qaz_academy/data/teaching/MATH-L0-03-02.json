@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "id": "MATH-L0-03-02",
+  "title": "Division and Remainders",
+  "track": "mathematics",
+  "level": "L0",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L0-03-02.md",
+  "opening": "Some totals split evenly, and some leave a piece that does not fill another group. What does the leftover mean, and when should it become a fraction rather than another whole group?",
+  "worked": [
+    {
+      "prompt": "Divide 12 by 3 using an array. Name the dividend, divisor and quotient, and check with multiplication.",
+      "steps": [
+        "Make 3 equal groups from 12 counters. Each group receives 4 counters, so 12 ÷ 3 = 4.",
+        "The dividend is 12, the divisor is 3 and the quotient is 4. In the array, 3 rows of 4 cells contain 12 cells.",
+        "Because every counter is used, the remainder is 0. The division is exact, and 12 is divisible by 3.",
+        "Check with the inverse multiplication: 3 × 4 = 12.",
+        "Read the result in a sentence: 12 shared among 3 groups gives 4 in each group, with none left."
+      ],
+      "answer": "12 ÷ 3 = 4 remainder 0. The dividend is 12, divisor 3 and quotient 4; the array is 3 rows of 4, and 3 × 4 = 12."
+    },
+    {
+      "prompt": "Divide 14 by 3. Find the quotient and remainder, write the division relationship, and express the result as a fraction.",
+      "steps": [
+        "Make as many groups of 3 as possible from 14 counters. Four groups use 12 counters, leaving 2.",
+        "The quotient is 4 and the remainder is 2, so 14 ÷ 3 = 4 remainder 2.",
+        "Write the relationship: 14 = 3 × 4 + 2. The remainder 2 is less than the divisor 3.",
+        "The remainder is two parts of the next group of 3, so the fractional form is 14 ÷ 3 = 4 2/3.",
+        "Check: 3 × 4 + 2 = 14. The remainder has the same unit as the dividend, and the fraction describes part of another group."
+      ],
+      "answer": "14 ÷ 3 = 4 remainder 2 = 4 2/3. Check: 3 × 4 + 2 = 14; the remainder 2 is less than the divisor 3."
+    },
+    {
+      "prompt": "Seventeen cookies are packed 4 to a bag. Find the quotient and remainder, then answer both questions: how many full bags are there, and how many bags are needed to pack every cookie?",
+      "steps": [
+        "Divide 17 by 4. Four groups of 4 use 16 cookies, leaving 1, so 17 ÷ 4 = 4 remainder 1.",
+        "Check the division: 4 × 4 + 1 = 17, and the remainder 1 is less than 4.",
+        "The quotient 4 counts the full bags. There are 4 full bags and 1 cookie left.",
+        "The leftover cookie still needs a bag, so packing all cookies requires 4 + 1 = 5 bags.",
+        "The two answers are both correct for different questions. “Full bags” uses the quotient; “bags needed for all” adds one when the remainder is nonzero."
+      ],
+      "answer": "17 ÷ 4 = 4 remainder 1. There are 4 full bags and 1 cookie left; 5 bags are needed to pack every cookie."
+    },
+    {
+      "prompt": "Solve the six division problems 12 ÷ 3, 14 ÷ 3, 17 ÷ 4, 23 ÷ 5, 35 ÷ 6 and 50 ÷ 7. Record quotient, remainder, fraction form and a multiplication check.",
+      "steps": [
+        "12 ÷ 3: quotient 4, remainder 0. Fraction 4. Check 3 × 4 + 0 = 12.",
+        "14 ÷ 3: quotient 4, remainder 2. Fraction 4 2/3. Check 3 × 4 + 2 = 14.",
+        "17 ÷ 4: quotient 4, remainder 1. Fraction 4 1/4. Check 4 × 4 + 1 = 17.",
+        "23 ÷ 5: quotient 4, remainder 3. Fraction 4 3/5. Check 5 × 4 + 3 = 23.",
+        "35 ÷ 6: quotient 5, remainder 5. Fraction 5 5/6. Check 6 × 5 + 5 = 35.",
+        "50 ÷ 7: quotient 7, remainder 1. Fraction 7 1/7. Check 7 × 7 + 1 = 50. In every case the remainder is less than the divisor."
+      ],
+      "answer": "The results are 4 R0, 4 R2, 4 R1, 4 R3, 5 R5 and 7 R1. The fractions are 4, 4 2/3, 4 1/4, 4 3/5, 5 5/6 and 7 1/7; each is checked by divisor × quotient + remainder."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "Divide 15 by 3 and check the quotient with multiplication.",
+      "answers": [
+        "15 ÷ 3 = 5 with remainder 0. Check: 3 × 5 = 15.",
+        "5; exact division; inverse check 3 × 5 = 15."
+      ],
+      "hint": "Make 3 equal groups from 15. If every counter is used, the remainder is zero."
+    },
+    {
+      "prompt": "Divide 20 by 6. Find the quotient, remainder and fraction form, then check.",
+      "answers": [
+        "20 ÷ 6 = 3 remainder 2 = 3 2/6. Check: 6 × 3 + 2 = 20, and 2 < 6.",
+        "3 R2; fraction 3 2/6; inverse check 18 + 2 = 20."
+      ],
+      "hint": "Use as many groups of 6 as possible. The leftover is written over the divisor 6."
+    },
+    {
+      "prompt": "Divide 29 by 4. Find the quotient, remainder and fraction form, then check the remainder condition.",
+      "answers": [
+        "29 ÷ 4 = 7 remainder 1 = 7 1/4. Check: 4 × 7 + 1 = 29, and 1 < 4.",
+        "7 R1; fraction 7 1/4; check 28 + 1 = 29."
+      ],
+      "hint": "Seven groups of 4 use 28. The leftover must be smaller than 4."
+    },
+    {
+      "prompt": "Nineteen books are placed 5 to a shelf. How many full shelves are there, and how many shelves are needed for all the books?",
+      "answers": [
+        "19 ÷ 5 = 3 remainder 4. There are 3 full shelves and 4 books left, so 4 shelves are needed for all the books. Check: 5 × 3 + 4 = 19.",
+        "3 full shelves; 4 shelves in total; 3 R4."
+      ],
+      "hint": "The quotient counts full shelves. The leftover books still need a place, so add one shelf when the remainder is nonzero."
+    }
+  ],
+  "check": {
+    "prompt": "(i) Divide 24 by 4 and check with multiplication. (ii) Divide 26 by 5; give the quotient, remainder, fractional form and check. (iii) Divide 31 by 6; give the quotient, remainder and fractional form. (iv) Divide 37 by 8 and verify both the multiplication check and the remainder condition. (v) A baker has 43 rolls and packs 6 per bag. How many full bags are there, and how many bags are needed to pack all the rolls?",
+    "answers": [
+      "(i) 24 ÷ 4 = 6 remainder 0. Check: 4 × 6 = 24.",
+      "(ii) 26 ÷ 5 = 5 remainder 1 = 5 1/5. Check: 5 × 5 + 1 = 26, and 1 < 5.",
+      "(iii) 31 ÷ 6 = 5 remainder 1 = 5 1/6. Check: 6 × 5 + 1 = 31, and 1 < 6.",
+      "(iv) 37 ÷ 8 = 4 remainder 5 = 4 5/8. Check: 8 × 4 + 5 = 37, and 5 < 8.",
+      "(v) 43 ÷ 6 = 7 remainder 1. There are 7 full bags and 1 roll left, so 8 bags are needed to pack every roll. Check: 6 × 7 + 1 = 43."
+    ],
+    "hint": "Use divisor × quotient + remainder = dividend. The remainder must be less than the divisor. For a packing question, decide whether the quotient or the next whole group answers it."
+  }
+}

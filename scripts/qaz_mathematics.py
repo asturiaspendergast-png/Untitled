@@ -425,7 +425,39 @@ def build() -> dict[str, Any]:
                    "A remainder is a quantity left after making whole groups; it changes the meaning of the answer.",
                    "Solve six division problems and write the remainder as a fraction and as a sentence.",
                    "Six worked problems with remainder interpretations.",
-                   minutes=40, tags=["division", "engine:a1_div", "engine:a2_div1"]),
+                   minutes=40, tags=["division", "engine:a1_div", "engine:a2_div1"],
+                   why=(
+                       """Division undoes multiplication. The expression 12 ÷ 3 = 4 can mean “share 12 equally among 3 groups, so each group gets 4” or “make groups of 3 from 12 items, so there are 4 groups.” The total being divided is the dividend, the number dividing it is the divisor, and the result is the quotient. Equal sharing and grouping look different, but both answer the same division fact and both can be checked by multiplication: 3 × 4 = 12.
+
+                       When the dividend is not a multiple of the divisor, the quotient counts whole groups and the remainder counts what is left. For 14 ÷ 3, four groups of 3 use 12 items, leaving 2. The division equation is 14 = 3 × 4 + 2, or 14 ÷ 3 = 4 remainder 2. The remainder must be less than the divisor; if it were 3 or more, another whole group could be made. The remainder has the same unit as the dividend, not the divisor, and it is not a second quotient.
+
+                       A remainder can also be written as a fraction of the next group: 14 ÷ 3 = 4 2/3, because 2 is two-thirds of another group of 3. That fractional answer is a valid number, but a physical context may not allow a fraction of a bag, box or person. If the question asks how many whole groups can be filled, report the quotient. If it asks how many groups are needed to hold everything, add one group when the remainder is not zero. The context decides which interpretation answers the question.
+
+                       Check every division with divisor × quotient + remainder = dividend, and confirm that the remainder is less than the divisor. An exact division has remainder 0 and is called divisible. Division is not commutative: 12 ÷ 3 is not 3 ÷ 12, and a divisor of zero is undefined. Arrays show the same distinction: 12 counters form a complete 3-by-4 rectangle, while 14 counters make 4 full rows of 3 with 2 counters left over. The leftover is evidence, not an error to hide."""
+                   ),
+                   example=(
+                       """**Example 1 - exact division.** Divide 12 by 3. Make 3 equal groups: each group gets 4, so 12 ÷ 3 = 4 with remainder 0. The array is 3 rows of 4, and the inverse check is 3 × 4 = 12. Because no counters remain, 12 is divisible by 3.
+
+                       **Example 2 - a nonzero remainder.** Divide 14 by 3. Three groups of 4 use 12 counters, leaving 2, so 14 ÷ 3 = 4 remainder 2. The relationship is 14 = 3 × 4 + 2. The remainder 2 is less than the divisor 3. As a fraction, 14 ÷ 3 = 4 2/3 because the 2 leftover counters form two-thirds of another group of 3. The inverse check is 3 × 4 + 2 = 14.
+
+                       **Example 3 - quotient versus number of groups needed.** Seventeen cookies are packed 4 to a bag. Four bags hold 16 cookies, leaving 1 cookie. The quotient is 4 and the remainder is 1, so there are 4 full bags and 1 cookie left. If every cookie must be packed, a fifth bag is needed. The arithmetic answer is 4 remainder 1; the contextual answer depends on whether the question asks for full bags or for enough bags to hold all the cookies.
+
+                       **Example 4 - six division checks.** Compute and check each quotient and remainder: 12 ÷ 3 = 4 remainder 0; 14 ÷ 3 = 4 remainder 2; 17 ÷ 4 = 4 remainder 1; 23 ÷ 5 = 4 remainder 3; 35 ÷ 6 = 5 remainder 5; and 50 ÷ 7 = 7 remainder 1. The checks are 3 × 4 + 0 = 12, 3 × 4 + 2 = 14, 4 × 4 + 1 = 17, 5 × 4 + 3 = 23, 6 × 5 + 5 = 35 and 7 × 7 + 1 = 50. Their fraction forms are 4, 4 2/3, 4 1/4, 4 3/5, 5 5/6 and 7 1/7. In every case the remainder is smaller than the divisor; if it were not, another whole group could be made.
+
+                       **Procedure.** Identify the dividend and divisor, and decide whether the situation means sharing or grouping. Build equal groups or an array until no whole group can be made. Record the quotient and the leftover remainder, then write dividend = divisor × quotient + remainder. Check that the remainder is less than the divisor. If a fraction is requested, write the remainder over the divisor. For a word problem, reread the question to decide whether the quotient or the next whole group answers it."""
+                   ),
+                   terms=[
+                       ("division", "an operation that splits a total into equal groups or finds how many groups of a given size fit"),
+                       ("dividend", "the total being divided, such as 14 in 14 ÷ 3"),
+                       ("divisor", "the number of groups or the size of each group in a division, such as 3 in 14 ÷ 3"),
+                       ("quotient", "the whole-number result of a division, counting complete groups or the size of each equal share"),
+                       ("remainder", "the amount left after the largest possible whole groups are made; it must be less than the divisor"),
+                       ("equal sharing", "division in which a total is distributed equally among a known number of groups"),
+                       ("grouping", "division in which the total is measured into groups of a known size"),
+                       ("inverse operation", "an operation that undoes another; multiplication undoes division"),
+                       ("divisible", "having remainder zero when divided by a given divisor"),
+                       ("fractional part", "the remainder written over the divisor, representing a part of the next whole group"),
+                   ]),
             lesson("MATH-L0-03", 3, "Factors and Primes",
                    "A prime has exactly two factors; a composite can be decomposed into primes.",
                    "List factor pairs for ten numbers and identify the primes with a divisibility argument.",
