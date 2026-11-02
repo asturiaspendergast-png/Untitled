@@ -26,7 +26,7 @@
         "Expand: n^3 = 8k^3 + 12k^2 + 6k + 1 = 2(4k^3 + 6k^2 + 3k) + 1.",
         "The last expression is odd, so the contrapositive is true.",
         "An implication and its contrapositive have the same truth value, so the original implication is true as well.",
-        "This does not prove the converse, which would claim that every even integer is a cube."
+        "This does not prove the converse, which would start from n even and conclude n^3 even."
       ],
       "answer": "The contrapositive says n odd implies n^3 odd. For n = 2k + 1, n^3 = 2(4k^3 + 6k^2 + 3k) + 1, so n^3 is odd; hence n^3 even implies n even."
     },

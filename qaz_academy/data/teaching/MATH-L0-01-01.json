@@ -24,7 +24,7 @@
         "Use 3 ten-thousand cards, 0 thousand cards, 5 hundred cards, 0 ten cards and 8 one cards. The cards give the digits 3, 0, 5, 0 and 8 in that order.",
         "Read the standard form as 30,508. The 3 is in the ten-thousands place, the 5 is in the hundreds place, and the 8 is in the ones place.",
         "Expand the number: 30,000 + 500 + 8. There is no thousands contribution and no tens contribution, so both are zero.",
-        "Check the zeros by changing one. Without the thousands zero, 3,058 means three thousand fifty-eight; without the tens zero, 35,008 means thirty-five thousand eight. Both are different from 30,508.",
+        "Check the zeros by changing one. Without the thousands zero, 3,508 means three thousand five hundred eight; without the tens zero, 3,058 means three thousand fifty-eight. Both are different from 30,508.",
         "Recompose the cards and add 30,000 + 500 + 8 = 30,508. The value matches, and the places of the 3, 5 and 8 are preserved."
       ],
       "answer": "30,508 = 30,000 + 500 + 8. The zero in the thousands place and the zero in the tens place are placeholders; removing either one changes the value."

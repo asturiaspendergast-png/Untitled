@@ -1,5 +1,14 @@
 # QAZ Academy — version record
 
+## 5.4.93 — 2026-11-02 · correct two symbolic worked-example claims
+
+The symbolic audit reviewed all 155 worked examples that had no numeric equality. It found two content defects: `MATH-L0-01-01` #2 reversed the numbers produced by removing the thousands and tens zeros, and `MATH-L5-03-03` #2 described a false cube claim as the converse. Both are corrected in the generated source, the teaching script and the deep proof pack; the remaining 153 examples passed review.
+
+- `MATH-L0-01-01` now shows that removing the thousands zero gives 3,508 and removing the tens zero gives 3,058.
+- `MATH-L5-03-03` now states the actual converse: n even implies n^3 even.
+- Targeted numeric checks reproduced the salary, Hamming, spherical, hyperbolic, torus, entropy, capacity and Markov-chain values.
+- The academy catalog data remains at `5.2.0`; the package version is now `5.4.93`.
+
 ## 5.4.92 — 2026-11-02 · reconcile every mathematics worked-example set
 
 Two hand-authored packs exposed three labelled examples while their structured scripts carried four worked entries. `MATH-L2-01-03` now separates its first account into Examples 1 and 2, and `MATH-L2-02-03` labels its existing distance-formula derivation as Example 1 before renumbering the three applications.
