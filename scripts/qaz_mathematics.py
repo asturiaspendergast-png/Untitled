@@ -4577,7 +4577,39 @@ def build() -> dict[str, Any]:
                    "Complex differentiability is far stronger than real differentiability; analytic functions have power-series structure and residues turn contour integrals into algebra.",
                    "Test f(z) = z² and f(z) = z̄ for analyticity, then evaluate one contour integral by residues.",
                    "A Cauchy–Riemann check, a residue calculation and a contour diagram.",
-                   minutes=85, tags=["complex-analysis", "residues", "proof", "workbook:Complex analysis"]),
+                   minutes=85, tags=["complex-analysis", "residues", "proof", "workbook:Complex analysis"],
+                   why=(
+                       """A complex function f is complex differentiable at z0 when the difference quotient [f(z) - f(z0)]/(z - z0) has the same limit as z approaches z0 from every direction in the plane. This is much stronger than real differentiability of the two coordinate functions. Writing f(x + iy) = u(x,y) + iv(x,y), differentiability at a point forces the Cauchy–Riemann equations u_x = v_y and u_y = -v_x. If u and v have continuous partial derivatives and satisfy those equations on an open set, f is analytic (holomorphic) there. Analyticity is an open-set property, not a point property: the Cauchy–Riemann equations at one point do not by themselves make a function analytic.
+
+                       For f(z) = z², u = x² - y² and v = 2xy. Then u_x = 2x = v_y and u_y = -2y = -v_x, so f is entire, with f'(z) = 2z. For f(z) = z̄ = x - iy, u_x = 1 but v_y = -1, so the equations fail everywhere; the function is real differentiable but nowhere complex differentiable. Analytic functions are far more rigid than real differentiable functions: they are infinitely differentiable, have local power series, and their real and imaginary parts are harmonic. The maximum modulus principle and Cauchy's integral theorem follow from this structure, not from real calculus alone.
+
+                       A contour integral ∫_C f(z) dz integrates along an oriented curve C. For a simple closed curve with positive (counterclockwise) orientation, Cauchy's theorem says the integral is zero when f is analytic on and inside the curve. A singularity is a point where f is not analytic. If f is analytic on a punctured disk around z0, its Laurent series has a principal part; the coefficient of (z - z0)^{-1} is the residue Res(f,z0). A simple pole has residue lim_{z→z0}(z - z0)f(z). A pole of order m uses a derivative: Res(f,z0) = 1/(m - 1)! lim_{z→z0} d^{m-1}/dz^{m-1}[(z - z0)^m f(z)]. A removable singularity has no principal part, and an essential singularity has infinitely many negative-power terms.
+
+                       The residue theorem says that for a positively oriented simple closed curve C and a function analytic inside and on C except for isolated singularities, ∫_C f(z) dz = 2πi times the sum of the residues at the singularities inside C. This turns a contour integral into algebra, but only after checking the orientation, the singularities and the domain. The theorem also evaluates real integrals after a substitution such as z = e^{iθ}: a trigonometric integral over one period becomes a contour integral over the unit circle. Real methods may suggest the answer, but the residue calculation must account for every pole inside the contour and none outside it."""
+                   ),
+                   example=(
+                       """**Example 1 - z² is entire.** For f(z) = z², write u = x² - y² and v = 2xy. Then u_x = 2x = v_y and u_y = -2y = -v_x, so the Cauchy–Riemann equations hold at every point. The partial derivatives are continuous, so f is analytic on the whole plane. Differentiating gives f'(z) = 2z. The complex derivative exists from every direction, not just along the real and imaginary axes.
+
+                       **Example 2 - z̄ is nowhere analytic.** For g(z) = z̄ = x - iy, u = x and v = -y. Then u_x = 1, u_y = 0, v_x = 0 and v_y = -1. The equation u_x = v_y would require 1 = -1, so the Cauchy–Riemann equations fail at every point. The function is real differentiable, with real Jacobian [[1,0],[0,-1]], but it has no complex derivative anywhere. A real Jacobian is not enough; the linear map must be multiplication by a complex number.
+
+                       **Example 3 - two simple poles.** Evaluate ∮_{|z|=2} (z + 1)/(z² + 1) dz counterclockwise. The poles are z = i and z = -i, both inside the contour. The residue at i is (i + 1)/(2i) = (1 - i)/2, and the residue at -i is (1 + i)/2. Their sum is 1, so the residue theorem gives 2πi. The individual residues are complex, but their sum is real in this example.
+
+                       **Example 4 - a real integral by residues.** Evaluate I = ∫_0^{2π} dθ/(5 + 4cos θ). Put z = e^{iθ}, so cos θ = (z + z^{-1})/2 and dθ = dz/(iz). The denominator becomes (2z² + 5z + 2)/z, and the integral becomes (1/i)∮ dz/[(2z + 1)(z + 2)] over the unit circle. Only z = -1/2 lies inside. The residue of 1/(2z² + 5z + 2) at -1/2 is 1/(4z + 5) evaluated there, which is 1/3. Hence I = (1/i)·2πi·(1/3) = 2π/3. The pole at z = -2 is outside and contributes nothing.
+
+                       **Procedure.** To test analyticity, write u and v, compute the four first partials, and solve the Cauchy–Riemann equations on an open set. A point where the equations hold is not enough. To integrate, draw the contour, fix its orientation and list every singularity inside it. Compute simple-pole residues by canceling the pole factor; for a pole of order m, remove the full factor and differentiate m - 1 times before taking the limit. Apply the residue theorem only after confirming that no other singularities lie inside. For a real trigonometric integral, substitute z = e^{iθ}, retain the dz/(iz) factor, factor the denominator and check which roots lie inside the unit circle. Report the orientation and the enclosed poles; a correct residue with the wrong contour is still a wrong answer."""
+                   ),
+                   terms=[
+                       ("complex differentiability", "the existence of the limit [f(z) - f(z0)]/(z - z0) independent of the direction from which z approaches z0"),
+                       ("analytic function", "a complex function that is complex differentiable on an open set around every point of its domain"),
+                       ("Cauchy–Riemann equations", "the necessary conditions u_x = v_y and u_y = -v_x for a complex function f = u + iv to be complex differentiable"),
+                       ("harmonic function", "a twice continuously differentiable function h with h_xx + h_yy = 0; real and imaginary parts of analytic functions are harmonic"),
+                       ("contour integral", "the integral of a complex function along an oriented curve, defined by parameterizing the curve and integrating f(z(t))z'(t)"),
+                       ("simple closed curve", "a closed curve with no self-intersections except at its endpoints, also called a Jordan curve"),
+                       ("isolated singularity", "a point z0 at which f is not analytic but is analytic on some punctured disk 0 < |z - z0| < r"),
+                       ("pole", "an isolated singularity whose Laurent principal part has only finitely many negative-power terms; its order is the highest negative power"),
+                       ("residue", "the coefficient of (z - z0)^{-1} in the Laurent expansion about an isolated singularity, equal to a small positively oriented contour integral divided by 2πi"),
+                       ("residue theorem", "the theorem that a positively oriented simple closed contour integral equals 2πi times the sum of the residues of the enclosed isolated singularities"),
+                   ]),
             lesson("MATH-L5-06", 2, "Information Theory and Coding",
                    "Information is uncertainty reduction; entropy sets a limit, and a code approaches it only with the right structure and block length.",
                    "Compute the entropy of a small source, then compare a fixed-length and a prefix code for the same symbols.",

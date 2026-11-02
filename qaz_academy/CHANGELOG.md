@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.67 — 2026-11-01 · analytic is stronger than smooth
+
+`MATH-L5-06-01` (Complex Functions and Residues) now has an authored pack and delivery script. It tests the Cauchy–Riemann equations on z² and z̄, computes simple and higher-order residues, evaluates contour integrals, and turns a real trigonometric integral into a residue calculation.
+
+- `data/teaching/MATH-L5-06-01.json` — four worked examples, four practice items with hints, and a mastery check combining analyticity, two simple poles and a pole of order two.
+- The lesson has ten reference terms, including complex differentiability, analytic function, Cauchy–Riemann equations, pole, residue and residue theorem.
+- The teaching-script total is 67; Complex Analysis and Mathematical Modelling now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-06-02` (Information Theory and Coding).
+
 ## 5.4.66 — 2026-11-01 · from divisibility to keys
 
 `MATH-L5-05-03` (Primes, Modular Arithmetic and Cryptography) now has an authored pack and delivery script. It computes modular inverses with the extended Euclidean algorithm, works a toy RSA round trip and a Diffie–Hellman exchange, and separates the underlying number theory from the security assumptions and implementation failures.
