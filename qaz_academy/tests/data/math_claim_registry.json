@@ -26,6 +26,108 @@
         "every even integer is a cube",
         "every even number is a cube"
       ]
+    },
+    {
+      "id": "MATH-L3-04-02-salary-totals",
+      "lesson": "MATH-L3-04-02",
+      "example": 4,
+      "summary": "The 20-year totals are 1,180,000 for the arithmetic offer and 1,191,123 for the geometric offer.",
+      "required": [
+        "1,180,000",
+        "1,191,123"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "MATH-L5-06-02-hamming-block-error",
+      "lesson": "MATH-L5-06-02",
+      "example": 4,
+      "summary": "Hamming(7,4) at p = 0.1 has success about 0.8503 and block error about 0.1497.",
+      "required": [
+        "Hamming(7,4)",
+        "0.8503",
+        "0.1497"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "MATH-L5-07-01-spherical-distance",
+      "lesson": "MATH-L5-07-01",
+      "example": 3,
+      "summary": "The spherical law of cosines gives arccos(sqrt(2)/4) about 1.2094, shorter than the Euclidean 1.3090.",
+      "required": [
+        "arccos(√2/4)",
+        "1.2094",
+        "1.3090"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "MATH-L5-07-01-hyperbolic-side",
+      "lesson": "MATH-L5-07-01",
+      "example": 4,
+      "summary": "The hyperbolic equilateral triangle with angles pi/4 has side arcosh(1 + sqrt(2)) about 1.529.",
+      "required": [
+        "arcosh(1 + √2)",
+        "1.529"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "MATH-L5-07-03-torus-curvature",
+      "lesson": "MATH-L5-07-03",
+      "example": 3,
+      "summary": "The torus has curvature 1/4 at the outer equator and -1/2 at the inner equator.",
+      "required": [
+        "outer equator",
+        "inner equator",
+        "1/4",
+        "-1/2"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "MATH-L5-09-03-dyadic-entropy",
+      "lesson": "MATH-L5-09-03",
+      "example": 1,
+      "summary": "The dyadic source has entropy 1.75 bits and its prefix code meets the bound exactly.",
+      "required": [
+        "1.75 bits"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "MATH-L5-09-03-bsc-capacity",
+      "lesson": "MATH-L5-09-03",
+      "example": 4,
+      "summary": "At crossover 0.1 the mutual information is 0.531004 bits per use and capacity is 0.531 bits per use.",
+      "required": [
+        "0.531004",
+        "0.531 bits per use"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "MATH-L5-09-01-weather-stationary",
+      "lesson": "MATH-L5-09-01",
+      "example": 2,
+      "summary": "The weather chain has stationary distribution (13/46,19/46,14/46), approximately (0.28261,0.41304,0.30435).",
+      "required": [
+        "(13/46,19/46,14/46)",
+        "(0.28261,0.41304,0.30435)"
+      ],
+      "forbidden": []
+    },
+    {
+      "id": "MATH-L5-09-01-weather-simulation",
+      "lesson": "MATH-L5-09-01",
+      "example": 4,
+      "summary": "The seed-2026 batch means (0.28284,0.41599,0.30118) agree with the exact stationary values (0.28261,0.41304,0.30435).",
+      "required": [
+        "(0.28284,0.41599,0.30118)",
+        "(0.28261,0.41304,0.30435)"
+      ],
+      "forbidden": []
     }
   ]
 }

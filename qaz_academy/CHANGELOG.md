@@ -7,7 +7,7 @@ The symbolic audit reviewed all 155 worked examples that had no numeric equality
 - `MATH-L0-01-01` now shows that removing the thousands zero gives 3,508 and removing the tens zero gives 3,058.
 - `MATH-L5-03-03` now states the actual converse: n even implies n^3 even.
 - Targeted numeric checks reproduced the salary, Hamming, spherical, hyperbolic, torus, entropy, capacity and Markov-chain values.
-- A JSON claim registry now drives the consistency test across the generator, teaching scripts, packs and catalog, so future audits can add checks without editing test code.
+- A JSON claim registry now drives the consistency test across the generator, teaching scripts, packs and catalog; it is seeded with the two corrections and nine high-risk verified claims from the salary, Hamming, curvature, entropy, capacity and Markov-chain checks.
 - The academy catalog data remains at `5.2.0`; the package version is now `5.4.93`.
 
 ## 5.4.92 — 2026-11-02 · reconcile every mathematics worked-example set
