@@ -91,6 +91,23 @@ class TestServer(ServerCase):
         )
         self.assertEqual(frame["window"], "win-1")
 
+    def test_move_updates_saved_geometry(self):
+        self.client.sendall(encode_message({"type": "intent", "name": "boot_complete"}))
+        read_until(self.client, lambda message: message.get("phase") == "login")
+        self.client.sendall(encode_message({"type": "intent", "name": "login"}))
+        read_until(self.client, lambda message: message.get("phase") == "desktop")
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "move", "window": "win-1",
+            "x": 310, "y": 100,
+        }))
+        state = read_until(
+            self.client,
+            lambda message: message.get("type") == "state"
+            and message.get("phase") == "desktop",
+        )
+        window = state["windows"][0]
+        self.assertEqual((window["x"], window["y"]), (310, 100))
+
     def test_shutdown_returns_exiting_state(self):
         self.client.sendall(encode_message({"type": "intent", "name": "boot_complete"}))
         read_until(self.client, lambda message: message.get("phase") == "login")

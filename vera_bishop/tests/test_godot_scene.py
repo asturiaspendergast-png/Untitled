@@ -95,7 +95,9 @@ class TestScene(unittest.TestCase):
         cls.bridge_script = BRIDGE.read_text()
 
     def test_project_opens_the_scene(self):
-        self.assertIn('run/main_scene="res://main.tscn"', PROJECT_FILE.read_text())
+        text = PROJECT_FILE.read_text()
+        self.assertIn('run/main_scene="res://os/scenes/session.tscn"', text)
+        self.assertTrue((PROJECT / "main.tscn").is_file())
 
     def test_avatar_is_a_character_body(self):
         avatar = self.nodes.get("Avatar")

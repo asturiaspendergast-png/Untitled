@@ -568,7 +568,7 @@ Expected: FAIL because `SessionServer` does not exist.
 `start()` must bind before writing the endpoint. Use `secrets.token_urlsafe(32)` when no token is supplied. The server sends `welcome` and then a `state` message after a valid hello. Dispatch these client messages:
 
 ```text
-intent: boot_complete, login, launch, close, logout, shutdown
+intent: boot_complete, login, launch, close, move, logout, shutdown
 terminal.input: {"window": id, "data": base64}
 terminal.resize: {"window": id, "rows": int, "cols": int}
 ```

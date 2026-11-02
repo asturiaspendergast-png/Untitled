@@ -67,6 +67,20 @@ class SessionMachine:
         self._save()
         return window
 
+    def move(self, window_id: str, x: int, y: int) -> None:
+        """Save a drag-end position, clamped to the desktop."""
+        if self._state.phase is not Phase.DESKTOP:
+            raise ValueError("windows can only move from the desktop")
+        window = self._state.window(window_id)
+        if window is None:
+            raise ValueError("unknown window")
+        window.x = int(x)
+        window.y = int(y)
+        clamped = window.clamped()
+        window.x = clamped.x
+        window.y = clamped.y
+        self._save()
+
     def close(self, window_id: str) -> None:
         if self._state.phase is not Phase.DESKTOP:
             raise ValueError("windows can only close from the desktop")

@@ -75,6 +75,15 @@ class TestMachine(unittest.TestCase):
         self.assertEqual(self.machine.state.windows[0].x, 244)
         self.assertEqual(len(self.made), 2)
 
+    def test_move_clamps_and_persists_geometry(self):
+        self.machine.boot_complete()
+        self.machine.login()
+        self.machine.move("win-1", -40, 900)
+        window = self.machine.state.windows[0]
+        self.assertEqual((window.x, window.y), (0, 120))
+        saved = self.store.load_session().windows[0]
+        self.assertEqual((saved.x, saved.y), (0, 120))
+
     def test_unknown_profile_is_rejected(self):
         self.machine.boot_complete()
         with self.assertRaises(ValueError):

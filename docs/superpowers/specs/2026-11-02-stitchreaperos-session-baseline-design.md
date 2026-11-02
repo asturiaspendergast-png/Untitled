@@ -310,6 +310,7 @@ Client → server:
 {"type":"intent","name":"login","profile":"default"}
 {"type":"intent","name":"launch","app":"terminal"}
 {"type":"intent","name":"close","window":"win-1"}
+{"type":"intent","name":"move","window":"win-1","x":310,"y":100}
 {"type":"intent","name":"logout"}
 {"type":"intent","name":"shutdown"}
 {"type":"terminal.input","window":"win-1","data":"<base64>"}

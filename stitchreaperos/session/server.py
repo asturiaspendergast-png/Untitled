@@ -225,6 +225,14 @@ class SessionServer:
                 window = str(message.get("window", ""))
                 self.machine.close(window)
                 self._frames.pop(window, None)
+            elif name == "move":
+                try:
+                    x = int(message.get("x"))
+                    y = int(message.get("y"))
+                except (TypeError, ValueError):
+                    self._send_error(conn, "bad_intent", "x and y must be integers")
+                    return
+                self.machine.move(str(message.get("window", "")), x, y)
             elif name == "logout":
                 self.machine.logout()
                 self._frames.clear()
