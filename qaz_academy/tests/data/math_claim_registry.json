@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "claims": [
+    {
+      "id": "MATH-L0-01-01-zero-removal",
+      "lesson": "MATH-L0-01-01",
+      "example": 2,
+      "summary": "Removing the thousands zero gives 3,508; removing the tens zero gives 3,058.",
+      "required": [
+        "3,508",
+        "3,058"
+      ],
+      "forbidden": [
+        "35,008"
+      ]
+    },
+    {
+      "id": "MATH-L5-03-03-converse",
+      "lesson": "MATH-L5-03-03",
+      "example": 2,
+      "summary": "The converse of n^3 even implies n even is n even implies n^3 even.",
+      "required": [
+        "start from n even and conclude n^3 even"
+      ],
+      "forbidden": [
+        "every even integer is a cube",
+        "every even number is a cube"
+      ]
+    }
+  ]
+}

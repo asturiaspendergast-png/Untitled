@@ -14,6 +14,11 @@ TEACHING = PACKAGE / "data" / "teaching"
 PACKS = PACKAGE / "lessons" / "mathematics"
 CATALOG = PACKAGE / "data" / "academy.json"
 MATHEMATICS_SOURCE = ROOT / "scripts" / "qaz_mathematics.py"
+CLAIMS = PACKAGE / "tests" / "data" / "math_claim_registry.json"
+
+
+def _load_claim_registry() -> dict:
+    return json.loads(CLAIMS.read_text(encoding="utf-8"))
 
 
 class TeachingScriptTest(unittest.TestCase):
@@ -44,36 +49,75 @@ class TeachingScriptTest(unittest.TestCase):
                 self.assertTrue(data["check"]["answers"])
                 self.assertTrue(data["check"]["hint"].strip())
 
-    def test_audited_symbolic_corrections_stay_aligned(self):
-        """The corrected audit claims must survive in every generated form."""
-        claims = {
-            "MATH-L0-01-01": {
-                "required": ("3,508", "3,058"),
-                "forbidden": ("35,008",),
-            },
-            "MATH-L5-03-03": {
-                "required": ("start from n even and conclude n^3 even",),
-                "forbidden": (
-                    "every even integer is a cube",
-                    "every even number is a cube",
-                ),
-            },
+    def test_math_claim_registry_is_well_formed(self):
+        registry = _load_claim_registry()
+        self.assertEqual(registry["schema"], 1)
+        claims = registry["claims"]
+        self.assertTrue(claims, "claim registry is empty")
+        catalog = {lesson.id for lesson in load_catalog().lessons()}
+        seen: set[str] = set()
+        required_keys = {
+            "id",
+            "lesson",
+            "example",
+            "summary",
+            "required",
+            "forbidden",
         }
+
+        for index, claim in enumerate(claims):
+            label = claim.get("id", index) if isinstance(claim, dict) else index
+            with self.subTest(claim=label):
+                self.assertIsInstance(claim, dict)
+                self.assertTrue(required_keys <= set(claim))
+                self.assertIsInstance(claim["id"], str)
+                self.assertTrue(claim["id"].strip())
+                self.assertNotIn(claim["id"], seen)
+                seen.add(claim["id"])
+                self.assertIsInstance(claim["lesson"], str)
+                self.assertIn(claim["lesson"], catalog)
+                self.assertIsInstance(claim["example"], int)
+                self.assertGreaterEqual(claim["example"], 1)
+                self.assertIsInstance(claim["summary"], str)
+                self.assertTrue(claim["summary"].strip())
+
+                teaching = json.loads(
+                    (TEACHING / f"{claim['lesson']}.json").read_text(
+                        encoding="utf-8"
+                    )
+                )
+                self.assertLessEqual(claim["example"], len(teaching["worked"]))
+
+                for field in ("required", "forbidden"):
+                    self.assertIsInstance(claim[field], list)
+                    self.assertEqual(len(claim[field]), len(set(claim[field])))
+                    for phrase in claim[field]:
+                        self.assertIsInstance(phrase, str)
+                        self.assertTrue(phrase.strip())
+                self.assertGreaterEqual(len(claim["required"]), 1)
+                self.assertFalse(
+                    set(claim["required"]) & set(claim["forbidden"])
+                )
+
+    def test_audited_math_claims_stay_aligned(self):
+        """Every registered claim must survive in every generated form."""
+        registry = _load_claim_registry()
         shared = {
             "generator": MATHEMATICS_SOURCE.read_text(encoding="utf-8"),
             "catalog": CATALOG.read_text(encoding="utf-8"),
         }
 
-        for lesson_id, claim in claims.items():
+        for claim in registry["claims"]:
+            lesson_id = claim["lesson"]
             artifacts = {
                 **shared,
-                "teaching script": (TEACHING / f"{lesson_id}.json").read_text(
-                    encoding="utf-8"
-                ),
+                "teaching script": (
+                    TEACHING / f"{lesson_id}.json"
+                ).read_text(encoding="utf-8"),
                 "pack": (PACKS / f"{lesson_id}.md").read_text(encoding="utf-8"),
             }
             for artifact, text in artifacts.items():
-                with self.subTest(lesson=lesson_id, artifact=artifact):
+                with self.subTest(claim=claim["id"], artifact=artifact):
                     for phrase in claim["required"]:
                         self.assertIn(phrase, text)
                     for phrase in claim["forbidden"]:
