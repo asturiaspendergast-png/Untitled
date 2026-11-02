@@ -1,5 +1,15 @@
 # QAZ Academy — version record
 
+## 5.4.76 — 2026-11-02 · the long run is a fixed vector
+
+`MATH-L5-09-01` (Markov Chains and Stationary Distributions) now has an authored pack and delivery script. It builds a three-state weather chain, computes one- and two-step distributions, solves and checks a stationary law, contrasts periodic and reducible chains, and compares the algebra with a seeded batch simulation.
+
+- `data/teaching/MATH-L5-09-01.json` — four worked examples, four practice items with hints, and a mastery check on transition matrices, fixed points, ergodicity, simulation uncertainty and state design.
+- The lesson has ten reference terms, including Markov property, transition matrix, stationary distribution, irreducibility, aperiodicity, ergodicity and detailed balance.
+- The teaching-script total is 76; Stochastic Processes and Information now has one authored lesson.
+
+The catalog remains at 120 modules and 368 lessons. The next lesson is `MATH-L5-09-02` (Random Walks, Martingales and Brownian Motion).
+
 ## 5.4.75 — 2026-11-02 · some questions have no algorithm
 
 `MATH-L5-08-03` (Computability, Halting and Gödel) now has an authored pack and delivery script. It traces a binary-successor Turing machine, proves the halting problem undecidable by diagonalization, reduces HALT to HALTε, and explains Gödel's incompleteness through the proof predicate and diagonal lemma.

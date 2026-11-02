@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "id": "MATH-L5-09-01",
+  "title": "Markov Chains and Stationary Distributions",
+  "track": "mathematics",
+  "level": "L5",
+  "citation": "file:qaz_academy/lessons/mathematics/MATH-L5-09-01.md",
+  "opening": "A system changes state through random transitions. When can its long-run behaviour be described by one fixed distribution, and when does the present state fail to contain enough of the past?",
+  "worked": [
+    {
+      "prompt": "Build the three-state weather chain and compute its distribution after one and two steps from the initial distribution (1/2,3/10,1/5). Check the two-step result with P².",
+      "steps": [
+        "Use states S, C and R, and the row-stochastic matrix P = [[0.6,0.3,0.1],[0.2,0.5,0.3],[0.1,0.4,0.5]]. The first row gives the next-day probabilities after a sunny day; the second after cloudy; the third after rainy. Each row sums to 1, so P is stochastic.",
+        "Treat distributions as row vectors. π1 = π0P has sunny component 0.5(0.6) + 0.3(0.2) + 0.2(0.1) = 0.38, cloudy component 0.5(0.3) + 0.3(0.5) + 0.2(0.4) = 0.38, and rainy component 0.5(0.1) + 0.3(0.3) + 0.2(0.5) = 0.24. Thus π1 = (19/50,19/50,6/25).",
+        "Apply P again. The sunny component of π2 is 0.38(0.6) + 0.38(0.2) + 0.24(0.1) = 0.328. The cloudy component is 0.38(0.3) + 0.38(0.5) + 0.24(0.4) = 0.400. The rainy component is 0.38(0.1) + 0.38(0.3) + 0.24(0.5) = 0.272. Thus π2 = (41/125,2/5,34/125).",
+        "For a matrix check, compute P². Its rows are (0.43,0.37,0.20), (0.25,0.43,0.32) and (0.19,0.43,0.38). Then π0P² gives (0.328,0.400,0.272), matching the repeated multiplication.",
+        "The equality is the Chapman–Kolmogorov check: moving two steps can be treated as one two-step transition. The calculation also shows that the distribution is changing; a stationary distribution is a special fixed vector, not a property of every initial distribution."
+      ],
+      "answer": "π1 = (19/50,19/50,6/25) = (0.38,0.38,0.24), and π2 = (41/125,2/5,34/125) = (0.328,0.400,0.272). The P² check gives the same two-step vector."
+    },
+    {
+      "prompt": "Solve πP = π for the weather chain, normalize the result, and verify it by substitution. Then check whether the chain satisfies detailed balance.",
+      "steps": [
+        "Write π = (s,c,r). The three fixed-point equations are 0.4s - 0.2c - 0.1r = 0, -0.3s + 0.5c - 0.4r = 0 and -0.1s - 0.3c + 0.5r = 0. They are dependent because P is stochastic, so two equations plus normalization are enough.",
+        "From the first equation, r = 4s - 2c. From the third, r = 0.2s + 0.6c. Equating gives 3.8s = 2.6c, so c = 19s/13. Substituting back gives r = 14s/13. Thus the ratio is s:c:r = 13:19:14.",
+        "Normalize: 13 + 19 + 14 = 46, so π = (13/46,19/46,14/46). In decimals this is approximately (0.28261,0.41304,0.30435), and the entries sum to 1.",
+        "Substitute into each column. For sunny: 0.6(13/46) + 0.2(19/46) + 0.1(14/46) = (7.8 + 3.8 + 1.4)/46 = 13/46. Cloudy: (3.9 + 9.5 + 5.6)/46 = 19/46. Rainy: (1.3 + 5.7 + 7.0)/46 = 14/46.",
+        "Detailed balance would require π_S P_SC = π_C P_CS. But (13/46)(0.3) = 3.9/46, while (19/46)(0.2) = 3.8/46. The inequality shows the chain is not reversible, even though π is stationary. Detailed balance is sufficient, not necessary."
+      ],
+      "answer": "π = (13/46,19/46,14/46) ≈ (0.28261,0.41304,0.30435). Substitution into each column returns the same vector. Detailed balance fails because 3.9/46 ≠ 3.8/46, so stationarity does not imply reversibility."
+    },
+    {
+      "prompt": "Show why a stationary distribution need not be a limiting distribution. Use a periodic chain and a reducible chain, and state which theorem hypotheses each one violates.",
+      "steps": [
+        "For the deterministic three-cycle Q with rows (0,1,0), (0,0,1) and (1,0,0), the uniform vector u = (1/3,1/3,1/3) satisfies uQ = u because multiplication rotates the coordinates. Thus u is stationary.",
+        "Start at (1,0,0). After one step the law is (0,1,0), after two it is (0,0,1), and after three it is (1,0,0). The sequence of laws repeats with period 3 and has no limit, even though the stationary vector exists. The chain is irreducible but not aperiodic.",
+        "For the reducible chain R = [[1/2,1/2,0],[1/2,1/2,0],[0,0,1]], a chain starting in state 0 moves to the mixture (1/2,1/2,0) and stays there; a chain starting in state 2 stays at (0,0,1). Both are stationary, and every convex combination (1-t)(1/2,1/2,0) + t(0,0,1) is stationary as well.",
+        "The two examples violate different hypotheses. Q has a unique stationary distribution and is irreducible, but period 3 prevents convergence. R is aperiodic but reducible, so it has multiple stationary distributions and the long-run law depends on the starting class.",
+        "The finite ergodic theorem requires both irreducibility and aperiodicity. Under those assumptions the stationary distribution is unique and is the limit from every initial law. Neither conclusion follows from πP = π alone."
+      ],
+      "answer": "The three-cycle has uniform stationary law but its distributions cycle forever, so it has no limit; it is irreducible but periodic. The reducible chain has a continuum of stationary laws and different starting classes settle on different ones. Irreducibility gives uniqueness of the stationary law; aperiodicity is needed for convergence."
+    },
+    {
+      "prompt": "Explain how to use a seeded simulation to check the weather chain, report an uncertainty interval, and state what the simulation does and does not establish.",
+      "steps": [
+        "Simulate the chain from a chosen starting state by drawing the next state from the row of P corresponding to the current state. Discard a burn-in, then record the occupation counts. Repeat the run in independent batches so that the batch means can supply a standard error.",
+        "A concrete run with seed 2026 used 40 batches of 2,000 steps after a 500-step burn-in, starting at S. The average batch means were (0.28284,0.41599,0.30118). The standard errors across batches were (0.00267,0.00154,0.00226), giving approximate 95% intervals (0.2776,0.2881), (0.4130,0.4190) and (0.2967,0.3056).",
+        "The exact stationary distribution is (0.28261,0.41304,0.30435). All three intervals contain their exact values, so the simulation agrees with the algebra at the reported precision.",
+        "Do not treat a naive binomial interval from one long run as valid: successive states are dependent, so the effective sample size is smaller than the number of steps. Batch means reduce the problem, but the batches are not perfectly independent and the interval remains approximate.",
+        "The simulation checks the implementation and gives an empirical order-of-magnitude confirmation. It does not prove irreducibility, aperiodicity or convergence, and it does not validate the Markov assumption against real weather data. Those require structural arguments and model diagnostics."
+      ],
+      "answer": "Simulate independent batches, discard a burn-in, and report the mean and standard error across batches. The seeded run supports the exact stationary vector within approximate 95% intervals, but it is evidence about the implementation, not a proof of the convergence theorem or the model assumptions."
+    }
+  ],
+  "practice": [
+    {
+      "prompt": "For the two-state chain P = [[0.8,0.2],[0.3,0.7]], compute P² and the distribution after two steps from π0 = (1/2,1/2). Then find the stationary distribution.",
+      "answers": [
+        "P² = [[0.70,0.30],[0.45,0.55]], so π2 = (0.5(0.70)+0.5(0.45), 0.5(0.30)+0.5(0.55)) = (0.575,0.425). The stationary vector solves s = 0.8s + 0.3c, so 0.2s = 0.3c and s:c = 3:2; normalization gives (3/5,2/5) = (0.6,0.4). Checking gives (0.6,0.4)P = (0.6,0.4).",
+        "The two-step calculation can be checked by multiplying twice: π1 = (0.55,0.45), then π2 = (0.55(0.8)+0.45(0.3), 0.55(0.2)+0.45(0.7)) = (0.575,0.425). The stationary distribution is not the same as the two-step distribution; the chain has not reached stationarity after two steps. Since both transition probabilities are positive and the chain is finite, it is irreducible and aperiodic, so the distribution will converge to (0.6,0.4)."
+      ],
+      "hint": "Use row vectors and square the matrix, or multiply the distribution twice. For stationarity, solve one fixed-point equation and normalize."
+    },
+    {
+      "prompt": "Consider the two-state chain Q = [[0,1],[1,0]]. Find its stationary distribution, describe its behaviour from (1,0), and explain why it is not ergodic.",
+      "answers": [
+        "The stationary vector is (1/2,1/2), since it is unchanged by swapping the coordinates. Starting from (1,0), the law alternates between (1,0) and (0,1) forever, so it has no limit. The chain is irreducible but has period 2; every return time is even, so it is not aperiodic and the ergodic convergence theorem does not apply.",
+        "The equation πQ = π gives (π2,π1) = (π1,π2), hence π1 = π2; normalization gives (1/2,1/2). A stationary distribution exists and is unique, but uniqueness does not imply convergence without aperiodicity. Averaging over time gives (1/2,1/2), while the law at even and odd times alternates. This is why one must distinguish a stationary law, a limiting law and a Cesàro average."
+      ],
+      "hint": "Write the two coordinates and swap them. Ask what happens at even and odd times."
+    },
+    {
+      "prompt": "For P = [[0.8,0.2],[0.4,0.6]], verify that π = (2/3,1/3) is stationary and satisfies detailed balance. Does the chain have a unique limiting distribution?",
+      "answers": [
+        "πP = (2/3·0.8 + 1/3·0.4, 2/3·0.2 + 1/3·0.6) = (0.5333 + 0.1333, 0.1333 + 0.2) = (2/3,1/3). Detailed balance holds because (2/3)(0.2) = 2/15 and (1/3)(0.4) = 2/15. The chain is reversible with respect to π.",
+        "The chain has positive diagonal entries and all off-diagonal entries are positive, so it is irreducible and aperiodic. Therefore π is the unique stationary distribution and the law converges to it from every starting distribution. Detailed balance gives a quick stationary check, but it is a stronger condition than needed; the weather chain in the lesson is stationary without being reversible."
+      ],
+      "hint": "Multiply the row vector by P and compare the two cross-products π1P12 and π2P21. Then check the two structural conditions."
+    },
+    {
+      "prompt": "A daily model uses only today's weather, but exploratory analysis shows that the probability of rain tomorrow depends on today's weather and the previous two days. What is the Markov-state fix, and what claims must change?",
+      "answers": [
+        "Expand the state to the ordered triple of the last three days. The new chain has at most 2³ = 8 weather-history states if each day is binary, or 3³ = 27 for three weather categories. The transition from a triple to the next triple is Markov because the new triple contains exactly the history that the next step uses. The original one-day process is not Markov under the stated evidence.",
+        "The state-space expansion preserves the Markov formalism but increases the number of transition probabilities that must be estimated. With limited data, many triples will have few observations, so smoothing, pooling or a hidden Markov model may be needed. The analysis must also check time homogeneity and report that the transition estimates depend on the observation window. A good fit to the last three days does not prove that longer histories are irrelevant; it only supports the chosen state definition against the alternatives tested."
+      ],
+      "hint": "Put the predictive history into the state. Count how many history states result and what happens to the number of transition probabilities."
+    }
+  ],
+  "check": {
+    "prompt": "(i) For P = [[0.8,0.2],[0.3,0.7]] and π0 = (1/2,1/2), compute P² and π2. (ii) Find its stationary distribution and verify πP = π. (iii) Explain why a finite irreducible aperiodic chain has a unique stationary distribution, and give a counterexample when aperiodicity is dropped. (iv) A simulation reports a 95% interval from one long autocorrelated run; what is wrong and how should it be fixed? (v) State the Markov property and explain how to expand the state when weather depends on the last three days.",
+    "answers": [
+      "(i) P² = [[0.70,0.30],[0.45,0.55]], and π2 = (0.5(0.70)+0.5(0.45), 0.5(0.30)+0.5(0.55)) = (0.575,0.425). Equivalently π1 = (0.55,0.45), then π1P = (0.575,0.425).",
+      "(ii) Solve s = 0.8s + 0.3c, which gives 0.2s = 0.3c and s:c = 3:2. Normalization gives π = (3/5,2/5) = (0.6,0.4). Check: (0.6,0.4)P = (0.48+0.12,0.12+0.28) = (0.6,0.4). Both entries are nonnegative and sum to 1.",
+      "(iii) A finite irreducible chain has at least one stationary distribution; aperiodicity makes the return-time structure non-cyclic and forces uniqueness, and the law converges from every start. The deterministic two-state swap Q = [[0,1],[1,0]] has stationary (1/2,1/2) but alternates forever from (1,0), so it has no limit. Periodicity breaks convergence even when the stationary vector is unique.",
+      "(iv) One long run has dependent observations, so the effective sample size is much smaller than the number of steps and a naive binomial interval is too narrow. Use independent batches or batch means, discard a burn-in, compute the standard error across batches or use an autocorrelation-aware method, and report the batch count and any convergence diagnostic. The interval remains approximate and is not a proof of stationarity.",
+      "(v) The Markov property says P(X_{n+1}=j | X_n=i, X_{n-1},...,X_0) = P(X_{n+1}=j | X_n=i): given the present, the future is independent of the earlier path. If rain depends on the last three days, define the state as the ordered triple of those days, giving up to 3³ = 27 states for three weather categories. The triple process can be Markov while the one-day process is not; the cost is more transition probabilities and a greater data requirement."
+    ],
+    "hint": "Use row vectors, substitute the stationary vector into every column, and separate stationarity from convergence. For simulation uncertainty, think about dependence between successive states; for state design, put the predictive history into the state."
+  }
+}
