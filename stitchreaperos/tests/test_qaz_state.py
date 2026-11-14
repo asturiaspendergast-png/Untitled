@@ -400,6 +400,19 @@ class TestQazStateStore(unittest.TestCase):
             self.assertEqual(snapshot["relationship"]["events"], 1)
             self.assertEqual(snapshot["memory"]["events"], 0)
 
+    def test_store_append_rejects_a_changed_payload_for_the_same_id(self):
+        with tempfile.TemporaryDirectory() as folder:
+            state = _state(folder)
+            event = state.observe_relationship(
+                "hint_requested", request_id="append-shared"
+            )
+            changed = dict(event)
+            changed["deltas"] = {"trust": 2}
+            with self.assertRaises(QazStateError) as rejected:
+                state.store.append(changed)
+            self.assertEqual(rejected.exception.code, "request_id_conflict")
+            self.assertEqual(state.snapshot()["relationship"]["events"], 1)
+
     def test_request_id_cannot_be_reused_for_another_relationship_event(self):
         with tempfile.TemporaryDirectory() as folder:
             state = _state(folder)

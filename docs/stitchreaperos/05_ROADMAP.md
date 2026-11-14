@@ -18,6 +18,36 @@ phase. A phase is done when its test is true, not when a document says it is.
 The order is deliberate. **Armor over an unproven body is costume.** The Lich does not
 wear costume.
 
+## Current working-tree refresh — 2026-11-14
+
+Added since the phase list below was last reconciled:
+
+- QAZ hint writes now keep generic `qaz.*` failures in the active window, preserve
+  loaded learner state and restore the hint control; request-id reuse is rejected
+  centrally across event types and relationship/memory kinds.
+- QAZ completion, mastery and learner-state ledgers have restart and two-home tests.
+- Gem topology is a mode of the calculator panel rather than a separate window. It
+  supports pointer, touch, a TrackPoint-style nib, arrow keys and a gamepad left stick,
+  with a settings menu for vertical inversion, reduced motion and reset.
+- The QAZ academy release-A catalog, four-catalog projection, domain map and method
+  records are in the working tree with their own test suite.
+
+Still open or only planned:
+
+- Native packaging and the external-format bridge: Linux package/ISO is staged but
+  not proven on a clean machine; Windows 10+ `.exe` handoff/WSL2 is unbuilt; Android
+  has a read-only Kotlin `vera-host/1` service and build pipeline, but no APK in the
+  tree, no device install, and no write/sensor bridge; macOS is deliberately deferred.
+- Godot QAZ topology/graph interaction and free-form window geometry.
+- Reference-desktop terminal scope and Vera/Godot integration beyond the read-only
+  reference panel; name the two remaining feature gaps before claiming a terminal
+  slice complete.
+- Specialist review, learner efficacy and the platform test matrix.
+
+Refinement rule: remove duplicate policy paths and obsolete panels before adding a
+new surface. The target is the same capacity with fewer branches, smaller scripts and
+one authoritative implementation per concept.
+
 ## Phase 0 — Truth (immediate)
 
 **Goal:** make the current tunic visible and make the documents stop lying about

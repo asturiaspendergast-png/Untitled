@@ -23,7 +23,10 @@
     lastAnswer: 0,
     rotate: { x: -12, y: 24 },
     dragging: false,
-    pointer: { x: 0, y: 0 }
+    pointer: { x: 0, y: 0 },
+    invertY: false,
+    view: "calc",
+    nib: { active: false, x: 0, y: 0, frame: 0 }
   };
 
   const dom = {
@@ -41,9 +44,21 @@
     statusTrack: $("status-track"),
     statusDetail: $("status-detail"),
     footStatus: $("foot-status"),
+    calcPanel: $("calc-panel"),
+    stagePanel: $("stage-panel"),
+    topologyToggle: $("topology-toggle"),
+    calculatorToggle: $("calculator-toggle"),
+    settings: $("settings"),
+    settingsToggle: $("settings-toggle"),
+    settingsMenu: $("settings-menu"),
+    settingInvert: $("setting-invert"),
+    settingReduceMotion: $("setting-reduce-motion"),
+    settingResetTopology: $("setting-reset-topology"),
     gemStage: $("gem-stage"),
     gemRotor: $("gem-rotor"),
     rotationReadout: $("rotation-readout"),
+    rotationNib: $("rotation-nib"),
+    rotationStick: $("rotation-stick"),
     resetView: $("reset-view"),
     engineBadge: $("engine-badge"),
     engineStats: $("engine-stats"),
@@ -423,7 +438,11 @@
     setStatus("angle mode", 100, mode === "deg" ? "degrees" : "radians");
   }
 
-  /* ---- gem rotation ------------------------------------------------------- */
+  /* ---- gem rotation and topology view ------------------------------------ */
+
+  function clampPitch(value) {
+    return Math.max(-85, Math.min(85, value));
+  }
 
   function applyRotation() {
     dom.gemRotor.style.setProperty("--rx", `${state.rotate.x.toFixed(1)}deg`);
@@ -431,28 +450,139 @@
     dom.rotationReadout.textContent = `x ${state.rotate.x.toFixed(0)}° · y ${((state.rotate.y % 360) + 360) % 360}°`;
   }
 
+  function showView(view) {
+    const topology = view === "topology";
+    if (!topology && state.nib.active) {
+      state.nib.active = false;
+      cancelAnimationFrame(state.nib.frame);
+      dom.rotationStick.style.transform = "translate(-50%, -50%)";
+    }
+    state.view = topology ? "topology" : "calc";
+    dom.calcPanel.hidden = topology;
+    dom.stagePanel.hidden = !topology;
+    dom.topologyToggle.setAttribute("aria-pressed", String(topology));
+    dom.topologyToggle.setAttribute("aria-label", topology ? "Show calculator" : "Show topology");
+    dom.topologyToggle.title = topology ? "Show calculator" : "Show topology";
+    if (topology) {
+      setStatus("topology ready", 100, "drag, touch, nib, arrows or gamepad to rotate");
+    } else {
+      setStatus("calculator ready", 100, "safe parser · topology available from the gem button");
+    }
+  }
+
+  function resetTopology() {
+    state.rotate = { x: -12, y: 24 };
+    state.nib.active = false;
+    state.nib.x = 0;
+    state.nib.y = 0;
+    cancelAnimationFrame(state.nib.frame);
+    dom.rotationStick.style.transform = "translate(-50%, -50%)";
+    applyRotation();
+  }
+
+  function nudgeRotation(x, y) {
+    state.rotate.y += x;
+    state.rotate.x = clampPitch(state.rotate.x + y);
+    applyRotation();
+  }
+
   function startDrag(event) {
+    event.preventDefault();
     state.dragging = true;
     state.pointer.x = event.clientX;
     state.pointer.y = event.clientY;
+    dom.gemStage.classList.add("is-dragging");
     dom.gemStage.setPointerCapture?.(event.pointerId);
   }
 
   function moveDrag(event) {
     if (!state.dragging) return;
+    event.preventDefault();
     const dx = event.clientX - state.pointer.x;
     const dy = event.clientY - state.pointer.y;
     state.pointer.x = event.clientX;
     state.pointer.y = event.clientY;
     state.rotate.y += dx * 0.55;
-    state.rotate.x = Math.max(-85, Math.min(85, state.rotate.x - dy * 0.45));
+    state.rotate.x = clampPitch(state.rotate.x + (state.invertY ? dy : -dy) * 0.45);
     applyRotation();
   }
 
   function stopDrag(event) {
     if (!state.dragging) return;
     state.dragging = false;
+    dom.gemStage.classList.remove("is-dragging");
     dom.gemStage.releasePointerCapture?.(event.pointerId);
+  }
+
+  function setNibPosition(clientX, clientY) {
+    const rect = dom.rotationNib.getBoundingClientRect();
+    const radius = Math.max(12, rect.width * 0.29);
+    let x = clientX - (rect.left + rect.width / 2);
+    let y = clientY - (rect.top + rect.height / 2);
+    const length = Math.hypot(x, y);
+    if (length > radius) {
+      x = (x / length) * radius;
+      y = (y / length) * radius;
+    }
+    state.nib.x = x / radius;
+    state.nib.y = y / radius;
+    dom.rotationStick.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+  }
+
+  function tickNib() {
+    if (!state.nib.active) return;
+    state.rotate.y += state.nib.x * 1.8;
+    state.rotate.x = clampPitch(state.rotate.x + (state.invertY ? state.nib.y : -state.nib.y) * 1.4);
+    applyRotation();
+    state.nib.frame = requestAnimationFrame(tickNib);
+  }
+
+  function startNib(event) {
+    event.preventDefault();
+    state.nib.active = true;
+    state.nib.x = 0;
+    state.nib.y = 0;
+    dom.rotationNib.setPointerCapture?.(event.pointerId);
+    setNibPosition(event.clientX, event.clientY);
+    cancelAnimationFrame(state.nib.frame);
+    state.nib.frame = requestAnimationFrame(tickNib);
+  }
+
+  function moveNib(event) {
+    if (!state.nib.active) return;
+    event.preventDefault();
+    setNibPosition(event.clientX, event.clientY);
+  }
+
+  function stopNib(event) {
+    if (!state.nib.active) return;
+    state.nib.active = false;
+    state.nib.x = 0;
+    state.nib.y = 0;
+    cancelAnimationFrame(state.nib.frame);
+    dom.rotationStick.style.transform = "translate(-50%, -50%)";
+    dom.rotationNib.releasePointerCapture?.(event.pointerId);
+  }
+
+  function showSettings(open) {
+    dom.settingsMenu.hidden = !open;
+    dom.settingsToggle.setAttribute("aria-expanded", String(open));
+  }
+
+  function pollGamepad() {
+    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    const pad = Array.from(pads).find((item) => item && item.connected);
+    if (pad && state.view === "topology") {
+      const deadzone = (value) => (Math.abs(value) < 0.18 ? 0 : value);
+      const x = deadzone(pad.axes[0] || 0);
+      const y = deadzone(pad.axes[1] || 0);
+      if (x || y) {
+        state.rotate.y += x * 1.6;
+        state.rotate.x = clampPitch(state.rotate.x - y * 1.2 * (state.invertY ? -1 : 1));
+        applyRotation();
+      }
+    }
+    requestAnimationFrame(pollGamepad);
   }
 
   /* ---- math engine bridge ------------------------------------------------- */
@@ -666,6 +796,17 @@
   document.addEventListener("keydown", (event) => {
     const target = event.target;
     if (target && ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName)) return;
+    if (event.key === "Escape" && !dom.settingsMenu.hidden) { event.preventDefault(); showSettings(false); return; }
+    if (event.key === "Escape" && state.view === "topology") { event.preventDefault(); showView("calc"); return; }
+    if (state.view === "topology" && event.key.startsWith("Arrow")) {
+      event.preventDefault();
+      const step = event.shiftKey ? 12 : 4;
+      if (event.key === "ArrowLeft") nudgeRotation(-step, 0);
+      if (event.key === "ArrowRight") nudgeRotation(step, 0);
+      if (event.key === "ArrowUp") nudgeRotation(0, -step);
+      if (event.key === "ArrowDown") nudgeRotation(0, step);
+      return;
+    }
     if (event.key === "Enter" || event.key === "=") { event.preventDefault(); calculate(); return; }
     if (event.key === "Escape") { event.preventDefault(); clearAll(); return; }
     if (event.key === "Backspace") { event.preventDefault(); backspace(); return; }
@@ -675,14 +816,29 @@
     }
   });
 
+  dom.topologyToggle.addEventListener("click", () => showView("topology"));
+  dom.calculatorToggle.addEventListener("click", () => showView("calc"));
+  dom.settingsToggle.addEventListener("click", () => showSettings(dom.settingsMenu.hidden));
+  dom.settingInvert.addEventListener("change", () => { state.invertY = dom.settingInvert.checked; });
+  dom.settingReduceMotion.addEventListener("change", () => {
+    document.body.classList.toggle("reduce-motion", dom.settingReduceMotion.checked);
+  });
+  dom.settingResetTopology.addEventListener("click", resetTopology);
+  document.addEventListener("pointerdown", (event) => {
+    if (!dom.settingsMenu.hidden && !dom.settings.contains(event.target)) showSettings(false);
+  });
+
   dom.gemStage.addEventListener("pointerdown", startDrag);
   dom.gemStage.addEventListener("pointermove", moveDrag);
   dom.gemStage.addEventListener("pointerup", stopDrag);
   dom.gemStage.addEventListener("pointercancel", stopDrag);
-  dom.resetView.addEventListener("click", () => {
-    state.rotate = { x: -12, y: 24 };
-    applyRotation();
-  });
+  dom.gemStage.addEventListener("lostpointercapture", stopDrag);
+  dom.rotationNib.addEventListener("pointerdown", startNib);
+  dom.rotationNib.addEventListener("pointermove", moveNib);
+  dom.rotationNib.addEventListener("pointerup", stopNib);
+  dom.rotationNib.addEventListener("pointercancel", stopNib);
+  dom.rotationNib.addEventListener("lostpointercapture", stopNib);
+  dom.resetView.addEventListener("click", resetTopology);
 
   dom.subjectSelect.addEventListener("change", () => selectSubject(dom.subjectSelect.value));
   dom.difficultySelect.addEventListener("change", () => {
@@ -706,8 +862,10 @@
   });
 
   applyRotation();
+  showView("calc");
   renderHistory();
   updateExpression();
   setStatus("initialising instrument", 8, "loading the safe parser and math engine catalogue");
   loadCatalogue();
+  requestAnimationFrame(pollGamepad);
 })();

@@ -61,6 +61,7 @@ button:focus-visible, select:focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 2px;
 }
+[hidden] { display: none !important; }
 
 .gem-app {
   position: relative;
@@ -168,9 +169,8 @@ button:focus-visible, select:focus-visible {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, transparent 15%, rgba(255, 255, 255, 0.6) 48%, transparent 76%);
-  transform: translateX(-120%);
-  animation: sweep 2.6s linear infinite;
+  background: linear-gradient(120deg, transparent 15%, rgba(255, 255, 255, 0.32) 48%, transparent 76%);
+  opacity: 0.55;
 }
 .hybrid__tick { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(0, 0, 0, 0.5); }
 .hybrid__detail {
@@ -184,7 +184,57 @@ button:focus-visible, select:focus-visible {
   color: var(--muted);
 }
 
-.head__actions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.head__actions { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+
+.settings { position: relative; }
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: rgba(7, 21, 32, 0.9);
+  color: var(--muted);
+  cursor: pointer;
+}
+.icon-btn:hover, .icon-btn[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); }
+.icon-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.settings__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  width: 190px;
+  padding: 8px;
+  border: 1px solid var(--line-bright);
+  background: #06111c;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+.settings__menu label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 3px;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--silver);
+  cursor: pointer;
+}
+.settings__menu input { accent-color: var(--cyan); }
+.settings__menu button {
+  width: 100%;
+  margin-top: 5px;
+  padding: 5px 6px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+}
+.settings__menu button:hover { border-color: var(--cyan); color: var(--ice); }
 .angle {
   padding: 3px 7px;
   border: 1px solid var(--line-bright);
@@ -200,9 +250,11 @@ button:focus-visible, select:focus-visible {
 .gem-grid {
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(300px, 1.08fr) minmax(230px, 0.82fr) minmax(290px, 1.05fr);
+  grid-template-columns: minmax(300px, 1.08fr) minmax(290px, 1.05fr);
   gap: 10px;
 }
+.calc, .stage { grid-column: 1; grid-row: 1; }
+.workbook { grid-column: 2; grid-row: 1; }
 
 .panel {
   min-width: 0;
@@ -237,6 +289,7 @@ button:focus-visible, select:focus-visible {
   text-transform: uppercase;
   color: var(--muted);
 }
+.panel__head > .icon-btn { flex: 0 0 auto; margin-left: 8px; }
 
 /* ---- calculator ---------------------------------------------------------- */
 
@@ -439,7 +492,6 @@ button:focus-visible, select:focus-visible {
   display: grid;
   place-items: center;
   transform-style: preserve-3d;
-  animation: drift 22s linear infinite;
 }
 .gem-rotor {
   width: min(84%, 270px);
@@ -449,6 +501,7 @@ button:focus-visible, select:focus-visible {
   transition: transform 80ms linear;
   will-change: transform;
 }
+.gem-stage.is-dragging .gem-rotor { transition: none; }
 .gem-svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.45)); }
 .gem-back { transform: translateZ(-26px); }
 .gem-core { transform: translateZ(0); }
@@ -487,6 +540,56 @@ button:focus-visible, select:focus-visible {
   cursor: pointer;
 }
 .stage__meta button:hover { color: var(--cyan); border-color: var(--line-bright); }
+
+.stage__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 0;
+}
+.nib {
+  position: relative;
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  border: 1px solid #1b4a59;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(87, 245, 239, 0.13), transparent 58%),
+    #040c14;
+  box-shadow: inset 0 0 16px rgba(87, 245, 239, 0.08);
+  touch-action: none;
+  cursor: grab;
+}
+.nib:active { cursor: grabbing; }
+.nib__base {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(87, 245, 239, 0.22);
+  border-radius: 50%;
+}
+.nib__stick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #8dffff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d9ffff, #38bfc9 42%, #153a65 76%);
+  box-shadow: 0 0 12px rgba(87, 245, 239, 0.55);
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+.stage__hint {
+  margin: 0;
+  max-width: 190px;
+  font-family: var(--mono);
+  font-size: 8px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: #5d808c;
+}
 .stage__note {
   margin: 7px 12px 10px;
   font-family: var(--mono);
@@ -661,7 +764,7 @@ button:focus-visible, select:focus-visible {
 
 @media (max-width: 1080px) {
   .gem-head { grid-template-columns: minmax(180px, 0.7fr) minmax(260px, 1.3fr) auto; }
-  .gem-grid { grid-template-columns: minmax(290px, 1.05fr) minmax(220px, 0.8fr) minmax(270px, 1fr); }
+  .gem-grid { grid-template-columns: minmax(290px, 1fr) minmax(270px, 1fr); }
   .calc__hint { display: none; }
 }
 
@@ -671,10 +774,9 @@ button:focus-visible, select:focus-visible {
   .gem-head { grid-template-columns: 1fr auto; }
   .hybrid { grid-column: 1 / -1; grid-row: 2; }
   .head__actions { grid-column: 2; grid-row: 1; }
-  .gem-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .calc { grid-column: 1; grid-row: 1 / span 2; }
-  .stage { grid-column: 2; grid-row: 1; }
-  .workbook { grid-column: 2; grid-row: 2; min-height: 390px; }
+  .gem-grid { grid-template-columns: minmax(0, 1fr); }
+  .calc, .stage, .workbook { grid-column: 1; grid-row: auto; }
+  .workbook { min-height: 390px; }
   .problem-list { max-height: 180px; }
 }
 
@@ -693,23 +795,19 @@ button:focus-visible, select:focus-visible {
 }
 
 @media (min-aspect-ratio: 21/9) and (min-width: 1000px) {
-  .gem-grid { grid-template-columns: minmax(330px, 1.1fr) minmax(300px, 0.9fr) minmax(340px, 1.2fr); }
+  .gem-grid { grid-template-columns: minmax(330px, 1.1fr) minmax(340px, 1.2fr); }
   .key { min-height: clamp(30px, 3.2vw, 46px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gem-drift, .gem-aura, .hybrid__fill::after { animation: none !important; }
+  .gem-drift, .gem-aura { animation: none !important; }
   .hybrid__fill, .gem-rotor { transition: none !important; }
 }
 
-@keyframes sweep {
-  from { transform: translateX(-120%); }
-  to { transform: translateX(220%); }
-}
-@keyframes drift {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(360deg); }
-}
+body.reduce-motion .gem-drift,
+body.reduce-motion .gem-aura { animation: none !important; }
+body.reduce-motion .hybrid__fill,
+body.reduce-motion .gem-rotor { transition: none !important; }
 @keyframes aura {
   from { transform: translate(-50%, -50%) rotate(0deg); }
   to { transform: translate(-50%, -50%) rotate(360deg); }

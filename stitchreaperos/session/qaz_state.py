@@ -358,6 +358,27 @@ def _event_fingerprint(event: dict[str, Any]) -> dict[str, Any]:
 class QazStateStore:
     """Append-only learner-state events under ``STITCHREAPEROS_HOME/qaz``."""
 
+    @staticmethod
+    def _conflict(
+        request_id: str,
+        existing: dict[str, Any],
+        *,
+        event_type: str = "",
+        event_kind: str = "",
+    ) -> QazStateError:
+        details: dict[str, Any] = {"request_id": request_id}
+        if event_type:
+            details["existing_event"] = str(existing.get("event", ""))
+            details["requested_event"] = event_type
+        if event_kind:
+            details["existing_kind"] = str(existing.get("kind", ""))
+            details["requested_kind"] = event_kind
+        return QazStateError(
+            "request_id_conflict",
+            "that request id belongs to a different learner-state event",
+            **details,
+        )
+
     def __init__(self, home: Path) -> None:
         self.home = Path(home) / "qaz"
         self.ledger_path = self.home / "learner-state-events.jsonl"
@@ -421,21 +442,9 @@ class QazStateStore:
             if event["id"] != request_id:
                 continue
             if event_type and event["event"] != event_type:
-                raise QazStateError(
-                    "request_id_conflict",
-                    "that request id belongs to a different learner-state event",
-                    request_id=request_id,
-                    existing_event=str(event.get("event", "")),
-                    requested_event=event_type,
-                )
+                raise self._conflict(request_id, event, event_type=event_type)
             if event_kind and str(event.get("kind", "")) != event_kind:
-                raise QazStateError(
-                    "request_id_conflict",
-                    "that request id belongs to a different learner-state event",
-                    request_id=request_id,
-                    existing_kind=str(event.get("kind", "")),
-                    requested_kind=event_kind,
-                )
+                raise self._conflict(request_id, event, event_kind=event_kind)
             return event
         return None
 
@@ -451,12 +460,11 @@ class QazStateStore:
         existing = self.find(request_id)
         if existing is not None:
             if _event_fingerprint(existing) != _event_fingerprint(event):
-                raise QazStateError(
-                    "request_id_conflict",
-                    "that request id belongs to a different learner-state event",
-                    request_id=request_id,
-                    existing_event=str(existing.get("event", "")),
-                    requested_event=str(event.get("event", "")),
+                raise self._conflict(
+                    request_id,
+                    existing,
+                    event_type=str(event.get("event", "")),
+                    event_kind=str(event.get("kind", "")),
                 )
             return deepcopy(existing)
         _validate_event(event, 0)

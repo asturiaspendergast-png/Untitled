@@ -52,9 +52,12 @@ course window and does not replace it.
   floor ceil round` in DEG or RAD mode. It does not use `eval`.
 - **Input behavior:** unbalanced opening parentheses are closed when `=` is
   pressed; errors are displayed without corrupting the previous history.
-- **Gem:** a faceted SVG/CSS prism with a prismatic/ metallic treatment. Pointer and
-  touch drag rotate it; a reset returns to the default view. It is an interactive
-  visual object, not a true 3D graph of a mathematical surface.
+- **Gem:** a faceted SVG/CSS prism with a prismatic/metallic treatment. The
+  topology view is a mode of the calculator panel, reached by the gem button, so
+  there is one instrument panel rather than a separate topology window. Pointer
+  and touch drag, a TrackPoint-style rotation nib, arrow keys, a gamepad left
+  stick and a reset control orient it. It is an interactive visual object, not a
+  true 3D graph of a mathematical surface.
 - **Hybrid status:** one control combines the current status text, a loading/progress
   track and a live percentage. It is driven by catalogue loading, generation,
   calculation and PDF export.
@@ -65,10 +68,14 @@ course window and does not replace it.
   difficulty and question count, then copy the generated problems back into Gem.
 - **StitchGems:** the button asks the workbook engine for its practice PDF with the
   answer key. If the jsPDF CDN is unavailable, it opens a print-ready copy instead.
-- **Responsive layout:** three columns at wide aspect ratios, two columns around
-  tablet widths, one column on narrow or portrait/cast screens, with `100dvh` and
-  safe-area padding. The desktop window manager now clamps new/resized windows to
-  the available desk instead of letting a fixed 1120px Gem window run off-screen.
+- **Panel and settings:** the calculator and topology share one panel slot; the
+  workbook is the second panel. A settings menu holds invert-vertical rotation,
+  reduced motion and topology reset. The parked status sheen and idle gem drift
+  were removed so manual orientation does not fight an animation.
+- **Responsive layout:** two columns at wide aspect ratios, one column on narrow or
+  portrait/cast screens, with `100dvh` and safe-area padding. The desktop window
+  manager clamps new/resized windows to the available desk instead of letting a
+  fixed 1120px Gem window run off-screen.
 
 The Godot project now has `window/stretch/aspect="expand"` so a free-form window or
 HDMI/cast target is not letterboxed to the old 16:9 frame. That is a shell-level

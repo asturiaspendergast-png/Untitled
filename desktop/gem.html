@@ -37,16 +37,27 @@
     </div>
 
     <div class="head__actions">
+      <div class="settings" id="settings">
+        <button type="button" class="icon-btn" id="settings-toggle" aria-label="Gem settings" aria-expanded="false" aria-controls="settings-menu">⚙</button>
+        <div class="settings__menu" id="settings-menu" hidden>
+          <label><input type="checkbox" id="setting-invert"> Invert vertical drag</label>
+          <label><input type="checkbox" id="setting-reduce-motion"> Reduce motion</label>
+          <button type="button" id="setting-reset-topology">Reset topology</button>
+        </div>
+      </div>
       <span class="angle" id="angle-readout">DEG</span>
       <span class="version">GEM / 0.1</span>
     </div>
   </header>
 
   <main class="gem-grid">
-    <section class="panel calc" aria-label="Scientific calculator">
+    <section class="panel calc" id="calc-panel" aria-label="Scientific calculator">
       <div class="panel__head">
         <h2>Calculator</h2>
         <span>safe parser · no eval</span>
+        <button type="button" class="icon-btn" id="topology-toggle" aria-label="Show topology" aria-pressed="false" aria-controls="stage-panel" title="Show topology">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 8-9 12L3 10z"/><path d="M3 10h18M12 2v20M7 7l5 15 5-15"/></svg>
+        </button>
       </div>
 
       <div class="calc__display">
@@ -116,10 +127,13 @@
       </div>
     </section>
 
-    <section class="panel stage" aria-label="Rotatable gem">
+    <section class="panel stage" id="stage-panel" aria-label="Rotatable gem" hidden>
       <div class="panel__head">
         <h2>Topology</h2>
-        <span>drag / touch</span>
+        <span>drag / touch / nib</span>
+        <button type="button" class="icon-btn" id="calculator-toggle" aria-label="Show calculator" title="Show calculator">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h3M8 16h3M15 12v4M13 14h4"/></svg>
+        </button>
       </div>
 
       <div class="gem-stage" id="gem-stage">
@@ -187,7 +201,14 @@
         <span id="rotation-readout">x −12° · y 24°</span>
         <button type="button" id="reset-view">reset view</button>
       </div>
-      <p class="stage__note">Prismatic shell rendered in CSS + SVG. Rotation is pointer/touch driven; no GPU geometry is required, so it runs inside a free-form window or a cast display.</p>
+      <div class="stage__controls">
+        <div class="nib" id="rotation-nib" role="group" aria-label="Rotation joystick">
+          <span class="nib__base" aria-hidden="true"></span>
+          <span class="nib__stick" id="rotation-stick" aria-hidden="true"></span>
+        </div>
+        <p class="stage__hint">Nib, drag or touch to rotate · arrows or gamepad nudge</p>
+      </div>
+      <p class="stage__note">Prismatic shell rendered in CSS + SVG. The topology view shares the calculator panel, so there is one instrument window and no GPU context. Rotation is pointer, touch, nib and keyboard driven.</p>
     </section>
 
     <section class="panel workbook" aria-label="Math workbook generator">
