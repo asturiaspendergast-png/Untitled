@@ -591,10 +591,16 @@ function finishTest(){
  document.getElementById('result').innerHTML=`<div class="card"><b>${correct} / ${testSet.length} correct (${pct}%)</b><br>Recommended starting difficulty: <b>${rec}</b></div>`;
 }
 let dl=null;
-claude.use && claude.use('downloads').then(d=>dl=d);
+if (typeof claude !== 'undefined' && claude && typeof claude.use === 'function') {
+ claude.use('downloads').then(d=>{ dl=d; }).catch(()=>{ dl=null; });
+}
 async function exportPdf(kind){
  const set = kind==='practice' ? lastSet : testSet;
  if(!set.length){ alert('Generate a set first.'); return; }
+ if(!window.jspdf || typeof window.jspdf.jsPDF !== 'function'){
+  alert('PDF engine is unavailable. Check the jsPDF CDN and try again.');
+  return;
+ }
  const { jsPDF } = window.jspdf;
  const doc = new jsPDF();
  const cl=t=>String(t).replace(/−/g,'-').replace(/→/g,'->').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/₁/g,'1').replace(/₂/g,'2');

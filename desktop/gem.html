@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Gem — StitchReaperOS</title>
+<link rel="stylesheet" href="/desktop/gem.css">
+<script src="/desktop/gem.js" defer></script>
+</head>
+<body>
+
+<div class="gem-app">
+  <header class="gem-head">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 56"><path d="M24 2 45 18 24 54 3 18Z"/><path d="M24 9 37 19 24 45 11 19Z"/><path d="M3 18h42M11 19h26M24 9v36"/></svg>
+      </span>
+      <div>
+        <h1>Gem</h1>
+        <p>scientific instrument · QAZ / StitchReaper</p>
+      </div>
+    </div>
+
+    <div class="hybrid" id="hybrid" role="status" aria-live="polite" aria-atomic="true">
+      <div class="hybrid__line">
+        <span class="hybrid__label" id="status-label">initialising instrument</span>
+        <span class="hybrid__pct" id="status-pct">0%</span>
+      </div>
+      <div class="hybrid__track" id="status-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Gem status">
+        <span class="hybrid__fill" id="status-fill"></span>
+        <i class="hybrid__tick" style="left:25%"></i>
+        <i class="hybrid__tick" style="left:50%"></i>
+        <i class="hybrid__tick" style="left:75%"></i>
+      </div>
+      <p class="hybrid__detail" id="status-detail">calculator shell · workbook bridge offline</p>
+    </div>
+
+    <div class="head__actions">
+      <span class="angle" id="angle-readout">DEG</span>
+      <span class="version">GEM / 0.1</span>
+    </div>
+  </header>
+
+  <main class="gem-grid">
+    <section class="panel calc" aria-label="Scientific calculator">
+      <div class="panel__head">
+        <h2>Calculator</h2>
+        <span>safe parser · no eval</span>
+      </div>
+
+      <div class="calc__display">
+        <div class="calc__expression" id="expression" aria-live="polite">0</div>
+        <div class="calc__result" id="result" aria-live="polite">0</div>
+      </div>
+
+      <div class="calc__modes">
+        <button type="button" class="mode is-on" data-angle="deg" id="angle-deg">DEG</button>
+        <button type="button" class="mode" data-angle="rad" id="angle-rad">RAD</button>
+        <span class="calc__hint">keyboard: enter · esc · backspace</span>
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button type="button" class="key key--fn" data-insert="sin(">sin</button>
+        <button type="button" class="key key--fn" data-insert="cos(">cos</button>
+        <button type="button" class="key key--fn" data-insert="tan(">tan</button>
+        <button type="button" class="key key--fn" data-insert="log(">log</button>
+        <button type="button" class="key key--fn" data-insert="ln(">ln</button>
+
+        <button type="button" class="key key--fn" data-insert="asin(">sin⁻¹</button>
+        <button type="button" class="key key--fn" data-insert="acos(">cos⁻¹</button>
+        <button type="button" class="key key--fn" data-insert="atan(">tan⁻¹</button>
+        <button type="button" class="key key--fn" data-insert="sqrt(">√</button>
+        <button type="button" class="key key--fn" data-insert="^2">x²</button>
+
+        <button type="button" class="key key--fn" data-insert="pi">π</button>
+        <button type="button" class="key key--fn" data-insert="e">e</button>
+        <button type="button" class="key key--fn" data-insert="(">(</button>
+        <button type="button" class="key key--fn" data-insert=")">)</button>
+        <button type="button" class="key key--fn" data-insert="!">!</button>
+
+        <button type="button" class="key" data-insert="7">7</button>
+        <button type="button" class="key" data-insert="8">8</button>
+        <button type="button" class="key" data-insert="9">9</button>
+        <button type="button" class="key key--op" data-insert="÷">÷</button>
+        <button type="button" class="key key--action" data-action="backspace" aria-label="Backspace">⌫</button>
+
+        <button type="button" class="key" data-insert="4">4</button>
+        <button type="button" class="key" data-insert="5">5</button>
+        <button type="button" class="key" data-insert="6">6</button>
+        <button type="button" class="key key--op" data-insert="×">×</button>
+        <button type="button" class="key key--action" data-action="clear">C</button>
+
+        <button type="button" class="key" data-insert="1">1</button>
+        <button type="button" class="key" data-insert="2">2</button>
+        <button type="button" class="key" data-insert="3">3</button>
+        <button type="button" class="key key--op" data-insert="−">−</button>
+        <button type="button" class="key key--fn" data-insert="^">xʸ</button>
+
+        <button type="button" class="key" data-insert="0">0</button>
+        <button type="button" class="key" data-insert=".">.</button>
+        <button type="button" class="key key--fn" data-action="negate">±</button>
+        <button type="button" class="key key--op" data-insert="+">+</button>
+        <button type="button" class="key key--equals" data-action="evaluate">=</button>
+
+        <button type="button" class="key key--wide key--fn" data-insert="%">%</button>
+        <button type="button" class="key key--fn" data-insert="exp(">exp</button>
+        <button type="button" class="key key--fn" data-insert="abs(">abs</button>
+        <button type="button" class="key key--fn" data-insert="floor(">floor</button>
+        <button type="button" class="key key--fn" data-insert="ceil(">ceil</button>
+      </div>
+
+      <div class="calc__history">
+        <div class="subhead"><span>History</span><button type="button" id="clear-history">clear</button></div>
+        <ol id="history" class="history-list"><li class="history-empty">No calculations yet.</li></ol>
+      </div>
+    </section>
+
+    <section class="panel stage" aria-label="Rotatable gem">
+      <div class="panel__head">
+        <h2>Topology</h2>
+        <span>drag / touch</span>
+      </div>
+
+      <div class="gem-stage" id="gem-stage">
+        <div class="gem-aura" aria-hidden="true"></div>
+        <div class="gem-drift">
+          <div class="gem-rotor" id="gem-rotor">
+            <svg class="gem-svg" viewBox="0 0 300 380" role="img" aria-label="A faceted prismatic gem">
+              <defs>
+                <linearGradient id="facetA" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ecffff"/><stop offset=".38" stop-color="#79f9ff"/><stop offset="1" stop-color="#3658c9"/>
+                </linearGradient>
+                <linearGradient id="facetB" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#403079"/><stop offset=".5" stop-color="#b18cff"/><stop offset="1" stop-color="#ffb7e9"/>
+                </linearGradient>
+                <linearGradient id="facetC" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff2b8"/><stop offset=".45" stop-color="#d5a64f"/><stop offset="1" stop-color="#6c4f2a"/>
+                </linearGradient>
+                <linearGradient id="facetD" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#65fff0"/><stop offset="1" stop-color="#182c7b"/>
+                </linearGradient>
+                <radialGradient id="coreGlow" cx="50%" cy="42%" r="60%">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+                  <stop offset=".42" stop-color="#7efaff" stop-opacity=".24"/>
+                  <stop offset="1" stop-color="#0a1020" stop-opacity="0"/>
+                </radialGradient>
+                <filter id="gemGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="7" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <g class="gem-back" opacity=".45" transform="translate(0 8)">
+                <path d="M150 20 274 132 150 356 26 132Z" fill="url(#facetB)"/>
+              </g>
+
+              <g class="gem-core" filter="url(#gemGlow)">
+                <path d="M150 8 276 126 150 364 24 126Z" fill="url(#facetA)" opacity=".84"/>
+                <path d="M150 8 276 126 150 202Z" fill="url(#facetD)" opacity=".74"/>
+                <path d="M150 8 24 126 150 202Z" fill="url(#facetB)" opacity=".64"/>
+                <path d="M24 126 150 202 150 364Z" fill="url(#facetC)" opacity=".48"/>
+                <path d="M276 126 150 202 150 364Z" fill="url(#facetA)" opacity=".58"/>
+                <path d="M150 202 220 142 276 126 150 364Z" fill="#fff" opacity=".1"/>
+              </g>
+
+              <g class="gem-front" opacity=".88">
+                <path d="M150 8 216 102 150 202 84 102Z" fill="#fff" opacity=".25"/>
+                <path d="M150 8 188 82 150 202 112 82Z" fill="#fff" opacity=".34"/>
+                <path d="M84 102 150 202 150 364 44 156Z" fill="url(#facetD)" opacity=".26"/>
+                <path d="M216 102 150 202 150 364 256 156Z" fill="url(#facetB)" opacity=".26"/>
+                <path d="M24 126 84 102 150 202Z" fill="#fff" opacity=".16"/>
+                <path d="M276 126 216 102 150 202Z" fill="#fff" opacity=".12"/>
+                <path d="M150 202 150 364 116 276Z" fill="#fff" opacity=".1"/>
+              </g>
+
+              <path class="gem-edge" d="M150 8 276 126 150 364 24 126Z" fill="none" stroke="#d8ffff" stroke-width="1.4"/>
+              <path class="gem-edge" d="M24 126h252M150 8v356M84 102l66 100 66-100M24 126l126 76 126-76" fill="none" stroke="#d8ffff" stroke-opacity=".42" stroke-width=".8"/>
+              <circle cx="150" cy="202" r="48" fill="url(#coreGlow)" opacity=".32"/>
+            </svg>
+          </div>
+        </div>
+        <div class="gem-shadow" aria-hidden="true"></div>
+      </div>
+
+      <div class="stage__meta">
+        <span id="rotation-readout">x −12° · y 24°</span>
+        <button type="button" id="reset-view">reset view</button>
+      </div>
+      <p class="stage__note">Prismatic shell rendered in CSS + SVG. Rotation is pointer/touch driven; no GPU geometry is required, so it runs inside a free-form window or a cast display.</p>
+    </section>
+
+    <section class="panel workbook" aria-label="Math workbook generator">
+      <div class="panel__head">
+        <h2>Math engine</h2>
+        <span id="engine-badge">connecting</span>
+      </div>
+
+      <div class="engine-stats" id="engine-stats">
+        <span><b>—</b> lessons</span>
+        <span><b>—</b> subjects</span>
+        <span><b>—</b> reviewed</span>
+      </div>
+
+      <div class="workbook-controls">
+        <label for="subject-select">Subject
+          <select id="subject-select"></select>
+        </label>
+        <label for="difficulty-select">Difficulty
+          <select id="difficulty-select">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+            <option value="mixed">Mixed</option>
+          </select>
+        </label>
+        <label for="count-select">Questions
+          <select id="count-select">
+            <option>5</option><option selected>10</option><option>15</option><option>20</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="workbook-actions">
+        <button type="button" id="generate-btn" class="btn">Generate set</button>
+        <button type="button" id="stitchgems-btn" class="btn btn--primary">StitchGems <span aria-hidden="true">↓</span></button>
+      </div>
+
+      <div class="subject-list" id="subject-list" role="list" aria-label="Workbook subjects"></div>
+
+      <div class="problem-head">
+        <span id="problem-label">Generated problems</span>
+        <span id="problem-count">—</span>
+      </div>
+      <div class="problem-list" id="problem-list">
+        <p class="empty">Choose a subject, then generate a set. The real QAZ workbook engine produces the questions.</p>
+      </div>
+
+      <iframe id="math-engine-frame" src="/math_engine/Mathematics_Workbook_Generator_v3.html" title="QAZ math workbook engine" aria-hidden="true" tabindex="-1"></iframe>
+    </section>
+  </main>
+
+  <footer class="gem-foot">
+    <span>GEM · scientific calculator</span>
+    <span id="foot-note">QAZ Academy mathematics bridge · all 33 workbook subjects</span>
+    <span>status <b id="foot-status">booting</b></span>
+  </footer>
+</div>
+
+</body>
+</html>

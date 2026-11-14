@@ -1,0 +1,18 @@
+{
+  "title": "StitchReaperOS",
+  "version": "0.1.0",
+  "mode": "reference",
+  "tagline": "coding your heart to heart your code",
+  "boot": {
+    "stages": ["firmware", "kernel", "vfs", "session", "shell"],
+    "stage_ms": 460,
+    "fade_ms": 320
+  },
+  "dock": [
+    { "id": "terminal", "label": "StitchRIP" },
+    { "id": "qaz", "label": "QAZ Academy" },
+    { "id": "vera", "label": "Vera Bishop" },
+    { "id": "reference", "label": "Reference" },
+    { "id": "gem", "label": "Gem" }
+  ]
+}

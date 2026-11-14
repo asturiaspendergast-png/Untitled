@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StitchReaperOS — Boot & Window Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #020507;
+    --deep: #060d15;
+    --panel: #0a141f;
+    --panel-2: #0d1a26;
+    --line: rgba(140, 200, 210, 0.16);
+    --cyan: #4de6e0;
+    --cyan-bright: #a4f7ff;
+    --gold: #d9b673;
+    --silver: #cfe1e6;
+    --ink: #eaf6f7;
+    --muted: #6f8d97;
+    --danger: #e0665f;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--void);
+    color: var(--ink);
+    font-family: 'Space Mono', monospace;
+    -webkit-font-smoothing: antialiased;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+
+  .intro {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .intro .eyebrow {
+    color: var(--gold);
+    letter-spacing: 0.14em;
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+  .intro h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: clamp(22px, 5vw, 34px);
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .intro p {
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .section {
+    margin-bottom: 72px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+  }
+  .section-head .tag {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    color: var(--cyan-bright);
+    font-weight: 700;
+  }
+  .section-head .note {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ---------- shared: prismatic mark ---------- */
+  .mark {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .beam {
+    position: absolute;
+    top: -46%;
+    width: 2px;
+    height: 60%;
+    background: linear-gradient(to top, rgba(164,247,255,0.9), rgba(164,247,255,0));
+    filter: blur(0.5px);
+  }
+  .crystal-wrap {
+    position: relative;
+    filter: drop-shadow(0 0 18px rgba(77,230,224,0.45));
+  }
+  .crystal-wrap svg { display: block; }
+  .crystal-spin {
+    animation: crystalPulse 3.2s ease-in-out infinite;
+    transform-origin: 50% 60%;
+  }
+  @keyframes crystalPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.86; transform: scale(1.035); }
+  }
+
+  .plate {
+    position: relative;
+    padding: 14px 26px;
+    border: 1px solid rgba(212,182,115,0.5);
+    border-radius: 6px;
+    background: linear-gradient(180deg, rgba(13,26,38,0.9), rgba(6,13,21,0.9));
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04), 0 0 30px rgba(77,230,224,0.12);
+  }
+  .plate::before, .plate::after,
+  .plate .corner-tl, .plate .corner-br {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--gold);
+    opacity: 0.85;
+  }
+  .plate::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .plate::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+  .wordmark {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    font-size: clamp(20px, 4.2vw, 34px);
+    text-align: center;
+    background: linear-gradient(100deg, #d9b673 0%, #f4e9c8 18%, #9ee9ff 38%, #4de6e0 52%, #d9b673 68%, #f4e9c8 82%, #a4f7ff 100%);
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: sheen 6s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes sheen {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 240% 50%; }
+  }
+  .wordmark .os {
+    font-size: 0.62em;
+    letter-spacing: 0.18em;
+    vertical-align: super;
+  }
+  .tagline {
+    text-align: center;
+    font-size: 9.5px;
+    letter-spacing: 0.28em;
+    color: var(--cyan);
+    margin-top: 6px;
+    opacity: 0.85;
+  }
+
+  .bootbar {
+    width: 78%;
+    max-width: 360px;
+    height: 3px;
+    background: rgba(207,225,230,0.12);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 26px;
+    position: relative;
+  }
+  .bootbar .fill {
+    position: absolute;
+    inset: 0;
+    width: 62%;
+    background: linear-gradient(90deg, var(--gold), var(--cyan-bright));
+    animation: fillmove 2.4s ease-in-out infinite;
+  }
+  @keyframes fillmove {
+    0% { width: 8%; }
+    50% { width: 74%; }
+    100% { width: 8%; }
+  }
+  .bootlabel {
+    margin-top: 10px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .bootlog {
+    margin-top: 18px;
+    font-size: 9.5px;
+    color: var(--muted);
+    text-align: left;
+    line-height: 1.9;
+  }
+  .bootlog span { color: var(--cyan); }
+
+  /* circuit backdrop */
+  .circuit-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse at 50% 42%, black 0%, transparent 70%);
+  }
+
+  /* ---------- device frames ---------- */
+  .stage {
+    display: flex;
+    justify-content: center;
+  }
+  .laptop {
+    width: 100%;
+    max-width: 640px;
+  }
+  .laptop-lid {
+    background: #1c1f22;
+    border-radius: 14px 14px 0 0;
+    padding: 10px 10px 0;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .laptop-cam {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #444;
+    margin: 0 auto 8px;
+  }
+  .screen {
+    position: relative;
+    background: radial-gradient(120% 100% at 50% 100%, var(--deep) 0%, var(--void) 70%);
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 16/10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .laptop-base {
+    height: 12px;
+    background: linear-gradient(180deg, #2a2d30, #17191b);
+    border-radius: 0 0 10px 10px;
+    position: relative;
+  }
+  .laptop-base::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 0;
+    transform: translateX(-50%);
+    width: 70px; height: 4px;
+    background: #0f1112;
+    border-radius: 0 0 6px 6px;
+  }
+
+  .tablet {
+    width: 100%;
+    max-width: 300px;
+    background: #1c1f22;
+    border-radius: 26px;
+    padding: 14px 10px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .tablet .screen { aspect-ratio: 3/4; border-radius: 4px; }
+  .tablet .home {
+    width: 40px; height: 4px; border-radius: 2px;
+    background: #3a3d40;
+    margin: 10px auto 0;
+  }
+
+  .phone {
+    width: 100%;
+    max-width: 220px;
+    background: #1c1f22;
+    border-radius: 32px;
+    padding: 10px 8px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .phone .screen { aspect-ratio: 9/19.5; border-radius: 20px; }
+  .phone .punch {
+    position: absolute;
+    top: 12px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #000;
+    border: 1px solid #222;
+    z-index: 3;
+  }
+  .phone .gesture {
+    position: absolute;
+    bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 90px; height: 4px; border-radius: 2px;
+    background: rgba(234,246,247,0.4);
+    z-index: 3;
+  }
+  .android-status {
+    position: absolute;
+    top: 14px; left: 20px; right: 20px;
+    display: flex; justify-content: space-between;
+    font-size: 8px; color: var(--muted);
+    z-index: 3;
+  }
+  .android-caption {
+    position: absolute;
+    bottom: 34px; left: 0; right: 0;
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+
+  /* ---------- window frame concept ---------- */
+  .window {
+    border: 1px solid rgba(207,225,230,0.14);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--panel);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(77,230,224,0.05);
+  }
+  .titlebar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border-bottom: 1px solid rgba(77,230,224,0.15);
+  }
+  .win-ctrl {
+    width: 11px; height: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .win-ctrl svg { width: 100%; height: 100%; }
+  .titlebar .title {
+    flex: 1;
+    text-align: center;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-right: 33px;
+  }
+  .win-body {
+    padding: 22px 18px;
+    font-size: 11.5px;
+    line-height: 1.9;
+    color: var(--silver);
+    min-height: 160px;
+    background:
+      radial-gradient(ellipse at top left, rgba(77,230,224,0.05), transparent 60%),
+      var(--void);
+  }
+  .prompt-line { color: var(--muted); }
+  .prompt-line .path { color: var(--cyan-bright); }
+  .prompt-line .cmd { color: var(--gold); }
+  .cursor {
+    display: inline-block;
+    width: 6px; height: 12px;
+    background: var(--cyan-bright);
+    margin-left: 2px;
+    animation: blink 1s step-start infinite;
+    vertical-align: middle;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  @media (min-width: 760px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+
+  .caption {
+    margin-top: 12px;
+    font-size: 10.5px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 40px;
+    letter-spacing: 0.08em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wordmark, .crystal-spin, .bootbar .fill { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="intro">
+    <div class="eyebrow">CONCEPT BOARD — 01</div>
+    <h1>StitchReaperOS · Boot &amp; Window System</h1>
+    <p>Same prismatic crystal + holographic plate from the Guild mark, stripped of the character art and re-lettered for the OS boot sequence. Three screen sizes, one window-chrome direction to react to.</p>
+  </div>
+
+  <!-- LAPTOP BOOT -->
+  <div class="section">
+    <div class="section-head">
+      <span class="tag">Laptop / Desktop</span>
+      <span class="note">primary boot splash</span>
+    </div>
+    <div class="stage">
+      <div class="laptop">
+        <div class="laptop-lid">
+          <div class="laptop-cam"></div>
+          <div class="screen">
+            <div class="circuit-bg"></div>
+            <div class="mark">
+              <div class="beam"></div>
+              <div class="crystal-wrap crystal-spin">
+                <svg width="72" height="72" viewBox="0 0 100 100">
+                  <defs>
+                    <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#eafdff"/>
+                      <stop offset="50%" stop-color="#4de6e0"/>
+                      <stop offset="100%" stop-color="#0d3a3f"/>
+                    </linearGradient>
+                  </defs>
+                  <polygon points="50,8 90,68 50,92 10,68" fill="url(#cg1)" opacity="0.9"/>
+                  <polygon points="50,8 90,68 50,58" fill="#0a1f22" opacity="0.35"/>
+                  <polygon points="50,8 10,68 50,58" fill="#eafdff" opacity="0.25"/>
+                  <circle cx="50" cy="58" r="4" fill="#eafdff"/>
+                </svg>
+              </div>
+              <div class="plate" style="margin-top:16px;">
+                <div class="wordmark">STITCHREAPER<span class="os">OS</span></div>
+              </div>
+              <div class="tagline">CODING YOUR HEART TO HEART YOUR CODE</div>
+              <div class="bootbar"><div class="fill"></div></div>
+              <div class="bootlabel">MOUNTING KERNEL MODULES · 62%</div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+    </div>
+    <p class="caption">Matches the framing of your laptop reference — full-bleed splash, logo dead-center, thin progress rule instead of a spinner.</p>
+  </div>
+
+  <!-- TABLET + PHONE -->
+  <div class="section">
+    <div class="section-head">
+      <span class="tag">Tablet &amp; Android</span>
+      <span class="note">portrait variants</span>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="stage">
+          <div class="tablet">
+            <div class="screen">
+              <div class="circuit-bg"></div>
+              <div class="mark">
+                <div class="beam" style="height:44%;"></div>
+                <div class="crystal-wrap crystal-spin">
+                  <svg width="52" height="52" viewBox="0 0 100 100">
+                    <polygon points="50,8 90,68 50,92 10,68" fill="url(#cg1)" opacity="0.9"/>
+                    <polygon points="50,8 90,68 50,58" fill="#0a1f22" opacity="0.35"/>
+                    <polygon points="50,8 10,68 50,58" fill="#eafdff" opacity="0.25"/>
+                    <circle cx="50" cy="58" r="3" fill="#eafdff"/>
+                  </svg>
+                </div>
+                <div class="plate" style="margin-top:12px; padding:10px 16px;">
+                  <div class="wordmark" style="font-size:15px;">STITCHREAPER<span class="os">OS</span></div>
+                </div>
+                <div class="bootbar" style="width:70%; margin-top:18px;"><div class="fill"></div></div>
+              </div>
+            </div>
+            <div class="home"></div>
+          </div>
+        </div>
+        <p class="caption">Tablet — same lockup, tighter vertical rhythm, no tagline to keep it uncluttered at arm's length.</p>
+      </div>
+
+      <div>
+        <div class="stage">
+          <div class="phone">
+            <div class="screen" style="position:relative;">
+              <div class="android-status">
+                <span>5:41</span>
+                <span>▮▮▮ 82%</span>
+              </div>
+              <div class="punch"></div>
+              <div class="circuit-bg"></div>
+              <div class="mark">
+                <div class="crystal-wrap crystal-spin">
+                  <svg width="40" height="40" viewBox="0 0 100 100">
+                    <polygon points="50,8 90,68 50,92 10,68" fill="url(#cg1)" opacity="0.9"/>
+                    <polygon points="50,8 90,68 50,58" fill="#0a1f22" opacity="0.35"/>
+                    <polygon points="50,8 10,68 50,58" fill="#eafdff" opacity="0.25"/>
+                  </svg>
+                </div>
+                <div class="wordmark" style="font-size:13px; margin-top:14px;">STITCHREAPER<span class="os">OS</span></div>
+                <div class="bootbar" style="width:60%; height:2px; margin-top:16px;"><div class="fill"></div></div>
+              </div>
+              <div class="android-caption">POWERED BY STITCHREAPER</div>
+              <div class="gesture"></div>
+            </div>
+          </div>
+        </div>
+        <p class="caption">Android-style — status bar, punch-hole camera and gesture bar respected, plate dropped in favor of plain wordmark at this size.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINDOW FRAME -->
+  <div class="section">
+    <div class="section-head">
+      <span class="tag">Window Frame</span>
+      <span class="note">for the native terminal, once boot is done</span>
+    </div>
+    <div class="stage">
+      <div class="window" style="width:100%; max-width:520px;">
+        <div class="titlebar">
+          <span class="win-ctrl">
+            <svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="none" stroke="#e0665f" stroke-width="1.4"/></svg>
+          </span>
+          <span class="win-ctrl">
+            <svg viewBox="0 0 12 12"><polygon points="6,1 11,6 6,11 1,6" fill="none" stroke="#d9b673" stroke-width="1.2"/></svg>
+          </span>
+          <span class="win-ctrl">
+            <svg viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="#4de6e0" stroke-width="1.2"/></svg>
+          </span>
+          <span class="title">STITCHREAPER TERMINAL</span>
+        </div>
+        <div class="win-body">
+          <div class="prompt-line"><span class="path">reaper@stitchreaperOS</span> ~ % <span class="cmd">status</span></div>
+          <div class="prompt-line" style="color:var(--silver);">kernel .......... 5.1-stitched</div>
+          <div class="prompt-line" style="color:var(--silver);">shell ........... reaper-sh</div>
+          <div class="prompt-line" style="color:var(--silver);">uptime .......... 00:04:12</div>
+          <div class="prompt-line"><span class="path">reaper@stitchreaperOS</span> ~ % <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="caption">Diamond / hexagon / circle stand in for close, minimize, maximize — echoes the crystal-and-circuit language instead of stock traffic lights. Title sits centered, monospace, quiet.</p>
+  </div>
+
+  <footer>STITCHREAPEROS — CONCEPT BOARD · NOT FINAL</footer>
+</div>
+</body>
+</html>

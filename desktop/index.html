@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>StitchReaperOS — reference desktop</title>
+<link rel="stylesheet" href="/desktop/desktop.css">
+</head>
+<body>
+
+<div class="boot" id="boot" role="status" aria-live="polite">
+  <div class="boot__plate">
+    <svg class="boot__mark" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M32 4 54 22 32 60 10 22Z" />
+      <path d="M32 12 46 24 32 48 18 24Z" />
+      <path d="M10 22h44M18 24h28M32 12v36" />
+    </svg>
+    <h1 class="boot__word">STITCHREAPEROS</h1>
+    <p class="boot__tag">coding your heart to heart your code</p>
+    <div class="boot__rule"><span id="boot-bar"></span></div>
+    <p class="boot__stage" id="boot-stage">firmware</p>
+  </div>
+  <button class="boot__skip" id="boot-skip" type="button">Skip</button>
+</div>
+
+<header class="topbar">
+  <span class="topbar__mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M12 2 21 9 12 22 3 9Z"/><path d="M3 9h18M12 2v20"/></svg>
+  </span>
+  <span class="topbar__word">STITCHREAPEROS</span>
+  <span class="topbar__mode">reference shell · linux</span>
+  <span class="topbar__clock" id="clock">--:--</span>
+</header>
+
+<aside class="dock" id="dock" aria-label="Applications"></aside>
+
+<main class="desk" id="desk">
+  <svg class="desk__ghost" viewBox="0 0 400 600" aria-hidden="true">
+    <path d="M200 20 350 140 200 560 50 140Z" />
+    <path d="M200 90 300 168 200 440 100 168Z" />
+    <path d="M50 140h300M100 168h200M200 90v350" />
+  </svg>
+  <section class="layer" id="windows" aria-live="polite"></section>
+</main>
+
+<footer class="statusbar">
+  <span class="statusbar__item"><b>python</b> <span id="st-python">—</span></span>
+  <span class="statusbar__item"><b>catalog</b> <span id="st-catalog">—</span></span>
+  <span class="statusbar__item"><b>rig</b> <span id="st-rig">—</span></span>
+  <span class="statusbar__note" id="st-note">reference build · no host execution</span>
+</footer>
+
+<script src="/desktop/desktop.js" defer></script>
+</body>
+</html>

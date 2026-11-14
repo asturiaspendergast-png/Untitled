@@ -36,6 +36,7 @@ one memory.
 | 03 | [Architecture](03_ARCHITECTURE.md) | Which part owns what, and where are the seams? |
 | 04 | [Gap audit](04_GAP_AUDIT.md) | What is missing, incomplete, stale or intentionally blank? |
 | 05 | [Roadmap](05_ROADMAP.md) | How does the tunic become armor without becoming costume? |
+| 06 | [Mathematics and Gem](06_MATH_AND_GEM.md) | How complete is the mathematics ladder, and what does the Gem calculator actually do? |
 
 The engineering baseline is in
 [the session design](../superpowers/specs/2026-11-02-stitchreaperos-session-baseline-design.md).
