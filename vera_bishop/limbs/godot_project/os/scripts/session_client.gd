@@ -4,6 +4,9 @@ extends Node
 
 signal state_received(state: Dictionary)
 signal terminal_frame(frame: Dictionary)
+signal qaz_scope_received(message: Dictionary)
+signal qaz_pathway_received(message: Dictionary)
+signal qaz_state_received(message: Dictionary)
 signal vera_status_received(message: Dictionary)
 signal vera_answer_received(message: Dictionary)
 signal vera_disabled_received(message: Dictionary)
@@ -131,6 +134,12 @@ func _handle(message: Dictionary) -> void:
 		state_received.emit(message)
 	elif kind == "terminal.frame":
 		terminal_frame.emit(message)
+	elif kind == "qaz.scope":
+		qaz_scope_received.emit(message)
+	elif kind == "qaz.pathway":
+		qaz_pathway_received.emit(message)
+	elif kind == "qaz.state":
+		qaz_state_received.emit(message)
 	elif kind == "vera.status":
 		vera_status_received.emit(message)
 	elif kind == "vera.answer":

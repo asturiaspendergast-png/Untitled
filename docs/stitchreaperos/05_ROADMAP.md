@@ -75,8 +75,9 @@ Work, in order:
    the academy corpus and its own memory; it may not read Vera's records.
 2. **Learner state.** **Local slice done in the working tree:** append-only
    completion, mastery and learner-state ledgers with a deterministic projection over
-   relationship, quest, mastery-state and consented-memory evidence, served read-only
-   by `qaz.state` and summarized in the QAZ window. Porting the Notion event model
+   relationship, quest, mastery-state and consented-memory evidence, served by
+   `qaz.state`, summarized in the QAZ window, and writable only through the
+   `qaz.hint` action. Porting the Notion event model
    remains open; replay must be idempotent and every transition must name its evidence.
 3. **Eligibility and pathway.** **Matrix v1 and the Notion T01–T12 evaluator done in
    the working tree:** prerequisite closure, lesson specification/evidence, review
@@ -173,7 +174,7 @@ Exit test:
 | 2 | Endpoint retry/reconnect — **done in working tree** | Session client | Kill server; recover; no terminal lie |
 | 3 | Live-state doc refresh | Current counts | One dated source of truth |
 | 4 | QAZ session app + scope banner — **done in working tree** | Session registry | Scope violation refused in-session |
-| 5 | Local learner-state event model (relationship, quest, mastery state, consented memory) — **done in working tree**; `qaz.state` read path done, Notion import open | Four-catalog decision | Idempotent replay; stale choices rejected |
+| 5 | Local learner-state event model (relationship, quest, mastery state, consented memory) — **done in working tree**; `qaz.state` read path and one hint write done, Notion import open | Four-catalog decision | Idempotent replay; stale choices rejected |
 | 6 | Eligibility matrix v1 + T01–T12 evaluator + mastery record path and claim form — **done in working tree**; typed edges **done** | Learner state + graph | Same state → same pathway and rejection reasons; T01–T12 transport tests pass; scored mastery record |
 | 7 | Four-catalog projection — **done**; domain map second pass **121/224** (103 gaps) | Content review | Referential integrity + coverage report |
 | 8 | Review pipeline | Named reviewers | One signed lesson, one mastery record |

@@ -34,7 +34,7 @@ authoritative state documents and the code behind the current claims.
 1. **The session shell is real and visually recorded.** Boot, login, desktop, dock,
    terminal and logout are wired; the headless smokes pass; a ten-frame 1280×720
    pass now exists. Interaction and motion remain unproven.
-2. **The terminal is the most complete component.** 519 tests across the session,
+2. **The terminal is the most complete component.** 522 tests across the session,
    terminal and QAZ suite, a real PTY and a real VFS. Its missing features are
    documented boundaries, not abandoned stubs.
 3. **Vera has a real body and memory but no eyes on the world.** 714 tests with 0 failures and 5 skips, a 39-bone
@@ -53,7 +53,7 @@ authoritative state documents and the code behind the current claims.
 | Surface | Evidence | State |
 |---|---|---|
 | Session shell | Commit `eb0f0fc` plus retry; seven Godot headless smokes; `OS_SMOKE` lines for avatar, shell, terminal, reconnect, QAZ, the opt-in Vera panel and 3D feed; [visual set](visual/README.md) | Wired; static visual pass recorded; codex panel and 3D feed functional; interaction/motion review pending |
-| StitchRIP | **519** session/terminal/QAZ tests; real PTY; 46 commands; VFS and boot chain | Mature; limits documented |
+| StitchRIP | **522** session/terminal/QAZ tests; real PTY; 46 commands; VFS and boot chain | Mature; limits documented |
 | Vera | **714** tests, **0 failures**, 5 skipped; `VERSION` 5.2.54; 39 bones; headless motion; upright display pass; opt-in 3D feed | Working; split mirror clean; codex and 3D feed opt-in; no hardware senses or visual motion review |
 | QAZ Academy | **200** tests; `validate` 0 errors; 374 lessons; 47 sources; four-catalog projection validated; 8 method records with provenance; 121/224 domain subtopics mapped | Broad; 103 domain gaps, review and Notion learner-state import missing |
 | QAZ persona | **107** tests; P01/P02/P03/P04/P06; P05 open; `qaz` app with server-owned scope, matrix v1, T01–T12 evaluator and separate mastery records | Real split product and session app; no Vera read |
@@ -106,7 +106,7 @@ These are **known boundaries**, not hidden stubs. The terminal's own README name
 | ID | Gap | Evidence | Why it matters | Exit test |
 |---|---|---|---|---|
 | Q1 | 0 specialist-reviewed lessons | `CONTRIBUTING.md` (2026-10-30): 0 of 374 | Authored is not reviewed; the catalog is a candidate | A named reviewer signs a rubric-scored lesson |
-| Q2 | **Resolved in the working tree:** Notion T01–T12 target eligibility plus local completion/mastery/learner-state ledgers, matrix v1 and a read-only `qaz.state` path; the four-catalog projection is now derived separately | `V06.03` C05; `MASTER_ROADMAP` G3; `stitchreaperos/session/qaz_eligibility.py`; `stitchreaperos/tests/test_qaz_eligibility.py`; `stitchreaperos/session/qaz_state.py`; `stitchreaperos/tests/test_qaz_state.py`; `qaz.eligibility`; `qaz.state`; `qaz.pathway` / `qaz.complete` / `qaz.mastery`; `vera_bishop/limbs/godot_project/os/tests/smoke_qaz.gd` | The server gates hard/soft/uncertain dependencies, retention, transfer, workload, equivalence, cycles and missing nodes; mastery remains a separate claim | Each named T01–T12 test drives the socket intent and passes; four-catalog integrity passes |
+| Q2 | **Resolved in the working tree:** Notion T01–T12 target eligibility plus local completion/mastery/learner-state ledgers, matrix v1, a `qaz.state` path and one hint write through `qaz.hint`; the four-catalog projection is now derived separately | `V06.03` C05; `MASTER_ROADMAP` G3; `stitchreaperos/session/qaz_eligibility.py`; `stitchreaperos/tests/test_qaz_eligibility.py`; `stitchreaperos/session/qaz_state.py`; `stitchreaperos/tests/test_qaz_state.py`; `qaz.eligibility`; `qaz.state`; `qaz.hint`; `qaz.pathway` / `qaz.complete` / `qaz.mastery`; `vera_bishop/limbs/godot_project/os/tests/smoke_qaz.gd` | The server gates hard/soft/uncertain dependencies, retention, transfer, workload, equivalence, cycles and missing nodes; mastery remains a separate claim | Each named T01–T12 test drives the socket intent and passes; four-catalog integrity passes |
 | Q3 | **Resolved in the working tree:** four ID-joined catalogs derived from `academy.json` | `V06.03` G4; `qaz_academy/catalogs.py`; `qaz_academy/tests/test_catalogs.py`; `qaz_academy catalogs` | Knowledge, skills, methods and roadmaps are no longer one blob; 374 lessons and 121 modules are covered exactly once | `qaz_academy catalogs` reports 0 integrity errors; references, IDs, typed edges and cycles are tested |
 | Q4 | **Resolved in the working tree:** 8 Notion-sourced method records with per-record provenance (1 mapped, 7 explicitly unmapped); local assessment/mastery record path implemented | `V06.03` G5; `V15.51`; `qaz.mastery`; `mastery-events.jsonl`; `qaz_academy/methods.py`; `qaz_academy/data/methods.json`; `vera_bishop/limbs/godot_project/os/scripts/qaz_view.gd`; `vera_bishop/limbs/godot_project/os/tests/smoke_qaz.gd`; `stitchreaperos/tests/test_qaz_mastery.py` | A scored artifact yields a separate mastery record through the QAZ-window claim form; every method record names its claim, evidence, review stage and Notion anchor | `qaz_academy methods --check` reports 8 records, 1 mapped, 7 unmapped, 0 errors; a scored artifact yields a mastery record through the server intent |
 | Q5 | **Second pass implemented in the working tree:** 21 domains / 224 subtopics, 121 mapped (22 full, 99 partial), 103 explicit gaps | `V06.03` C02; `V15.50`; `MASTER_ROADMAP` G11; `qaz_academy/domains.py`; `qaz_academy/data/domains.json`; `qaz_academy/docs/DOMAIN_GAP_BACKLOG.md`; `qaz_academy/tests/test_domains.py` | 103 subtopics still do not map to a current lesson; the map names them and the backlog ranks them instead of guessing | `qaz_academy domains --check` reports 121 mapped, 103 none, 0 errors |
@@ -191,7 +191,7 @@ source and a check; prose counts should point at a generated table or a command.
 
 5. Opt-in Vera codex panel window and 3D body feed — **done in the working tree**; visual/motion review remains.
 6. ~~QAZ persona as a session app with a scope banner.~~ **Resolved in the working tree.**
-7. **Local slice in the working tree:** completion/mastery ledgers + the learner-state event model (relationship, quest, mastery state, consented memory) + eligibility matrix v1 + the T01–T12 evaluator with deterministic selection, explicit rejection reasons and scored mastery records; `qaz.state` serves the model read-only and the window summarizes it; Notion import remains; method records are in the working tree with per-record provenance.
+7. **Local slice in the working tree:** completion/mastery ledgers + the learner-state event model (relationship, quest, mastery state, consented memory) + eligibility matrix v1 + the T01–T12 evaluator with deterministic selection, explicit rejection reasons and scored mastery records; `qaz.state` serves the model, the window summarizes it, and `qaz.hint` records one hint observation; Notion import remains; method records are in the working tree with per-record provenance.
 8. **Resolved in the working tree:** the four-catalog projection and its 1,118 typed edges; the domain map has a second 121/224 pass (22 full, 99 partial; 103 gaps remain).
 
 ### P2 — make it armor
@@ -211,7 +211,7 @@ source and a check; prose counts should point at a generated table or a command.
 ## Reproduction
 
 ```bash
-python -m unittest discover -s stitchreaperos/tests -t .     # 519
+python -m unittest discover -s stitchreaperos/tests -t .     # 522
 python -m unittest discover -s vera_bishop/tests -t .        # 714, 5 skipped
 python -m unittest discover -s qaz_academy/tests -t .        # 200
 python -m qaz_academy validate                               # 0 errors

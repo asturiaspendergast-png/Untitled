@@ -77,7 +77,7 @@ class SessionState:
     phase: Phase = Phase.BOOTING
     profile: str = "default"
     windows: list[WindowState] = field(default_factory=list)
-    dock: list[str] = field(default_factory=lambda: ["terminal"])
+    dock: list[str] = field(default_factory=lambda: ["terminal", "qaz"])
     last_app: str = "terminal"
 
     def to_dict(self) -> dict[str, Any]:
@@ -110,7 +110,7 @@ class SessionState:
         except ValueError as exc:
             raise ValueError("unknown phase") from exc
         windows = [WindowState.from_dict(window) for window in raw_windows]
-        dock = data.get("dock", ["terminal"])
+        dock = data.get("dock", ["terminal", "qaz"])
         if not isinstance(dock, list):
             raise ValueError("dock must be a list")
         return cls(

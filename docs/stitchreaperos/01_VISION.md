@@ -3,7 +3,7 @@
 **A design fiction for a local-first operating shell, and the rules that keep it from
 becoming a villain.**
 
-> **Test snapshot (2026-11-10):** session/terminal/QAZ **519** tests; QAZ Academy
+> **Test snapshot (2026-11-10):** session/terminal/QAZ **522** tests; QAZ Academy
 > **200** tests; Vera **714** tests with 0 failures and 5 skips; split mirror clean; QAZ persona
 > **107** tests.
 

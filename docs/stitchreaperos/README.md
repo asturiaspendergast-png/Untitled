@@ -81,10 +81,10 @@ person leave and come back without losing the thread.
 | Surface | Current evidence | Honest state |
 |---|---|---|
 | Session shell | Seven headless Godot smoke runs exit 0; `OS_SMOKE` covers avatar, shell, terminal, reconnect, QAZ, the opt-in Vera panel and the opt-in 3D feed; login offers Retry after loss; ten-frame 1280×720 visual pass recorded | Wired and recoverable; static visual pass recorded; codex panel functional; 3D feed live/waiting/offline; **interaction and motion review pending** |
-| StitchRIP terminal | **519** session/terminal/QAZ tests pass; real PTY path tested | Mature; documented terminal limits remain |
+| StitchRIP terminal | **522** session/terminal/QAZ tests pass; real PTY path tested | Mature; documented terminal limits remain |
 | Vera | **714** tests, **0 failures**, 5 skipped; 39-bone body; headless motion proven; upright display pass recorded 2026-11-07; opt-in codex panel and 3D feed | Working agent; split mirror clean; codex panel live; 3D feed opt-in; no real sensors or conversation; visual/motion review pending |
 | QAZ Academy | **374** lessons; validation reports **0 errors**; **200** tests pass; four-catalog projection validated; 8 method records with provenance; domain map **121/224** mapped | Broad and valid; 103 domain gaps and **0 specialist-reviewed lessons** in the latest ledger |
-| QAZ persona | **107** tests pass in `split_repos/qaz-persona`; P01/P02/P03/P04/P06 exist | Real; `qaz` is a session app with server-owned scope, eligibility matrix v1, T01–T12 target evaluator, separate mastery records, a claim form and a local learner-state model (relationship, quest, mastery state, consented memory); `qaz.state` serves it read-only and the window summarizes it; P05 remains open |
+| QAZ persona | **107** tests pass in `split_repos/qaz-persona`; P01/P02/P03/P04/P06 exist | Real; `qaz` is a session app with server-owned scope, eligibility matrix v1, T01–T12 target evaluator, separate mastery records, a claim form and a local learner-state model (relationship, quest, mastery state, consented memory); `qaz.state` serves it, the window summarizes it, and the `qaz.hint` write records one hint observation; P05 remains open |
 | Android host | Read-only loopback host; signed APK pipeline; no device test | Seam proven; no mount, writes or sensors |
 | 20-layer OS scaffold | Not at the repository root | Still target architecture |
 | Desktop installer / ISO | None | Not started; not a kernel project |

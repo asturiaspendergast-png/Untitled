@@ -17,8 +17,9 @@ class SessionMachine:
         self.apps = apps
         self._state = store.load_session()
         self._state.phase = Phase.BOOTING
-        if not self._state.dock:
-            self._state.dock = ["terminal"]
+        for app in ("terminal", "qaz"):
+            if app not in self._state.dock:
+                self._state.dock.append(app)
 
     @property
     def state(self) -> SessionState:
@@ -43,12 +44,16 @@ class SessionMachine:
         if profile != configured:
             raise ValueError("unknown profile")
         self._state.profile = profile
-        if self._state.windows:
-            for window in list(self._state.windows):
-                self.apps.open(window.app, window)
-            self._state.phase = Phase.DESKTOP
-        else:
-            self._state.phase = Phase.DESKTOP
+        self._state.phase = Phase.DESKTOP
+        available = [
+            window for window in self._state.windows if self.apps.has(window.app)
+        ]
+        if len(available) != len(self._state.windows):
+            self._state.windows = available
+            self._state.last_app = available[-1].app if available else "terminal"
+        for window in available:
+            self.apps.open(window.app, window)
+        if not available:
             self.launch("terminal")
         self._save()
         self.store.mark_login()

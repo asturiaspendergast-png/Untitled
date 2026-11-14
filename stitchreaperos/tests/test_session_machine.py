@@ -7,7 +7,7 @@ from pathlib import Path
 
 from stitchreaperos.session.apps import AppRegistry, AppSpec
 from stitchreaperos.session.machine import SessionMachine
-from stitchreaperos.session.state import Phase, WindowState
+from stitchreaperos.session.state import Phase, SessionState, WindowState
 from stitchreaperos.session.store import Store
 
 
@@ -58,6 +58,7 @@ class TestMachine(unittest.TestCase):
             return app
 
         self.apps.register(AppSpec("terminal", "Terminal", factory))
+        self.apps.register(AppSpec("qaz", "QAZ Academy", factory))
         self.machine = SessionMachine(self.store, self.apps)
 
     def tearDown(self) -> None:
@@ -94,6 +95,10 @@ class TestMachine(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.machine.login()
 
+    def test_default_dock_includes_qaz(self):
+        self.assertIn("terminal", self.machine.state.dock)
+        self.assertIn("qaz", self.machine.state.dock)
+
     def test_launch_allocates_a_new_window_and_close_removes_it(self):
         self.machine.boot_complete()
         self.machine.login()
@@ -101,6 +106,21 @@ class TestMachine(unittest.TestCase):
         self.assertNotEqual(window.id, "win-1")
         self.machine.close(window.id)
         self.assertIsNone(self.machine.state.window(window.id))
+        self.assertEqual(self.machine.state.last_app, "terminal")
+
+    def test_login_drops_a_restored_window_the_registry_cannot_open(self):
+        self.store.save_session(SessionState(
+            phase=Phase.LOGIN,
+            windows=[
+                WindowState("win-1", "terminal"),
+                WindowState("win-2", "vera"),
+            ],
+            last_app="vera",
+        ))
+        self.machine = SessionMachine(self.store, self.apps)
+        self.machine.boot_complete()
+        self.machine.login()
+        self.assertEqual([window.app for window in self.machine.state.windows], ["terminal"])
         self.assertEqual(self.machine.state.last_app, "terminal")
 
     def test_shutdown_closes_apps_and_saves_exiting(self):

@@ -2,6 +2,7 @@ extends Panel
 ## One dock item in 0.1. The marker is a word, not a badge animation.
 
 signal terminal_pressed
+signal qaz_pressed
 signal vera_pressed
 
 var _running: Label
@@ -34,6 +35,17 @@ func _ready() -> void:
 	terminal.pressed.connect(func() -> void: terminal_pressed.emit())
 	box.add_child(terminal)
 
+	var qaz := Button.new()
+	qaz.text = "QAZ"
+	qaz.tooltip_text = "QAZ Academy"
+	qaz.custom_minimum_size = Vector2(56, 48)
+	qaz.add_theme_color_override("font_color", Color(0.84, 0.80, 0.90))
+	qaz.add_theme_font_size_override("font_size", 10)
+	qaz.add_theme_stylebox_override("normal", _item_style(Color(0.10, 0.09, 0.13)))
+	qaz.add_theme_stylebox_override("hover", _item_style(Color(0.17, 0.15, 0.21)))
+	qaz.add_theme_stylebox_override("pressed", _item_style(Color(0.22, 0.19, 0.28)))
+	qaz.pressed.connect(func() -> void: qaz_pressed.emit())
+	box.add_child(qaz)
 
 	_vera = Button.new()
 	_vera.text = "VERA"

@@ -32,7 +32,7 @@ class TestSessionState(unittest.TestCase):
         self.assertEqual(payload["phase"], "desktop")
         self.assertEqual(payload["profile"], "default")
         self.assertEqual(payload["windows"][0]["app"], "terminal")
-        self.assertEqual(payload["dock"], ["terminal"])
+        self.assertEqual(payload["dock"], ["terminal", "qaz"])
         self.assertNotIn("schema", payload)
 
     def test_unknown_schema_is_rejected(self):

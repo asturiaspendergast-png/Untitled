@@ -30,7 +30,7 @@ python -m stitchreaperos.terminal.shell --commands # the reference, generated fr
 python -m stitchreaperos.terminal.shell --caps     # detected capabilities as JSON
 python -m stitchreaperos.terminal.shell --doctor   # environment checks with fixes
 python -m stitchreaperos.boot --frames 16          # build the splash frames + manifest
-python -m unittest discover -s stitchreaperos/tests -t .   # 391 tests
+python -m unittest discover -s stitchreaperos/tests -t .   # 522 tests
 ```
 
 Interactive keys: everything goes to the child, including Ctrl-C and Ctrl-D.
@@ -238,7 +238,53 @@ path completion, adaptive colour and glyph output, display-width layout,
 sanitized bracketed paste, SIGWINCH-aware pagers, persistent config, repeated
 timing, `doctor --json`, a command audit that captures external output, a
 strict `/etc/stitch` boot chain, a session-local hybrid VFS, and a replayable
-transcript, 391 tests.
+transcript, 522 tests.
+
+The session also exposes the QAZ server surface: `qaz.scope` (including the
+four-catalog counts and edge integrity), `qaz.pathway`, `qaz.eligibility`
+(Notion T01–T12), `qaz.state` (the learner-state projection), `qaz.hint`
+(one hint observation), `qaz.complete` and `qaz.mastery`. The QAZ window renders those
+scope fields in a `CATALOG / INTEGRITY` section: `Knowledge`/`Skills`/`Methods`/
+`Roadmaps`, total typed edges with the `requires`/`applies`/`recommends` split,
+and the integrity error count. It never recomputes them. A missing `catalogs`
+object renders `Catalog integrity unavailable.`; partial fields render `—`, a
+missing edge-types block shows only the total, and a missing integrity block
+renders `Integrity unavailable.` The same server scope carries a `design_records`
+block: eight assessment designs (two mapped, six unmapped, zero learner results),
+eight method records (one mapped, seven unmapped), and the 21-domain / 224-subtopic
+inventory (zero mapped). The QAZ window renders those as `DESIGN RECORDS`; it never
+reads or displays a learner attempt. Each eligibility case is pinned through the real
+session socket; the QAZ window smoke proves the design counts, a visible rejection,
+a recorded hint receipt and a recorded mastery receipt.
+
+The QAZ app also owns a separate learner-state ledger at
+`<session home>/qaz/learner-state-events.jsonl`: relationship, quest, mastery-state
+and consented-memory events stay distinct. The `qaz.state` intent serves that
+projection and the QAZ window summarizes it; the only write path is the
+`hint_requested` observation through `qaz.hint`.
+
+The live Vera panel is opt-in and off by default. Start the headless session
+service with `python -m stitchreaperos.session --vera --no-godot` (or the same
+flag through the launcher), launch the `vera` window, and use `vera.status` and
+`vera.ask` on that window. With `--vera`, the launcher exposes a `VERA` item in
+the dock; the panel window shows live/offline status, memory and tick counts,
+status text, an ask field and a `Turn panel off` kill switch. If Godot is started
+separately from the launcher, set `STITCHREAPEROS_VERA=1` as well so the dock
+knows the panel is allowed.
+With `--vera-3d` (which implies `--vera`), the panel also owns Vera's 3D motor
+feed: the session opens a loopback bridge only when the panel is launched, ticks
+the same Vera loop the codex reads, and the panel reports the body as `LIVE`,
+`WAITING` or `OFFLINE`. The bridge and its tick thread stop when the panel
+closes. Set `STITCHREAPEROS_VERA_3D=1` when Godot is started separately; the
+default bridge port is `8765`, or set `STITCHREAPEROS_VERA_BRIDGE_PORT`.
+Answers come from Vera's real `vera-bishop` codex through her audited bridge, so
+an answer carries a bridge trace. The 3D feed is separate from that codex
+surface and remains off unless `--vera-3d` is used. Without `--vera` the panel
+app is not registered, no `vera` state key is emitted, and no
+`<session home>/vera` codex is created. Closing the panel or sending
+`vera.disable` turns the panel and the 3D feed off for the rest of the process;
+it can only be re-enabled by restarting with the flag. The QAZ window never
+receives a Vera intent and QAZ payloads are checked for Vera's records.
 
 Not there yet, and listed so it is not mistaken for done:
 

@@ -122,7 +122,7 @@ That is enough Lich for a lifetime. More would be a fourth agent.
 
 | Check | Latest evidence |
 |---|---|
-| Session/QAZ suite | **519** tests pass |
+| Session/QAZ suite | **522** tests pass |
 | Vera suite | **714** tests, **0 failures**, 5 skipped; split mirror clean |
 | QAZ Academy suite | **200** tests pass; validation **0 errors** |
 | QAZ persona suite | **107** tests pass |
@@ -140,8 +140,8 @@ focus or motion.
 | Seam | Current state | Safe next step | Exit test |
 |---|---|---|---|
 | Live Vera panel | The opt-in `vera` codex panel has a desktop window behind `--vera`; `--vera-3d` starts the same panel's loopback motor feed when the panel opens. The panel reports codex live/offline and body `LIVE`/`WAITING`/`OFFLINE`; `VeraBridge`/`VeraProbe` stay disabled unless the 3D flag is set, and the feed stops when the panel closes | Keep the codex and 3D switches separate; add a visual/motion review | Panel status/ask/kill and 3D frame round-trip smokes pass; visual/motion check remains |
-| QAZ in the session | Registered `qaz` app; `qaz.scope` returns catalog facts plus the four-catalog counts, typed edges and integrity. The QAZ view renders a `CATALOG / INTEGRITY` section with `Knowledge`/`Skills`/`Methods`/`Roadmaps`, total edges with the `requires`/`applies`/`recommends` split, and the error count; it never recomputes them. A missing `catalogs` object renders `Catalog integrity unavailable.`; partial fields render `—`, a missing edge-types block shows only the total, and a missing integrity block renders `Integrity unavailable.` `qaz.pathway` applies eligibility matrix v1; `qaz.eligibility` enforces Notion T01–T12; `qaz.state` serves the learner-state projection read-only; `qaz.mastery` gates separate scored claims and the window’s claim form submits them; `vera_bishop/limbs/godot_project/os/tests/smoke_qaz.gd` covers the rendered catalog facts, learner-state summary, eligible, blocked, rejection, mastery, loss and retry states | Port the Notion event model; the four-catalog typed edges are now derived | T01–T12, pathway, mastery and `qaz.state` round-trip tests pass; no Vera read |
-| Learner state | Local append-only completion, mastery and learner-state ledgers; matrix v1 projects the next eligible lesson; T01–T12 evaluates target eligibility; mastery requires a separate assessment gate and claim form; the learner-state model separates relationship, quest, mastery-state and consented-memory evidence; `qaz.state` serves it read-only and the QAZ window summarizes it | Port the Notion event model | Replay is idempotent; matrix, T01–T12, mastery, learner-state and `qaz.state` round-trip tests pass; Notion event model remains open |
+| QAZ in the session | Registered `qaz` app; `qaz.scope` returns catalog facts plus the four-catalog counts, typed edges and integrity. The QAZ view renders a `CATALOG / INTEGRITY` section with `Knowledge`/`Skills`/`Methods`/`Roadmaps`, total edges with the `requires`/`applies`/`recommends` split, and the error count; it never recomputes them. A missing `catalogs` object renders `Catalog integrity unavailable.`; partial fields render `—`, a missing edge-types block shows only the total, and a missing integrity block renders `Integrity unavailable.` `qaz.pathway` applies eligibility matrix v1; `qaz.eligibility` enforces Notion T01–T12; `qaz.state` serves the learner-state projection and the window records one hint interaction through `qaz.hint`; `qaz.mastery` gates separate scored claims and the window’s claim form submits them; `vera_bishop/limbs/godot_project/os/tests/smoke_qaz.gd` covers the rendered catalog facts, learner-state summary, hint receipt, eligible, blocked, rejection, mastery, loss and retry states | Port the Notion event model; the four-catalog typed edges are now derived | T01–T12, pathway, mastery and `qaz.state` round-trip tests pass; no Vera read |
+| Learner state | Local append-only completion, mastery and learner-state ledgers; matrix v1 projects the next eligible lesson; T01–T12 evaluates target eligibility; mastery requires a separate assessment gate and claim form; the learner-state model separates relationship, quest, mastery-state and consented-memory evidence; `qaz.state` serves it, the QAZ window summarizes it, and one hint observation writes through `qaz.hint` | Port the Notion event model | Replay is idempotent; matrix, T01–T12, mastery, learner-state and `qaz.state` round-trip tests pass; Notion event model remains open |
 | Four catalogs | **Derived in the working tree:** `qaz_academy/catalogs.py` projects knowledge, skills, methods and roadmaps from `academy.json` with 1,118 typed edges | Keep `academy.json` canonical; add explicit `recommends` data only when a reviewer supplies it | `qaz_academy catalogs` reports 0 integrity errors; deduplication and reference tests pass |
 | Installer/image | Absent | Decide the Linux base and a reproducible image | Clean-machine boot reaches desktop |
 | Lich status | No code | Read-only aggregator with consent ledger | No write path except explicit remember/forget |
@@ -238,8 +238,9 @@ and mastery ledgers; it does not replace or widen them.
 Every event carries a caller-supplied request id. Replaying it returns the stored
 event, identical duplicate lines project once, and conflicting payloads for one id
 are refused. `QazApp` owns the model and exposes `learner_state()`; the
-`qaz.state` intent serves it read-only, and the QAZ window renders relationship,
-quest, mastery-state and memory counts without writing. The Notion event model
+`qaz.state` intent serves it, and the QAZ window renders relationship,
+quest, mastery-state and memory counts; the only write path is the
+`hint_requested` observation through `qaz.hint`. The Notion event model
 import remains open. `test_qaz_state.py` covers the boundaries above, including
 save/load and no Vera scope; `test_session_server.py` covers the round trip.
 
@@ -263,7 +264,7 @@ save/load and no Vera scope; `test_session_server.py` covers the round trip.
 - the Notion event model and the remaining 103 domain-map gaps (the local
   four-catalog view, completion/mastery/learner-state ledgers, matrix v1, the T01–T12
   evaluator, the relationship/quest/memory model and a second 121/224 domain pass
-  exist; `qaz.state` exposes the model read-only);
+  exist; `qaz.state` exposes the model and one hint write exists);
 - the 20-layer OS control tree;
 - an installer, image or recovery path;
 - an interaction and motion review of the body and desktop.

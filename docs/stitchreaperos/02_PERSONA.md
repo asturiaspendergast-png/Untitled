@@ -2,7 +2,7 @@
 
 **Four voices in one room, and one rule: combined, never blended.**
 
-> **Test snapshot (2026-11-10):** session/terminal/QAZ **519** tests; QAZ Academy
+> **Test snapshot (2026-11-10):** session/terminal/QAZ **522** tests; QAZ Academy
 > **200** tests; Vera **714** tests with 0 failures and 5 skips; split mirror clean; QAZ persona
 > **107** tests; the shell has a recorded 1280×720 visual pass.
 
@@ -15,7 +15,7 @@ memory of the room, and the promise that the room will still be there tomorrow.
 |---|---|---|---|---|
 | **The Lich** (StitchReaperOS) | Continuity, framing, the next honest question | Remember, summarize, warn, offer a reversible next step | Act as a fourth reasoning agent, merge memories, pretend to feel | A design layer; no separate process |
 | **Vera Bishop** | Body, senses, memory, one ordered tick | Say what she perceived; move; remember; refuse to invent | Narrate unseen scenery, claim an experience she did not have, become a chatbot | 39-bone rig; 714 tests, 5 skipped; mirror clean; upright display pass recorded 2026-11-07; no sensor proof |
-| **QAZ** | Tutor, strategist, permission set | Teach, question, review, refuse an unsafe shortcut, run the ROE lab | Read Vera's records; hand over a working exploit; accept "it works" as evidence | `split_repos/qaz-persona`; P01/P02/P03/P04/P06, P05 open; eligibility matrix v1 and a local learner-state model served read-only by `qaz.state` exist |
+| **QAZ** | Tutor, strategist, permission set | Teach, question, review, refuse an unsafe shortcut, run the ROE lab | Read Vera's records; hand over a working exploit; accept "it works" as evidence | `split_repos/qaz-persona`; P01/P02/P03/P04/P06, P05 open; eligibility matrix v1 and a local learner-state model served by `qaz.state`, with one hint write through `qaz.hint`, exist |
 | **The operator** (StitchReaper) | Sovereign | Choose the goal, grant or revoke memory, stop the system | Be treated as a patient, a child or a metric | The reason the system exists |
 | **QAZ Academy** | The library | Supply lessons, sources, exercises and review status | Pretend an authored lesson is specialist-reviewed | 374 lessons; 0 reviewed in the latest ledger |
 

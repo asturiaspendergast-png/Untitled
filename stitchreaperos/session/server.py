@@ -22,6 +22,9 @@ from .protocol import (
     validate_hello,
 )
 from .state import Phase
+from .qaz_app import QazApp
+from .qaz_learner import QazEligibilityError, QazMasteryError
+from .qaz_state import QazStateError
 from .store import Store
 from .terminal_app import TerminalApp
 from .vera_panel import VeraPanelApp, VeraPanelError
@@ -53,6 +56,11 @@ class SessionServer:
                 home=self.store.home,
                 command=self.terminal_command,
             ),
+        ))
+        self.registry.register(AppSpec(
+            "qaz",
+            "QAZ Academy",
+            lambda window: QazApp(window, home=self.store.home),
         ))
         self._vera_3d = bool(enable_vera_3d)
         self._vera_bridge_port = int(vera_bridge_port)
@@ -271,6 +279,32 @@ class SessionServer:
                 self._frames.pop(window, None)
                 if closing_vera:
                     self._vera_allowed = False
+            elif name == "qaz.scope":
+                self._dispatch_qaz_scope(conn, str(message.get("window", "")))
+                return
+            elif name == "qaz.pathway":
+                self._dispatch_qaz_pathway(conn, str(message.get("window", "")))
+                return
+            elif name == "qaz.complete":
+                self._dispatch_qaz_pathway(
+                    conn,
+                    str(message.get("window", "")),
+                    complete=True,
+                    lesson=str(message.get("lesson", "")),
+                )
+                return
+            elif name == "qaz.mastery":
+                self._dispatch_qaz_mastery(conn, str(message.get("window", "")), message)
+                return
+            elif name == "qaz.eligibility":
+                self._dispatch_qaz_eligibility(conn, str(message.get("window", "")), message)
+                return
+            elif name == "qaz.state":
+                self._dispatch_qaz_state(conn, str(message.get("window", "")))
+                return
+            elif name == "qaz.hint":
+                self._dispatch_qaz_hint(conn, str(message.get("window", "")), message)
+                return
             elif name.startswith("vera."):
                 self._dispatch_vera(conn, name, message)
                 return
@@ -305,6 +339,10 @@ class SessionServer:
     def _terminal(self, window: str) -> TerminalApp | None:
         app = self.registry.get(window)
         return app if isinstance(app, TerminalApp) else None
+
+    def _qaz(self, window: str) -> QazApp | None:
+        app = self.registry.get(window)
+        return app if isinstance(app, QazApp) else None
 
     def _vera_app(self) -> VeraPanelApp | None:
         for window in self.machine.state.windows:
@@ -377,6 +415,209 @@ class SessionServer:
             self._send_state(conn)
             return
         self._send_error(conn, "bad_intent", "unknown intent")
+
+    def _dispatch_qaz_scope(self, conn: socket.socket, window: str) -> None:
+        app = self._qaz(window)
+        if app is None:
+            self._send_error(conn, "no_window", "qaz window is not open")
+            return
+        try:
+            scope = app.scope()
+        except (KeyError, ValueError, OSError) as exc:
+            self._send_error(conn, "qaz_scope_unavailable", str(exc))
+            return
+        self._send(conn, {
+            "type": "qaz.scope",
+            "window": window,
+            "scope": scope,
+        })
+
+    def _dispatch_qaz_state(self, conn: socket.socket, window: str) -> None:
+        app = self._qaz(window)
+        if app is None:
+            self._send_error(conn, "no_window", "qaz window is not open")
+            return
+        try:
+            state = app.learner_state()
+        except (KeyError, ValueError, OSError) as exc:
+            self._send_error(conn, "qaz_state_unavailable", str(exc))
+            return
+        self._send(conn, {
+            "type": "qaz.state",
+            "window": window,
+            "state": state,
+        })
+
+    def _dispatch_qaz_hint(
+        self,
+        conn: socket.socket,
+        window: str,
+        message: dict[str, Any],
+    ) -> None:
+        app = self._qaz(window)
+        if app is None:
+            self._send_error(conn, "no_window", "qaz window is not open")
+            return
+        try:
+            result = app.record_hint_request(
+                request_id=str(message.get("request_id", "")),
+            )
+        except QazStateError as exc:
+            try:
+                state = app.learner_state()
+            except (KeyError, ValueError, OSError) as fallback:
+                self._send_error(conn, "qaz_state_unavailable", str(fallback))
+                return
+            self._send(conn, {
+                "type": "qaz.state",
+                "window": window,
+                "state": state,
+                "error": {
+                    "code": exc.code,
+                    "message": str(exc),
+                    "details": exc.details,
+                },
+            })
+            return
+        except (KeyError, ValueError, OSError) as exc:
+            self._send_error(conn, "qaz_state_unavailable", str(exc))
+            return
+        event = result["event"]
+        self._send(conn, {
+            "type": "qaz.state",
+            "window": window,
+            "state": result["state"],
+            "hint_receipt": {
+                "request_id": event["id"],
+                "at": event["at"],
+                "deltas": dict(event["deltas"]),
+            },
+        })
+
+    def _dispatch_qaz_pathway(
+        self,
+        conn: socket.socket,
+        window: str,
+        *,
+        complete: bool = False,
+        lesson: str = "",
+    ) -> None:
+        app = self._qaz(window)
+        if app is None:
+            self._send_error(conn, "no_window", "qaz window is not open")
+            return
+        try:
+            result = app.complete_next(lesson) if complete else app.pathway()
+        except QazEligibilityError as exc:
+            try:
+                result = app.pathway()
+            except (KeyError, ValueError, OSError) as fallback:
+                self._send_error(conn, "qaz_pathway_unavailable", str(fallback))
+                return
+            self._send(conn, {
+                "type": "qaz.pathway",
+                "window": window,
+                **result,
+                "error": {
+                    "code": exc.code,
+                    "message": str(exc),
+                    "details": exc.details,
+                },
+            })
+            return
+        except (KeyError, ValueError, OSError) as exc:
+            self._send_error(conn, "qaz_pathway_unavailable", str(exc))
+            return
+        self._send(conn, {
+            "type": "qaz.pathway",
+            "window": window,
+            **result,
+        })
+
+    def _dispatch_qaz_eligibility(
+        self,
+        conn: socket.socket,
+        window: str,
+        message: dict[str, Any],
+    ) -> None:
+        app = self._qaz(window)
+        if app is None:
+            self._send_error(conn, "no_window", "qaz window is not open")
+            return
+        try:
+            result = app.evaluate_eligibility(
+                str(message.get("target", "")),
+                learner=message.get("learner", {}),
+                graph=message.get("graph", {}),
+                planning=message.get("planning", {}),
+            )
+        except (TypeError, ValueError) as exc:
+            self._send_error(conn, "bad_eligibility", str(exc))
+            return
+        self._send(conn, {
+            "type": "qaz.eligibility",
+            "window": window,
+            "eligibility": result,
+        })
+
+    def _dispatch_qaz_mastery(
+        self,
+        conn: socket.socket,
+        window: str,
+        message: dict[str, Any],
+    ) -> None:
+        app = self._qaz(window)
+        if app is None:
+            self._send_error(conn, "no_window", "qaz window is not open")
+            return
+        fields = {
+            key: message.get(key, "")
+            for key in (
+                "level",
+                "task",
+                "product",
+                "verification_test",
+                "failure_path",
+                "defence",
+                "limitation",
+                "archive",
+                "mentor",
+                "mentor_decision",
+                "mentor_reason",
+                "scope",
+                "assessed_on",
+                "reassess_after",
+            )
+        }
+        fields["verification_passed"] = message.get("verification_passed") is True
+        fields["rubric"] = message.get("rubric", {})
+        try:
+            result = app.record_mastery(str(message.get("lesson", "")), fields)
+        except QazMasteryError as exc:
+            try:
+                result = app.pathway()
+            except (KeyError, ValueError, OSError) as fallback:
+                self._send_error(conn, "qaz_pathway_unavailable", str(fallback))
+                return
+            self._send(conn, {
+                "type": "qaz.pathway",
+                "window": window,
+                **result,
+                "error": {
+                    "code": exc.code,
+                    "message": str(exc),
+                    "details": exc.details,
+                },
+            })
+            return
+        except (KeyError, ValueError, OSError) as exc:
+            self._send_error(conn, "qaz_mastery_unavailable", str(exc))
+            return
+        self._send(conn, {
+            "type": "qaz.pathway",
+            "window": window,
+            **result,
+        })
 
     def _dispatch_input(self, conn: socket.socket, message: dict[str, Any]) -> None:
         app = self._terminal(str(message.get("window", "")))

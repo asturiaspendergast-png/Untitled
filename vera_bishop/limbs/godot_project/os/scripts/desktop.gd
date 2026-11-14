@@ -3,6 +3,13 @@ extends Control
 ## window per state entry and removes windows the server has closed.
 
 signal terminal_requested
+signal qaz_requested
+signal qaz_scope_requested(window: String)
+signal qaz_pathway_requested(window: String)
+signal qaz_state_requested(window: String)
+signal qaz_hint_requested(window: String)
+signal qaz_complete_requested(window: String, lesson: String)
+signal qaz_mastery_requested(window: String, fields: Dictionary)
 signal vera_requested
 signal vera_status_requested(window: String)
 signal vera_ask_requested(window: String, query: String)
@@ -21,6 +28,7 @@ var _vera_available := false
 
 func _ready() -> void:
 	dock.terminal_pressed.connect(func() -> void: terminal_requested.emit())
+	dock.qaz_pressed.connect(func() -> void: qaz_requested.emit())
 	dock.vera_pressed.connect(func() -> void: vera_requested.emit())
 	_vera_available = OS.get_environment("STITCHREAPEROS_VERA") == "1"
 	dock.set_vera_available(_vera_available)
@@ -41,7 +49,7 @@ func apply_state(state: Dictionary) -> void:
 		if typeof(entry) != TYPE_DICTIONARY:
 			continue
 		var app := str(entry.get("app", ""))
-		if app != "terminal" and app != "vera":
+		if app != "terminal" and app != "qaz" and app != "vera":
 			continue
 		var window_id := str(entry.get("id", ""))
 		if window_id.is_empty():
@@ -55,6 +63,16 @@ func apply_state(state: Dictionary) -> void:
 				node.closed.connect(_on_closed)
 				node.input_sent.connect(_on_input)
 				node.moved.connect(_on_moved)
+			elif app == "qaz":
+				node = load("res://os/scenes/qaz_window.tscn").instantiate()
+				node.window_id = window_id
+				node.closed.connect(_on_closed)
+				node.moved.connect(_on_moved)
+				node.scope_requested.connect(_on_qaz_scope_requested)
+				node.state_requested.connect(_on_qaz_state_requested)
+				node.hint_requested.connect(_on_qaz_hint_requested)
+				node.complete_requested.connect(_on_qaz_complete_requested)
+				node.mastery_requested.connect(_on_qaz_mastery_requested)
 			else:
 				node = load("res://os/scenes/vera_window.tscn").instantiate()
 				node.window_id = window_id
@@ -84,6 +102,14 @@ func apply_state(state: Dictionary) -> void:
 			)
 		if app == "terminal":
 			node.set_window_title("StitchRIP")
+		elif app == "qaz":
+			node.set_window_title("QAZ Academy")
+			if not node.has_scope():
+				qaz_scope_requested.emit(window_id)
+			if not node.has_pathway():
+				qaz_pathway_requested.emit(window_id)
+			if not node.has_state():
+				qaz_state_requested.emit(window_id)
 		else:
 			node.set_window_title("Vera")
 			node.apply_summary(state.get("vera", {}))
@@ -101,6 +127,29 @@ func apply_state(state: Dictionary) -> void:
 		node.queue_free()
 		_windows.erase(window_id)
 	dock.set_running(not _windows.is_empty())
+
+
+func apply_qaz_scope(message: Dictionary) -> void:
+	var window_id := str(message.get("window", ""))
+	var node = _windows.get(window_id)
+	if node != null and node.has_method("apply_scope"):
+		node.apply_scope(message.get("scope", {}))
+
+
+func apply_qaz_pathway(message: Dictionary) -> void:
+	var window_id := str(message.get("window", ""))
+	var node = _windows.get(window_id)
+	if node != null and node.has_method("apply_pathway"):
+		node.apply_pathway(message)
+
+
+func apply_qaz_state(message: Dictionary) -> void:
+	var window_id := str(message.get("window", ""))
+	var node = _windows.get(window_id)
+	if node != null and node.has_method("apply_state"):
+		node.apply_state(message)
+
+
 func apply_vera_status(message: Dictionary) -> void:
 	var window_id := str(message.get("window", ""))
 	var node = _windows.get(window_id)
@@ -141,6 +190,28 @@ func reset() -> void:
 		_windows[window_id].queue_free()
 	_windows.clear()
 	dock.set_running(false)
+
+
+func _on_qaz_scope_requested(window: String) -> void:
+	qaz_scope_requested.emit(window)
+
+
+func _on_qaz_state_requested(window: String) -> void:
+	qaz_state_requested.emit(window)
+
+
+func _on_qaz_hint_requested(window: String) -> void:
+	qaz_hint_requested.emit(window)
+
+
+func _on_qaz_complete_requested(window: String, lesson: String) -> void:
+	qaz_complete_requested.emit(window, lesson)
+
+
+func _on_qaz_mastery_requested(window: String, fields: Dictionary) -> void:
+	qaz_mastery_requested.emit(window, fields)
+
+
 func _on_vera_status_requested(window: String) -> void:
 	vera_status_requested.emit(window)
 
