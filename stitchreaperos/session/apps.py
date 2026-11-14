@@ -31,6 +31,9 @@ class AppRegistry:
             raise ValueError(f"app already registered: {spec.id}")
         self._specs[spec.id] = spec
 
+    def has(self, app_id: str) -> bool:
+        return app_id in self._specs
+
     def open(self, app_id: str, window: WindowState) -> App:
         existing = self._open.get(window.id)
         if existing is not None:

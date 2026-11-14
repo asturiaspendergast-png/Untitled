@@ -38,6 +38,10 @@ def _parser() -> argparse.ArgumentParser:
                         help="session home (default: $STITCHREAPEROS_HOME)")
     parser.add_argument("--skip-boot", action="store_true",
                         help="start at the login screen")
+    parser.add_argument("--vera", action="store_true",
+                        help="enable the opt-in Vera panel (default: off)")
+    parser.add_argument("--vera-3d", action="store_true",
+                        help="also start the opt-in 3D body feed (implies --vera)")
     parser.add_argument("--launch-godot", action="store_true",
                         help="launch the Godot shell (the default unless --no-godot)")
     parser.add_argument("--no-godot", action="store_true",
@@ -51,7 +55,12 @@ def _parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
-    server = SessionServer(home=args.home, skip_boot=args.skip_boot)
+    server = SessionServer(
+        home=args.home,
+        skip_boot=args.skip_boot,
+        enable_vera=args.vera or args.vera_3d,
+        enable_vera_3d=args.vera_3d,
+    )
     server.start()
 
     if args.no_godot:
@@ -75,6 +84,11 @@ def main(argv: list[str] | None = None) -> int:
     env = os.environ.copy()
     env["STITCHREAPEROS_HOME"] = str(server.store.home)
     env["STITCHREAPEROS_ENDPOINT"] = str(server.endpoint_path)
+    if args.vera or args.vera_3d:
+        env["STITCHREAPEROS_VERA"] = "1"
+    if args.vera_3d:
+        env["STITCHREAPEROS_VERA_3D"] = "1"
+        env["STITCHREAPEROS_VERA_BRIDGE_PORT"] = "8765"
     thread = threading.Thread(target=server.serve_forever, daemon=True,
                               name="stitch-session-server")
     thread.start()

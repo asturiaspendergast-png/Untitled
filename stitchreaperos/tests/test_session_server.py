@@ -12,10 +12,15 @@ from pathlib import Path
 
 from stitchreaperos.session.protocol import encode_message
 from stitchreaperos.session.server import SessionServer
+from stitchreaperos.session.vera_panel import VeraLiveFeed
+
+
+_READ_BUFFERS: dict[int, bytes] = {}
 
 
 def read_until(sock, predicate):
-    buffer = b""
+    key = id(sock)
+    buffer = _READ_BUFFERS.pop(key, b"")
     while True:
         while b"\n" in buffer:
             line, buffer = buffer.split(b"\n", 1)
@@ -23,11 +28,17 @@ def read_until(sock, predicate):
                 continue
             message = json.loads(line)
             if predicate(message):
+                if buffer:
+                    _READ_BUFFERS[key] = buffer
                 return message
         buffer += sock.recv(4096)
 
 
 class ServerCase(unittest.TestCase):
+    enable_vera = False
+    enable_vera_3d = False
+    vera_bridge_port = 8765
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -40,6 +51,9 @@ class ServerCase(unittest.TestCase):
                 "for line in sys.stdin:\n"
                 "    print('got:' + line.strip(), flush=True)\n",
             ],
+            enable_vera=self.enable_vera,
+            enable_vera_3d=self.enable_vera_3d,
+            vera_bridge_port=self.vera_bridge_port,
         )
         self.server.start()
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
@@ -52,6 +66,18 @@ class ServerCase(unittest.TestCase):
             "type": "hello", "protocol": 1, "token": self.server.token, "client": "test",
         }))
         read_until(self.client, lambda message: message["type"] == "welcome")
+
+    def _login(self) -> dict:
+        self.client.sendall(encode_message({"type": "intent", "name": "boot_complete"}))
+        read_until(self.client, lambda message: message.get("phase") == "login")
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "login", "profile": "default",
+        }))
+        return read_until(
+            self.client,
+            lambda message: message.get("type") == "state"
+            and message.get("phase") == "desktop",
+        )
 
 
 class TestServer(ServerCase):
@@ -73,6 +99,23 @@ class TestServer(ServerCase):
         )
         self.assertEqual(self.server.machine.state.windows[0].app, "terminal")
         self.assertEqual(self.server.registry.running(), [])
+
+    def test_vera_panel_is_absent_and_unroutable_by_default(self):
+        state = self._login()
+        self.assertNotIn("vera", state)
+        self.assertFalse((self.server.store.home / "vera").exists())
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "launch", "app": "vera",
+        }))
+        error = read_until(self.client, lambda item: item.get("type") == "error")
+        self.assertEqual(error["code"], "vera_disabled")
+        for name in ("vera.status", "vera.ask", "vera.disable"):
+            self.client.sendall(encode_message({
+                "type": "intent", "name": name, "window": "win-1",
+                "query": "anything",
+            }))
+            error = read_until(self.client, lambda item: item.get("type") == "error")
+            self.assertEqual(error["code"], "vera_disabled")
 
     def test_terminal_input_reaches_the_frame(self):
         self.client.sendall(encode_message({"type": "intent", "name": "boot_complete"}))
@@ -116,6 +159,148 @@ class TestServer(ServerCase):
         self.client.sendall(encode_message({"type": "intent", "name": "shutdown"}))
         message = read_until(self.client, lambda message: message.get("phase") == "exiting")
         self.assertEqual(message["phase"], "exiting")
+
+
+class TestVeraPanel(ServerCase):
+    enable_vera = True
+
+    def test_panel_answers_from_real_codex(self):
+        from vera_bishop.branches.memory.codex_bridge import CodexBridge
+
+        sentinel = "VERA_PANEL_SENTINEL_91c2"
+        CodexBridge(self.server.store.home / "vera", scope="vera-bishop").remember(
+            content=f"{sentinel} a lighthouse on a cold shore",
+            source="test",
+        )
+        self._login()
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "launch", "app": "vera",
+        }))
+        panel_state = read_until(
+            self.client,
+            lambda message: message.get("type") == "state"
+            and any(window.get("app") == "vera" for window in message.get("windows", [])),
+        )
+        panel_window = next(
+            window["id"] for window in panel_state["windows"] if window["app"] == "vera"
+        )
+        self.assertTrue(panel_state["vera"]["live"])
+        self.assertGreaterEqual(panel_state["vera"]["memory_records"], 1)
+
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "vera.status", "window": panel_window,
+        }))
+        status = read_until(self.client, lambda item: item.get("type") == "vera.status")
+        self.assertTrue(status["status"]["live"])
+        self.assertIn("memory", status["status"]["text"])
+
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "vera.ask", "window": panel_window,
+            "query": "lighthouse",
+        }))
+        answer = read_until(self.client, lambda item: item.get("type") == "vera.answer")
+        self.assertEqual(answer["window"], panel_window)
+        self.assertIn(sentinel, answer["answer"])
+        self.assertTrue(answer["live"])
+        self.assertTrue(answer["trace"].startswith("t"))
+        trace_log = self.server.store.home / "vera" / "bridge" / "trace.jsonl"
+        self.assertTrue(trace_log.exists())
+        self.assertIn("\"verb\": \"recall\"", trace_log.read_text(encoding="utf-8"))
+
+    def test_kill_switch_restores_default_state_byte_for_byte(self):
+        before = self._login()
+        home = self.server.store.home
+        before_session = (home / "session.json").read_text(encoding="utf-8")
+
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "launch", "app": "vera",
+        }))
+        open_state = read_until(
+            self.client,
+            lambda message: message.get("type") == "state"
+            and any(window.get("app") == "vera" for window in message.get("windows", [])),
+        )
+        self.assertIn("vera", open_state)
+        panel_window = next(
+            window["id"] for window in open_state["windows"] if window["app"] == "vera"
+        )
+
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "vera.disable", "window": panel_window,
+        }))
+        disabled = read_until(self.client, lambda item: item.get("type") == "vera.disabled")
+        self.assertEqual(disabled["window"], panel_window)
+        after = read_until(
+            self.client,
+            lambda message: message.get("type") == "state"
+            and all(window.get("app") != "vera" for window in message.get("windows", [])),
+        )
+        self.assertNotIn("vera", after)
+        self.assertEqual(after, before)
+        self.assertEqual((home / "session.json").read_text(encoding="utf-8"), before_session)
+
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "launch", "app": "vera",
+        }))
+        refusal = read_until(self.client, lambda item: item.get("type") == "error")
+        self.assertEqual(refusal["code"], "vera_disabled")
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "vera.status", "window": panel_window,
+        }))
+        refusal = read_until(self.client, lambda item: item.get("type") == "error")
+        self.assertEqual(refusal["code"], "vera_disabled")
+
+
+class TestVeraLivePanel(ServerCase):
+    enable_vera = True
+    enable_vera_3d = True
+    vera_bridge_port = 0
+
+    def test_live_feed_starts_with_panel_and_sends_a_frame(self):
+        self._login()
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "launch", "app": "vera",
+        }))
+        state = read_until(
+            self.client,
+            lambda message: message.get("type") == "state"
+            and any(window.get("app") == "vera" for window in message.get("windows", [])),
+        )
+        body = state["vera"]["body"]
+        self.assertTrue(body["requested"])
+        self.assertTrue(body["enabled"])
+        port = int(body["port"])
+        self.assertGreater(port, 0)
+        window = next(
+            window["id"] for window in state["windows"] if window["app"] == "vera"
+        )
+
+        sock = socket.create_connection(("127.0.0.1", port), timeout=3)
+        self.addCleanup(sock.close)
+        sock.settimeout(5.0)
+        buffer = b""
+        while b"\n" not in buffer:
+            chunk = sock.recv(4096)
+            self.assertTrue(chunk, "body bridge closed before a frame")
+            buffer += chunk
+        frame = json.loads(buffer.split(b"\n", 1)[0])
+        self.assertEqual(frame.get("v"), 2)
+        self.assertIn("op", frame)
+
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "vera.status", "window": window,
+        }))
+        status = read_until(self.client, lambda item: item.get("type") == "vera.status")
+        self.assertTrue(status["status"]["body"]["connected"])
+        self.assertGreater(status["status"]["body"]["frames"], 0)
+
+        failed = VeraLiveFeed(object(), threading.Lock(), port=port)
+        self.assertFalse(failed.start())
+        failed_body = failed.snapshot()
+        self.assertTrue(failed_body["requested"])
+        self.assertFalse(failed_body["enabled"])
+        self.assertIn("address", failed_body["error"].lower())
+        failed.stop()
 
 
 class TestServerSecurity(unittest.TestCase):

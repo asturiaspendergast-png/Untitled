@@ -2,8 +2,10 @@ extends Panel
 ## One dock item in 0.1. The marker is a word, not a badge animation.
 
 signal terminal_pressed
+signal vera_pressed
 
 var _running: Label
+var _vera: Button
 
 
 func _ready() -> void:
@@ -32,6 +34,20 @@ func _ready() -> void:
 	terminal.pressed.connect(func() -> void: terminal_pressed.emit())
 	box.add_child(terminal)
 
+
+	_vera = Button.new()
+	_vera.text = "VERA"
+	_vera.tooltip_text = "Vera panel (opt-in)"
+	_vera.custom_minimum_size = Vector2(56, 48)
+	_vera.visible = false
+	_vera.add_theme_color_override("font_color", Color(0.84, 0.80, 0.90))
+	_vera.add_theme_font_size_override("font_size", 9)
+	_vera.add_theme_stylebox_override("normal", _item_style(Color(0.10, 0.09, 0.13)))
+	_vera.add_theme_stylebox_override("hover", _item_style(Color(0.17, 0.15, 0.21)))
+	_vera.add_theme_stylebox_override("pressed", _item_style(Color(0.22, 0.19, 0.28)))
+	_vera.pressed.connect(func() -> void: vera_pressed.emit())
+	box.add_child(_vera)
+
 	_running = Label.new()
 	_running.text = ""
 	_running.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -43,6 +59,15 @@ func _ready() -> void:
 func set_running(value: bool) -> void:
 	if _running != null:
 		_running.text = "ON" if value else ""
+
+
+func set_vera_available(value: bool) -> void:
+	if _vera != null:
+		_vera.visible = value
+
+
+func vera_available() -> bool:
+	return _vera != null and _vera.visible
 
 
 func _panel_style() -> StyleBoxFlat:

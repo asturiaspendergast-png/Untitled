@@ -4,6 +4,10 @@ extends Node
 
 signal state_received(state: Dictionary)
 signal terminal_frame(frame: Dictionary)
+signal vera_status_received(message: Dictionary)
+signal vera_answer_received(message: Dictionary)
+signal vera_disabled_received(message: Dictionary)
+signal server_error(code: String, message: String)
 signal connection_error(message: String)
 
 @export var autostart: bool = false
@@ -25,9 +29,9 @@ func _ready() -> void:
 
 
 func connect_to_session() -> void:
-	var path := OS.get_environment("STITCHREAPEROS_ENDPOINT")
-	if path.is_empty():
-		path = OS.get_environment("HOME").path_join(".stitchreaperos/session.endpoint")
+	_reset_transport()
+	_reported = false
+	var path := _endpoint_path()
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		_fail("session endpoint not found: %s" % path)
@@ -48,6 +52,29 @@ func connect_to_session() -> void:
 	set_process(true)
 
 
+func _endpoint_path() -> String:
+	var path := OS.get_environment("STITCHREAPEROS_ENDPOINT")
+	if path.is_empty():
+		path = OS.get_environment("HOME").path_join(".stitchreaperos/session.endpoint")
+	return path
+
+
+func _reset_transport() -> void:
+	set_process(false)
+	if _peer.get_status() == StreamPeerTCP.STATUS_CONNECTED:
+		_peer.disconnect_from_host()
+	_peer = StreamPeerTCP.new()
+	_connected = false
+	_hello_sent = false
+	_buffer = ""
+	_pending.clear()
+	_connect_elapsed = 0.0
+
+
+func session_connected() -> bool:
+	return _connected
+
+
 func _process(delta: float) -> void:
 	_peer.poll()
 	var status := _peer.get_status()
@@ -62,6 +89,7 @@ func _process(delta: float) -> void:
 			_connected = false
 			_hello_sent = false
 			_fail("session disconnected")
+			set_process(false)
 		else:
 			_connect_elapsed += delta
 			if _connect_elapsed > 5.0:
@@ -103,8 +131,22 @@ func _handle(message: Dictionary) -> void:
 		state_received.emit(message)
 	elif kind == "terminal.frame":
 		terminal_frame.emit(message)
+	elif kind == "vera.status":
+		vera_status_received.emit(message)
+	elif kind == "vera.answer":
+		vera_answer_received.emit(message)
+	elif kind == "vera.disabled":
+		vera_disabled_received.emit(message)
 	elif kind == "error":
-		_fail(str(message.get("message", "session error")))
+		var code := str(message.get("code", ""))
+		var text := str(message.get("message", "session error"))
+		if code in [
+			"vera_disabled", "vera_unavailable", "vera_already_open",
+			"no_vera_window", "query_required", "query_too_long",
+		]:
+			server_error.emit(code, text)
+		else:
+			_fail(text)
 	elif kind == "welcome":
 		pass
 

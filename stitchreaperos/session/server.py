@@ -24,6 +24,7 @@ from .protocol import (
 from .state import Phase
 from .store import Store
 from .terminal_app import TerminalApp
+from .vera_panel import VeraPanelApp, VeraPanelError
 
 
 class SessionServer:
@@ -34,6 +35,9 @@ class SessionServer:
         terminal_command: list[str] | None = None,
         token: str | None = None,
         skip_boot: bool = False,
+        enable_vera: bool = False,
+        enable_vera_3d: bool = False,
+        vera_bridge_port: int = 8765,
     ) -> None:
         self.store = Store(home)
         self.store.ensure()
@@ -50,6 +54,20 @@ class SessionServer:
                 command=self.terminal_command,
             ),
         ))
+        self._vera_3d = bool(enable_vera_3d)
+        self._vera_bridge_port = int(vera_bridge_port)
+        self._vera_allowed = bool(enable_vera or self._vera_3d)
+        if self._vera_allowed:
+            self.registry.register(AppSpec(
+                "vera",
+                "Vera",
+                lambda window: VeraPanelApp(
+                    window,
+                    home=self.store.home / "vera",
+                    live_3d=self._vera_3d,
+                    live_port=self._vera_bridge_port,
+                ),
+            ))
         self.machine = SessionMachine(self.store, self.registry)
         self.port = 0
         self._server: socket.socket | None = None
@@ -194,8 +212,17 @@ class SessionServer:
         except OSError:
             return False
 
+    def _state_payload(self) -> dict[str, Any]:
+        payload = self.machine.payload()
+        app = self._vera_app()
+        if app is not None:
+            panel = app.panel.state()
+            if panel is not None:
+                payload["vera"] = panel
+        return payload
+
     def _send_state(self, conn: socket.socket) -> None:
-        self._send(conn, {"type": "state", **self.machine.payload()})
+        self._send(conn, {"type": "state", **self._state_payload()})
 
     def _send_error(self, conn: socket.socket, code: str, message: str) -> None:
         self._send(conn, {"type": "error", "code": code, "message": message})
@@ -220,11 +247,33 @@ class SessionServer:
                 self.machine.login(str(message.get("profile", "default")))
                 self._frames.clear()
             elif name == "launch":
-                self.machine.launch(str(message.get("app", "")))
+                app_id = str(message.get("app", ""))
+                if app_id == "vera":
+                    if not self._vera_allowed:
+                        self._send_error(
+                            conn,
+                            "vera_disabled",
+                            "the Vera panel is off; restart the session with --vera",
+                        )
+                        return
+                    if self._vera_app() is not None:
+                        self._send_error(
+                            conn,
+                            "vera_already_open",
+                            "the Vera panel is already open",
+                        )
+                        return
+                self.machine.launch(app_id)
             elif name == "close":
                 window = str(message.get("window", ""))
+                closing_vera = self._is_vera_window(window)
                 self.machine.close(window)
                 self._frames.pop(window, None)
+                if closing_vera:
+                    self._vera_allowed = False
+            elif name.startswith("vera."):
+                self._dispatch_vera(conn, name, message)
+                return
             elif name == "move":
                 try:
                     x = int(message.get("x"))
@@ -245,6 +294,9 @@ class SessionServer:
             else:
                 self._send_error(conn, "bad_intent", "unknown intent")
                 return
+        except VeraPanelError as exc:
+            self._send_error(conn, exc.code, str(exc))
+            return
         except (KeyError, ValueError) as exc:
             self._send_error(conn, "bad_intent", str(exc))
             return
@@ -253,6 +305,78 @@ class SessionServer:
     def _terminal(self, window: str) -> TerminalApp | None:
         app = self.registry.get(window)
         return app if isinstance(app, TerminalApp) else None
+
+    def _vera_app(self) -> VeraPanelApp | None:
+        for window in self.machine.state.windows:
+            if window.app != "vera":
+                continue
+            app = self.registry.get(window.id)
+            if isinstance(app, VeraPanelApp):
+                return app
+        return None
+
+    def _is_vera_window(self, window_id: str) -> bool:
+        window = self.machine.state.window(window_id)
+        return bool(window is not None and window.app == "vera")
+
+    def _dispatch_vera(
+        self,
+        conn: socket.socket,
+        name: str,
+        message: dict[str, Any],
+    ) -> None:
+        if not self._vera_allowed:
+            self._send_error(
+                conn,
+                "vera_disabled",
+                "the Vera panel is off; restart the session with --vera",
+            )
+            return
+        app = self._vera_app()
+        window = str(message.get("window", ""))
+        if app is None or app.window.id != window:
+            self._send_error(
+                conn,
+                "no_vera_window",
+                "that window is not the Vera panel",
+            )
+            return
+        if name == "vera.status":
+            try:
+                status = app.status()
+            except VeraPanelError as exc:
+                self._send_error(conn, exc.code, str(exc))
+                return
+            self._send(conn, {
+                "type": "vera.status",
+                "window": window,
+                "status": status,
+            })
+            return
+        if name == "vera.ask":
+            try:
+                answer = app.ask(str(message.get("query", "")))
+            except VeraPanelError as exc:
+                self._send_error(conn, exc.code, str(exc))
+                return
+            self._send(conn, {
+                "type": "vera.answer",
+                "window": window,
+                **answer,
+            })
+            return
+        if name == "vera.disable":
+            try:
+                self.machine.close(window)
+            except (KeyError, ValueError) as exc:
+                self._send_error(conn, "bad_intent", str(exc))
+                return
+            self._vera_allowed = False
+            self._frames.pop(window, None)
+            self._send(conn, {"type": "vera.disabled", "window": window})
+            self._send_state(conn)
+            return
+        self._send_error(conn, "bad_intent", "unknown intent")
 
     def _dispatch_input(self, conn: socket.socket, message: dict[str, Any]) -> None:
         app = self._terminal(str(message.get("window", "")))

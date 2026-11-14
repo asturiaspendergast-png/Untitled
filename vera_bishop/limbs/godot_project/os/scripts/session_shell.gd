@@ -7,14 +7,26 @@ extends Control
 @onready var desktop = $DesktopLayer
 @onready var client = $SessionClient
 
+var _boot_finished := false
+var _boot_intent_sent := false
+
 
 func _ready() -> void:
 	client.state_received.connect(_on_state)
 	client.terminal_frame.connect(_on_frame)
+	client.vera_status_received.connect(_on_vera_status)
+	client.vera_answer_received.connect(_on_vera_answer)
+	client.vera_disabled_received.connect(_on_vera_disabled)
+	client.server_error.connect(_on_server_error)
 	client.connection_error.connect(_on_error)
 	boot.finished.connect(_on_boot_finished)
 	login.continue_pressed.connect(_on_login)
+	login.retry_pressed.connect(_on_retry)
 	desktop.terminal_requested.connect(_on_terminal)
+	desktop.vera_requested.connect(_on_vera)
+	desktop.vera_status_requested.connect(_on_vera_status_request)
+	desktop.vera_ask_requested.connect(_on_vera_ask_request)
+	desktop.vera_disable_requested.connect(_on_vera_disable_request)
 	desktop.close_requested.connect(_on_close)
 	desktop.input_received.connect(_on_input)
 	desktop.move_received.connect(_on_move)
@@ -31,8 +43,13 @@ func _show(phase: String) -> void:
 
 func _on_state(state: Dictionary) -> void:
 	var phase := str(state.get("phase", "booting"))
+	login.clear_error()
 	_show(phase)
-	if phase == "desktop":
+	if phase != "desktop":
+		desktop.reset()
+	if phase == "booting" and _boot_finished and not _boot_intent_sent:
+		_send_boot_complete()
+	elif phase == "desktop":
 		desktop.apply_state(state)
 	elif phase == "login":
 		login.visible = true
@@ -45,14 +62,41 @@ func _on_frame(frame: Dictionary) -> void:
 
 
 func _on_error(message: String) -> void:
-	login.show_error(message)
+	_boot_intent_sent = false
+	desktop.reset()
+	login.show_error(_friendly_error(message))
 	login.visible = true
 	desktop.visible = false
 	boot.visible = false
 
 
 func _on_boot_finished() -> void:
+	_boot_finished = true
+	_send_boot_complete()
+
+
+func _send_boot_complete() -> void:
+	if _boot_intent_sent:
+		return
+	_boot_intent_sent = true
 	client.send_intent("boot_complete")
+
+
+func _on_retry() -> void:
+	login.show_connecting()
+	client.connect_to_session()
+
+
+func _friendly_error(message: String) -> String:
+	if message.begins_with("session endpoint not found"):
+		return "No session service was found. Start StitchReaperOS, then retry."
+	if message.begins_with("invalid session endpoint"):
+		return "The session endpoint is unreadable. Restart the service, then retry."
+	if message == "session disconnected":
+		return "The session service disconnected. The terminal is closed; restart it, then retry."
+	if message == "session connection failed" or message.begins_with("could not connect"):
+		return "The session service is not reachable. Start it, then retry."
+	return message
 
 
 func _on_login() -> void:
@@ -61,8 +105,34 @@ func _on_login() -> void:
 
 func _on_terminal() -> void:
 	client.send_intent("launch", {"app": "terminal"})
+func _on_vera() -> void:
+	client.send_intent("launch", {"app": "vera"})
+func _on_vera_status_request(window: String) -> void:
+	client.send_intent("vera.status", {"window": window})
 
 
+func _on_vera_ask_request(window: String, query: String) -> void:
+	client.send_intent("vera.ask", {"window": window, "query": query})
+
+
+func _on_vera_disable_request(window: String) -> void:
+	client.send_intent("vera.disable", {"window": window})
+
+
+func _on_vera_status(message: Dictionary) -> void:
+	desktop.apply_vera_status(message)
+
+
+func _on_vera_answer(message: Dictionary) -> void:
+	desktop.apply_vera_answer(message)
+
+
+func _on_vera_disabled(message: Dictionary) -> void:
+	desktop.apply_vera_disabled(message)
+
+
+func _on_server_error(code: String, message: String) -> void:
+	desktop.show_vera_error("%s: %s" % [code, message])
 func _on_close(window: String) -> void:
 	client.send_intent("close", {"window": window})
 
