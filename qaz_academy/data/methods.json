@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "source": {
+    "title": "QAZ Method Catalog Pilot v1",
+    "locator": "https://app.notion.com/p/QAZ-Method-Catalog-Pilot-v1-3d5b95cdbef881ceb1d1d807153a034a",
+    "retrieved": "2026-11-04",
+    "note": "Eight pilot records transcribed from the Notion page. QAZ source targets are preserved, and each record carries its exact Notion anchor as provenance. Only MTH-0004 is linked to a current lesson, because MATH-L1-03-02 explicitly asks learners to compare two solution routes. The other seven records remain unmapped rather than claiming an inferred lesson relationship. The source labels all eight as pilot hypotheses, not validated effectiveness claims."
+  },
+  "records": [
+    {
+      "id": "MTH-0001",
+      "name": "Worked Examples + Fading",
+      "claim": "Reduce unnecessary search during initial acquisition, then gradually remove scaffolding.",
+      "evidence": "Evidence-informed instructional pattern; effectiveness must be validated for this specific QAZ target and learner context.",
+      "status": "candidate",
+      "used_by": [],
+      "source_target": "QAZ-008 Programming Foundations",
+      "type": "Instructional method",
+      "mechanism": "Reduce unnecessary search during initial acquisition, then gradually remove scaffolding.",
+      "review_status": "Pilot",
+      "provenance": "notion:QAZ Method Catalog Pilot v1#METH-001"
+    },
+    {
+      "id": "MTH-0002",
+      "name": "Retrieval Practice + Spacing",
+      "claim": "Repeated retrieval across distributed intervals strengthens durable access to vocabulary.",
+      "evidence": "Evidence-informed; retention and transfer still require target-specific measurement.",
+      "status": "candidate",
+      "used_by": [],
+      "source_target": "QAZ-014 Vocabulary",
+      "type": "Retrieval/memory method",
+      "mechanism": "Repeated retrieval across distributed intervals.",
+      "review_status": "Pilot",
+      "provenance": "notion:QAZ Method Catalog Pilot v1#METH-002"
+    },
+    {
+      "id": "MTH-0003",
+      "name": "Japanese Lesson Study / Collaborative Lesson Analysis",
+      "claim": "Iterative lesson design, observation, analysis and revision is the teacher-development mechanism under test.",
+      "evidence": "Record existence and implementation separately from claims of causal effectiveness.",
+      "status": "candidate",
+      "used_by": [],
+      "source_target": "QAZ-005 Algebra",
+      "type": "Cultural/traditional + teacher-development method",
+      "mechanism": "Iterative lesson design, observation, analysis, revision.",
+      "review_status": "Candidate",
+      "provenance": "notion:QAZ Method Catalog Pilot v1#METH-003"
+    },
+    {
+      "id": "MTH-0004",
+      "name": "Problem-Solving Discussion / Multiple Solution Comparison",
+      "claim": "Comparing representations and strategies makes mathematical reasoning visible.",
+      "evidence": "Promising hypothesis for reasoning and transfer; requires controlled comparison.",
+      "status": "candidate",
+      "used_by": [
+        "MATH-L1-03-02"
+      ],
+      "source_target": "QAZ-005 Algebra",
+      "type": "Domain-specific instructional method",
+      "mechanism": "Compare representations and strategies, making reasoning visible.",
+      "review_status": "Pilot",
+      "provenance": "notion:QAZ Method Catalog Pilot v1#METH-004"
+    },
+    {
+      "id": "MTH-0005",
+      "name": "Chavruta-Style Paired Reasoning",
+      "claim": "Paired questioning, argument, explanation and challenge is the collaboration mechanism under test.",
+      "evidence": "Context-dependent hypothesis; cultural value recorded independently.",
+      "status": "candidate",
+      "used_by": [],
+      "source_target": "QAZ-016 Reading Comprehension",
+      "type": "Collaboration method + cultural/traditional practice",
+      "mechanism": "Paired questioning, argument, explanation, and challenge.",
+      "review_status": "Candidate",
+      "provenance": "notion:QAZ Method Catalog Pilot v1#METH-005"
+    },
+    {
+      "id": "MTH-0006",
+      "name": "Soroban / Anzan Practice",
+      "claim": "Structured calculation practice and mental representation is the arithmetic mechanism under test.",
+      "evidence": "Domain-specific hypothesis; speed, accuracy, retention, and transfer must be measured separately.",
+      "status": "candidate",
+      "used_by": [],
+      "source_target": "QAZ-002 Arithmetic",
+      "type": "Cultural/traditional + practice method",
+      "mechanism": "Structured calculation practice and mental representation.",
+      "review_status": "Candidate",
+      "provenance": "notion:QAZ Method Catalog Pilot v1#METH-006"
+    },
+    {
+      "id": "MTH-0007",
+      "name": "Project-Based Build–Document–Teach Cycle",
+      "claim": "Integrating artifact creation, documentation, explanation and reflection is the project-based mechanism under test.",
+      "evidence": "Promising; requires assessment of learning versus artifact support effects.",
+      "status": "candidate",
+      "used_by": [],
+      "source_target": "QAZ-008 Programming Foundations",
+      "type": "Self-directed + project-based method",
+      "mechanism": "Integrate knowledge, practice, artifact creation, documentation, explanation, and reflection.",
+      "review_status": "Pilot",
+      "provenance": "notion:QAZ Method Catalog Pilot v1#METH-007"
+    },
+    {
+      "id": "MTH-0008",
+      "name": "Spaced Interleaved Practice",
+      "claim": "Distributed practice with varied problem types and retrieval conditions supports durable fraction learning.",
+      "evidence": "Evidence-informed pattern; target-specific dosage and transfer require measurement.",
+      "status": "candidate",
+      "used_by": [],
+      "source_target": "QAZ-003 Fractions",
+      "type": "Practice method",
+      "mechanism": "Distributed practice with varied problem types and retrieval conditions.",
+      "review_status": "Pilot",
+      "provenance": "notion:QAZ Method Catalog Pilot v1#METH-008"
+    }
+  ]
+}

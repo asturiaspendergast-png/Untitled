@@ -9,8 +9,16 @@ from pathlib import Path
 from typing import Any
 
 from .catalog import CATALOG_PATH, format_stats, issues, load_catalog
+from .assessments import (
+    AssessmentError,
+    format_assessments,
+    load_assessments,
+)
+from .catalogs import CatalogError, format_catalogs, load_catalogs
+from .domains import DomainMapError, format_domain_map, load_domains
 from .docsgen import build_docs
 from .lesson_resources import LessonResources, load_lesson_resources
+from .methods import MethodError, format_methods, load_methods
 from .model import Academy, CurriculumError
 from .sitegen import build as build_site
 from .syllabus import format_syllabus, load_syllabus
@@ -43,6 +51,73 @@ def cmd_validate(args: argparse.Namespace) -> int:
         print(issue)
     print(f"\n{len(errors)} error(s), {len(warnings)} warning(s)")
     return 1 if errors else 0
+
+
+def cmd_catalogs(args: argparse.Namespace) -> int:
+    catalogs = load_catalogs(_academy(args))
+    if args.json:
+        print(json.dumps(catalogs.to_dict(), indent=2, ensure_ascii=False))
+        return 0
+    print(format_catalogs(catalogs))
+    return 0
+
+
+def cmd_domains(args: argparse.Namespace) -> int:
+    academy = _academy(args)
+    domain_map = load_domains(academy)
+    stats = domain_map.stats()
+    if args.check:
+        print(
+            f"domain map OK — {stats['domains']} domains, "
+            f"{stats['subtopics']} subtopics, {stats['mapped']} mapped "
+            f"({stats['coverage']['full']} full, {stats['coverage']['partial']} partial), "
+            f"{stats['unmapped']} none, 0 error(s)"
+        )
+        return 0
+    if args.json:
+        print(json.dumps(domain_map.to_dict(), indent=2, ensure_ascii=False))
+        return 0
+    print(format_domain_map(domain_map, subtopics=args.subtopics))
+    return 0
+
+
+def cmd_methods(args: argparse.Namespace) -> int:
+    academy = _academy(args)
+    catalog = load_methods(academy)
+    stats = catalog.stats()
+    if args.check:
+        print(
+            f"method catalog OK — {stats['records']} records, "
+            f"{stats['mapped']} mapped, {stats['unmapped']} unmapped, "
+            f"{stats['lessons_used']} lesson(s) cited, 0 error(s)"
+        )
+        return 0
+    if args.json:
+        print(json.dumps(catalog.to_dict(), indent=2, ensure_ascii=False))
+        return 0
+    print(format_methods(catalog))
+    return 0
+
+
+def cmd_assessments(args: argparse.Namespace) -> int:
+    academy = _academy(args)
+    domain_map = load_domains(academy)
+    catalog = load_assessments(academy, domain_map)
+    stats = catalog.stats()
+    if args.check:
+        print(
+            f"assessment design catalog OK — {stats['records']} records, "
+            f"{stats['mapped']} mapped, {stats['unmapped']} unmapped, "
+            f"{stats['lesson_links']} lesson link(s), "
+            f"{stats['domain_links']} domain link(s); "
+            "learner results not stored; 0 error(s)"
+        )
+        return 0
+    if args.json:
+        print(json.dumps(catalog.to_dict(), indent=2, ensure_ascii=False))
+        return 0
+    print(format_assessments(catalog))
+    return 0
 
 
 def cmd_search(args: argparse.Namespace) -> int:
@@ -188,6 +263,36 @@ def build_parser() -> argparse.ArgumentParser:
     validate = sub.add_parser("validate", help="validate prerequisite graph and lesson specifications")
     validate.set_defaults(func=cmd_validate)
 
+    catalogs = sub.add_parser(
+        "catalogs", help="emit the four ID-joined catalogs and their typed edges"
+    )
+    catalogs.add_argument("--json", action="store_true", help="print the whole projection as JSON")
+    catalogs.set_defaults(func=cmd_catalogs)
+
+    domains = sub.add_parser(
+        "domains", help="show the 21-domain/224-subtopic map and its coverage"
+    )
+    domains.add_argument("--json", action="store_true", help="print the whole map as JSON")
+    domains.add_argument(
+        "--subtopics", action="store_true", help="print every subtopic and its lesson links"
+    )
+    domains.add_argument("--check", action="store_true", help="validate the map and print a summary")
+    domains.set_defaults(func=cmd_domains)
+
+    methods = sub.add_parser(
+        "methods", help="show the method records and their evidence status"
+    )
+    methods.add_argument("--json", action="store_true", help="print the records as JSON")
+    methods.add_argument("--check", action="store_true", help="validate the records and print a summary")
+    methods.set_defaults(func=cmd_methods)
+
+    assessments = sub.add_parser(
+        "assessments", help="show assessment designs and their mapping coverage"
+    )
+    assessments.add_argument("--json", action="store_true", help="print the records as JSON")
+    assessments.add_argument("--check", action="store_true", help="validate the records and print a summary")
+    assessments.set_defaults(func=cmd_assessments)
+
     search = sub.add_parser("search", help="search titles, focus, tasks and engine tags")
     search.add_argument("query")
     search.add_argument("--track", choices=["languages", "programming", "mathematics", "science"])
@@ -224,7 +329,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return int(args.func(args))
-    except CurriculumError as exc:
+    except (AssessmentError, CatalogError, CurriculumError, DomainMapError, MethodError) as exc:
         print(f"qaz-academy: {exc}", file=sys.stderr)
         return 2
 

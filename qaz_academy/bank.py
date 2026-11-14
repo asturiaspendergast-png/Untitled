@@ -15,7 +15,7 @@ the code.
     bank.summary()                 # 67 items, 59 mapped, 8 unmapped
     bank.for_lesson("PROG-L1-02-02")
 
-Nothing here changes the 368 lessons or the 120 modules: this is a sidecar, not a
+Nothing here changes the catalog's lesson or module count: this is a sidecar, not a
 curriculum change.
 """
 

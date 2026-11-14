@@ -7,8 +7,8 @@ something a learner must reconstruct, practise, verify and archive — not a lis
 finish. v5 turns the scattered QAZ records into a single, testable catalog.
 
 ```text
-4 tracks      120 modules      368 lessons      365.8 learner hours
-368 full QAZ-standard lesson packs
+4 tracks      121 modules      374 lessons      373.2 learner hours
+374 full QAZ-standard lesson packs
 47 source records
 36 editable language-art cards
 0 external web dependencies in the explorer
@@ -27,6 +27,9 @@ python -m qaz_academy stats
 
 # validate IDs, levels, prerequisites, cycles, source IDs and lesson fields
 python -m qaz_academy validate
+
+# derive the four catalogs and verify their typed edges
+python -m qaz_academy catalogs
 
 # find a lesson
 python -m qaz_academy search "counterclaim"
@@ -73,11 +76,11 @@ python -c "from qaz_academy.bank import load_bank; print(load_bank().summary())"
 ## Syllabus
 
 The syllabus is the teaching layer over the catalog: `data/syllabus.json` gives
-every one of the 368 lessons an objective, a package surface it exercises, and a
+every one of the 374 lessons an objective, a package surface it exercises, and a
 citation of the lesson pack.
 
 ```bash
-python -m qaz_academy syllabus            # 4 tracks, 120 units, 368 lessons
+python -m qaz_academy syllabus            # 4 tracks, 121 units, 374 lessons
 python -m qaz_academy syllabus --unit PROG-L0-01
 python -m qaz_academy syllabus --json     # the whole thing, as data
 ```
@@ -88,13 +91,48 @@ not point at a real pack, or a prerequisite placed after its dependent lesson is
 refused by `tests/test_syllabus.py` and by the loader. The pack citation is
 `file:qaz_academy/lessons/<track>/<id>.md` — the same string the Codex stores as
 a record source, so it resolves by lookup. What a lesson *emits* is the recovered
-record that holds its subject: `data/lesson_resources.json` maps all 368 lessons
-into the ingested `qaz-academy` corpus (67 by section heading, 301 by the corpus's
+record that holds its subject: `data/lesson_resources.json` maps all 374 lessons
+into the ingested `qaz-academy` corpus (73 by section heading, 301 by the corpus's
 own subject domain, 0 unmapped, 16 documents). `python -m qaz_academy syllabus
 --unit PROG-L0-01` prints the recovered record on the `citation` line and the pack
 on the `pack` line; a lesson without a map row keeps its pack citation. Regenerate
 and verify it with `python -m vera_bishop.tools.catalog_map --rebuild` and
 `--check`.
+
+## Four catalogs
+
+`python -m qaz_academy catalogs` derives four ID-joined collections from the canonical catalog:
+knowledge statements, skill capabilities, module methods and track roadmaps. It emits 374
+knowledge nodes, 374 skill nodes, 121 methods and 4 roadmaps, joined by 1,118 typed edges.
+
+`requires` edges come from lesson prerequisites; `applies` edges join each skill to its
+knowledge statement and each method to its module's skills. `recommends` is a reserved type
+for explicit soft links, and no such links are invented here. `academy.json` remains the
+single source of truth; the projection is derived, not a second curriculum. The integrity
+gate rejects duplicate IDs, unresolved references, missing coverage, self-edges and
+prerequisite cycles. Use `--json` when another tool needs the whole projection.
+
+## Assessment, method and domain records
+
+Two design stores sit beside the catalog. `data/assessments.json` holds eight assessment
+designs; two are mapped to current lessons and none is a learner result. `data/methods.json`
+holds eight Notion-sourced method records with per-record provenance, a claim, evidence and
+a review stage; one is mapped to a current lesson and seven stay explicitly unmapped.
+
+The 21-domain / 224-subtopic charter inventory is in `data/domains.json`. A second
+focus-based coverage pass reviewed all 224 subtopics and links 121 to 374 lessons: 22
+full and 99 partial. The other 103 remain explicit gaps because no current lesson was
+found to teach them; Release A authored six of the first gaps in `SCI-L4-06`, and the
+remaining build order is in
+[the domain gap backlog](docs/DOMAIN_GAP_BACKLOG.md). The cross-lesson
+application is recorded in [the Release A pilot record](docs/RELEASE_A_PILOT.md):
+`MATH-L2-02-03` uses a local mastery scale and `SCI-L4-04-03` runs an exit ticket.
+
+```bash
+python -m qaz_academy assessments --check
+python -m qaz_academy methods --check
+python -m qaz_academy domains --check
+```
 
 ## Tracks
 
@@ -129,9 +167,10 @@ The 13-part lesson standard is preserved from the QAZ 3.0 charter:
 
 Every lesson in the catalog has a **specification**: focus, task, evidence, duration and
 prerequisites. Every lesson also carries a **full pack** with all 13 sections. Thirty-one packs
-are hand-authored flagship lessons; the rest are generated from the lesson specification,
-module laboratory, assessment and source registry, then marked as authored candidates rather
-than specialist-reviewed prose. v5.2 adds authored `why`, `example` and terminology fields for
+are hand-authored `write_deep_lessons.py` flagships, six are Release A packs authored
+directly, and the rest are generated from the lesson specification, module laboratory,
+assessment and source registry, then marked as authored candidates rather than
+specialist-reviewed prose. v5.2 adds authored `why`, `example` and terminology fields for
 the 45 new lessons so their generated packs are specific rather than generic.
 
 ## Mastery, not completion
@@ -181,7 +220,7 @@ See [`docs/MIGRATION_V5.md`](docs/MIGRATION_V5.md) for the full mapping.
 ```text
 qaz_academy/
 ├── data/academy.json          # the catalog (generated, tracked, validated)
-├── lessons/                   # 368 full QAZ-standard lesson packs (31 hand-authored)
+├── lessons/                   # 374 full QAZ-standard packs (31 flagships + 6 Release A)
 ├── docs/                      # charter, assessment, governance, migration, catalog
 ├── site/index.html            # offline explorer and language-art studio
 ├── model.py                   # dataclasses and validator
@@ -197,7 +236,7 @@ qaz_academy/
 The authored content lives in `scripts/`:
 
 ```bash
-python scripts/write_deep_lessons.py   # regenerate the 31 hand-authored flagship packs
+python scripts/write_deep_lessons.py   # regenerate the 31 write_deep_lessons flagships
 python scripts/build_qaz_data.py       # generate the remaining packs, academy.json + math bridge
 python -m qaz_academy build            # regenerate site and catalog docs
 python -m unittest discover -s qaz_academy/tests -t .

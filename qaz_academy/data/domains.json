@@ -1,0 +1,2143 @@
+{
+  "schema": 1,
+  "source": {
+    "title": "QAZ Academy Master Hierarchy — 21 domain full-depth files",
+    "locator": "intake/random_finds_2026-10-28/qaz_education/drive2_domains/*_full_depth.md; intake/random_finds_2026-10-28/qaz_education/drive3_domains/*_full_depth.md",
+    "retrieved": "2026-10-28",
+    "note": "All 21 domain names and 224 subtopic headings are transcribed from the education intake. Descriptions are the opening sentence of each source subtopic paragraph."
+  },
+  "mapping_note": "Second focus-based coverage pass reviewed all 224 subtopics against lesson focus and task, then Release A added six learning-science packs. 121 have lesson links (22 full, 99 partial); 103 remain \"none\" because no current lesson was found to teach them. Links are candidates for specialist review, not signed claims.",
+  "domains": [
+    {
+      "id": "D01",
+      "name": "Human Development",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive2_domains/01_Human_Development_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D01-01",
+          "name": "Cognitive development",
+          "description": "Jean Piaget's stage theory remains the most influential map of how thinking itself changes with age: infants know the world only through immediate sensation and action, then gradually build the ability to use symbols (words, numbers) to stand in for things that aren't physically present, and only later develop the capacity for truly abstract reasoning that doesn't need a concrete example to hang onto.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D01-02",
+          "name": "Language development",
+          "description": "Children acquire the grammar of their native language with a speed and regularity that's hard to explain by imitation alone — by two or three, most children produce sentences they could never have heard verbatim, applying rules (like adding \"-ed\" for past tense) even to irregular verbs they're still learning the exceptions for (\"I goed\" before \"I went\").",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D01-03",
+          "name": "Physical development",
+          "description": "Motor development follows two broad, well-documented directions: from the center of the body outward (a baby controls its trunk before its fingers) and from the head downward (head and neck control arrives before sitting, which arrives before walking).",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D01-04",
+          "name": "Social development",
+          "description": "Attachment theory, originating with John Bowlby and Mary Ainsworth, describes the different patterns (secure, anxious, avoidant) in how young children relate to their primary caregivers, patterns that show measurable echoes in adult relationships decades later.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D01-05",
+          "name": "Emotional development",
+          "description": "Temperament — a child's characteristic emotional reactivity and self-regulation, visible from early infancy — is substantially inborn, while emotional regulation (the learned skill of managing that temperament's reactions) develops over years and can be taught.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D01-06",
+          "name": "Executive function",
+          "description": "Often summarized as the brain's \"air traffic control,\" executive function covers working memory (holding information in mind while using it), inhibitory control (resisting an impulsive response), and cognitive flexibility (switching between different rules or perspectives).",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D01-07",
+          "name": "Creativity",
+          "description": "Divergent thinking — generating many different possible ideas or solutions rather than converging on one correct answer — is the cognitive skill most associated with creativity, and it's measurably present even in very young children's imaginative play, well before any formal instruction in \"being creative.\"",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D01-08",
+          "name": "Identity and self-understanding",
+          "description": "Erik Erikson's stage theory frames identity formation as the central task of adolescence specifically — the work of figuring out who one is, separate from childhood roles, before moving into adult commitments.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D01-09",
+          "name": "Developmental transitions",
+          "description": "The hinge points between life stages — not just adolescence, but emerging adulthood (roughly 18-25, now recognized as its own distinct stage rather than just early adulthood) and later-life transitions — tend to be where developmental research finds the most variability between individuals, a caution against treating any of this domain's milestones as a strict, universal timetable rather than a well-supported average.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "Learning Science",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive2_domains/02_Learning_Science_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D02-01",
+          "name": "How learning works",
+          "description": "The major historical theories of learning each capture something real while missing something else: behaviorism explains how consequences shape behavior but says little about internal thought; cognitivism treats the mind as an information processor with attention, memory, and problem-solving as its core operations; constructivism holds that learners actively build understanding by connecting new information to what they already know, rather than passively receiving it.",
+          "lessons": [
+            "SCI-L4-06-02"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D02-02",
+          "name": "Memory",
+          "description": "The distinction between working memory (a small, temporary holding space, able to keep roughly four to seven items active at once) and long-term memory (vast, but requiring deliberate encoding to get information into it) explains why cramming feels productive in the moment and fails so reliably a week later — information can sit in working memory without ever being properly transferred to long-term storage.",
+          "lessons": [
+            "SCI-L4-06-03"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D02-03",
+          "name": "Attention",
+          "description": "Attention is a genuinely limited resource, not just a matter of willpower — selective attention lets a person focus on one thing while filtering out competing stimuli, but that filtering has real limits, which is why dividing attention across tasks measurably degrades performance on both, contrary to the common belief in effective multitasking.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D02-04",
+          "name": "Retrieval",
+          "description": "The single most robust finding in learning science may be the testing effect: actively retrieving information from memory (as in a practice quiz) strengthens that memory far more than simply re-exposing oneself to the same information again, even when the re-exposure takes the same amount of time.",
+          "lessons": [
+            "SCI-L4-06-04"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D02-05",
+          "name": "Spacing",
+          "description": "Distributing study sessions across time, with gaps in between, produces more durable learning than massing the same amount of study into one continuous session — the spacing effect — and it works specifically because the slight forgetting that happens during the gap makes the next retrieval attempt more effortful, and that extra effort is what strengthens the memory.",
+          "lessons": [
+            "SCI-L4-06-05"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D02-06",
+          "name": "Interleaving",
+          "description": "Mixing different but related types of problems within a single practice session, rather than practicing one type repeatedly before moving to the next, feels harder and produces more errors during practice — but produces better long-term retention and, critically, better ability to tell different problem types apart on a later test where they're mixed together, which is exactly the condition most real-world use of a skill resembles.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D02-07",
+          "name": "Cognitive load",
+          "description": "Cognitive load theory treats working memory's limited capacity as the central constraint on instruction, dividing the load into intrinsic (inherent to the material's difficulty), extraneous (unnecessary difficulty created by poor instructional design, like a cluttered diagram), and germane (effortful processing that actually builds understanding).",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D02-08",
+          "name": "Feedback",
+          "description": "Feedback is most effective when it's specific and timely rather than general and delayed — \"you reversed the sign in step three\" teaches more than \"incorrect,\" and feedback given immediately after an attempt, while the reasoning is still fresh, is generally more useful than feedback delivered days later, though delayed feedback has its own, narrower advantages for certain kinds of tasks.",
+          "lessons": [
+            "LANG-L4-03-03",
+            "PROG-L3-03-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D02-09",
+          "name": "Motivation",
+          "description": "Self-determination theory identifies three psychological needs that drive intrinsic motivation — autonomy (feeling in control of one's own actions), competence (feeling capable and improving), and relatedness (feeling connected to others) — and argues that external rewards can actually undermine intrinsic motivation for a task if they make the person feel controlled rather than supported.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D02-10",
+          "name": "Transfer",
+          "description": "Near transfer (applying a skill to a very similar new situation) is far easier to achieve than far transfer (applying the underlying principle to a genuinely different context), and most instruction that claims to build general problem-solving ability actually only achieves near transfer, a known and persistent challenge in education research rather than a solved problem.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D02-11",
+          "name": "Deliberate practice",
+          "description": "Popularized by psychologist Anders Ericsson's research on expert performers, deliberate practice is specifically practice that targets a well-defined weakness, with immediate feedback and enough repetition to allow adjustment — meaningfully different from simply doing a skill repeatedly, which tends to plateau well short of expertise once a performance becomes automatic and effortful attention drops away.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D02-12",
+          "name": "Expertise development",
+          "description": "Experts don't just know more facts than novices — they organize those facts into larger, meaningful chunks, which is why a chess master can glance at a mid-game board and reconstruct it from memory far better than a novice, but shows no particular advantage for a randomly scrambled, meaningless arrangement of the same pieces.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D02-13",
+          "name": "Metacognition",
+          "description": "Metacognition — thinking about one's own thinking — includes the skill of calibration: accurately judging how well one has actually learned something, as opposed to how familiar or fluent it feels.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D02-14",
+          "name": "Skill acquisition",
+          "description": "Fitts and Posner's classic three-stage model describes skill learning moving from a cognitive stage (consciously thinking through every step), through an associative stage (steps are linked together and errors are gradually eliminated), to an autonomous stage (the skill runs with little conscious attention at all) — the same general arc whether the skill is a tennis serve, typing, or long division.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D02-15",
+          "name": "Knowledge compression",
+          "description": "A schema is a mental structure that organizes related knowledge into one retrievable unit, which is what allows an expert to compress what would be dozens of disconnected facts for a novice into a single, flexible concept — chunking is the moment-to-moment version of the same compression, grouping individual items (like the digits of a phone number) into fewer, larger units to fit within working memory's limited capacity.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D02-16",
+          "name": "Learning measurement",
+          "description": "A learning curve typically shows rapid early gains that slow over time (a classic diminishing-returns shape), which makes naive before/after comparisons misleading unless they account for where on that curve a learner already was — the same ten hours of practice produces very different gains for a complete beginner than for someone already near a skill's natural ceiling.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "Learning Methodology",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive2_domains/03_Learning_Methodology_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D03-01",
+          "name": "Global educational traditions",
+          "description": "The Socratic method (teaching through a structured sequence of probing questions) and Confucian pedagogy (which emphasizes respect for the teacher, repetition, and moral cultivation alongside academic content) represent genuinely different answers to what education is fundamentally for, not just different techniques for the same goal — one treats the student's own reasoning as the point, the other treats transmitted wisdom and character formation as at least equally important.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D03-02",
+          "name": "Instructional methods",
+          "description": "Direct instruction (a teacher explicitly explains and demonstrates, then has students practice) and inquiry-based learning (students investigate a question themselves, with the teacher guiding rather than telling) sit at opposite ends of how much structure an approach provides, and the research consensus is that the right choice depends heavily on the learner's existing background knowledge — novices with little relevant prior knowledge generally do better with more direct guidance, while learners with a stronger foundation benefit more from open-ended inquiry.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D03-03",
+          "name": "Learning acceleration",
+          "description": "Mastery-based progression — requiring a learner to demonstrate solid command of one unit before advancing to the next, rather than moving everyone forward on a fixed schedule regardless of how well they've learned — is the structural idea underneath most acceleration techniques, including this project's own placement-test-and-band system in the math generator.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D03-04",
+          "name": "Practice systems",
+          "description": "A worked example (a fully solved problem, shown step by step) is a well-supported way to introduce a new skill, precisely because it keeps cognitive load low while a learner is still building a schema for the problem type — practice testing then gradually removes that support, which connects this subtopic directly back to Domain 2's retrieval and cognitive load findings.",
+          "lessons": [
+            "MATH-L0-02-01",
+            "LANG-L0-03-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D03-05",
+          "name": "Assessment systems",
+          "description": "Criterion-referenced testing measures a learner against a fixed, defined standard (\"can they solve this type of problem\"), while norm-referenced testing measures them against other test-takers (\"better than what percentage of peers\") — the two answer genuinely different questions, and using one where the other is actually needed is a common, often unnoticed design mistake in course assessment.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D03-06",
+          "name": "Collaboration",
+          "description": "Well-designed cooperative learning (structured so that each group member has a necessary, specific role or piece of information) produces measurably better outcomes than simply placing students in a group and asking them to work together — the structure is what prevents the common failure mode where one or two members do all the work.",
+          "lessons": [
+            "PROG-L3-03-02",
+            "PROG-L3-03-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D03-07",
+          "name": "Self-directed learning",
+          "description": "Effective self-paced study depends heavily on accurate metacognitive calibration (back to Domain 2) — a self-directed learner has to judge their own readiness to move on without an external test forcing the issue, exactly the skill most learners are weakest at by default, which makes explicit self-testing an especially important habit for anyone learning primarily on their own.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "name": "Foundational Skills",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive2_domains/04_Foundational_Skills_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D04-01",
+          "name": "Literacy",
+          "description": "Reading comprehension depends on a less obvious prerequisite than most people assume: a certain density of vocabulary knowledge, since a reader who doesn't recognize enough individual words spends too much working-memory capacity on decoding to have anything left over for understanding the sentence as a whole.",
+          "lessons": [
+            "LANG-L0-02-02",
+            "LANG-L1-01-02",
+            "LANG-L3-04-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D04-02",
+          "name": "Numeracy",
+          "description": "Number sense — an intuitive feel for roughly how big a number is, and whether an answer to a calculation is in the right ballpark — is what separates someone who can catch their own calculation errors from someone who can't, and it develops through estimation practice specifically, not through more arithmetic drilling alone.",
+          "lessons": [
+            "MATH-L0-01-03",
+            "MATH-L0-02-01",
+            "MATH-L1-01-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D04-03",
+          "name": "Information literacy",
+          "description": "Source evaluation is the core skill here, and the strongest version of it asks several separate questions rather than one vague \"is this reliable\": who wrote this, what's their expertise or incentive, when was it written, and can the specific claim be verified somewhere else independently.",
+          "lessons": [
+            "LANG-L3-01-02",
+            "LANG-L3-01-03",
+            "LANG-L3-05-03"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D04-04",
+          "name": "Digital literacy",
+          "description": "Online safety is often taught as a list of rules (don't click suspicious links, use strong passwords) without the underlying model that makes those rules make sense: most online threats are optimized to exploit urgency and trust, so the single most useful habit is simply slowing down before acting on anything that creates pressure to respond immediately.",
+          "lessons": [
+            "PROG-L4-02-01",
+            "PROG-L4-02-02",
+            "PROG-L4-02-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D04-05",
+          "name": "Research literacy",
+          "description": "Formulating a good question is harder, and more consequential, than most people expect — a question that's too broad (\"what causes climate change\") can't be researched in any finite amount of time, while a well-scoped one (\"how has Arctic sea ice extent changed since 1980\") can actually be answered, which is why this subtopic comes before locating sources rather than after.",
+          "lessons": [
+            "SCI-L5-04-03",
+            "LANG-L3-01-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D04-06",
+          "name": "Critical thinking",
+          "description": "Identifying bias means something more specific than \"has an opinion\" — everyone has a perspective, and the useful skill is noticing when a specific claim, statistic, or framing has been selected or presented in a way that favors one conclusion over equally available alternatives, which takes practice to spot and is easiest to catch by actively looking for what's been left out.",
+          "lessons": [
+            "LANG-L3-02-03",
+            "LANG-L2-02-03",
+            "MATH-L5-03-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D04-07",
+          "name": "Communication",
+          "description": "Active listening — demonstrably attending to what someone else is saying, including by reflecting it back in one's own words before responding — measurably improves both how much is actually understood and how willing the other person is to keep talking, which makes it a technique as well as an attitude.",
+          "lessons": [
+            "LANG-L0-04-03",
+            "LANG-L3-04-01",
+            "SCI-L5-06-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D04-08",
+          "name": "Note-taking",
+          "description": "The Cornell method (dividing a page into notes, cues, and a summary section) works because it builds retrieval practice directly into the act of taking notes — covering the notes and trying to answer the cue questions from memory, rather than just rereading the notes passively, which connects this subtopic straight back to Domain 2.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D04-09",
+          "name": "Organization",
+          "description": "A task only gets reliably done if it's both written down somewhere trusted and reviewed regularly — a system that does only one of those two things (a to-do list nobody checks, or a habit of remembering tasks without ever writing them down) tends to fail in predictable, specific ways.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D04-10",
+          "name": "Time management",
+          "description": "Time blocking — assigning specific tasks to specific chunks of time on a calendar, rather than keeping an undifferentiated to-do list — works partly because it forces an honest reckoning with how much time is actually available, which a list alone never does.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D04-11",
+          "name": "Study skills",
+          "description": "Exam preparation that relies mainly on rereading notes produces a well-documented illusion of competence, because familiarity with material (which rereading builds quickly) and genuine retrieval ability (which rereading barely builds at all) feel similar from the inside but are measurably different in outcome.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D04-12",
+          "name": "Problem solving",
+          "description": "Problem decomposition — breaking one large, intimidating problem into several smaller, clearly-defined ones — is often the single highest-leverage step in solving anything complex, since a correctly decomposed problem frequently turns out to have sub-problems that are individually easy, even when the whole looked impossible.",
+          "lessons": [
+            "PROG-L0-02-01",
+            "MATH-L1-03-03",
+            "MATH-L0-02-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D04-13",
+          "name": "Collaboration",
+          "description": "Conflict resolution works best when it separates the position someone is arguing for from the underlying interest driving that position — two people can hold incompatible positions while actually sharing the same underlying interest, and finding that shared interest is usually what unlocks a solution neither position alone could reach.",
+          "lessons": [
+            "PROG-L3-03-02",
+            "PROG-L3-03-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D04-14",
+          "name": "Creativity",
+          "description": "Brainstorming is measurably more productive when quantity is explicitly prioritized over quality in the initial round — judging ideas as they're generated reliably shuts down the more unusual ones before they're fully formed, so separating idea generation from idea evaluation into two distinct steps produces both more ideas and better ones.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D04-15",
+          "name": "Self-assessment",
+          "description": "A reflection journal works best when it asks specific, structured questions (what worked, what didn't, what will change next time) rather than an open-ended \"how did it go,\" because specific prompts resist the same optimistic self-assessment bias that makes unstructured self-reflection notoriously unreliable.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "name": "Language & Communication",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive2_domains/05_Language_and_Communication_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D05-01",
+          "name": "Linguistic foundations",
+          "description": "Syntax (how words combine into grammatical sentences) and semantics (what those sentences actually mean) are separable in a way that's easy to demonstrate: the famous example \"colorless green ideas sleep furiously\" is grammatically well-formed syntax describing something semantically nonsensical, exactly the kind of case that shows the two systems can be studied independently.",
+          "lessons": [
+            "LANG-L4-01-02",
+            "LANG-L4-01-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D05-02",
+          "name": "First-language development",
+          "description": "The babbling stage is more sophisticated than it sounds — infants babbling in different language environments actually produce different sound patterns well before producing real words, suggesting they're already tuning their vocal output toward the specific language they're hearing.",
+          "lessons": [
+            "LANG-L0-01-01",
+            "LANG-L0-02-03",
+            "LANG-L0-03-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D05-03",
+          "name": "Second-language acquisition",
+          "description": "Interlanguage is the technical term for the systematic, rule-governed (not random) in-between language a learner produces while acquiring a second language — errors at this stage usually aren't failures to apply any rule, but consistent application of a rule that's still being refined, a more useful diagnostic for a teacher than treating every error identically.",
+          "lessons": [
+            "LANG-L1-04-02",
+            "LANG-L2-04-01",
+            "LANG-L5-02-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D05-04",
+          "name": "Multilingual acquisition",
+          "description": "Code-switching — fluidly alternating between languages within a single conversation, sometimes within a single sentence — was historically mistaken for confusion or incomplete mastery of either language; it's now understood as a sophisticated skill requiring strong competence in both languages, not a deficit in either.",
+          "lessons": [
+            "LANG-L5-02-01",
+            "LANG-L5-02-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D05-05",
+          "name": "Hyperpolyglot learning",
+          "description": "Extreme language learners who maintain dozens of languages tend to converge on similar strategies regardless of background: heavy use of spaced repetition for vocabulary (tying directly back to Domain 2), deliberate immersion even when imperfect, and a tolerance for making errors that slower learners often lack.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D05-06",
+          "name": "Language families",
+          "description": "The Indo-European family — which includes English, Hindi, Spanish, and Russian among hundreds of others — was first identified not by cultural contact but by systematic sound correspondences between languages whose speakers had no known historical connection, one of linguistics' clearest demonstrations that languages carry traceable evidence of their own deep history.",
+          "lessons": [
+            "LANG-L4-05-01",
+            "LANG-L4-05-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D05-07",
+          "name": "Reading",
+          "description": "Genre awareness — recognizing early what kind of text is being read (narrative, persuasive, technical) — changes how a skilled reader allocates attention, since a persuasive piece invites questions a technical manual doesn't; this calibration happens so automatically in experienced readers that it's easy to overlook as a trained skill.",
+          "lessons": [
+            "LANG-L1-01-02",
+            "LANG-L3-04-02",
+            "LANG-L3-02-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D05-08",
+          "name": "Writing",
+          "description": "Revision, done well, is not the same activity as editing — editing fixes sentence-level errors, while revision reconsiders the piece's larger structure and argument, and skilled writers deliberately keep the two separate, since switching between them too early tends to lock in a structure before it's actually been tested.",
+          "lessons": [
+            "LANG-L1-03-01",
+            "LANG-L3-03-03",
+            "LANG-L3-01-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D05-09",
+          "name": "Speaking",
+          "description": "Articulation (producing individual sounds clearly) and fluency (speaking at a natural pace without excessive hesitation) are distinct skills that can develop at different rates, which is why some second-language speakers sound hesitant despite near-perfect pronunciation, while others speak fluidly despite a noticeable accent.",
+          "lessons": [
+            "LANG-L0-04-03",
+            "LANG-L3-04-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D05-10",
+          "name": "Listening",
+          "description": "Listening comprehension in a second language is reliably harder than reading comprehension of the same material, because listening provides no opportunity to pause, reread, or look up an unfamiliar word — why many classroom second-language learners can read well above the level at which they can follow spoken conversation.",
+          "lessons": [
+            "LANG-L0-04-01",
+            "LANG-L3-04-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D05-11",
+          "name": "Translation",
+          "description": "The tension between literal and idiomatic translation is unavoidable rather than solvable in general — a literal translation preserves the original's exact structure at the cost of sounding unnatural, while an idiomatic one sounds natural at the cost of some precision, and professional translators make that trade-off deliberately, case by case, rather than following one fixed rule.",
+          "lessons": [
+            "LANG-L4-03-01",
+            "LANG-L4-03-03",
+            "LANG-L5-03-01"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D05-12",
+          "name": "Interpretation",
+          "description": "Simultaneous interpretation (translating speech in real time, with only a few seconds' lag) is considered one of the most cognitively demanding tasks studied in psycholinguistics, requiring a person to listen, comprehend, translate, and speak in an overlapping, continuous pipeline rather than as separate sequential steps.",
+          "lessons": [
+            "LANG-L5-03-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D05-13",
+          "name": "Rhetoric",
+          "description": "Aristotle's three appeals — ethos (credibility of the speaker), pathos (emotional resonance), and logos (logical argument) — remain the standard framework for analyzing persuasive communication, and the most effective real-world persuasion usually combines at least two, rather than relying on pure logic or pure emotion alone.",
+          "lessons": [
+            "LANG-L3-01-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D05-14",
+          "name": "Cross-cultural communication",
+          "description": "High-context cultures (where much of a message's meaning relies on shared background and nonverbal cues) and low-context cultures (where messages are expected to be explicit and self-contained) often talk past each other precisely because each assumes the other is communicating the way they do — a low-context communicator can read a high-context speaker's indirectness as evasive, while the reverse can read as needlessly blunt.",
+          "lessons": [
+            "LANG-L3-02-01",
+            "LANG-L4-03-02"
+          ],
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "name": "Mathematics",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive2_domains/06_Mathematics_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D06-01",
+          "name": "Mathematical foundations",
+          "description": "Before any calculation, mathematics needs a shared language.",
+          "lessons": [
+            "MATH-L5-08-01",
+            "MATH-L5-03-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D06-02",
+          "name": "Arithmetic",
+          "description": "Arithmetic is mathematics before variables — operating on specific, known numbers.",
+          "lessons": [
+            "MATH-L0-02-01",
+            "MATH-L0-02-02",
+            "MATH-L1-02-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D06-03",
+          "name": "Algebra",
+          "description": "Algebra's one central move is replacing a specific unknown number with a letter, then manipulating the letter using the same rules that would apply to a known number.",
+          "lessons": [
+            "MATH-L1-02-03",
+            "MATH-L1-03-01",
+            "MATH-L3-01-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D06-04",
+          "name": "Geometry",
+          "description": "Geometry studies shape and space directly, and for over two thousand years it was built from a small number of assumptions (Euclid's) from which everything else is proven — a striking early example of the \"foundations then proof\" idea from this domain's very first subtopic.",
+          "lessons": [
+            "MATH-L2-01-01",
+            "MATH-L2-01-02",
+            "MATH-L5-07-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D06-05",
+          "name": "Trigonometry",
+          "description": "Trigonometry starts from one observation: in a right triangle, once one angle is fixed, the ratio between any two sides is fixed too, no matter how big the triangle is.",
+          "lessons": [
+            "MATH-L3-03-01",
+            "MATH-L3-03-02",
+            "MATH-L3-03-03"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D06-06",
+          "name": "Precalculus",
+          "description": "Precalculus is where \"function\" becomes the central object rather than \"equation\" — a rule that takes an input and produces exactly one output, picturable as a graph.",
+          "lessons": [
+            "MATH-L2-03-01",
+            "MATH-L2-03-02",
+            "MATH-L3-02-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D06-07",
+          "name": "Calculus",
+          "description": "Calculus answers one question algebra can't: how does something change at a single instant, not on average?",
+          "lessons": [
+            "MATH-L4-01-01",
+            "MATH-L4-01-02",
+            "MATH-L4-02-02"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D06-08",
+          "name": "Linear algebra",
+          "description": "Linear algebra is the mathematics of things that add and scale predictably — vectors, which can represent anything from a direction in space to a list of prices to a row of pixel values.",
+          "lessons": [
+            "MATH-L4-04-01",
+            "MATH-L4-04-02",
+            "MATH-L4-04-03"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D06-09",
+          "name": "Discrete mathematics",
+          "description": "Where calculus studies smooth, continuous change, discrete mathematics studies things that come in distinct, countable steps — which makes it the branch of math closest to how computers actually work.",
+          "lessons": [
+            "MATH-L3-04-03",
+            "MATH-L5-03-02",
+            "MATH-L5-08-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D06-10",
+          "name": "Probability",
+          "description": "Probability formalizes uncertainty into numbers between 0 and 1, and its most counterintuitive core idea is conditional probability — that learning new information should change the odds of everything connected to it, precisely and calculably, not just vaguely.",
+          "lessons": [
+            "MATH-L4-03-01",
+            "MATH-L5-09-01",
+            "MATH-L5-09-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D06-11",
+          "name": "Statistics",
+          "description": "Statistics is probability pointed at real, messy data instead of idealized coin flips.",
+          "lessons": [
+            "MATH-L4-03-02",
+            "MATH-L4-03-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D06-12",
+          "name": "Number theory",
+          "description": "Number theory studies the integers for their own sake — what divides what, which numbers are prime, what patterns repeat.",
+          "lessons": [
+            "MATH-L0-03-03",
+            "MATH-L5-05-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D06-13",
+          "name": "Abstract algebra",
+          "description": "Abstract algebra asks what's true about \"adding\" and \"multiplying\" in general, stripped of any particular numbers — a group is any set with one operation that behaves enough like addition (has an identity, has inverses, is associative) for a whole body of theorems to apply to it automatically, whether the \"numbers\" involved are integers, rotations of a square, or something stranger.",
+          "lessons": [
+            "MATH-L5-05-02"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D06-14",
+          "name": "Real analysis",
+          "description": "Real analysis is calculus done rigorously — going back to every intuitive idea from that subtopic (a limit, a derivative, an integral) and proving, with total precision, exactly when and why they work, including the edge cases where intuition quietly breaks down.",
+          "lessons": [
+            "MATH-L5-05-01",
+            "MATH-L4-01-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D06-15",
+          "name": "Complex analysis",
+          "description": "Complex numbers extend the number line into a plane by introducing i, defined as a number whose square is −1 — which sounds like a trick until it turns out that functions built from complex numbers behave with a smoothness and predictability that real-number functions never quite achieve, which is why this subtopic is sometimes called the most elegant corner of undergraduate mathematics.",
+          "lessons": [
+            "MATH-L5-06-01"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D06-16",
+          "name": "Differential equations",
+          "description": "A differential equation doesn't ask for a number — it asks for a whole function, defined by a relationship between the function and its own rate of change.",
+          "lessons": [
+            "MATH-L5-02-01",
+            "MATH-L5-02-02",
+            "MATH-L5-02-03"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D06-17",
+          "name": "Numerical mathematics",
+          "description": "Most real equations can't be solved exactly with a clean formula — numerical mathematics is the discipline of getting an answer that's provably close enough anyway, using repeated approximation rather than an exact solution.",
+          "lessons": [
+            "MATH-L5-04-01",
+            "MATH-L5-04-02",
+            "MATH-L5-04-03"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D06-18",
+          "name": "Mathematical logic",
+          "description": "Mathematical logic turns the informal \"logic and proof\" from this domain's very first subtopic into its own formal object of study.",
+          "lessons": [
+            "MATH-L5-03-01",
+            "MATH-L5-08-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D06-19",
+          "name": "Optimization",
+          "description": "Optimization asks a single practical question in many disguises: given some freedom to choose, and some rules constraining that choice, what choice makes an outcome as good (or as cheap, or as fast) as possible?",
+          "lessons": [
+            "MATH-L4-01-03",
+            "MATH-L5-01-02",
+            "MATH-L5-04-03"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D06-20",
+          "name": "Applied mathematics",
+          "description": "Applied mathematics takes tools from everywhere else in this domain and points them at a specific real-world system — an epidemic's spread, a population's growth, an option's price — building a model simple enough to solve or simulate, but faithful enough to the real system that its predictions are worth trusting.",
+          "lessons": [
+            "MATH-L5-06-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D06-21",
+          "name": "Mathematical research",
+          "description": "The final subtopic is about mathematics as an ongoing human activity rather than a finished body of facts: a conjecture is a claim believed true but not yet proven, and some of the field's most famous problems stayed open for centuries (Fermat's Last Theorem took over 350 years) — a reminder that this entire domain, for all its rigor, is still an active frontier, not a closed book.",
+          "lessons": [
+            "MATH-L5-03-03",
+            "MATH-L5-06-03"
+          ],
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "name": "Natural Sciences",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive2_domains/07_Natural_Sciences_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D07-01",
+          "name": "Scientific foundations",
+          "description": "The scientific method is less a rigid recipe than a discipline for not fooling yourself: observe something, propose an explanation precise enough to be wrong, then design a test that could actually show it's wrong if it is.",
+          "lessons": [
+            "SCI-L0-01-01",
+            "SCI-L0-01-03",
+            "SCI-L4-05-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D07-02",
+          "name": "Physics",
+          "description": "Physics is the search for the smallest number of rules that explain the largest range of physical behavior, and its history is largely a story of those rules getting replaced by deeper ones at new scales.",
+          "lessons": [
+            "SCI-L3-01-01",
+            "SCI-L4-01-02",
+            "SCI-L5-01-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D07-03",
+          "name": "Chemistry",
+          "description": "Chemistry studies what happens when atoms rearrange themselves into new combinations.",
+          "lessons": [
+            "SCI-L2-02-01",
+            "SCI-L3-02-01",
+            "SCI-L4-02-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D07-04",
+          "name": "Biology",
+          "description": "Biology's organizing idea, stated by geneticist Theodosius Dobzhansky, is that nothing in it makes sense except in the light of evolution — every other subtopic here is easier to understand once it's clear that living systems are shaped by differential survival and reproduction over many generations, not designed from scratch.",
+          "lessons": [
+            "SCI-L2-01-01",
+            "SCI-L3-03-01",
+            "SCI-L3-03-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D07-05",
+          "name": "Earth science",
+          "description": "Earth science studies the planet as a set of interacting physical systems operating on timescales far outside ordinary human experience — plate tectonics alone, the slow drift of continental plates over millions of years, quietly explains why earthquakes, volcanoes, and mountain ranges cluster along the same lines on a map.",
+          "lessons": [
+            "SCI-L2-04-01",
+            "SCI-L3-04-01",
+            "SCI-L4-04-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D07-06",
+          "name": "Environmental science",
+          "description": "Environmental science applies biology, chemistry, and Earth science together to one specific, high-stakes question: how human activity and natural systems affect each other.",
+          "lessons": [
+            "SCI-L3-04-02",
+            "SCI-L3-04-03",
+            "SCI-L5-06-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D07-07",
+          "name": "Astronomy",
+          "description": "Astronomy studies everything beyond Earth's atmosphere, almost entirely by observing light (and, more recently, other signals like gravitational waves) rather than by direct contact — which makes observational astronomy's instruments and techniques just as central to the subtopic as the objects being studied.",
+          "lessons": [
+            "SCI-L2-04-03",
+            "SCI-L4-04-01",
+            "SCI-L5-10-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D07-08",
+          "name": "Interdisciplinary sciences",
+          "description": "The final subtopic names the places where two of this domain's own sciences fuse so thoroughly that the combination gets its own name — biochemistry (chemistry of living systems), geophysics (physics applied to the Earth), astrophysics (physics applied to the cosmos), environmental chemistry (chemistry applied to natural systems).",
+          "lessons": [
+            "SCI-L5-03-01",
+            "SCI-L5-06-01"
+          ],
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "name": "Social Sciences & Humanities",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/08_Social_Sciences_and_Humanities_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D08-01",
+          "name": "History",
+          "description": "Historiography — the study of how history itself is written and interpreted — matters because every historical account is necessarily a selection and interpretation of evidence, made by someone with their own vantage point; two careful historians working from the same primary sources can still produce meaningfully different accounts, and recognizing why is itself a historical skill.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D08-02",
+          "name": "Geography",
+          "description": "Physical geography (landforms, climate, ecosystems) and human geography (how people organize space, settle, and move) are two long-separate halves of the same discipline that increasingly overlap, especially around how physical geography shapes human settlement patterns and how human activity reshapes physical landscapes in turn.",
+          "lessons": [
+            "SCI-L3-04-01",
+            "SCI-L2-04-01",
+            "SCI-L4-03-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D08-03",
+          "name": "Anthropology",
+          "description": "Cultural anthropology's central method, participant observation — living within a community being studied rather than only observing from outside — was pioneered specifically because outside observation alone reliably missed meanings that were only visible from within a culture's own frame of reference.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D08-04",
+          "name": "Sociology",
+          "description": "Social stratification describes how societies organize people into a hierarchy (by wealth, status, or power), and one of sociology's most durable findings is that this stratification tends to reproduce itself across generations through mechanisms — access to education, social networks, cultural norms — that are often invisible to the people benefiting from or constrained by them.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D08-05",
+          "name": "Psychology",
+          "description": "Developmental psychology (Domain 1's territory) and clinical psychology are often confused by newcomers to the field; the former studies normal, typical change across the lifespan, while the latter focuses on diagnosing and treating psychological disorders — related but distinctly different enterprises within the same broader discipline.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D08-06",
+          "name": "Philosophy",
+          "description": "Epistemology (the study of what knowledge is and how it's justified) and metaphysics (the study of what fundamentally exists) are philosophy's two oldest branches, and most other branches — ethics, political philosophy, logic — end up depending on assumptions from one or both, whether or not that dependence is made explicit.",
+          "lessons": [
+            "MATH-L5-03-01",
+            "MATH-L5-08-02",
+            "LANG-L5-01-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D08-07",
+          "name": "Political science",
+          "description": "Comparative politics studies political systems by systematically comparing them against each other — why do some democracies remain stable while others collapse, why do some authoritarian systems persist for decades — using the same comparative logic a scientist would use to isolate what factor actually explains a difference in outcome.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D08-08",
+          "name": "Economics",
+          "description": "Behavioral economics emerged specifically from documenting systematic ways real human decision-making departs from the purely rational actor that classical economic models assumed, including predictable biases like weighing losses more heavily than equivalent gains — a finding influential enough to help win its discoverers a Nobel Prize.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D08-09",
+          "name": "Religious studies",
+          "description": "Comparative religion studies traditions without presupposing any one of them is correct, looking instead at shared structural features — creation narratives, moral codes, ritual practice, concepts of an afterlife — that recur across traditions with no historical contact, alongside the equally interesting features that don't recur at all.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D08-10",
+          "name": "Archaeology",
+          "description": "Dating techniques like radiocarbon dating (measuring the decay of a radioactive isotope present in all living things) let archaeologists assign approximate ages to organic material with a precision that simple stratigraphy — layers of soil, with deeper generally meaning older — can't achieve on its own.",
+          "lessons": [
+            "SCI-L4-04-03",
+            "SCI-L2-04-02",
+            "SCI-L0-04-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D08-11",
+          "name": "Cultural studies",
+          "description": "Subculture analysis treats groups defined by shared style, values, or practice (not necessarily shared ethnicity or nationality) as legitimate objects of serious study, examining how such groups form identity partly through visible contrast with a surrounding mainstream culture.",
+          "lessons": [
+            "LANG-L4-02-02",
+            "LANG-L3-05-02",
+            "LANG-L3-02-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D08-12",
+          "name": "Ethics",
+          "description": "Normative ethics (what makes an action right or wrong) and metaethics (what \"right\" and \"wrong\" even mean as concepts, and whether moral claims can be true at all) are a level apart from each other — two people can agree on every normative ethical question while still disagreeing sharply at the metaethical level about why morality works the way it does.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D08-13",
+          "name": "Linguistics",
+          "description": "Sociolinguistics studies how language varies systematically with social factors — region, class, age, identity — treating features often dismissed as \"incorrect\" grammar (like double negatives in certain English dialects) as internally consistent rule systems in their own right, not degraded versions of a single correct standard.",
+          "lessons": [
+            "LANG-L4-01-01",
+            "LANG-L4-01-02",
+            "LANG-L4-01-03"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D08-14",
+          "name": "Human geography",
+          "description": "Urban geography studies why cities take the shapes they do — a dense core surrounded by rings of different land use is a pattern that recurs across very different cultures and eras, suggesting economic and transportation forces that operate somewhat independently of any particular culture's specific values.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "name": "Computing & Information Technology",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive2_domains/09_Computing_and_IT_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D09-01",
+          "name": "Computer fundamentals",
+          "description": "Everything a computer does eventually reduces to two states — on or off, one or zero — and binary is simply counting using only those two symbols instead of ten.",
+          "lessons": [
+            "PROG-L0-03-01",
+            "PROG-L0-03-03",
+            "PROG-L5-07-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-02",
+          "name": "Operating systems",
+          "description": "An operating system's core job is sharing a computer's limited resources among many programs that all behave as if they have the machine to themselves.",
+          "lessons": [
+            "PROG-L3-02-01",
+            "PROG-L3-02-02",
+            "PROG-L4-06-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-03",
+          "name": "Networking",
+          "description": "Networking is the discipline of getting a message from one computer to another correctly, even when the two machines have never directly touched each other and the message travels through many intermediate devices along the way.",
+          "lessons": [
+            "PROG-L4-01-01",
+            "PROG-L4-01-02",
+            "PROG-L4-01-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-04",
+          "name": "Programming",
+          "description": "Programming is giving a computer precise, unambiguous instructions, one at a time, in an order that produces the desired result.",
+          "lessons": [
+            "PROG-L0-04-02",
+            "PROG-L1-02-01",
+            "PROG-L2-02-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-05",
+          "name": "Algorithms and data structures",
+          "description": "An algorithm is a step-by-step procedure for solving a specific problem, and a data structure is a way of arranging information so a given algorithm can use it efficiently — the two are almost always chosen together, not separately.",
+          "lessons": [
+            "PROG-L0-01-01",
+            "PROG-L2-01-01",
+            "PROG-L5-01-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-06",
+          "name": "Databases",
+          "description": "A database exists because keeping large amounts of structured information in plain files quickly becomes unreliable and slow to search.",
+          "lessons": [
+            "PROG-L2-04-01",
+            "PROG-L2-04-02",
+            "PROG-L2-04-03"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D09-07",
+          "name": "Web development",
+          "description": "A web page splits naturally into three questions: what's on it (HTML), how does it look (CSS), and how does it respond when someone interacts with it (JavaScript).",
+          "lessons": [
+            "PROG-L2-03-01",
+            "PROG-L2-03-02",
+            "PROG-L2-03-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-08",
+          "name": "Software engineering",
+          "description": "Where Programming is about writing instructions that work once, software engineering is about writing instructions that keep working as a project grows, changes, and gets touched by more than one person.",
+          "lessons": [
+            "PROG-L3-03-01",
+            "PROG-L3-03-03",
+            "PROG-L4-03-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-09",
+          "name": "Computer architecture",
+          "description": "Computer architecture studies how the physical hardware from Computer fundamentals is organized to actually execute a program's instructions quickly.",
+          "lessons": [
+            "PROG-L3-01-01",
+            "PROG-L4-05-01",
+            "PROG-L5-07-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-10",
+          "name": "Cybersecurity",
+          "description": "Cybersecurity is best understood as applied risk management for computer systems, not a collection of tricks — threat modeling means systematically asking \"what could go wrong here, and how bad would it be\" before building any defense.",
+          "lessons": [
+            "PROG-L4-02-01",
+            "PROG-L4-02-02",
+            "PROG-L3-05-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-11",
+          "name": "Artificial intelligence",
+          "description": "Artificial intelligence, in its broadest and oldest sense, is the attempt to get a computer to choose good actions in situations too complex to hand-code a direct answer for.",
+          "lessons": [
+            "PROG-L5-01-03",
+            "PROG-L5-04-01",
+            "PROG-L5-04-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-12",
+          "name": "Machine learning",
+          "description": "Machine learning flips the usual programming relationship: instead of a person writing exact rules, the system is shown many examples and learns a rule that fits them, then applies that rule to new, unseen cases.",
+          "lessons": [
+            "PROG-L5-04-01",
+            "PROG-L5-04-02",
+            "PROG-L5-04-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-13",
+          "name": "Computer graphics",
+          "description": "Computer graphics is Domain 6's linear algebra — matrices, vectors — applied to turning a description of a scene into an actual picture on a screen.",
+          "lessons": [
+            "PROG-L5-06-01",
+            "MATH-L4-04-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-14",
+          "name": "Game development",
+          "description": "Game development pulls together nearly every other Computing & IT subtopic at once — graphics to render the world, physics to make it behave believably, AI to control non-player characters, and software engineering to keep the whole thing manageable as it grows.",
+          "lessons": [
+            "PROG-L0-04-03",
+            "PROG-L5-06-01",
+            "PROG-L5-06-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-15",
+          "name": "Distributed systems",
+          "description": "A distributed system is many separate computers cooperating to act like one larger, more reliable system — which introduces a problem that doesn't exist on a single machine: what happens when one of those computers fails, or two of them briefly disagree about the current state of things?",
+          "lessons": [
+            "PROG-L5-03-01",
+            "PROG-L5-03-02",
+            "PROG-L5-03-03"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D09-16",
+          "name": "Cloud computing",
+          "description": "Cloud computing is renting someone else's computers, organized so that the resources available to a program can grow or shrink automatically as demand changes.",
+          "lessons": [
+            "PROG-L4-04-01",
+            "PROG-L4-04-02",
+            "PROG-L4-04-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-17",
+          "name": "Embedded systems",
+          "description": "An embedded system is a computer built into a larger device to do one specific job — the chip inside a microwave or a car's anti-lock brakes — rather than a general-purpose machine running many different programs.",
+          "lessons": [
+            "PROG-L5-07-01",
+            "PROG-L5-07-02",
+            "PROG-L4-06-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-18",
+          "name": "Robotics",
+          "description": "Robotics connects software directly to the physical world: sensors let a robot perceive its surroundings, actuators (motors, servos) let it act on them, and a control system is the logic deciding, continuously, how to turn sensor readings into actuator commands.",
+          "lessons": [
+            "PROG-L2-02-04",
+            "PROG-L5-07-01",
+            "PROG-L5-07-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D09-19",
+          "name": "Computer science research",
+          "description": "The final subtopic treats computing the way Domain 6 treats mathematical research — as a living field with genuinely unsolved questions, not a finished body of settled technique.",
+          "lessons": [
+            "PROG-L5-01-03",
+            "SCI-L5-04-03"
+          ],
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "name": "Engineering & Technology",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/10_Engineering_and_Technology_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D10-01",
+          "name": "Engineering foundations",
+          "description": "Engineering turns Domain 7's physics and Domain 6's mathematics into things that get built, and the design process is the general recipe underneath every branch that follows: define the problem precisely, generate several candidate solutions rather than committing to the first idea, prototype the most promising ones cheaply, test them against reality, and revise.",
+          "lessons": [
+            "PROG-L0-02-01",
+            "SCI-L4-05-02",
+            "PROG-L5-07-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D10-02",
+          "name": "Mechanical engineering",
+          "description": "Mechanical engineering applies physics to things that move or that fluids move through — mechanics of materials asks how much a given material bends, stretches, or breaks under load, which is the difference between a bridge that's merely cheap and one that's cheap and still standing in twenty years.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D10-03",
+          "name": "Electrical engineering",
+          "description": "Electrical engineering is Domain 7's electromagnetism made practical: circuit analysis predicts how voltage and current behave in a specific arrangement of components before it's ever built, power systems scale those same principles up to generating and distributing electricity across a country, and signal processing treats information itself (audio, images, data) as a kind of electrical signal that can be filtered, compressed, or transformed.",
+          "lessons": [
+            "SCI-L2-03-01",
+            "SCI-L2-03-02",
+            "SCI-L4-01-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D10-04",
+          "name": "Electronics",
+          "description": "Electronics narrows electrical engineering to small-scale components and the chips built from them.",
+          "lessons": [
+            "SCI-L2-03-01",
+            "SCI-L2-03-03",
+            "SCI-L5-09-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D10-05",
+          "name": "Civil engineering",
+          "description": "Civil engineering designs the shared physical infrastructure a society runs on — structural engineering focuses on buildings and bridges staying standing; geotechnical engineering asks whether the ground underneath can actually support them, since a perfect structure on unstable soil will still fail; transportation engineering designs how people and goods move between all of it.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D10-06",
+          "name": "Chemical engineering",
+          "description": "Chemical engineering takes Domain 7's chemistry from a lab-scale reaction to an industrial-scale process, and mass and energy balances are the central tool for that jump: tracking exactly how much material and energy enters and leaves every stage of a process, the same bookkeeping idea as chemistry's stoichiometry but applied to an entire factory instead of a single reaction.",
+          "lessons": [
+            "SCI-L3-02-03",
+            "SCI-L4-02-02",
+            "SCI-L4-02-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D10-07",
+          "name": "Aerospace engineering",
+          "description": "Aerospace engineering combines mechanical engineering's fluid mechanics (as aerodynamics, specifically how air flows around a moving vehicle) with propulsion (how to generate enough thrust to move against that air, or escape the atmosphere entirely) and flight mechanics (how the vehicle actually behaves and is controlled once airborne).",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D10-08",
+          "name": "Biomedical engineering",
+          "description": "Biomedical engineering applies the rest of this domain to the human body specifically — biomechanics treats bones, joints, and muscles as a mechanical system worth analyzing the same way a bridge would be; medical imaging adapts physics (X-rays, magnetic fields, ultrasound) to see inside a living body without surgery; biomaterials and prosthetics design things meant to replace or repair part of that body, which adds a constraint almost no other engineering subtopic has to fully solve: the material also has to be safe for living tissue to touch for years at a time.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D10-09",
+          "name": "Materials engineering",
+          "description": "Every other engineering subtopic eventually runs into the same question — what should this actually be made of — and materials engineering is where that question gets studied directly.",
+          "lessons": [
+            "SCI-L5-02-02",
+            "SCI-L5-05-02",
+            "SCI-L5-09-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D10-10",
+          "name": "Environmental engineering",
+          "description": "Environmental engineering designs the systems that keep Domain 7's environmental science concerns from becoming a crisis — water treatment and air quality control are large-scale, deliberately engineered versions of basic chemistry and filtration, applied at the scale of an entire city's water or air supply, and environmental impact assessment is the discipline of predicting a project's environmental effects before it's built rather than discovering them afterward.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D10-11",
+          "name": "Systems engineering",
+          "description": "Where the other engineering subtopics focus on one physical discipline, systems engineering focuses on making many different subsystems — built by different teams, sometimes in different disciplines entirely — work correctly together as one whole.",
+          "lessons": [
+            "PROG-L4-03-01",
+            "PROG-L5-03-01",
+            "PROG-L5-07-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D10-12",
+          "name": "Software engineering",
+          "description": "(Identical subtopic to Domain 9 — full treatment in 09_Computing_and_IT_full_depth.md.) In this domain's context: software is just one more subsystem a modern engineered product depends on, alongside its mechanical and electrical parts, which is why it's listed in both domains rather than only one.",
+          "lessons": [
+            "PROG-L3-03-01",
+            "PROG-L3-03-03",
+            "PROG-L4-03-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D10-13",
+          "name": "Robotics",
+          "description": "(Identical subtopic to Domain 9 — full treatment in 09_Computing_and_IT_full_depth.md.) Here the emphasis sits on the physical half of a robot — the arms, legs, or wheels — where Domain 9's version focuses more on the control software.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D10-14",
+          "name": "Manufacturing",
+          "description": "Manufacturing is the step after a design is finished: turning a single prototype into many identical, reliable copies.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D10-15",
+          "name": "Mechatronics",
+          "description": "Mechatronics is the deliberate, named fusion of mechanical engineering, electronics, and software into one system — sensors give the system information about its surroundings, actuators let it act on them, and embedded control (overlapping directly with Domain 9's embedded systems) is the software deciding, in real time, how to turn one into the other.",
+          "lessons": [
+            "SCI-L2-03-01",
+            "PROG-L2-02-04",
+            "PROG-L5-07-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D10-16",
+          "name": "Emerging technologies",
+          "description": "The final subtopic is this domain's forward-looking edge — nanotechnology works at the scale of individual molecules; additive manufacturing (3D printing) builds objects up layer by layer instead of cutting them down from a larger block; renewable energy tech and autonomous systems apply nearly everything else in this domain (materials, electrical, mechanical, software) to two of engineering's more active current frontiers.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "name": "Arts & Creative Studies",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/11_Arts_and_Creative_Studies_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D11-01",
+          "name": "Visual art",
+          "description": "Color theory's core practical tool is the color wheel, which organizes colors by their relationships — complementary colors (opposite each other) create vibrant contrast when paired, while analogous colors (next to each other) create harmony, and nearly every effective color scheme in painting, design, or film can be traced back to one of a small number of these relationships.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D11-02",
+          "name": "Music",
+          "description": "Music theory's foundation is the relationship between consonance (intervals that sound stable and resolved) and dissonance (intervals that sound tense and want to resolve) — a piece of music's emotional arc is substantially built from setting up dissonance and then resolving it, which is why a chord progression that never introduces any tension can sound pleasant but also flat and unmemorable.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D11-03",
+          "name": "Theater",
+          "description": "Acting technique split sharply in the 20th century between approaches emphasizing external technique (precise, repeatable physical and vocal choices) and approaches like Stanislavski's system and its descendants (emphasizing a performer's internal emotional truth) — most working actors today blend both rather than choosing one exclusively.",
+          "lessons": [
+            "LANG-L3-05-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D11-04",
+          "name": "Dance",
+          "description": "Choreography is frequently described as the spatial and temporal equivalent of sentence structure in writing — a sequence of movements builds meaning through rhythm, repetition, and variation the same way a sentence builds meaning through word order and emphasis, which is why dance can communicate without language at all.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D11-05",
+          "name": "Film",
+          "description": "Editing is where much of a film's meaning actually gets made, not just where footage gets assembled — the same two shots placed in a different order, or held for a different length of time, can imply an entirely different relationship between the people or events shown, an effect filmmakers have exploited deliberately since the earliest days of cinema.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D11-06",
+          "name": "Writing",
+          "description": "Narrative structure's most common underlying shape — setup, rising tension, climax, resolution — recurs across cultures and eras independently enough that some scholars argue it reflects something about how human attention and memory naturally organize a sequence of events, not just a learned literary convention.",
+          "lessons": [
+            "LANG-L2-03-01",
+            "LANG-L3-03-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D11-07",
+          "name": "Design",
+          "description": "Typography is often the most-overlooked design decision with the most actual impact on whether a piece of text gets read at all — factors like line length, spacing, and contrast measurably affect reading speed and comprehension well before any question of which typeface \"looks nice.\"",
+          "lessons": [
+            "PROG-L2-03-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D11-08",
+          "name": "Digital media",
+          "description": "Motion graphics sits specifically at the intersection of Design's visual principles and Film's temporal/editing principles, applying typography and color theory to content that moves and changes over time rather than staying fixed on a single static page.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "name": "Health, Physical & Life Skills",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/12_Health_Physical_and_Life_Skills_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D12-01",
+          "name": "Physical education",
+          "description": "Motor skill development in children follows a reasonably predictable sequence (large muscle groups and gross movements before fine motor control, simple single movements before combined ones), which is why physical education curricula are typically sequenced by age rather than by sport.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D12-02",
+          "name": "Nutrition",
+          "description": "Macronutrients (carbohydrates, protein, fat — the nutrients the body needs in large quantities for energy and growth) and micronutrients (vitamins and minerals needed in much smaller quantities but still essential) serve different biological roles, and a diet can be adequate in one category while deficient in the other, which is why \"enough calories\" and \"good nutrition\" aren't the same claim.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D12-03",
+          "name": "Personal health",
+          "description": "Preventive care — routine checkups and screenings done before any symptom appears — catches many conditions at a stage where treatment is simpler and more effective than waiting for symptoms to prompt a visit, the basic logic behind most public health recommendations for regular screening.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D12-04",
+          "name": "First aid",
+          "description": "The first few minutes after a medical emergency, before professional help arrives, meaningfully affect outcomes for several common emergencies (cardiac arrest, severe bleeding, choking), which is the entire rationale for first aid as a subject taught to non-medical people rather than left solely to professionals.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D12-05",
+          "name": "Sleep and recovery",
+          "description": "Sleep occurs in distinct cycles (including REM and several stages of non-REM sleep), each associated with different physiological functions — some stages are more associated with physical recovery, others with the kind of memory consolidation Domain 2 covers — which is why both total sleep time and the uninterrupted cycling through these stages matter for how rested a person actually feels.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D12-06",
+          "name": "Everyday life skills",
+          "description": "Budgeting's most basic and most frequently skipped step is simply tracking where money actually goes for a period before trying to change anything, since most people's mental estimate of their own spending pattern, especially in small recurring categories, is measurably inaccurate until it's actually recorded.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "name": "Civics, Society & Global Studies",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/13_Civics_Society_and_Global_Studies_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D13-01",
+          "name": "Government",
+          "description": "The separation of powers into distinct branches (commonly executive, legislative, judicial) was designed specifically so that no single branch could accumulate enough power to act without meaningful check from the others — a structural solution to a problem of trust, not merely an organizational convenience.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D13-02",
+          "name": "Law",
+          "description": "The distinction between civil law (disputes between private parties, typically resolved with compensation) and criminal law (offenses against the state itself, which can result in punishment including imprisonment) explains why the same underlying act can sometimes produce two separate legal proceedings with different standards of proof and different possible outcomes.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D13-03",
+          "name": "Citizenship",
+          "description": "Civic participation beyond voting — attending public meetings, serving on local boards, engaging with representatives between elections — has a measurably larger effect on local government decisions than voting alone, simply because far fewer people do it, making each instance of participation proportionally more influential.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D13-04",
+          "name": "International relations",
+          "description": "Diplomacy exists largely as an alternative to the use of force for resolving disagreements between states, and international organizations (built over the past century) attempt to formalize diplomatic norms into standing institutions rather than relying entirely on ad hoc negotiation between any two states each time a conflict arises.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D13-05",
+          "name": "Human rights",
+          "description": "The modern international human rights framework, substantially built after 1945, represents a specific and historically unusual claim: that certain protections belong to individuals simply by virtue of being human, independent of what any particular government chooses to grant its own citizens — a claim that remains contested in practice even where it's formally accepted.",
+          "lessons": [
+            "LANG-L5-02-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D13-06",
+          "name": "Global systems",
+          "description": "Global trade systems create a specific, well-documented trade-off: increased economic interdependence tends to increase aggregate wealth across trading partners while also increasing vulnerability to disruptions anywhere in the connected system, a trade-off that became highly visible during supply-chain disruptions in the early 2020s.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "name": "Business, Economics & Finance",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/14_Business_Economics_and_Finance_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D14-01",
+          "name": "Economics",
+          "description": "Microeconomics (how individual people and firms make decisions, and how prices form in specific markets) and macroeconomics (how an entire economy behaves in aggregate — inflation, unemployment, overall growth) ask questions at genuinely different scales, and a policy that makes sense from one perspective can look different from the other, a frequent source of disagreement between economists who aren't actually contradicting each other so much as answering different questions.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D14-02",
+          "name": "Accounting",
+          "description": "A balance sheet works because of one simple identity that must always hold exactly: assets equal liabilities plus equity — every single transaction a business records has to keep that equation balanced, which is the entire reason it's called \"double-entry\" bookkeeping and the mechanism that makes an error somewhere in the books detectable at all.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D14-03",
+          "name": "Finance",
+          "description": "The time value of money — the principle that a dollar today is worth more than a dollar received a year from now, because today's dollar can be invested and grow in the meantime — underlies nearly every calculation in finance, from loan payments to retirement planning to how a company decides whether a long-term investment is worth making.",
+          "lessons": [
+            "MATH-L3-02-03",
+            "MATH-L1-01-03",
+            "MATH-L1-01-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D14-04",
+          "name": "Entrepreneurship",
+          "description": "Market validation — testing whether people will actually pay for a product idea before building the full product — exists specifically because founder enthusiasm for an idea is a famously unreliable predictor of whether customers will actually want it, and cheap, fast validation methods (a landing page, a small pre-order campaign) catch many non-viable ideas before they consume serious time or money.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D14-05",
+          "name": "Management",
+          "description": "Situational leadership theory holds that the most effective leadership style depends on a given team member's specific competence and commitment for a specific task, not on one fixed personal leadership style applied uniformly — the same manager should lead a confident expert differently than a motivated novice, even on the same project.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D14-06",
+          "name": "Marketing",
+          "description": "Market research exists to replace assumption with evidence about what customers actually want and will respond to, and the most common, costly marketing mistake is skipping it: building a campaign around what a company believes its customers think, rather than what research shows they actually think.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D14-07",
+          "name": "Business law",
+          "description": "A contract is legally binding once it has three specific elements — an offer, an acceptance of that offer, and consideration (something of value exchanged by both sides) — and the absence of any one of the three, however much two parties might have discussed and intended an agreement, generally means no enforceable contract exists.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "name": "Research & Scholarship",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/15_Research_and_Scholarship_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D15-01",
+          "name": "Research methods",
+          "description": "Qualitative methods (which produce rich, descriptive, non-numerical data — interviews, observations) and quantitative methods (which produce numerical data suited to statistical analysis) answer different kinds of questions well: qualitative methods are generally better for understanding why or how something happens, quantitative methods for measuring how much or how often, and mixed-methods research deliberately combines both to answer questions neither alone could fully address.",
+          "lessons": [
+            "SCI-L5-04-03",
+            "LANG-L4-04-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D15-02",
+          "name": "Academic writing",
+          "description": "Thesis structure in most academic fields follows a recognizable arc — state a claim, situate it against existing work, present evidence, address counterarguments, conclude — that exists specifically to make a written argument easy for another expert to evaluate and challenge, not just to present information.",
+          "lessons": [
+            "LANG-L3-03-03",
+            "LANG-L4-04-01",
+            "LANG-L4-04-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D15-03",
+          "name": "Statistics",
+          "description": "(Identical subtopic to Domain 6 — full treatment in 06_Mathematics_full_depth.md.) In this domain's context: statistics is the specific toolkit that turns Research methods' raw data collection into a defensible, checkable claim about what that data actually shows.",
+          "lessons": [
+            "MATH-L4-03-02",
+            "MATH-L4-03-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D15-04",
+          "name": "Literature review",
+          "description": "A systematic review follows an explicit, reproducible search and inclusion process (defined search terms, defined databases, defined criteria for which studies count) specifically so that another researcher following the same process would find largely the same set of sources — which distinguishes it from an ordinary literature summary that simply cites whatever sources the author happened to find.",
+          "lessons": [
+            "LANG-L4-04-01"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D15-05",
+          "name": "Experimental design",
+          "description": "A control group exists to answer one specific question: would the outcome have happened anyway, without the intervention being tested?",
+          "lessons": [
+            "SCI-L4-05-02",
+            "SCI-L5-04-03"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D15-06",
+          "name": "Data analysis",
+          "description": "Data cleaning — finding and correcting errors, duplicates, and inconsistencies in raw data before any analysis begins — routinely takes longer than the analysis itself in real research, and skipping or rushing it is one of the most common sources of ultimately wrong conclusions, however sophisticated the subsequent statistical analysis.",
+          "lessons": [
+            "MATH-L4-03-02",
+            "SCI-L4-05-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D15-07",
+          "name": "Publication",
+          "description": "Peer review — having other experts in the same field evaluate a study before it's published — exists to catch errors, gaps, and overstated claims that an author, close to their own work, is poorly positioned to catch themselves; it's an imperfect filter, but it remains the primary quality check in most of the scientific publication system.",
+          "lessons": [
+            "LANG-L4-04-03",
+            "SCI-L5-04-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D15-08",
+          "name": "Scientific communication",
+          "description": "Translating a technical finding for a general audience requires a different kind of precision than the original technical writing, not less precision — the goal is choosing which caveats and nuances genuinely change what a non-expert should conclude, versus which can be set aside without distorting the finding, a judgment call that often gets made poorly in practice.",
+          "lessons": [
+            "SCI-L5-06-03",
+            "LANG-L3-03-01"
+          ],
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "name": "Practical & Vocational Education",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/16_Practical_and_Vocational_Education_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D16-01",
+          "name": "Manufacturing",
+          "description": "(Identical subtopic to Domain 10 — full treatment in 10_Engineering_and_Technology_full_depth.md.) In this domain's context: the same manufacturing processes and quality-control principles apply whether the setting is a large industrial engineering operation or a smaller vocational production shop.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D16-02",
+          "name": "Construction",
+          "description": "Building codes exist as the codified, legally enforceable minimum standard distilled from decades of structural failures and their investigated causes — a code requirement that looks like arbitrary bureaucracy to an outsider is very often a direct response to a specific, documented way buildings have previously failed and hurt people.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D16-03",
+          "name": "Agriculture",
+          "description": "Soil science underlies nearly everything else in this subtopic cluster, since soil composition and health determine what can be grown, how much water and fertilizer are actually needed, and how sustainable a given piece of farmland is over the long term rather than just the current season.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D16-04",
+          "name": "Culinary arts",
+          "description": "Knife skills are taught first in professional culinary training not for their own sake but because consistent, uniform cuts cook at a consistent, predictable rate — inconsistent piece sizes are one of the most common reasons a dish cooks unevenly, independent of how good the actual recipe is.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D16-05",
+          "name": "Automotive",
+          "description": "Vehicle diagnostics has shifted dramatically from mechanical intuition and sound toward reading standardized electronic error codes from a vehicle's onboard computer, which is why automotive technician training increasingly resembles Domain 9's computing and embedded-systems content as much as classical mechanical engineering.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D16-06",
+          "name": "Electronics",
+          "description": "(Identical subtopic to Domain 10 — full treatment in 10_Engineering_and_Technology_full_depth.md.) In this domain's context: the same analog/digital circuit fundamentals apply whether the setting is an engineering degree program or a vocational electronics-technician track.",
+          "lessons": [
+            "SCI-L2-03-01",
+            "SCI-L2-03-03",
+            "SCI-L5-09-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D16-07",
+          "name": "Skilled trades",
+          "description": "Apprenticeship — learning a trade through paid, supervised, on-the-job work under an experienced practitioner, rather than only classroom instruction — remains the dominant and most effective training model across skilled trades precisely because so much of trade competence is tacit knowledge, hard to transmit through description alone and best transmitted through guided practice.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D16-08",
+          "name": "Technical careers",
+          "description": "Certification pathways in technical trades typically combine a defined amount of supervised work experience with a standardized exam, a structure meant to verify both the practical competence that comes only from real work and the theoretical knowledge that a classroom or self-study can verify directly.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "name": "Interdisciplinary Studies",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/17_Interdisciplinary_Studies_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D17-01",
+          "name": "Computational biology",
+          "description": "Sequence alignment — comparing DNA or protein sequences to find regions of similarity — is computationally hard enough at full genome scale that specialized algorithms (rather than brute-force comparison) were a prerequisite for the field becoming practical at all, making this one of the clearest examples of Domain 9's algorithms directly enabling an entire area of Domain 7's biology.",
+          "lessons": [
+            "SCI-L5-03-01"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D17-02",
+          "name": "Cognitive science",
+          "description": "The field emerged specifically from the recognition that understanding the mind might require combining psychology, computer science, linguistics, philosophy, and neuroscience simultaneously, rather than any one of those fields working in isolation — computational models of cognition in particular treat mental processes as a kind of information processing that can be modeled and tested the way a computer program can.",
+          "lessons": [
+            "LANG-L4-01-03",
+            "SCI-L5-03-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D17-03",
+          "name": "Neuroscience",
+          "description": "Neurons communicate through both electrical signals within a cell and chemical signals (neurotransmitters) between cells — a hybrid system that explains why neuroscience draws equally on Domain 7's physics (for electrical signaling) and chemistry (for the neurotransmitter systems that drugs and disorders affecting mood and cognition typically target).",
+          "lessons": [
+            "SCI-L5-03-02",
+            "SCI-L5-11-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D17-04",
+          "name": "Bioengineering",
+          "description": "Tissue engineering attempts to grow functional, living replacement tissue outside the body, combining Domain 7's cell biology with Domain 10's materials engineering (the scaffolding structures cells grow on) — a genuinely new category of medical treatment that didn't fit cleanly into either parent field alone.",
+          "lessons": [
+            "SCI-L5-06-01",
+            "SCI-L2-01-02",
+            "SCI-L5-02-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D17-05",
+          "name": "Astrobiology",
+          "description": "The field studies the origins and possible distribution of life despite having, so far, exactly one confirmed example to study — Earth's own biology — which forces astrobiology to reason from general chemical and physical principles about what life requires, rather than from comparison across multiple known cases the way most other sciences can.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D17-06",
+          "name": "Environmental systems",
+          "description": "Systems thinking treats an ecosystem as an interconnected whole where changing one component (removing a predator species, for instance) can produce effects that ripple through many other parts of the system in ways that studying any single species in isolation would never predict.",
+          "lessons": [
+            "SCI-L3-04-02",
+            "SCI-L5-06-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D17-07",
+          "name": "Data science",
+          "description": "Data wrangling — cleaning, reshaping, and organizing raw data before any analysis — is frequently reported by working data scientists as consuming more time than the statistical modeling and machine learning that get far more attention, a close cousin of Domain 15's data-cleaning finding applied at larger scale.",
+          "lessons": [
+            "PROG-L5-04-01",
+            "PROG-L5-04-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D17-08",
+          "name": "Human-technology studies",
+          "description": "Human-computer interaction treats a system's usability as something to be measured and designed for directly, not assumed — the discovery that a technically correct interface can still be nearly unusable in practice drove much of the field's early development and remains its central, recurring lesson.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "name": "University & Advanced Specialization",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/18_University_and_Advanced_Specialization_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D18-01",
+          "name": "Undergraduate",
+          "description": "General education requirements — coursework outside a student's declared major — exist on the premise that broad exposure across disciplines produces better specialists later, not just better-rounded people; critics and defenders of the model disagree mainly about how much breadth actually serves that goal versus simply extending time to degree.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D18-02",
+          "name": "Graduate",
+          "description": "Comprehensive exams, typically sitting between coursework and independent research, exist to verify a student has mastered the field's existing body of knowledge before being trusted to extend that knowledge through original work — a checkpoint between learning what's known and attempting to discover what isn't.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D18-03",
+          "name": "Master's",
+          "description": "The split between thesis-based and coursework-only master's tracks reflects two different purposes for the same degree level: one preparing a student for further research (often toward a doctorate), the other building advanced applied competence for direct professional practice.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D18-04",
+          "name": "Doctoral",
+          "description": "A dissertation defense is structured specifically as a conversation in which a committee probes the edges and limitations of a candidate's work, not simply a presentation — the goal is confirming the candidate understands their own work's scope and limits as well as its contributions, which a one-way presentation couldn't reliably verify alone.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D18-05",
+          "name": "Postdoctoral",
+          "description": "Postdoctoral positions exist in a genuinely ambiguous institutional space — more independent than a graduate student, less permanent and autonomous than faculty — a structural ambiguity reflected in the position's own name, which only describes what comes before it rather than what it actually is.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D18-06",
+          "name": "Independent research",
+          "description": "Citizen science projects, in which members of the public without formal research credentials contribute real data collection or analysis to a research project, have grown substantially as digital tools lowered the cost of this kind of large-scale, distributed, non-institutional participation in actual research.",
+          "lessons": [
+            "LANG-L4-04-02",
+            "SCI-L5-04-03",
+            "SCI-L4-05-03"
+          ],
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "D19",
+      "name": "Assessment & Mastery",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/19_Assessment_and_Mastery_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D19-01",
+          "name": "Mastery definitions",
+          "description": "A proficiency scale that defines concrete, observable behaviors at each level (\"can solve this type of problem independently and explain the reasoning\") produces far more consistent, useful assessment than a scale defined only by vague labels like \"good\" or \"excellent,\" since the concrete version gives two different evaluators a much better chance of reaching the same judgment.",
+          "lessons": [
+            "SCI-L4-06-01"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D19-02",
+          "name": "Formative assessment",
+          "description": "An exit ticket — a short, quick check at the end of a lesson — is formative specifically because its purpose is informing what happens next in instruction, not assigning a grade; the same quiz given at the end of a unit instead, counted toward a final grade, becomes summative even though the content might be identical.",
+          "lessons": [
+            "SCI-L4-06-06"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D19-03",
+          "name": "Summative assessment",
+          "description": "Standardized testing's core trade-off is between comparability (every test-taker answers the same questions under the same conditions, allowing direct comparison) and authenticity (a fixed, often multiple-choice format rarely resembles how the skill being tested actually gets used in real contexts) — different assessment designs resolve this trade-off differently depending on which property matters more for a given purpose.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D19-04",
+          "name": "Performance assessment",
+          "description": "A practical demonstration asks a learner to actually do the thing being assessed (give a presentation, debug working code, treat a simulated patient) rather than answer questions about it, which catches gaps between declarative knowledge (knowing facts about a skill) and procedural competence (being able to perform it) that a written test alone often misses entirely.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D19-05",
+          "name": "Competency evidence",
+          "description": "A portfolio works as evidence of competency specifically because it shows a body of work accumulated over time rather than a single performance on one day, which smooths out the normal variance any one assessment captures and allows evaluation of growth, not just a final snapshot.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D19-06",
+          "name": "Transfer assessment",
+          "description": "Testing a skill in a context deliberately different from where it was taught is the single clearest way to distinguish a learner who has genuinely understood an underlying principle from one who has only memorized a specific procedure for a specific type of problem.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D19-07",
+          "name": "Progression gates",
+          "description": "A placement test — exactly the mechanism this project's own math generator uses — is a progression gate applied before instruction begins rather than after, answering \"where should this learner start\" instead of \"has this learner finished this unit,\" a subtly different but related use of the same underlying assessment logic.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D19-08",
+          "name": "Portfolio evidence",
+          "description": "A reflection statement accompanying a portfolio piece asks the learner to explain their own choices and what they'd do differently, turning the portfolio from a simple collection of finished work into direct evidence of the metacognitive skill Domain 2 covers — thinking productively about one's own thinking and decisions.",
+          "lessons": [],
+          "coverage": "none"
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "name": "Educational Infrastructure",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/20_Educational_Infrastructure_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D20-01",
+          "name": "Teacher development",
+          "description": "In-service professional development (ongoing training for already-practicing teachers) shows the strongest evidence of actually improving classroom outcomes when it's sustained over time and tied to a teacher's specific, current curriculum, rather than delivered as a single disconnected workshop day.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D20-02",
+          "name": "Learning environments",
+          "description": "Classroom design decisions as basic as seating arrangement measurably affect both student attention and the pattern of who talks to whom during discussion, which is why \"environmental psychology in education\" is treated as its own serious subtopic rather than dismissed as mere interior decorating.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D20-03",
+          "name": "Educational technology",
+          "description": "A learning management system's actual educational value depends almost entirely on how it's used rather than which platform is chosen — the same system can either passively host static files or actively structure retrieval practice and spaced review, and research consistently finds the usage pattern matters far more than the software brand.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D20-04",
+          "name": "Libraries and information systems",
+          "description": "Cataloging systems (standardized schemes for organizing and describing collections) exist to solve a problem that scales badly without them: a library's usefulness depends on quickly finding a relevant item among thousands or millions, a search problem directly analogous to Domain 9's database indexing, solved in libraries first by over a century.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D20-05",
+          "name": "Laboratories",
+          "description": "Lab safety protocols are built substantially from documented past incidents rather than only from theoretical risk analysis, which is why specific, seemingly arbitrary rules (certain chemicals never stored together, mandatory eyewear at all times) usually trace back to a real, specific accident that established why the rule exists.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D20-06",
+          "name": "Maker spaces",
+          "description": "A maker space's educational value comes largely from the unusually tight feedback loop it provides between an idea and a physical, testable result — a design flaw that might stay abstract in a purely theoretical course becomes immediately, concretely visible once a physical attempt fails.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D20-07",
+          "name": "Scheduling",
+          "description": "Block scheduling (longer class periods, fewer per day) versus traditional scheduling (shorter periods, more per day) represents a real trade-off between depth (more time for extended activities within one sitting) and the spaced-practice benefits Domain 2 documents (more frequent, shorter exposure across more days).",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D20-08",
+          "name": "Student support",
+          "description": "Early-warning systems that flag students showing signs of disengagement (attendance drops, grade declines) work on the same principle as preventive medical care under Domain 12: intervention is generally cheaper and more effective the earlier a problem is caught, before it compounds into something more serious.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D20-09",
+          "name": "Data systems",
+          "description": "A student information system's core design challenge is balancing two competing needs — enough shared access for teachers, administrators, and sometimes students themselves to use the data usefully, against strict enough access control that sensitive student records aren't exposed more broadly than necessary — directly invoking Domain 9's access-control principles.",
+          "lessons": [
+            "PROG-L2-04-01",
+            "PROG-L2-04-03",
+            "PROG-L4-02-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D20-10",
+          "name": "Accessibility",
+          "description": "Universal design for learning operates on a specific, well-supported premise: designing a course to be flexible and accessible from the start for students with disabilities tends to improve the experience for every student, not only the ones the accommodation was originally designed for — captioned video helps a student in a noisy environment as much as a deaf student, for instance.",
+          "lessons": [
+            "PROG-L2-03-02"
+          ],
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "D21",
+      "name": "Experimentation & Curriculum Evolution",
+      "source": "intake/random_finds_2026-10-28/qaz_education/drive3_domains/21_Experimentation_and_Curriculum_Evolution_full_depth.md",
+      "subtopics": [
+        {
+          "id": "D21-01",
+          "name": "Research design",
+          "description": "Action research — practitioners (often teachers) systematically studying and iterating on their own practice, rather than only external researchers studying a classroom from outside — directly borrows Domain 15's research methods but applies them to a practitioner's own immediate context, closing the gap between academic education research and classroom practice.",
+          "lessons": [
+            "LANG-L4-04-02",
+            "SCI-L4-05-02",
+            "SCI-L5-04-03"
+          ],
+          "coverage": "full"
+        },
+        {
+          "id": "D21-02",
+          "name": "Pilot programs",
+          "description": "A well-designed pilot program is deliberately kept small enough to fail cheaply and reversibly if it doesn't work, since the entire point is learning whether an approach succeeds before committing the time and cost of a full-scale rollout — a pilot that's already too large or too entrenched to abandon has largely defeated its own purpose.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D21-03",
+          "name": "Comparative methods",
+          "description": "A/B testing in education — randomly assigning otherwise similar groups to different instructional approaches and comparing outcomes — borrows directly from Domain 15's experimental design and control-group logic, applied specifically to curriculum and teaching-method decisions rather than to scientific research questions in the abstract.",
+          "lessons": [
+            "SCI-L4-05-02",
+            "MATH-L4-03-03",
+            "PROG-L5-04-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D21-04",
+          "name": "Outcome measurement",
+          "description": "Value-added measurement attempts a specific, difficult correction: isolating how much a particular teacher or program actually contributed to a given outcome, separate from a student's starting point and other background factors — a technically sophisticated approach, and one still actively debated regarding exactly how reliably it isolates that contribution.",
+          "lessons": [
+            "MATH-L4-03-03",
+            "SCI-L4-05-01",
+            "PROG-L5-04-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D21-05",
+          "name": "Longitudinal tracking",
+          "description": "Attrition — participants dropping out of a long-running study over time — isn't just a loss of data; it can actively bias results if the students or participants who drop out differ systematically from those who remain, which is why serious longitudinal research tracks and reports attrition explicitly rather than simply analyzing whoever happens to still be present at the end.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D21-06",
+          "name": "Feedback loops",
+          "description": "A continuous improvement cycle only functions as a genuine loop if feedback collected is actually fed back into a specific, traceable change — feedback gathered and then filed away without a defined mechanism for acting on it is a collection process, not an improvement loop, however much data it produces.",
+          "lessons": [
+            "SCI-L3-04-02"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D21-07",
+          "name": "Curriculum revision",
+          "description": "Curriculum mapping — explicitly documenting which standards and skills each part of a course addresses — exists so that a later revision can identify gaps or redundancies systematically, rather than relying on an individual instructor's memory of what the curriculum covers, which reliably degrades in both accuracy and detail over time.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D21-08",
+          "name": "Student-generated discoveries",
+          "description": "Treating something a student notices as legitimate curriculum input, rather than only feedback to be filed away, requires a specific institutional mechanism for capturing and routing that input somewhere it can actually influence design — without that mechanism, even systems that claim to value student input rarely act on it at any meaningful scale.",
+          "lessons": [],
+          "coverage": "none"
+        },
+        {
+          "id": "D21-09",
+          "name": "Replication",
+          "description": "A replication failure — a follow-up study that doesn't reproduce an original result — doesn't automatically mean the original finding was wrong; it can also indicate the effect is more context-dependent than first assumed, which is why careful replication reporting distinguishes a clean failure to replicate from a more ambiguous result sensitive to conditions that genuinely differed between the two studies.",
+          "lessons": [
+            "SCI-L4-05-03",
+            "SCI-L5-04-03"
+          ],
+          "coverage": "partial"
+        },
+        {
+          "id": "D21-10",
+          "name": "Evidence governance",
+          "description": "An evidence hierarchy ranks types of evidence by how confidently they support a causal claim — a randomized controlled trial generally sits above an observational study, which sits above an individual expert's opinion — not because lower tiers are worthless, but because they're more vulnerable to specific, well-documented ways of reaching a wrong conclusion that higher tiers are designed to rule out.",
+          "lessons": [
+            "LANG-L3-01-02",
+            "SCI-L4-05-03",
+            "SCI-L5-04-03"
+          ],
+          "coverage": "partial"
+        }
+      ]
+    }
+  ]
+}

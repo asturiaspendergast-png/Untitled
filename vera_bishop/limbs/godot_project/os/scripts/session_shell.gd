@@ -10,6 +10,7 @@ extends Control
 var _boot_finished := false
 var _boot_intent_sent := false
 var _qaz_hint_sequence := 0
+var _qaz_error_window := ""
 
 
 func _ready() -> void:
@@ -21,6 +22,7 @@ func _ready() -> void:
 	client.vera_status_received.connect(_on_vera_status)
 	client.vera_answer_received.connect(_on_vera_answer)
 	client.vera_disabled_received.connect(_on_vera_disabled)
+	client.qaz_error_received.connect(_on_qaz_error)
 	client.server_error.connect(_on_server_error)
 	client.connection_error.connect(_on_error)
 	boot.finished.connect(_on_boot_finished)
@@ -127,6 +129,7 @@ func _on_vera() -> void:
 
 
 func _on_qaz_scope_request(window: String) -> void:
+	_qaz_error_window = window
 	client.send_intent("qaz.scope", {"window": window})
 
 
@@ -135,6 +138,7 @@ func _on_qaz_scope(message: Dictionary) -> void:
 
 
 func _on_qaz_pathway_request(window: String) -> void:
+	_qaz_error_window = window
 	client.send_intent("qaz.pathway", {"window": window})
 
 
@@ -143,6 +147,7 @@ func _on_qaz_pathway(message: Dictionary) -> void:
 
 
 func _on_qaz_state_request(window: String) -> void:
+	_qaz_error_window = window
 	client.send_intent("qaz.state", {"window": window})
 
 
@@ -151,12 +156,18 @@ func _on_qaz_state(message: Dictionary) -> void:
 
 
 func _on_qaz_hint(window: String) -> void:
+	_qaz_error_window = window
 	_qaz_hint_sequence += 1
 	var request_id := "hint-%d-%d" % [Time.get_ticks_usec(), _qaz_hint_sequence]
 	client.send_intent("qaz.hint", {
 		"window": window,
 		"request_id": request_id,
 	})
+
+
+func _on_qaz_error(code: String, message: String) -> void:
+	desktop.show_qaz_error(code, message, _qaz_error_window)
+	_qaz_error_window = ""
 
 
 func _on_vera_status_request(window: String) -> void:
@@ -188,10 +199,12 @@ func _on_server_error(code: String, message: String) -> void:
 
 
 func _on_qaz_complete(window: String, lesson: String) -> void:
+	_qaz_error_window = window
 	client.send_intent("qaz.complete", {"window": window, "lesson": lesson})
 
 
 func _on_qaz_mastery(window: String, fields: Dictionary) -> void:
+	_qaz_error_window = window
 	var payload := fields.duplicate(true)
 	payload["window"] = window
 	client.send_intent("qaz.mastery", payload)

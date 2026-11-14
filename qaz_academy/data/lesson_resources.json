@@ -6,9 +6,9 @@
     "corpus_documents": 71
   },
   "coverage": {
-    "lessons": 368,
-    "mapped": 368,
-    "section": 67,
+    "lessons": 374,
+    "mapped": 374,
+    "section": 73,
     "family": 301,
     "unmapped": 0
   },
@@ -2822,6 +2822,67 @@
       "matched": [
         "measurement",
         "scientific"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-06-01",
+      "unit": "SCI-L4-06",
+      "resource": "file:qaz_education/drive3_domains/19_Assessment_and_Mastery_full_depth.md",
+      "basis": "section",
+      "matched": [
+        "assessment",
+        "mastery"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-06-02",
+      "unit": "SCI-L4-06",
+      "resource": "file:qaz_education/Project_QAZ_Global_Science_Curriculum_Course_Master_List.md",
+      "basis": "section",
+      "matched": [
+        "science"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-06-03",
+      "unit": "SCI-L4-06",
+      "resource": "file:qaz_education/Project_QAZ_Global_Science_Curriculum_Course_Master_List.md",
+      "basis": "section",
+      "matched": [
+        "science"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-06-04",
+      "unit": "SCI-L4-06",
+      "resource": "file:qaz_education/Project_QAZ_Global_Science_Curriculum_Course_Master_List.md",
+      "basis": "section",
+      "matched": [
+        "science"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-06-05",
+      "unit": "SCI-L4-06",
+      "resource": "file:qaz_education/Project_QAZ_Global_Science_Curriculum_Course_Master_List.md",
+      "basis": "section",
+      "matched": [
+        "science"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "SCI-L4-06-06",
+      "unit": "SCI-L4-06",
+      "resource": "file:qaz_education/Project_QAZ_Global_Science_Curriculum_Course_Master_List.md",
+      "basis": "section",
+      "matched": [
+        "science"
       ],
       "reason": ""
     },

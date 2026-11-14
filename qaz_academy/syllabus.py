@@ -1,7 +1,7 @@
 """QAZ Academy syllabus — units, lessons, objectives, package targets, citations.
 
 The catalog (``data/academy.json``) says *what* is taught and in what order. The
-syllabus is the teaching layer on top of it: for every one of the 368 lessons it
+syllabus is the teaching layer on top of it: for every lesson in the catalog it
 names the objective, the importable package/API the lesson exercises, and the
 citation the Codex stores for the lesson pack.
 

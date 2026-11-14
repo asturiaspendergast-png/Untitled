@@ -4865,6 +4865,75 @@
       ]
     },
     {
+      "id": "SCI-L4-06",
+      "track": "science",
+      "track_title": "Science",
+      "level": "L4",
+      "title": "Learning Science and Assessment",
+      "big_idea": "Learning is a change in what a learner can retrieve and use, not a feeling of familiarity; instruction and assessment are designs whose claims can be tested against evidence.",
+      "objectives": [
+        "Write observable mastery descriptors and calibrate them against exemplars.",
+        "Compare behaviourist, cognitive and constructivist explanations of one learning event.",
+        "Explain encoding, working-memory limits and the conditions that support retrieval.",
+        "Run a delayed retrieval-and-spacing comparison and interpret it with uncertainty.",
+        "Use an exit ticket to sort learner responses and plan the next instructional step."
+      ],
+      "package_targets": [
+        "qaz_academy.sitegen.build"
+      ],
+      "catalog_ref": "file:qaz_academy/data/academy.json",
+      "lessons": [
+        {
+          "id": "SCI-L4-06-01",
+          "title": "Mastery Definitions and Observable Evidence",
+          "objective": "A mastery definition states what a learner can do, under what conditions, to what standard, with what evidence; labels such as “good” are not definitions.",
+          "minutes": 75,
+          "package": "qaz_academy.sitegen.build",
+          "citation": "file:qaz_academy/lessons/science/SCI-L4-06-01.md"
+        },
+        {
+          "id": "SCI-L4-06-02",
+          "title": "How Learning Works: Three Lenses",
+          "objective": "Behaviourism, cognitivism and constructivism each explain part of learning while leaving part of it out; they are diagnostic lenses rather than rival slogans.",
+          "minutes": 75,
+          "package": "qaz_academy.sitegen.build",
+          "citation": "file:qaz_academy/lessons/science/SCI-L4-06-02.md"
+        },
+        {
+          "id": "SCI-L4-06-03",
+          "title": "Working Memory and Long-Term Memory",
+          "objective": "Working memory holds a small amount of information for a short time; durable learning depends on encoding into long-term memory and on retrieving it back under the right cues.",
+          "minutes": 80,
+          "package": "qaz_academy.sitegen.build",
+          "citation": "file:qaz_academy/lessons/science/SCI-L4-06-03.md"
+        },
+        {
+          "id": "SCI-L4-06-04",
+          "title": "Retrieval Practice and the Testing Effect",
+          "objective": "Actively retrieving information strengthens later access more than rereading it, especially when the later test is delayed; retrieval is a learning event, not only a measurement.",
+          "minutes": 75,
+          "package": "qaz_academy.sitegen.build",
+          "citation": "file:qaz_academy/lessons/science/SCI-L4-06-04.md"
+        },
+        {
+          "id": "SCI-L4-06-05",
+          "title": "Spacing and the Forgetting Curve",
+          "objective": "Distributing the same study time across separated sessions produces more durable learning than massing it, and the useful gap depends on how long the knowledge must last.",
+          "minutes": 70,
+          "package": "qaz_academy.sitegen.build",
+          "citation": "file:qaz_academy/lessons/science/SCI-L4-06-05.md"
+        },
+        {
+          "id": "SCI-L4-06-06",
+          "title": "Formative Assessment and the Feedback Loop",
+          "objective": "Assessment is formative when its purpose and use are to adapt the next step in teaching, not to assign a grade; the same items can be formative or summative depending on what happens next.",
+          "minutes": 75,
+          "package": "qaz_academy.sitegen.build",
+          "citation": "file:qaz_academy/lessons/science/SCI-L4-06-06.md"
+        }
+      ]
+    },
+    {
       "id": "SCI-L5-01",
       "track": "science",
       "track_title": "Science",

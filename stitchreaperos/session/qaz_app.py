@@ -24,7 +24,7 @@ from .qaz_learner import (
     QazMasteryStore,
     qaz_pathway,
 )
-from .qaz_state import QazLearnerState, QazStateError
+from .qaz_state import QazLearnerState
 from .state import WindowState
 
 QAZ_BANNER = "QAZ / ACADEMY"
@@ -245,12 +245,6 @@ class QazApp:
             "hint_requested",
             request_id=request_id,
         )
-        if event.get("kind") != "hint_requested":
-            raise QazStateError(
-                "request_id_conflict",
-                "that request id belongs to a different learner-state event",
-                request_id=str(event.get("id", "")),
-            )
         return {"event": event, "state": self.state.snapshot()}
 
     def close(self) -> None:

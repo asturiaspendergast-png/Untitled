@@ -43,7 +43,7 @@ class TestBundledMap(unittest.TestCase):
 
     def test_the_coverage_block_is_derived_from_the_rows(self):
         self.assertEqual(self.map.coverage, counts(self.map.rows))
-        self.assertEqual(self.map.coverage["lessons"], 368)
+        self.assertEqual(self.map.coverage["lessons"], 374)
         self.assertEqual(
             self.map.coverage["mapped"],
             self.map.coverage["section"] + self.map.coverage["family"],
@@ -78,7 +78,7 @@ class TestBundledMap(unittest.TestCase):
 
     def test_the_description_names_mapped_and_total(self):
         line = self.map.describe()
-        self.assertIn("368 lessons", line)
+        self.assertIn("374 lessons", line)
         self.assertIn("unmapped", line)
 
 
@@ -167,7 +167,7 @@ class TestCli(unittest.TestCase):
         with redirect_stdout(buffer):
             qaz_cli.main(["syllabus"])
         output = buffer.getvalue()
-        self.assertIn("368 lessons resolve to recovered corpus records", output)
+        self.assertIn("374 lessons resolve to recovered corpus records", output)
 
 
 if __name__ == "__main__":

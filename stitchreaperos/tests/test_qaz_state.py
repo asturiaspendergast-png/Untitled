@@ -376,6 +376,47 @@ class TestQazStateStore(unittest.TestCase):
             )
             self.assertEqual(state.snapshot()["relationship"]["events"], 1)
 
+    def test_request_id_cannot_be_reused_across_event_types(self):
+        with tempfile.TemporaryDirectory() as folder:
+            state = _state(folder)
+            state.observe_relationship("hint_requested", request_id="shared-id")
+            with self.assertRaises(QazStateError) as rejected:
+                state.remember(
+                    "preference_explicit",
+                    "pace",
+                    "short sessions",
+                    consent=True,
+                    request_id="shared-id",
+                )
+            self.assertEqual(rejected.exception.code, "request_id_conflict")
+            self.assertEqual(rejected.exception.details["request_id"], "shared-id")
+            self.assertEqual(
+                rejected.exception.details["existing_event"], "relationship.observed"
+            )
+            self.assertEqual(
+                rejected.exception.details["requested_event"], "memory.recorded"
+            )
+            snapshot = state.snapshot()
+            self.assertEqual(snapshot["relationship"]["events"], 1)
+            self.assertEqual(snapshot["memory"]["events"], 0)
+
+    def test_request_id_cannot_be_reused_for_another_relationship_event(self):
+        with tempfile.TemporaryDirectory() as folder:
+            state = _state(folder)
+            state.observe_relationship("hint_requested", request_id="shared-kind")
+            with self.assertRaises(QazStateError) as rejected:
+                state.observe_relationship(
+                    "quest_completed", request_id="shared-kind"
+                )
+            self.assertEqual(rejected.exception.code, "request_id_conflict")
+            self.assertEqual(
+                rejected.exception.details["existing_kind"], "hint_requested"
+            )
+            self.assertEqual(
+                rejected.exception.details["requested_kind"], "quest_completed"
+            )
+            self.assertEqual(state.snapshot()["relationship"]["events"], 1)
+
     def test_a_rejected_write_leaves_the_ledger_untouched(self):
         with tempfile.TemporaryDirectory() as folder:
             state = _state(folder)

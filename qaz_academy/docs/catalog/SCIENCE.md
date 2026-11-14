@@ -542,6 +542,35 @@ A full natural-science ladder from sensory observation through mechanics, chemis
 | SCI-L4-05-02 | Controls, Bias and Experimental Design | A control isolates the variable being tested; without one, a difference is a correlation with an unexamined cause. | Design a plant-light experiment with a control, a sample size, a blinding plan and three named confounds. | A design table, a confound list and a peer critique naming one change that would strengthen the inference. | 65 | yes |
 | SCI-L4-05-03 | Reproducibility and Reporting | Reproducibility means another person can obtain the same result from the recorded data, code and protocol; replication means a new study tests the claim again. | Re-run a published analysis from a public dataset or repeat a protocol, then write a reproducibility report with every deviation. | A reproducibility checklist, a deviation log and a report that distinguishes a failed reproduction from a false claim. | 70 | yes |
 
+### SCI-L4-06 — Learning Science and Assessment
+
+**Level:** L4 · **Strand:** scientific-inquiry · **Status:** authored
+
+**Big idea.** Learning is a change in what a learner can retrieve and use, not a feeling of familiarity; instruction and assessment are designs whose claims can be tested against evidence.
+
+**Outcomes**
+
+- Write observable mastery descriptors and calibrate them against exemplars.
+- Compare behaviourist, cognitive and constructivist explanations of one learning event.
+- Explain encoding, working-memory limits and the conditions that support retrieval.
+- Run a delayed retrieval-and-spacing comparison and interpret it with uncertainty.
+- Use an exit ticket to sort learner responses and plan the next instructional step.
+
+**Laboratory.** Run a two-week self-study trial: write a mastery scale, compare restudy with retrieval, space the practice, and use an exit ticket with a peer.
+
+**Acceptance task.** A portfolio containing a calibrated mastery scale, a theory comparison, two memory demonstrations, a delayed retrieval-and-spacing trial and a formative-assessment loop, each with a limitation.
+
+**Sources.** `openstax-psych`, `openstax-science`, `libretexts-science`, `core-standards`
+
+| Lesson | Title | Focus | Task | Evidence | Min | Pack |
+|---|---|---|---|---|---|---|
+| SCI-L4-06-01 | Mastery Definitions and Observable Evidence | A mastery definition states what a learner can do, under what conditions, to what standard, with what evidence; labels such as “good” are not definitions. | Write a four-level proficiency scale for one concrete capability, classify three exemplars with it, and revise the descriptors until two independent raters agree. | A four-level scale with observable verbs, three classified exemplars, two independent ratings and a note on every disagreement. | 75 | yes |
+| SCI-L4-06-02 | How Learning Works: Three Lenses | Behaviourism, cognitivism and constructivism each explain part of learning while leaving part of it out; they are diagnostic lenses rather than rival slogans. | Analyse three short teaching vignettes, name the theory each uses, design one improvement from each lens and state one limitation of that improvement. | A three-lens analysis table, one redesigned explanation and a limitation for each design. | 75 | yes |
+| SCI-L4-06-03 | Working Memory and Long-Term Memory | Working memory holds a small amount of information for a short time; durable learning depends on encoding into long-term memory and on retrieving it back under the right cues. | Run a dual-task and a depth-of-processing demonstration, draw a memory model, and explain one study failure using encoding, storage or retrieval. | Two demonstration logs with conditions, a labelled memory model and a diagnosis that names the stage where the failure occurred. | 80 | yes |
+| SCI-L4-06-04 | Retrieval Practice and the Testing Effect | Actively retrieving information strengthens later access more than rereading it, especially when the later test is delayed; retrieval is a learning event, not only a measurement. | Run a within-subject comparison of restudy and closed-book recall on two matched texts, then test both after a delay and write a bounded claim. | A material assignment, initial and delayed scores, a difference table, and a claim that names sample size and at least two limitations. | 75 | yes |
+| SCI-L4-06-05 | Spacing and the Forgetting Curve | Distributing the same study time across separated sessions produces more durable learning than massing it, and the useful gap depends on how long the knowledge must last. | Compare massed and spaced practice on a fact set, test after seven days, and build and defend a two-week schedule with a retrieval event in every session. | A practice schedule, two condition logs, a delayed test table and a revision that explains one confound. | 70 | yes |
+| SCI-L4-06-06 | Formative Assessment and the Feedback Loop | Assessment is formative when its purpose and use are to adapt the next step in teaching, not to assign a grade; the same items can be formative or summative depending on what happens next. | Teach a ten-minute micro-lesson, administer a three-item exit ticket, sort the responses into three instructional groups and write the next-lesson plan. | The exit ticket, an anonymous response sort, a next-step plan for each group and a note on one ambiguous response. | 75 | yes |
+
 ### SCI-L5-01 — Quantum Mechanics, Relativity and Statistical Physics
 
 **Level:** L5 · **Strand:** physics · **Status:** authored

@@ -1,8 +1,8 @@
 extends SceneTree
 ## Exercises QAZ through the real shell and client with disposable TCP servers.
 ## It proves the launch, qaz.scope, qaz.pathway, qaz.state and qaz.hint round trips,
-## banner and learner-state rendering, transport loss cleanup, retry, and a
-## second response set after recovery.
+## banner and learner-state rendering, generic qaz.* error routing, transport loss
+## cleanup, retry, and a second response set after recovery.
 
 var _endpoint := ""
 var _folder := ""
@@ -228,6 +228,24 @@ func _initialize() -> void:
 		"a rejected observation must render its domain error")
 	assert(qaz.hint_enabled(),
 		"a rejected observation must restore the control")
+
+	qaz.record_hint_request()
+	var unavailable_hint := await _read_intent(first_peer, "qaz.hint")
+	assert(str(unavailable_hint.get("request_id", "")).begins_with("hint-"),
+		"the generic-error probe must carry a fresh request id")
+	_send(first_peer, {
+		"type": "error",
+		"code": "qaz_state_unavailable",
+		"message": "learner state ledger is unreadable",
+	})
+	assert(await _wait_until(func() -> bool: return qaz.state_receipt_text().contains("qaz_state_unavailable")),
+		"a generic qaz error must render in the active QAZ window")
+	assert(qaz.hint_enabled(),
+		"a generic qaz error must restore the hint control")
+	assert(qaz.has_state(),
+		"a generic qaz error must preserve the loaded learner state")
+	assert(desktop.visible,
+		"a generic qaz error must not tear down the desktop")
 
 	qaz.complete_requested.emit(qaz.window_id, qaz.next_lesson_id())
 	var complete_request := await _read_intent(first_peer, "qaz.complete")

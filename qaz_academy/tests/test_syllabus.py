@@ -32,9 +32,9 @@ class TestBundledSyllabus(unittest.TestCase):
     def test_counts_are_the_catalogs(self):
         stats = self.syllabus.stats()
         self.assertEqual(stats["tracks"], 4)
-        self.assertEqual(stats["units"], 120)
-        self.assertEqual(stats["lessons"], 368)
-        self.assertEqual(stats["citations"], 368)
+        self.assertEqual(stats["units"], 121)
+        self.assertEqual(stats["lessons"], 374)
+        self.assertEqual(stats["citations"], 374)
         self.assertEqual(stats["lessons"], len(list(self.academy.lessons())))
 
     def test_every_catalog_lesson_appears_exactly_once(self):
@@ -168,8 +168,8 @@ class TestCli(unittest.TestCase):
             status = qaz_academy.cli.main(["syllabus"])
         output = buffer.getvalue()
         self.assertEqual(status, 0)
-        self.assertIn("120 units", output)
-        self.assertIn("368 lessons", output)
+        self.assertIn("121 units", output)
+        self.assertIn("374 lessons", output)
 
     def test_syllabus_json_is_the_loader_output(self):
         import io
@@ -180,8 +180,8 @@ class TestCli(unittest.TestCase):
             qaz_academy.cli.main(["syllabus", "--json"])
         payload = json.loads(buffer.getvalue())
         self.assertEqual(payload["schema"], 1)
-        self.assertEqual(len(payload["units"]), 120)
-        self.assertEqual(sum(len(unit["lessons"]) for unit in payload["units"]), 368)
+        self.assertEqual(len(payload["units"]), 121)
+        self.assertEqual(sum(len(unit["lessons"]) for unit in payload["units"]), 374)
 
 
 if __name__ == "__main__":

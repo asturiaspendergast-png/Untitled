@@ -1,5 +1,29 @@
 # QAZ Academy — version record
 
+## Unreleased — Release A · learning science
+
+Six learning-engine lessons are authored as a new Science module, `SCI-L4-06`
+(Learning Science and Assessment), numbered `SCI-L4-06-01` through `SCI-L4-06-06`:
+mastery definitions, three learning theories, memory, retrieval practice, spacing,
+and formative assessment. Each is a direct Markdown pack with all 13 sections, a
+worked example, terminology, laboratory, assignment, acceptance test, troubleshooting,
+mentor log and bibliography.
+
+- `SCI-L5-01` now requires `SCI-L4-05` explicitly, so inserting the module does not
+  make L5 physics depend on learning science.
+- The domain map closes six original gaps as `full`: `D19-01`, `D02-01`, `D02-02`,
+  `D02-04`, `D02-05` and `D19-02`. Coverage is now 121/224 (22 full, 99 partial),
+  with 103 explicit gaps.
+- The catalog is now 4 tracks, 121 modules, 374 lessons and 373.2 learner hours;
+  the four-catalog projection has 1,118 typed edges (370 `requires`, 748 `applies`).
+- No version bump: catalog data remains at `5.2.0` and the package at `5.4.93`.
+- The packs are authored, not specialist-reviewed. The cross-lesson integration
+  gate is now recorded in `docs/RELEASE_A_PILOT.md`: `MATH-L2-02-03` uses a local
+  M2–M5 mastery scale and `SCI-L4-04-03` runs a three-item exit ticket. This is a
+  desk/realistic-proxy pilot, not learner evidence or specialist review.
+- The pilot adds no lesson IDs. The catalog remains 121 modules, 374 lessons and
+  373.2 learner hours.
+
 ## 5.4.93 — 2026-11-02 · correct two symbolic worked-example claims
 
 The symbolic audit reviewed all 155 worked examples that had no numeric equality. It found two content defects: `MATH-L0-01-01` #2 reversed the numbers produced by removing the thousands and tens zeros, and `MATH-L5-03-03` #2 described a false cube claim as the converse. Both are corrected in the generated source, the teaching script and the deep proof pack; the remaining 153 examples passed review.

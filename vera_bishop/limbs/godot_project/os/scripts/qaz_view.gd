@@ -675,6 +675,19 @@ func apply_state(message: Dictionary) -> void:
 		_state_receipt.add_theme_color_override("font_color", Color(0.93, 0.56, 0.55))
 
 
+func show_server_error(code: String, message: String) -> void:
+	# A failed request must not clear the loaded learner state. It is a domain
+	# failure, not a scope failure, so keep the window and its evidence visible.
+	var text := "QAZ request failed · %s: %s" % [code, message]
+	if _state_receipt != null:
+		_state_receipt.text = text
+		_state_receipt.add_theme_color_override("font_color", Color(0.93, 0.56, 0.55))
+	if _error != null:
+		_error.text = text
+		_error.visible = true
+	_update_hint_control()
+
+
 func _on_record_hint() -> void:
 	if not _has_state or _record_hint == null or _record_hint.disabled:
 		return

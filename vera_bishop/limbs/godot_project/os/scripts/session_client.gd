@@ -10,6 +10,7 @@ signal qaz_state_received(message: Dictionary)
 signal vera_status_received(message: Dictionary)
 signal vera_answer_received(message: Dictionary)
 signal vera_disabled_received(message: Dictionary)
+signal qaz_error_received(code: String, message: String)
 signal server_error(code: String, message: String)
 signal connection_error(message: String)
 
@@ -149,7 +150,11 @@ func _handle(message: Dictionary) -> void:
 	elif kind == "error":
 		var code := str(message.get("code", ""))
 		var text := str(message.get("message", "session error"))
-		if code in [
+		if code.begins_with("qaz_") or code == "bad_eligibility":
+			# QAZ request failures are domain responses, not transport loss.
+			# Keep the desktop alive and let the active QAZ window show them.
+			qaz_error_received.emit(code, text)
+		elif code in [
 			"vera_disabled", "vera_unavailable", "vera_already_open",
 			"no_vera_window", "query_required", "query_too_long",
 		]:

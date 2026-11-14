@@ -684,6 +684,7 @@ def build() -> dict[str, Any]:
                    "A derivation and a plot of occupation versus temperature.",
                    minutes=80, tags=["physics", "statistical"]),
         ],
+        requires="SCI-L4-05",
     ))
 
     modules.append(module(
@@ -887,6 +888,61 @@ def build() -> dict[str, Any]:
         requires="SCI-L4-04",
     )
     _insert_after(modules, "SCI-L4-04", [methods])
+
+    learning = module(
+        "SCI-L4-06", "Learning Science and Assessment", "L4", "scientific-inquiry",
+        "Learning is a change in what a learner can retrieve and use, not a feeling of familiarity; instruction and assessment are designs whose claims can be tested against evidence.",
+        [
+            "Write observable mastery descriptors and calibrate them against exemplars.",
+            "Compare behaviourist, cognitive and constructivist explanations of one learning event.",
+            "Explain encoding, working-memory limits and the conditions that support retrieval.",
+            "Run a delayed retrieval-and-spacing comparison and interpret it with uncertainty.",
+            "Use an exit ticket to sort learner responses and plan the next instructional step.",
+        ],
+        "Run a two-week self-study trial: write a mastery scale, compare restudy with retrieval, space the practice, and use an exit ticket with a peer.",
+        "A portfolio containing a calibrated mastery scale, a theory comparison, two memory demonstrations, a delayed retrieval-and-spacing trial and a formative-assessment loop, each with a limitation.",
+        ["openstax-psych", "openstax-science", "libretexts-science", "core-standards"],
+        [
+            lesson("SCI-L4-06", 1, "Mastery Definitions and Observable Evidence",
+                   "A mastery definition states what a learner can do, under what conditions, to what standard, with what evidence; labels such as “good” are not definitions.",
+                   "Write a four-level proficiency scale for one concrete capability, classify three exemplars with it, and revise the descriptors until two independent raters agree.",
+                   "A four-level scale with observable verbs, three classified exemplars, two independent ratings and a note on every disagreement.",
+                   minutes=75, tags=["mastery", "rubrics", "observable-evidence", "assessment"],
+                   deep="qaz_academy/lessons/science/SCI-L4-06-01.md"),
+            lesson("SCI-L4-06", 2, "How Learning Works: Three Lenses",
+                   "Behaviourism, cognitivism and constructivism each explain part of learning while leaving part of it out; they are diagnostic lenses rather than rival slogans.",
+                   "Analyse three short teaching vignettes, name the theory each uses, design one improvement from each lens and state one limitation of that improvement.",
+                   "A three-lens analysis table, one redesigned explanation and a limitation for each design.",
+                   minutes=75, tags=["learning-theory", "behaviourism", "cognitivism", "constructivism"],
+                   deep="qaz_academy/lessons/science/SCI-L4-06-02.md"),
+            lesson("SCI-L4-06", 3, "Working Memory and Long-Term Memory",
+                   "Working memory holds a small amount of information for a short time; durable learning depends on encoding into long-term memory and on retrieving it back under the right cues.",
+                   "Run a dual-task and a depth-of-processing demonstration, draw a memory model, and explain one study failure using encoding, storage or retrieval.",
+                   "Two demonstration logs with conditions, a labelled memory model and a diagnosis that names the stage where the failure occurred.",
+                   minutes=80, tags=["memory", "working-memory", "encoding", "retrieval"],
+                   deep="qaz_academy/lessons/science/SCI-L4-06-03.md"),
+            lesson("SCI-L4-06", 4, "Retrieval Practice and the Testing Effect",
+                   "Actively retrieving information strengthens later access more than rereading it, especially when the later test is delayed; retrieval is a learning event, not only a measurement.",
+                   "Run a within-subject comparison of restudy and closed-book recall on two matched texts, then test both after a delay and write a bounded claim.",
+                   "A material assignment, initial and delayed scores, a difference table, and a claim that names sample size and at least two limitations.",
+                   minutes=75, tags=["retrieval-practice", "testing-effect", "free-recall", "study-strategy"],
+                   deep="qaz_academy/lessons/science/SCI-L4-06-04.md"),
+            lesson("SCI-L4-06", 5, "Spacing and the Forgetting Curve",
+                   "Distributing the same study time across separated sessions produces more durable learning than massing it, and the useful gap depends on how long the knowledge must last.",
+                   "Compare massed and spaced practice on a fact set, test after seven days, and build and defend a two-week schedule with a retrieval event in every session.",
+                   "A practice schedule, two condition logs, a delayed test table and a revision that explains one confound.",
+                   minutes=70, tags=["spacing", "distributed-practice", "forgetting-curve", "schedule"],
+                   deep="qaz_academy/lessons/science/SCI-L4-06-05.md"),
+            lesson("SCI-L4-06", 6, "Formative Assessment and the Feedback Loop",
+                   "Assessment is formative when its purpose and use are to adapt the next step in teaching, not to assign a grade; the same items can be formative or summative depending on what happens next.",
+                   "Teach a ten-minute micro-lesson, administer a three-item exit ticket, sort the responses into three instructional groups and write the next-lesson plan.",
+                   "The exit ticket, an anonymous response sort, a next-step plan for each group and a note on one ambiguous response.",
+                   minutes=75, tags=["formative-assessment", "exit-ticket", "feedback-loop", "responsive-teaching"],
+                   deep="qaz_academy/lessons/science/SCI-L4-06-06.md"),
+        ],
+        requires="SCI-L4-05",
+    )
+    _insert_after(modules, "SCI-L4-05", [learning])
 
     qft = module(
         "SCI-L5-07", "Quantum Field Theory and the Standard Model", "L5", "physics",

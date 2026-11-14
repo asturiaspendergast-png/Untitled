@@ -55,7 +55,8 @@ class BankTest(unittest.TestCase):
         )
 
     def test_map_file_agrees_with_the_bank(self):
-        rows = {row["ci02_id"]: row for row in csv.DictReader(MAP.open(encoding="utf-8"))}
+        with MAP.open(encoding="utf-8") as handle:
+            rows = {row["ci02_id"]: row for row in csv.DictReader(handle)}
         self.assertEqual(set(rows), {item.ci02_id for item in self.bank})
         for item in self.bank:
             with self.subTest(item=item.ci02_id):

@@ -181,6 +181,19 @@ func show_vera_error(message: String) -> void:
 			node.show_error(message)
 
 
+func show_qaz_error(code: String, message: String, preferred_window: String = "") -> void:
+	var target = _windows.get(preferred_window)
+	if target == null or not target.has_method("show_server_error"):
+		target = null
+		# The dictionary preserves insertion order; the last visible QAZ window
+		# is the active one when the request did not name a window.
+		for node in _windows.values():
+			if node != null and node.is_visible_in_tree() and node.has_method("show_server_error"):
+				target = node
+	if target != null:
+		target.show_server_error(code, message)
+
+
 func vera_available() -> bool:
 	return _vera_available
 

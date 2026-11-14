@@ -39,6 +39,10 @@ func show_error(message: String) -> void:
 	view.show_error(message)
 
 
+func show_server_error(code: String, message: String) -> void:
+	view.show_server_error(code, message)
+
+
 func clear_scope() -> void:
 	view.clear_scope()
 
