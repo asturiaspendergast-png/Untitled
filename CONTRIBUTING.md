@@ -5,7 +5,7 @@ because a check exists behind it; none is aspirational.
 
 ```bash
 make release-gate # Vera, Stitch, QAZ, desktop, Linux, docs and workflow checks
-make test        # 1,445 tests across three suites
+make test        # 1,420 tests across three suites
 make validate    # the academy catalog: prerequisites and lesson specifications
 make docs-check  # the generated volumes match tracked files, writing nothing
 make check       # the release gate plus the probes

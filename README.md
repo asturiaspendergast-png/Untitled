@@ -7,7 +7,7 @@ be traced to the exact version that introduced it.
 ## Current working tree
 
 - QAZ Academy: 4 tracks, 121 modules, 374 lessons, 373.2 learner hours.
-- Tests: 1,445 across the `vera_bishop`, `stitchreaperos` and `qaz_academy` suites.
+- Tests: 1,420 across the `vera_bishop`, `stitchreaperos` and `qaz_academy` suites.
 - Start with [`qaz_academy/README.md`](qaz_academy/README.md) for the curriculum,
   [`CONTRIBUTING.md`](CONTRIBUTING.md) for the working rules, and
   [`MASTER_ROADMAP.md`](MASTER_ROADMAP.md) for the integration plan.
