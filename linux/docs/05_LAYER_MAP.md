@@ -31,4 +31,4 @@ The old 20-layer `StitchReaperguildOS` scaffold is a Drive target, not a built t
 | apps | `apps/`, `overlay/usr/share/applications` |
 | Vera / QAZ / Gem | `migration/manifest.json` and `/opt/stitchreaperos` |
 | tests | `tests/` |
-| legacy archive | existing `iso/` remains the kiosk prototype, not part of the desktop image |
+| legacy archive | the retired root kiosk/bookworm ISO has been removed; this is the only installer path |

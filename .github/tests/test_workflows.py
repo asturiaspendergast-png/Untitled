@@ -1,8 +1,8 @@
 """Invariants for the CI workflows.
 
-The kiosk ISO build runs repository scripts as root, so a pull request must
-never reach that job. The workflows that do run for pull requests must remain
-unprivileged, and no workflow may use pull_request_target.
+The workflows that run for pull requests must remain unprivileged, and no
+workflow may use pull_request_target. The Linux browser check runs on pushes and
+manual dispatch; its pull-request companion is linux-pr.yml.
 
 The project has no YAML runtime dependency, so this parses only the top-level
 mapping shapes these files use and fails loudly if a file stops using them.
@@ -17,8 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = ROOT / ".github" / "workflows"
 
-PRIVILEGED_WORKFLOW = "kiosk-iso.yml"
-PR_ONLY_WORKFLOWS = ("iso-tests.yml", "actionlint.yml", "linux-pr.yml")
+PR_ONLY_WORKFLOWS = ("actionlint.yml", "linux-pr.yml")
 
 
 def read(name: str) -> str:
@@ -117,8 +116,8 @@ def permissions(text: str) -> dict[str, str]:
 
 
 class WorkflowInvariantTests(unittest.TestCase):
-    def test_privileged_build_never_runs_on_a_pull_request(self) -> None:
-        text = read(PRIVILEGED_WORKFLOW)
+    def test_linux_workflow_never_runs_on_a_pull_request(self) -> None:
+        text = read("linux.yml")
         body = without_comments(text)
         self.assertNotIn("pull_request", body)
         self.assertIn("workflow_dispatch", triggers(text))
@@ -142,7 +141,7 @@ class WorkflowInvariantTests(unittest.TestCase):
     def test_every_pull_request_workflow_stays_unprivileged(self) -> None:
         found = pull_request_workflows()
         self.assertTrue(
-            {"check.yml", "iso-tests.yml", "actionlint.yml"} <= found.keys(),
+            {"check.yml", "actionlint.yml", "linux-pr.yml"} <= found.keys(),
             found.keys(),
         )
         for name in found:

@@ -3,8 +3,8 @@
 
 ``check`` reports what this machine can actually build. ``tarball``, ``zip`` and
 ``deb`` produce artifacts and verify them by extracting the result and running
-the packaged host's own ``--check``. ``apk`` and ``iso`` refuse with the exact
-missing prerequisites instead of pretending to succeed.
+the packaged host's own ``--check``. ``apk`` refuses with the exact missing
+prerequisites instead of pretending to succeed.
 """
 
 from __future__ import annotations
@@ -224,32 +224,12 @@ def apk_missing() -> list[str]:
     return missing
 
 
-def iso_missing() -> list[str]:
-    missing = [
-        name
-        for name in ("debootstrap", "mksquashfs", "xorriso", "grub-mkrescue", "mcopy")
-        if not shutil.which(name)
-    ]
-    for name, path in (
-        ("grub-pc-bin", "/usr/lib/grub/i386-pc"),
-        ("grub-efi-amd64-bin", "/usr/lib/grub/x86_64-efi"),
-    ):
-        if not Path(path).is_dir():
-            missing.append(name)
-    if not Path("/usr/share/keyrings/debian-archive-keyring.gpg").is_file():
-        missing.append("debian-archive-keyring")
-    if os.geteuid() != 0:
-        missing.append("root")
-    return missing
-
-
 def cmd_check(_args: argparse.Namespace) -> int:
     rows = [
         ("linux tarball", shutil.which("tar") is not None, "tar (available)"),
         ("portable zip", True, "python3 + zipfile"),
         ("debian package", shutil.which("dpkg-deb") is not None, "dpkg-deb"),
         ("android apk", not apk_missing(), ", ".join(apk_missing()) or "JDK 17 + SDK 34 + kotlinc"),
-        ("kiosk iso", not iso_missing(), ", ".join(iso_missing()) or "debootstrap + squashfs + xorriso"),
     ]
     print(f"{APP} {version()} — build readiness")
     print(f"{'target':<18} {'status':<9} requires")
@@ -257,7 +237,7 @@ def cmd_check(_args: argparse.Namespace) -> int:
         print(f"{name:<18} {'READY' if ready else 'BLOCKED':<9} {requires}")
     print()
     print("apk builds android_host's vera-host (a headless storage host), not this desktop.")
-    print("iso recipe: scripts/build_iso.py (see docs/STITCHREAPEROS_ISO.md); `make iso-check`.")
+    print("the OS image is built from linux/ with Debian 13 live-build and Calamares.")
     return 0
 
 
@@ -271,23 +251,6 @@ def cmd_apk(_args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_iso(_args: argparse.Namespace) -> int:
-    missing = iso_missing()
-    if missing:
-        print("BLOCKED iso — missing:", ", ".join(missing), file=sys.stderr)
-        print(
-            "\nThe recipe is scripts/build_iso.py: a Debian 12 live squashfs that boots\n"
-            "the reference desktop under cage + Chromium on tty1. It needs root plus\n"
-            "debootstrap, squashfs-tools, xorriso, grub-pc-bin, grub-efi-amd64-bin\n"
-            "and mtools. Nothing is faked; see docs/STITCHREAPEROS_ISO.md.\n",
-            file=sys.stderr,
-        )
-        return 2
-    return subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "build_iso.py"), "iso"], check=False
-    ).returncode
-
-
 def cmd_all(args: argparse.Namespace) -> int:
     for builder in (build_tarball, build_zip, build_deb):
         try:
@@ -297,8 +260,8 @@ def cmd_all(args: argparse.Namespace) -> int:
             return 1
         print(f"built {out.relative_to(ROOT)} ({out.stat().st_size // 1024} KiB)")
     print()
-    for name, missing in (("apk", apk_missing()), ("iso", iso_missing())):
-        print(f"{name}: {'READY' if not missing else 'BLOCKED — ' + ', '.join(missing)}")
+    missing = apk_missing()
+    print(f"apk: {'READY' if not missing else 'BLOCKED — ' + ', '.join(missing)}")
     return 0
 
 
@@ -311,7 +274,6 @@ def main(argv: list[str] | None = None) -> int:
         ("zip", lambda _a: print(build_zip()), "build and verify the portable zip"),
         ("deb", lambda _a: print(build_deb()), "build and verify the Debian package"),
         ("apk", cmd_apk, "build android_host/vera-host.apk"),
-        ("iso", cmd_iso, "report the ISO prerequisites and plan"),
         ("all", cmd_all, "tarball, zip and deb"),
     ):
         command = sub.add_parser(name, help=help_text)

@@ -156,7 +156,7 @@ Do not claim the installer works until:
 ## Honest current status
 
 - `make browser-test` passed here against a disposable staged payload: `/qaz-academy` rendered, all four tabs switched panels, search and the lesson dialog ran, progress survived a reload, and art export downloaded the edited card in headless Chromium. No ISO or Linux desktop session was started; see “Staged QAZ browser check”.
-- The Linux CI workflows are installed for relevant pushes/manual runs and pull requests; neither has been executed by GitHub in this workspace. Their syntax and repository policy invariants are covered locally by `actionlint` and `iso/tests/test_workflows.py`.
+- The Linux CI workflows are installed for relevant pushes/manual runs and pull requests; neither has been executed by GitHub in this workspace. Their syntax and repository policy invariants are covered locally by `actionlint` and `.github/tests/test_workflows.py`.
 - Staging and recipe tests can run here.
 - The ISO build is blocked by missing privileges and tools; `make iso-check` is expected to exit 2 here.
 - No boot, installer, display-manager, or hardware test has been run.

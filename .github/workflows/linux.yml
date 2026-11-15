@@ -3,7 +3,7 @@
 # Playwright's ``--with-deps`` installs Chromium's NSS/X11/font packages through
 # the host package manager. This push/manual job keeps that path. Pull requests
 # use linux-pr.yml, which runs in the Playwright container without host package
-# installation (see iso/tests/test_workflows.py).
+# installation (see .github/tests/test_workflows.py).
 #
 # This is a browser-host check. It does not boot an ISO, start a display
 # manager, or launch the page inside a Linux desktop session.

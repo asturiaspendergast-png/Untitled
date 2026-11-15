@@ -2,7 +2,7 @@
 
 **Status:** Linux-first build track, started 2026-11-14. The image is a recipe and staged payload, not a tested ISO yet.
 
-This folder separates the Linux operating system from the Windows and Android tracks. The old `iso/` directory is kept as the kiosk prototype; it is not the general desktop OS. This track builds a normal, installable Linux desktop first, with three editions sharing one base:
+This folder separates the Linux operating system from the Windows and Android tracks. It is the canonical installer path for StitchReaperOS: the former root kiosk/bookworm ISO is retired. This track builds a normal, installable Linux desktop, with three editions sharing one base:
 
 | Edition | Session | Installer | Purpose |
 | --- | --- | --- | --- |

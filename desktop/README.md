@@ -14,12 +14,12 @@ Python host, so it runs anywhere Python and a browser do.
 python3 desktop/host.py            # http://127.0.0.1:8788/
 python3 desktop/host.py --port 9000 --host 0.0.0.0
 python3 desktop/host.py --check    # print the state payload, no server
-python3 -m unittest discover -s desktop/tests        # 5 tests
+python3 -m unittest discover -s desktop/tests        # 7 tests
 ```
 
 The host exposes `desktop/`, `art/stitchreaperos/` and the static `math_engine/`
-workbook page, plus `/api/state` and `/api/gem`. It cannot run commands, write
-files or list directories.
+workbook page, plus the QAZ page at `/qaz-academy`, `/api/state` and `/api/gem`.
+It cannot run commands, write files or list directories.
 
 ## What the panels show
 
@@ -46,7 +46,6 @@ Boot stages and the dock are configured in `desktop.json`; the chrome follows
 ## Next
 
 The packaging driver (`scripts/package.py`) ships this shell as a Linux tarball,
-a `.deb` and a portable zip. The kiosk ISO recipe (`scripts/build_iso.py`,
-`iso/`) boots this same shell under cage + Chromium; the image itself needs a
-root-capable build host. The Godot export is still blocked. See
-`docs/STITCHREAPEROS_PACKAGING.md` and `docs/STITCHREAPEROS_ISO.md`.
+a `.deb` and a portable zip. The only OS installer path is the Debian 13
+live-build/Calamares track in [`linux/`](../linux/README.md); the former root
+kiosk/bookworm ISO has been retired. The Godot export is still blocked.

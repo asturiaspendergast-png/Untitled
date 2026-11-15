@@ -10,7 +10,7 @@ PY ?= $(shell command -v python3 >/dev/null 2>&1 && echo python3 || echo python)
 ACTIONLINT ?= $(shell test -x build/ci/actionlint && echo build/ci/actionlint || command -v actionlint)
 WORKFLOW_FILES := $(wildcard .github/workflows/*.yml .github/workflows/*.yaml)
 
-.PHONY: help test test-vera test-stitch test-qaz ci release-gate validate probes dupes pack deliver drive push status build export docs docs-check intake check session boot-frames desktop desktop-test linux-test package package-check iso iso-check iso-payload iso-test iso-smoke workflows-check
+.PHONY: help test test-vera test-stitch test-qaz ci release-gate validate probes dupes pack deliver drive push status build export docs docs-check intake check session boot-frames desktop desktop-test linux-test package package-check workflows-check
 
 help:
 	@echo "make test        every package suite (vera_bishop, stitchreaperos, qaz_academy)"
@@ -39,11 +39,6 @@ help:
 	@echo "make desktop-test test the reference desktop host"
 	@echo "make package     build the Linux tarball, portable zip and .deb"
 	@echo "make package-check report which install targets this machine can build"
-	@echo "make iso         build the kiosk ISO (needs root + debootstrap/squashfs/xorriso)"
-	@echo "make iso-check   report ISO prerequisites; exits 2 when blocked"
-	@echo "make iso-payload stage the ISO payload without root"
-	@echo "make iso-test    test the ISO units, payload and installed server"
-	@echo "make iso-smoke   boot the ISO headless in QEMU and save a screenshot"
 
 test: test-vera test-stitch test-qaz
 
@@ -126,21 +121,6 @@ package:
 package-check:
 	$(PY) scripts/package.py check
 
-iso:
-	$(PY) scripts/build_iso.py iso
-
-iso-check:
-	$(PY) scripts/build_iso.py check
-
-iso-payload:
-	$(PY) scripts/build_iso.py payload
-
-iso-test:
-	$(PY) -m unittest discover -s iso/tests
-
-iso-smoke:
-	$(PY) scripts/smoke_iso.py
-
 workflows-check:
 	@if [ -z "$(ACTIONLINT)" ]; then \
 		$(PY) scripts/install_actionlint.py; \
@@ -150,5 +130,5 @@ workflows-check:
 		exit 1; \
 	fi
 	$(if $(ACTIONLINT),$(ACTIONLINT),build/ci/actionlint) -shellcheck= $(WORKFLOW_FILES)
-	$(PY) -m unittest discover -s iso/tests -p "test_workflows.py" -v
-	$(PY) -m unittest discover -s iso/tests -p "test_install_actionlint.py" -v
+	$(PY) -m unittest discover -s .github/tests -p "test_workflows.py" -v
+	$(PY) -m unittest discover -s .github/tests -p "test_install_actionlint.py" -v

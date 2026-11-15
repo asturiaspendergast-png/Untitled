@@ -3,6 +3,8 @@
 **Decision date:** 2026-11-14  
 **Decision:** Build StitchReaperOS Linux on **Debian 13.7 “trixie”**, with separate GNOME, KDE Plasma, and Hyprland editions. Use Debian’s **live-build** for the image and **Calamares** for installation. Do not build a combined desktop image.
 
+The former root kiosk/bookworm ISO is retired. It was a Debian 12 cage/Chromium appliance, not the general desktop installer; this live-build/Calamares track is the only OS installer story.
+
 ## Why this is the first track
 
 Windows and Android each need a different runtime, signing path, and test device. A hybrid image makes every failure ambiguous. Linux is the only track that can be exercised end to end in the current development environment once a root-capable build host exists: build an ISO, boot it in QEMU, install it to a virtual disk, and boot that disk.
