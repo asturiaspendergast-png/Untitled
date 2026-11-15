@@ -2,6 +2,7 @@
 
 **Version:** 1.0 · **Date:** 2026-10-25 · **Owner:** Thomas R. Gilbert II (StitchReaper)
 **Repository:** `asturiaspendergast-png/Untitled` · **Current tip:** `c2da651` (2026-10-25; the Vera 5.2.1 patch and this roadmap's ratification land after it — see `git log -1`)
+**Current working tree (2026-11-15):** 4 tracks · 121 modules · 374 lessons · 373.2 learner hours; 1,445 tests across the three suites. The frozen `v5.2.0` snapshot remains 120 modules · 360 lessons · 357.8 learner hours.
 **Supersedes:** the separate Kat master index/roadmap, the QAZ 3.0 roadmap, and the Notion implementation roadmap *as navigation documents only*. Those remain the source of truth for their own detail; this document is the map across all of them.
 
 ---
@@ -12,7 +13,7 @@ Three archives describe the same project from different angles, and each has dri
 
 - **Google Drive** holds the raw record: charters, the 20-layer OS scaffold, the QAZ 3.0 unit plan, the Kat indexes, and hundreds of unread files.
 - **Notion** holds the learning-science architecture: four catalogs, node specification, prerequisite graph, learner state, event ledger, eligibility evaluator, implementation roadmap.
-- **GitHub** holds what actually runs: the QAZ Academy catalog, 368 lesson packs, the mathematics engine, the StitchReaperOS terminal, and Vera Bishop's Python tree.
+- **GitHub** holds what actually runs: the QAZ Academy catalog, 374 lesson packs, the mathematics engine, the StitchReaperOS terminal, and Vera Bishop's Python tree.
 
 ### Coverage ledger
 
@@ -99,13 +100,13 @@ Untitled/
 │   ├── drive_organization/   inventory, migration log, review queue
 │   └── deliverables/         Drive reconciliation + terminal specs
 └── v5.2.0/                   QAZ Academy snapshot (1,485 files)
-    ├── qaz_academy/          120 modules · 368 lessons · 365.8 h · 47 sources · 36 art cards
+    ├── qaz_academy/          120 modules · 360 lessons · 357.8 h · 47 sources · 36 art cards
     ├── math_engine/          v3: 33 subjects · 218 templates · bridge in/out
     ├── scripts/              builders + curriculum sources
     └── …                     all of v0.4.0 carried forward
 ```
 
-Current catalog: **Languages 28/84 · Programming 31/101 · Mathematics 29/87 · Science 32/96** (modules/lessons), every lesson carrying a 13-part pack, 53 tests green, four Node audit harnesses (62,000 + 65,400 + 15,750 checks).
+Current catalog: **Languages 28/84 · Programming 31/101 · Mathematics 29/87 · Science 33/102** (modules/lessons), 121 modules and 374 lessons, every lesson carrying a 13-part pack, 1,445 tests green, four Node audit harnesses (62,000 + 65,400 + 15,750 checks).
 
 ---
 
@@ -114,7 +115,7 @@ Current catalog: **Languages 28/84 · Programming 31/101 · Mathematics 29/87 ·
 | Capability | Google Drive | Notion | GitHub v5.2.0 | Verdict |
 | --- | --- | --- | --- | --- |
 | Curriculum charter | `QAZ_3.0_MASTER_PLAN` (26 units, 13-part lesson standard) | Core identity + mission | `QAZ_ACADEMY_CHARTER.md`, adapted 13-part standard | **Aligned in spirit, different scope** |
-| Breadth model | 21 domains / 224 subtopics | 21 domains + M0–M11 mastery | 4 tracks / 120 modules / 368 lessons | **Not reconciled** |
+| Breadth model | 21 domains / 224 subtopics | 21 domains + M0–M11 mastery | 4 tracks / 121 modules / 374 lessons | **Not reconciled** |
 | Four-catalog data model | Partial (charter sections) | Fully specified | Absent (monolithic `academy.json`) | **Missing in GitHub** |
 | Node specification | 13-part lesson template | Controlled Node Spec v1 (14 sections) | 13-part packs enforced in code | **Two schemas, never merged** |
 | Prerequisite graph | Implicit in charter unit order | Spec + 14 typed pilot edges | Per-lesson prerequisite fields + validator | **Data exists, no graph/engine** |
@@ -204,7 +205,7 @@ Root also carries `MASTER_ROADMAP.md` (this file), `docs/COVERAGE_LEDGER.md`, an
 | S03 | Add `.gitattributes` (LF normalization for md/py/json) | Checkout is stable across platforms |
 | S04 | Add `CONTRIBUTING.md` (lesson + review rules) | Rules match the 13-part standard |
 | S05 | Add a PR checklist template | Checklist covers tests, sources, review status |
-| S06 | Add CI workflow running the 53 tests | Green on push |
+| S06 | Add CI workflow running the 1,445 tests | Green on push |
 | S07 | Add Python 3.11 + 3.12 matrix | Both green |
 | S08 | Add `Makefile` targets `validate/test/build/export` | Each target runs the documented command |
 | S09 | Add version + test-count badge to README | Badge matches `VERSION` |
@@ -226,7 +227,7 @@ Root also carries `MASTER_ROADMAP.md` (this file), `docs/COVERAGE_LEDGER.md`, an
 | S25 | Add `docs/ARCHITECTURE.md` | Describes catalog → site → engine flow |
 | S26 | Add `docs/DECISIONS.md` ADR log | First ADRs: version folders, deploy key, schema split |
 | S27 | Add a QAZ glossary | Terms used across tracks defined once |
-| S28 | Add lesson front-matter linter | All 368 packs pass |
+| S28 | Add lesson front-matter linter | All 374 packs pass |
 | S29 | Add site smoke test for required DOM IDs | Test fails if explorer breaks |
 | S30 | Add site internal-link check | No dead anchors |
 | S31 | Accessibility pass on the explorer | Labelled controls, contrast checked |
@@ -316,7 +317,7 @@ Every lesson, pack and assessment remains a **reviewed candidate** until a subje
 
 ## 9. Comparative review — what evolved, what did not
 
-**Evolved and landed in GitHub.** The QAZ Academy catalog (368 lessons, 47 sources), the 13-part lesson standard enforced in code, the mathematics engine (v3, 33 subjects, 218 templates, four audit harnesses), the StitchReaperOS terminal with a real VFS and test suite, Vera Bishop's Python structure, the dictionary pack, and the Drive reconciliation records. These are executable and verified — 53 tests, zero validation errors, fresh-clone reproducible.
+**Evolved and landed in GitHub.** The QAZ Academy catalog (374 lessons, 47 sources), the 13-part lesson standard enforced in code, the mathematics engine (v3, 33 subjects, 218 templates, four audit harnesses), the StitchReaperOS terminal with a real VFS and test suite, Vera Bishop's Python structure, the dictionary pack, and the Drive reconciliation records. These are executable and verified — 1,445 tests, zero validation errors, fresh-clone reproducible.
 
 **Evolved but stayed in Notion.** The four-catalog data model, controlled node specification, prerequisite and dependency graph, assessment and mastery specification, roadmap generation engine, learner-state schema, event ledger, event-sourced projection, eligibility evaluator, method and assessment pilots, governance and analytics models. The project's most sophisticated thinking is here and has never been executed inside the repository.
 
@@ -348,3 +349,4 @@ These are **not** done and must not be reported as done:
 | --- | --- |
 | 2026-10-25 | v1.0 — first integrated roadmap across Drive, Notion and GitHub; 12 gaps, 50 small todos, 25 major todos, sequencing and review gates. |
 | 2026-10-25 | Ratification pass: [`catalog/RATIFICATION_2026-10-25.md`](catalog/RATIFICATION_2026-10-25.md) replaces this document as the build-status authority and carries the 63-task master checklist. Vera ships 5.2.1 (layered register, StitchRIP `vera` builtin); root `stitchreaperos/` restored from the frozen copy after being found source-less. `v5.3.0` still means the next whole-repo snapshot — the Vera patch does not take that number. |
+| 2026-11-15 | Reconciled working-tree counts to 121 modules / 374 lessons / 373.2 h and 1,445 tests; kept the frozen `v5.2.0` snapshot at 120 modules / 360 lessons / 357.8 h. |
