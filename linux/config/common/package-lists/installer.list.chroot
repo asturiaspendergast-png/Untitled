@@ -1,0 +1,18 @@
+# Live installer: Calamares with Debian's installer settings.
+# The module sequence comes from calamares-settings-debian; StitchReaperOS
+# overrides the branding component and the offline GRUB dependency check.
+calamares
+calamares-settings-debian
+
+# Offline bootloader support. Use the non-conflicting module packages, not the
+# grub-pc/grub-efi metapackages, which own the bootloader and conflict.
+grub2-common
+grub-pc-bin
+grub-efi-amd64-bin
+efibootmgr
+dosfstools
+squashfs-tools
+
+# Partitioning and file access for the installer.
+parted
+rsync

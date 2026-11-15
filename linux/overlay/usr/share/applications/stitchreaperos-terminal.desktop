@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=StitchRIP
+GenericName=Terminal
+Comment=The real StitchReaperOS terminal
+Exec=stitchrip
+Icon=utilities-terminal
+Terminal=true
+Categories=System;TerminalEmulator;
+StartupNotify=true

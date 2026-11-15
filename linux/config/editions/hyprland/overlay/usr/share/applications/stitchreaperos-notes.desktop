@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Reaper Notes
+GenericName=Text editor
+Comment=Plain text, straight to the point
+Exec=mousepad %U
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;TextEditor;
+StartupNotify=true

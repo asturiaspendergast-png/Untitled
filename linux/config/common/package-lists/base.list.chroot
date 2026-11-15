@@ -1,0 +1,55 @@
+# StitchReaperOS Linux — shared base
+# Debian 13.7 trixie. Keep this list deliberate; every package must earn its place.
+
+# init, live session, and local services
+systemd
+systemd-sysv
+dbus
+live-boot
+live-boot-initramfs-tools
+live-config
+live-config-systemd
+sudo
+polkitd
+pkexec
+
+# kernel, firmware, and boot
+linux-image-amd64
+initramfs-tools
+firmware-linux-free
+firmware-misc-nonfree
+plymouth
+plymouth-themes
+
+# networking and audio
+network-manager
+wpasupplicant
+rfkill
+pipewire-audio
+wireplumber
+alsa-utils
+
+# local app runtime and tools
+# QAZ Programming L3 and StitchRIP's host-shell workflow require git.
+git
+python3
+curl
+less
+nano
+ca-certificates
+xdg-utils
+xdg-user-dirs
+chromium
+gvfs
+udisks2
+
+# console, locale, and type
+console-setup
+keyboard-configuration
+locales
+tzdata
+fonts-dejavu-core
+fonts-inter
+fonts-jetbrains-mono
+fonts-noto-color-emoji
+dconf-cli

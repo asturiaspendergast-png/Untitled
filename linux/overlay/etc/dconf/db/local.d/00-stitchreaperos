@@ -1,0 +1,10 @@
+[org/gnome/desktop/background]
+picture-uri='file:///usr/share/backgrounds/stitchreaperos/wallpaper.png'
+picture-uri-dark='file:///usr/share/backgrounds/stitchreaperos/wallpaper.png'
+primary-color='#020507'
+
+[org/gnome/desktop/interface]
+color-scheme='prefer-dark'
+
+[org/gnome/shell]
+favorite-apps=['stitchreaperos-shell.desktop', 'stitchreaperos-terminal.desktop', 'stitchreaperos-gem.desktop', 'stitchreaperos-academy.desktop']

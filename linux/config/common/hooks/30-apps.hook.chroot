@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+chmod 0755 /usr/local/bin/stitchrip /usr/local/bin/vera-bishop /usr/local/bin/stitchreaperos-open
+chmod 0644 /usr/lib/systemd/user/stitchreaperos-host.service
+
+# Enable the per-user service for all accounts without starting it during the
+# build. The launcher also has a fallback if this symlink is missing.
+install -d /etc/systemd/user/default.target.wants
+ln -sf /usr/lib/systemd/user/stitchreaperos-host.service \
+  /etc/systemd/user/default.target.wants/stitchreaperos-host.service
+
+# Calamares should be discoverable in the live session.
+chmod 0755 /usr/local/bin/stitchreaperos-installer

@@ -1,0 +1,19 @@
+[Unit]
+Description=StitchReaperOS local shell host
+Documentation=file:///opt/stitchreaperos/desktop/README.md
+After=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/stitchreaperos
+ExecStart=/usr/bin/python3 /opt/stitchreaperos/desktop/host.py --host 127.0.0.1 --port 8788
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=read-only
+ProtectSystem=strict
+ReadOnlyPaths=/opt/stitchreaperos
+
+[Install]
+WantedBy=default.target

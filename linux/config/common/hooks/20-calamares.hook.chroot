@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+# calamares-settings-debian owns the install sequence. Do not replace it.
+# Only select our branding component; the branding files are already staged.
+if [ ! -f /etc/calamares/settings.conf ]; then
+  echo "calamares-settings-debian did not install /etc/calamares/settings.conf" >&2
+  exit 1
+fi
+if grep -q '^branding:' /etc/calamares/settings.conf; then
+  sed -i 's/^branding:.*/branding: stitchreaperos/' /etc/calamares/settings.conf
+else
+  printf '\nbranding: stitchreaperos\n' >> /etc/calamares/settings.conf
+fi

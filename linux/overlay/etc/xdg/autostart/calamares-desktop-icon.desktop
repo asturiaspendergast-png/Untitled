@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=StitchReaperOS installer helper
+Comment=Disabled Debian installer shortcut helper
+Exec=/bin/true
+Hidden=true
+NoDisplay=true

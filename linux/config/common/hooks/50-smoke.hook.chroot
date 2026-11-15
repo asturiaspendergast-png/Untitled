@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+chmod 0755 /usr/local/lib/stitchreaperos/smoke-install \
+  /usr/local/lib/stitchreaperos/smoke-install-ui
+chmod 0644 /usr/lib/systemd/system/stitchreaperos-smoke.service \
+  /etc/xdg/autostart/stitchreaperos-smoke.desktop
+
+# Run only when QEMU supplies the fw_cfg marker; it is absent on normal boots
+# and on installed hardware.
+install -d /etc/systemd/system/multi-user.target.wants
+ln -sf /usr/lib/systemd/system/stitchreaperos-smoke.service \
+  /etc/systemd/system/multi-user.target.wants/stitchreaperos-smoke.service

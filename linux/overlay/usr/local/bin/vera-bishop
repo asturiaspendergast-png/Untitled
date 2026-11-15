@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+ROOT=/opt/stitchreaperos
+export PYTHONPATH="${ROOT}${PYTHONPATH:+:${PYTHONPATH}}"
+exec python3 -m vera_bishop.leaves.stitchrip "$@"

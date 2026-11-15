@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Vera Bishop
+GenericName=Companion
+Comment=Talk to Vera in the StitchRIP terminal
+Exec=vera-bishop
+Icon=system-users
+Terminal=true
+Categories=Utility;
+StartupNotify=true

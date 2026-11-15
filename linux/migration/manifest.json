@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "payload_root": "/opt/stitchreaperos",
+  "entries": [
+    {
+      "id": "desktop",
+      "source": "desktop",
+      "target": "desktop"
+    },
+    {
+      "id": "art",
+      "source": "art/stitchreaperos",
+      "target": "art/stitchreaperos"
+    },
+    {
+      "id": "math-engine",
+      "source": "math_engine",
+      "target": "math_engine"
+    },
+    {
+      "id": "qaz-academy",
+      "source": "qaz_academy",
+      "target": "qaz_academy"
+    },
+    {
+      "id": "vera-bishop",
+      "source": "vera_bishop",
+      "target": "vera_bishop"
+    },
+    {
+      "id": "stitchrip",
+      "source": "stitchreaperos",
+      "target": "stitchreaperos"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+---
+componentName: stitchreaperos
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 880px,560px
+windowPlacement: center
+
+strings:
+    productName: StitchReaperOS
+    shortProductName: StitchReaperOS
+    version: 0.1.0
+    shortVersion: 0.1
+    versionedName: StitchReaperOS Linux 0.1.0 "trixie"
+    shortVersionedName: StitchReaperOS 0.1
+    bootloaderEntryName: StitchReaperOS
+    productUrl: https://github.com/asturiaspendergast-png/Untitled
+    supportUrl: https://github.com/asturiaspendergast-png/Untitled/issues
+    releaseNotesUrl: https://github.com/asturiaspendergast-png/Untitled
+
+images:
+    productLogo: logo.png
+    productIcon: logo.png
+    productWelcome: welcome.png

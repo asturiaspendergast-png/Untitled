@@ -1,0 +1,4 @@
+[org/gnome/login-screen]
+logo='/usr/share/backgrounds/stitchreaperos/logo.png'
+banner-message-enable=true
+banner-message-text='StitchReaperOS — reduced to the signal'

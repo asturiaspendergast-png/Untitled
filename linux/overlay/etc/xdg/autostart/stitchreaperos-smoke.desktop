@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=StitchReaperOS QEMU smoke install
+Comment=Test-only installer driver; inactive without a QEMU fw_cfg marker
+Exec=/usr/local/lib/stitchreaperos/smoke-install-ui
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

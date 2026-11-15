@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+# The branding files are staged before package configuration. Select the
+# StitchReaper Plymouth theme and rebuild the initramfs so it is visible.
+if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+  plymouth-set-default-theme stitchreaperos || true
+fi
+if command -v update-initramfs >/dev/null 2>&1; then
+  update-initramfs -u
+fi
+
+# Compile dconf defaults for GNOME and the greeter. If dconf is absent, leave
+# the source files in place rather than failing the whole image.
+if command -v dconf >/dev/null 2>&1; then
+  dconf update || true
+fi

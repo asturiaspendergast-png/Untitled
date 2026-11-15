@@ -1,0 +1,18 @@
+# GNOME edition: core session, not task-gnome-desktop or the gnome metapackage.
+gdm3
+gnome-shell
+gnome-session
+gnome-settings-daemon
+gnome-control-center
+gnome-terminal
+nautilus
+gnome-keyring
+gnome-backgrounds
+adwaita-icon-theme
+gnome-text-editor
+loupe
+gnome-disk-utility
+gnome-system-monitor
+network-manager-gnome
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk

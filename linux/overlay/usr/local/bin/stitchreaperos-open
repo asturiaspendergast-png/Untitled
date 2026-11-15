@@ -1,0 +1,43 @@
+#!/bin/sh
+set -eu
+
+ROOT=/opt/stitchreaperos
+PORT="${STITCHREAPEROS_PORT:-8788}"
+BASE="http://127.0.0.1:${PORT}"
+APP="${1:-shell}"
+
+case "$APP" in
+  shell)    PATH_PART="/" ;;
+  gem)      PATH_PART="/desktop/gem.html" ;;
+  academy)  PATH_PART="/qaz-academy" ;;
+  *) echo "unknown StitchReaper app: $APP" >&2; exit 2 ;;
+esac
+
+mkdir -p "${HOME}/.cache"
+if ! curl --max-time 1 -fsS "${BASE}/api/state" >/dev/null 2>&1; then
+  (
+    cd "$ROOT"
+    nohup python3 desktop/host.py --host 127.0.0.1 --port "$PORT" \
+      >"${HOME}/.cache/stitchreaperos-host.log" 2>&1 &
+  ) || true
+
+  i=0
+  while [ "$i" -lt 25 ]; do
+    if curl --max-time 1 -fsS "${BASE}/api/state" >/dev/null 2>&1; then
+      break
+    fi
+    i=$((i + 1))
+    sleep 0.2
+  done
+fi
+
+URL="${BASE}${PATH_PART}"
+if command -v chromium >/dev/null 2>&1; then
+  exec chromium \
+    --app="$URL" \
+    --class="StitchReaperOS-${APP}" \
+    --disable-background-networking \
+    --disable-component-update \
+    --password-store=basic
+fi
+exec xdg-open "$URL"

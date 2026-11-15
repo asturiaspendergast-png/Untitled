@@ -1,0 +1,33 @@
+#!/bin/bash
+# Keep Debian's Calamares sequence and bootloader module. This helper only
+# replaces the install-time apt step: the image already ships both GRUB module
+# sets, so the installer must not need a network or the conflicting grub-pc /
+# grub-efi metapackages.
+set -eu
+
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e 's#/proc##g')
+if [ -z "${CHROOT}" ] || [ ! -d "${CHROOT}" ]; then
+  echo "bootloader-config: cannot identify the Calamares target root" >&2
+  exit 1
+fi
+
+if [ -d /sys/firmware/efi/efivars ]; then
+  TARGET="x86_64-efi"
+  MODULES="${CHROOT}/usr/lib/grub/x86_64-efi"
+  EFI=1
+else
+  TARGET="i386-pc"
+  MODULES="${CHROOT}/usr/lib/grub/i386-pc"
+  EFI=0
+fi
+
+if [ ! -x "${CHROOT}/usr/sbin/grub-install" ] || [ ! -d "${MODULES}" ]; then
+  echo "bootloader-config: GRUB ${TARGET} modules are missing from the target" >&2
+  exit 1
+fi
+if [ "${EFI}" = "1" ] && [ ! -x "${CHROOT}/usr/bin/efibootmgr" ]; then
+  echo "bootloader-config: efibootmgr is missing from the target" >&2
+  exit 1
+fi
+
+chroot "${CHROOT}" /usr/sbin/update-grub

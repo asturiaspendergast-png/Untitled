@@ -1,0 +1,10 @@
+# Optional test-only dependency for the staged QAZ Academy browser check.
+# This is not part of the image or the runtime payload.
+#   python3 -m pip install -r requirements-browser.txt
+#   python3 -m playwright install chromium
+# A headless host also needs Chromium's system libraries; use
+#   python3 -m playwright install --with-deps chromium
+# where the host permits installing them.
+# Keep this version aligned with the Playwright Python image tag in
+# .github/workflows/linux-pr.yml so the browser bundle matches the package.
+playwright==1.65.2

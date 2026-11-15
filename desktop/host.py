@@ -2,9 +2,9 @@
 """Serve the StitchReaperOS reference desktop from this checkout.
 
 Standard library only. Three read-only directories are exposed — ``desktop/``,
-``art/stitchreaperos/`` and ``math_engine/`` — plus the read-only JSON endpoints
-``/api/state`` and ``/api/gem``. There is no command execution, no upload and no
-write path.
+``art/stitchreaperos/`` and ``math_engine/`` — plus the QAZ page at
+``/qaz-academy`` and the read-only JSON endpoints ``/api/state`` and ``/api/gem``.
+There is no command execution, no upload and no write path.
 """
 
 from __future__ import annotations
@@ -27,6 +27,7 @@ MATH_ENGINE = ROOT / "math_engine"
 ALLOWED_ROOTS = (DESKTOP.resolve(), ART.resolve(), MATH_ENGINE.resolve())
 CONFIG = DESKTOP / "desktop.json"
 CATALOG = ROOT / "qaz_academy" / "data" / "academy.json"
+QAZ_SITE = ROOT / "qaz_academy" / "site" / "index.html"
 WORKBOOK_CATALOG = MATH_ENGINE / "src" / "workbook_catalog.json"
 MATH_BRIDGE = MATH_ENGINE / "src" / "qaz_math_bridge.json"
 DETAIL_GLB = ROOT / "build" / "detail49" / "vera_sorceress_detail49.glb"
@@ -268,6 +269,8 @@ class DesktopHandler(BaseHTTPRequestHandler):
         if path == "/api/gem":
             body = json.dumps(gem_summary(), indent=2).encode("utf-8")
             return self._send(body, "application/json; charset=utf-8", send_body)
+        if path == "/qaz-academy":
+            return self._send_file(QAZ_SITE, send_body)
         if path == "/favicon.ico":
             return self._send(b"", "image/x-icon", send_body, HTTPStatus.NO_CONTENT)
 

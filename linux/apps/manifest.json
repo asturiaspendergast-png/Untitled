@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "apps": [
+    {
+      "id": "shell",
+      "name": "StitchReaperOS",
+      "kind": "local-web",
+      "launcher": "stitchreaperos-open",
+      "desktop": "stitchreaperos-shell.desktop",
+      "editions": ["gnome", "plasma", "hyprland"],
+      "status": "staged",
+      "source": "desktop/index.html"
+    },
+    {
+      "id": "stitchrip",
+      "name": "StitchRIP",
+      "kind": "terminal",
+      "launcher": "stitchrip",
+      "desktop": "stitchreaperos-terminal.desktop",
+      "editions": ["gnome", "plasma", "hyprland"],
+      "status": "staged",
+      "source": "stitchreaperos"
+    },
+    {
+      "id": "gem",
+      "name": "Gem",
+      "kind": "local-web",
+      "launcher": "stitchreaperos-open",
+      "desktop": "stitchreaperos-gem.desktop",
+      "editions": ["gnome", "plasma", "hyprland"],
+      "status": "staged",
+      "source": "desktop/gem.html"
+    },
+    {
+      "id": "qaz-academy",
+      "name": "QAZ Academy",
+      "kind": "local-web",
+      "launcher": "stitchreaperos-open",
+      "desktop": "stitchreaperos-academy.desktop",
+      "editions": ["gnome", "plasma", "hyprland"],
+      "status": "staged",
+      "source": "qaz_academy/site/index.html"
+    },
+    {
+      "id": "vera",
+      "name": "Vera Bishop",
+      "kind": "terminal",
+      "launcher": "vera-bishop",
+      "desktop": "stitchreaperos-vera.desktop",
+      "editions": ["gnome", "plasma", "hyprland"],
+      "status": "staged",
+      "source": "vera_bishop"
+    },
+    {
+      "id": "files",
+      "name": "Reaper Files",
+      "kind": "native",
+      "launcher": "nautilus|dolphin|thunar",
+      "desktop": "stitchreaperos-files.desktop",
+      "editions": ["gnome", "plasma", "hyprland"],
+      "status": "staged",
+      "source": "upstream"
+    },
+    {
+      "id": "notes",
+      "name": "Reaper Notes",
+      "kind": "native",
+      "launcher": "gnome-text-editor|kate|mousepad",
+      "desktop": "stitchreaperos-notes.desktop",
+      "editions": ["gnome", "plasma", "hyprland"],
+      "status": "staged",
+      "source": "upstream"
+    },
+    {
+      "id": "settings",
+      "name": "Reaper Settings",
+      "kind": "native",
+      "launcher": "gnome-control-center|systemsettings",
+      "desktop": "stitchreaperos-settings.desktop",
+      "editions": ["gnome", "plasma", "hyprland"],
+      "status": "staged",
+      "source": "upstream"
+    },
+    {
+      "id": "browser",
+      "name": "Reaper Browser",
+      "kind": "native",
+      "launcher": "chromium",
+      "desktop": "stitchreaperos-browser.desktop",
+      "editions": ["gnome", "plasma", "hyprland"],
+      "status": "staged",
+      "source": "upstream"
+    },
+    {
+      "id": "installer",
+      "name": "Install StitchReaperOS",
+      "kind": "installer",
+      "launcher": "stitchreaperos-installer",
+      "desktop": "stitchreaperos-installer.desktop",
+      "editions": ["gnome", "plasma", "hyprland"],
+      "status": "staged",
+      "source": "calamares"
+    }
+  ]
+}

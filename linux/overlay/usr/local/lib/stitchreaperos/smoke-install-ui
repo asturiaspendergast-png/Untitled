@@ -1,0 +1,19 @@
+#!/bin/sh
+# Live-session entry point for the QEMU smoke install. The service leaves a
+# readable request because fw_cfg itself is root-only.
+set -eu
+
+REQUEST=/run/stitchreaperos-smoke/mode
+[ -r "$REQUEST" ] || exit 0
+case "$(cat "$REQUEST")" in
+  install:*) ;;
+  *) exit 0 ;;
+esac
+
+ENV="DISPLAY=${DISPLAY:-} WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-} XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-} QT_QPA_PLATFORM=${QT_QPA_PLATFORM:-} XAUTHORITY=${XAUTHORITY:-} DBUS_SESSION_BUS_ADDRESS=${DBUS_SESSION_BUS_ADDRESS:-}"
+if sudo -n true 2>/dev/null; then
+  # The live image's passwordless sudo path is the normal one.
+  exec sudo -n env $ENV /usr/local/lib/stitchreaperos/smoke-install
+fi
+
+exec pkexec /usr/local/lib/stitchreaperos/smoke-install

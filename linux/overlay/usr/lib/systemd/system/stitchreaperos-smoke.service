@@ -1,0 +1,12 @@
+[Unit]
+Description=StitchReaperOS QEMU smoke request
+ConditionPathExists=/sys/firmware/qemu_fw_cfg/by_name/opt/stitchreaperos/smoke/raw
+After=local-fs.target
+
+[Service]
+Type=oneshot
+Environment=HOME=/root
+ExecStart=/usr/local/lib/stitchreaperos/smoke-install --service
+TimeoutStartSec=180
+StandardOutput=journal+console
+StandardError=journal+console

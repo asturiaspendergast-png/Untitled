@@ -1,0 +1,131 @@
+#!/bin/sh
+# QEMU-only smoke hook. Real hardware has no fw_cfg marker, so the systemd
+# unit and live autostart do nothing outside the test matrix.
+set -eu
+
+FW_CFG=/sys/firmware/qemu_fw_cfg/by_name/opt/stitchreaperos/smoke/raw
+SERIAL=/dev/ttyS0
+LOG=/var/log/stitchreaperos-smoke.log
+TARGET=/dev/vda
+
+[ -r "$FW_CFG" ] || exit 0
+MODE=$(cat "$FW_CFG")
+REQUEST_DIR=/run/stitchreaperos-smoke
+REQUEST=$REQUEST_DIR/mode
+
+say() {
+  printf 'STITCHREAPEROS-SMOKE: %s\n' "$*" >> "$LOG"
+  if [ -c "$SERIAL" ]; then
+    printf 'STITCHREAPEROS-SMOKE: %s\n' "$*" >> "$SERIAL"
+  fi
+}
+
+if [ "${1:-}" = "--service" ]; then
+  install -d -m 0755 "$REQUEST_DIR"
+  case "$MODE" in
+    install:*)
+      # The desktop user cannot read fw_cfg; leave a readable request for the
+      # autostart helper, which then enters this script through sudo/pkexec.
+      printf '%s\n' "$MODE" > "$REQUEST"
+      chmod 0644 "$REQUEST"
+      ;;
+  esac
+  if [ "$MODE" = "firstboot" ]; then
+    # Do not accept a greeter as proof of first boot. Wait until the test
+    # account has a real logind session, then emit the marker.
+    i=0
+    session=""
+    while [ "$i" -lt 120 ]; do
+      if loginctl list-users --no-legend 2>/dev/null | grep -q ' stitchsmoke'; then
+        session=yes
+        break
+      fi
+      i=$((i + 1))
+      sleep 1
+    done
+    if [ -n "$session" ]; then
+      say firstboot-ok
+    else
+      say firstboot-fail no-session
+    fi
+  fi
+  exit 0
+fi
+
+
+case "$MODE" in
+  firstboot)
+    say firstboot-ok
+    exit 0
+    ;;
+  install:*)
+    TARGET=${MODE#install:}
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+case "$TARGET" in
+  /dev/*) ;;
+  *) say "invalid target: $TARGET"; exit 1 ;;
+esac
+
+i=0
+while [ "$i" -lt 60 ]; do
+  [ -b "$TARGET" ] && break
+  i=$((i + 1))
+  sleep 1
+done
+if [ ! -b "$TARGET" ]; then
+  say "target missing: $TARGET"
+  exit 1
+fi
+
+CONFIG=/run/stitchreaperos-smoke/calamares
+rm -rf "$CONFIG"
+mkdir -p /run/stitchreaperos-smoke "$HOME/.cache"
+chmod 0700 /run/stitchreaperos-smoke
+cp -a /etc/calamares "$CONFIG"
+cp -a /usr/share/stitchreaperos-smoke/calamares/. "$CONFIG"/
+
+# Keep Debian's sequence; the runner advances the preseeded pages.
+if grep -q '^quit-at-end:' "$CONFIG/settings.conf"; then
+  sed -i 's/^quit-at-end:.*/quit-at-end: true/' "$CONFIG/settings.conf"
+else
+  printf '\nquit-at-end: true\n' >> "$CONFIG/settings.conf"
+fi
+
+say "install-start $TARGET"
+set +e
+# Run in the live session's display; the autostart helper supplies DISPLAY,
+# WAYLAND_DISPLAY and XDG_RUNTIME_DIR through sudo.
+calamares -d -c "$CONFIG" >> "$LOG" 2>&1
+status=$?
+set -e
+if [ "$status" -ne 0 ]; then
+  say "install-fail status=$status"
+  exit "$status"
+fi
+
+# The install must leave a mounted root with the StitchReaperOS identity.
+ROOT_PART=""
+for part in "$TARGET"*; do
+  [ -b "$part" ] || continue
+  if mount -o ro "$part" /mnt 2>/dev/null; then
+    if grep -q '^ID=stitchreaperos$' /mnt/etc/os-release 2>/dev/null; then
+      ROOT_PART=$part
+      umount /mnt
+      break
+    fi
+    umount /mnt
+  fi
+done
+if [ -z "$ROOT_PART" ]; then
+  say "install-fail no StitchReaperOS root on $TARGET"
+  exit 1
+fi
+
+say "install-ok $ROOT_PART"
+sync
+poweroff -f

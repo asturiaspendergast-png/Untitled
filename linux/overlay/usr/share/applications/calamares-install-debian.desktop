@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install StitchReaperOS
+Comment=Use the branded StitchReaperOS installer launcher
+Exec=stitchreaperos-installer
+Icon=system-software-install
+Terminal=false
+Categories=System;
+NoDisplay=true

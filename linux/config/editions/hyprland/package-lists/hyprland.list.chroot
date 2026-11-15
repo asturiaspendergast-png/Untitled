@@ -1,0 +1,25 @@
+# Hyprland edition: tiling Wayland compositor from trixie-backports.
+# Keep the session small; do not pull a second full desktop metapackage.
+sddm
+hyprland
+hyprpolkitagent
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+xwayland
+libgl1-mesa-dri
+
+# Hyprland desktop shell
+waybar
+wofi
+kitty
+swaybg
+mako
+grim
+slurp
+wl-clipboard
+
+# Minimal native applications used by the StitchReaper launchers.
+thunar
+mousepad
+gnome-control-center
+network-manager-gnome

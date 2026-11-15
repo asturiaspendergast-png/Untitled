@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=StitchReaperOS
+GenericName=Instrument shell
+Comment=The local StitchReaperOS reference shell
+Exec=stitchreaperos-open shell
+Icon=applications-system
+Terminal=false
+Categories=System;
+StartupNotify=true
