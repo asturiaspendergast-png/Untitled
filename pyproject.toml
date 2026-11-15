@@ -23,9 +23,10 @@ requires-python = ">=3.11"
 dependencies = []
 # All rights reserved. `LicenseRef-Proprietary` is the SPDX way to say "not one of
 # the standard licences"; the terms themselves are in LICENSE, which ships with the
-# distribution.
+# distribution. The vendored veracodex tree is MIT, so its notice ships too; the
+# component ledger is OWNERSHIP_AND_LICENSES.md.
 license = "LicenseRef-Proprietary"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "vera_bishop/vendor/veracodex/LICENSE"]
 
 [project.optional-dependencies]
 sympy = ["sympy>=1.12"]

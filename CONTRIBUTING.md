@@ -28,6 +28,19 @@ does not have. The workflow says the same thing; if this file and
 | a dated control record | `catalog/` |
 | an authored volume | `docs/volumes/V*/` |
 
+## Ownership before copying
+
+Read [`OWNERSHIP_AND_LICENSES.md`](OWNERSHIP_AND_LICENSES.md) before moving code
+between packages, importing from a frozen snapshot or archive, or adding a
+dependency. Every active package and the vendored MIT `veracodex` tree are
+recorded there with their owner, licence, and provenance.
+
+The short version: first-party code is proprietary; `vera_bishop/vendor/veracodex/`
+is MIT and must keep its notice; external Debian, Python, Node, Android, and Godot
+components keep their own licences. A new package or vendored directory must add
+its own ledger entry in the same change. Never copy from `v0.4.0/`, `v5.2.0/`,
+`archive_extract/`, `artifacts/`, or `vera_src/` without a provenance review.
+
 Three rules that are enforced rather than encouraged:
 
 - **Never edit a file with a GENERATED banner.** Run `make docs`. The banner names

@@ -3,6 +3,11 @@ Copyright (c) 2026 StitchReaperOS. All rights reserved.
 This repository — the source, the documentation, the volume set, the lesson packs
 and the assets — is proprietary. All rights are reserved by the copyright holder.
 
+The authoritative component-by-component ownership and licence ledger is
+`OWNERSHIP_AND_LICENSES.md`. It records which paths are first-party, which are
+vendored, and which external packages are installed at build time; it does not
+change the terms below.
+
 No permission is granted to use, copy, modify, merge, publish, distribute,
 sublicense, sell or otherwise make this work available, in whole or in part,
 except under a separate written agreement with the copyright holder.
