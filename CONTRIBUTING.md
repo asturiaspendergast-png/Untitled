@@ -4,18 +4,19 @@ Three packages, one volume set, and a control folder. Every command below exists
 because a check exists behind it; none is aspirational.
 
 ```bash
-make test        # 1,127 tests across three suites
+make release-gate # Vera, Stitch, QAZ, desktop, Linux, docs and workflow checks
+make test        # 1,443 tests across three suites
 make validate    # the academy catalog: prerequisites and lesson specifications
-make docs-check  # the generated volumes match the tree, writing nothing
-make check       # all of the above plus the probes
+make docs-check  # the generated volumes match tracked files, writing nothing
+make check       # the release gate plus the probes
 ```
 
-`make check` is the local gate. `make probes` needs a corpus (`.corpus/`,
-git-ignored) and the split-repo mirror (`split_repos/`, separately versioned), and
-`make docs-check` counts ignored areas a fresh clone does not have — so CI runs
-`make ci` (every suite and the catalog validation) on 3.11 and 3.12, and the other
-two are verified where the tree actually is. The workflow says the same thing; if
-this file and `.github/workflows/check.yml` ever disagree, the workflow is right.
+`make release-gate` is the clean-checkout gate, and CI runs it on 3.11 and 3.12.
+It covers the Vera, Stitch, QAZ, desktop, Linux, docs and workflow suites. `make
+check` adds the local probes: they need a corpus (`.corpus/`, git-ignored) and the
+split-repo mirror (`split_repos/`, separately versioned), which a clean checkout
+does not have. The workflow says the same thing; if this file and
+`.github/workflows/check.yml` ever disagree, the workflow is right.
 
 ## Where a change goes
 
@@ -74,7 +75,7 @@ The catalog records one status per lesson: `authored`, `candidate`, `reviewed`.
 - **candidate** — proposed for specialist review.
 - **reviewed** — a named specialist signed it.
 
-As of 2026-10-30, **0 of 368 lessons are `reviewed`**. Do not describe an authored
+As of 2026-11-15, **0 of 374 lessons are `reviewed`**. Do not describe an authored
 lesson as reviewed, and do not mark one reviewed without a name to attach to it.
 That gap is the largest honest one in the project (V06.04, C10/C11).
 
@@ -98,7 +99,7 @@ prose.
 ## Before you open a pull request
 
 ```bash
-make check          # suites, validation, probes, docs
+make check          # release gate plus local probes
 ```
 
 `git status --porcelain` should be empty afterwards, including the generated

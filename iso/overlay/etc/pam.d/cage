@@ -1,0 +1,10 @@
+# PAM service for the StitchReaperOS kiosk (PAMName=cage in the unit).
+#
+# This is an auto-login service by design: the image has no passwords at all,
+# no network configuration and one job — show the reference desktop on tty1.
+# `stitch` is created locked, so this service is the only way it gets a session;
+# console logins are impossible and the rescue boot entry uses init=/bin/bash.
+auth       required   pam_permit.so
+account    required   pam_permit.so
+session    required   pam_unix.so
+session    optional   pam_systemd.so

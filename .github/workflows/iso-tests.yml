@@ -1,0 +1,40 @@
+# Unprivileged ISO recipe checks for pull requests.
+#
+# The privileged build/smoke job lives in kiosk-iso.yml and deliberately has no
+# pull_request trigger: it executes repository scripts as root. This workflow
+# only stages the payload and tests the recipe, units, installed host and
+# fake-QEMU smoke path, so a fork PR can run it safely.
+
+name: iso-tests
+
+on:
+  pull_request:
+    paths:
+      - "iso/**"
+      - "scripts/build_iso.py"
+      - "scripts/package.py"
+      - "scripts/smoke_iso.py"
+      - "desktop/**"
+      - "art/stitchreaperos/**"
+      - "qaz_academy/data/academy.json"
+      - "qaz_academy/VERSION"
+      - "vera_bishop/VERSION"
+      - "Makefile"
+      - ".github/workflows/iso-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  recipe:
+    name: ISO recipe tests (unprivileged)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: recipe tests
+        run: make iso-test

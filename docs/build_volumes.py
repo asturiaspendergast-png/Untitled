@@ -11,8 +11,10 @@ Writes:
     docs/volumes/V04_files/V04.01..08_*.md
 
 The numbers in these volumes are the only numbers the estate has that cannot
-drift, because they are recomputed from the filesystem every time. If a figure
-here disagrees with a hand-written document, this one is right.
+drift, because they are recomputed from the tracked files every time. If a figure
+here disagrees with a hand-written document, this one is right. Ignored and
+untracked working-tree state is deliberately invisible: a clean checkout must
+produce the same volumes as the machine that generated them.
 
 ``--check`` is what makes that claim testable rather than asserted: it renders
 every part in memory, compares it byte for byte with what is on disk, and
@@ -25,7 +27,9 @@ whether or not anything on disk still matched.
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import os
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +37,7 @@ OUT = ROOT / "docs" / "volumes"
 HEADER = (
     "> **GENERATED FILE — do not edit by hand.**\n"
     "> Produced by `{script}`; regenerate the whole set with `make docs`.\n"
-    "> Counts are recomputed from the filesystem, so a disagreement with a\n"
+    "> Counts are recomputed from Git-tracked files, so a disagreement with a\n"
     "> hand-written document is a defect in the hand-written document.\n"
 )
 
@@ -42,6 +46,47 @@ SKIP = {".git", "__pycache__", "node_modules", ".pytest_cache", ".mypy_cache", "
 #: Generated output rebuilt on demand. A census is of the tree, not its artefacts,
 #: and counting this made `make docs-check` fail as soon as `make export` had run.
 DERIVED = {"build"}
+
+#: Derived or ignored material that must not become evidence merely because it is
+#: present in the worktree. Tracked artifacts stay in the ledger; these paths are
+#: clean-clone/dependency caches, ignored downloads, generated boot frames, and the
+#: untracked release bundle.
+EXCLUDED = (
+    "Untitled_everything_*.zip",
+    "artifacts/.audit_deps",
+    "artifacts/ci_clean_clone",
+    "artifacts/verify/downloaded",
+    "artifacts/verify/part*.md",
+    "artifacts/verify/parts*.psv",
+    "drive_dl",
+    "vera_bishop/limbs/godot_project/os/assets/boot",
+)
+
+def _tracked_paths() -> set[str] | None:
+    """Every path in Git's index, or ``None`` when this is not a checkout."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(ROOT), "ls-files", "-z", "--cached"],
+            check=True,
+            capture_output=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return {
+        item.decode("utf-8", "surrogateescape")
+        for item in result.stdout.split(b"\0")
+        if item
+    }
+
+
+#: The release census is a census of source, not of local scratch state.
+TRACKED = _tracked_paths()
+TRACKED_DIRS = set() if TRACKED is None else {
+    "/".join(path.split("/")[:index])
+    for path in TRACKED
+    for index in range(1, path.count("/") + 1)
+}
+
 
 #: Set by :func:`set_writing`. ``--check`` turns every write off.
 WRITE = True
@@ -59,13 +104,62 @@ def is_transient(path: Path) -> bool:
     return path.name.endswith(TRANSIENT_SUFFIXES)
 
 
+def is_excluded(path: Path) -> bool:
+    """Whether *path* is derived/ignored material rather than evidence."""
+    try:
+        relative = path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return False
+    return any(
+        fnmatch.fnmatch(relative, pattern)
+        or relative == pattern
+        or relative.startswith(pattern.rstrip("/") + "/")
+        for pattern in EXCLUDED
+    )
+
+
+def is_tracked(path: Path) -> bool:
+    """Whether *path* is in the index; without Git, keep the old filesystem census."""
+    if TRACKED is None:
+        return True
+    try:
+        relative = path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return True
+    return relative in TRACKED
+
+
+def has_tracked_content(path: Path) -> bool:
+    """Whether a file or any file below a directory is tracked."""
+    if TRACKED is None:
+        return True
+    if path.is_file():
+        return is_tracked(path)
+    try:
+        relative = path.relative_to(ROOT).as_posix().rstrip("/")
+    except ValueError:
+        return True
+    return relative in TRACKED_DIRS
+
+
 def files_under(base: Path, *, include_transient: bool = True):
-    """Every file under *base*, sorted, skipping caches and VCS metadata."""
+    """Every tracked file under *base*, sorted, skipping caches and derived paths."""
     for dirpath, dirnames, filenames in os.walk(base):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP)
+        if Path(dirpath).resolve() == ROOT.resolve():
+            dirnames[:] = [d for d in dirnames if d not in DERIVED]
+        dirnames[:] = [
+            d for d in dirnames
+            if not is_excluded(Path(dirpath) / d)
+            and has_tracked_content(Path(dirpath) / d)
+        ]
         for name in sorted(filenames):
             path = Path(dirpath) / name
             if not path.is_file():
+                continue
+            if not is_tracked(path):
+                continue
+            if is_excluded(path):
                 continue
             if not include_transient and is_transient(path):
                 continue
@@ -120,7 +214,9 @@ def render_tree(base: Path, depth: int = 3, prefix: str = "") -> list[str]:
         entries = list(os.scandir(base))
     except OSError:
         return out
-    entries = [e for e in entries if e.name not in SKIP and not e.name.startswith(".")]
+    entries = [e for e in entries if e.name not in SKIP and e.name not in DERIVED
+               and not e.name.startswith(".") and not is_excluded(Path(e.path))
+               and has_tracked_content(Path(e.path))]
     entries.sort(key=lambda e: (not e.is_dir(), e.name.lower()))
     for index, entry in enumerate(entries):
         last = index == len(entries) - 1
@@ -229,23 +325,32 @@ def v03_trees() -> list[Path]:
     sections = ["docs", "catalog", "qaz_academy", "vera_bishop", "stitchreaperos", "scripts",
                 "math_engine", "deliverables", "archive_extract", "vera_src", "artifacts",
                 "drive_dl", "intake", "v5.2.0", "v0.4.0"]
-    root_files = [p for p in ROOT.iterdir() if p.is_file()]
-    visible = [p for p in ROOT.iterdir()
-               if p.is_dir() and not p.name.startswith(".") and p.name not in DERIVED]
-    hidden = [p for p in ROOT.iterdir() if p.is_dir() and p.name.startswith(".")]
-    body = [f"Working tree root: {len(root_files)} files, {len(visible)} visible directories, "
-            f"{len(hidden)} hidden directories.", "", "```text"]
+    tracked_files = list(files_under(ROOT))
+    root_files = [p for p in tracked_files if p.parent == ROOT]
+    top_dirs = sorted({
+        p.relative_to(ROOT).parts[0]
+        for p in tracked_files
+        if p.parent != ROOT
+    })
+    visible = [ROOT / name for name in top_dirs
+               if not name.startswith(".") and name not in DERIVED
+               and not is_excluded(ROOT / name)]
+    hidden = [ROOT / name for name in top_dirs
+              if name.startswith(".") and not is_excluded(ROOT / name)]
+    body = [f"Tracked working tree root: {len(root_files)} files, {len(visible)} visible "
+            f"directories, {len(hidden)} hidden directories.", "", "```text"]
     for name in sections:
         path = ROOT / name
-        if not path.exists():
-            body.append(f"{name}/  (absent)")
+        if is_excluded(path):
             continue
-        body.append(f"{name}/  ({count_files(path)} files)")
+        count = count_files(path)
+        if count == 0:
+            body.append(f"{name}/  (absent from the tracked tree)")
+            continue
+        body.append(f"{name}/  ({count} files)")
         body.extend(render_tree(path, depth=1, prefix=""))
     body.append("```")
     body += ["", "## Hidden directories", "", "| Directory | Files | Role |", "|---|---:|---|",
-             f"| `.corpus/` | {count_files(ROOT / '.corpus', include_transient=False)} | disposable codex built by `corpus.py --rebuild` |",
-             f"| `.upload/` | {count_files(ROOT / '.upload')} | release archives, never committed |",
              f"| `.archive-staging/` | {count_files(ROOT / '.archive-staging')} | frozen 2026-10-24 archive |",
              f"| `.qaz_import/` | {count_files(ROOT / '.qaz_import')} | undecided staging (H05) |",
              f"| `.drive_refs/` | {count_files(ROOT / '.drive_refs')} | snapshot-only Drive extracts |",
@@ -282,7 +387,8 @@ def v03_trees() -> list[Path]:
     body = ["## Frozen snapshots", "", "```text", "v5.2.0/", *render_tree(ROOT / "v5.2.0", depth=2), "```", "",
             "```text", "v0.4.0/", *render_tree(ROOT / "v0.4.0", depth=2), "```", "",
             "## Raw intake", "", "```text", "intake/", *render_tree(ROOT / "intake", depth=2), "```", "",
-            "Snapshots are immutable by rule; `intake/` is git-ignored raw Drive material."]
+            "Snapshots are immutable by rule; `intake/` is git-ignored raw Drive material "
+            "and is therefore absent from a clean tracked checkout."]
     written.append(write("V03_trees/V03.06_snapshots_and_intake.md", "# V03.06 — Snapshots and intake", "\n".join(body)))
     return written
 
@@ -290,9 +396,15 @@ def v03_trees() -> list[Path]:
 # --------------------------------------------------------------------------- V04
 
 def workspace_areas() -> list[str]:
-    return [p.name for p in sorted(ROOT.iterdir())
-            if p.is_dir() and not p.name.startswith(".")
-            and p.name != "split_repos" and p.name not in DERIVED]
+    return sorted({
+        p.relative_to(ROOT).parts[0]
+        for p in files_under(ROOT)
+        if p.parent != ROOT
+        and not p.relative_to(ROOT).parts[0].startswith(".")
+        and p.relative_to(ROOT).parts[0] != "split_repos"
+        and p.relative_to(ROOT).parts[0] not in DERIVED
+        and not is_excluded(p)
+    })
 
 
 def v04_files() -> list[Path]:
@@ -375,22 +487,20 @@ def v04_files() -> list[Path]:
              "after release; a fix lands in the working tree or in a new snapshot."]
     written.append(write("V04_files/V04.06_snapshots.md", "# V04.06 — The frozen snapshots", "\n".join(body)))
 
-    ignored = ["intake", "drive_dl", "artifacts", ".corpus", ".upload", ".archive-staging",
-               "split_repos", ".qaz_import", ".drive_refs"]
+    ignored = ["intake", "artifacts", ".archive-staging", "split_repos", ".qaz_import",
+               ".drive_refs"]
     body = ["| Path | Files | Size | Git state |", "|---|---:|---:|---|"]
-    states = {"intake": "ignored", "drive_dl": "ignored", "artifacts": "partly ignored",
-              ".corpus": "ignored", ".upload": "ignored", ".archive-staging": "ignored",
+    states = {"intake": "ignored", "artifacts": "partly ignored", ".archive-staging": "ignored",
               "split_repos": "ignored (own remotes)", ".qaz_import": "untracked, undecided",
               ".drive_refs": "snapshot-only"}
     for name in ignored:
-        path = ROOT / name
-        if not path.exists():
-            body.append(f"| `{name}/` | 0 | — | absent |")
+        paths = list(files_under(ROOT / name, include_transient=False))
+        if not paths:
+            body.append(f"| `{name}/` | 0 | — | absent from the tracked tree |")
             continue
-        paths = list(files_under(path, include_transient=False))
         body.append(f"| `{name}/` | {len(paths):,} | {human(size_of(paths))} | {states.get(name, '—')} |")
-    body += ["", "These are the areas that make the repository look larger than its committed content.",
-             "Compression, if any is worth doing, is decided here first."]
+    body += ["", "These roots hold ignored or separately versioned material. Counts here cover",
+             "tracked files only, so a clean checkout can reproduce this table. Derived/cache roots are omitted."]
     written.append(write("V04_files/V04.07_ignored_areas.md", "# V04.07 — Ignored and untracked areas", "\n".join(body)))
 
     root_paths = {p.relative_to(ROOT).as_posix() for p in files_under(ROOT)}

@@ -20,8 +20,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from build_volumes import (
-    OUT, ROOT, files_under, human, line_count, settle, size_of,
-    write as _write,
+    DERIVED, OUT, ROOT, files_under, human, is_excluded, is_tracked, line_count,
+    settle, size_of, workspace_areas, write as _write,
 )
 
 ACADEMY = ROOT / "qaz_academy" / "data" / "academy.json"
@@ -84,7 +84,7 @@ def v15_levels() -> list[Path]:
 # ------------------------------------------------------------------ Volume 100
 
 def docs_tree() -> list[Path]:
-    return sorted((ROOT / "docs").rglob("*.md"))
+    return sorted(path for path in (ROOT / "docs").rglob("*.md") if is_tracked(path))
 
 
 def v100_index() -> Path:
@@ -207,7 +207,9 @@ def v100_hashes() -> Path:
     rows += ["", "`v5.2.0/`, `v0.4.0/`, `intake/`, `split_repos/` and every hidden directory are excluded: "
                  "they are frozen, ignored or separately versioned, and including them would triple the ledger "
                  "without adding a check anyone runs. Generated parts are excluded too: a file cannot hold a "
-                 "stable hash of itself, and every volume is reproducible from its generator."]
+                 "stable hash of itself, and every volume is reproducible from its generator. Derived clean-clone, "
+                 "dependency-cache, downloaded-payload, boot-frame and untracked release-bundle paths are excluded "
+                 "by `docs/build_volumes.py`; tracked artifacts remain in the ledger."]
     return write("V100_indexes/V100.03_hash_ledger.md", "# V100.03 — Hash ledger", "\n".join(rows))
 
 
@@ -313,14 +315,18 @@ def v100_topology() -> Path:
 def v100_census() -> Path:
     rows = [f"| Area | Files | Bytes | Excluded |", "|---|---:|---:|---|"]
     total_files = total_bytes = 0
-    for area in sorted(p.name for p in ROOT.iterdir() if p.is_dir() and not p.name.startswith(".")):
+    for area in workspace_areas():
         paths = list(files_under(ROOT / area))
         total_files += len(paths)
         total_bytes += size_of(paths)
         rows.append(f"| `{area}/` | {len(paths):,} | {human(size_of(paths))} | {'yes' if area in SNAPSHOTS else 'no'} |")
     rows += [f"| **total** | **{total_files:,}** | **{human(total_bytes)}** | |", ""]
-    largest = sorted((p for p in files_under(ROOT) if p.stat().st_size > 1_000_000),
-                     key=lambda p: -p.stat().st_size)[:15]
+    largest = sorted(
+        (p for p in files_under(ROOT)
+         if p.stat().st_size > 1_000_000
+         and not p.relative_to(ROOT).parts[0].startswith(".")),
+        key=lambda p: -p.stat().st_size,
+    )[:15]
     rows += ["## Files over 1 MB", "", "| File | Size |", "|---|---:|"]
     rows += [f"| `{p.relative_to(ROOT).as_posix()}` | {human(p.stat().st_size)} |" for p in largest]
     return write("V100_indexes/V100.08_size_census.md", "# V100.08 — Size census", "\n".join(rows))

@@ -1,23 +1,19 @@
-# What CI can check in a fresh clone.
+# The clean-checkout release gate.
 #
-# `make check` is the local gate and includes `make probes`, which needs the
-# corpus (`.corpus/`, git-ignored) and the split-repo mirror (`split_repos/`,
-# separately versioned). Neither exists in a clone, so this runs `make ci`
-# instead: every suite and the catalog validation, one job each.
+# A fresh checkout contains only tracked files. This job runs the same
+# `make release-gate` command a developer can run locally, covering the Vera,
+# Stitch, QAZ, desktop, Linux, docs and workflow suites. The Linux browser tests
+# skip when Playwright is absent; the dedicated linux.yml and linux-pr.yml
+# workflows install that dependency and run them explicitly.
 #
-# `make docs-check` is also local-only, and for the same reason: the volume set
-# counts ignored areas (intake, artifacts, the corpus) that a clone does not
-# have, so it would report drift against a tree it cannot see. That one is
-# verified by running it where the tree actually is.
+# `make docs-check` now censuses Git-tracked files only, so a clone must
+# reproduce the committed volumes byte for byte. `make probes` remains outside
+# this gate because the corpus and split-repo mirror are local state.
 #
-# The Godot tests skip themselves when no binary is present — that is the
-# suite's own behaviour, not something this workflow papers over.
-#
-# `math_claims` is deliberately separate from the QAZ suite: it names the
-# registry check in the checks list and fails fast when an audited example
-# drifts from its teaching script, lesson pack or generated catalog.
+# The Godot tests skip themselves when no binary is present, and the catalog
+# validation runs as part of the gate.
 
-name: check
+name: release-gate
 
 on:
   push:
@@ -27,64 +23,18 @@ permissions:
   contents: read
 
 jobs:
-  vera_bishop:
+  release-gate:
+    name: clean-checkout release gate
     runs-on: ubuntu-latest
     strategy:
       matrix:
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - name: suite
-        run: make test-vera
-
-  stitchreaperos:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.11", "3.12"]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: ${{ matrix.python-version }}
-      - name: suite
-        run: make test-stitch
-
-  qaz_academy:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.11", "3.12"]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: ${{ matrix.python-version }}
-      - name: suite
-        run: make test-qaz
-
-  math_claims:
-    name: audited math claims
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - name: validate registry JSON
-        run: python -m json.tool qaz_academy/tests/data/math_claim_registry.json > /dev/null
-      - name: check claims against every artifact
-        run: python -m unittest qaz_academy.tests.test_teaching_scripts -v
-
-  catalog:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - name: catalog validates
-        run: make validate
+      - name: Run release gate
+        run: make release-gate

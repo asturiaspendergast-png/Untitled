@@ -1,0 +1,28 @@
+# Lint every workflow and check its trigger invariants on pull requests.
+#
+# Workflow syntax can regress on any PR, so this has no path filter. It is
+# unprivileged: it runs `make workflows-check`, which uses the shared
+# bootstrap script, lints every workflow and runs the stdlib-only invariant
+# tests.
+
+name: actionlint
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  actionlint:
+    name: workflow lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check workflows
+        run: make workflows-check
