@@ -1,86 +1,140 @@
-"""Check hand-written counts against the generated volumes.
+"""Check hand-written current totals against the catalog and generated volumes.
 
-V03.03 is the source of truth for the lesson count and V100.05 for the tracked
-test-function count. This checks one canonical current-count sentence per
-document and every "N tracked test functions" phrase; repeated prose is not
-special-cased. The live working-tree run count is deliberately not checked
-because it depends on untracked and local tests.
+Modules, lessons and learner hours come from ``qaz_academy/data/academy.json``;
+the tracked test total comes from V100.05. The scan covers current authored
+documents that quote totals. Frozen v5.2.0 totals are the only historical values
+allowed, through the explicit ``FROZEN`` allowlist.
 
-Run this through ``make docs-check``. It writes nothing, and the preceding
+Historical release notes and changelogs quote superseded totals and are not
+current-count documents. Run this through ``make docs-check``; the preceding
 ``build_all.py --check`` refuses a tree with unstaged changes.
 
     python docs/check_counts.py
 """
 
+import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VOLUMES = ROOT / "docs" / "volumes"
-DOCUMENTS = ("README.md", "MASTER_ROADMAP.md", "CONTRIBUTING.md")
+DOCUMENTS = (
+    "README.md",
+    "MASTER_ROADMAP.md",
+    "CONTRIBUTING.md",
+    "docs/000_START_HERE.md",
+    "OWNERSHIP_AND_LICENSES.md",
+    "docs/stitchreaperos/02_PERSONA.md",
+    "docs/stitchreaperos/04_GAP_AUDIT.md",
+    "docs/stitchreaperos/05_ROADMAP.md",
+    "docs/stitchreaperos/README.md",
+    "docs/volumes/V08_what_is_done/V08.04_academy_done.md",
+    "docs/volumes/V15_academy/V15.45_content_gaps.md",
+    "docs/volumes/V15_academy/V15.50_domain_map.md",
+    "docs/volumes/V15_academy/V15.52_what_it_is_not.md",
+    "qaz_academy/README.md",
+    "qaz_academy/docs/catalog/CURRICULUM.md",
+    "qaz_academy/docs/RELEASE_A_PILOT.md",
+)
 
-# One canonical lesson-count sentence per document. Frozen snapshots and
-# changelog history also mention lessons, but they are not current totals.
-LESSON_QUOTES = (
+# The frozen v5.2.0 snapshot is the only historical total allowed anywhere in
+# these current documents.
+FROZEN = {
+    "modules": {120},
+    "lessons": {360},
+    "hours": {357.8},
+}
+
+COUNT_PATTERNS = (
+    ("modules", re.compile(r"(?<![\d/])\*{0,2}(?P<value>\d[\d,]*)\*{0,2} modules\b")),
+    ("lessons", re.compile(r"(?<![\d/])\*{0,2}(?P<value>\d[\d,]*)\*{0,2} lessons?\b")),
     (
-        "README.md",
-        "current curriculum",
-        r"QAZ Academy: 4 tracks, \d[\d,]* modules, (?P<lessons>\d[\d,]*) lessons",
-    ),
-    (
-        "MASTER_ROADMAP.md",
-        "current working tree",
-        r"Current working tree \([^)]*\):.*?(?P<lessons>\d[\d,]*) lessons",
-    ),
-    (
-        "CONTRIBUTING.md",
-        "review status",
-        r"0 of (?P<lessons>\d[\d,]*) lessons are",
+        "hours",
+        re.compile(
+            r"(?<![\d.])\*{0,2}(?P<value>\d+(?:\.\d+)?)\*{0,2}\s*"
+            r"(?:learner\s+hours?|hours?|h)\b"
+        ),
     ),
 )
 
-# Accept both prose orders: "1,420 tracked test functions" and
-# "Tracked test functions: 1,420". Scanning all of them catches a stale figure
-# anywhere without one hand-written pattern per sentence.
+# V08.04 states the totals in a table, where the unit is a separate cell.
+TABLE_COUNT = re.compile(
+    r"\|\s*(?P<kind>modules|lessons|learner hours)\s*\|\s*\*{0,2}(?P<value>\d[\d,.]*)"
+)
+TABLE_KINDS = {"modules": "modules", "lessons": "lessons", "learner hours": "hours"}
+
+# Accept both "1,420 tracked test functions" and "Tracked test functions: 1,420".
 TEST_QUOTE = re.compile(
     r"\b(?:(?P<before>\d[\d,]*) tracked test functions"
     r"|tracked test functions:\s*(?P<after>\d[\d,]*))\b",
     re.IGNORECASE,
 )
 
+LABELS = {"modules": "modules", "lessons": "lessons", "hours": "learner hours"}
+
 
 def _number(text: str) -> int:
     return int(text.replace(",", ""))
+
+
+def _value(kind: str, text: str) -> int | float:
+    return float(text) if kind == "hours" else _number(text)
+
+
+def _display(kind: str, value: int | float) -> str:
+    return f"{value:.1f}" if kind == "hours" else f"{int(value):,}"
 
 
 def _line(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
 
-def _generated(relative: str, pattern: str, label: str) -> int:
-    path = VOLUMES / relative
-    match = re.search(pattern, path.read_text(encoding="utf-8"), re.MULTILINE)
+def _count_error(document: str, line: int, kind: str, actual, expected) -> str:
+    frozen = ", ".join(_display(kind, value) for value in sorted(FROZEN[kind]))
+    return (
+        f"{document}:{line}: {LABELS[kind]} is {_display(kind, actual)}; "
+        f"current is {_display(kind, expected)} (frozen: {frozen})"
+    )
+
+
+def _test_total() -> int:
+    path = VOLUMES / "V100_indexes" / "V100.05_test_matrix.md"
+    match = re.search(
+        r"\| \*\*total\*\* \| \*\*\d[\d,]*\*\* \| \*\*(\d[\d,]*)\*\*",
+        path.read_text(encoding="utf-8"),
+    )
     if match is None:
-        raise ValueError(f"{path.relative_to(ROOT)}: no {label}; run make docs")
+        raise ValueError(f"{path.relative_to(ROOT)}: no test total; run make docs")
     return _number(match.group(1))
 
 
 def main() -> int:
     try:
+        catalog = json.loads(
+            (ROOT / "qaz_academy" / "data" / "academy.json").read_text(encoding="utf-8")
+        )
+        tracks = catalog["tracks"]
         generated = {
-            "lessons": _generated(
-                "V03_trees/V03.03_academy_tree.md",
-                r"lessons/\s+\((\d[\d,]*) files\)",
-                "lesson count",
+            "modules": sum(len(track.get("modules", [])) for track in tracks),
+            "lessons": sum(
+                len(module.get("lessons", []))
+                for track in tracks
+                for module in track.get("modules", [])
             ),
-            "tests": _generated(
-                "V100_indexes/V100.05_test_matrix.md",
-                r"\| \*\*total\*\* \| \*\*\d[\d,]*\*\* \| \*\*(\d[\d,]*)\*\*",
-                "test total",
+            "hours": round(
+                sum(
+                    lesson.get("minutes", 0)
+                    for track in tracks
+                    for module in track.get("modules", [])
+                    for lesson in module.get("lessons", [])
+                )
+                / 60,
+                1,
             ),
+            "tests": _test_total(),
         }
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, KeyError, TypeError) as error:
         print(error, file=sys.stderr)
         return 1
 
@@ -92,30 +146,36 @@ def main() -> int:
         except OSError as error:
             errors.append(f"{document}: {error}")
 
-    for document, label, pattern in LESSON_QUOTES:
-        text = texts.get(document)
-        if text is None:
-            continue
-        matches = list(re.finditer(pattern, text, re.MULTILINE))
-        if len(matches) != 1:
-            errors.append(
-                f"{document}: expected one {label} lesson count, found {len(matches)}"
-            )
-            continue
-        match = matches[0]
-        actual = _number(match.group("lessons"))
-        if actual != generated["lessons"]:
-            errors.append(
-                f"{document}:{_line(text, match.start())}: {label} says "
-                f"{actual:,} lessons; V03.03 says {generated['lessons']:,}"
-            )
-
     for document, text in texts.items():
-        matches = list(TEST_QUOTE.finditer(text))
-        if not matches:
-            errors.append(f"{document}: no 'N tracked test functions' count found")
-            continue
-        for match in matches:
+        for kind, pattern in COUNT_PATTERNS:
+            for match in pattern.finditer(text):
+                actual = _value(kind, match.group("value"))
+                if actual != generated[kind] and actual not in FROZEN[kind]:
+                    errors.append(
+                        _count_error(
+                            document,
+                            _line(text, match.start()),
+                            kind,
+                            actual,
+                            generated[kind],
+                        )
+                    )
+
+        for match in TABLE_COUNT.finditer(text):
+            kind = TABLE_KINDS[match.group("kind")]
+            actual = _value(kind, match.group("value"))
+            if actual != generated[kind] and actual not in FROZEN[kind]:
+                errors.append(
+                    _count_error(
+                        document,
+                        _line(text, match.start()),
+                        kind,
+                        actual,
+                        generated[kind],
+                    )
+                )
+
+        for match in TEST_QUOTE.finditer(text):
             actual = _number(match.group("before") or match.group("after"))
             if actual != generated["tests"]:
                 errors.append(
@@ -135,7 +195,9 @@ def main() -> int:
         return 1
 
     print(
-        f"counts match: {generated['lessons']:,} lessons, "
+        f"counts match: {generated['modules']:,} modules, "
+        f"{generated['lessons']:,} lessons, "
+        f"{generated['hours']:.1f} learner hours, "
         f"{generated['tests']:,} tracked test functions"
     )
     return 0
