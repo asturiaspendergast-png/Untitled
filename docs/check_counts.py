@@ -46,23 +46,27 @@ FROZEN = {
     "hours": {357.8},
 }
 
-COUNT_PATTERNS = (
-    ("modules", re.compile(r"(?<![\d/])\*{0,2}(?P<value>\d[\d,]*)\*{0,2} modules\b")),
-    ("lessons", re.compile(r"(?<![\d/])\*{0,2}(?P<value>\d[\d,]*)\*{0,2} lessons?\b")),
-    (
-        "hours",
-        re.compile(
-            r"(?<![\d.])\*{0,2}(?P<value>\d+(?:\.\d+)?)\*{0,2}\s*"
-            r"(?:learner\s+hours?|hours?|h)\b"
-        ),
-    ),
+# One unit-bearing count phrase. The negative lookbehind leaves slashed
+# comparisons such as 87/87 lessons alone; optional bold covers catalog totals.
+COUNT_QUOTE = re.compile(
+    r"(?<![\d/])\*{0,2}(?P<value>\d[\d,.]*)\*{0,2}\s+"
+    r"(?P<unit>learner\s+hours|h|modules|lessons|lesson\s+packs|lesson\s+specifications)\b"
 )
 
-# V08.04 states the totals in a table, where the unit is a separate cell.
-TABLE_COUNT = re.compile(
-    r"\|\s*(?P<kind>modules|lessons|learner hours)\s*\|\s*\*{0,2}(?P<value>\d[\d,.]*)"
+# V08.04 states some totals in a table, with the unit before the number.
+TABLE_QUOTE = re.compile(
+    r"\|\s*(?P<unit>learner\s+hours|modules|lessons)\s*\|\s*"
+    r"\*{0,2}(?P<value>\d[\d,.]*)"
 )
-TABLE_KINDS = {"modules": "modules", "lessons": "lessons", "learner hours": "hours"}
+
+UNIT_KIND = {
+    "modules": "modules",
+    "lessons": "lessons",
+    "lesson packs": "lessons",
+    "lesson specifications": "lessons",
+    "learner hours": "hours",
+    "h": "hours",
+}
 
 # Accept both "1,420 tracked test functions" and "Tracked test functions: 1,420".
 TEST_QUOTE = re.compile(
@@ -88,6 +92,13 @@ def _display(kind: str, value: int | float) -> str:
 
 def _line(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
+
+
+def _count_matches(text: str):
+    for match in COUNT_QUOTE.finditer(text):
+        yield match, UNIT_KIND[" ".join(match.group("unit").lower().split())]
+    for match in TABLE_QUOTE.finditer(text):
+        yield match, UNIT_KIND[" ".join(match.group("unit").lower().split())]
 
 
 def _count_error(document: str, line: int, kind: str, actual, expected) -> str:
@@ -147,22 +158,7 @@ def main() -> int:
             errors.append(f"{document}: {error}")
 
     for document, text in texts.items():
-        for kind, pattern in COUNT_PATTERNS:
-            for match in pattern.finditer(text):
-                actual = _value(kind, match.group("value"))
-                if actual != generated[kind] and actual not in FROZEN[kind]:
-                    errors.append(
-                        _count_error(
-                            document,
-                            _line(text, match.start()),
-                            kind,
-                            actual,
-                            generated[kind],
-                        )
-                    )
-
-        for match in TABLE_COUNT.finditer(text):
-            kind = TABLE_KINDS[match.group("kind")]
+        for match, kind in _count_matches(text):
             actual = _value(kind, match.group("value"))
             if actual != generated[kind] and actual not in FROZEN[kind]:
                 errors.append(
