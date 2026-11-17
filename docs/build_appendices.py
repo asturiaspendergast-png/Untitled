@@ -20,8 +20,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from build_volumes import (
-    DERIVED, OUT, ROOT, files_under, human, is_excluded, is_tracked, line_count,
-    settle, size_of, workspace_areas, write as _write,
+    OUT, ROOT, files_under, human, is_tracked, line_count, settle, size_of,
+    workspace_areas, write as _write,
 )
 
 ACADEMY = ROOT / "qaz_academy" / "data" / "academy.json"
@@ -164,7 +164,10 @@ def v100_requirements() -> Path:
                  "# V100.02 — Requirements and language census", "\n".join(body))
 
 
-LEDGER_EXCLUDE = SNAPSHOTS | {"split_repos"}
+#: Frozen or separately versioned records, and the tracked archives/logs under
+#: `artifacts/`: hashing 155 MB of recorded payload on every check proves nothing
+#: Git does not already prove.
+LEDGER_EXCLUDE = SNAPSHOTS | {"split_repos", "artifacts"}
 
 
 def is_generated(path: Path) -> bool:
@@ -178,12 +181,12 @@ def is_generated(path: Path) -> bool:
 
 
 def ledger_targets() -> list[Path]:
-    """Files the ledger covers: source and authored documents, never output.
+    """Files the ledger covers: source and authored documents, never output or records.
 
     Generated parts are excluded because a ledger that hashed the volumes could
     not hold a stable value for itself — writing it changed its own hash, so
     every run reported a difference and no run could ever agree with the tree.
-    What remains is what regeneration cannot reproduce.
+    What remains is what a reader can compare against the tree.
     """
     targets = []
     for path in files_under(ROOT):
@@ -204,12 +207,12 @@ def v100_hashes() -> Path:
         except OSError:
             continue
         rows.append(f"| `{path.relative_to(ROOT).as_posix()}` | {path.stat().st_size:,} | `{digest}` |")
-    rows += ["", "`v5.2.0/`, `v0.4.0/`, `intake/`, `split_repos/` and every hidden directory are excluded: "
-                 "they are frozen, ignored or separately versioned, and including them would triple the ledger "
-                 "without adding a check anyone runs. Generated parts are excluded too: a file cannot hold a "
-                 "stable hash of itself, and every volume is reproducible from its generator. Derived clean-clone, "
-                 "dependency-cache, downloaded-payload, boot-frame and untracked release-bundle paths are excluded "
-                 "by `docs/build_volumes.py`; tracked artifacts remain in the ledger."]
+    rows += ["", "`v5.2.0/`, `v0.4.0/`, `intake/`, `split_repos/`, `artifacts/` and every hidden directory "
+                 "are excluded: they are frozen, ignored, separately versioned or recorded payloads, and hashing "
+                 "them would add rows without adding a check anyone runs. Generated parts are excluded too: a "
+                 "file cannot hold a stable hash of itself, and every volume is reproducible from its generator. "
+                 "Untracked clean-clone, dependency-cache, downloaded-payload, boot-frame and release-bundle paths "
+                 "never enter the census: `docs/build_volumes.py` counts the Git index, not the worktree."]
     return write("V100_indexes/V100.03_hash_ledger.md", "# V100.03 — Hash ledger", "\n".join(rows))
 
 

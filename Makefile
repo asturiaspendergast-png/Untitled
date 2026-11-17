@@ -76,6 +76,7 @@ docs:
 
 docs-check:
 	$(PY) docs/build_all.py --check
+	$(PY) docs/check_counts.py
 
 intake:
 	$(PY) scripts/intake_import.py $(INTAKE_ARGS)

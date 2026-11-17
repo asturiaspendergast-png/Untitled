@@ -6,7 +6,10 @@ behind, whichever order they run in. This drives the pair to the fixed point the
 set actually has, and stops rather than spinning if it does not reach one.
 
     python docs/build_all.py           # regenerate until stable
-    python docs/build_all.py --check   # write nothing; exit 1 on drift
+    python docs/build_all.py --check   # write nothing; exit 1 on unstaged edits or drift
+
+The check enumerates the Git index and reads tracked bytes from disk, so it
+refuses a tree with unstaged changes: that is not the tree CI will check.
 """
 
 from __future__ import annotations
@@ -41,6 +44,8 @@ def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
 
     if "--check" in args:
+        if not build_volumes.report_unstaged():
+            return 1
         if _current():
             print("every part current; nothing written")
             return 0

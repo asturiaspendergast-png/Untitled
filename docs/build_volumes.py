@@ -1,4 +1,4 @@
-"""Generate the tree and file-index volumes from the working tree.
+"""Generate the tree and file-index volumes from the Git index.
 
 Deterministic by construction: sorted paths, no timestamps, no absolute paths.
 Run from anywhere:
@@ -17,17 +17,20 @@ untracked working-tree state is deliberately invisible: a clean checkout must
 produce the same volumes as the machine that generated them.
 
 ``--check`` is what makes that claim testable rather than asserted: it renders
-every part in memory, compares it byte for byte with what is on disk, and
-reports the parts that are stale. It writes nothing, so running it can never
-produce the difference it is complaining about — which is exactly what happened
-before this flag existed, when ``--check`` regenerated the tree and returned 0
-whether or not anything on disk still matched.
+every part in memory, compares it byte for byte with what is on disk, and reports
+the parts that are stale. It writes nothing, so running it can never produce the
+difference it is complaining about — which is exactly what happened before this
+flag existed, when ``--check`` regenerated the tree and returned 0 whether or not
+anything on disk still matched.
+
+``make docs-check`` (``build_all.py --check``) refuses a tree with unstaged
+tracked changes before calling this: the census enumerates the index, and disk is
+only where the bytes are read.
 """
 
 from __future__ import annotations
 
 import argparse
-import fnmatch
 import os
 import subprocess
 from pathlib import Path
@@ -41,37 +44,22 @@ HEADER = (
     "> hand-written document is a defect in the hand-written document.\n"
 )
 
-SKIP = {".git", "__pycache__", "node_modules", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
+def _tracked_paths() -> set[str]:
+    """Every path in Git's index.
 
-#: Generated output rebuilt on demand. A census is of the tree, not its artefacts,
-#: and counting this made `make docs-check` fail as soon as `make export` had run.
-DERIVED = {"build"}
-
-#: Derived or ignored material that must not become evidence merely because it is
-#: present in the worktree. Tracked artifacts stay in the ledger; these paths are
-#: clean-clone/dependency caches, ignored downloads, generated boot frames, and the
-#: untracked release bundle.
-EXCLUDED = (
-    "Untitled_everything_*.zip",
-    "artifacts/.audit_deps",
-    "artifacts/ci_clean_clone",
-    "artifacts/verify/downloaded",
-    "artifacts/verify/part*.md",
-    "artifacts/verify/parts*.psv",
-    "drive_dl",
-    "vera_bishop/limbs/godot_project/os/assets/boot",
-)
-
-def _tracked_paths() -> set[str] | None:
-    """Every path in Git's index, or ``None`` when this is not a checkout."""
+    The census is the index, so a clean checkout reproduces every figure. There
+    is deliberately no filesystem fallback: a tree without Git would count a
+    different set of files, and a check that silently changes meaning is worse
+    than one that stops and says why.
+    """
     try:
         result = subprocess.run(
             ["git", "-C", str(ROOT), "ls-files", "-z", "--cached"],
             check=True,
             capture_output=True,
         )
-    except (OSError, subprocess.CalledProcessError):
-        return None
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise SystemExit(f"docs census needs a Git checkout: {error}") from error
     return {
         item.decode("utf-8", "surrogateescape")
         for item in result.stdout.split(b"\0")
@@ -81,7 +69,7 @@ def _tracked_paths() -> set[str] | None:
 
 #: The release census is a census of source, not of local scratch state.
 TRACKED = _tracked_paths()
-TRACKED_DIRS = set() if TRACKED is None else {
+TRACKED_DIRS = {
     "/".join(path.split("/")[:index])
     for path in TRACKED
     for index in range(1, path.count("/") + 1)
@@ -94,80 +82,81 @@ WRITE = True
 _RENDERED: list[tuple[Path, str]] = []
 
 
-#: Files that exist only while a tool is running. Counting them makes a generated
-#: inventory change with every read: SQLite writes ``-wal``/``-shm`` beside a
-#: database, and a rebuild leaves its log and pid behind.
-TRANSIENT_SUFFIXES = ("-wal", "-shm", "-journal", ".log", ".pid")
-
-
-def is_transient(path: Path) -> bool:
-    return path.name.endswith(TRANSIENT_SUFFIXES)
-
-
-def is_excluded(path: Path) -> bool:
-    """Whether *path* is derived/ignored material rather than evidence."""
+def is_tracked(path: Path) -> bool:
+    """Whether *path* is in Git's index."""
     try:
         relative = path.relative_to(ROOT).as_posix()
     except ValueError:
         return False
-    return any(
-        fnmatch.fnmatch(relative, pattern)
-        or relative == pattern
-        or relative.startswith(pattern.rstrip("/") + "/")
-        for pattern in EXCLUDED
-    )
-
-
-def is_tracked(path: Path) -> bool:
-    """Whether *path* is in the index; without Git, keep the old filesystem census."""
-    if TRACKED is None:
-        return True
-    try:
-        relative = path.relative_to(ROOT).as_posix()
-    except ValueError:
-        return True
     return relative in TRACKED
 
 
 def has_tracked_content(path: Path) -> bool:
     """Whether a file or any file below a directory is tracked."""
-    if TRACKED is None:
-        return True
     if path.is_file():
         return is_tracked(path)
     try:
         relative = path.relative_to(ROOT).as_posix().rstrip("/")
     except ValueError:
-        return True
+        return False
     return relative in TRACKED_DIRS
 
 
-def files_under(base: Path, *, include_transient: bool = True):
-    """Every tracked file under *base*, sorted, skipping caches and derived paths."""
+def files_under(base: Path):
+    """Every tracked file under *base*, sorted.
+
+    A directory with no tracked file below it is pruned, so ignored and
+    untracked working-tree state cannot reach a count.
+    """
     for dirpath, dirnames, filenames in os.walk(base):
-        dirnames[:] = sorted(d for d in dirnames if d not in SKIP)
-        if Path(dirpath).resolve() == ROOT.resolve():
-            dirnames[:] = [d for d in dirnames if d not in DERIVED]
-        dirnames[:] = [
-            d for d in dirnames
-            if not is_excluded(Path(dirpath) / d)
-            and has_tracked_content(Path(dirpath) / d)
-        ]
+        dirnames[:] = sorted(
+            d for d in dirnames if has_tracked_content(Path(dirpath) / d)
+        )
         for name in sorted(filenames):
             path = Path(dirpath) / name
-            if not path.is_file():
-                continue
-            if not is_tracked(path):
-                continue
-            if is_excluded(path):
-                continue
-            if not include_transient and is_transient(path):
-                continue
-            yield path
+            if path.is_file() and is_tracked(path):
+                yield path
 
 
-def count_files(directory: Path, *, include_transient: bool = True) -> int:
-    return sum(1 for _ in files_under(directory, include_transient=include_transient))
+def count_files(directory: Path) -> int:
+    return sum(1 for _ in files_under(directory))
+
+
+def unstaged_paths() -> list[str]:
+    """Tracked paths whose working-tree content differs from the index."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(ROOT), "diff", "--name-only", "-z", "--"],
+            check=True,
+            capture_output=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    return [
+        item.decode("utf-8", "surrogateescape")
+        for item in result.stdout.split(b"\0")
+        if item
+    ]
+
+
+def report_unstaged() -> bool:
+    """Refuse a tree that does not match its index. True when it matches.
+
+    The census enumerates the index while the bytes come from disk, so an
+    unstaged edit makes the two disagree. That is a different failure from stale
+    volumes and needs a different instruction: stage or stash, not regenerate.
+    """
+    paths = unstaged_paths()
+    if not paths:
+        return True
+    print("docs-check describes the Git index, not an arbitrary working tree.")
+    print("These tracked files have unstaged changes:")
+    for path in paths[:10]:
+        print(f"  {path}")
+    if len(paths) > 10:
+        print(f"  ... and {len(paths) - 10} more")
+    print("Stage or stash them, then rerun. A clean checkout is authoritative.")
+    return False
 
 
 def size_of(paths) -> int:
@@ -214,9 +203,10 @@ def render_tree(base: Path, depth: int = 3, prefix: str = "") -> list[str]:
         entries = list(os.scandir(base))
     except OSError:
         return out
-    entries = [e for e in entries if e.name not in SKIP and e.name not in DERIVED
-               and not e.name.startswith(".") and not is_excluded(Path(e.path))
-               and has_tracked_content(Path(e.path))]
+    entries = [
+        e for e in entries
+        if not e.name.startswith(".") and has_tracked_content(Path(e.path))
+    ]
     entries.sort(key=lambda e: (not e.is_dir(), e.name.lower()))
     for index, entry in enumerate(entries):
         last = index == len(entries) - 1
@@ -332,17 +322,12 @@ def v03_trees() -> list[Path]:
         for p in tracked_files
         if p.parent != ROOT
     })
-    visible = [ROOT / name for name in top_dirs
-               if not name.startswith(".") and name not in DERIVED
-               and not is_excluded(ROOT / name)]
-    hidden = [ROOT / name for name in top_dirs
-              if name.startswith(".") and not is_excluded(ROOT / name)]
+    visible = [ROOT / name for name in top_dirs if not name.startswith(".")]
+    hidden = [ROOT / name for name in top_dirs if name.startswith(".")]
     body = [f"Tracked working tree root: {len(root_files)} files, {len(visible)} visible "
             f"directories, {len(hidden)} hidden directories.", "", "```text"]
     for name in sections:
         path = ROOT / name
-        if is_excluded(path):
-            continue
         count = count_files(path)
         if count == 0:
             body.append(f"{name}/  (absent from the tracked tree)")
@@ -399,11 +384,7 @@ def workspace_areas() -> list[str]:
     return sorted({
         p.relative_to(ROOT).parts[0]
         for p in files_under(ROOT)
-        if p.parent != ROOT
-        and not p.relative_to(ROOT).parts[0].startswith(".")
-        and p.relative_to(ROOT).parts[0] != "split_repos"
-        and p.relative_to(ROOT).parts[0] not in DERIVED
-        and not is_excluded(p)
+        if p.parent != ROOT and not p.relative_to(ROOT).parts[0].startswith(".")
     })
 
 
@@ -494,13 +475,13 @@ def v04_files() -> list[Path]:
               "split_repos": "ignored (own remotes)", ".qaz_import": "untracked, undecided",
               ".drive_refs": "snapshot-only"}
     for name in ignored:
-        paths = list(files_under(ROOT / name, include_transient=False))
+        paths = list(files_under(ROOT / name))
         if not paths:
             body.append(f"| `{name}/` | 0 | — | absent from the tracked tree |")
             continue
         body.append(f"| `{name}/` | {len(paths):,} | {human(size_of(paths))} | {states.get(name, '—')} |")
     body += ["", "These roots hold ignored or separately versioned material. Counts here cover",
-             "tracked files only, so a clean checkout can reproduce this table. Derived/cache roots are omitted."]
+             "tracked files only, so a clean checkout can reproduce this table."]
     written.append(write("V04_files/V04.07_ignored_areas.md", "# V04.07 — Ignored and untracked areas", "\n".join(body)))
 
     root_paths = {p.relative_to(ROOT).as_posix() for p in files_under(ROOT)}
