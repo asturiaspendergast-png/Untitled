@@ -7,13 +7,15 @@ be traced to the exact version that introduced it.
 ## Current working tree
 
 - QAZ Academy: 4 tracks, 121 modules, 374 lessons, 373.2 learner hours.
-- Tracked test functions: 1,420 across the `vera_bishop`, `stitchreaperos` and `qaz_academy` suites.
+- Tracked test functions: 1,420 in the committed tree. With local test edits and
+  the untracked rig-detail tests, `make test` currently runs 1,446; the tracked
+  figure is not the run count.
 - Start with [`qaz_academy/README.md`](qaz_academy/README.md) for the curriculum,
   [`CONTRIBUTING.md`](CONTRIBUTING.md) for the working rules, and
   [`MASTER_ROADMAP.md`](MASTER_ROADMAP.md) for the integration plan.
 - Generated evidence: [`V03.03`](docs/volumes/V03_trees/V03.03_academy_tree.md)
   counts lesson packs; [`V100.05`](docs/volumes/V100_indexes/V100.05_test_matrix.md)
-  counts test functions. `make docs-check` verifies both against the tree.
+  counts tracked test functions. `make docs-check` verifies both against the tree.
 
 ## Frozen release snapshots
 

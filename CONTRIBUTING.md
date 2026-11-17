@@ -5,11 +5,16 @@ because a check exists behind it; none is aspirational.
 
 ```bash
 make release-gate # Vera, Stitch, QAZ, desktop, Linux, docs and workflow checks
-make test        # 1,420 tracked test functions; local/untracked tests add more
+make test        # 1,420 tracked test functions at HEAD; working-tree run: 1,446
 make validate    # the academy catalog: prerequisites and lesson specifications
 make docs-check  # the generated volumes match tracked files, writing nothing
 make check       # the release gate plus the probes
 ```
+
+`make test` discovers the working tree: the committed tree has 1,420 tracked
+test functions, while the local test edits and untracked rig-detail tests
+currently make the run 1,446. The tracked count is the reproducible baseline,
+not a promise about a dirty working tree.
 
 `make release-gate` is the clean-checkout gate, and CI runs it on 3.11 and 3.12.
 It covers the Vera, Stitch, QAZ, desktop, Linux, docs and workflow suites. `make

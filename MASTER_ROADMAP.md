@@ -2,7 +2,7 @@
 
 **Version:** 1.0 · **Date:** 2026-10-25 · **Owner:** Thomas R. Gilbert II (StitchReaper)
 **Repository:** `asturiaspendergast-png/Untitled` · **Current tip:** `c2da651` (2026-10-25; the Vera 5.2.1 patch and this roadmap's ratification land after it — see `git log -1`)
-**Current working tree (2026-11-15):** 4 tracks · 121 modules · 374 lessons · 373.2 learner hours; 1,420 tracked test functions across the three suites. The frozen `v5.2.0` snapshot remains 120 modules · 360 lessons · 357.8 learner hours.
+**Current working tree (2026-11-15):** 4 tracks · 121 modules · 374 lessons · 373.2 learner hours; 1,420 tracked test functions in the committed tree; with local test edits and the untracked rig-detail tests, `make test` currently runs 1,446. The tracked figure is not the run count. The frozen `v5.2.0` snapshot remains 120 modules · 360 lessons · 357.8 learner hours.
 **Supersedes:** the separate Kat master index/roadmap, the QAZ 3.0 roadmap, and the Notion implementation roadmap *as navigation documents only*. Those remain the source of truth for their own detail; this document is the map across all of them.
 
 ---
