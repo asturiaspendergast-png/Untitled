@@ -1,122 +1,52 @@
-"""Fail when hand-written counts drift from the generated volumes.
+"""Check hand-written counts against the generated volumes.
 
-V03.03 is the source of truth for the lesson count and V100.05 is the source of
-truth for the tracked test-function count. This reads those two figures and the
-sentences in README.md, MASTER_ROADMAP.md and CONTRIBUTING.md that quote them.
-It writes nothing; ``make docs-check`` runs it after the generated volumes have
-been verified.
+V03.03 is the source of truth for the lesson count and V100.05 for the tracked
+test-function count. This checks one canonical current-count sentence per
+document and every "N tracked test functions" phrase; repeated prose is not
+special-cased. The live working-tree run count is deliberately not checked
+because it depends on untracked and local tests.
 
-V100.05 counts tracked test functions from the committed files, not a live
-filesystem discovery. ``make test`` discovers the working tree, so local or
-untracked tests can make its run count larger (1,446 here versus 1,420 tracked).
-Only the tracked total is gated: the run count depends on uncommitted state and
-is not reproducible. An earlier 1,416 figure was a pre-mirror-test tracked count;
-V100.05 is the authority now.
+Run this through ``make docs-check``. It writes nothing, and the preceding
+``build_all.py --check`` refuses a tree with unstaged changes.
 
     python docs/check_counts.py
 """
 
-from __future__ import annotations
-
 import re
 import sys
-from dataclasses import dataclass
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-
-from build_volumes import report_unstaged  # noqa: E402 — sibling script, not a package
 
 ROOT = Path(__file__).resolve().parent.parent
 VOLUMES = ROOT / "docs" / "volumes"
+DOCUMENTS = ("README.md", "MASTER_ROADMAP.md", "CONTRIBUTING.md")
 
-
-@dataclass(frozen=True)
-class Quote:
-    """One hand-written sentence that must carry a generated figure."""
-
-    document: str
-    label: str
-    pattern: str
-    kinds: tuple[str, ...]
-
-
-# Working-tree run counts are deliberately not compared here. They depend on
-# local and untracked test files, so they are observations, not a reproducible
-# gate; every pattern below must capture the tracked figure instead.
-QUOTES = (
-    Quote(
+# One canonical lesson-count sentence per document. Frozen snapshots and
+# changelog history also mention lessons, but they are not current totals.
+LESSON_QUOTES = (
+    (
         "README.md",
         "current curriculum",
-        r"QAZ Academy: 4 tracks, \d[\d,]* modules, (?P<lessons>\d[\d,]*) lessons, [\d.]+ learner hours",
-        ("lessons",),
+        r"QAZ Academy: 4 tracks, \d[\d,]* modules, (?P<lessons>\d[\d,]*) lessons",
     ),
-    Quote(
-        "README.md",
-        "tracked test total",
-        r"Tracked test functions: (?P<tests>\d[\d,]*) in the committed tree",
-        ("tests",),
-    ),
-    Quote(
+    (
         "MASTER_ROADMAP.md",
         "current working tree",
-        r"Current working tree \([^)]*\):.*?(?P<lessons>\d[\d,]*) lessons.*?; (?P<tests>\d[\d,]*) tracked test functions in the committed tree",
-        ("lessons", "tests"),
+        r"Current working tree \([^)]*\):.*?(?P<lessons>\d[\d,]*) lessons",
     ),
-    Quote(
-        "MASTER_ROADMAP.md",
-        "GitHub lesson packs",
-        r"holds what actually runs:.*?(?P<lessons>\d[\d,]*) lesson packs",
-        ("lessons",),
-    ),
-    Quote(
-        "MASTER_ROADMAP.md",
-        "current catalog",
-        r"Current catalog: .*?\d[\d,]* modules and (?P<lessons>\d[\d,]*) lessons,.*?(?P<tests>\d[\d,]*) tracked test functions",
-        ("lessons", "tests"),
-    ),
-    Quote(
-        "MASTER_ROADMAP.md",
-        "breadth model",
-        r"Breadth model .*?4 tracks / \d[\d,]* modules / (?P<lessons>\d[\d,]*) lessons",
-        ("lessons",),
-    ),
-    Quote(
-        "MASTER_ROADMAP.md",
-        "CI workflow",
-        r"Add CI workflow running the (?P<tests>\d[\d,]*) tracked test functions",
-        ("tests",),
-    ),
-    Quote(
-        "MASTER_ROADMAP.md",
-        "lesson linter",
-        r"Add lesson front-matter linter \| All (?P<lessons>\d[\d,]*) packs pass",
-        ("lessons",),
-    ),
-    Quote(
-        "MASTER_ROADMAP.md",
-        "comparative review",
-        r"catalog \((?P<lessons>\d[\d,]*) lessons, 47 sources\).*?— (?P<tests>\d[\d,]*) tracked test functions",
-        ("lessons", "tests"),
-    ),
-    Quote(
-        "MASTER_ROADMAP.md",
-        "changelog",
-        r"Reconciled working-tree counts to .*?(?P<lessons>\d[\d,]*) lessons .*? and (?P<tests>\d[\d,]*) tracked test functions",
-        ("lessons", "tests"),
-    ),
-    Quote(
-        "CONTRIBUTING.md",
-        "tracked test command",
-        r"make test\s+# (?P<tests>\d[\d,]*) tracked test functions at HEAD",
-        ("tests",),
-    ),
-    Quote(
+    (
         "CONTRIBUTING.md",
         "review status",
         r"0 of (?P<lessons>\d[\d,]*) lessons are",
-        ("lessons",),
     ),
+)
+
+# Accept both prose orders: "1,420 tracked test functions" and
+# "Tracked test functions: 1,420". Scanning all of them catches a stale figure
+# anywhere without one hand-written pattern per sentence.
+TEST_QUOTE = re.compile(
+    r"\b(?:(?P<before>\d[\d,]*) tracked test functions"
+    r"|tracked test functions:\s*(?P<after>\d[\d,]*))\b",
+    re.IGNORECASE,
 )
 
 
@@ -124,27 +54,29 @@ def _number(text: str) -> int:
     return int(text.replace(",", ""))
 
 
-def _generated(path: Path, pattern: str, label: str) -> int:
-    text = path.read_text(encoding="utf-8")
-    found = re.search(pattern, text, re.MULTILINE)
-    if not found:
-        raise ValueError(f"{path.relative_to(ROOT)}: cannot find the {label}")
-    return _number(found.group(1))
+def _line(text: str, offset: int) -> int:
+    return text.count("\n", 0, offset) + 1
+
+
+def _generated(relative: str, pattern: str, label: str) -> int:
+    path = VOLUMES / relative
+    match = re.search(pattern, path.read_text(encoding="utf-8"), re.MULTILINE)
+    if match is None:
+        raise ValueError(f"{path.relative_to(ROOT)}: no {label}; run make docs")
+    return _number(match.group(1))
 
 
 def main() -> int:
-    if not report_unstaged():
-        return 1
     try:
         generated = {
             "lessons": _generated(
-                VOLUMES / "V03_trees" / "V03.03_academy_tree.md",
+                "V03_trees/V03.03_academy_tree.md",
                 r"lessons/\s+\((\d[\d,]*) files\)",
-                "lesson directory",
+                "lesson count",
             ),
             "tests": _generated(
-                VOLUMES / "V100_indexes" / "V100.05_test_matrix.md",
-                r"\|\s*\*\*total\*\*\s*\|\s*\*\*\d[\d,]*\*\*\s*\|\s*\*\*(\d[\d,]*)\*\*",
+                "V100_indexes/V100.05_test_matrix.md",
+                r"\| \*\*total\*\* \| \*\*\d[\d,]*\*\* \| \*\*(\d[\d,]*)\*\*",
                 "test total",
             ),
         }
@@ -153,36 +85,53 @@ def main() -> int:
         return 1
 
     errors: list[str] = []
-    for quote in QUOTES:
-        path = ROOT / quote.document
+    texts: dict[str, str] = {}
+    for document in DOCUMENTS:
         try:
-            text = path.read_text(encoding="utf-8")
+            texts[document] = (ROOT / document).read_text(encoding="utf-8")
         except OSError as error:
-            errors.append(str(error))
-            continue
+            errors.append(f"{document}: {error}")
 
-        found = list(re.finditer(quote.pattern, text, re.MULTILINE))
-        if len(found) != 1:
+    for document, label, pattern in LESSON_QUOTES:
+        text = texts.get(document)
+        if text is None:
+            continue
+        matches = list(re.finditer(pattern, text, re.MULTILINE))
+        if len(matches) != 1:
             errors.append(
-                f"{quote.document}: expected one {quote.label!r} count, found {len(found)}"
+                f"{document}: expected one {label} lesson count, found {len(matches)}"
             )
             continue
+        match = matches[0]
+        actual = _number(match.group("lessons"))
+        if actual != generated["lessons"]:
+            errors.append(
+                f"{document}:{_line(text, match.start())}: {label} says "
+                f"{actual:,} lessons; V03.03 says {generated['lessons']:,}"
+            )
 
-        for kind in quote.kinds:
-            actual = _number(found[0].group(kind))
-            expected = generated[kind]
-            if actual != expected:
-                kind_label = "tracked test functions" if kind == "tests" else kind
+    for document, text in texts.items():
+        matches = list(TEST_QUOTE.finditer(text))
+        if not matches:
+            errors.append(f"{document}: no 'N tracked test functions' count found")
+            continue
+        for match in matches:
+            actual = _number(match.group("before") or match.group("after"))
+            if actual != generated["tests"]:
                 errors.append(
-                    f"{quote.document}: {quote.label} {kind_label} is {actual:,}, "
-                    f"generated {kind_label} is {expected:,}"
+                    f"{document}:{_line(text, match.start())}: says "
+                    f"{actual:,} tracked test functions; V100.05 says "
+                    f"{generated['tests']:,}"
                 )
 
     if errors:
         print("hand-written counts have drifted:", file=sys.stderr)
         for error in errors:
             print(f"  {error}", file=sys.stderr)
-        print("update the quoted figures or regenerate the volumes", file=sys.stderr)
+        print(
+            "Update the quoted prose, or run make docs if the tree changed.",
+            file=sys.stderr,
+        )
         return 1
 
     print(
