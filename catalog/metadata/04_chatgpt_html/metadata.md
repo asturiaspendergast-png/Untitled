@@ -11,7 +11,7 @@ entries_recorded: 3
 entries_total: 3
 kind: spread
 area: 5 of 10
-catalog_built: 2026-10-25
+catalog_built: 2026-11-17
 ```
 
 **Status:** `ENUMERATED` — children listed from the Drive API

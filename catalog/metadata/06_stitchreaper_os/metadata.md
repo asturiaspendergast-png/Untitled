@@ -11,7 +11,7 @@ entries_recorded: 7
 entries_total: 20
 kind: scaffold
 area: 7 of 10
-catalog_built: 2026-10-25
+catalog_built: 2026-11-17
 ```
 
 **Status:** `MAPPED` — structure known from a governing document, not re-listed

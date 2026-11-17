@@ -1,9 +1,9 @@
 # MASTER INDEX CATALOG — Drive + Notion
 
-**Compiled:** 2026-10-25
+**Compiled:** 2026-10-25 · **Root rechecked:** 2026-11-17
 **Account:** `asturiaspendergast@gmail.com` (connected handle `googledrive_tarau-torous`)
 **Notion:** two workspaces, both displayed as *Vera Bishop's Space* — `notion_unform-nobody` (primary corpus) and `notion_mighty-purga` (9 pages, near-empty)
-**Companion files:** [`metadata/`](metadata/) (per-area machine-readable records), [BOOKS_AND_NOVELS_RATING_INDEX.md](BOOKS_AND_NOVELS_RATING_INDEX.md), [NOTION_ARCHIVE_INDEX.md](NOTION_ARCHIVE_INDEX.md), [CHATGPT_HTML_CLASSIFICATION.md](CHATGPT_HTML_CLASSIFICATION.md), [GROK_WORKSPACE_CONVERSION_PLAN.md](GROK_WORKSPACE_CONVERSION_PLAN.md), [PASS_LEDGER_AND_COVERAGE.md](PASS_LEDGER_AND_COVERAGE.md), [RATIFICATION_2026-10-25.md](RATIFICATION_2026-10-25.md) (repo build status + master checklist; overrides this index for *code* questions)
+**Companion files:** [`metadata/`](metadata/) (per-area machine-readable records), [STATUS.md](STATUS.md) (generated Notion transfer status), [BOOKS_AND_NOVELS_RATING_INDEX.md](BOOKS_AND_NOVELS_RATING_INDEX.md), [NOTION_ARCHIVE_INDEX.md](NOTION_ARCHIVE_INDEX.md), [CHATGPT_HTML_CLASSIFICATION.md](CHATGPT_HTML_CLASSIFICATION.md), [GROK_WORKSPACE_CONVERSION_PLAN.md](GROK_WORKSPACE_CONVERSION_PLAN.md), [PASS_LEDGER_AND_COVERAGE.md](PASS_LEDGER_AND_COVERAGE.md), [RATIFICATION_2026-10-25.md](RATIFICATION_2026-10-25.md) (repo build status + master checklist; overrides this index for *code* questions)
 
 ---
 
@@ -36,17 +36,19 @@ A note on the earlier passes: `drive_organization/` (2026-10-24) organised the a
 | `Kat` | folder | `1tCdeufqnaypt3DIbn4n747VRlsazAKPN` | `MAPPED` | meta-catalog / session hub; `KAT_MASTER_HIERARCHY_CATALOG.md` |
 | `Base` | folder | `1JLL0P60JK1GZX9PpcMeK6xB6t2dFuqoV` | `ENUMERATED` (37 entries) | legacy root dump |
 | `00_MASTER_CATALOG` | folder | `1sKSTVX8P5dOvAPaEpNKLLKFoklMGI9ea` | `ENUMERATED` | 3 files; holds a second `MASTER_INDEX.md` |
-| `Vera files` | folder | `1shRbmWQeLj_miYTUvBMnKJque-SLUP9z` | `NOT_ENUMERATED` (page 1 only) | ≥100 entries; `Vera stuff.zip` is 5.24 GB |
-| `NOTION CONTENT` | folder | `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt` | `ENUMERATED` (page 1 only) | Notion export chunks `001`–`037` |
-| `Ai models to eat` | folder | `1Wsp5glhy_vrezEVYT8-EmRHna1gqZl6Y` | `NOT_ENUMERATED` | listing too large to read this pass |
-| `Random find` | folder | `1kMqMfYAx74emf2X41DMup5Z8N7XSnC_5` | `NOT_ENUMERATED` | unread |
-| `Random find` | folder | `1dzebXiGxL00s3MDlzzLrhtSc01Mk8Jx` | `NOT_ENUMERATED` | unread; whether it differs from the other is unknown |
+| `Vera files` | folder | `1shRbmWQeLj_miYTUvBMnKJque-SLUP9z` | `ENUMERATED` (638 items) | includes `Vera stuff.zip` at 4.88 GiB |
+| `NOTION CONTENT` | folder | `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt` | `ENUMERATED` (61 items) | 60 export files + `_PIPELINE_PROBE.md` |
+| `Ai models to eat` | folder | `1Wsp5glhy_vrezEVYT8-EmRHna1gqZl6Y` | `NOT_ENUMERATED` | 0 children returned; not claimed empty |
+| `Random find` | folder | `1dzebMHpVAHdhV4jTW_z6BkzFRy4yTkoF` | `NOT_ENUMERATED` | current root entry; not fully read |
+| `Foodstamps` | folder | `1637pquLqMxys3Fji4W3wUy8s54ZWIpzB` | `NOT_ENUMERATED` | new personal folder, 2026-11-02; not opened |
+| `Untitled - b4ec903 - 2026-11-01` | folder | `13cMBpgL5SgSUXwl8KUZP4DWdKCBexa8Z` | `NOT_ENUMERATED` | new folder, 2026-11-01; not opened |
 | `Constitutional Brief- The State of Tennessee v` | Google Doc | `1V8ANaPPbOpFBdh19A_GEPVEqBOhnzMTe2-loqheMtEI` | `ENUMERATED` | personal/legal — never touched |
 
 `BOOK_NOVEL` is **no longer a root folder**. It was moved into the Android host, which is where
-Vera's storage belongs: `01_ANDROID_HOST/storage/BOOKS_AND_NOVELS/BOOK_NOVEL`. Root holds ten
-entries, listed above — re-read 2026-10-29 in `drive_organization/DRIVE_INVENTORY.md`, which
-supersedes the root table in every earlier pass.
+Vera's storage belongs: `01_ANDROID_HOST/storage/BOOKS_AND_NOVELS/BOOK_NOVEL`. Root now holds
+**eleven** entries (ten folders and one Google Doc), re-read 2026-11-17 and recorded in
+`drive_organization/DRIVE_INVENTORY.md` §7. The two older `Random find` IDs
+(`1kMqMfY…`, `1dzebXiG…`) now return 404; they are left recorded rather than silently dropped.
 
 ---
 

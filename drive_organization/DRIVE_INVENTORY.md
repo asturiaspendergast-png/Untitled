@@ -241,3 +241,63 @@ times visible in one page — `vera Bash`/`vera bash (2)` (35,031 each),
 (27), `steps I need to take` (2,472), `textgenrnn` (414), `python cheat sheat`
 (3,530), `minimal playground combined 1.1` (3,336). Size equality is not identity;
 none of these was downloaded or hashed.
+
+---
+
+## 7. 2026-11-17 root and shared-with-me recheck
+
+This is a delta to the 2026-10-29 capture above, not a rewrite of it.
+
+### 7.1 Current Drive root
+
+The live root now has **11 entries: 10 folders and 1 Google Doc**. Three current
+entries differ from §1, and two older entries no longer resolve:
+
+| Entry | ID | Note |
+|---|---|---|
+| `Foodstamps` | `1637pquLqMxys3Fji4W3wUy8s54ZWIpzB` | new personal folder, modified 2026-11-02; not opened |
+| `Untitled - b4ec903 - 2026-11-01` | `13cMBpgL5SgSUXwl8KUZP4DWdKCBexa8Z` | new folder, created/modified 2026-11-01; not opened |
+| `Random find` | `1dzebMHpVAHdhV4jTW_z6BkzFRy4yTkoF` | current root entry, modified 2026-10-26; populated and not enumerated |
+
+The two old `Random find` IDs from §1 (`1kMqMfY…` and `1dzebXiG…`) now return
+**404 File not found**. They are recorded as no longer resolving, not as moved or
+deleted; neither disappearance was observed. `Vera files` remains **638 items**
+and `NOTION CONTENT` remains **61 items**, both as recorded above.
+
+### 7.2 Shared with me
+
+Six top-level folders are shared with the account. They are kept separate from
+owned content and nothing in them was moved or read in full:
+
+| Folder | ID | Owner | Observed children | Note |
+|---|---|---|---:|---|
+| `Cfile` | `1WwE_wfO55nk_Jr3BlHk6KYc9VDYiNCyW` | notlayedyet@gmail.com | 4 | `Vera Bishop.zip` is 11,928,846,004 B; plus three Google Docs |
+| `VFILE` | `1OqbiqGaB8Az7LBKy6-z1amgAd364tI8q` | maryonline1994@gmail.com | 0 returned | empty or inaccessible; both remain possible |
+| `Sfile` | `1lAgod2lOgMghddCLuOEnsMnS3Xs3a8--` | pizzapartyxcheezme@gmail.com | 3 | `VProadmap.zip` (611,044 B) plus two Sheets |
+| `Bfile` | `1grF6-GqU8i4pIbDpj4q0un2ZJwLFV0X2` | thomasrgilbertii@gmail.com | 24 | code, personal docs, screenshots and three subfolders; not read |
+| `Afile` | `1Nq4IEtN3oyX9NqMiseGwpG3dYAcQRkKd` | alchamystic@gmail.com | not enumerated | large project/creative tree; listing was truncated |
+| `Tfile` | `1v4oxxM6tud9J2CFf1aunIb_fKqRZ1Myh` | thomasgilbertii88@gmail.com | not enumerated | large project/creative tree; listing was truncated |
+
+There are no individual files at the shared-with-me root; all six entries are
+folders. `Afile` and `Tfile` need a bounded child-count pass before they can be
+called enumerated. Their names were observed; their contents were not audited.
+
+---
+
+## 8. Catalog artifacts
+
+These are the repo records that describe the Drive and Notion material. They are
+not Drive objects, and none of them was uploaded or moved by this recheck.
+
+| Path | Role |
+|---|---|
+| `catalog/00_MASTER_INDEX.md` | master index and duplicate registry |
+| `catalog/areas.json` | source manifest for the ten catalog areas |
+| `catalog/metadata/` | generated `metadata.md` records, one per area |
+| `catalog/STATUS.md` | generated Notion transfer status |
+| `catalog/NEXT_30.md` | sequenced catalog backlog |
+| `catalog/NOTION_MIGRATION_MANIFEST.csv` | 196-row Notion transfer manifest |
+| `catalog/CHATGPT_HTML_CLASSIFICATION.md` | ChatGPT export classification |
+| `catalog/BOOKS_AND_NOVELS_RATING_INDEX.md` | books and manuscripts rating index |
+| `scripts/build_catalog_metadata.py` | metadata generator and drift check |
+| `scripts/catalog_status.py` | status-surface generator and drift check |

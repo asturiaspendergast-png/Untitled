@@ -7,11 +7,11 @@ slug: 00_drive_root
 title: Drive root
 drive_id: 0ADKv04mh3N7eUk9PVA
 status: ENUMERATED
-entries_recorded: 6
-entries_total: 6
+entries_recorded: 11
+entries_total: 11
 kind: mixed
 area: 1 of 10
-catalog_built: 2026-10-25
+catalog_built: 2026-11-17
 ```
 
 **Status:** `ENUMERATED` — children listed from the Drive API
@@ -20,20 +20,25 @@ catalog_built: 2026-10-25
 
 | Name | Drive ID | Kind | Status |
 |---|---|---|---|
-| STITCHREAPER OS HIERARCHY | `1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-` | folder | `MAPPED` |
+| STITCHREAPER OS HIERARCHY | `1wTWRBX7DRs1yWT52OWOYEw64SZ01s5t-` | folder | `ENUMERATED` |
 | Kat | `1tCdeufqnaypt3DIbn4n747VRlsazAKPN` | folder | `MAPPED` |
 | Base | `1JLL0P60JK1GZX9PpcMeK6xB6t2dFuqoV` | folder | `ENUMERATED` |
-| BOOK_NOVEL | `1fiWbhcOgyqeGcUYut1zN7mYjYi0qM8jw` | folder | `ENUMERATED` |
-| NOTION CONTENT | `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt` | folder | `CREATED_2026-10-25` |
+| 00_MASTER_CATALOG | `1sKSTVX8P5dOvAPaEpNKLLKFoklMGI9ea` | folder | `ENUMERATED` |
+| Vera files | `1shRbmWQeLj_miYTUvBMnKJque-SLUP9z` | folder | `ENUMERATED` |
+| NOTION CONTENT | `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt` | folder | `ENUMERATED` |
+| Ai models to eat | `1Wsp5glhy_vrezEVYT8-EmRHna1gqZl6Y` | folder | `NOT_ENUMERATED` |
+| Random find | `1dzebMHpVAHdhV4jTW_z6BkzFRy4yTkoF` | folder | `NOT_ENUMERATED` |
+| Foodstamps | `1637pquLqMxys3Fji4W3wUy8s54ZWIpzB` | folder | `NOT_ENUMERATED` |
+| Untitled - b4ec903 - 2026-11-01 | `13cMBpgL5SgSUXwl8KUZP4DWdKCBexa8Z` | folder | `NOT_ENUMERATED` |
 | Constitutional Brief- The State of Tennessee v | `1V8ANaPPbOpFBdh19A_GEPVEqBOhnzMTe2-loqheMtEI` | gdoc | `ENUMERATED` |
 
 ## Notes
 
-Personal/legal document is out of scope and untouched. NOTION CONTENT is the only folder added to root this pass.
+Root re-read 2026-11-17: 11 entries (10 folders, 1 Google Doc). Foodstamps and Untitled are new since the 2026-10-29 capture; the two old Random find IDs now return 404, and the current Random find has a different ID. Vera files is fully counted at 638 children. Personal folders and files were not opened.
 
 ## Next action
 
-Decide R-02 (Base) and R-07 (novel consolidation) before any further moving.
+Decide R-02 (Base) and R-07 (novel consolidation); enumerate Foodstamps, Untitled and the current Random find only if the owner asks.
 
 ---
 

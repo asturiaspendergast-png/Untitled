@@ -11,7 +11,7 @@ entries_recorded: 4
 entries_total: 4
 kind: index
 area: 10 of 10
-catalog_built: 2026-10-25
+catalog_built: 2026-11-17
 ```
 
 **Status:** `ENUMERATED` — children listed from the Drive API

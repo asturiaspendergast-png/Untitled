@@ -11,7 +11,7 @@ entries_recorded: 2
 entries_total: 2
 kind: external
 area: 9 of 10
-catalog_built: 2026-10-25
+catalog_built: 2026-11-17
 ```
 
 **Status:** `MAPPED` — structure known from a governing document, not re-listed
