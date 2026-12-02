@@ -11,8 +11,8 @@ Read-only. ``make estate-check`` runs this after ``plan-check`` and
   * every volume file's ``<!-- items: N -->`` marker equals its actual rows and
     the count printed in 02_INDEX.md, and the eight second-pack volumes total
     110/70/60/70/50/50/50/60;
-  * the computed totals equal the verified figures (1,571 items = 471 committed
-    + 1,100 backlog; 18 projects; 8 volumes; 22 decisions; 76 research
+  * the computed totals equal the verified figures (1,885 items = 705 committed
+    + 1,180 backlog; 21 projects; 8 volumes; 22 decisions; 76 research
     questions; 121 modules; 374 lessons; 373.2 learner hours; 1,427 tests), and
     every quoted claim agrees with them;
   * every superseded planning layer carries a banner naming
@@ -38,11 +38,11 @@ DECISIONS = ROOT / "05_DECISIONS.md"
 RESEARCH = ROOT / "03_RESEARCH_PROTOCOL.md"
 
 EXPECTED = {
-    "files": 59,
-    "items": 1571,
-    "committed": 471,
-    "backlog": 1100,
-    "projects": 18,
+    "files": 63,
+    "items": 1885,
+    "committed": 705,
+    "backlog": 1180,
+    "projects": 21,
     "volumes": 8,
     "decisions": 22,
     "questions": 76,
@@ -516,11 +516,11 @@ def check_counts(errors: list[str]) -> dict[str, object]:
                             f"{rel}:{lineno}: '{raw}' {key}, expected {EXPECTED[key]}",
                         )
 
-    # The 1,571 split must appear as 471 committed + 1,100 backlog together.
-    if not re.search(r"1,571[^\n]*471 committed", index_text + index_text):
+    # The current split must appear as 705 committed + 1,180 backlog together.
+    if not re.search(r"1,885[^\n]*705 committed", index_text + index_text):
         master = (ROOT / "00_MASTER_PLAN.md").read_text(encoding="utf-8")
-        if not re.search(r"1,571[^\n]*471 committed", master):
-            fail(errors, "no document states '1,571 ... 471 committed, 1,100 backlog'")
+        if not re.search(r"1,885[^\n]*705 committed", master):
+            fail(errors, "no document states '1,885 ... 705 committed, 1,180 backlog'")
 
     total = EXPECTED["items"]
     computed["items"] = total

@@ -1,6 +1,6 @@
 # documentation/ — the planning source
 
-**Plan version 4.21 · 2026-12-01.** This folder is the single planning source for every
+**Plan version 4.22 · 2026-12-02.** This folder is the single planning source for every
 project in this repository. It does not replace source code, evidence records or the
 frozen snapshots. It replaces **five current planning layers** (plus historical intake) with one indexed set.
 
@@ -32,7 +32,7 @@ Read [`00_MASTER_PLAN.md`](00_MASTER_PLAN.md) first, then
 
 | Volume | Project | Priority |
 |---|---|---|
-| [V01](volumes/V01_OPERATING_SYSTEMS/V01.00_OVERVIEW.md) | Operating systems — Linux first, Windows and Android separate | **P0** |
+| [V01](volumes/V01_OPERATING_SYSTEMS/V01.00_OVERVIEW.md) | Operating systems — Linux first; Android, Windows, macOS, BSD and embedded/RTOS separate | **P0** |
 | [V02](volumes/V02_SHELL_SESSION_FRONTEND/V02.00_OVERVIEW.md) | Shell, session service, desktop, Godot freeze, UE5 migration | P1 |
 | [V03](volumes/V03_VERA_BISHOP/V03.00_ROADMAP.md) | Vera Bishop | P2 |
 | [V04](volumes/V04_QAZ_ACADEMY/V04.00_ROADMAP.md) | QAZ Academy | P2 |
@@ -43,9 +43,10 @@ Read [`00_MASTER_PLAN.md`](00_MASTER_PLAN.md) first, then
 
 Each project has its own committed roadmap (work that must happen) and each volume
 keeps a backlog of embellishments (work that would make it better). Backlog items are numbered and
-never counted as commitments. The 520 second-pack ideas added in v4.0 are backlog only. Together they hold **1,100 backlog ideas** and
-**471 committed items**; [`02_INDEX.md`](02_INDEX.md) carries the exact counts. Each
-volume now has a second embellishment pack (V01.10 through V08.05).
+never counted as commitments. The 520 second-pack ideas added in v4.0 are backlog only. Together they hold **1,180 backlog ideas** and
+**705 committed items**; [`02_INDEX.md`](02_INDEX.md) carries the exact counts. V01–V08
+have second embellishment packs; V01.14 adds a third OS pack for the expanded OS
+layer.
 
 ## What this set is not
 
@@ -54,7 +55,7 @@ volume now has a second embellishment pack (V01.10 through V08.05).
   [`04_GATES.md`](04_GATES.md) governs what may be said.
 - Not an edit of the old documents. `MASTER_ROADMAP.md`, `docs/volumes/`,
   `catalog/` and the per-track TODOs stay as evidence and are indexed, not erased.
-- Not a reason to delete a track. Windows, Android and the Godot shell stay.
+- Not a reason to delete a track. Windows, Android, macOS, BSD, embedded/RTOS and the Godot shell stay.
 
 ## Verify this set
 
@@ -65,6 +66,6 @@ make estate-check
 It runs `plan-check` and `docs-check`, then `documentation/tools/check_estate.py`:
 every file indexed, every item ID unique, every declared count matching its table,
 every link and `#fragment` resolving, every volume complete, every file within the
-64,000-byte filing guard, the 1,571-item split and
+64,000-byte filing guard, the 1,885-item split and
 the catalog totals agreeing with the source, and every superseded layer banner-ed at
 `00_MASTER_PLAN.md`. It writes nothing.

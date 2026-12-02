@@ -21,6 +21,9 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 | `V01_OPERATING_SYSTEMS` | OS-ANDROID | [V01.09](volumes/V01_OPERATING_SYSTEMS/V01.09_OS_ANDROID_ROADMAP.md) |
 | `V01_OPERATING_SYSTEMS` | OS-WINDOWS | [V01.04](volumes/V01_OPERATING_SYSTEMS/V01.04_OS_WINDOWS_ROADMAP.md) |
 | `V01_OPERATING_SYSTEMS` | OS-FUSION | [V01.05](volumes/V01_OPERATING_SYSTEMS/V01.05_FUSION_LATER.md) |
+| `V01_OPERATING_SYSTEMS` | OS-MACOS | [V01.11](volumes/V01_OPERATING_SYSTEMS/V01.11_OS_MACOS_ROADMAP.md) |
+| `V01_OPERATING_SYSTEMS` | OS-BSD | [V01.12](volumes/V01_OPERATING_SYSTEMS/V01.12_OS_BSD_ROADMAP.md) |
+| `V01_OPERATING_SYSTEMS` | OS-EMBEDDED | [V01.13](volumes/V01_OPERATING_SYSTEMS/V01.13_OS_EMBEDDED_ROADMAP.md) |
 | `V02_SHELL_SESSION_FRONTEND` | SH-TERMINAL | [V02.03](volumes/V02_SHELL_SESSION_FRONTEND/V02.03_SH_TERMINAL_ROADMAP.md) |
 | `V02_SHELL_SESSION_FRONTEND` | SH-SESSION | [V02.04](volumes/V02_SHELL_SESSION_FRONTEND/V02.04_SH_SESSION_ROADMAP.md) |
 | `V02_SHELL_SESSION_FRONTEND` | FE-DESKTOP | [V02.05](volumes/V02_SHELL_SESSION_FRONTEND/V02.05_FE_DESKTOP_ROADMAP.md) |
@@ -66,15 +69,19 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 |---|---|---:|
 | `V01.00_OVERVIEW.md` | Tracks, meaning of “OS”, current truth | — |
 | `V01.01_DISTRO_RECOMMENDATION.md` | Sourced recommendation, alternatives, triggers | — |
-| `V01.02_LINUX_ROADMAP.md` | Build → boot → install → session → release | 86 |
-| `V01.03_TOOLS_AND_PACKAGES.md` | Original tooling law, package policy, add protocol | 30 |
-| `V01.04_OS_WINDOWS_ROADMAP.md` | Windows decision, ConPTY, package, VM proof | 16 |
-| `V01.05_FUSION_LATER.md` | Preconditions, options, shared contract | 20 |
+| `V01.02_LINUX_ROADMAP.md` | Build → boot → install → session → release, plus OS-layer expansion | 136 |
+| `V01.03_TOOLS_AND_PACKAGES.md` | Original tooling law, package policy, add protocol | 40 |
+| `V01.04_OS_WINDOWS_ROADMAP.md` | Windows decision, ConPTY, package, VM proof | 36 |
+| `V01.05_FUSION_LATER.md` | Preconditions, options, shared contract | 32 |
 | `V01.06_BACKLOG.md` | OS embellishments | 120 |
 | `V01.07_RESEARCH.md` | Ledger and 15 open questions | — |
 | `V01.08_BUILD_HOST_RUNBOOK.md` | Debian 13.8 amd64 packages, build/smoke commands and G-L1/G-L2/G-L3 evidence | — |
-| `V01.09_OS_ANDROID_ROADMAP.md` | Android APK, device wire, storage decision | 24 |
+| `V01.09_OS_ANDROID_ROADMAP.md` | Android APK, device wire, storage decision | 44 |
 | `V01.10_OS_BACKLOG_II.md` | OS embellishments, second pack | 110 |
+| `V01.11_OS_MACOS_ROADMAP.md` | Native macOS bundle, signing, notarization and host proof | 42 |
+| `V01.12_OS_BSD_ROADMAP.md` | FreeBSD-first pkg, jail, boot-environment and OpenBSD portability | 38 |
+| `V01.13_OS_EMBEDDED_ROADMAP.md` | Headless RTOS bridge decision, target proof and rejection path | 42 |
+| `V01.14_OS_BACKLOG_III.md` | Cross-family, release, port and research embellishments, third pack | 80 |
 
 ### V02_SHELL_SESSION_FRONTEND — Shell, session and front end (P1/P2)
 
@@ -155,10 +162,10 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 
 | Kind | Count |
 |---|---:|
-| Markdown files in this set | 59 |
-| Committed roadmap items | 471 |
-| Backlog embellishment items | 1,100 |
-| **Total numbered items** | **1,571** |
+| Markdown files in this set | 63 |
+| Committed roadmap items | 705 |
+| Backlog embellishment items | 1,180 |
+| **Total numbered items** | **1,885** |
 | Decisions | 22 |
 | Risks | 30 |
 | Seams | 6 |
@@ -167,7 +174,7 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 
 ### 2.1 File-size and truncation audit
 
-All 59 Markdown files stay within the 64,000-byte filing guard, which
+All 63 Markdown files stay within the 64,000-byte filing guard, which
 `check_estate.py` enforces: it fails on any file above the limit instead of
 reporting the set complete. Every volume file is also checked for balanced code
 fences, a body under every heading, no stub token and no severed final table row,
@@ -251,9 +258,9 @@ Disposition legend: **superseded** (no longer the planning source), **indexed**
 An independent recount ([`tools/recount_estate.py`](tools/recount_estate.py))
 shares no parsing logic with [`tools/check_estate.py`](tools/check_estate.py):
 it uses csv tables, character-shape item IDs, a hand-written link scanner and a
-character-loop anchor slugger. It re-derived 59 files, 1,571 items (471
-committed, 1,100 backlog), the second-pack counts 110/70/60/70/50/50/50/60,
-18 projects, 8 volumes, 22 decisions, 76 questions, 121 modules, 374 lessons,
+character-loop anchor slugger. It re-derived 63 files, 1,885 items (705
+committed, 1,180 backlog), the second-pack counts 110/70/60/70/50/50/50/60,
+the third OS pack 80, 21 projects, 8 volumes, 22 decisions, 76 questions, 121 modules, 374 lessons,
 373.2 learner hours, 1,450 test functions, 87 bridge mappings, 6 contracts and
 30 risks, and resolved 227 links including 5 fragments.
 

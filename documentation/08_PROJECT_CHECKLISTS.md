@@ -5,7 +5,9 @@ the named roadmap owns the full item list, exit tests and evidence. Do not tick 
 because a document exists; tick it when the named artifact exists.
 
 Use this file after [`00_MASTER_PLAN.md`](00_MASTER_PLAN.md) §0 and before
-[`07_NEXT_STEPS.md`](07_NEXT_STEPS.md). Linux is the only project that may start now.
+[`07_NEXT_STEPS.md`](07_NEXT_STEPS.md). Linux leads and is the only OS project that
+may start now. macOS, BSD and embedded/RTOS are non-blocking siblings: they start
+only after Linux E5 and never gate the Linux release.
 
 ---
 
@@ -50,6 +52,33 @@ Roadmap: [`V01.05`](volumes/V01_OPERATING_SYSTEMS/V01.05_FUSION_LATER.md)
 - [ ] Pass payload, state-path and `status --json` contract tests on both tracks.
 - [ ] Prove cross-track export/restore and a rollback path.
 - [ ] Obtain owner sign-off; publish or reject fusion.
+
+## OS-MACOS — P4 sibling
+
+Roadmap: [`V01.11`](volumes/V01_OPERATING_SYSTEMS/V01.11_OS_MACOS_ROADMAP.md)
+
+- [ ] **G-M1.** Decision, native `.app` skeleton, Python runtime and one PTY test.
+- [ ] **G-M2.** Signed, notarized bundle opens the terminal and offline apps on a named Apple Silicon Mac.
+- [ ] **G-M3.** Same bundle result on one named Intel Mac; limits recorded honestly.
+- [ ] Clean uninstall and export/restore proof; no Homebrew or Xcode runtime dependency.
+
+## OS-BSD — P4 sibling
+
+Roadmap: [`V01.12`](volumes/V01_OPERATING_SYSTEMS/V01.12_OS_BSD_ROADMAP.md)
+
+- [ ] **G-U1.** Decision, FreeBSD `pkg`, `rc.d` service and one PTY test.
+- [ ] **G-U2.** Native headless payload and offline apps on a named FreeBSD host.
+- [ ] **G-U3.** Jail storage isolation and ZFS boot-environment rollback proof.
+- [ ] OpenBSD portability report; no Linux compatibility layer in the runtime.
+
+## OS-EMBEDDED — P4 feasibility
+
+Roadmap: [`V01.13`](volumes/V01_OPERATING_SYSTEMS/V01.13_OS_EMBEDDED_ROADMAP.md)
+
+- [ ] **G-E1.** Scope, target and RTOS decision; hello-world image builds reproducibly.
+- [ ] **G-E2.** Headless bridge passes the protocol subset and refuses traversal.
+- [ ] **G-E3.** Power-cut recovery, signed update rollback and one named board run.
+- [ ] Publish a result memo or reject the layer with evidence; no desktop parity claim.
 
 ## SH-TERMINAL — P1 support
 

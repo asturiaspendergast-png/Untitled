@@ -1,6 +1,6 @@
 # 00 — Master plan
 
-**Version 4.21 · 2026-12-01 · Owner: Thomas R. Gilbert II (StitchReaper)**
+**Version 4.22 · 2026-12-02 · Owner: Thomas R. Gilbert II (StitchReaper)**
 **Supersedes as a planning source:** `MASTER_ROADMAP.md` v1.0 (2026-10-25), the
 navigation role of `docs/000_START_HERE.md`, the ordering in
 `applications/unstarted/README.md`, and the roadmap sections of
@@ -130,8 +130,8 @@ pass, 7 skipped). OS-T and OS-L ledgers are unchanged.
 every Markdown file in this set and fails above 64,000 bytes, so the completeness
 wording in [`02_INDEX.md`](02_INDEX.md) §2.1 and [`README.md`](README.md)
 describes a check that runs, not a convention. The largest file,
-`00_MASTER_PLAN.md`, stays well below the guard. Counts are unchanged: 59 files
-and 1,571 numbered items (471 committed, 1,100 backlog); Linux suite **173
+`00_MASTER_PLAN.md`, stays well below the guard. Counts were unchanged at the then-current 59 files and 1,571-item split
+(471 committed, 1,100 backlog); Linux suite **173
 tests** (171 pass, 2 browser skips), combined **1,719 tests** (1,712 pass, 7
 skipped); OS-T and OS-L ledgers unchanged.
 
@@ -143,8 +143,8 @@ host itself — Debian 13.8 trixie amd64 — reading `/etc/debian_version` becau
 `VERSION_ID` names only the major release; the bootstrap script enforces the same
 13.8 point pin, and each edition gets its own ISO volume label. `make verify` now
 fails with `xorriso not found` instead of silently skipping the label check, and
-the build documents no longer claim `/dev/kvm` is absent. Counts are unchanged at
-59 files and 1,571 numbered items (471 committed, 1,100 backlog); Linux suite
+the build documents no longer claim `/dev/kvm` is absent. Counts were unchanged at the then-current 59 files and 1,571-item split
+(471 committed, 1,100 backlog); Linux suite
 **178 tests** (176 pass, 2 browser skips), combined **1,724 tests** (1,717 pass,
 7 skipped); OS-T and OS-L ledgers unchanged. No ISO was built or booted.
 
@@ -357,12 +357,13 @@ QAZ catalog: **4 tracks · 121 modules · 374 lessons · 373.2 learner hours**, 
 | **P1 support** | Shell/session contract, StitchRIP gaps, critical payload fixes | The OS needs a terminal that works and a payload that stages |
 | **P2** | UE5 vertical slice, Vera covenant, QAZ review, Persona/Math | Valuable, but none is the armor |
 | **P3** | Android device proof, Windows track, corpus/novels, art polish | Deliberately after a proven Linux release |
-| **P4** | Fusion evaluation | Requires two tracks at E4 |
+| **P4** | Fusion evaluation; macOS, BSD and embedded/RTOS sibling tracks | Fusion requires two E4 tracks; siblings start after Linux E5 and do not gate it |
 
 ### 3.2 The operating-system decision
 
-- **Separate now.** `linux/`, `android_host/`, and the future Windows track keep
-  their own build, tests and release tags. A failure must name its layer.
+- **Separate now.** `linux/`, `android_host/`, and the future Windows, macOS, BSD
+  and embedded/RTOS tracks keep their own build, tests and release tags. A failure
+  must name its layer. The sibling OS projects are P4 and do not block Linux.
 - **Fuse later, by contract, not by merge.** The fusion plan is
   [`V01.05`](volumes/V01_OPERATING_SYSTEMS/V01.05_FUSION_LATER.md). The shared
   contract (payload layout, launcher names, state paths) is defined now so fusion
@@ -455,7 +456,7 @@ its gate is evidenced, not when its checklist is ticked.
 Checked rows have the named evidence. Unchecked rows are blocked or unproven, not
 “in progress”.
 
-- [x] **Phase 0 — planning truth.** `python3 documentation/tools/check_plan.py` exits 0; the index links resolve; 1,571 numbered items are indexed.
+- [x] **Phase 0 — planning truth.** `python3 documentation/tools/check_plan.py` exits 0; the index links resolve; 1,885 numbered items are indexed.
 - [x] **Linux L0 — truth and evidence.** `make -C linux check` = 180 tests, 2 explicit browser skips; `make -C linux status` = healthy, `make -C linux status-json` = schema-1 report with six tool versions, `make -C linux doctor` = no fault, `make -C linux launcher-contract` = 9 primary surfaces, `make -C linux keyboard-surface` = 11 surfaces and 33 accelerators across three editions, `make -C linux identity-boundary` = 2 live boot entries, 0 installed autologins and a live-only Hyprland component, `make -C linux menu-policy` = 33 additive launchers and 0 upstream app shims, `make -C linux preview-cache` = seven no-store/no-cache responses, `make -C linux loopback-only` = public bind refused and packaged entry points pinned, `make -C linux payload-budget` = 32,383,399 bytes in 861 files inside a 34,000,000-byte total with 11 component caps, `make -C linux locale-defaults` = en_US.UTF-8, Etc/UTC and us on pc105 across seven agreeing files, `make -C linux font-coverage` = 374 lesson files, 88 distinct non-ASCII characters and 10,099 occurrences covered by 5 declared scripts and 2 providers, `make -C linux licence-audit` = 53 shipped packages, 53 declarations, 2 resolved from in-tree evidence and 51 explicit gaps, `make -C linux package-groups` = 9 declared groups, 53 packages, 20 required anchors and 0 duplicates, `make -C linux package-removal` = 9 protected capabilities and 87 removable simulations re-validated against the ledger, `make -C linux payload-deps` = no dependency outside the shared base on the staged payload, `make -C linux payload-uninstall` = 916 files (861 payload) removed with 1 unit, 16 launchers, 8 wrappers, 29 help files and 0 leftovers, `make -C linux apt-repo` = one payload package, a signed `Release`, a binary public key and a successful isolated `apt-get update` while unsigned and tampered metadata are rejected, `make -C linux docs-bundle` = 20 documents, 21 local HTML pages and 0 network references, `make -C linux minimal-variant` = 96 base packages, 6 removed, 90 remaining and all 9 protected capabilities retained with no image, and `make -C linux recovery-design` = 3 restored groups, 6 exclusions, 7 flow steps, 5 failure cases and 4 unimplemented items (design only, no command); `make -C linux evidence` = L0 E1, L6 E2, other phases E0.
 - [ ] **Phase 1 / G-L1 — three ISOs.** Blocked: no Debian 13.8 amd64 root host, `live-build`, or `xorriso`.
 - [ ] **Phase 2 / G-L2 — boot matrix.** Blocked: no ISO or QEMU/OVMF; 0/6 live boots.
@@ -475,12 +476,13 @@ Everything up to Phase 1 is prepared and tested here.
 ### 4.2 Project checklists
 
 [`08_PROJECT_CHECKLISTS.md`](08_PROJECT_CHECKLISTS.md) has one gate-ordered checkbox
-list for each of the 18 registered projects. It is the fastest way to see what is
-next without reading every roadmap. Linux is the only checklist that may start now.
+list for each of the 21 registered projects. It is the fastest way to see what is
+next without reading every roadmap. Linux leads; the sibling OS checklists are
+non-blocking and start only after Linux E5.
 
 | Project group | Projects | Checklist |
 |---|---|---|
-| Operating systems | OS-LINUX, OS-ANDROID, OS-WINDOWS, OS-FUSION | [§ OS](08_PROJECT_CHECKLISTS.md#os-linux--p0) |
+| Operating systems | OS-LINUX, OS-ANDROID, OS-WINDOWS, OS-FUSION, OS-MACOS, OS-BSD, OS-EMBEDDED | [§ OS](08_PROJECT_CHECKLISTS.md#os-linux--p0) |
 | Shell and front ends | SH-TERMINAL, SH-SESSION, FE-DESKTOP, FE-GODOT, FE-UE5 | [§ Shell](08_PROJECT_CHECKLISTS.md#sh-terminal--p1-support) |
 | Applications | VERA, QAZ-ACADEMY, QAZ-PERSONA, MATH, GEM | [§ Apps](08_PROJECT_CHECKLISTS.md#vera--p2) |
 | Assets and corpus | ART, CORPUS | [§ Data](08_PROJECT_CHECKLISTS.md#art--p3) |
@@ -489,8 +491,8 @@ next without reading every roadmap. Linux is the only checklist that may start n
 ### 4.3 Embellishment expansion
 
 v4.0 adds **520 new backlog ideas** in eight second-pack volumes. They are not
-commitments and do not change the 471 committed items. Each pack extends the existing
-backlog for its volume; the full per-file counts are in
+commitments and did not change the committed baseline recorded at that time. Each
+pack extends the existing backlog for its volume; the full per-file counts are in
 [`02_INDEX`](02_INDEX.md) §2.
 
 | Volume | New pack | Items | Focus |
@@ -503,6 +505,29 @@ backlog for its volume; the full per-file counts are in
 | V06 Art | [`V06.03`](volumes/V06_ART_AND_ASSETS/V06.03_ART_BACKLOG_II.md) | 50 | tokens, rigs, textures, pipeline, licensing |
 | V07 Corpus | [`V07.03`](volumes/V07_CORPUS_AND_DATA/V07.03_CORPUS_BACKLOG_II.md) | 50 | catalogue, provenance, dictionary, preservation |
 | V08 Infra/Docs | [`V08.05`](volumes/V08_INFRA_RELEASE_DOCS/V08.05_INFRA_DOCS_BACKLOG_II.md) | 60 | CI, release, docs, testing, supply chain, disaster recovery |
+
+### 4.4 OS-layer expansion (v4.22)
+
+The OS layer is now seven separately maintainable projects in one volume: Linux
+leads, Android and Windows remain siblings, and macOS, BSD and embedded/RTOS are
+new P4 siblings with their own roadmaps, dependencies and done definitions. Fusion
+is still last and still needs two proven tracks.
+
+| Project | Roadmap | New items | Done definition |
+|---|---|---:|---|
+| OS-MACOS | [`V01.11`](volumes/V01_OPERATING_SYSTEMS/V01.11_OS_MACOS_ROADMAP.md) | 42 | Signed, notarized native bundle on named Apple Silicon and Intel Macs |
+| OS-BSD | [`V01.12`](volumes/V01_OPERATING_SYSTEMS/V01.12_OS_BSD_ROADMAP.md) | 38 | Native FreeBSD `pkg`, `rc.d`, jail isolation and ZFS rollback |
+| OS-EMBEDDED | [`V01.13`](volumes/V01_OPERATING_SYSTEMS/V01.13_OS_EMBEDDED_ROADMAP.md) | 42 | Headless bridge on a named board, or a documented rejection |
+| OS-LINUX expansion | [`V01.02`](volumes/V01_OPERATING_SYSTEMS/V01.02_LINUX_ROADMAP.md) | 50 | Promoted hardening, installer, session and accessibility items |
+| OS-WINDOWS expansion | [`V01.04`](volumes/V01_OPERATING_SYSTEMS/V01.04_OS_WINDOWS_ROADMAP.md) | 20 | ConPTY, packaging, offline and clean-uninstall proof |
+| OS-ANDROID expansion | [`V01.09`](volumes/V01_OPERATING_SYSTEMS/V01.09_OS_ANDROID_ROADMAP.md) | 20 | Storage, protocol, signing and device proof |
+| OS-FUSION expansion | [`V01.05`](volumes/V01_OPERATING_SYSTEMS/V01.05_FUSION_LATER.md) | 12 | Four-family difference matrix and cross-track movement |
+| Original tooling | [`V01.03`](volumes/V01_OPERATING_SYSTEMS/V01.03_TOOLS_AND_PACKAGES.md) | 10 | Tool identity, state ownership, offline and provenance contracts |
+| OS backlog III | [`V01.14`](volumes/V01_OPERATING_SYSTEMS/V01.14_OS_BACKLOG_III.md) | 80 | Cross-family, release, port and research embellishments (backlog) |
+
+Totals after the expansion: **63 files, 1,885 items = 705 committed + 1,180
+backlog; 21 projects; 8 volumes**. The added sibling tracks are not claims: none
+has a host run, and the Linux gates remain the only executable OS path.
 
 ---
 
@@ -528,23 +553,7 @@ backlog for its volume; the full per-file counts are in
 
 ### 5.1 Research self-instructions by topic
 
-For every row below: read the named repo files first; use
-[`03_RESEARCH_PROTOCOL`](03_RESEARCH_PROTOCOL.md); require two primary sources or
-record `OPEN`; write the URL, access date and version into the volume’s research
-ledger; then change the roadmap, not just the prose.
-
-| Topic | Read first | Self-instruction |
-|---|---|---|
-| Linux base and installer | `V01.01`, `V01.07`, `linux/config/auto/config`, package lists | Verify the Debian point release, Calamares and live-build against Debian package pages and release notes; recheck at 30/90 days; if a package name or schema changes, update the package list and D-003 before building. |
-| Linux boot and hardware | `V01.02` L2/L3/L7, `linux/docs/06_SMOKE_TEST.md` | Verify kernel, firmware, UEFI/Secure Boot, QEMU and OVMF against Debian and upstream documentation; a hardware claim needs a named machine, serial log and screenshot, never a VM alone. |
-| Linux packaging and release | `V01.02` L6/L8, `V08.03`, `linux/docs/04_BUILD_AND_TEST.md` | Verify Debian packaging policy, apt repository signing and reproducible-build guidance from Debian sources; run two builds and compare payload hashes before any release claim. |
-| Windows | `V01.04`, `01_PROJECT_REGISTER` OS-WINDOWS | Verify the current ConPTY API, MSIX/Authenticode path and Windows 11 requirements on Microsoft primary docs; no WSL shortcut and no start before Linux release. |
-| Android | `V01.09`, `android_host/README.md`, `protocol/CONTRACT.md` | Verify current targetSdk, APK signing and storage rules on Android/AOSP primary docs; keep the host read-only until A02/A07 is decided; a device claim needs a named handset. |
-| Shell, session and terminal | `V02.00`, `06_CONTRACTS_AND_RISKS` §1, `ue5/tests/fixtures/terminal_frame_v1.json` | Verify PTY, Wayland and ConPTY behaviour against specs and the Python source; keep one wire contract; bump the fixture and both clients together. |
-| Vera, QAZ and mathematics | `V03.00`, `V04.00`, `V05.00`, their research ledgers | Verify pedagogy, assessment validity, CAS/library licensing and local code behaviour from primary sources; no mastery claim without an artifact, no “integrated” claim for an unwired engine. |
-| Art and UE5 | `V06.00`, `ue5/README.md`, `ue5/ASSET_PIPELINE.md` | Verify the UE5 version/licence, glTF/GLB import and Blender path on Epic and Khronos primary docs; an asset claim needs an import log, material counts and a render. |
-| Corpus and data | `V07.00`, `catalog/00_MASTER_INDEX.md`, `dictionary_pack` | Verify licences and provenance at the source; treat Drive/Notion as internal evidence, not external truth; do not call a size match a hash match. |
-| Infrastructure and docs | `V08.00`, this folder, `docs/build_all.py` | Verify CI and generator behaviour against the repo first; a green CI claim needs a run URL/log; run `check_plan.py` and the generator `--check` before claiming docs are current. |
+The per-workstream table now lives in [`03_RESEARCH_PROTOCOL`](03_RESEARCH_PROTOCOL.md) §13 to keep this file under the 64,000-byte guard. It is part of the plan, not an appendix; the split moved text, it did not delete it.
 
 ---
 
@@ -614,7 +623,7 @@ partial, 4 open/blocked**; the OS-L ledger is **17 done, 2 partial, 67 blocked**
 | 2026-11-23 | v3.2 — OS-T-026 package removal procedure proved: 96 package-list entries are either one of 9 protected capabilities with in-repo evidence in `config/package-removal.json` or fully removable; `make package-removal` removes each removable package from a disposable copy of the lists and ledger and re-validates the ledger gate, and a one-sided edit fails it. Linux suite re-measured at 89 tests; totals refreshed to 1,635. |
 | 2026-11-26 | v3.3 — OS-T-023 lesson font coverage proved: `config/font-coverage.json` declares 5 scripts and their providers; all 88 distinct non-ASCII characters in 374 shipped lesson files (10,099 occurrences) fall in a declared block, every shipped `fonts-*` package is a provider or recorded as not required, and the `en_US.UTF-8` default maps to latin and punctuation. `make font-coverage` fails on a missing provider, an uncovered character, locale drift, an unaccounted font, a stale script or overlapping blocks. Linux suite re-measured at 98 tests; totals refreshed to 1,644. |
 | 2026-11-26 | v3.4 — OS-T-028 licence declaration coverage proved: `config/licence-audit.json` declares all 53 shared-base packages with a licence expression or the explicit `UNRESOLVED` gap, a category and a text source. Two are resolved from in-tree evidence (`calamares` GPL-3.0-or-later, `python3` PSF-2.0), 51 are counted gaps because `OWNERSHIP_AND_LICENSES.md` §7 puts Debian licence texts on the built image, and 3 own components (proprietary payload and metadata, MIT `veracodex`) are identified. The gate refuses an unaccounted package, a stale row, a blank licence, a bad category, a duplicate, a missing evidence path and a malformed record. Linux suite re-measured at 108 tests; totals refreshed to 1,654. |
-| 2026-11-26 | v4.0 — planning review and expansion: 520 new embellishments in eight second-pack volumes (1,571 numbered items: 471 committed, 1,100 backlog), one gate-ordered checklist per project in `08_PROJECT_CHECKLISTS.md`, and a Debian point-release recheck. Debian **13.8** was released 2026-11-21 and replaces 13.7 as the current pin; Calamares in trixie remains 3.3.14-1 and live-build 1:20250505+deb13u1. Priority, Linux-first, separation and fusion-later rules are unchanged. |
+| 2026-11-26 | v4.0 — planning review and expansion: 520 new embellishments in eight second-pack volumes (the then-current 1,571-item split: 471 committed, 1,100 backlog), one gate-ordered checklist per project in `08_PROJECT_CHECKLISTS.md`, and a Debian point-release recheck. Debian **13.8** was released 2026-11-21 and replaces 13.7 as the current pin; Calamares in trixie remains 3.3.14-1 and live-build 1:20250505+deb13u1. Priority, Linux-first, separation and fusion-later rules are unchanged. |
 | 2026-11-29 | v4.1 — OS-T-021 payload uninstall cleanliness proved: the `.deb` now owns the payload, the user unit, 7 wrappers, 16 launchers and 6 help pages; `make payload-uninstall` extracts it, removes exactly its file list, and requires zero leftovers (891 files; payload 861; units 1). Linux suite re-measured at 111 tests (109 pass, 2 browser skips); totals refreshed to 1,657. |
 | 2026-11-29 | v4.2 — OS-T-029 offline documentation bundle proved: 17 Linux and app documents plus a local index and stylesheet are staged under `usr/share/stitchreaperos/help/docs`, linked from Help, and `make docs-bundle` verifies 18 HTML pages with 0 external URLs, scripts or remote CSS. The `.deb` now owns 25 help files (910 files total; payload 861). Linux suite re-measured at 114 tests (112 pass, 2 browser skips); totals refreshed to 1,660. |
 | 2026-11-29 | v4.3 — OS-T-027 low-RAM minimal-variant proposal added: `config/minimal-variant.json` targets GNOME at 2,048 MB RAM and 8 GB disk, removes 6 optional packages, adds none and retains all 9 protected capabilities. `make minimal-variant` validates it against the 96-package ledger and protected record; it is a proposal only, with no image, session or hardware measurement. The offline bundle gained the proposal (18 documents, 19 HTML pages) and the `.deb` owns 26 help files (911 total). Linux suite re-measured at 117 tests (115 pass, 2 browser skips); totals refreshed to 1,663. |
@@ -628,7 +637,7 @@ partial, 4 open/blocked**; the OS-L ledger is **17 done, 2 partial, 67 blocked**
 | 2026-11-30 | v4.11 — OS-T-017 closed at local-test-key scope: `make apt-repo` builds a flat signed `file:` repository from the payload `.deb` with `Packages`, `Packages.gz`, a SHA-256 `Release`, an armored `Release.gpg` and a binary public key. The private key stays in an ephemeral GnuPG home; only the public test key is written. `apt-get update` succeeds in an isolated non-root apt state, while unsigned and tampered metadata are rejected. Six tests cover the real signature and `gpgv`, `apt-get update`, unsigned rejection, tampered metadata, bad input and public-only output. Linux suite re-measured at 170 tests (168 pass, 2 browser skips), combined 1,716 (1,709 pass, 7 skipped); OS-T ledger 24 done, 2 partial, 4 open/blocked. No release key, published archive or package installation is claimed. |
 | 2026-11-30 | v4.12 — welcome marker ordering hardened: `stitchreaperos-welcome` no longer replaces itself with the browser or `xdg-open`; it records the launch status and writes `welcome-shown` only after a successful exit. A failed launch leaves no marker, so the next attempt retries. Two regression tests cover a failed fake browser and a failed fake `xdg-open`, then prove the next run succeeds. Linux suite re-measured at 172 tests (170 pass, 2 browser skips), combined 1,718 (1,711 pass, 7 skipped); OS-T/OS-L ledgers unchanged. |
 | 2026-11-30 | v4.13 — package-group ordering guard covered: a regression test swaps two declared groups in `config/package-groups.json` and requires `make package-groups` to report exactly `groups must be ordered by file name`, with no other finding. Linux suite re-measured at 173 tests (171 pass, 2 browser skips), combined 1,719 (1,712 pass, 7 skipped); OS-T/OS-L ledgers unchanged. |
-| 2026-11-30 | v4.14 — filing guard enforced: `check_estate.py` now measures every Markdown file in the planning set and fails above 64,000 bytes, so the “all files complete” wording in 02_INDEX.md §2.1 and README.md is backed by a running check rather than an unverified claim; a future oversized file must be split, never truncated. Largest file `00_MASTER_PLAN.md` stays below the guard. Counts unchanged: 59 files, 1,571 numbered items (471 committed, 1,100 backlog); Linux suite 173 tests (171 pass, 2 browser skips), combined 1,719 (1,712 pass, 7 skipped); OS-T/OS-L ledgers unchanged. |
+| 2026-11-30 | v4.14 — filing guard enforced: `check_estate.py` now measures every Markdown file in the planning set and fails above 64,000 bytes, so the “all files complete” wording in 02_INDEX.md §2.1 and README.md is backed by a running check rather than an unverified claim; a future oversized file must be split, never truncated. Largest file `00_MASTER_PLAN.md` stays below the guard. Counts unchanged at the then-current 59 files and 1,571-item split (471 committed, 1,100 backlog); Linux suite 173 tests (171 pass, 2 browser skips), combined 1,719 (1,712 pass, 7 skipped); OS-T/OS-L ledgers unchanged. |
 | 2026-11-30 | v4.15 — ISO recipe edges closed: the G-L1 next gate is now test-asserted, four no-root recipe tests cover script/hook parsing, live-build config and package-list consistency, host naming and edition labels; `build.py` validates Debian 13.8 trixie amd64 (via `/etc/debian_version`), the bootstrap enforces the 13.8 point pin, volume labels are edition-specific, `make verify` fails loudly without `xorriso`, and the false “no `/dev/kvm`” build-doc claims are corrected. Linux suite 178 tests (176 pass, 2 browser skips), combined 1,724 (1,717 pass, 7 skipped); item counts and OS-T/OS-L ledgers unchanged. No ISO built or booted. |
 | 2026-11-30 | v4.16 — both `build.py verify` failure branches covered: `test_verify_names_missing_xorriso` proves a missing `xorriso` exits 1 naming the tool, and `test_verify_rejects_wrong_edition_volume_label` proves a plasma label on a gnome image exits 1 naming `STITCHREAPEROS_GNOME`. Both use temporary image/checksum fixtures. Linux suite 180 tests (178 pass, 2 browser skips), combined 1,726 (1,719 pass, 7 skipped); item counts and OS-T/OS-L ledgers unchanged. No ISO built or booted. |
 | 2026-12-01 | v4.17 — all 96 unique package names in the Linux image lists checked against the live Debian 13.8 trixie and trixie-backports indexes. The invalid `mako` entry is fixed to `mako-notifier` (provider of `/usr/bin/mako`) in the Hyprland list and package ledger; only `hyprland`, `hyprpolkitagent` and `xdg-desktop-portal-hyprland` are backports-only, all confined to the Hyprland edition. Sources, archive dates and exact versions recorded in `linux/docs/04_BUILD_AND_TEST.md`. Counts and ledgers unchanged; no ISO built or booted. |
@@ -636,3 +645,4 @@ partial, 4 open/blocked**; the OS-L ledger is **17 done, 2 partial, 67 blocked**
 | 2026-12-01 | v4.19 — dependency closure checked source-only for all three editions against the trixie 13.8 (2026-11-21) and trixie-backports (2026-12-01) indexes: 70/64/72 unique roots close over 984/1,082/975 packages with **0 unsatisfiable dependencies**; Hyprland needs exactly 12 backports packages. Alternatives, version constraints and versioned proves resolved with Debian ordering and apt-like suite preference; `Recommends` excluded because `--apt-recommends false`. Recorded in `linux/docs/04_BUILD_AND_TEST.md`; no install, no ISO, counts unchanged. |
 | 2026-12-01 | v4.20 — the last host checks that accepted any Debian 13 point release now require exactly `13.8`: `07_NEXT_STEPS.md` Step 1's stop condition and the stop-conditions list, `V01.02`'s Phase L1 stop line, and the OS-L-009 exit test, which now also states that any earlier point release fails. `make plan-check`, `make docs-check` and `make estate-check` re-run green; counts and ledgers unchanged; no ISO built or booted. |
 | 2026-12-01 | v4.21 — whole-repository host-gate sweep for any Debian 13 point release other than `13.8`: the executable gates compare the exact string (`HOST_RELEASE` in `build.py`, the bootstrap point pin, `make iso-check`, the ISO-recipe tests); `MASTER_ROADMAP.md` states no Debian point release at all, so it holds no gate, and the legacy `docs/` tree held one stale sentence (“Debian 13.8, then pinned at 13.7” in `docs/stitchreaperos/05_ROADMAP.md`), now the current point pin. `check_pin`, `check_superseded` and the independent recount now reject any live Debian 13 point release other than `13.8`, not just literal `13.7`, while previous/historical context still passes. `make plan-check`, `make docs-check` and `make estate-check` re-run green; counts and ledgers unchanged; no ISO built or booted. |
+| 2026-12-02 | v4.22 — OS-layer expansion: Linux stays first; Android and Windows remain siblings, and macOS, BSD and embedded/RTOS become separate sibling projects with P4 priority and their own roadmaps, dependencies and done definitions. Adds 314 new items (234 committed, 80 backlog), including the 50-item Linux hardening expansion, 40 original-tooling items and a fourth-family fusion matrix. Totals: 63 files, 1,885 items = 705 committed + 1,180 backlog; 21 projects. No sibling host run is claimed, and no source code changed. |

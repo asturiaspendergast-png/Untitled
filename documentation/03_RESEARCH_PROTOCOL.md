@@ -217,3 +217,26 @@ into the named volume ledger. None is settled by memory or by this document.
 
 **Rule:** one question per row, two primary sources or `OPEN`, URL and access date in
 the ledger, then change the roadmap. A finding that only edits prose is not applied.
+
+---
+
+## 13. Workstream research self-instructions
+
+For every row below: read the named repo files first; use
+[`03_RESEARCH_PROTOCOL`](03_RESEARCH_PROTOCOL.md); require two primary sources or
+record `OPEN`; write the URL, access date and version into the volume’s research
+ledger; then change the roadmap, not just the prose.
+
+| Topic | Read first | Self-instruction |
+|---|---|---|
+| Linux base and installer | `V01.01`, `V01.07`, `linux/config/auto/config`, package lists | Verify the Debian point release, Calamares and live-build against Debian package pages and release notes; recheck at 30/90 days; if a package name or schema changes, update the package list and D-003 before building. |
+| Linux boot and hardware | `V01.02` L2/L3/L7, `linux/docs/06_SMOKE_TEST.md` | Verify kernel, firmware, UEFI/Secure Boot, QEMU and OVMF against Debian and upstream documentation; a hardware claim needs a named machine, serial log and screenshot, never a VM alone. |
+| Linux packaging and release | `V01.02` L6/L8, `V08.03`, `linux/docs/04_BUILD_AND_TEST.md` | Verify Debian packaging policy, apt repository signing and reproducible-build guidance from Debian sources; run two builds and compare payload hashes before any release claim. |
+| Windows | `V01.04`, `01_PROJECT_REGISTER` OS-WINDOWS | Verify the current ConPTY API, MSIX/Authenticode path and Windows 11 requirements on Microsoft primary docs; no WSL shortcut and no start before Linux release. |
+| Android | `V01.09`, `android_host/README.md`, `protocol/CONTRACT.md` | Verify current targetSdk, APK signing and storage rules on Android/AOSP primary docs; keep the host read-only until A02/A07 is decided; a device claim needs a named handset. |
+| Shell, session and terminal | `V02.00`, `06_CONTRACTS_AND_RISKS` §1, `ue5/tests/fixtures/terminal_frame_v1.json` | Verify PTY, Wayland and ConPTY behaviour against specs and the Python source; keep one wire contract; bump the fixture and both clients together. |
+| Vera, QAZ and mathematics | `V03.00`, `V04.00`, `V05.00`, their research ledgers | Verify pedagogy, assessment validity, CAS/library licensing and local code behaviour from primary sources; no mastery claim without an artifact, no “integrated” claim for an unwired engine. |
+| Art and UE5 | `V06.00`, `ue5/README.md`, `ue5/ASSET_PIPELINE.md` | Verify the UE5 version/licence, glTF/GLB import and Blender path on Epic and Khronos primary docs; an asset claim needs an import log, material counts and a render. |
+| Corpus and data | `V07.00`, `catalog/00_MASTER_INDEX.md`, `dictionary_pack` | Verify licences and provenance at the source; treat Drive/Notion as internal evidence, not external truth; do not call a size match a hash match. |
+| Infrastructure and docs | `V08.00`, this folder, `docs/build_all.py` | Verify CI and generator behaviour against the repo first; a green CI claim needs a run URL/log; run `check_plan.py` and the generator `--check` before claiming docs are current. |
+

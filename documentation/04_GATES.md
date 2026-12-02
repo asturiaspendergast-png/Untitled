@@ -55,6 +55,15 @@ defines the vocabulary. Volumes define their own gates using it.
 | OS-ANDROID | **G-A1** | APK built on a toolchain host and `apksigner verify` exits 0 |
 | OS-ANDROID | **G-A2** | `android_probe --device` passes on a named handset |
 | OS-WINDOWS | **G-W1** | Written decision, skeleton and one documented behaviour test |
+| OS-MACOS | **G-M1** | Decision, native bundle skeleton and one PTY behaviour test |
+| OS-MACOS | **G-M2** | Signed and notarized bundle runs offline on a named Apple Silicon Mac |
+| OS-MACOS | **G-M3** | Same payload result on a named Intel Mac |
+| OS-BSD | **G-U1** | Decision, FreeBSD `pkg`, `rc.d` service and one PTY test |
+| OS-BSD | **G-U2** | Native payload and offline apps on a named FreeBSD host |
+| OS-BSD | **G-U3** | Jail storage isolation and ZFS rollback proof |
+| OS-EMBEDDED | **G-E1** | Scope/target/RTOS decision and reproducible hello-world image |
+| OS-EMBEDDED | **G-E2** | Headless bridge passes the protocol subset and traversal refusal |
+| OS-EMBEDDED | **G-E3** | Power-cut recovery, signed update rollback and one named board run |
 | SH-TERMINAL | **G-T1** | Each claimed gap is either fixed with a test or listed as a limit |
 | SH-SESSION | **G-S1** | Protocol version documented and both clients pass the same conformance test |
 | FE-UE5 | **G-U1** | Engine compiles the module and opens the project |

@@ -177,15 +177,23 @@ systemctl --user status stitchreaperos-host.service
 
 ---
 
-## Step 9 — Only now choose the second track
+## Step 9 — Only now choose one sibling OS track
 
-Android or Windows. One, not both.
+Linux first. Then pick **one** sibling: Android, Windows, macOS or BSD. Embedded/RTOS
+is a separate feasibility lane, not a desktop sibling. Siblings do not block Linux
+and are not started in parallel.
 
 - Android: build the APK on a toolchain host, then `android_probe --device` on a named
   handset. Gate G-A1/G-A2.
 - Windows: write the decision, skeleton and one behaviour test first. Gate G-W1.
+- macOS: native bundle, PTY, signing and a clean Mac proof. Gate G-M1/G-M2.
+- BSD: FreeBSD `pkg`, `rc.d`, jail and boot-environment proof. Gate G-U1/G-U2.
+- Embedded/RTOS: decide scope and build the headless bridge; rejection with evidence
+  is a valid outcome. Gate G-E1/G-E2.
 
-**Do not start a hybrid image.** Fusion is Phase 8 and needs two E4 tracks.
+**Do not start a hybrid image.** Fusion is Phase 8 and needs two E4 tracks. macOS,
+BSD and embedded/RTOS are V01 siblings with their own done definitions; Linux does
+not wait for them.
 
 ---
 
