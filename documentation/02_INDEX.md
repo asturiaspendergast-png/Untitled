@@ -75,7 +75,7 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 | `V01.05_FUSION_LATER.md` | Preconditions, options, shared contract | 32 |
 | `V01.06_BACKLOG.md` | OS embellishments | 120 |
 | `V01.07_RESEARCH.md` | Ledger and 15 open questions | — |
-| `V01.08_BUILD_HOST_RUNBOOK.md` | Debian 13.8 amd64 packages, build/smoke commands and G-L1/G-L2/G-L3 evidence | — |
+| `V01.08_BUILD_HOST_RUNBOOK.md` | Debian 13.8 amd64 packages, build/smoke commands, G-L1/G-L2/G-L3 evidence and the minimal E4 run (§10) | — |
 | `V01.09_OS_ANDROID_ROADMAP.md` | Android APK, device wire, storage decision | 44 |
 | `V01.10_OS_BACKLOG_II.md` | OS embellishments, second pack | 110 |
 | `V01.11_OS_MACOS_ROADMAP.md` | Native macOS bundle, signing, notarization and host proof | 42 |

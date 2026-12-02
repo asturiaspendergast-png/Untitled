@@ -126,6 +126,11 @@ On the installed system, with networking physically disabled:
 **Gate G-L4.** **This is the first moment “StitchReaperOS works” may be said — for
 that edition, that firmware, that hardware.**
 
+The smallest defensible E4 — one GNOME/UEFI cell, with exact commands, artifacts,
+pass/fail gates and stop conditions — is
+[`V01.08`](volumes/V01_OPERATING_SYSTEMS/V01.08_BUILD_HOST_RUNBOOK.md) §10. Steps 3–5
+alone are E3 for one cell; do not claim E4 from them.
+
 ---
 
 ## Step 7 — Make it maintainable (1–2 days)
