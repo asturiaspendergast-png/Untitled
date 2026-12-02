@@ -227,7 +227,7 @@ Disposition legend: **superseded** (no longer the planning source), **indexed**
 | `CONTRIBUTING.md` | current | used | working rules |
 | `Makefile` | current | used | gate commands |
 | `.qaz_import/QAZ_3.0_MASTER_PLAN.md`, `QAZ_3.0_MASTER_ROADMAP.md` | intake | indexed | historical charter input; both bannered, and QAZ 3.0 persona scope is superseded by QAZ 4.0 |
-| `.juniper_source/master_plan.md` | intake | indexed | historical input |
+| `.juniper_source/master_plan.md` | intake | indexed | Juniper narrative source; labelled not a planning authority |
 | `intake/.../MASTER_PLATFORM_ROADMAP.md` | intake | indexed | historical input |
 | `intake/.../VERA_BISHOP.../DEVELOPMENT_ROADMAP.md` | intake | indexed | historical input |
 

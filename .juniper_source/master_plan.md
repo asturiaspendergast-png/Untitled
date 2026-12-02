@@ -1,5 +1,8 @@
 # JUNIPER'S BREEZE — MASTER AU FAN-FICTION DOCUMENT
 
+> **Not a planning authority.** This is narrative source material, not an engineering
+> roadmap. Current project sequence: [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md).
+
 > **Working title:** *Juniper's Breeze*  
 > **Format:** Mature PG-13 cyber-thriller / psychological mystery / coming-of-age romance / coding drama  
 > **Setting:** A near-future, cyberpunk-leaning version of suburban American high school and college life  
