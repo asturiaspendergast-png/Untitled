@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "note": "Apparent bytes of the staged /opt/stitchreaperos payload, measured by scripts/payload_budget.py. Every top-level entry needs one row. Raise a cap only with a recorded reason in the same commit; `make stage` fails when any entry or the total exceeds its cap.",
+  "total_bytes": 34000000,
+  "components": [
+    {
+      "name": "vera_bishop",
+      "max_bytes": 15500000,
+      "reason": "Vera payload: app, catalog and lesson assets. Largest component; grows only with recorded content."
+    },
+    {
+      "name": "qaz_academy",
+      "max_bytes": 14500000,
+      "reason": "QAZ Academy site, curriculum and art assets; second largest."
+    },
+    {
+      "name": "art",
+      "max_bytes": 2250000,
+      "reason": "Shared art assets for the shell, Gem and lesson cards."
+    },
+    {
+      "name": "math_engine",
+      "max_bytes": 1000000,
+      "reason": "Gem math engine and its fixtures."
+    },
+    {
+      "name": "stitchreaperos",
+      "max_bytes": 520000,
+      "reason": "Status, doctor, hardware-report, help pages and the wrapper."
+    },
+    {
+      "name": "desktop",
+      "max_bytes": 130000,
+      "reason": "Reference HTML shell, host.py and the Gem front end."
+    },
+    {
+      "name": "status.py",
+      "max_bytes": 16384,
+      "reason": "One-command payload status; single file."
+    },
+    {
+      "name": "doctor.py",
+      "max_bytes": 16384,
+      "reason": "Payload diagnosis command; single file."
+    },
+    {
+      "name": "hardware_report.py",
+      "max_bytes": 16384,
+      "reason": "Hardware report collector; single file."
+    },
+    {
+      "name": "MIGRATION.json",
+      "max_bytes": 4096,
+      "reason": "Payload migration manifest read by status and doctor."
+    },
+    {
+      "name": "LINUX_VERSION",
+      "max_bytes": 64,
+      "reason": "Version stamp read by the wrapper."
+    }
+  ]
+}

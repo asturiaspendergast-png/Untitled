@@ -7,4 +7,5 @@ Exec=stitchreaperos-installer
 Icon=system-software-install
 Terminal=false
 Categories=System;
+X-StitchReaper-Id=installer-debian
 NoDisplay=true

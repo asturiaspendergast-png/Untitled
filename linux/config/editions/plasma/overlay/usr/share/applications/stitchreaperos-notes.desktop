@@ -8,4 +8,6 @@ Exec=kate %U
 Icon=accessories-text-editor
 Terminal=false
 Categories=Utility;TextEditor;
+X-KDE-Shortcuts=Meta+Shift+N
+X-StitchReaper-Id=notes
 StartupNotify=true

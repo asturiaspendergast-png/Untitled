@@ -1,5 +1,7 @@
 # 04 — Gap audit: the live tree, 2026-11-06
 
+> **HISTORICAL analysis (2026-10-28).** Current planning: [documentation/00_MASTER_PLAN.md](../../documentation/00_MASTER_PLAN.md).
+
 **The estate is not placeholder-heavy. It is integration-light.**
 
 > **Follow-up, 2026-11-07:** the 1280×720 visual pass now exists in

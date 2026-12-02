@@ -10,13 +10,13 @@ PY ?= $(shell command -v python3 >/dev/null 2>&1 && echo python3 || echo python)
 ACTIONLINT ?= $(shell test -x build/ci/actionlint && echo build/ci/actionlint || command -v actionlint)
 WORKFLOW_FILES := $(wildcard .github/workflows/*.yml .github/workflows/*.yaml)
 
-.PHONY: help test test-vera test-stitch test-qaz ci release-gate validate probes dupes pack deliver drive push status build export docs docs-check intake check session boot-frames desktop desktop-test linux-test package package-check workflows-check
+.PHONY: help test test-vera test-stitch test-qaz docs-test release-gate validate probes dupes pack deliver drive push status build export docs docs-check docs-check-strict intake check plan-check estate-check session boot-frames desktop desktop-test linux-test package package-check workflows-check
 
 help:
-	@echo "make test        every package suite (vera_bishop, stitchreaperos, qaz_academy)"
+	@echo "make test        every Python suite (Vera, Stitch, QAZ, docs)"
 	@echo "make test-vera   one suite, the way a CI job runs it"
-	@echo "make ci          the clean-checkout release gate"
-	@echo "make release-gate  Vera, Stitch, QAZ, desktop, Linux, docs and workflow checks"
+	@echo "make docs-test   the count checker's focused tests"
+	@echo "make release-gate  the clean-checkout gate: Vera, Stitch, QAZ, desktop, Linux, docs and workflows"
 	@echo "make validate    the academy catalog: prerequisites and lesson specifications"
 	@echo "make probes      corpus, mirror and recovery checks (needs local state)"
 	@echo "make dupes       fail on a duplicate function shape not in the baseline"
@@ -29,7 +29,10 @@ help:
 	@echo "make build       the offline academy explorer and catalog docs"
 	@echo "make export      the catalog as JSON in build/"
 	@echo "make docs        regenerate the generated volumes"
-	@echo "make docs-check  verify the volumes match tracked files (writes nothing)"
+	@echo "make docs-check  verify volumes/counts from the working tree; writes nothing"
+	@echo "make docs-check-strict  require a clean Git index (release-gate form)"
+	@echo "make plan-check  verify documentation/ index, item counts and links"
+	@echo "make estate-check  plan-check + docs-check + link/anchor, volume and supersession audit"
 	@echo "make intake      extract a pull into intake/ and refresh the census"
 	@echo "make check       the release gate plus probes, duplicates, pack, delivery and drive checks"
 	@echo "make workflows-check  bootstrap/lint workflows and run workflow/bootstrap tests"
@@ -40,7 +43,7 @@ help:
 	@echo "make package     build the Linux tarball, portable zip and .deb"
 	@echo "make package-check report which install targets this machine can build"
 
-test: test-vera test-stitch test-qaz
+test: test-vera test-stitch test-qaz docs-test
 
 test-vera:
 	$(PY) -m unittest discover -s vera_bishop/tests -t .
@@ -51,9 +54,10 @@ test-stitch:
 test-qaz:
 	$(PY) -m unittest discover -s qaz_academy/tests -t .
 
-ci: release-gate
+docs-test:
+	$(PY) -m unittest discover -s docs/tests -t .
 
-release-gate: test validate desktop-test linux-test docs-check workflows-check
+release-gate: test validate desktop-test linux-test docs-check-strict workflows-check
 
 validate:
 	$(PY) -m qaz_academy validate
@@ -72,11 +76,21 @@ export:
 	$(PY) -m qaz_academy export --format json build/catalog.json
 
 docs:
-	$(PY) docs/build_all.py
+	$(PY) docs/build_all.py --working-tree
 
 docs-check:
 	$(PY) docs/build_all.py --check
 	$(PY) docs/check_counts.py
+
+docs-check-strict:
+	$(PY) docs/build_all.py --check --strict
+	$(PY) docs/check_counts.py
+
+plan-check:
+	$(PY) documentation/tools/check_plan.py
+
+estate-check: plan-check docs-check
+	$(PY) documentation/tools/check_estate.py
 
 intake:
 	$(PY) scripts/intake_import.py $(INTAKE_ARGS)

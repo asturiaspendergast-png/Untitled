@@ -10,6 +10,7 @@ There is no command execution, no upload and no write path.
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 import mimetypes
 import platform
@@ -307,6 +308,8 @@ class DesktopHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self.send_header("Pragma", "no-cache")
+        self.send_header("Expires", "0")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         if send_body and body:
@@ -320,7 +323,19 @@ class DesktopHandler(BaseHTTPRequestHandler):
         sys.stderr.write(f"{self.address_string()} {fmt % args}\n")
 
 
+def loopback_host(hostname: str) -> str:
+    """Refuse any bind address that is not a numeric loopback address."""
+    try:
+        address = ipaddress.ip_address(hostname)
+    except ValueError:
+        raise ValueError(f"host must be a loopback address, not {hostname!r}") from None
+    if not address.is_loopback:
+        raise ValueError(f"refusing to bind non-loopback address {hostname!r}")
+    return hostname
+
+
 def make_server(hostname: str, port: int) -> ThreadingHTTPServer:
+    loopback_host(hostname)
     server = ThreadingHTTPServer((hostname, port), DesktopHandler)
     server.daemon_threads = True
     return server
@@ -328,7 +343,11 @@ def make_server(hostname: str, port: int) -> ThreadingHTTPServer:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Serve the StitchReaperOS reference desktop.")
-    parser.add_argument("--host", default="127.0.0.1", help="bind address (default 127.0.0.1)")
+    parser.add_argument(
+        "--host",
+        default="127.0.0.1",
+        help="loopback bind address (default 127.0.0.1; others refused)",
+    )
     parser.add_argument("--port", type=int, default=8788, help="port (default 8788)")
     parser.add_argument("--check", action="store_true", help="print the state payload and exit")
     args = parser.parse_args(argv)
@@ -337,7 +356,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(state(), indent=2))
         return 0
 
-    server = make_server(args.host, args.port)
+    try:
+        server = make_server(args.host, args.port)
+    except ValueError as error:
+        print(f"stitchreaperos desktop: {error}", file=sys.stderr)
+        return 2
     hostname, port = server.server_address[:2]
     print(f"stitchreaperos desktop: http://{hostname}:{port}/", flush=True)
     try:

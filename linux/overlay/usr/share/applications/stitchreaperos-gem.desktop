@@ -8,4 +8,6 @@ Exec=stitchreaperos-open gem
 Icon=accessories-calculator
 Terminal=false
 Categories=Utility;Calculator;
+X-KDE-Shortcuts=Meta+Shift+G
+X-StitchReaper-Id=gem
 StartupNotify=true

@@ -1,5 +1,8 @@
 # Two files called `MASTER_INDEX.md` — what each one is, and which wins
 
+> **Historical reconciliation (2026-10-29).** Current status: [documentation/01_PROJECT_REGISTER.md](../documentation/01_PROJECT_REGISTER.md).
+
+
 **Read:** 2026-10-29, both downloaded from Drive and hashed locally. Nothing was
 written to Drive.
 
@@ -59,7 +62,7 @@ still lists `BOOK_NOVEL` at root, so it predates the move it describes elsewhere
 |---|---|
 | Where does a record live — ID, parent, size | `drive_organization/DRIVE_INVENTORY.md` (admin layer, 2026-10-29); `catalog/00_MASTER_INDEX.md` (deep trees) |
 | Why does a project exist, what did a session change | A — the hierarchy document |
-| Is the code built, at what version | `catalog/RATIFICATION_2026-10-25.md`, `vera_bishop/VERSION` |
+| Is the code built, at what version | [documentation/01_PROJECT_REGISTER.md](../documentation/01_PROJECT_REGISTER.md); per-package `VERSION` files (historical: `catalog/RATIFICATION_2026-10-25.md`) |
 | Is two files the same file | `catalog/00_MASTER_INDEX.md` §9 + `QAZ_AND_SCRIPT_MIGRATION.md` §5.2 |
 
 ## What would fix it — owner actions, none performed

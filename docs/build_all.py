@@ -5,17 +5,22 @@ and V100.01 counts every document's lines, so one pass of each is always one pas
 behind, whichever order they run in. This drives the pair to the fixed point the
 set actually has, and stops rather than spinning if it does not reach one.
 
-    python docs/build_all.py           # regenerate until stable
-    python docs/build_all.py --check   # write nothing; exit 1 on unstaged edits or drift
+    python docs/build_all.py                     # regenerate until stable
+    python docs/build_all.py --check             # local working-tree verification
+    python docs/build_all.py --check --strict    # clean-index verification
 
-The check enumerates the Git index and reads tracked bytes from disk, so it
-refuses a tree with unstaged changes: that is not the tree CI will check.
+The census enumerates the Git index while bytes come from disk. Strict mode
+refuses any unstaged tracked change; local mode renders those bytes, names the
+uncommitted inputs and still fails on stale generated parts. CI environments
+select strict automatically. `make docs-check-strict` is the release-gate form.
 """
 
 from __future__ import annotations
 
+import argparse
 import contextlib
 import io
+import os
 import sys
 from pathlib import Path
 
@@ -40,11 +45,40 @@ def _current() -> bool:
     return _call(build_volumes, ["--check"]) == 0 and _call(build_appendices, ["--check"]) == 0
 
 
-def main(argv: list[str] | None = None) -> int:
-    args = list(sys.argv[1:] if argv is None else argv)
+def _ci() -> bool:
+    """Whether this is an automated run that must not render a dirty index."""
+    return any(
+        os.environ.get(name)
+        for name in (
+            "CI",
+            "CONTINUOUS_INTEGRATION",
+            "GITHUB_ACTIONS",
+            "GITLAB_CI",
+            "BUILDKITE",
+            "JENKINS_URL",
+        )
+    )
 
-    if "--check" in args:
-        if not build_volumes.report_unstaged():
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Regenerate or verify the documentation set.")
+    parser.add_argument("--check", action="store_true", help="write nothing; verify the generated parts")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--strict",
+        action="store_true",
+        help="refuse any tracked input that differs from the Git index (default in CI)",
+    )
+    modes.add_argument(
+        "--working-tree",
+        action="store_true",
+        help="render the working tree and report uncommitted inputs (default locally)",
+    )
+    args = parser.parse_args(argv)
+    strict = args.strict or (not args.working_tree and _ci())
+
+    if args.check:
+        if not build_volumes.report_unstaged(strict=strict):
             return 1
         if _current():
             print("every part current; nothing written")

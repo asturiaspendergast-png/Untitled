@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Gem
+GenericName=Scientific calculator
+Comment=Calculator, workbook bridge and topology
+Exec=stitchreaperos-open gem
+Icon=accessories-calculator
+Terminal=false
+Categories=Utility;Calculator;
+X-KDE-Shortcuts=Meta+Shift+G
+X-StitchReaper-Id=gem
+StartupNotify=true

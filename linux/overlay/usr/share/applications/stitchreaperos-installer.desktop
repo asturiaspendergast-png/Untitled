@@ -8,4 +8,6 @@ Exec=stitchreaperos-installer
 Icon=system-software-install
 Terminal=false
 Categories=System;
+X-KDE-Shortcuts=Meta+Shift+I
+X-StitchReaper-Id=installer
 StartupNotify=true

@@ -3,7 +3,11 @@
 
 ``check`` reports exactly what is missing and exits 2 when the host cannot build.
 ``iso`` stages an edition, runs lb config/lb build, and copies the image plus a
-SHA-256 sidecar into linux/dist/. ``verify`` checks an existing image and sidecar.
+SHA-256 sidecar into linux/dist/. ``verify`` checks an existing image and
+sidecar, then requires ``xorriso`` to read the ISO volume label; a missing image,
+missing sidecar, absent ``xorriso``, checksum mismatch or foreign label exits 1.
+``check`` reports the pinned Debian 13.8 host as a ``missing`` entry and exits 2
+while the host is blocked.
 """
 
 from __future__ import annotations
@@ -12,6 +16,7 @@ import argparse
 import hashlib
 import json
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -21,14 +26,74 @@ from stage import BUILD, EDITIONS, LINUX, StageError, stage
 
 DIST = LINUX / "dist"
 TOOLS = ("lb", "debootstrap", "mksquashfs", "xorriso", "grub-mkrescue", "mcopy")
+OS_RELEASE = Path("/etc/os-release")
+DEBIAN_VERSION = Path("/etc/debian_version")
+HOST_RELEASE = "13.8"
+HOST_SUITE = "trixie"
+HOST_ARCHES = ("amd64", "x86_64")
 
 
 class BuildError(RuntimeError):
     """The image cannot be built or verified."""
 
 
-def missing_prerequisites() -> list[str]:
+def _release_values(path: Path) -> dict[str, str]:
+    """Read an os-release file without root or a shell."""
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return {}
+    values: dict[str, str] = {}
+    for line in lines:
+        text = line.strip()
+        if not text or text.startswith("#") or "=" not in text:
+            continue
+        key, value = text.split("=", 1)
+        values[key] = value.strip().strip('"').strip("'")
+    return values
+
+
+def host_problems(
+    os_release: Path = OS_RELEASE,
+    debian_version: Path = DEBIAN_VERSION,
+    machine: str | None = None,
+) -> list[str]:
+    """Name why this host is not the pinned Debian 13.8 trixie amd64 host."""
+    values = _release_values(os_release)
+    try:
+        point = debian_version.read_text(encoding="utf-8").strip()
+    except OSError:
+        point = ""
+    arch = machine or platform.machine()
+    name = values.get("PRETTY_NAME") or values.get("NAME") or "unknown host"
+    valid = (
+        values.get("ID") == "debian"
+        and values.get("VERSION_ID") == "13"
+        and values.get("VERSION_CODENAME") == HOST_SUITE
+        and point == HOST_RELEASE
+        and arch in HOST_ARCHES
+    )
+    if valid:
+        return []
+    return [
+        "Debian 13.8 trixie amd64 host "
+        f"(found {name} ({arch}), /etc/debian_version={point or 'missing'})"
+    ]
+
+
+def iso_volume(edition: str) -> str:
+    """The live-build ISO volume label for one edition."""
+    return f"STITCHREAPEROS_{edition.upper()}"
+
+
+def missing_prerequisites(
+    *,
+    os_release: Path = OS_RELEASE,
+    debian_version: Path = DEBIAN_VERSION,
+    machine: str | None = None,
+) -> list[str]:
     missing = [tool for tool in TOOLS if not shutil.which(tool)]
+    missing.extend(host_problems(os_release, debian_version, machine))
     if os.geteuid() != 0:
         missing.append("root")
     return missing
@@ -106,18 +171,21 @@ def verify(edition: str) -> int:
     if actual != expected:
         print(f"checksum mismatch: expected {expected}, got {actual}", file=sys.stderr)
         return 1
-    if shutil.which("xorriso"):
-        result = subprocess.run(
-            ["xorriso", "-indev", str(image), "-pvd_info"],
-            capture_output=True,
-            text=True,
-        )
-        if result.returncode != 0:
-            print(result.stderr or result.stdout, file=sys.stderr)
-            return 1
-        if "STITCHREAPEROS" not in result.stdout.upper():
-            print("ISO volume label does not contain STITCHREAPEROS", file=sys.stderr)
-            return 1
+    if not shutil.which("xorriso"):
+        print("xorriso not found; cannot verify the ISO volume label", file=sys.stderr)
+        return 1
+    result = subprocess.run(
+        ["xorriso", "-indev", str(image), "-pvd_info"],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        print(result.stderr or result.stdout, file=sys.stderr)
+        return 1
+    label = iso_volume(edition)
+    if label not in result.stdout.upper():
+        print(f"ISO volume label does not contain {label}", file=sys.stderr)
+        return 1
     print(f"verified {image} ({actual})")
     return 0
 

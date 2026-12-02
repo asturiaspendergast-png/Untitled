@@ -51,7 +51,7 @@ own licence; none of it is re-licensed by the root terms.
 | `qaz_academy` | `qaz_academy/` | Academy catalog, lessons, assessments, labs, site generation; version 5.4.93 | StitchReaperOS | `LicenseRef-Proprietary` | First-party authored content; bibliography sources retain their own terms. |
 | `stitchreaperos` | `stitchreaperos/` | Terminal, boot, session server, QAZ panel, and shell | StitchReaperOS | `LicenseRef-Proprietary` | First-party. |
 | `desktop` | `desktop/` | Local shell host plus desktop and Gem HTML/CSS/JS | StitchReaperOS | `LicenseRef-Proprietary` | First-party; no bundled third-party JavaScript. |
-| `linux` | `linux/` | Debian 13.7 live-build and Calamares image recipe; version 0.1.0 | StitchReaperOS for the recipe | Proprietary recipe; Debian packages keep their own licences | First-party recipe/config/branding; upstream packages are installed, not vendored. |
+| `linux` | `linux/` | Debian 13.8 live-build and Calamares image recipe; version 0.1.0 | StitchReaperOS for the recipe | Proprietary recipe; Debian packages keep their own licences | First-party recipe/config/branding; upstream packages are installed, not vendored. |
 | `scripts` | `scripts/` | Repository operations: packaging, catalog generation, corpus/retrieval tooling, provenance checks | StitchReaperOS | `LicenseRef-Proprietary` | First-party. |
 | `android_host` | `android_host/` | Kotlin/JVM host probe and Android activity | StitchReaperOS | `LicenseRef-Proprietary` | First-party; Android SDK and Kotlin compiler are build-time tools. |
 | `dictionary_pack` | `dictionary_pack/` | English-first visual dictionary data, builder, and checker; v1.7/v1.8 | StitchReaperOS | `LicenseRef-Proprietary` | Promoted from the frozen snapshots; see its `PROVENANCE.json`. No upstream licence is recorded. |
@@ -279,7 +279,7 @@ licences, and the root `LICENSE` does not relicense them.
 | `sympy>=1.12` | Optional `sympy` extra; algebra tool | BSD-3-Clause (upstream) | No |
 | `pypdf>=4` | Optional `pypdf` extra | BSD-3-Clause (upstream) | No |
 | `setuptools>=77` | Build backend | MIT (upstream) | No |
-| Debian 13.7 packages | `linux/config/**/*.list.chroot` | Per package; see each package's `/usr/share/doc/<pkg>/copyright` on the built image | No |
+| Debian 13.8 packages | `linux/config/**/*.list.chroot` | Per package; see each package's `/usr/share/doc/<pkg>/copyright` on the built image | No |
 | Calamares / `calamares-settings-debian` | Linux installer | GPL-3.0-or-later for Calamares itself; per-module notices apply | No |
 | GNOME, KDE Plasma, Hyprland, Chromium, PipeWire, NetworkManager, and the rest of the package lists | Linux editions | Per upstream project/package | No |
 | Node.js 26.13.0 | `math_engine` build/audit scripts | MIT (upstream) | No |

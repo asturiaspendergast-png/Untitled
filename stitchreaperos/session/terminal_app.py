@@ -43,6 +43,7 @@ class TerminalApp:
         )
         self.terminal = Terminal(self.session)
         self._closed = False
+        self._close_result: dict[str, object] | None = None
 
     def pump(self) -> bool:
         return self.terminal.pump()
@@ -59,9 +60,32 @@ class TerminalApp:
     ) -> tuple[dict, list[list[Cell]]]:
         return encode_terminal_frame(self.window.id, self.terminal.screen, previous)
 
-    def close(self) -> None:
+    def close(self) -> dict[str, object]:
+        """Close the terminal and report whether the real child left cleanly.
+
+        The shell is asked to exit first so closing a window is not a SIGTERM.
+        A child that ignores the line is terminated after a short grace period;
+        its negative return code is recorded instead of calling that clean.
+        """
         if self._closed:
-            return
+            return dict(self._close_result or {})
         self._closed = True
         self.terminal.close()
-        self.session.close()
+        status = self.session.poll()
+        method = "already-exited"
+        if status is None:
+            self.session.write(b"exit\n")
+            status = self.session.wait_exit(1.0)
+            method = "exit" if status is not None else "terminated"
+        closed_status = self.session.close()
+        if status is None:
+            status = closed_status
+        clean = status == 0
+        self._close_result = {
+            "window": self.window.id,
+            "app": "terminal",
+            "exit_status": status,
+            "clean": clean,
+            "method": method,
+        }
+        return dict(self._close_result)

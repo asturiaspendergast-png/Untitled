@@ -1,0 +1,9 @@
+# StitchReaperOS Linux — Calamares installer
+# Debian 13.8 trixie. One group per list; validated by `make package-groups`.
+# The module sequence comes from calamares-settings-debian; StitchReaperOS
+# overrides the branding component and the offline GRUB dependency check.
+
+calamares
+calamares-settings-debian
+parted
+rsync

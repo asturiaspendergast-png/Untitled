@@ -1,0 +1,91 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+libXinerama.so.1: cannot open shared object file: No such file or directory
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib conf.c:4583:(snd_config_update_r) Cannot access file /usr/share/alsa/alsa.conf
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:90)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio_server.cpp:247)
+
+VERA_AVATAR bones=39 face=true
+PROBE_READY avatar=true bones=39 fallback=false bridge=true label=true
+VERA_WORLD ready avatar=true
+INTERACTION_AVATAR bounds=(1.027288, 1.943648, 0.436211)
+INTERACTION_SHOT 09_interaction_boot.png /workspace/chats/8c34f76425c3fa75a3290502/applications/evidence/godot-interaction-2026-11-17/09_interaction_boot.png
+PROBE pos=1.00,1.00 moved=0.00 pose= travelling=false frames=0 chest=-0.0 jaw=-0.0 subtitle= selfmood= primary= light=dbe0ff
+PROBE pos=1.00,1.00 moved=0.00 pose= travelling=false frames=0 chest=-0.0 jaw=-0.0 subtitle= selfmood= primary= light=dbe0ff
+PROBE pos=1.00,1.00 moved=0.00 pose= travelling=false frames=0 chest=-0.0 jaw=-0.0 subtitle= selfmood= primary= light=dbe0ff
+INTERACTION_PHASE login
+PROBE pos=1.00,1.00 moved=0.00 pose= travelling=false frames=0 chest=-0.0 jaw=-0.0 subtitle= selfmood= primary= light=dbe0ff
+INTERACTION_PHASE desktop terminal=win-1
+INTERACTION_DRAG from=(244, 92) to=(320, 120)
+PROBE pos=1.00,1.00 moved=0.00 pose= travelling=false frames=0 chest=-0.0 jaw=-0.0 subtitle= selfmood= primary= light=dbe0ff
+INTERACTION_SHOT 10_interaction_dragged.png /workspace/chats/8c34f76425c3fa75a3290502/applications/evidence/godot-interaction-2026-11-17/10_interaction_dragged.png
+PROBE pos=1.00,1.00 moved=0.00 pose= travelling=false frames=0 chest=-0.0 jaw=-0.0 subtitle= selfmood= primary= light=dbe0ff
+INTERACTION_RESIZE from=(960, 600) to=(700, 500) view_grid=(70, 24)
+PROBE pos=1.00,1.00 moved=0.00 pose= travelling=false frames=0 chest=-0.0 jaw=-0.0 subtitle= selfmood= primary= light=dbe0ff
+INTERACTION_PTY echo=ok
+PROBE pos=1.00,1.00 moved=0.00 pose= travelling=false frames=0 chest=-0.0 jaw=-0.0 subtitle= selfmood= primary= light=dbe0ff
+INTERACTION_PTY size=24 70
+PROBE pos=1.00,1.00 moved=0.00 pose= travelling=false frames=0 chest=-0.0 jaw=-0.0 subtitle= selfmood= primary= light=dbe0ff
+INTERACTION_SHOT 11_interaction_terminal_resized.png /workspace/chats/8c34f76425c3fa75a3290502/applications/evidence/godot-interaction-2026-11-17/11_interaction_terminal_resized.png
+PROBE pos=1.00,1.00 moved=0.00 pose= travelling=false frames=0 chest=-0.0 jaw=-0.0 subtitle= selfmood= primary= light=dbe0ff
+INTERACTION_QAZ scope=ok focus=ok
+INTERACTION_SHOT 12_interaction_qaz.png /workspace/chats/8c34f76425c3fa75a3290502/applications/evidence/godot-interaction-2026-11-17/12_interaction_qaz.png
+INTERACTION_DOCK button=[P: (8, 163), S: (56, 48)] available=true
+PROBE pos=1.00,1.00 moved=0.00 pose= travelling=false frames=0 chest=-0.0 jaw=-0.0 subtitle= selfmood= primary= light=dbe0ff
+PROBE pos=1.00,1.00 moved=0.00 pose= travelling=false frames=0 chest=-0.0 jaw=-0.0 subtitle= selfmood= primary= light=dbe0ff
+INTERACTION_DOCK_CLICK panel=VeraWindow:<Control#69222796192> available=true
+INTERACTION_PANEL geometry=80,42,620,650
+PROBE pos=1.00,1.00 moved=0.00 pose=reach travelling=false frames=1 chest=3.0 jaw=3.3 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE_POSE  -> reach
+INTERACTION_FOCUS terminal_then_vera=ok
+INTERACTION_CLOSE terminal=ok exit_status=0 method=exit clean=true
+INTERACTION_SHOT 13a_interaction_motion_start.png /workspace/chats/8c34f76425c3fa75a3290502/applications/evidence/godot-interaction-2026-11-17/13a_interaction_motion_start.png
+PROBE pos=1.10,1.05 moved=0.11 pose=walk travelling=true frames=2 chest=1.2 jaw=2.5 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE_POSE reach -> walk
+PROBE pos=1.49,1.23 moved=0.54 pose=look travelling=false frames=3 chest=1.2 jaw=7.7 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE_POSE walk -> look
+PROBE pos=1.49,1.23 moved=0.54 pose=reach travelling=false frames=4 chest=3.0 jaw=5.9 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE_POSE look -> reach
+PROBE pos=1.94,1.45 moved=1.04 pose=reach travelling=false frames=6 chest=3.0 jaw=3.4 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+INTERACTION_SHOT 13b_interaction_motion_2s.png /workspace/chats/8c34f76425c3fa75a3290502/applications/evidence/godot-interaction-2026-11-17/13b_interaction_motion_2s.png
+PROBE pos=1.94,1.45 moved=1.04 pose=look travelling=false frames=7 chest=1.4 jaw=2.6 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE_POSE reach -> look
+PROBE pos=1.94,1.45 moved=1.04 pose=look travelling=false frames=8 chest=1.4 jaw=2.0 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE pos=1.94,1.45 moved=1.04 pose=walk travelling=true frames=10 chest=1.6 jaw=1.1 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE_POSE look -> walk
+PROBE pos=2.28,0.98 moved=1.28 pose=reach travelling=false frames=11 chest=3.0 jaw=0.9 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE_POSE walk -> reach
+INTERACTION_SHOT 13c_interaction_motion_4s.png /workspace/chats/8c34f76425c3fa75a3290502/applications/evidence/godot-interaction-2026-11-17/13c_interaction_motion_4s.png
+PROBE pos=2.42,1.16 moved=1.43 pose=idle travelling=true frames=12 chest=1.6 jaw=0.7 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE_POSE reach -> idle
+PROBE pos=2.64,1.43 moved=1.70 pose=look travelling=false frames=13 chest=1.6 jaw=6.3 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE_POSE idle -> look
+PROBE pos=2.64,1.43 moved=1.70 pose=look travelling=false frames=14 chest=1.6 jaw=4.8 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE pos=2.64,1.43 moved=1.70 pose=look travelling=false frames=16 chest=1.6 jaw=2.8 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+INTERACTION_SHOT 13d_interaction_motion_end.png /workspace/chats/8c34f76425c3fa75a3290502/applications/evidence/godot-interaction-2026-11-17/13d_interaction_motion_end.png
+INTERACTION_MOTION seconds=6.6 samples=13 captures=4 frames=1->17 moved=1.70 poses=reach,look,idle,walk chest_swing=1.7 hip_swing=47.9
+INTERACTION_CLOTH skirt_bones=0 simulated=false note=rigid_to_hips
+INTERACTION_LIMIT renderer=llvmpipe (LLVM 20.1.2, 256 bits) software_render=true cloth=absent cloth_quality=unverified visual_quality=unverified
+INTERACTION_PANEL_DETAIL {"line_height":17,"lines":"(8, 8)","size":"(564, 160)"}
+INTERACTION_BODY frames=17 connected=true
+PROBE pos=2.45,1.55 moved=1.55 pose=walk travelling=true frames=17 chest=1.6 jaw=2.1 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE_POSE look -> walk
+INTERACTION_PANEL_BODY 3D BODY · LIVE · 17 frames
+INTERACTION_SHOT 13_interaction_vera_live.png /workspace/chats/8c34f76425c3fa75a3290502/applications/evidence/godot-interaction-2026-11-17/13_interaction_vera_live.png
+PROBE pos=2.41,1.81 moved=1.62 pose=idle travelling=true frames=18 chest=1.4 jaw=1.6 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE_POSE walk -> idle
+PROBE pos=2.93,1.95 moved=2.15 pose=idle travelling=false frames=18 chest=1.4 jaw=1.6 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+PROBE pos=2.93,1.95 moved=2.15 pose=idle travelling=false frames=18 chest=1.4 jaw=1.6 subtitle= selfmood=content primary=7fa87f light=b2c7c5
+INTERACTION_KILL panel=removed bridge=disconnected frames=17->18
+INTERACTION_SHOT 14_interaction_after_kill.png /workspace/chats/8c34f76425c3fa75a3290502/applications/evidence/godot-interaction-2026-11-17/14_interaction_after_kill.png
+INTERACTION_LOGOUT login=ok
+INTERACTION_SHOT 15_interaction_logout.png /workspace/chats/8c34f76425c3fa75a3290502/applications/evidence/godot-interaction-2026-11-17/15_interaction_logout.png
+INTERACTION_CAPTURE size=1280x720 shots=11 out=/workspace/chats/8c34f76425c3fa75a3290502/applications/evidence/godot-interaction-2026-11-17
+GODOT_EXIT=0

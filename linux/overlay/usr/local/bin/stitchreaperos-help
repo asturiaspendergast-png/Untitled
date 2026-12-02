@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+page="${1:-index.html}"
+case "$page" in
+  */*|..*) echo "invalid help page: $page" >&2; exit 2 ;;
+esac
+exec xdg-open "/usr/share/stitchreaperos/help/$page"

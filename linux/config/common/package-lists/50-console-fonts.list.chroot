@@ -1,0 +1,12 @@
+# StitchReaperOS Linux — console, locale and fonts
+# Debian 13.8 trixie. One group per list; validated by `make package-groups`.
+
+console-setup
+keyboard-configuration
+locales
+tzdata
+fonts-dejavu-core
+fonts-inter
+fonts-jetbrains-mono
+fonts-noto-color-emoji
+dconf-cli

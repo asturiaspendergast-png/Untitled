@@ -8,4 +8,6 @@ Exec=chromium %U
 Icon=web-browser
 Terminal=false
 Categories=Network;WebBrowser;
+X-KDE-Shortcuts=Meta+Shift+B
+X-StitchReaper-Id=browser
 StartupNotify=true

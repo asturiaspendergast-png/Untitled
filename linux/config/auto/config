@@ -5,8 +5,10 @@ set -eu
 # the selected edition into config/edition and sets STITCHREAPEROS_EDITION.
 EDITION="${STITCHREAPEROS_EDITION:-$(cat config/edition 2>/dev/null || echo gnome)}"
 case "$EDITION" in
-  gnome|plasma) ;;
+  gnome) ISO_VOLUME="STITCHREAPEROS_GNOME" ;;
+  plasma) ISO_VOLUME="STITCHREAPEROS_PLASMA" ;;
   hyprland)
+    ISO_VOLUME="STITCHREAPEROS_HYPRLAND"
     # Hyprland is packaged in trixie-backports, not trixie main. Keep the
     # backports archive scoped to this edition instead of enabling it globally.
     set -- --backports true "$@"
@@ -34,7 +36,7 @@ lb config noauto \
   --iso-application "StitchReaperOS Linux ${EDITION}" \
   --iso-preparer "StitchReaperOS Linux build" \
   --iso-publisher "StitchReaperOS" \
-  --iso-volume "STITCHREAPEROS" \
+  --iso-volume "$ISO_VOLUME" \
   --bootappend-live "boot=live components quiet splash username=stitch hostname=stitchreaperos" \
   --bootappend-live-failsafe "boot=live components username=stitch hostname=stitchreaperos" \
   "$@"

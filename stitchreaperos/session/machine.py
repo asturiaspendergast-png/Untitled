@@ -10,6 +10,8 @@ from .apps import AppRegistry
 from .state import Phase, SessionState, WindowState
 from .store import Store
 
+VERA_PANEL_GEOMETRY = (80, 42, 620, 650)
+
 
 class SessionMachine:
     def __init__(self, store: Store, apps: AppRegistry) -> None:
@@ -65,7 +67,11 @@ class SessionMachine:
         number = 1
         while f"win-{number}" in used:
             number += 1
-        window = WindowState(f"win-{number}", app).clamped()
+        if app == "vera":
+            x, y, w, h = VERA_PANEL_GEOMETRY
+            window = WindowState(f"win-{number}", app, x=x, y=y, w=w, h=h).clamped()
+        else:
+            window = WindowState(f"win-{number}", app).clamped()
         self.apps.open(app, window)
         self._state.windows.append(window)
         self._state.last_app = app
@@ -86,19 +92,38 @@ class SessionMachine:
         window.y = clamped.y
         self._save()
 
-    def close(self, window_id: str) -> None:
+    def resize(self, window_id: str, x: int, y: int, w: int, h: int) -> None:
+        """Save a resize-end geometry, clamped to the desktop."""
+        if self._state.phase is not Phase.DESKTOP:
+            raise ValueError("windows can only resize from the desktop")
+        window = self._state.window(window_id)
+        if window is None:
+            raise ValueError("unknown window")
+        window.x = int(x)
+        window.y = int(y)
+        window.w = int(w)
+        window.h = int(h)
+        clamped = window.clamped()
+        window.x = clamped.x
+        window.y = clamped.y
+        window.w = clamped.w
+        window.h = clamped.h
+        self._save()
+
+    def close(self, window_id: str) -> dict[str, object] | None:
         if self._state.phase is not Phase.DESKTOP:
             raise ValueError("windows can only close from the desktop")
         window = self._state.window(window_id)
         if window is None:
             raise ValueError("unknown window")
-        self.apps.close(window_id)
+        result = self.apps.close(window_id)
         self._state.windows = [
             item for item in self._state.windows if item.id != window_id
         ]
         if self._state.windows:
             self._state.last_app = self._state.windows[-1].app
         self._save()
+        return result
 
     def logout(self) -> None:
         if self._state.phase is not Phase.DESKTOP:

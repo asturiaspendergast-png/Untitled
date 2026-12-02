@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "locale": "en_US.UTF-8",
+  "timezone": "Etc/UTC",
+  "keymap": "us",
+  "keyboard_model": "pc105",
+  "reason": "English is the language of every lesson, README and build note; UTC keeps lesson timestamps, build notes and logs free of daylight-saving shifts; the US layout matches the documented shortcuts. These are also Debian's live defaults, so the live session and the installer agree without a hidden change.",
+  "provenance": "Debian 13 keyboard-configuration defaults for XKBMODEL and XKBLAYOUT, tzdata for Etc/UTC, and glibc's en_US.UTF-8 entry in /usr/share/i18n/SUPPORTED. Re-checked 2026-11-23 on this workspace; re-check before each ISO after a Debian point release.",
+  "reversal": "Change this record, the seven files under overlay/etc and the tests together. Add a locale only when a shipped lesson or UI language needs it; a locale that is not in /usr/share/i18n/SUPPORTED is not a valid default."
+}

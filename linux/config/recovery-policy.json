@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "command": "stitchreaperos recover",
+  "status": "design-only",
+  "inputs": {
+    "required": ["local payload .deb", "local recovery manifest"],
+    "optional": ["local state archive"],
+    "network": false
+  },
+  "restores": [
+    {
+      "item": "payload files",
+      "source": "local payload .deb",
+      "verification": "sha256 in the local recovery manifest",
+      "method": "install the package after stopping the user service"
+    },
+    {
+      "item": "user state",
+      "source": "optional local state archive",
+      "verification": "sha256 in the local recovery manifest",
+      "method": "restore only the named QAZ Academy progress, Gem workbooks and Vera state directories"
+    },
+    {
+      "item": "unit and launchers",
+      "source": "local payload .deb",
+      "verification": "the package file list",
+      "method": "the package owns the user unit, wrappers and application entries"
+    }
+  ],
+  "does_not_restore": [
+    "operating-system packages, kernel and firmware",
+    "bootloader, partition table and filesystem",
+    "disk-encryption keys and passwords",
+    "user accounts, groups and login sessions",
+    "network configuration and external services",
+    "deleted or never-backed-up data"
+  ],
+  "flow": [
+    "read the local recovery manifest and verify every sha256 before changing anything",
+    "refuse a missing, corrupt or version-incompatible bundle",
+    "stop stitchreaperos-host.service and record the current package version",
+    "copy the current payload and selected state to a local rollback directory",
+    "install the verified payload package from the local .deb",
+    "restore only the selected state directories",
+    "run stitchreaperos status and doctor; on failure restore the rollback copy"
+  ],
+  "failure_cases": [
+    "the bundle or a checksum is missing or corrupt",
+    "the package version is incompatible with the running system",
+    "the user service will not stop",
+    "the rollback copy cannot be written",
+    "status or doctor fails after the restore"
+  ],
+  "not_implemented": [
+    "no recover command is shipped",
+    "no backup or restore UI exists",
+    "no installed-system recovery has been run",
+    "no rollback transcript or hardware test exists"
+  ]
+}

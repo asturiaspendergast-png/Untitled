@@ -1,9 +1,13 @@
 # QAZ / StitchReaperOS — Master Roadmap and Integration Plan
 
+> **HISTORICAL — not the planning authority.** This v1.0 document is kept as evidence.
+> Current sequence, priorities and gates: [documentation/00_MASTER_PLAN.md](documentation/00_MASTER_PLAN.md).
+> The `v5.3.0/` snapshot it describes was never cut; the working tree is the target.
+
 **Version:** 1.0 · **Date:** 2026-10-25 · **Owner:** Thomas R. Gilbert II (StitchReaper)
 **Repository:** `asturiaspendergast-png/Untitled` · **Current tip:** `c2da651` (2026-10-25; the Vera 5.2.1 patch and this roadmap's ratification land after it — see `git log -1`)
-**Current working tree (2026-11-15):** 4 tracks · 121 modules · 374 lessons · 373.2 learner hours; 1,420 tracked test functions in the committed tree; with local test edits and the untracked rig-detail tests, `make test` currently runs 1,446. The tracked figure is not the run count. The frozen `v5.2.0` snapshot remains 120 modules · 360 lessons · 357.8 learner hours.
-**Supersedes:** the separate Kat master index/roadmap, the QAZ 3.0 roadmap, and the Notion implementation roadmap *as navigation documents only*. Those remain the source of truth for their own detail; this document is the map across all of them.
+**Working tree as recorded then (2026-11-15; historical counts, superseded by the 2026-11-17 baseline):** 4 tracks · 121 modules · 374 lessons · 373.2 learner hours; 1,420 tracked tests in the committed tree (historical); with local test edits and the untracked rig-detail tests, `make test` ran 1,446. The tracked figure was not the run count. The frozen `v5.2.0` snapshot remains 120 modules · 360 lessons · 357.8 learner hours.
+**Superseded:** the separate Kat master index/roadmap, the QAZ 3.0 roadmap, and the Notion implementation roadmap *as navigation documents only*. Those were the source of truth for their own detail; this document was the map across all of them.
 
 ---
 
@@ -106,7 +110,7 @@ Untitled/
     └── …                     all of v0.4.0 carried forward
 ```
 
-Current catalog: **Languages 28/84 · Programming 31/101 · Mathematics 29/87 · Science 33/102** (modules/lessons), 121 modules and 374 lessons, every lesson carrying a 13-part pack, 1,420 tracked test functions, four Node audit harnesses (62,000 + 65,400 + 15,750 checks).
+Current catalog: **Languages 28/84 · Programming 31/101 · Mathematics 29/87 · Science 33/102** (modules/lessons), 121 modules and 374 lessons, every lesson carrying a 13-part pack, 1,450 tracked test functions, four Node audit harnesses (62,000 + 65,400 + 15,750 checks).
 
 ---
 
@@ -169,9 +173,13 @@ So the gap is not missing content — it is **missing connective scaffolding**: 
 
 ---
 
-## 4. Target hierarchy for the next snapshot (v5.3.0)
+## 4. Target hierarchy for the next snapshot (v5.3.0) — historical, never cut
 
-Do **not** edit `v5.2.0/`. New work lands in `v5.3.0/`, which is a complete snapshot carrying v5.2.0 forward plus:
+> This layout was a proposal. `v5.3.0/` does not exist and is not a work target;
+> see [documentation/00_MASTER_PLAN.md](documentation/00_MASTER_PLAN.md) §4.
+
+Do **not** edit `v5.2.0/`. New work lands in the working tree; the earlier proposal
+was a complete snapshot carrying v5.2.0 forward plus:
 
 ```
 v5.3.0/
@@ -205,7 +213,7 @@ Root also carries `MASTER_ROADMAP.md` (this file), `docs/COVERAGE_LEDGER.md`, an
 | S03 | Add `.gitattributes` (LF normalization for md/py/json) | Checkout is stable across platforms |
 | S04 | Add `CONTRIBUTING.md` (lesson + review rules) | Rules match the 13-part standard |
 | S05 | Add a PR checklist template | Checklist covers tests, sources, review status |
-| S06 | Add CI workflow running the 1,420 tracked test functions | Green on push |
+| S06 | Add CI workflow running the 1,450 tracked test functions | Green on push |
 | S07 | Add Python 3.11 + 3.12 matrix | Both green |
 | S08 | Add `Makefile` targets `validate/test/build/export` | Each target runs the documented command |
 | S09 | Add version + test-count badge to README | Badge matches `VERSION` |
@@ -317,7 +325,7 @@ Every lesson, pack and assessment remains a **reviewed candidate** until a subje
 
 ## 9. Comparative review — what evolved, what did not
 
-**Evolved and landed in GitHub.** The QAZ Academy catalog (374 lessons, 47 sources), the 13-part lesson standard enforced in code, the mathematics engine (v3, 33 subjects, 218 templates, four audit harnesses), the StitchReaperOS terminal with a real VFS and test suite, Vera Bishop's Python structure, the dictionary pack, and the Drive reconciliation records. These are executable and verified — 1,420 tracked test functions, zero validation errors, fresh-clone reproducible.
+**Evolved and landed in GitHub.** The QAZ Academy catalog (374 lessons, 47 sources), the 13-part lesson standard enforced in code, the mathematics engine (v3, 33 subjects, 218 templates, four audit harnesses), the StitchReaperOS terminal with a real VFS and test suite, Vera Bishop's Python structure, the dictionary pack, and the Drive reconciliation records. These are executable and verified — 1,450 tracked test functions, zero validation errors, fresh-clone reproducible.
 
 **Evolved but stayed in Notion.** The four-catalog data model, controlled node specification, prerequisite and dependency graph, assessment and mastery specification, roadmap generation engine, learner-state schema, event ledger, event-sourced projection, eligibility evaluator, method and assessment pilots, governance and analytics models. The project's most sophisticated thinking is here and has never been executed inside the repository.
 
@@ -349,4 +357,4 @@ These are **not** done and must not be reported as done:
 | --- | --- |
 | 2026-10-25 | v1.0 — first integrated roadmap across Drive, Notion and GitHub; 12 gaps, 50 small todos, 25 major todos, sequencing and review gates. |
 | 2026-10-25 | Ratification pass: [`catalog/RATIFICATION_2026-10-25.md`](catalog/RATIFICATION_2026-10-25.md) replaces this document as the build-status authority and carries the 63-task master checklist. Vera ships 5.2.1 (layered register, StitchRIP `vera` builtin); root `stitchreaperos/` restored from the frozen copy after being found source-less. `v5.3.0` still means the next whole-repo snapshot — the Vera patch does not take that number. |
-| 2026-11-15 | Reconciled working-tree counts to 121 modules / 374 lessons / 373.2 h and 1,420 tracked test functions; kept the frozen `v5.2.0` snapshot at 120 modules / 360 lessons / 357.8 h. |
+| 2026-11-15 | Reconciled working-tree counts to 121 modules / 374 lessons / 373.2 h and 1,420 tracked tests (historical); kept the frozen `v5.2.0` snapshot at 120 modules / 360 lessons / 357.8 h. |

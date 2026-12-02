@@ -5,6 +5,6 @@
 # A headless host also needs Chromium's system libraries; use
 #   python3 -m playwright install --with-deps chromium
 # where the host permits installing them.
-# Keep this version aligned with the Playwright Python image tag in
-# .github/workflows/linux-pr.yml so the browser bundle matches the package.
+# Keep this version aligned with the Playwright Python image tag in the
+# `browser` job of .github/workflows/check.yml so the bundle matches the package.
 playwright==1.65.2

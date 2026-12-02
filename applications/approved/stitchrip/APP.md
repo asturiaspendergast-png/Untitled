@@ -1,0 +1,42 @@
+# StitchRIP — approved for later migration
+
+**Status:** approved · **Canonical:** [`stitchreaperos/`](../../../stitchreaperos) · **Version:** 0.4.0 · **Audited:** 2026-11-17
+
+## Approved surface
+
+The terminal emulator, the real PTY session and StitchRIP shell, the 46 built-in commands, pipelines/scripts/VFS namespace, the boot-frame generator, and the Python session authority interfaces used by the Godot shell.
+
+This is the real terminal, not a text-box imitation. The emulator can run any child; StitchRIP is the default child.
+
+## Evidence
+
+- `python3 -m unittest discover -s stitchreaperos/tests -t .` — **532 tests pass**. This is the current count; older README counts are stale but the suite is green.
+- `python3 -m stitchreaperos.terminal --headless --send 'ver' --timeout 8` — the default interactive shell rendered `StitchRIP 0.4.0 (StitchReaperOS)`.
+- The suite covers a real PTY, `isatty()`, mixed builtin/external pipelines, error statuses, resize, boot-chain failures, VFS refusal paths and the generated command reference.
+- `python3 -m compileall -q stitchreaperos` — clean.
+
+`--headless --run 'ver'` is intentionally not the evidence: `--run` executes an external command instead of the shell, so `ver` correctly becomes `/bin/sh: ver: not found`. The `--send` path is the shell test.
+
+## Limits carried with approval
+
+- Mouse reporting (DEC 1000–1006) is parsed and ignored.
+- ANSI insert mode and tab stops are absent.
+- Wrapped readline redraw can leave fragments on a command longer than one visual line.
+- An external stage in a mixed pipeline sees a pipe, not a terminal.
+- Redirection and globbing are the host shell’s; builtins do not redirect or glob themselves.
+- No sixel, kitty graphics or hyperlinks; Windows has no PTY path.
+
+These are documented product boundaries, not unresolved verification of the approved surface.
+
+## Migration slot
+
+This folder is a **slot, not a copy**. The canonical implementation stays at `stitchreaperos/`.
+
+When migration is authorized:
+
+1. Copy by allow-list into the installed payload; do not copy tests, caches or generated build output.
+2. Preserve executable modes and the real-terminal launch contract.
+3. Keep `python -m stitchreaperos.terminal` as the entry point; do not wrap it in a fake text panel.
+4. Record the actual staging in [`linux/migration/manifest.json`](../../../linux/migration/manifest.json) and run the package’s own checks in the target.
+
+No source was moved during this audit.

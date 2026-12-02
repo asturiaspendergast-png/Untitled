@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+output="${1:-${HOME:-/tmp}/stitchreaperos-hardware-report.tar.gz}"
+exec python3 /opt/stitchreaperos/hardware_report.py --output "$output"

@@ -1,0 +1,9 @@
+# StitchReaperOS Linux — kernel, firmware and boot splash
+# Debian 13.8 trixie. One group per list; validated by `make package-groups`.
+
+linux-image-amd64
+initramfs-tools
+firmware-linux-free
+firmware-misc-nonfree
+plymouth
+plymouth-themes

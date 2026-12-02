@@ -8,7 +8,7 @@ from .state import WindowState
 
 
 class App(Protocol):
-    def close(self) -> None:
+    def close(self) -> dict[str, object] | None:
         ...
 
 
@@ -43,10 +43,9 @@ class AppRegistry:
         self._open[window.id] = app
         return app
 
-    def close(self, window_id: str) -> None:
+    def close(self, window_id: str) -> dict[str, object] | None:
         app = self._open.pop(window_id, None)
-        if app is not None:
-            app.close()
+        return app.close() if app is not None else None
 
     def close_all(self) -> None:
         for window_id in list(self._open):

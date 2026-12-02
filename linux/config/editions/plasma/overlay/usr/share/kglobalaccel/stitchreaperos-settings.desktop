@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Reaper Settings
+GenericName=Settings
+Comment=System settings
+Exec=systemsettings
+Icon=preferences-system
+Terminal=false
+Categories=Settings;System;
+X-KDE-Shortcuts=Meta+Shift+S
+X-StitchReaper-Id=settings
+StartupNotify=true

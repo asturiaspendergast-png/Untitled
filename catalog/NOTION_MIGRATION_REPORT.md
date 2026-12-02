@@ -1,5 +1,7 @@
 # Notion → Drive migration — reconciliation report
 
+> **Historical migration report (2026-10-25); not a current plan.** Current planning: [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md).
+
 **Date:** 2026-10-25 (turn 2)
 **Landing folder:** `NOTION CONTENT` — `1Cqh0vZ08osrgXiof8DSP7h1l0sLZGRtt`
 **Manifest:** [NOTION_MIGRATION_MANIFEST.csv](NOTION_MIGRATION_MANIFEST.csv) — 196 rows, now carrying `drive_file`, `drive_id`, `block_count`, `chars`, `verified`

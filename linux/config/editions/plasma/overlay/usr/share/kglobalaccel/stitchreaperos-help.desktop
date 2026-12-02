@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=StitchReaperOS Help
+GenericName=Offline help
+Comment=Help for the preloaded StitchReaperOS applications
+Exec=stitchreaperos-help
+Icon=help-browser
+Terminal=false
+Categories=System;Documentation;
+X-KDE-Shortcuts=Meta+Shift+H
+X-StitchReaper-Id=help

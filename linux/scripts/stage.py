@@ -16,6 +16,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+import docs_bundle
+import help_pages
+
 LINUX = Path(__file__).resolve().parent.parent
 REPO = LINUX.parent
 BUILD = LINUX / "build"
@@ -102,12 +105,22 @@ def _copy_payload(includes: Path) -> None:
 
     _copy_file(LINUX / "VERSION", payload / "LINUX_VERSION")
     _copy_file(LINUX / "migration" / "manifest.json", payload / "MIGRATION.json")
+    _copy_file(LINUX / "scripts" / "status.py", payload / "status.py")
+    (payload / "status.py").chmod(0o755)
+    _copy_file(LINUX / "scripts" / "doctor.py", payload / "doctor.py")
+    (payload / "doctor.py").chmod(0o755)
+    _copy_file(LINUX / "scripts" / "hardware_report.py", payload / "hardware_report.py")
+    (payload / "hardware_report.py").chmod(0o755)
 
     for relative in (
         "usr/local/bin/stitchrip",
         "usr/local/bin/vera-bishop",
+        "usr/local/bin/stitchreaperos",
         "usr/local/bin/stitchreaperos-open",
         "usr/local/bin/stitchreaperos-installer",
+        "usr/local/bin/stitchreaperos-help",
+        "usr/local/bin/stitchreaperos-welcome",
+        "usr/local/bin/stitchreaperos-hardware-report",
     ):
         path = includes / relative
         if path.is_file():
@@ -127,6 +140,13 @@ def _copy_payload(includes: Path) -> None:
     live_sddm = includes / "lib/live/config/0086-hyprland-sddm"
     if live_sddm.is_file():
         live_sddm.chmod(0o755)
+
+
+def _copy_help(includes: Path) -> None:
+    help_root = includes / "usr" / "share" / "stitchreaperos" / "help"
+    help_pages.render(help_root)
+    docs_bundle.render(help_root / "docs")
+    help_pages.write_desktop_entries(includes / "usr" / "share" / "applications")
 
 
 def _copy_branding(includes: Path) -> None:
@@ -158,10 +178,23 @@ def _verify_stage(target: Path) -> None:
     required = (
         "etc/os-release",
         "etc/hostname",
+        "etc/locale.gen",
+        "etc/locale.conf",
+        "etc/default/locale",
+        "etc/timezone",
+        "etc/default/keyboard",
+        "etc/vconsole.conf",
         "etc/calamares/branding/stitchreaperos/branding.desc",
         "usr/share/backgrounds/stitchreaperos/wallpaper.png",
         "usr/share/plymouth/themes/stitchreaperos/stitchreaperos.script",
         "usr/share/applications/stitchreaperos-shell.desktop",
+        "usr/share/applications/stitchreaperos-help.desktop",
+        "usr/share/stitchreaperos/help/index.html",
+        "usr/share/stitchreaperos/help/welcome.html",
+        "usr/share/stitchreaperos/help/docs/index.html",
+        "usr/local/bin/stitchreaperos-help",
+        "usr/local/bin/stitchreaperos-welcome",
+        "etc/xdg/autostart/stitchreaperos-welcome.desktop",
         "usr/share/calamares/helpers/calamares-bootloader-config",
         "usr/lib/systemd/user/stitchreaperos-host.service",
         "usr/lib/systemd/system/stitchreaperos-smoke.service",
@@ -171,6 +204,11 @@ def _verify_stage(target: Path) -> None:
         "usr/share/stitchreaperos-smoke/calamares/modules/partition.conf",
         "usr/share/stitchreaperos-smoke/calamares/modules/users.conf",
         "opt/stitchreaperos/desktop/host.py",
+        "opt/stitchreaperos/status.py",
+        "opt/stitchreaperos/doctor.py",
+        "opt/stitchreaperos/hardware_report.py",
+        "usr/local/bin/stitchreaperos-hardware-report",
+        "usr/local/bin/stitchreaperos",
         "opt/stitchreaperos/desktop/gem.html",
         "opt/stitchreaperos/qaz_academy/site/index.html",
         "opt/stitchreaperos/qaz_academy/data/academy.json",
@@ -180,6 +218,8 @@ def _verify_stage(target: Path) -> None:
     missing = [path for path in required if not (includes / path).exists()]
     if missing:
         raise StageError(f"stage missing required files: {', '.join(missing)}")
+    if not (includes / "etc/localtime").is_symlink():
+        raise StageError("stage etc/localtime is not a symlink to the zone file")
 
     os_release = (includes / "etc/os-release").read_text(encoding="utf-8")
     if "ID=stitchreaperos" not in os_release:
@@ -233,6 +273,7 @@ def stage(edition: str, *, build_root: Path | None = None) -> Path:
     includes.mkdir(parents=True)
     _copy_overlay(LINUX / "overlay", includes)
     _copy_overlay(LINUX / "config" / "editions" / edition / "overlay", includes)
+    _copy_help(includes)
     _copy_branding(includes)
     _copy_payload(includes)
     _verify_stage(target)

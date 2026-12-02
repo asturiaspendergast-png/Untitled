@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "name": "live-init",
+      "reason": "Boot the live image and start the base services without a network.",
+      "exit": "make -C linux check; make -C linux stage",
+      "packages": [
+        "systemd", "systemd-sysv", "dbus", "live-boot",
+        "live-boot-initramfs-tools", "live-config", "live-config-systemd",
+        "sudo", "polkitd", "pkexec"
+      ]
+    },
+    {
+      "name": "kernel",
+      "reason": "Provide the Debian kernel, firmware and graphical boot splash.",
+      "exit": "make -C linux check; G-L2/G-L3 boot remains gated",
+      "packages": [
+        "linux-image-amd64", "initramfs-tools", "firmware-linux-free",
+        "firmware-misc-nonfree", "plymouth", "plymouth-themes"
+      ]
+    },
+    {
+      "name": "network",
+      "reason": "Desktop networking and the wireless supplicant.",
+      "exit": "make -C linux check; named hardware test remains gated",
+      "packages": ["network-manager", "wpasupplicant", "rfkill"]
+    },
+    {
+      "name": "audio",
+      "reason": "Provide the PipeWire audio stack.",
+      "exit": "make -C linux check; named hardware test remains gated",
+      "packages": ["pipewire-audio", "wireplumber", "alsa-utils"]
+    },
+    {
+      "name": "runtime",
+      "reason": "Python/Chromium payload runtime, git for academy and terminal workflows, and desktop file access.",
+      "exit": "make -C linux check; make -C linux status",
+      "packages": [
+        "git", "python3", "curl", "less", "nano", "ca-certificates",
+        "xdg-utils", "xdg-user-dirs", "chromium", "gvfs", "udisks2"
+      ]
+    },
+    {
+      "name": "console-fonts",
+      "reason": "Console, locale and fonts for readable desktop and app surfaces.",
+      "exit": "make -C linux check; stage includes the theme/font files",
+      "packages": [
+        "console-setup", "keyboard-configuration", "locales", "tzdata",
+        "fonts-dejavu-core", "fonts-inter", "fonts-jetbrains-mono",
+        "fonts-noto-color-emoji", "dconf-cli"
+      ]
+    },
+    {
+      "name": "desktop-portal",
+      "reason": "Shared XDG desktop portal for the session.",
+      "exit": "make -C linux check; session proof remains gated",
+      "packages": ["xdg-desktop-portal"]
+    },
+    {
+      "name": "installer",
+      "reason": "Calamares and its Debian installer settings.",
+      "exit": "make -C linux check; offline install remains G-L3",
+      "packages": [
+        "calamares", "calamares-settings-debian", "parted", "rsync"
+      ]
+    },
+    {
+      "name": "boot",
+      "reason": "Offline BIOS and UEFI bootloader support.",
+      "exit": "make -C linux check; offline install remains G-L3",
+      "packages": [
+        "grub2-common", "grub-pc-bin", "grub-efi-amd64-bin", "efibootmgr",
+        "dosfstools", "squashfs-tools"
+      ]
+    },
+    {
+      "name": "shared-session",
+      "reason": "Session entry and controls shared by the Plasma, Hyprland and GNOME variants.",
+      "exit": "make -C linux check; each session remains a live test",
+      "packages": [
+        "sddm", "gnome-control-center", "network-manager-gnome",
+        "xdg-desktop-portal-gtk"
+      ]
+    },
+    {
+      "name": "gnome",
+      "reason": "GNOME 48 reference edition, including its display manager and core desktop.",
+      "exit": "make -C linux check; G-L4 session proof remains gated",
+      "packages": [
+        "gdm3", "gnome-shell", "gnome-session", "gnome-settings-daemon",
+        "gnome-terminal", "nautilus", "gnome-keyring", "gnome-backgrounds",
+        "adwaita-icon-theme", "gnome-text-editor", "loupe",
+        "gnome-disk-utility", "gnome-system-monitor",
+        "xdg-desktop-portal-gnome"
+      ]
+    },
+    {
+      "name": "plasma",
+      "reason": "KDE Plasma 6.3 edition, including its display manager configuration and core apps.",
+      "exit": "make -C linux check; G-L4 session proof remains gated",
+      "packages": [
+        "kde-plasma-desktop", "dolphin", "konsole", "kate", "plasma-nm",
+        "plasma-pa", "systemsettings", "xdg-desktop-portal-kde", "breeze",
+        "breeze-gtk-theme"
+      ]
+    },
+    {
+      "name": "hyprland",
+      "reason": "Hyprland edition from trixie-backports, including Wayland helpers and apps.",
+      "exit": "make -C linux check; G-L4 session proof remains gated",
+      "packages": [
+        "hyprland", "hyprpolkitagent", "xdg-desktop-portal-hyprland",
+        "xwayland", "libgl1-mesa-dri", "waybar", "wofi", "kitty",
+        "swaybg", "mako-notifier", "grim", "slurp", "wl-clipboard", "thunar",
+        "mousepad"
+      ]
+    }
+  ]
+}

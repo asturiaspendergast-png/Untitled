@@ -248,6 +248,7 @@ class SessionServer:
 
     def _dispatch_intent(self, conn: socket.socket, message: dict[str, Any]) -> None:
         name = str(message.get("name", ""))
+        close_result: dict[str, Any] | None = None
         try:
             if name == "boot_complete":
                 self.machine.boot_complete()
@@ -275,7 +276,7 @@ class SessionServer:
             elif name == "close":
                 window = str(message.get("window", ""))
                 closing_vera = self._is_vera_window(window)
-                self.machine.close(window)
+                close_result = self.machine.close(window)
                 self._frames.pop(window, None)
                 if closing_vera:
                     self._vera_allowed = False
@@ -316,6 +317,17 @@ class SessionServer:
                     self._send_error(conn, "bad_intent", "x and y must be integers")
                     return
                 self.machine.move(str(message.get("window", "")), x, y)
+            elif name == "resize":
+                try:
+                    x = int(message.get("x"))
+                    y = int(message.get("y"))
+                    w = int(message.get("w"))
+                    h = int(message.get("h"))
+                except (TypeError, ValueError):
+                    self._send_error(
+                        conn, "bad_intent", "x, y, w and h must be integers")
+                    return
+                self.machine.resize(str(message.get("window", "")), x, y, w, h)
             elif name == "logout":
                 self.machine.logout()
                 self._frames.clear()
@@ -335,6 +347,8 @@ class SessionServer:
             self._send_error(conn, "bad_intent", str(exc))
             return
         self._send_state(conn)
+        if close_result is not None:
+            self._send(conn, {"type": "close.result", **close_result})
 
     def _terminal(self, window: str) -> TerminalApp | None:
         app = self.registry.get(window)

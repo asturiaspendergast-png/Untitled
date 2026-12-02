@@ -1,5 +1,7 @@
 # VERA BISHOP — the 5.2.16 session: what shipped, what did not
 
+> **Historical session record (2026-10-27); not current status or plan.** Current planning: [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md).
+
 Date: 2026-10-27. Implementation commit `99a5a57`; snapshot index `23cd345`.
 This is the review of one session, not a replacement for
 `VERA_STATUS_2026-10-26.md` (the full project inventory) or

@@ -1,0 +1,11 @@
+# StitchReaperOS Linux — offline BIOS/UEFI bootloader support
+# Debian 13.8 trixie. One group per list; validated by `make package-groups`.
+# Use the non-conflicting module packages, not the grub-pc/grub-efi
+# metapackages, which own the bootloader and conflict.
+
+grub2-common
+grub-pc-bin
+grub-efi-amd64-bin
+efibootmgr
+dosfstools
+squashfs-tools

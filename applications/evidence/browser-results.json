@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "recorded": "2026-11-17",
+  "environment": {
+    "browser": "Freebuff Cloud browser (Chromium)",
+    "viewport": "1280x720",
+    "note": "The cross-surface pass used the cloud browser because the local VM initially lacked Chromium's NSS, X11, and font libraries. Those libraries are now installed in the workspace-local prefix .tools/chromium-libs, and the existing Linux staged-host QAZ Playwright test passes locally with 0 skips (see local_linux_test)."
+  },
+  "local_linux_test": {
+    "command": "PATH=/tmp/pw-venv/bin:$PATH LD_LIBRARY_PATH=.tools/chromium-libs/usr/lib/x86_64-linux-gnu FONTCONFIG_PATH=.tools/chromium-libs/etc/fonts XDG_DATA_DIRS=.tools/chromium-libs/usr/share:/usr/local/share:/usr/share QAZ_BROWSER_REQUIRED=1 make linux-test",
+    "result": "pass",
+    "detail": "Ran 20 tests in 7.007s; OK; 0 skipped; both staged-host QAZ browser tests included."
+  },
+  "desktop": {
+    "boot_dismissed": true,
+    "windows_opened": {
+      "terminal": 1,
+      "qaz": 1,
+      "qaz_focused": true
+    },
+    "focus_switch": {
+      "terminal_focused": true,
+      "qaz_focused": false,
+      "terminal_z": 24,
+      "qaz_z": 22
+    },
+    "mouse_drag": {
+      "before": {
+        "x": 8,
+        "y": 130
+      },
+      "after": {
+        "x": 88,
+        "y": 209
+      },
+      "moved": true
+    },
+    "touch_open_reference": {
+      "visible": true,
+      "count": 1,
+      "focused": true
+    },
+    "touch_drag_reference": {
+      "before": {
+        "x": 8,
+        "y": 174
+      },
+      "after": {
+        "x": 68,
+        "y": 248
+      },
+      "moved": true
+    }
+  },
+  "gem": {
+    "calculator": {
+      "result": "15",
+      "history": "7+8 = 15"
+    },
+    "topology_pointer": {
+      "stage_visible": true,
+      "calculator_hidden": true,
+      "before": "x -12° · y 24°",
+      "after": "x -30° · y 74°",
+      "changed": true
+    },
+    "topology_keyboard": {
+      "before": "x -30° · y 74°",
+      "after": "x -30° · y 78°",
+      "changed": true
+    },
+    "topology_touch": {
+      "before": "x -30° · y 78°",
+      "after": "x -46° · y 116°",
+      "changed": true
+    },
+    "settings_and_workbook": {
+      "menu_visible": true,
+      "subject_count": 33,
+      "menu_hidden_after_escape": true
+    }
+  },
+  "qaz": {
+    "page_ready": {
+      "title": "QAZ Academy 5.2.0 — offline explorer",
+      "initial_rows": 374,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    "search": {
+      "before": 374,
+      "after": 1,
+      "result_count": "1 lesson",
+      "first_name": "Hear the First Sound"
+    },
+    "lesson_dialog": {
+      "title": "Hear the First Sound",
+      "body_length": 8814,
+      "closed": true
+    },
+    "progress_persistence": {
+      "initially_checked": false,
+      "after_check": "1/374",
+      "expected": "1/374",
+      "stored": "{\"LANG-L0-01-01\":true}",
+      "checked_after_reload": true,
+      "progress_after_reload": "1/374"
+    },
+    "art_export": {
+      "cards": 36,
+      "card_id": "ART-001",
+      "save_text": "Saved",
+      "download_failure": null,
+      "artifact": "applications/evidence/qaz-language-art.json",
+      "exported_definition": "browser export marker"
+    }
+  }
+}

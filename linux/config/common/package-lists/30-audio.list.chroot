@@ -1,0 +1,6 @@
+# StitchReaperOS Linux — PipeWire audio
+# Debian 13.8 trixie. One group per list; validated by `make package-groups`.
+
+pipewire-audio
+wireplumber
+alsa-utils

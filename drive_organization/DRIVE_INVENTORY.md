@@ -1,5 +1,7 @@
 # DRIVE INVENTORY — top two levels
 
+> **Historical Drive inventory; not repo work sequence.** Current planning: [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md).
+
 **Captured:** 2026-10-29, read from the live Drive (account
 `asturiaspendergast@gmail.com`). Supersedes the 2026-10-24 capture; §5 lists what
 moved between the two readings so the difference is visible rather than implied.
@@ -295,7 +297,7 @@ not Drive objects, and none of them was uploaded or moved by this recheck.
 | `catalog/areas.json` | source manifest for the ten catalog areas |
 | `catalog/metadata/` | generated `metadata.md` records, one per area |
 | `catalog/STATUS.md` | generated Notion transfer status |
-| `catalog/NEXT_30.md` | sequenced catalog backlog |
+| `catalog/NEXT_30.md` | historical Drive/Notion queue; not repo sequence |
 | `catalog/NOTION_MIGRATION_MANIFEST.csv` | 196-row Notion transfer manifest |
 | `catalog/CHATGPT_HTML_CLASSIFICATION.md` | ChatGPT export classification |
 | `catalog/BOOKS_AND_NOVELS_RATING_INDEX.md` | books and manuscripts rating index |

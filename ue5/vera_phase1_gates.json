@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "phase": "vera-ue5-phase1",
+  "title": "Vera migration, Phase 1 — 49-bone bone-driven character in the first UE5 slice",
+  "status": "planned_unbuilt",
+  "scope": {
+    "player_hero": "StitchReaper PCVR v0.8 (unchanged by this phase)",
+    "migrated_character": "Vera: 39-bone source promoted to the 49-bone detail asset, bone-driven skirt",
+    "engine": "UE5; the owner records the exact version in StitchReaperOS.uproject",
+    "render": "desktop forward path, Lumen off, 1920x1080",
+    "cloth": "none",
+    "protocol": "existing newline-delimited JSON v2 over TCP 127.0.0.1:8765 plus an optional detail block",
+    "in_scope": [
+      "Regenerate and verify the 49-bone Vera GLB with the existing Blender script and GLB verifier",
+      "Add the first runtime C++ module (Vera frame parsing, TCP client, pose application, capability)",
+      "Import Vera as SK_Vera_D49 in UE5 and verify 49 bones, sections and material slots",
+      "Apply bones, face and detail blocks from the existing Python frame protocol",
+      "Keep the 39-bone frame contract unchanged and the detail block optional",
+      "Place Vera in one isolated Phase 1 map with the slice render settings",
+      "Measure the Vera cost and the whole-frame cost on named hardware",
+      "Record evidence and limitations, and keep the Godot reference untouched"
+    ],
+    "out_of_scope": [
+      "Cloth simulation of any kind",
+      "Merging the 514 parts into <=12 sections and <=8 material slots (Phase 2)",
+      "Cape, hood or ribbon bones (the cape stays torso-weighted and stiff)",
+      "Finger PIP/DIP, toe or subtalar bones",
+      "Retargeting Vera to the UE5 Mannequin or an IK Rig",
+      "Final animation clips; Phase 1 uses procedural frames only",
+      "VR, OpenXR, hand tracking or haptics",
+      "Replacing the StitchReaper hero or the terminal/PTY workstream",
+      "Any claim that UE5 renders Vera correctly before Gate 1 evidence exists"
+    ]
+  },
+  "environment": {
+    "blender": "4.4.3 (the version used for the existing Detail 49 export)",
+    "unreal": "not installed in this runner; every UE5 step is unexecuted",
+    "gpu": "none in this runner; Godot evidence is Mesa llvmpipe and cannot predict UE5",
+    "python": "3.12, standard library only for the in-repo checks"
+  },
+  "workstreams": [
+    {
+      "id": "P1.0",
+      "title": "Freeze the inputs and name the target",
+      "owner": "engineer",
+      "estimate_days": 0.5,
+      "depends_on": [],
+      "files": ["ue5/VERA_PHASE1.md"],
+      "exit_criteria": [
+        "UE5 version, OS, GPU, CPU, RAM and resolution recorded in the evidence README",
+        "Vera source hash 70e068180235aeb093bc3687c38768f55da3de60461e6580ad819258c5f44d0e recorded",
+        "Licence and redistribution decision for the Vera asset recorded",
+        "Godot shell and its 39-bone asset confirmed present and unchanged"
+      ]
+    },
+    {
+      "id": "P1.1",
+      "title": "Regenerate and stage the 49-bone asset",
+      "owner": "tech-art",
+      "estimate_days": 0.5,
+      "depends_on": ["P1.0"],
+      "files": [
+        "ue5/SourceAssets/Vera/vera_sorceress_detail49.glb",
+        "ue5/SourceAssets/Vera/vera_sorceress_detail49.provenance.json",
+        "ue5/SourceAssets/Vera/README.md"
+      ],
+      "exit_criteria": [
+        "scripts/vera_detail_49_blender.py run in Blender 4.4.3 prints VERA_DETAIL_49 bones=49 armor_parts=10 skirt_parts=124",
+        "scripts/vera_detail_49_verify.py prints OK against the exported GLB",
+        "GLB SHA-256 and source SHA-256 recorded in the provenance sidecar",
+        "The 39-bone vera_sorceress.glb is byte-identical to the manifest hash"
+      ]
+    },
+    {
+      "id": "P1.2",
+      "title": "Add the runtime module and import Vera",
+      "owner": "engineer",
+      "estimate_days": 2.0,
+      "depends_on": ["P1.1"],
+      "files": [
+        "ue5/StitchReaperOS.uproject",
+        "ue5/Source/StitchReaperOS.Target.cs",
+        "ue5/Source/StitchReaperOSEditor.Target.cs",
+        "ue5/Source/StitchReaperOS/StitchReaperOS.Build.cs",
+        "ue5/Source/StitchReaperOS/Private/StitchReaperOSModule.cpp",
+        "ue5/tools/vera_import_contract.py",
+        "ue5/tools/ue_import_vera.py",
+        "ue5/tools/ue_verify_vera_import.py"
+      ],
+      "exit_criteria": [
+        "uproject lists the StitchReaperOS Runtime module and a recorded EngineAssociation",
+        "Editor target builds with no errors; no binary is committed",
+        "Import writes /Game/Vera/Characters/SK_Vera_D49 and SKM_Vera_D49",
+        "Verify report shows 49 bones with parent edges matching the GLB, no clothing asset, no cloth section and no empty material slot",
+        "The verify report records LOD count, sections per LOD and material slots; the <=12/<=8 merge budget is Phase 2",
+        "git check-ignore ignores the generated .uasset/.umap but not ue5/Content/Vera/README.md"
+      ]
+    },
+    {
+      "id": "P1.3",
+      "title": "Receive and validate the frame protocol",
+      "owner": "engineer",
+      "estimate_days": 2.0,
+      "depends_on": ["P1.2"],
+      "files": [
+        "ue5/Source/StitchReaperOS/Public/Vera/VeraTypes.h",
+        "ue5/Source/StitchReaperOS/Public/Vera/VeraFrameParser.h",
+        "ue5/Source/StitchReaperOS/Private/Vera/VeraFrameParser.cpp",
+        "ue5/Source/StitchReaperOS/Public/Vera/VeraProtocolClient.h",
+        "ue5/Source/StitchReaperOS/Private/Vera/VeraProtocolClient.cpp",
+        "ue5/Source/StitchReaperOS/Private/Tests/VeraFrameParserTest.cpp",
+        "ue5/Source/StitchReaperOS/Private/Tests/VeraProtocolTest.cpp",
+        "ue5/tests/fixtures/vera_walk_frame_v2.json"
+      ],
+      "exit_criteria": [
+        "The checked-in fixture parses into 39 bones, 7 face bones and 10 detail bones",
+        "A frame without detail parses and leaves detail bones at rest",
+        "Malformed lines are rejected without dropping the connection",
+        "Unknown bones and unknown keys are ignored, not fatal"
+      ]
+    },
+    {
+      "id": "P1.4",
+      "title": "Apply the pose and keep the 39-bone contract intact",
+      "owner": "engineer",
+      "estimate_days": 2.0,
+      "depends_on": ["P1.3"],
+      "files": [
+        "ue5/Source/StitchReaperOS/Public/Vera/VeraPoseComponent.h",
+        "ue5/Source/StitchReaperOS/Private/Vera/VeraPoseComponent.cpp",
+        "ue5/Source/StitchReaperOS/Public/Vera/VeraCapability.h",
+        "ue5/Source/StitchReaperOS/Private/Vera/VeraCapability.cpp",
+        "ue5/Source/StitchReaperOS/Private/Tests/VeraPoseComponentTest.cpp"
+      ],
+      "exit_criteria": [
+        "Rest pose matches the GLB rest pose within 1e-4 m for Pelvis, Shoulder_L/R and Head",
+        "A 10 degree rotation of each of the 8 skirt bones moves at least one skirt vertex",
+        "A skirt rotation moves no non-skirt vertex",
+        "The 7 face bones apply rotation, translation and scale",
+        "Shoulder world transform is compared against the 39-bone asset and the clavicle delta is documented",
+        "Capability output reports cloth=none, skirt_chain=8, cape_chain=0"
+      ]
+    },
+    {
+      "id": "P1.5",
+      "title": "Place Vera in one isolated map",
+      "owner": "engineer",
+      "estimate_days": 1.0,
+      "depends_on": ["P1.4"],
+      "files": [
+        "ue5/Content/Vera/README.md",
+        "ue5/Content/Vera/Maps/L_VeraPhase1.umap"
+      ],
+      "exit_criteria": [
+        "L_VeraPhase1 contains one Vera actor, one light rig and no cloth actor",
+        "The map uses the slice render settings and the recorded UE5 version",
+        "The actor is spawned from the protocol client and posed from Python frames",
+        "No .uasset or .umap is committed; they stay generated output"
+      ]
+    },
+    {
+      "id": "P1.6",
+      "title": "Measure against the Phase 1 gates",
+      "owner": "engineer",
+      "estimate_days": 1.0,
+      "depends_on": ["P1.5"],
+      "files": [
+        "ue5/tools/ue_capture_vera_perf.py",
+        "ue5/tools/vera_phase1_perf.py",
+        "applications/evidence/vera-ue5-phase1-DATE/frame_samples.csv",
+        "applications/evidence/vera-ue5-phase1-DATE/protocol_samples.csv"
+      ],
+      "exit_criteria": [
+        "60 s captures for Vera hidden and visible at the same camera and resolution",
+        "CPU and GPU frame times recorded separately",
+        "Protocol latency and payload recorded for 600 frames at 20 Hz",
+        "vera_phase1_perf.py reports pass or fail for every gate with no manual arithmetic"
+      ]
+    },
+    {
+      "id": "P1.7",
+      "title": "Record evidence, limitations and rollback",
+      "owner": "engineer",
+      "estimate_days": 0.5,
+      "depends_on": ["P1.6"],
+      "files": [
+        "applications/evidence/vera-ue5-phase1-DATE/README.md",
+        "applications/evidence/vera-ue5-phase1-DATE/vera_perf_report.json"
+      ],
+      "exit_criteria": [
+        "Evidence README lists hardware, engine version, map, capture commands and results",
+        "Every failed gate is recorded as a failure, not omitted",
+        "Known limitations list the stiff cape, the missing detail renderer history and the unverified driver gains",
+        "Rollback steps are executable without touching the Godot asset"
+      ]
+    }
+  ],
+  "file_layout": [
+    {"path": "ue5/VERA_PHASE1.md", "kind": "doc", "created_by": "hand", "committed": true, "purpose": "This checklist, in reading order"},
+    {"path": "ue5/vera_phase1_gates.json", "kind": "doc", "created_by": "hand", "committed": true, "purpose": "Machine-readable scope, workstreams, tests and gates"},
+    {"path": "ue5/StitchReaperOS.uproject", "kind": "config", "created_by": "hand", "committed": true, "purpose": "Adds the Runtime module and the recorded EngineAssociation"},
+    {"path": "ue5/Source/StitchReaperOS.Target.cs", "kind": "source", "created_by": "hand", "committed": true, "purpose": "Game target"},
+    {"path": "ue5/Source/StitchReaperOSEditor.Target.cs", "kind": "source", "created_by": "hand", "committed": true, "purpose": "Editor target"},
+    {"path": "ue5/Source/StitchReaperOS/StitchReaperOS.Build.cs", "kind": "source", "created_by": "hand", "committed": true, "purpose": "Module dependencies: Core, CoreUObject, Engine, Json, Sockets, NetCore"},
+    {"path": "ue5/Source/StitchReaperOS/Private/StitchReaperOSModule.cpp", "kind": "source", "created_by": "hand", "committed": true, "purpose": "Module implementation"},
+    {"path": "ue5/Source/StitchReaperOS/Public/Vera/VeraTypes.h", "kind": "source", "created_by": "hand", "committed": true, "purpose": "FVeraFrame, FVeraBoneAngles, FVeraCapability"},
+    {"path": "ue5/Source/StitchReaperOS/Public/Vera/VeraFrameParser.h", "kind": "source", "created_by": "hand", "committed": true, "purpose": "Frame parse contract"},
+    {"path": "ue5/Source/StitchReaperOS/Private/Vera/VeraFrameParser.cpp", "kind": "source", "created_by": "hand", "committed": true, "purpose": "JSON to FVeraFrame; ignores unknown keys; detail optional"},
+    {"path": "ue5/Source/StitchReaperOS/Public/Vera/VeraProtocolClient.h", "kind": "source", "created_by": "hand", "committed": true, "purpose": "TCP client contract"},
+    {"path": "ue5/Source/StitchReaperOS/Private/Vera/VeraProtocolClient.cpp", "kind": "source", "created_by": "hand", "committed": true, "purpose": "127.0.0.1:8765 newline JSON, reconnect, line cap"},
+    {"path": "ue5/Source/StitchReaperOS/Public/Vera/VeraPoseComponent.h", "kind": "source", "created_by": "hand", "committed": true, "purpose": "Pose application contract"},
+    {"path": "ue5/Source/StitchReaperOS/Private/Vera/VeraPoseComponent.cpp", "kind": "source", "created_by": "hand", "committed": true, "purpose": "Applies bones, face and detail to a SkeletalMeshComponent"},
+    {"path": "ue5/Source/StitchReaperOS/Public/Vera/VeraCapability.h", "kind": "source", "created_by": "hand", "committed": true, "purpose": "Capability report contract"},
+    {"path": "ue5/Source/StitchReaperOS/Private/Vera/VeraCapability.cpp", "kind": "source", "created_by": "hand", "committed": true, "purpose": "Reports cloth=none, skirt_chain=8, cape_chain=0"},
+    {"path": "ue5/Source/StitchReaperOS/Private/Tests/VeraFrameParserTest.cpp", "kind": "test", "created_by": "hand", "committed": true, "purpose": "UE automation: parse, optional detail, malformed input"},
+    {"path": "ue5/Source/StitchReaperOS/Private/Tests/VeraProtocolTest.cpp", "kind": "test", "created_by": "hand", "committed": true, "purpose": "UE automation: line framing, reconnect, oversized line"},
+    {"path": "ue5/Source/StitchReaperOS/Private/Tests/VeraPoseComponentTest.cpp", "kind": "test", "created_by": "hand", "committed": true, "purpose": "UE automation: rest pose, skirt isolation, face channels"},
+    {"path": "ue5/tools/vera_import_contract.py", "kind": "tool", "created_by": "hand", "committed": true, "purpose": "Pure-Python 49-bone contract and GLB preflight shared by both editor scripts"},
+    {"path": "ue5/tools/ue_import_vera.py", "kind": "tool", "created_by": "hand", "committed": true, "purpose": "Editor import of the 49-bone GLB to /Game/Vera/Characters"},
+    {"path": "ue5/tools/ue_verify_vera_import.py", "kind": "tool", "created_by": "hand", "committed": true, "purpose": "Editor verification: bones, sections, material slots, no cloth"},
+    {"path": "ue5/tools/ue_capture_vera_perf.py", "kind": "tool", "created_by": "hand", "committed": true, "purpose": "Editor automation: hide/show Vera, 60 s captures, CSV rows"},
+    {"path": "ue5/tools/vera_phase1_perf.py", "kind": "tool", "created_by": "hand", "committed": true, "purpose": "Evaluates the CSVs against the gates"},
+    {"path": "ue5/tools/vera_frame_fixture.py", "kind": "tool", "created_by": "hand", "committed": true, "purpose": "Regenerates the protocol fixture deterministically"},
+    {"path": "ue5/tests/fixtures/vera_walk_frame_v2.json", "kind": "fixture", "created_by": "script", "committed": true, "purpose": "One 49-bone walk frame: bones, face, detail"},
+    {"path": "ue5/tests/test_vera_phase1.py", "kind": "test", "created_by": "hand", "committed": true, "purpose": "Validates this plan, the fixture and the gate data"},
+    {"path": "ue5/SourceAssets/Vera/vera_sorceress_detail49.glb", "kind": "asset", "created_by": "blender", "committed": true, "purpose": "Derived 49-bone character asset"},
+    {"path": "ue5/SourceAssets/Vera/vera_sorceress_detail49.provenance.json", "kind": "asset", "created_by": "script", "committed": true, "purpose": "Source and output hashes, Blender version, verifier result"},
+    {"path": "ue5/SourceAssets/Vera/README.md", "kind": "doc", "created_by": "hand", "committed": true, "purpose": "What the derived asset is and is not"},
+    {"path": "ue5/Content/Vera/README.md", "kind": "doc", "created_by": "hand", "committed": true, "purpose": "Documents generated asset paths and why they are not committed"},
+    {"path": "ue5/Content/Vera/Characters/SK_Vera_D49.uasset", "kind": "generated", "created_by": "editor", "committed": false, "purpose": "Skeleton; generated by import"},
+    {"path": "ue5/Content/Vera/Characters/SKM_Vera_D49.uasset", "kind": "generated", "created_by": "editor", "committed": false, "purpose": "Skeletal mesh; generated by import"},
+    {"path": "ue5/Content/Vera/Maps/L_VeraPhase1.umap", "kind": "generated", "created_by": "editor", "committed": false, "purpose": "Isolated Phase 1 map"},
+    {"path": "ue5/build/vera_import_report.json", "kind": "generated", "created_by": "script", "committed": false, "purpose": "Import result"},
+    {"path": "ue5/build/vera_import_verify.json", "kind": "generated", "created_by": "script", "committed": false, "purpose": "Skeleton/section/material verification"},
+    {"path": "applications/evidence/vera-ue5-phase1-DATE/README.md", "kind": "evidence", "created_by": "hand", "committed": true, "purpose": "Hardware, engine, commands, results, limitations"},
+    {"path": "applications/evidence/vera-ue5-phase1-DATE/frame_samples.csv", "kind": "evidence", "created_by": "script", "committed": true, "purpose": "Per-frame timings, hidden and visible"},
+    {"path": "applications/evidence/vera-ue5-phase1-DATE/protocol_samples.csv", "kind": "evidence", "created_by": "script", "committed": true, "purpose": "Per-frame latency, payload, drops"},
+    {"path": "applications/evidence/vera-ue5-phase1-DATE/vera_perf_report.json", "kind": "evidence", "created_by": "script", "committed": true, "purpose": "Gate evaluation output"},
+    {"path": "applications/evidence/vera-ue5-phase1-DATE/import_log.txt", "kind": "evidence", "created_by": "editor", "committed": true, "purpose": "Import and verify console output"}
+  ],
+  "acceptance_tests": [
+    {"id": "AT-01", "title": "Detail rig contract and driver tests", "command": "python3 -m unittest vera_bishop.tests.test_rig_detail", "expected": "23 tests, OK", "runs_here": true, "environment": "python"},
+    {"id": "AT-02", "title": "GLB verifier self-test", "command": "python3 scripts/vera_detail_49_verify.py --self-test", "expected": "DETAIL_49_VERIFY_SELF_TEST OK", "runs_here": true, "environment": "python"},
+    {"id": "AT-03", "title": "Blender script self-test", "command": "python3 scripts/vera_detail_49_blender.py --self-test", "expected": "SELF_TEST OK current_bones=39 detail_bones=49 max_skirt_influences=3", "runs_here": true, "environment": "python"},
+    {"id": "AT-04", "title": "Frozen 39-bone asset and manifest unchanged", "command": "python3 ue5/tools/audit_assets.py --check", "expected": "OK manifest is current", "runs_here": true, "environment": "python"},
+    {"id": "AT-05", "title": "Vera deep audit unchanged", "command": "python3 ue5/tools/audit_vera.py --check", "expected": "OK checklist and document are current", "runs_here": true, "environment": "python"},
+    {"id": "AT-06", "title": "Protocol fixture matches the driver", "command": "python3 -m unittest ue5.tests.test_vera_phase1", "expected": "fixture byte-identical to DetailRig.attach output", "runs_here": true, "environment": "python"},
+    {"id": "AT-07", "title": "Regenerate the 49-bone GLB", "command": "blender --background --python scripts/vera_detail_49_blender.py -- --input SOURCE --blend-out ue5/build/vera_detail49.blend --glb-out ue5/SourceAssets/Vera/vera_sorceress_detail49.glb", "expected": "VERA_DETAIL_49 bones=49 armor_parts=10 skirt_parts=124", "runs_here": false, "environment": "blender"},
+    {"id": "AT-08", "title": "Verify the exported GLB against the 39-bone source", "command": "python3 scripts/vera_detail_49_verify.py --source vera_bishop/limbs/godot_project/assets/characters/vera_sorceress.glb --detail ue5/SourceAssets/Vera/vera_sorceress_detail49.glb", "expected": "DETAIL_49_VERIFY source_bones=39 detail_bones=49 meshes=514 armor=10 skirt=124 then OK", "runs_here": false, "environment": "python"},
+    {"id": "AT-09", "title": "Build the editor target", "command": "UnrealBuildTool StitchReaperOSEditor <Platform> Development -Project=ue5/StitchReaperOS.uproject", "expected": "exit 0, no errors", "runs_here": false, "environment": "unreal"},
+    {"id": "AT-10", "title": "Import Vera into UE5", "command": "UnrealEditor ue5/StitchReaperOS.uproject -run=pythonscript -script=ue5/tools/ue_import_vera.py", "expected": "ue5/build/vera_import_report.json with skeleton_bones=49", "runs_here": false, "environment": "unreal"},
+    {"id": "AT-11", "title": "Verify the imported skeleton, hierarchy and cloth state", "command": "UnrealEditor ue5/StitchReaperOS.uproject -run=pythonscript -script=ue5/tools/ue_verify_vera_import.py", "expected": "vera_import_verify.json: bones=49, parent edges match the GLB, clothing_assets=[], cloth_sections=[], missing_materials=[]; sections and slots recorded", "runs_here": false, "environment": "unreal"},
+    {"id": "AT-12", "title": "Run the UE automation tests", "command": "UnrealEditor-Cmd ue5/StitchReaperOS.uproject -ExecCmds=\"Automation RunTests StitchReaperOS.Vera;Quit\" -unattended -nullrhi", "expected": "all StitchReaperOS.Vera tests pass", "runs_here": false, "environment": "unreal"},
+    {"id": "AT-13", "title": "Rest pose parity", "command": "UE automation StitchReaperOS.Vera.Pose.RestParity", "expected": "Pelvis, Shoulder_L/R, Head within 1e-4 m of the GLB rest pose", "runs_here": false, "environment": "unreal"},
+    {"id": "AT-14", "title": "Skirt bone isolation", "command": "UE automation StitchReaperOS.Vera.Pose.SkirtIsolation", "expected": "each of the 8 skirt bones moves a skirt vertex and no non-skirt vertex", "runs_here": false, "environment": "unreal"},
+    {"id": "AT-15", "title": "Bone-driven replay from Python frames", "command": "ue5/tools/ue_capture_vera_perf.py --replay ue5/tests/fixtures/vera_walk_frame_v2.json", "expected": "posed frame matches the fixture rotations within 0.01 degrees", "runs_here": false, "environment": "unreal"},
+    {"id": "AT-16", "title": "Evaluate the performance gates", "command": "python3 ue5/tools/vera_phase1_perf.py --frame-csv FRAME.csv --protocol-csv PROTOCOL.csv --gates ue5/vera_phase1_gates.json --json applications/evidence/vera-ue5-phase1-DATE/vera_perf_report.json", "expected": "exit 0 and every gate reported pass", "runs_here": false, "environment": "python"}
+  ],
+  "performance_gates": [
+    {"id": "PG-01", "title": "Whole-frame p95 at 1080p", "metric": "frame_ms.p95", "op": "<=", "value": 16.6, "unit": "ms", "source": "perf", "method": "60 s capture per visibility, three runs, worst run p95; nearest-rank percentile", "scope": "Vera visible, L_VeraPhase1, named hardware"},
+    {"id": "PG-02", "title": "CPU frame p95", "metric": "cpu_ms.p95", "op": "<=", "value": 16.6, "unit": "ms", "source": "perf", "method": "same captures as PG-01; stat unit CPU time", "scope": "Vera visible"},
+    {"id": "PG-03", "title": "GPU frame p95", "metric": "gpu_ms.p95", "op": "<=", "value": 16.6, "unit": "ms", "source": "perf", "method": "same captures as PG-01; stat unit GPU time", "scope": "Vera visible"},
+    {"id": "PG-04", "title": "Vera GPU cost", "metric": "vera.gpu_delta_ms", "op": "<=", "value": 1.5, "unit": "ms", "source": "perf", "method": "per-capture median(visible) minus median(hidden), worst capture", "scope": "same camera, 60 s each"},
+    {"id": "PG-05", "title": "Vera CPU cost", "metric": "vera.cpu_delta_ms", "op": "<=", "value": 1.0, "unit": "ms", "source": "perf", "method": "per-capture median(visible) minus median(hidden), worst capture", "scope": "same camera, 60 s each"},
+    {"id": "PG-06", "title": "Vera draw-call cost after the merge", "metric": "vera.draw_call_delta", "op": "<=", "value": 12, "unit": "draw calls", "source": "perf", "phase": "phase2", "defer_reason": "Phase 1 imports the unmerged 514-part, 33-material asset; the <=12-section merge is Phase 2", "method": "median draw calls visible minus hidden, worst capture", "scope": "stat scenerendering; requires the Phase 2 merge"},
+    {"id": "PG-07", "title": "Vera resident memory", "metric": "vera.memory_mb_delta", "op": "<=", "value": 64, "unit": "MB", "source": "perf", "method": "MemReport physical delta visible minus hidden", "scope": "LOD0 only, no textures"},
+    {"id": "PG-08", "title": "No cloth solver in Phase 1", "metric": "cloth.solver_ms_max", "op": "==", "value": 0, "unit": "ms", "source": "perf", "method": "max cloth solver time over all captures", "scope": "must be exactly zero"},
+    {"id": "PG-09", "title": "No long frame", "metric": "frame_ms.max", "op": "<=", "value": 50, "unit": "ms", "source": "perf", "method": "max frame over 60 s idle and walk", "scope": "Vera visible"},
+    {"id": "PG-10", "title": "Protocol p95 latency", "metric": "protocol.latency_p95_ms", "op": "<=", "value": 33, "unit": "ms", "source": "perf", "method": "600 frames at 20 Hz, send to pose applied", "scope": "loopback TCP"},
+    {"id": "PG-11", "title": "Protocol drops", "metric": "protocol.dropped_frames", "op": "==", "value": 0, "unit": "frames", "source": "perf", "method": "600 frames at 20 Hz, count of missed or invalid frames", "scope": "loopback TCP"},
+    {"id": "PG-12", "title": "Frame payload ceiling", "metric": "protocol.payload_bytes_max", "op": "<=", "value": 2048, "unit": "bytes", "source": "perf", "method": "max newline frame size; measured fixture is 1758 bytes", "scope": "walk pose with detail"}
+  ],
+  "performance_method": {
+    "resolution": "1920x1080, fixed screen percentage, no upscaling",
+    "cap": "t.MaxFPS 75, r.VSync 0",
+    "renderer": "desktop forward, Lumen off, virtual shadow maps off, matching Config/README.md intent",
+    "warmup_s": 10,
+    "capture_s": 60,
+    "runs": 3,
+    "aggregation": "report p50, p95, p99 and max per capture; gate on the worst run",
+    "percentile": "nearest-rank on the sorted sample: index = ceil(p * n) - 1",
+    "csv_frame": "capture,frame,visibility,frame_ms,cpu_ms,gpu_ms,draw_calls,memory_mb,cloth_solver_ms",
+    "csv_protocol": "frame,latency_ms,payload_bytes,dropped",
+    "note": "A gate is failed unless its CSV exists and the evaluator exits 0. Missing data is a failure, not a pass."
+  },
+  "evidence": {
+    "root": "applications/evidence/vera-ue5-phase1-DATE/",
+    "files": [
+      "README.md",
+      "import_log.txt",
+      "frame_samples.csv",
+      "protocol_samples.csv",
+      "vera_perf_report.json"
+    ],
+    "rule": "Text, CSV and JSON only. Do not commit traces, .uasset, .umap or screenshots larger than 2 MB."
+  },
+  "rollback": [
+    "Delete ue5/Source/StitchReaperOS and restore Modules to [] in StitchReaperOS.uproject",
+    "Delete ue5/SourceAssets/Vera and ue5/Content/Vera generated assets",
+    "Leave vera_bishop/limbs/godot_project and its 39-bone asset untouched",
+    "Leave applications/approved/godot-session and the Godot evidence untouched",
+    "Record the failed gate in the evidence README rather than deleting the result"
+  ],
+  "definition_of_done": [
+    "AT-01 through AT-16 pass, or each failure is recorded with its output",
+    "Every PG gate passes, or the failure is recorded with numbers",
+    "The 39-bone Godot asset and the approved shell are byte-identical and still tested",
+    "No cloth, no retarget, no VR and no final-art claim is made",
+    "Evidence README lists hardware, engine version, commands and limitations"
+  ]
+}

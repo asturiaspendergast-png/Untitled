@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=StitchReaperOS Welcome
+Comment=One-time local welcome and application guides
+Exec=/usr/local/bin/stitchreaperos-welcome
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

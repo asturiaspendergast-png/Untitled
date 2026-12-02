@@ -7,15 +7,24 @@ be traced to the exact version that introduced it.
 ## Current working tree
 
 - QAZ Academy: 4 tracks, 121 modules, 374 lessons, 373.2 learner hours.
-- Tracked test functions: 1,420 in the committed tree. With local test edits and
-  the untracked rig-detail tests, `make test` currently runs 1,446; the tracked
-  figure is not the run count.
-- Start with [`qaz_academy/README.md`](qaz_academy/README.md) for the curriculum,
-  [`CONTRIBUTING.md`](CONTRIBUTING.md) for the working rules, and
-  [`MASTER_ROADMAP.md`](MASTER_ROADMAP.md) for the integration plan.
+- Core test baseline (measured 2026-11-22): `make test` runs **1,463** — Vera 718,
+  StitchRIP 532, QAZ 200, docs 13. The frozen `v5.2.0` snapshot keeps its own
+  historical counts.
+- Start with [`documentation/00_MASTER_PLAN.md`](documentation/00_MASTER_PLAN.md)
+  for the order of work, [`qaz_academy/README.md`](qaz_academy/README.md) for the
+  curriculum, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the working rules.
+- Application audit and migration registry: [`applications/README.md`](applications/README.md)
+  records which applications are approved for later migration and which are still incomplete.
+- Consolidated plan: [`documentation/`](documentation/README.md) is the single
+  planning source — OS-first order, per-project roadmaps, 580-item embellishment
+  backlog and a verifier (`make plan-check`). [`MASTER_ROADMAP.md`](MASTER_ROADMAP.md)
+  is historical (v1.0, kept as evidence).
 - Generated evidence: [`V03.03`](docs/volumes/V03_trees/V03.03_academy_tree.md)
   counts lesson packs; [`V100.05`](docs/volumes/V100_indexes/V100.05_test_matrix.md)
   counts tracked test functions. `make docs-check` verifies both against the tree.
+- UE5 migration scaffold: [`ue5/`](ue5/README.md) records the PC-first decision,
+  keeps the approved Godot shell as frozen reference/evidence, and states the
+  unverified conditions and fallback. It is source-only; no UE5 build exists.
 
 ## Frozen release snapshots
 

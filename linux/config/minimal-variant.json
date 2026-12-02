@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "StitchReaperOS Minimal",
+  "edition": "gnome",
+  "target": {
+    "ram_mb": 2048,
+    "disk_gb": 8,
+    "architecture": "amd64",
+    "firmware": ["bios", "uefi"]
+  },
+  "packages": {
+    "added": [],
+    "removed": [
+      "gnome-backgrounds",
+      "gnome-disk-utility",
+      "gnome-system-monitor",
+      "loupe",
+      "plymouth-themes",
+      "sddm"
+    ]
+  },
+  "retained_capabilities": [
+    "python3",
+    "chromium",
+    "xdg-utils",
+    "systemd",
+    "locales",
+    "calamares",
+    "calamares-settings-debian",
+    "grub-pc-bin",
+    "grub-efi-amd64-bin"
+  ],
+  "constraints": [
+    "GNOME only; the Plasma and Hyprland package sets are not installed.",
+    "All nine primary surfaces and the offline documentation bundle remain.",
+    "No new package, store, browser, session, fork or custom kernel.",
+    "Removals are package-list selections, not edits to the current image."
+  ],
+  "not_proven": [
+    "No image is built, booted, installed, or measured.",
+    "The 2 GB RAM target is a design target, not a tested limit.",
+    "No session, installer, launcher, or startup time was measured."
+  ]
+}

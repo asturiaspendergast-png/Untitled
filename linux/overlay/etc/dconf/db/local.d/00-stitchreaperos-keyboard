@@ -1,0 +1,57 @@
+[org/gnome/settings-daemon/plugins/media-keys]
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-shell/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-terminal/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-gem/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-academy/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-vera/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-files/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-notes/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-settings/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-browser/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-help/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-installer/']
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-shell]
+binding='<Super><Shift>r'
+command='stitchreaperos-open shell'
+name='StitchReaperOS'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-terminal]
+binding='<Super><Shift>t'
+command='stitchrip'
+name='StitchRIP'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-gem]
+binding='<Super><Shift>g'
+command='stitchreaperos-open gem'
+name='Gem'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-academy]
+binding='<Super><Shift>a'
+command='stitchreaperos-open academy'
+name='QAZ Academy'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-vera]
+binding='<Super><Shift>v'
+command='vera-bishop'
+name='Vera Bishop'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-files]
+binding='<Super><Shift>e'
+command='nautilus'
+name='Reaper Files'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-notes]
+binding='<Super><Shift>n'
+command='gnome-text-editor'
+name='Reaper Notes'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-settings]
+binding='<Super><Shift>s'
+command='gnome-control-center'
+name='Reaper Settings'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-browser]
+binding='<Super><Shift>b'
+command='chromium'
+name='Reaper Browser'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-help]
+binding='<Super><Shift>h'
+command='stitchreaperos-help'
+name='StitchReaperOS Help'
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/stitchreaperos-installer]
+binding='<Super><Shift>i'
+command='stitchreaperos-installer'
+name='Install StitchReaperOS'

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "help_accelerator": "Super+Shift+H",
+  "surfaces": [
+    {
+      "id": "shell",
+      "desktop": "stitchreaperos-shell.desktop",
+      "accelerator": "Super+Shift+R"
+    },
+    {
+      "id": "terminal",
+      "desktop": "stitchreaperos-terminal.desktop",
+      "accelerator": "Super+Shift+T"
+    },
+    {
+      "id": "gem",
+      "desktop": "stitchreaperos-gem.desktop",
+      "accelerator": "Super+Shift+G"
+    },
+    {
+      "id": "academy",
+      "desktop": "stitchreaperos-academy.desktop",
+      "accelerator": "Super+Shift+A"
+    },
+    {
+      "id": "vera",
+      "desktop": "stitchreaperos-vera.desktop",
+      "accelerator": "Super+Shift+V"
+    },
+    {
+      "id": "files",
+      "desktop": "stitchreaperos-files.desktop",
+      "accelerator": "Super+Shift+E"
+    },
+    {
+      "id": "notes",
+      "desktop": "stitchreaperos-notes.desktop",
+      "accelerator": "Super+Shift+N"
+    },
+    {
+      "id": "settings",
+      "desktop": "stitchreaperos-settings.desktop",
+      "accelerator": "Super+Shift+S"
+    },
+    {
+      "id": "browser",
+      "desktop": "stitchreaperos-browser.desktop",
+      "accelerator": "Super+Shift+B"
+    },
+    {
+      "id": "help",
+      "desktop": "stitchreaperos-help.desktop",
+      "accelerator": "Super+Shift+H"
+    },
+    {
+      "id": "installer",
+      "desktop": "stitchreaperos-installer.desktop",
+      "accelerator": "Super+Shift+I"
+    }
+  ],
+  "editions": {
+    "gnome": {
+      "launcher": {
+        "kind": "overview",
+        "shortcut": "Super",
+        "package": "gnome-shell"
+      },
+      "accelerators": {
+        "kind": "dconf",
+        "keyfile": "overlay/etc/dconf/db/local.d/00-stitchreaperos-keyboard",
+        "profile": "overlay/etc/dconf/profile/user",
+        "hook": "config/common/hooks/60-dconf.hook.chroot"
+      }
+    },
+    "plasma": {
+      "launcher": {
+        "kind": "launcher",
+        "shortcut": "Super",
+        "package": "kde-plasma-desktop"
+      },
+      "accelerators": {
+        "kind": "desktop",
+        "key": "X-KDE-Shortcuts",
+        "registry": "config/editions/plasma/overlay/usr/share/kglobalaccel"
+      }
+    },
+    "hyprland": {
+      "launcher": {
+        "kind": "wofi",
+        "shortcut": "Super+D",
+        "package": "wofi",
+        "command": "wofi --show drun"
+      },
+      "accelerators": {
+        "kind": "hyprland",
+        "config": "config/editions/hyprland/overlay/etc/skel/.config/hypr/hyprland.conf"
+      }
+    }
+  }
+}

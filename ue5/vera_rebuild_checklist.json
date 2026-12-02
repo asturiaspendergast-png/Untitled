@@ -1,0 +1,2068 @@
+{
+  "schema": 1,
+  "generated_by": "ue5/tools/audit_vera.py",
+  "scope": "Vera legacy GLB; facts for the UE5 rebuild, not an approved asset",
+  "status": "unbuilt_unverified",
+  "facts": {
+    "path": "vera_bishop/limbs/godot_project/assets/characters/vera_sorceress.glb",
+    "bytes": 4454204,
+    "sha256": "70e068180235aeb093bc3687c38768f55da3de60461e6580ad819258c5f44d0e",
+    "glb_version": 2,
+    "declared_length": 4454204,
+    "generator": "https://github.com/mikedh/trimesh",
+    "counts": {
+      "nodes": 554,
+      "mesh_parts": 514,
+      "primitives": 514,
+      "vertices": 24778,
+      "triangles": 47076,
+      "skins": 1,
+      "bones": 39,
+      "materials": 33,
+      "unique_material_names": 29,
+      "images": 0,
+      "textures": 0,
+      "animations": 4,
+      "morph_targets": 6
+    },
+    "skeleton": {
+      "name": "ArcaneWardrobeHumanoid",
+      "count": 39,
+      "root": "RigRoot",
+      "names": [
+        "RigRoot",
+        "Pelvis",
+        "Spine",
+        "Chest",
+        "Neck",
+        "Head",
+        "Shoulder_L",
+        "Elbow_L",
+        "Hand_L",
+        "Shoulder_R",
+        "Elbow_R",
+        "Hand_R",
+        "Hip_L",
+        "Knee_L",
+        "Ankle_L",
+        "Foot_L",
+        "Hip_R",
+        "Knee_R",
+        "Ankle_R",
+        "Foot_R",
+        "Staff",
+        "StaffTop",
+        "Jaw",
+        "Mouth_L",
+        "Mouth_R",
+        "Eye_L",
+        "Eye_R",
+        "Brow_L",
+        "Brow_R",
+        "Finger_L_0",
+        "Finger_L_1",
+        "Finger_L_2",
+        "Finger_L_3",
+        "Finger_R_0",
+        "Finger_R_1",
+        "Finger_R_2",
+        "Finger_R_3",
+        "Thumb_L",
+        "Thumb_R"
+      ],
+      "names_sha256": "ef33dbf27d2f49f360770d522459f5d60de9cbfe0902943a7b46b445aad54026",
+      "max_depth": 9,
+      "leaf_count": 20,
+      "weighted_count": 38,
+      "unweighted": [
+        "RigRoot"
+      ],
+      "unweighted_acceptable": true,
+      "non_unit_scale": [],
+      "face_bones": [
+        "Brow_L",
+        "Brow_R",
+        "Eye_L",
+        "Eye_R",
+        "Jaw",
+        "Mouth_L",
+        "Mouth_R"
+      ],
+      "finger_bones": [
+        "Finger_L_0",
+        "Finger_L_1",
+        "Finger_L_2",
+        "Finger_L_3",
+        "Finger_R_0",
+        "Finger_R_1",
+        "Finger_R_2",
+        "Finger_R_3",
+        "Thumb_L",
+        "Thumb_R"
+      ],
+      "prop_bones": [
+        "Staff",
+        "StaffTop"
+      ],
+      "cloth_bones": []
+    },
+    "retarget": [
+      {
+        "source": "RigRoot",
+        "target": "root",
+        "status": "role-match"
+      },
+      {
+        "source": "Pelvis",
+        "target": "pelvis",
+        "status": "exact"
+      },
+      {
+        "source": "Spine",
+        "target": "spine_01",
+        "status": "substitute: Vera has two spine segments"
+      },
+      {
+        "source": "Chest",
+        "target": "spine_03",
+        "status": "substitute: spine_02 absent"
+      },
+      {
+        "source": "Neck",
+        "target": "neck_01",
+        "status": "exact"
+      },
+      {
+        "source": "Head",
+        "target": "head",
+        "status": "exact"
+      },
+      {
+        "source": "Shoulder_L",
+        "target": "upperarm_l",
+        "status": "substitute: no clavicle_l"
+      },
+      {
+        "source": "Elbow_L",
+        "target": "lowerarm_l",
+        "status": "exact"
+      },
+      {
+        "source": "Hand_L",
+        "target": "hand_l",
+        "status": "exact"
+      },
+      {
+        "source": "Hip_L",
+        "target": "thigh_l",
+        "status": "exact"
+      },
+      {
+        "source": "Knee_L",
+        "target": "calf_l",
+        "status": "exact"
+      },
+      {
+        "source": "Ankle_L",
+        "target": "foot_l",
+        "status": "exact"
+      },
+      {
+        "source": "Foot_L",
+        "target": "ball_l",
+        "status": "substitute: no toe bone"
+      },
+      {
+        "source": "Shoulder_R",
+        "target": "upperarm_r",
+        "status": "substitute: no clavicle_r"
+      },
+      {
+        "source": "Elbow_R",
+        "target": "lowerarm_r",
+        "status": "exact"
+      },
+      {
+        "source": "Hand_R",
+        "target": "hand_r",
+        "status": "exact"
+      },
+      {
+        "source": "Hip_R",
+        "target": "thigh_r",
+        "status": "exact"
+      },
+      {
+        "source": "Knee_R",
+        "target": "calf_r",
+        "status": "exact"
+      },
+      {
+        "source": "Ankle_R",
+        "target": "foot_r",
+        "status": "exact"
+      },
+      {
+        "source": "Foot_R",
+        "target": "ball_r",
+        "status": "substitute: no toe bone"
+      }
+    ],
+    "retarget_missing": [
+      "clavicle_l",
+      "clavicle_r",
+      "spine_02",
+      "spine_04",
+      "spine_05"
+    ],
+    "mesh_parts": {
+      "count": 514,
+      "vertex_buckets": {
+        "<=32": 414,
+        "33-99": 33,
+        "100-199": 54,
+        "500+": 13
+      },
+      "tiny_parts": 414,
+      "triangle_count": 47076,
+      "largest": [
+        {
+          "name": "L_eye_white",
+          "vertices": 642
+        },
+        {
+          "name": "L_iris",
+          "vertices": 642
+        },
+        {
+          "name": "R_eye_white",
+          "vertices": 642
+        },
+        {
+          "name": "R_iris",
+          "vertices": 642
+        },
+        {
+          "name": "bodice_base",
+          "vertices": 642
+        },
+        {
+          "name": "hair_back_mass",
+          "vertices": 642
+        },
+        {
+          "name": "hair_cap",
+          "vertices": 642
+        },
+        {
+          "name": "head",
+          "vertices": 642
+        }
+      ],
+      "groups": {
+        "body": {
+          "parts": 35,
+          "vertices": 4702,
+          "triangles": 9264,
+          "bones": [
+            "Knee_L",
+            "Knee_R",
+            "Hip_L",
+            "Hip_R",
+            "Neck",
+            "Pelvis"
+          ]
+        },
+        "cape": {
+          "parts": 66,
+          "vertices": 1134,
+          "triangles": 1920,
+          "bones": [
+            "Pelvis",
+            "Spine",
+            "Chest",
+            "Neck"
+          ]
+        },
+        "eye": {
+          "parts": 10,
+          "vertices": 3540,
+          "triangles": 7040,
+          "bones": [
+            "Eye_L",
+            "Eye_R"
+          ]
+        },
+        "face_detail": {
+          "parts": 22,
+          "vertices": 1394,
+          "triangles": 2680,
+          "bones": [
+            "Head",
+            "Brow_L",
+            "Brow_R",
+            "Eye_L",
+            "Eye_R",
+            "Mouth_L"
+          ]
+        },
+        "footwear": {
+          "parts": 26,
+          "vertices": 1004,
+          "triangles": 1904,
+          "bones": [
+            "Ankle_L",
+            "Ankle_R",
+            "Foot_L",
+            "Foot_R"
+          ]
+        },
+        "hair": {
+          "parts": 25,
+          "vertices": 2658,
+          "triangles": 5216,
+          "bones": [
+            "Head"
+          ]
+        },
+        "hood": {
+          "parts": 56,
+          "vertices": 1736,
+          "triangles": 3200,
+          "bones": [
+            "Chest",
+            "Spine",
+            "Neck",
+            "Pelvis",
+            "Head"
+          ]
+        },
+        "jewellery": {
+          "parts": 8,
+          "vertices": 704,
+          "triangles": 1376,
+          "bones": [
+            "Neck"
+          ]
+        },
+        "outerwear": {
+          "parts": 51,
+          "vertices": 2960,
+          "triangles": 5664,
+          "bones": [
+            "Pelvis",
+            "Chest",
+            "Spine",
+            "Neck",
+            "Shoulder_L",
+            "Shoulder_R"
+          ]
+        },
+        "silk_ribbon": {
+          "parts": 54,
+          "vertices": 840,
+          "triangles": 1404,
+          "bones": [
+            "Pelvis",
+            "Hip_L",
+            "Hip_R",
+            "Chest",
+            "Spine"
+          ]
+        },
+        "skirt": {
+          "parts": 124,
+          "vertices": 2132,
+          "triangles": 3608,
+          "bones": [
+            "Pelvis",
+            "Hip_L",
+            "Hip_R",
+            "Chest",
+            "Spine"
+          ]
+        },
+        "staff_orb": {
+          "parts": 37,
+          "vertices": 1974,
+          "triangles": 3800,
+          "bones": [
+            "StaffTop",
+            "Staff"
+          ]
+        }
+      }
+    },
+    "materials": {
+      "slots": 33,
+      "unique_names": 29,
+      "duplicate_names": [
+        "jacket_lighter",
+        "lining_cyan",
+        "lining_lilac",
+        "outer"
+      ],
+      "names": [
+        "silver_metal",
+        "boot",
+        "gold",
+        "skin",
+        "outer",
+        "crystal",
+        "jacket_lighter",
+        "bodice",
+        "lining_lilac",
+        "lining_pink",
+        "lining_cyan",
+        "crystal_pink",
+        "jacket",
+        "neon_pink",
+        "neon_cyan",
+        "lining_cyan",
+        "jacket_lighter",
+        "lining_pearl",
+        "outer",
+        "skin_shadow",
+        "eye_white",
+        "iris",
+        "iris_violet",
+        "pupil",
+        "glint",
+        "hair_shadow",
+        "hair_pink",
+        "hair_silver",
+        "hair_blonde",
+        "hair_cyan",
+        "lining_lilac",
+        "staff",
+        "orb"
+      ],
+      "textured": 0,
+      "factors_only": 33,
+      "emissive": [
+        "crystal",
+        "crystal_pink",
+        "glint",
+        "iris",
+        "iris_violet",
+        "neon_cyan",
+        "neon_pink",
+        "orb"
+      ],
+      "double_sided": [
+        "jacket",
+        "jacket_lighter",
+        "lining_cyan",
+        "lining_lilac",
+        "lining_pearl",
+        "outer"
+      ],
+      "alpha_modes": [
+        "OPAQUE"
+      ],
+      "base_color_alphas": [
+        1.0
+      ],
+      "unused": [],
+      "emissive_part_share": 0.617,
+      "usage": [
+        {
+          "name": "skin",
+          "primitives": 33,
+          "vertices": 4218,
+          "examples": [
+            "L_calf",
+            "L_knee",
+            "L_thigh"
+          ]
+        },
+        {
+          "name": "neon_pink",
+          "primitives": 135,
+          "vertices": 2038,
+          "examples": [
+            "left_skirt_outer_neon_left_1",
+            "left_skirt_outer_neon_left_2",
+            "left_skirt_outer_neon_left_3"
+          ]
+        },
+        {
+          "name": "crystal",
+          "primitives": 23,
+          "vertices": 1990,
+          "examples": [
+            "L_boot_trim_1",
+            "R_boot_trim_1",
+            "L_pauldron_gem"
+          ]
+        },
+        {
+          "name": "outer",
+          "primitives": 15,
+          "vertices": 1899,
+          "examples": [
+            "L_shorts",
+            "R_shorts",
+            "pelvis"
+          ]
+        },
+        {
+          "name": "neon_cyan",
+          "primitives": 134,
+          "vertices": 1876,
+          "examples": [
+            "right_skirt_outer_neon_left_1",
+            "right_skirt_outer_neon_left_2",
+            "right_skirt_outer_neon_left_3"
+          ]
+        },
+        {
+          "name": "crystal_pink",
+          "primitives": 18,
+          "vertices": 1476,
+          "examples": [
+            "bodice_center_crystal",
+            "necklace_gem_1",
+            "necklace_gem_3"
+          ]
+        },
+        {
+          "name": "eye_white",
+          "primitives": 2,
+          "vertices": 1284,
+          "examples": [
+            "L_eye_white",
+            "R_eye_white"
+          ]
+        },
+        {
+          "name": "iris",
+          "primitives": 2,
+          "vertices": 1284,
+          "examples": [
+            "L_iris",
+            "R_iris"
+          ]
+        },
+        {
+          "name": "gold",
+          "primitives": 44,
+          "vertices": 928,
+          "examples": [
+            "L_boot_lace_1",
+            "L_boot_lace_2",
+            "L_boot_lace_3"
+          ]
+        },
+        {
+          "name": "hair_silver",
+          "primitives": 6,
+          "vertices": 892,
+          "examples": [
+            "hair_cap",
+            "hair_top_lock_R",
+            "fringe_lock_1"
+          ]
+        },
+        {
+          "name": "jacket_lighter",
+          "primitives": 15,
+          "vertices": 845,
+          "examples": [
+            "L_cuff",
+            "L_pauldron",
+            "R_cuff"
+          ]
+        },
+        {
+          "name": "hair_shadow",
+          "primitives": 12,
+          "vertices": 832,
+          "examples": [
+            "L_brow_1",
+            "L_brow_2",
+            "L_upper_lash_1"
+          ]
+        },
+        {
+          "name": "bodice",
+          "primitives": 1,
+          "vertices": 642,
+          "examples": [
+            "bodice_base"
+          ]
+        },
+        {
+          "name": "orb",
+          "primitives": 1,
+          "vertices": 642,
+          "examples": [
+            "staff_orb"
+          ]
+        },
+        {
+          "name": "silver_metal",
+          "primitives": 20,
+          "vertices": 576,
+          "examples": [
+            "L_boot_sole",
+            "L_boot_lace_cross_0.19_1",
+            "L_boot_lace_cross_0.225_1"
+          ]
+        },
+        {
+          "name": "skin_shadow",
+          "primitives": 3,
+          "vertices": 486,
+          "examples": [
+            "L_ear_inner",
+            "R_ear_inner",
+            "nose_tip"
+          ]
+        },
+        {
+          "name": "boot",
+          "primitives": 6,
+          "vertices": 428,
+          "examples": [
+            "L_boot",
+            "L_boot_shaft",
+            "L_boot_upper"
+          ]
+        },
+        {
+          "name": "lining_lilac",
+          "primitives": 11,
+          "vertices": 330,
+          "examples": [
+            "bodice_pearl_inset",
+            "left_skirt_lining",
+            "silk_ribbon_right"
+          ]
+        },
+        {
+          "name": "glint",
+          "primitives": 2,
+          "vertices": 324,
+          "examples": [
+            "L_eye_glint",
+            "R_eye_glint"
+          ]
+        },
+        {
+          "name": "iris_violet",
+          "primitives": 2,
+          "vertices": 324,
+          "examples": [
+            "L_iris_violet_rim",
+            "R_iris_violet_rim"
+          ]
+        },
+        {
+          "name": "pupil",
+          "primitives": 2,
+          "vertices": 324,
+          "examples": [
+            "L_pupil",
+            "R_pupil"
+          ]
+        },
+        {
+          "name": "hair_pink",
+          "primitives": 8,
+          "vertices": 288,
+          "examples": [
+            "mouth_upper_1",
+            "mouth_upper_2",
+            "mouth_upper_3"
+          ]
+        },
+        {
+          "name": "jacket",
+          "primitives": 2,
+          "vertices": 272,
+          "examples": [
+            "left_skirt_outer",
+            "right_skirt_outer"
+          ]
+        },
+        {
+          "name": "hair_blonde",
+          "primitives": 5,
+          "vertices": 258,
+          "examples": [
+            "hair_top_lock_L",
+            "fringe_lock_0",
+            "L_side_lock_blonde"
+          ]
+        },
+        {
+          "name": "lining_cyan",
+          "primitives": 4,
+          "vertices": 132,
+          "examples": [
+            "bodice_cyan_stripe_1",
+            "bodice_cyan_stripe_2",
+            "bodice_cyan_stripe_3"
+          ]
+        },
+        {
+          "name": "hair_cyan",
+          "primitives": 3,
+          "vertices": 70,
+          "examples": [
+            "fringe_lock_4",
+            "R_side_lock_accent",
+            "back_hair_lock_5"
+          ]
+        },
+        {
+          "name": "lining_pearl",
+          "primitives": 1,
+          "vertices": 56,
+          "examples": [
+            "silk_ribbon_left"
+          ]
+        },
+        {
+          "name": "lining_pink",
+          "primitives": 3,
+          "vertices": 42,
+          "examples": [
+            "bodice_pink_stripe_1",
+            "bodice_pink_stripe_2",
+            "bodice_pink_stripe_3"
+          ]
+        },
+        {
+          "name": "staff",
+          "primitives": 1,
+          "vertices": 22,
+          "examples": [
+            "staff_shaft"
+          ]
+        }
+      ]
+    },
+    "uvs": {
+      "sets": [
+        "TEXCOORD_0"
+      ],
+      "parts_spanning_unit_square": 514,
+      "parts": 514,
+      "overlapping_parts": 514,
+      "flat_parts": 0,
+      "outside_unit_square": 0,
+      "tangents": false,
+      "vertex_colors": false
+    },
+    "weights": {
+      "primitives_with_skin": 514,
+      "max_influences": 4,
+      "influence_histogram": {
+        "1": 15644,
+        "2": 5104,
+        "3": 517,
+        "4": 3513
+      },
+      "single_influence_vertices": 15644,
+      "single_influence_ratio": 0.631,
+      "sum_errors": 0,
+      "zero_weight_vertices": 0,
+      "method": "procedural-region-blends-not-hand-painted",
+      "cross_side_parts": []
+    },
+    "animations": [
+      {
+        "name": "Cast",
+        "seconds": 1.0,
+        "keys": 3,
+        "channels": 5,
+        "paths": {
+          "rotation": 5
+        },
+        "bones": [
+          "Chest",
+          "Elbow_R",
+          "Head",
+          "Shoulder_L",
+          "Shoulder_R"
+        ],
+        "bone_coverage": 0.128
+      },
+      {
+        "name": "Idle",
+        "seconds": 1.0,
+        "keys": 3,
+        "channels": 4,
+        "paths": {
+          "rotation": 4
+        },
+        "bones": [
+          "Head",
+          "Shoulder_L",
+          "Shoulder_R",
+          "Spine"
+        ],
+        "bone_coverage": 0.103
+      },
+      {
+        "name": "Run",
+        "seconds": 1.0,
+        "keys": 3,
+        "channels": 9,
+        "paths": {
+          "rotation": 9
+        },
+        "bones": [
+          "Chest",
+          "Elbow_L",
+          "Elbow_R",
+          "Hip_L",
+          "Hip_R",
+          "Knee_L",
+          "Knee_R",
+          "Shoulder_L",
+          "Shoulder_R"
+        ],
+        "bone_coverage": 0.231
+      },
+      {
+        "name": "Walk",
+        "seconds": 1.0,
+        "keys": 3,
+        "channels": 9,
+        "paths": {
+          "rotation": 9
+        },
+        "bones": [
+          "Chest",
+          "Elbow_L",
+          "Elbow_R",
+          "Hip_L",
+          "Hip_R",
+          "Knee_L",
+          "Knee_R",
+          "Shoulder_L",
+          "Shoulder_R"
+        ],
+        "bone_coverage": 0.231
+      }
+    ],
+    "animation_summary": {
+      "clips": 4,
+      "seconds": [
+        1.0
+      ],
+      "keys": [
+        3
+      ],
+      "root_motion": false,
+      "rotation_only": true,
+      "bone_coverage": [
+        0.103,
+        0.128,
+        0.231
+      ]
+    },
+    "cloth": {
+      "parts_named_cloth": 0,
+      "solver": false,
+      "bones": [],
+      "garments": {
+        "cape": {
+          "parts": 66,
+          "vertices": 1134,
+          "bones": [
+            {
+              "bone": "Pelvis",
+              "parts": 66
+            },
+            {
+              "bone": "Spine",
+              "parts": 66
+            },
+            {
+              "bone": "Chest",
+              "parts": 46
+            },
+            {
+              "bone": "Neck",
+              "parts": 20
+            }
+          ]
+        },
+        "hood": {
+          "parts": 56,
+          "vertices": 1736,
+          "bones": [
+            {
+              "bone": "Chest",
+              "parts": 42
+            },
+            {
+              "bone": "Spine",
+              "parts": 42
+            },
+            {
+              "bone": "Neck",
+              "parts": 34
+            },
+            {
+              "bone": "Pelvis",
+              "parts": 34
+            },
+            {
+              "bone": "Head",
+              "parts": 14
+            }
+          ]
+        },
+        "silk_ribbon": {
+          "parts": 54,
+          "vertices": 840,
+          "bones": [
+            {
+              "bone": "Pelvis",
+              "parts": 50
+            },
+            {
+              "bone": "Hip_L",
+              "parts": 25
+            },
+            {
+              "bone": "Hip_R",
+              "parts": 25
+            },
+            {
+              "bone": "Chest",
+              "parts": 20
+            },
+            {
+              "bone": "Spine",
+              "parts": 20
+            }
+          ]
+        },
+        "skirt": {
+          "parts": 124,
+          "vertices": 2132,
+          "bones": [
+            {
+              "bone": "Pelvis",
+              "parts": 124
+            },
+            {
+              "bone": "Hip_L",
+              "parts": 62
+            },
+            {
+              "bone": "Hip_R",
+              "parts": 62
+            },
+            {
+              "bone": "Chest",
+              "parts": 14
+            },
+            {
+              "bone": "Spine",
+              "parts": 14
+            }
+          ]
+        }
+      }
+    },
+    "morph_targets": {
+      "names": [
+        "ShoulderWidth",
+        "WaistWidth",
+        "HipWidth",
+        "ChestProfile",
+        "ArmLength",
+        "LegLength"
+      ],
+      "per_primitive": 6,
+      "max_displacement": {
+        "ArmLength": 0.0679,
+        "ChestProfile": 0.0302,
+        "HipWidth": 0.0458,
+        "LegLength": 0.1479,
+        "ShoulderWidth": 0.0489,
+        "WaistWidth": 0.0348
+      },
+      "mesh_count_with_displacement": {
+        "ArmLength": 116,
+        "ChestProfile": 274,
+        "HipWidth": 312,
+        "LegLength": 238,
+        "ShoulderWidth": 214,
+        "WaistWidth": 308
+      }
+    },
+    "scene": {
+      "asset_name": "Pastel Neon Hooded Elf Sorceress - static prototype",
+      "units": "meters (approximate, z-up; model facing -Y)",
+      "bounds_min": [
+        -0.4057,
+        -0.165,
+        0.02
+      ],
+      "bounds_max": [
+        0.6216,
+        0.26,
+        1.94
+      ],
+      "size": [
+        1.0273,
+        0.425,
+        1.92
+      ],
+      "height_axis": "Z",
+      "feet_z": 0.02,
+      "x_center_offset": 0.108,
+      "facing": "-Y"
+    },
+    "metadata_drift": [
+      "Scene/document extras still say 'No skeleton, skin weights, or animation included' although the GLB ships a skin, 39 joints and 4 clips.",
+      "Scene extras call the asset a 'static prototype' although it has animations."
+    ],
+    "extras": {
+      "rig_kind": "weighted-skeleton-prototype",
+      "rig_version": 3,
+      "animation_clips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "Cast"
+      ],
+      "skin_weight_method": "procedural-region-blends-not-hand-painted",
+      "arcane_morph_targets": [
+        "ShoulderWidth",
+        "WaistWidth",
+        "HipWidth",
+        "ChestProfile",
+        "ArmLength",
+        "LegLength"
+      ]
+    }
+  },
+  "checklist": {
+    "schema": 1,
+    "asset": {
+      "id": "vera_sorceress_legacy",
+      "path": "vera_bishop/limbs/godot_project/assets/characters/vera_sorceress.glb",
+      "sha256": "70e068180235aeb093bc3687c38768f55da3de60461e6580ad819258c5f44d0e",
+      "bytes": 4454204
+    },
+    "environment": {
+      "blender": false,
+      "unreal_engine": false,
+      "target_gpu": false,
+      "note": "Checklist authored from the GLB alone. No rebuild step has been executed here."
+    },
+    "summary": {
+      "items": 50,
+      "open": 37,
+      "verified": 13,
+      "blocking": 28,
+      "by_priority": {
+        "P0": 25,
+        "P1": 16,
+        "P2": 9
+      },
+      "by_owner": {
+        "animator": 3,
+        "engineer": 11,
+        "rigger": 13,
+        "tech-art": 23
+      }
+    },
+    "categories": [
+      {
+        "id": "bones",
+        "title": "Bones \u2014 39 joints",
+        "summary": "What the rig has, what UE5 expects, and the gaps between them.",
+        "count": 8,
+        "open": 6,
+        "verified": 2,
+        "items": [
+          {
+            "id": "BON-01",
+            "category": "bones",
+            "priority": "P0",
+            "owner": "rigger",
+            "state": "verified",
+            "blocking": false,
+            "title": "Freeze the 39-bone name list as the import contract",
+            "fact": "39 joints, root RigRoot, max depth 9. The Godot shell resolves bones by name at runtime.",
+            "action": "Write the sorted bone names to a contract file and import against it. Do not rename, reorder or re-parent bones in place: vera_avatar.gd looks up Pelvis, Spine, Chest, Neck, Head, Shoulder_L/R, Elbow_L/R, Hand_L/R, Hip_L/R, Knee_L/R, Ankle_L/R, Foot_L/R, Jaw, Mouth_L/R, Eye_L/R, Brow_L/R, Staff and StaffTop by exact name.",
+            "acceptance": {
+              "metric": "skeleton.names_sha256",
+              "op": "==",
+              "target": "ef33dbf27d2f49f360770d522459f5d60de9cbfe0902943a7b46b445aad54026"
+            },
+            "depends_on": []
+          },
+          {
+            "id": "BON-02",
+            "category": "bones",
+            "priority": "P0",
+            "owner": "rigger",
+            "state": "open",
+            "blocking": true,
+            "title": "Build the UE5 retarget chain map from the measured hierarchy",
+            "fact": "Vera has pelvis, two spine segments, neck, head, shoulder/elbow/hand, hip/knee/ankle/foot. UE5 expects clavicle, spine_01..05, ball and toe chains.",
+            "action": "Author ue5/build/vera_retarget_chains.json from facts.retarget and load it in an IK Retargeter. Map Spine to spine_01 and Chest to spine_03; accept the missing spine_02. Do not silently retarget unmapped chains.",
+            "acceptance": {
+              "metric": "retarget.unmapped_deform_bones",
+              "op": "==",
+              "target": 0
+            },
+            "depends_on": []
+          },
+          {
+            "id": "BON-03",
+            "category": "bones",
+            "priority": "P0",
+            "owner": "rigger",
+            "state": "open",
+            "blocking": true,
+            "title": "Resolve the missing clavicles before shoulder motion is judged",
+            "fact": "There is no clavicle bone. Shoulder_L/R is the upper arm, so the shoulder cap and pauldron are dragged by upper-arm rotation. VERA_DETAIL_49 proposes clavicles but is unimplemented and lives in a separate asset.",
+            "action": "Either add clavicle_l/clavicle_r with weights for the shoulder cap and pauldron, or record that shoulders are single-bone and keep the first slice's arm poses small.",
+            "acceptance": {
+              "metric": "skeleton.clavicles",
+              "op": "==",
+              "target": 2
+            },
+            "depends_on": [
+              "BON-02"
+            ]
+          },
+          {
+            "id": "BON-04",
+            "category": "bones",
+            "priority": "P1",
+            "owner": "rigger",
+            "state": "open",
+            "blocking": true,
+            "title": "Accept or extend the two-segment spine",
+            "fact": "Spine and Chest are the only spine bones; UE5 deformation chains expect three to five.",
+            "action": "Decide whether a two-segment spine is acceptable for the PC-first slice. If not, split Spine/Chest and re-weight the torso, then re-run the weight checks.",
+            "acceptance": {
+              "metric": "skeleton.spine_segments",
+              "op": ">=",
+              "target": 2
+            },
+            "depends_on": []
+          },
+          {
+            "id": "BON-05",
+            "category": "bones",
+            "priority": "P1",
+            "owner": "rigger",
+            "state": "open",
+            "blocking": true,
+            "title": "Finger rig is one bone per finger, with no knuckles",
+            "fact": "The rig ships 10 finger bones: four single-segment fingers and one thumb per hand. There are no PIP/DIP joints, so a fist or grip cannot form.",
+            "action": "For a grip pose, add PIP/DIP bones per finger (16 extra joints) and re-weight the hands. Otherwise document mitten-curled hands and never show a closed fist.",
+            "acceptance": {
+              "metric": "skeleton.finger_segments",
+              "op": ">=",
+              "target": 2
+            },
+            "depends_on": []
+          },
+          {
+            "id": "BON-06",
+            "category": "bones",
+            "priority": "P1",
+            "owner": "engineer",
+            "state": "open",
+            "blocking": true,
+            "title": "Decide how the seven face bones are driven in UE5",
+            "fact": "Face bones present: Brow_L, Brow_R, Eye_L, Eye_R, Jaw, Mouth_L, Mouth_R. Face is driven by direct bone pose in Godot, not by animation clips.",
+            "action": "Port the existing face pose channel to UE5 bone manipulation, or author face morph targets. Do not assume the four animation clips cover the face: they do not.",
+            "acceptance": {
+              "metric": "face.driven",
+              "op": "==",
+              "target": true
+            },
+            "depends_on": [
+              "BON-01"
+            ]
+          },
+          {
+            "id": "BON-07",
+            "category": "bones",
+            "priority": "P2",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Convert the staff from skin joints to a socket, or keep it skinned deliberately",
+            "fact": "Staff and StaffTop are skin joints; the staff geometry is weighted to them. 37 staff/orb parts, 1974 vertices.",
+            "action": "Pick one owner for the staff: keep it skinned (simplest, matches Godot) or detach it to a socket on Hand_R. Never both, or the prop will double-transform.",
+            "acceptance": {
+              "metric": "prop.staff_owners",
+              "op": "==",
+              "target": 1
+            },
+            "depends_on": []
+          },
+          {
+            "id": "BON-08",
+            "category": "bones",
+            "priority": "P0",
+            "owner": "engineer",
+            "state": "verified",
+            "blocking": false,
+            "title": "Keep RigRoot as the skeleton root",
+            "fact": "RigRoot carries no vertices (RigRoot is the only unweighted bone). That is normal for a root, not a defect.",
+            "action": "Import with RigRoot retained as the root bone. Do not let the importer promote Pelvis to root or add a second armature root.",
+            "acceptance": {
+              "metric": "skeleton.root",
+              "op": "==",
+              "target": "RigRoot"
+            },
+            "depends_on": [
+              "BON-01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mesh_parts",
+        "title": "Mesh parts \u2014 514 parts",
+        "summary": "Part count, draw calls, pivot and LOD work.",
+        "count": 7,
+        "open": 7,
+        "verified": 0,
+        "items": [
+          {
+            "id": "MESH-01",
+            "category": "mesh_parts",
+            "priority": "P0",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Merge 514 separate parts into 12 meshes or fewer",
+            "fact": "514 meshes, 514 primitives, 24,778 vertices, 47,076 triangles. Every part is its own node with its own mesh, so the asset is 514 draw calls before materials are considered.",
+            "action": "Join parts in Blender into semantic meshes: body, head/face, hair, eyes, garment body, skirt, cape, hood, ribbons, footwear, metal/gold, staff/orb. Keep vertex groups and the single armature modifier.",
+            "acceptance": {
+              "metric": "mesh_parts.count",
+              "op": "<=",
+              "target": 12
+            },
+            "depends_on": [
+              "WGT-06"
+            ]
+          },
+          {
+            "id": "MESH-02",
+            "category": "mesh_parts",
+            "priority": "P0",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Cut the tiny-part population that drives section count",
+            "fact": "414 of 514 parts have 32 vertices or fewer (80.5%). Buckets: {'<=32': 414, '33-99': 33, '100-199': 54, '500+': 13}.",
+            "action": "Merge the small trim, lace, neon and detail parts into their parent part or a single trim mesh per material. Keep separate parts only where they need independent motion.",
+            "acceptance": {
+              "metric": "mesh_parts.tiny_parts",
+              "op": "<=",
+              "target": 24
+            },
+            "depends_on": [
+              "MESH-01"
+            ]
+          },
+          {
+            "id": "MESH-03",
+            "category": "mesh_parts",
+            "priority": "P1",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Keep the 514-name to rebuild mapping as data",
+            "fact": "514 part names are the only provenance for what each piece is: 12 groups were derived by name.",
+            "action": "Emit ue5/vera_part_mapping.json mapping each source part name to its rebuild mesh and material slot. The rebuild must account for 514 of 514 names.",
+            "acceptance": {
+              "metric": "mesh_parts.mapped_parts",
+              "op": "==",
+              "target": 514
+            },
+            "depends_on": []
+          },
+          {
+            "id": "MESH-04",
+            "category": "mesh_parts",
+            "priority": "P2",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": false,
+            "title": "Decide what to do with the 87 primitive-sphere parts",
+            "fact": "87 parts carry extras shape=sphere with radius 1.0, and many of the largest parts are 642-vertex spheres. These are prototype primitives, not sculpted forms.",
+            "action": "Review each sphere-derived group (torso, head, eyes, bodice, pelvis) and either replace with authored geometry or accept a stylised primitive look. Record the choice per group.",
+            "acceptance": {
+              "metric": "mesh_parts.primitive_spheres",
+              "op": "<=",
+              "target": 0
+            },
+            "depends_on": []
+          },
+          {
+            "id": "MESH-05",
+            "category": "mesh_parts",
+            "priority": "P0",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Fix the pivot, ground contact and lateral offset",
+            "fact": "Bounds [-0.4057, -0.165, 0.02] to [0.6216, 0.26, 1.94]; size [1.0273, 0.425, 1.92] with height on Z. Feet sit at z=0.02, not 0, and the X centre is offset by 0.108 m because of the staff.",
+            "action": "Move the object origin to the floor between the feet, apply the transform, and re-check that the character stands on z=0 and turns about a centred vertical axis.",
+            "acceptance": {
+              "metric": "scene.feet_z",
+              "op": "==",
+              "target": 0.0
+            },
+            "depends_on": [
+              "PIPE-01"
+            ]
+          },
+          {
+            "id": "MESH-06",
+            "category": "mesh_parts",
+            "priority": "P1",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": false,
+            "title": "Author LODs instead of assuming them",
+            "fact": "No LOD chain exists; the only geometry is LOD0 at 47,076 triangles.",
+            "action": "Author LOD1-LOD3 (for example 24k, 12k, 5k triangles), keep bone influence counts under the LOD limit, and record measured triangle counts per level.",
+            "acceptance": {
+              "metric": "lod.count",
+              "op": ">=",
+              "target": 2
+            },
+            "depends_on": []
+          },
+          {
+            "id": "MESH-07",
+            "category": "mesh_parts",
+            "priority": "P2",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": false,
+            "title": "Add collision and physics bodies",
+            "fact": "The GLB has no collision, no physics asset and no per-bone bodies. Godot uses a capsule plus move_and_slide, not mesh collision.",
+            "action": "Keep the capsule for the first slice, then add a physics asset for ragdoll/hit volumes only if gameplay needs it. Do not import the render mesh as collision.",
+            "acceptance": {
+              "metric": "collision.capsule",
+              "op": "==",
+              "target": true
+            },
+            "depends_on": []
+          }
+        ]
+      },
+      {
+        "id": "materials",
+        "title": "Material slots \u2014 33 slots, 0 textures",
+        "summary": "Consolidation, duplicates and semantics.",
+        "count": 7,
+        "open": 5,
+        "verified": 2,
+        "items": [
+          {
+            "id": "MAT-01",
+            "category": "materials",
+            "priority": "P0",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Reduce 33 material slots to 8 or fewer",
+            "fact": "33 material slots drive 514 primitives. 62% of all parts use an emissive material.",
+            "action": "Build master materials for skin, hair, eye, cloth, leather, metal, crystal/emissive and staff/orb, then reassign parts. Target 4-8 slots, not 33.",
+            "acceptance": {
+              "metric": "materials.slots",
+              "op": "<=",
+              "target": 8
+            },
+            "depends_on": [
+              "MESH-01"
+            ]
+          },
+          {
+            "id": "MAT-02",
+            "category": "materials",
+            "priority": "P1",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Remove the four duplicate material names",
+            "fact": "29 unique names across 33 slots. Duplicates: jacket_lighter, lining_cyan, lining_lilac, outer.",
+            "action": "Merge each duplicate pair into one material or rename with a side suffix. Duplicate names make part-to-material provenance ambiguous.",
+            "acceptance": {
+              "metric": "materials.duplicate_names",
+              "op": "==",
+              "target": []
+            },
+            "depends_on": [
+              "MAT-01"
+            ]
+          },
+          {
+            "id": "MAT-03",
+            "category": "materials",
+            "priority": "P0",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Author textures or declare the flat-colour look",
+            "fact": "0 of 33 materials reference a texture; there are 0 images and 0 textures. All colour is a baseColorFactor plus roughness/metallic scalar.",
+            "action": "Either author base colour, roughness, normal and AO maps to a stated texel density, or explicitly ship the untextured stylised look. Do not describe the asset as textured.",
+            "acceptance": {
+              "metric": "materials.textured",
+              "op": ">=",
+              "target": 1
+            },
+            "depends_on": [
+              "UV-01"
+            ]
+          },
+          {
+            "id": "MAT-04",
+            "category": "materials",
+            "priority": "P1",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Consolidate the eight emissive materials",
+            "fact": "Emissive materials: crystal, crystal_pink, glint, iris, iris_violet, neon_cyan, neon_pink, orb. Two neon materials alone cover 269 tiny parts.",
+            "action": "Collapse emissive trim into one masked master material with a colour parameter, so the neon detail does not multiply draw calls or shader permutations.",
+            "acceptance": {
+              "metric": "materials.emissive",
+              "op": "<=",
+              "target": 2
+            },
+            "depends_on": [
+              "MAT-01"
+            ]
+          },
+          {
+            "id": "MAT-05",
+            "category": "materials",
+            "priority": "P1",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Audit material semantics before reuse",
+            "fact": "Measured mismatches: hair_pink is on the mouth parts, jacket is on the skirt outer, lining_pearl is on a silk ribbon, and skin covers 33 parts including hard-surface pieces.",
+            "action": "Review every part-to-material assignment against the source names and fix the obvious mismatches in the mapping file rather than by eyeballing the viewport.",
+            "acceptance": {
+              "metric": "materials.semantic_mismatches",
+              "op": "==",
+              "target": 0
+            },
+            "depends_on": [
+              "MESH-03"
+            ]
+          },
+          {
+            "id": "MAT-06",
+            "category": "materials",
+            "priority": "P2",
+            "owner": "tech-art",
+            "state": "verified",
+            "blocking": false,
+            "title": "Decide the six double-sided materials explicitly",
+            "fact": "Double-sided: jacket, jacket_lighter, lining_cyan, lining_lilac, lining_pearl, outer.",
+            "action": "Keep two-sided only where a garment is seen from both sides (cape, skirt lining, hood). Turn it off elsewhere to avoid doubled overdraw.",
+            "acceptance": {
+              "metric": "materials.double_sided",
+              "op": "<=",
+              "target": 6
+            },
+            "depends_on": []
+          },
+          {
+            "id": "MAT-07",
+            "category": "materials",
+            "priority": "P2",
+            "owner": "tech-art",
+            "state": "verified",
+            "blocking": false,
+            "title": "Confirm the asset is fully opaque",
+            "fact": "alphaModes ['OPAQUE']; base-colour alpha values [1.0]. No transparency is declared.",
+            "action": "Keep the slice opaque. If hair cards or veil transparency are added later, give them a separate translucent material and a sorting plan.",
+            "acceptance": {
+              "metric": "materials.alpha_modes",
+              "op": "==",
+              "target": [
+                "OPAQUE"
+              ]
+            },
+            "depends_on": []
+          }
+        ]
+      },
+      {
+        "id": "uvs",
+        "title": "UVs \u2014 overlapping by construction",
+        "summary": "The current UVs cannot feed an atlas.",
+        "count": 5,
+        "open": 4,
+        "verified": 1,
+        "items": [
+          {
+            "id": "UV-01",
+            "category": "uvs",
+            "priority": "P0",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Re-unwrap: all 514 parts occupy the same 0-1 square",
+            "fact": "UV set TEXCOORD_0 exists on all 514 parts, but 514 of 514 parts span the full 0-1 square. Every part overlaps every other part, so the current UVs cannot feed an atlas or a unique texture.",
+            "action": "Re-unwrap the merged meshes into a non-overlapping layout per material, or pack all islands into one atlas. The existing UVs are only usable for tiling flat colours.",
+            "acceptance": {
+              "metric": "uvs.overlapping_parts",
+              "op": "==",
+              "target": 0
+            },
+            "depends_on": [
+              "MESH-01"
+            ]
+          },
+          {
+            "id": "UV-02",
+            "category": "uvs",
+            "priority": "P1",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": false,
+            "title": "Add a lightmap UV channel",
+            "fact": "UV sets present: TEXCOORD_0. There is no TEXCOORD_1.",
+            "action": "Generate a lightmap UV in UE5 or author a second channel in Blender. Verify no overlaps and a 1-2 percent margin before baking any lighting.",
+            "acceptance": {
+              "metric": "uvs.sets",
+              "op": "contains",
+              "target": "TEXCOORD_1"
+            },
+            "depends_on": []
+          },
+          {
+            "id": "UV-03",
+            "category": "uvs",
+            "priority": "P1",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Generate tangents for normal mapping",
+            "fact": "Tangents present: False. Normals exist but no TANGENT attribute is stored.",
+            "action": "Enable tangent generation on import and verify the tangent basis is mikktspace, otherwise normal maps will seam at UV island borders.",
+            "acceptance": {
+              "metric": "uvs.tangents",
+              "op": "==",
+              "target": true
+            },
+            "depends_on": [
+              "UV-01"
+            ]
+          },
+          {
+            "id": "UV-04",
+            "category": "uvs",
+            "priority": "P2",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": false,
+            "title": "State a texel-density target and measure it",
+            "fact": "No texel density is recorded because no textures exist.",
+            "action": "Pick a target (for example 512 px/m), size textures from the measured surface area, and record the measured density per material.",
+            "acceptance": {
+              "metric": "textures.texel_density_px_per_m",
+              "op": ">=",
+              "target": 256
+            },
+            "depends_on": []
+          },
+          {
+            "id": "UV-05",
+            "category": "uvs",
+            "priority": "P2",
+            "owner": "tech-art",
+            "state": "verified",
+            "blocking": false,
+            "title": "Add vertex colours only if a shader needs them",
+            "fact": "Vertex colours present: False.",
+            "action": "If cloth masks, ambient occlusion or wind weights are needed later, add COLOR_0 with a named semantic. Do not add it speculatively.",
+            "acceptance": {
+              "metric": "uvs.vertex_colors",
+              "op": "==",
+              "target": false
+            },
+            "depends_on": []
+          }
+        ]
+      },
+      {
+        "id": "weights",
+        "title": "Weights \u2014 procedural, not hand-painted",
+        "summary": "What is already valid and what needs review.",
+        "count": 6,
+        "open": 4,
+        "verified": 2,
+        "items": [
+          {
+            "id": "WGT-01",
+            "category": "weights",
+            "priority": "P0",
+            "owner": "rigger",
+            "state": "verified",
+            "blocking": false,
+            "title": "Keep the verified weight normalisation",
+            "fact": "514 primitives carry JOINTS_0/WEIGHTS_0; 0 weights fail to sum to 1 and 0 vertices have no influence.",
+            "action": "Re-run this audit after any merge or re-weight. Every vertex must sum to 1 within 1e-3 and carry at least one influence.",
+            "acceptance": {
+              "metric": "weights.sum_errors",
+              "op": "==",
+              "target": 0
+            },
+            "depends_on": []
+          },
+          {
+            "id": "WGT-02",
+            "category": "weights",
+            "priority": "P0",
+            "owner": "rigger",
+            "state": "verified",
+            "blocking": false,
+            "title": "Keep the four-influence ceiling",
+            "fact": "Max influences per vertex: 4; histogram {'1': 15644, '2': 5104, '3': 517, '4': 3513}. UE5 supports four influences per vertex by default.",
+            "action": "Do not add a fifth influence without enabling extra bone influences, which has a vertex shader cost. Prefer re-normalising to four.",
+            "acceptance": {
+              "metric": "weights.max_influences",
+              "op": "<=",
+              "target": 4
+            },
+            "depends_on": []
+          },
+          {
+            "id": "WGT-03",
+            "category": "weights",
+            "priority": "P0",
+            "owner": "rigger",
+            "state": "open",
+            "blocking": true,
+            "title": "Visually test the procedural weights at every joint",
+            "fact": "The GLB records skinWeightMethod 'procedural-region-blends-not-hand-painted' and rigKind 'weighted-skeleton-prototype'. The weights were generated by region blends, not hand-painted, and no deformation review is recorded.",
+            "action": "Pose shoulder, elbow, wrist, hip, knee, ankle, neck and jaw at 45 and 90 degrees. Capture front/side frames for each. Reject candy-wrapper collapse, crotch/armpit tearing and garment interpenetration.",
+            "acceptance": {
+              "metric": "weights.deformation_review",
+              "op": "==",
+              "target": "recorded"
+            },
+            "depends_on": [
+              "MESH-01"
+            ]
+          },
+          {
+            "id": "WGT-04",
+            "category": "weights",
+            "priority": "P1",
+            "owner": "rigger",
+            "state": "open",
+            "blocking": true,
+            "title": "Soften the single-influence majority",
+            "fact": "15,644 of 24,778 vertices (63.1%) have exactly one influence, which creases hard at joints.",
+            "action": "Add two-bone falloff around elbows, knees, shoulders, hips and neck. Target under 50 percent single-influence on deforming body regions while keeping hands and hard props rigid.",
+            "acceptance": {
+              "metric": "weights.single_influence_ratio",
+              "op": "<=",
+              "target": 0.5
+            },
+            "depends_on": [
+              "WGT-03"
+            ]
+          },
+          {
+            "id": "WGT-05",
+            "category": "weights",
+            "priority": "P1",
+            "owner": "rigger",
+            "state": "open",
+            "blocking": true,
+            "title": "Fix any cross-side weight bleed",
+            "fact": "0 side-named parts are weighted to opposite-side bones: none.",
+            "action": "Correct left/right bleed on limb parts before merge. Garment panels that legitimately blend across both hips are excluded from this check.",
+            "acceptance": {
+              "metric": "weights.cross_side_parts",
+              "op": "==",
+              "target": []
+            },
+            "depends_on": []
+          },
+          {
+            "id": "WGT-06",
+            "category": "weights",
+            "priority": "P0",
+            "owner": "rigger",
+            "state": "open",
+            "blocking": true,
+            "title": "Re-validate weights after the join",
+            "fact": "The merge changes vertex order and can drop ungrouped parts. The current pass is only valid for the unmerged 514-part asset.",
+            "action": "After joining, re-run ue5/tools/audit_vera.py against the rebuilt GLB and diff the weight block: influence histogram, max influences, sum errors and per-bone vertex counts.",
+            "acceptance": {
+              "metric": "weights.post_merge_audit",
+              "op": "==",
+              "target": true
+            },
+            "depends_on": [
+              "MESH-01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "animations",
+        "title": "Animations \u2014 four 1-second stubs",
+        "summary": "Import smoke tests, not production clips.",
+        "count": 6,
+        "open": 3,
+        "verified": 3,
+        "items": [
+          {
+            "id": "ANIM-01",
+            "category": "animations",
+            "priority": "P0",
+            "owner": "animator",
+            "state": "verified",
+            "blocking": false,
+            "title": "Treat the four clips as import smoke tests, not animation",
+            "fact": "Cast 1.0s, 3 keys, 5 channels; Idle 1.0s, 3 keys, 4 channels; Run 1.0s, 3 keys, 9 channels; Walk 1.0s, 3 keys, 9 channels. All clips are rotation-only: True.",
+            "action": "Import all four to prove the skeleton animates, then author real clips. Do not present these stubs as locomotion or combat animation.",
+            "acceptance": {
+              "metric": "animations.count",
+              "op": "==",
+              "target": 4
+            },
+            "depends_on": []
+          },
+          {
+            "id": "ANIM-02",
+            "category": "animations",
+            "priority": "P0",
+            "owner": "engineer",
+            "state": "verified",
+            "blocking": false,
+            "title": "Keep locomotion in code, not root motion",
+            "fact": "Root motion present: False. No clip animates RigRoot or Pelvis translation, and the Godot shell explicitly owns motion policy in code.",
+            "action": "Keep the UE5 character in-place and drive movement from the existing Python/QAZ control path. If root motion is ever added, it must be a separate, measured change.",
+            "acceptance": {
+              "metric": "animations.root_motion",
+              "op": "==",
+              "target": false
+            },
+            "depends_on": []
+          },
+          {
+            "id": "ANIM-03",
+            "category": "animations",
+            "priority": "P1",
+            "owner": "animator",
+            "state": "open",
+            "blocking": true,
+            "title": "Raise bone coverage before calling a clip finished",
+            "fact": "Coverage of the 39-bone rig: Cast 13%, Idle 10%, Run 23%, Walk 23%. Idle moves four bones and Cast five; the legs are still.",
+            "action": "Author clips that cover the chains the slice needs: spine, arms, legs, head, plus the skirt/cape if they gain bones. Record channel counts per clip.",
+            "acceptance": {
+              "metric": "animations.min_bone_coverage",
+              "op": ">=",
+              "target": 0.5
+            },
+            "depends_on": [
+              "ANIM-01"
+            ]
+          },
+          {
+            "id": "ANIM-04",
+            "category": "animations",
+            "priority": "P1",
+            "owner": "animator",
+            "state": "open",
+            "blocking": false,
+            "title": "Add face, finger and jaw animation or declare them unanimated",
+            "fact": "The rig has 7 face bones and 10 finger bones, and no clip targets any of them.",
+            "action": "Either drive face and fingers procedurally from the existing frame protocol, or author clips. Do not let the slice imply a talking, gesturing character it cannot produce.",
+            "acceptance": {
+              "metric": "animations.face_channels",
+              "op": ">=",
+              "target": 1
+            },
+            "depends_on": []
+          },
+          {
+            "id": "ANIM-05",
+            "category": "animations",
+            "priority": "P2",
+            "owner": "engineer",
+            "state": "open",
+            "blocking": false,
+            "title": "Set loop, rate and compression deliberately",
+            "fact": "Every clip is 1.0 s with 3 keys, so the sampled rate is about 2 fps and a 30 fps import will interpolate heavily.",
+            "action": "Mark looping clips, set the sample rate, and record whether compression is on. Three keys per second will lose intent under default compression.",
+            "acceptance": {
+              "metric": "animations.loop_flags_set",
+              "op": "==",
+              "target": true
+            },
+            "depends_on": []
+          },
+          {
+            "id": "ANIM-06",
+            "category": "animations",
+            "priority": "P2",
+            "owner": "engineer",
+            "state": "verified",
+            "blocking": false,
+            "title": "No IK, control rig or physics is included",
+            "fact": "The GLB has bones and clips only: no IK targets, no control rig, no physics asset.",
+            "action": "Add foot IK and a control rig only if the slice needs them, and measure the cost. Do not assume the Godot bone-pose path transfers.",
+            "acceptance": {
+              "metric": "rig.control_rig",
+              "op": "==",
+              "target": false
+            },
+            "depends_on": []
+          }
+        ]
+      },
+      {
+        "id": "cloth",
+        "title": "Cloth \u2014 absent",
+        "summary": "No solver, no chains, no collision.",
+        "count": 6,
+        "open": 5,
+        "verified": 1,
+        "items": [
+          {
+            "id": "CLOTH-01",
+            "category": "cloth",
+            "priority": "P0",
+            "owner": "tech-art",
+            "state": "verified",
+            "blocking": false,
+            "title": "Do not call anything in this asset cloth",
+            "fact": "Cloth-named parts: 0. Cloth bones: 0. Solver: none. No cloth asset, constraint, collision or simulation data exists anywhere in the GLB.",
+            "action": "Label the skirt and cape as bone-driven in every doc, UI string and commit message until a solver or bone chain exists and is measured.",
+            "acceptance": {
+              "metric": "cloth.solver",
+              "op": "==",
+              "target": false
+            },
+            "depends_on": []
+          },
+          {
+            "id": "CLOTH-02",
+            "category": "cloth",
+            "priority": "P0",
+            "owner": "rigger",
+            "state": "open",
+            "blocking": true,
+            "title": "The skirt cannot move independently of the pelvis",
+            "fact": "124 skirt parts, 2,132 vertices, weighted only to Pelvis, Hip_L, Hip_R, Chest, Spine. There are no skirt bones, so the panels blend across the pelvis and hips and stop at the hip line.",
+            "action": "Choose one: add the four-per-side skirt chain from VERA_DETAIL_49 and re-weight, or make a Chaos Cloth asset with the pelvis as kinematic collider. Without either, nothing moves the skirt away from the legs, so leg clearance in Walk must be checked frame by frame.",
+            "acceptance": {
+              "metric": "cloth.skirt.bones",
+              "op": ">=",
+              "target": 4
+            },
+            "depends_on": [
+              "BON-02"
+            ]
+          },
+          {
+            "id": "CLOTH-03",
+            "category": "cloth",
+            "priority": "P0",
+            "owner": "rigger",
+            "state": "open",
+            "blocking": true,
+            "title": "The cape cannot swing away from the spine",
+            "fact": "66 cape parts, 1,134 vertices, weighted only to Pelvis, Spine, Chest, Neck. The cape follows the torso rather than trailing it, so arm and back intersection in the Walk and Cast clips must be checked.",
+            "action": "Add a cape chain (three to four bones per side) or a cloth asset with collision against the body. Keep the current torso weighting only if the slice never turns sharply.",
+            "acceptance": {
+              "metric": "cloth.cape.bones",
+              "op": ">=",
+              "target": 3
+            },
+            "depends_on": [
+              "BON-02"
+            ]
+          },
+          {
+            "id": "CLOTH-04",
+            "category": "cloth",
+            "priority": "P1",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": false,
+            "title": "Hood and ribbons need their own decision",
+            "fact": "Hood: 56 parts, 1,736 vertices; only 14 of them reach Head, the rest blend Chest, Spine and Neck. Silk ribbons: 54 parts weighted to Pelvis, Hip_L, Hip_R, Chest.",
+            "action": "A head turn will not move most of the hood, because it is torso-weighted. Re-weight the hood opening to Head if it should follow the face, and give ribbons a small bone chain only if they are visible; otherwise shorten or hide them rather than let them clip.",
+            "acceptance": {
+              "metric": "cloth.ribbon.bones",
+              "op": ">=",
+              "target": 1
+            },
+            "depends_on": []
+          },
+          {
+            "id": "CLOTH-05",
+            "category": "cloth",
+            "priority": "P0",
+            "owner": "engineer",
+            "state": "open",
+            "blocking": true,
+            "title": "Budget cloth before shipping any simulation",
+            "fact": "No cloth performance measurement exists. The only renderer evidence in this repository is Godot under Mesa llvmpipe with cloth absent, which cannot predict a GPU cloth cost.",
+            "action": "If cloth is added, measure solver time and draw cost on the target GPU, cap the vertex count, and record the frame-time delta. Keep a bone-driven fallback for low-end machines.",
+            "acceptance": {
+              "metric": "cloth.frame_time_ms",
+              "op": "<=",
+              "target": 2.0
+            },
+            "depends_on": [
+              "CLOTH-02",
+              "CLOTH-03"
+            ]
+          },
+          {
+            "id": "CLOTH-06",
+            "category": "cloth",
+            "priority": "P1",
+            "owner": "engineer",
+            "state": "open",
+            "blocking": true,
+            "title": "Expose the cloth state instead of implying it",
+            "fact": "The Godot interaction log already reports cloth=absent, skirt_bones=0 and cloth_quality=unverified. That honest reporting must survive the migration.",
+            "action": "Carry a machine-readable capability flag (cloth: none, skirt_chain: n, cape_chain: n) into the UE5 slice and its evidence output.",
+            "acceptance": {
+              "metric": "cloth.capability_reported",
+              "op": "==",
+              "target": true
+            },
+            "depends_on": [
+              "CLOTH-01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pipeline",
+        "title": "UE5 import pipeline",
+        "summary": "Axis, provenance and evidence gates.",
+        "count": 5,
+        "open": 3,
+        "verified": 2,
+        "items": [
+          {
+            "id": "PIPE-01",
+            "category": "pipeline",
+            "priority": "P0",
+            "owner": "tech-art",
+            "state": "open",
+            "blocking": true,
+            "title": "Correct the Z-up geometry before the UE5 import",
+            "fact": "Geometry is [1.0273, 0.425, 1.92] with height on Z, feet at z=0.02, facing -Y. Scene extras say 'meters (approximate, z-up; model facing -Y)'. glTF declares Y-up, so the importer will rotate it again and the character will lie down or face the wrong way.",
+            "action": "In Blender, rotate -90 degrees about X so Z-up geometry becomes Y-up, apply the transform, then export FBX. Verify the result stands 1.92 m tall and faces the expected axis in UE5 before building anything else.",
+            "acceptance": {
+              "metric": "scene.ue5_height_cm",
+              "op": "==",
+              "target": 192
+            },
+            "depends_on": [
+              "MESH-05"
+            ]
+          },
+          {
+            "id": "PIPE-02",
+            "category": "pipeline",
+            "priority": "P0",
+            "owner": "engineer",
+            "state": "verified",
+            "blocking": false,
+            "title": "Keep the legacy GLB and record the derived asset's provenance",
+            "fact": "Source vera_bishop/limbs/godot_project/assets/characters/vera_sorceress.glb, 4,454,204 bytes, sha256 70e068180235aeb093bc3687c38768f55da3de60461e6580ad819258c5f44d0e. The same file is the frozen Godot reference, so it must not be edited in place.",
+            "action": "Write rebuilt assets under ue5/build/ or ue5/SourceAssets/Vera/ with the source hash and the transform steps in a sidecar JSON. Never overwrite vera_sorceress.glb.",
+            "acceptance": {
+              "metric": "provenance.source_sha256",
+              "op": "==",
+              "target": "70e068180235aeb093bc3687c38768f55da3de60461e6580ad819258c5f44d0e"
+            },
+            "depends_on": []
+          },
+          {
+            "id": "PIPE-03",
+            "category": "pipeline",
+            "priority": "P0",
+            "owner": "engineer",
+            "state": "open",
+            "blocking": true,
+            "title": "Re-run this audit against the rebuilt asset and diff it",
+            "fact": "The checklist numbers describe the 39-bone, 514-part source. They are not acceptance values for the rebuilt asset except where a check says so.",
+            "action": "Run python3 ue5/tools/audit_vera.py --check on the source, then point the same metrics at the rebuilt GLB and diff every block. Unexplained changes are regressions.",
+            "acceptance": {
+              "metric": "audit.rebuilt_diff_reviewed",
+              "op": "==",
+              "target": true
+            },
+            "depends_on": [
+              "MESH-01",
+              "WGT-06"
+            ]
+          },
+          {
+            "id": "PIPE-04",
+            "category": "pipeline",
+            "priority": "P0",
+            "owner": "engineer",
+            "state": "open",
+            "blocking": false,
+            "title": "Record Gate 0 and Gate 1 evidence before building the slice",
+            "fact": "Nothing in this repository proves a UE5 import: no editor, no .uasset, no .umap and no import log. The scaffold is source-only.",
+            "action": "On a machine with UE5 and Blender, capture the import log, the skeleton count, the material/texture resolution, the measured height and the deformation frames, then write them into ue5/VERTICAL_SLICE.md.",
+            "acceptance": {
+              "metric": "evidence.gate0_gate1",
+              "op": "==",
+              "target": "recorded"
+            },
+            "depends_on": []
+          },
+          {
+            "id": "PIPE-05",
+            "category": "pipeline",
+            "priority": "P0",
+            "owner": "engineer",
+            "state": "verified",
+            "blocking": false,
+            "title": "Leave the Godot asset and shell untouched",
+            "fact": "vera_sorceress.glb, vera_avatar.gd and main.tscn are the frozen regression reference. The 39-bone GLB is loaded by the approved Godot app and by its tests.",
+            "action": "Do not replace, re-export or delete the Godot asset during the rebuild. Derive new files, keep the old path byte-identical, and keep the Godot tests passing.",
+            "acceptance": {
+              "metric": "provenance.godot_asset_sha256",
+              "op": "==",
+              "target": "70e068180235aeb093bc3687c38768f55da3de60461e6580ad819258c5f44d0e"
+            },
+            "depends_on": []
+          }
+        ]
+      }
+    ],
+    "verification": {
+      "current": "python3 ue5/tools/audit_vera.py --check",
+      "tests": "python3 -m unittest discover -s ue5/tests -t .",
+      "note": "The checklist records source facts; a rebuilt asset must be audited separately."
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "note": "Lesson-sample font coverage. Every non-ASCII character in the declared corpus must fall in a block whose declared provider package ships in the shared common base, and every shipped fonts-* package must be a provider or listed in not_required. scripts/font_coverage.py enforces this; docs/08_FONT_COVERAGE.md records the boundary.",
+  "corpus": [
+    "qaz_academy/lessons"
+  ],
+  "locales": [
+    {
+      "locale": "en_US.UTF-8",
+      "scripts": ["latin", "punctuation"]
+    }
+  ],
+  "scripts": [
+    {
+      "name": "latin",
+      "blocks": [["U+0000", "U+024F"]],
+      "providers": ["fonts-dejavu-core", "fonts-inter"],
+      "sample": "café · schön"
+    },
+    {
+      "name": "ipa",
+      "blocks": [
+        ["U+0250", "U+02FF"],
+        ["U+0300", "U+036F"],
+        ["U+1D00", "U+1D7F"]
+      ],
+      "providers": ["fonts-dejavu-core"],
+      "sample": "ɪʃːˣᵀ"
+    },
+    {
+      "name": "greek",
+      "blocks": [["U+0370", "U+03FF"]],
+      "providers": ["fonts-dejavu-core"],
+      "sample": "π θ λ Σ Δ"
+    },
+    {
+      "name": "punctuation",
+      "blocks": [
+        ["U+2000", "U+206F"],
+        ["U+2070", "U+209F"]
+      ],
+      "providers": ["fonts-dejavu-core", "fonts-inter"],
+      "sample": "— “ ” ’ … ₀"
+    },
+    {
+      "name": "symbols",
+      "blocks": [
+        ["U+2100", "U+214F"],
+        ["U+2190", "U+21FF"],
+        ["U+2200", "U+243F"],
+        ["U+27C0", "U+27EF"]
+      ],
+      "providers": ["fonts-dejavu-core"],
+      "sample": "∀ ∃ ∈ √ ∫ ≈ ≤ ⌊x⌋ ⟨x⟩ ␣"
+    }
+  ],
+  "not_required": [
+    {
+      "package": "fonts-jetbrains-mono",
+      "reason": "terminal and code face; no lesson sample depends on it"
+    },
+    {
+      "package": "fonts-noto-color-emoji",
+      "reason": "emoji presentation; the lesson corpus contains no emoji codepoint"
+    }
+  ]
+}

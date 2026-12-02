@@ -9,6 +9,7 @@
 
   const $ = (id) => document.getElementById(id);
   const DEG = Math.PI / 180;
+  const deadzone = (value) => (Math.abs(value) < 0.18 ? 0 : value);
 
   const state = {
     expression: "",
@@ -22,11 +23,11 @@
     justEvaluated: false,
     lastAnswer: 0,
     rotate: { x: -12, y: 24 },
-    dragging: false,
-    pointer: { x: 0, y: 0 },
+    drag: { active: false, x: 0, y: 0 },
     invertY: false,
     view: "calc",
-    nib: { active: false, x: 0, y: 0, frame: 0 }
+    nib: { active: false, x: 0, y: 0 },
+    inputFrame: 0
   };
 
   const dom = {
@@ -447,71 +448,98 @@
   function applyRotation() {
     dom.gemRotor.style.setProperty("--rx", `${state.rotate.x.toFixed(1)}deg`);
     dom.gemRotor.style.setProperty("--ry", `${state.rotate.y.toFixed(1)}deg`);
-    dom.rotationReadout.textContent = `x ${state.rotate.x.toFixed(0)}° · y ${((state.rotate.y % 360) + 360) % 360}°`;
+    const yaw = ((state.rotate.y % 360) + 360) % 360;
+    dom.rotationReadout.textContent = `x ${state.rotate.x.toFixed(0)}° · y ${yaw.toFixed(0)}°`;
+  }
+
+  function rotateBy(yaw, pitch) {
+    if (!yaw && !pitch) return;
+    state.rotate.y += yaw;
+    state.rotate.x = clampPitch(state.rotate.x + (state.invertY ? pitch : -pitch));
+    applyRotation();
+  }
+
+  function stopNibMotion() {
+    state.nib.active = false;
+    state.nib.x = 0;
+    state.nib.y = 0;
+    dom.rotationStick.style.transform = "translate(-50%, -50%)";
+  }
+
+  function setInputLoop(active) {
+    cancelAnimationFrame(state.inputFrame);
+    state.inputFrame = active ? requestAnimationFrame(tickInput) : 0;
+  }
+
+  function tickInput() {
+    let yaw = 0;
+    let pitch = 0;
+    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    const pad = Array.from(pads).find((item) => item && item.connected);
+    if (pad) {
+      yaw += deadzone(pad.axes[0] || 0) * 1.6;
+      pitch += deadzone(pad.axes[1] || 0) * 1.2;
+    }
+    if (state.nib.active) {
+      yaw += state.nib.x * 1.8;
+      pitch += state.nib.y * 1.4;
+    }
+    rotateBy(yaw, pitch);
+    state.inputFrame = requestAnimationFrame(tickInput);
   }
 
   function showView(view) {
     const topology = view === "topology";
-    if (!topology && state.nib.active) {
-      state.nib.active = false;
-      cancelAnimationFrame(state.nib.frame);
-      dom.rotationStick.style.transform = "translate(-50%, -50%)";
-    }
     state.view = topology ? "topology" : "calc";
     dom.calcPanel.hidden = topology;
     dom.stagePanel.hidden = !topology;
     dom.topologyToggle.setAttribute("aria-pressed", String(topology));
-    dom.topologyToggle.setAttribute("aria-label", topology ? "Show calculator" : "Show topology");
-    dom.topologyToggle.title = topology ? "Show calculator" : "Show topology";
-    if (topology) {
-      setStatus("topology ready", 100, "drag, touch, nib, arrows or gamepad to rotate");
-    } else {
-      setStatus("calculator ready", 100, "safe parser · topology available from the gem button");
-    }
+    const toggleLabel = topology ? "Show calculator" : "Show topology";
+    dom.topologyToggle.setAttribute("aria-label", toggleLabel);
+    dom.topologyToggle.title = toggleLabel;
+    setInputLoop(topology);
+    if (!topology) stopNibMotion();
+    setStatus(
+      topology ? "topology ready" : "calculator ready",
+      100,
+      topology ? "drag, touch, nib, arrows or gamepad to rotate" : "safe parser · topology available from the gem button"
+    );
   }
 
   function resetTopology() {
     state.rotate = { x: -12, y: 24 };
-    state.nib.active = false;
-    state.nib.x = 0;
-    state.nib.y = 0;
-    cancelAnimationFrame(state.nib.frame);
-    dom.rotationStick.style.transform = "translate(-50%, -50%)";
+    stopNibMotion();
     applyRotation();
   }
 
-  function nudgeRotation(x, y) {
-    state.rotate.y += x;
-    state.rotate.x = clampPitch(state.rotate.x + y);
-    applyRotation();
+  function releasePointer(element, pointerId) {
+    if (element.hasPointerCapture?.(pointerId)) element.releasePointerCapture(pointerId);
   }
 
   function startDrag(event) {
     event.preventDefault();
-    state.dragging = true;
-    state.pointer.x = event.clientX;
-    state.pointer.y = event.clientY;
+    state.drag.active = true;
+    state.drag.x = event.clientX;
+    state.drag.y = event.clientY;
     dom.gemStage.classList.add("is-dragging");
     dom.gemStage.setPointerCapture?.(event.pointerId);
   }
 
   function moveDrag(event) {
-    if (!state.dragging) return;
+    if (!state.drag.active) return;
     event.preventDefault();
-    const dx = event.clientX - state.pointer.x;
-    const dy = event.clientY - state.pointer.y;
-    state.pointer.x = event.clientX;
-    state.pointer.y = event.clientY;
-    state.rotate.y += dx * 0.55;
-    state.rotate.x = clampPitch(state.rotate.x + (state.invertY ? dy : -dy) * 0.45);
-    applyRotation();
+    const dx = event.clientX - state.drag.x;
+    const dy = event.clientY - state.drag.y;
+    state.drag.x = event.clientX;
+    state.drag.y = event.clientY;
+    rotateBy(dx * 0.55, dy * 0.45);
   }
 
   function stopDrag(event) {
-    if (!state.dragging) return;
-    state.dragging = false;
+    if (!state.drag.active) return;
+    state.drag.active = false;
     dom.gemStage.classList.remove("is-dragging");
-    dom.gemStage.releasePointerCapture?.(event.pointerId);
+    releasePointer(dom.gemStage, event.pointerId);
   }
 
   function setNibPosition(clientX, clientY) {
@@ -520,32 +548,20 @@
     let x = clientX - (rect.left + rect.width / 2);
     let y = clientY - (rect.top + rect.height / 2);
     const length = Math.hypot(x, y);
-    if (length > radius) {
-      x = (x / length) * radius;
-      y = (y / length) * radius;
-    }
+    const scale = length > radius ? radius / length : 1;
+    x *= scale;
+    y *= scale;
     state.nib.x = x / radius;
     state.nib.y = y / radius;
     dom.rotationStick.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
   }
 
-  function tickNib() {
-    if (!state.nib.active) return;
-    state.rotate.y += state.nib.x * 1.8;
-    state.rotate.x = clampPitch(state.rotate.x + (state.invertY ? state.nib.y : -state.nib.y) * 1.4);
-    applyRotation();
-    state.nib.frame = requestAnimationFrame(tickNib);
-  }
-
   function startNib(event) {
     event.preventDefault();
     state.nib.active = true;
-    state.nib.x = 0;
-    state.nib.y = 0;
     dom.rotationNib.setPointerCapture?.(event.pointerId);
     setNibPosition(event.clientX, event.clientY);
-    cancelAnimationFrame(state.nib.frame);
-    state.nib.frame = requestAnimationFrame(tickNib);
+    setInputLoop(true);
   }
 
   function moveNib(event) {
@@ -556,33 +572,13 @@
 
   function stopNib(event) {
     if (!state.nib.active) return;
-    state.nib.active = false;
-    state.nib.x = 0;
-    state.nib.y = 0;
-    cancelAnimationFrame(state.nib.frame);
-    dom.rotationStick.style.transform = "translate(-50%, -50%)";
-    dom.rotationNib.releasePointerCapture?.(event.pointerId);
+    stopNibMotion();
+    releasePointer(dom.rotationNib, event.pointerId);
   }
 
   function showSettings(open) {
     dom.settingsMenu.hidden = !open;
     dom.settingsToggle.setAttribute("aria-expanded", String(open));
-  }
-
-  function pollGamepad() {
-    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-    const pad = Array.from(pads).find((item) => item && item.connected);
-    if (pad && state.view === "topology") {
-      const deadzone = (value) => (Math.abs(value) < 0.18 ? 0 : value);
-      const x = deadzone(pad.axes[0] || 0);
-      const y = deadzone(pad.axes[1] || 0);
-      if (x || y) {
-        state.rotate.y += x * 1.6;
-        state.rotate.x = clampPitch(state.rotate.x - y * 1.2 * (state.invertY ? -1 : 1));
-        applyRotation();
-      }
-    }
-    requestAnimationFrame(pollGamepad);
   }
 
   /* ---- math engine bridge ------------------------------------------------- */
@@ -801,10 +797,10 @@
     if (state.view === "topology" && event.key.startsWith("Arrow")) {
       event.preventDefault();
       const step = event.shiftKey ? 12 : 4;
-      if (event.key === "ArrowLeft") nudgeRotation(-step, 0);
-      if (event.key === "ArrowRight") nudgeRotation(step, 0);
-      if (event.key === "ArrowUp") nudgeRotation(0, -step);
-      if (event.key === "ArrowDown") nudgeRotation(0, step);
+      if (event.key === "ArrowLeft") rotateBy(-step, 0);
+      if (event.key === "ArrowRight") rotateBy(step, 0);
+      if (event.key === "ArrowUp") rotateBy(0, -step);
+      if (event.key === "ArrowDown") rotateBy(0, step);
       return;
     }
     if (event.key === "Enter" || event.key === "=") { event.preventDefault(); calculate(); return; }
@@ -862,10 +858,8 @@
   });
 
   applyRotation();
-  showView("calc");
   renderHistory();
   updateExpression();
   setStatus("initialising instrument", 8, "loading the safe parser and math engine catalogue");
   loadCatalogue();
-  requestAnimationFrame(pollGamepad);
 })();

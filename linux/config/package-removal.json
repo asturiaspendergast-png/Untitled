@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "note": "Capabilities the shipped image cannot lose. scripts/package_removal.py refuses to remove a package listed here and re-validates the ledger gate for every other package. Add a row only with an in-repo file or hook that proves the dependency; the procedure is docs/07_PACKAGE_REMOVAL.md.",
+  "protected": [
+    {
+      "package": "python3",
+      "capability": "payload runtime for the wrapper, status, doctor, help and hardware report",
+      "evidence": "overlay/usr/local/bin/stitchreaperos"
+    },
+    {
+      "package": "chromium",
+      "capability": "the single web runtime behind the shell, Gem, QAZ Academy and Vera surfaces",
+      "evidence": "overlay/usr/share/applications/stitchreaperos-browser.desktop"
+    },
+    {
+      "package": "xdg-utils",
+      "capability": "xdg-open serves the offline help pages and local surfaces",
+      "evidence": "overlay/usr/local/bin/stitchreaperos-help"
+    },
+    {
+      "package": "systemd",
+      "capability": "user and system units supervise the local host and the smoke service",
+      "evidence": "overlay/usr/lib/systemd/user/stitchreaperos-host.service"
+    },
+    {
+      "package": "locales",
+      "capability": "generates the en_US.UTF-8 locale the defaults and session require",
+      "evidence": "overlay/etc/locale.gen"
+    },
+    {
+      "package": "calamares",
+      "capability": "the installer engine; StitchReaper branding is overlaid on it",
+      "evidence": "branding/calamares/branding/stitchreaperos/branding.desc"
+    },
+    {
+      "package": "calamares-settings-debian",
+      "capability": "owns the install sequence; the Calamares hook fails without its settings.conf",
+      "evidence": "config/common/hooks/20-calamares.hook.chroot"
+    },
+    {
+      "package": "grub-pc-bin",
+      "capability": "offline BIOS install; the bootloader helper requires the i386-pc module set",
+      "evidence": "overlay/usr/share/calamares/helpers/calamares-bootloader-config"
+    },
+    {
+      "package": "grub-efi-amd64-bin",
+      "capability": "offline UEFI install; the helper requires the x86_64-efi module set",
+      "evidence": "overlay/usr/share/calamares/helpers/calamares-bootloader-config"
+    }
+  ]
+}

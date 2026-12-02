@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "name": "live-init",
+      "file": "00-live-init.list.chroot",
+      "reason": "Boot the live image and start the base services without a network.",
+      "required": ["systemd", "live-boot", "live-config"]
+    },
+    {
+      "name": "kernel",
+      "file": "10-kernel.list.chroot",
+      "reason": "Provide the Debian kernel, initramfs, firmware and graphical boot splash.",
+      "required": ["linux-image-amd64", "initramfs-tools"]
+    },
+    {
+      "name": "network",
+      "file": "20-network.list.chroot",
+      "reason": "Provide desktop networking and the wireless supplicant.",
+      "required": ["network-manager", "wpasupplicant"]
+    },
+    {
+      "name": "audio",
+      "file": "30-audio.list.chroot",
+      "reason": "Provide the PipeWire audio stack.",
+      "required": ["pipewire-audio", "wireplumber"]
+    },
+    {
+      "name": "runtime",
+      "file": "40-runtime.list.chroot",
+      "reason": "Provide the Python/Chromium payload runtime and desktop file access.",
+      "required": ["python3", "chromium", "git"]
+    },
+    {
+      "name": "console-fonts",
+      "file": "50-console-fonts.list.chroot",
+      "reason": "Provide console, locale, timezone and font defaults.",
+      "required": ["locales", "fonts-dejavu-core"]
+    },
+    {
+      "name": "installer",
+      "file": "60-installer.list.chroot",
+      "reason": "Provide Calamares and its Debian installer settings.",
+      "required": ["calamares", "calamares-settings-debian"]
+    },
+    {
+      "name": "boot",
+      "file": "70-boot.list.chroot",
+      "reason": "Provide offline BIOS and UEFI bootloader support.",
+      "required": ["grub-pc-bin", "grub-efi-amd64-bin", "efibootmgr"]
+    },
+    {
+      "name": "desktop-portal",
+      "file": "80-desktop-portal.list.chroot",
+      "reason": "Provide the shared XDG desktop portal.",
+      "required": ["xdg-desktop-portal"]
+    }
+  ]
+}

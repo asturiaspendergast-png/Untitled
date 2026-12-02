@@ -1,5 +1,7 @@
 # VERA BISHOP — 5.2.16 snapshot index
 
+> **Historical snapshot record.** Current planning: [documentation/00_MASTER_PLAN.md](../../documentation/00_MASTER_PLAN.md).
+
 Date: 2026-10-27
 Repo commit: 99a5a57 (branch catalog-pass)
 Previous snapshot: 894dd26 (5.2.15, intentions from consolidated memory)

@@ -25,7 +25,7 @@ The old 20-layer `StitchReaperguildOS` scaffold is a Drive target, not a built t
 | Old intent | Linux expression |
 | --- | --- |
 | control and identity | `README.md`, `docs/00_DISTRO_DECISION.md`, `/etc/os-release` |
-| kernel and base | Debian 13.7 kernel, `config/common/package-lists/base.list.chroot` |
+| kernel and base | Debian 13.8 kernel, the numbered `config/common/package-lists/*.list.chroot` groups |
 | desktop | GNOME/Plasma/Hyprland edition lists |
 | branding | `branding/`, `overlay/` |
 | apps | `apps/`, `overlay/usr/share/applications` |

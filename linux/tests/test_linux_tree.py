@@ -225,6 +225,14 @@ class LinuxTreeTests(unittest.TestCase):
                 self.assertTrue((includes / "etc/os-release").is_file())
                 self.assertTrue((includes / "etc/calamares/branding/stitchreaperos/logo.png").is_file())
                 self.assertTrue((includes / "usr/share/plymouth/themes/stitchreaperos/wallpaper.png").is_file())
+                self.assertTrue((includes / "usr/share/stitchreaperos/help/index.html").is_file())
+                for slug in ("gem", "qaz-academy", "stitchrip", "system", "vera"):
+                    self.assertTrue(
+                        (includes / "usr/share/applications" / f"stitchreaperos-help-{slug}.desktop").is_file()
+                    )
+                help_wrapper = includes / "usr/local/bin/stitchreaperos-help"
+                self.assertTrue(help_wrapper.is_file())
+                self.assertTrue(os.access(help_wrapper, os.X_OK))
                 helper = includes / "usr/share/calamares/helpers/calamares-bootloader-config"
                 self.assertTrue(helper.is_file())
                 self.assertTrue(os.access(helper, os.X_OK))

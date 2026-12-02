@@ -1,0 +1,491 @@
+{
+ "schema": 1,
+ "planning_authority": "documentation/00_MASTER_PLAN.md",
+ "registry_role": "application status and evidence; not a work sequence",
+ "updated": "2026-11-17",
+  "policy": {
+    "approval_gate": "Approved only when the entry point, package tests, syntax checks, error-path coverage, interactive-surface evidence and the approved surface's blocker state all pass.",
+    "canonical_rule": "Canonical source stays in its package. applications/ holds status documents and migration slots, never a second copy of the implementation.",
+    "migration_rule": "Copy by allow-list only after approval; update linux/migration/manifest.json when a payload is actually staged; rerun the app's own check in the target."
+  },
+  "apps": [
+    {
+      "id": "stitchrip",
+      "name": "StitchRIP terminal",
+      "tier": "approved",
+      "kind": "terminal",
+      "version": "0.4.0",
+      "canonical_path": "stitchreaperos",
+      "app_doc": "applications/approved/stitchrip/APP.md",
+      "approved_surfaces": [
+        "terminal emulator and cell screen",
+        "real PTY session and StitchRIP shell",
+        "46 built-in commands, pipelines, scripts and VFS namespace",
+        "deterministic boot frames",
+        "session authority interfaces used by the Godot shell"
+      ],
+      "excluded_surfaces": [],
+      "verification": [
+        {
+          "command": "python3 -m unittest discover -s stitchreaperos/tests -t .",
+          "result": "pass",
+          "detail": "532 tests, no failures"
+        },
+        {
+          "command": "python3 -m stitchreaperos.terminal --headless --send 'ver' --timeout 8",
+          "result": "pass",
+          "detail": "real default shell rendered StitchRIP 0.4.0"
+        },
+        {
+          "command": "python3 -m compileall -q stitchreaperos",
+          "result": "pass",
+          "detail": "byte-compiles cleanly"
+        },
+        {
+          "command": "make test",
+          "result": "pass",
+          "detail": "aggregate suite's StitchRIP section passed"
+        }
+      ],
+      "limits": [
+        "Mouse reporting (DEC 1000-1006) is parsed and ignored.",
+        "ANSI insert mode and tab stops are not implemented.",
+        "Readline redraw of a command longer than one visual line can leave fragments.",
+        "An external stage in a mixed pipeline is not interactive.",
+        "Redirection and globbing are delegated to the host shell.",
+        "No sixel, kitty graphics or hyperlinks; Windows has no PTY path."
+      ],
+      "blockers": [],
+      "next": [
+        "No code work is required for this approval; migrate with the existing Linux allow-list when that step is authorized."
+      ]
+    },
+    {
+      "id": "qaz-academy",
+      "name": "QAZ Academy",
+      "tier": "approved",
+      "kind": "learning-application",
+      "version": "5.4.93",
+      "canonical_path": "qaz_academy",
+      "app_doc": "applications/approved/qaz-academy/APP.md",
+      "approved_surfaces": [
+        "catalog, syllabus and 374 lesson packs",
+        "offline single-file explorer and language-art studio",
+        "CLI, validators and retrieval",
+        "four-catalog projection with typed edges",
+        "assessment, method and domain design stores",
+        "mathematics workbook bridge"
+      ],
+      "excluded_surfaces": [],
+      "verification": [
+        {
+          "command": "python3 -m unittest discover -s qaz_academy/tests -t .",
+          "result": "pass",
+          "detail": "200 tests, no failures"
+        },
+        {
+          "command": "python3 -m qaz_academy validate",
+          "result": "pass",
+          "detail": "0 errors, 0 warnings"
+        },
+        {
+          "command": "python3 -m qaz_academy catalogs",
+          "result": "pass",
+          "detail": "374 knowledge, 374 skills, 121 methods, 4 roadmaps; 1,118 typed edges; 0 integrity errors"
+        },
+        {
+          "command": "python3 -m qaz_academy stats",
+          "result": "pass",
+          "detail": "4 tracks, 121 modules, 374 lessons, 373.2 learner hours"
+        },
+        {
+          "command": "python3 -m qaz_academy assessments --check && python3 -m qaz_academy methods --check && python3 -m qaz_academy domains --check",
+          "result": "pass",
+          "detail": "8 assessment designs, 8 methods, 21 domains / 224 subtopics; 0 errors"
+        },
+        {
+          "command": "python3 -m compileall -q qaz_academy",
+          "result": "pass",
+          "detail": "byte-compiles cleanly"
+        },
+        {
+          "command": "real Chromium (Freebuff Cloud browser, 1280x720): /qaz-academy search, lesson dialog, progress, language-art save/export",
+          "result": "pass",
+          "detail": "374 -> 1 lesson for 'Hear the First Sound'; 8,814-char dialog; 1/374 progress persisted after reload; 36 art cards; ART-001 saved and exported with definition; evidence in applications/evidence/browser-results.json and qaz-language-art.json"
+        }
+      ],
+      "limits": [
+        "The catalog is authored, not subject-specialist reviewed; every lesson remains a review candidate.",
+        "103 of 224 charter subtopics remain explicit gaps; 121 map to lessons (22 full, 99 partial).",
+        "No claim of learning gains; this is curriculum architecture and authored content.",
+        "No native-speaker verification of bilingual forms and no audio."
+      ],
+      "blockers": [],
+      "next": [
+        "Content review and learner pilots remain open, but they are curriculum maturity gates rather than application failures."
+      ]
+    },
+    {
+      "id": "vera-bishop",
+      "name": "Vera Bishop core",
+      "tier": "approved",
+      "kind": "agent-library-and-terminal",
+      "version": "5.2.54",
+      "canonical_path": "vera_bishop",
+      "app_doc": "applications/approved/vera-bishop/APP.md",
+      "approved_surfaces": [
+        "deterministic tick, senses, affect, cognition and action",
+        "codex, memory lifecycle and consolidation",
+        "terminal demo and StitchRIP builtin",
+        "QAZ-scoped binding",
+        "body rig contract and scene wiring checks"
+      ],
+      "excluded_surfaces": [
+        "Godot avatar and session shell (tracked separately as godot-session)",
+        "3D panel visual and motion review",
+        "any surface that requires a running Godot 4.3 binary"
+      ],
+      "verification": [
+        {
+          "command": "python3 -m unittest discover -s vera_bishop/tests -t .",
+          "result": "pass",
+          "detail": "718 tests, 5 skipped; all skips are sympy-only"
+        },
+        {
+          "command": "python3 -m vera_bishop.tools.verify_godot_rig",
+          "result": "pass",
+          "detail": "39 bones, bind error 4.98e-07 m, jaw isolation -0.0404 m, 7 face bones, scene references OK"
+        },
+        {
+          "command": "python3 -m vera_bishop.tools.mirror_check",
+          "result": "pass",
+          "detail": "235 files identical between vera_bishop and split_repos/vera-bishop"
+        },
+        {
+          "command": "python3 -m vera_bishop.tools.catalog_map --check",
+          "result": "pass",
+          "detail": "374/374 lessons mapped, 0 unmapped"
+        },
+        {
+          "command": "python3 -m vera_bishop.leaves.headless --ticks 2",
+          "result": "pass",
+          "detail": "the loop ran and wrote lifecycle state"
+        },
+        {
+          "command": "python3 -m compileall -q vera_bishop",
+          "result": "pass",
+          "detail": "byte-compiles cleanly"
+        }
+      ],
+      "limits": [
+        "Five algebra tests skip because sympy is not installed in this environment.",
+        "The Python core is approved; the Godot body and 3D panel are not.",
+        "Blinking is an eye-and-lash squash; fingers have one bone each, so pip/dip are intent-only."
+      ],
+      "blockers": [],
+      "next": [
+        "The excluded Godot surface must pass its own gate before its files are migrated as part of the desktop."
+      ]
+    },
+    {
+      "id": "reference-desktop",
+      "name": "Reference desktop",
+      "tier": "approved",
+      "kind": "reference-html-shell",
+      "version": "0.1.0",
+      "canonical_path": "desktop",
+      "app_doc": "applications/approved/reference-desktop/APP.md",
+      "approved_surfaces": [
+        "reference HTML shell with boot plate, dock and draggable windows",
+        "Gem calculator and topology modes",
+        "stdlib host with /api/state, /api/gem and /qaz-academy",
+        "static serving of the math workbook and art reference"
+      ],
+      "excluded_surfaces": [
+        "Godot session desktop (tracked separately as godot-session)",
+        "real PTY, login, persistence and file manager"
+      ],
+      "verification": [
+        {
+          "command": "make desktop-test",
+          "result": "pass",
+          "detail": "7 tests pass; routes return 200 and traversal attempts return 404"
+        },
+        {
+          "command": "python3 desktop/host.py --check",
+          "result": "pass",
+          "detail": "state payload emitted without starting a server"
+        },
+        {
+          "command": "node --check desktop/*.js",
+          "result": "pass",
+          "detail": "desktop JavaScript parses"
+        },
+        {
+          "command": "real Chromium (Freebuff Cloud browser, 1280x720): desktop drag/focus/touch and Gem calculator/topology/settings",
+          "result": "pass",
+          "detail": "focus z-order switched 22 -> 24; mouse drag (8,130) -> (88,209); touch opened and dragged Reference (8,174) -> (68,248); Gem 7+8=15; topology pointer/keyboard/touch changed rotation; settings opened and 33 subjects loaded; evidence in applications/evidence/browser-results.json"
+        }
+      ],
+      "limits": [
+        "This is a reference shell, not the Godot session desktop.",
+        "It has no PTY, login, persistence, file manager or 3D avatar.",
+        "Interaction was checked functionally at 1280x720 in Chromium; visual composition and motion polish were not reviewed with screenshots."
+      ],
+      "blockers": [],
+      "next": [
+        "Keep it as the scriptable reference; do not present it as the finished OS chrome."
+      ]
+    },
+    {
+      "id": "math-engine",
+      "name": "QAZ mathematics engine",
+      "tier": "approved",
+      "kind": "generator-and-static-workbook",
+      "version": "3.0.0",
+      "canonical_path": "math_engine",
+      "app_doc": "applications/approved/math-engine/APP.md",
+      "approved_surfaces": [
+        "v1/v2/v3 workbook generators",
+        "four audit harnesses",
+        "machine-readable workbook catalog",
+        "QAZ Academy math bridge"
+      ],
+      "excluded_surfaces": [],
+      "verification": [
+        {
+          "command": "cd math_engine && npm test",
+          "result": "pass",
+          "detail": "v1/v2/v3 audits and semantic audit pass; 11 bridge tests pass"
+        },
+        {
+          "command": "node math_engine/audit_v3.js",
+          "result": "pass",
+          "detail": "33 subjects, 218 templates, 65,400 runs, 2,100 arithmetic checks, no structural defects"
+        },
+        {
+          "command": "node math_engine/audit_v3_semantics.js",
+          "result": "pass",
+          "detail": "15,750 semantic checks passed"
+        }
+      ],
+      "limits": [
+        "It is a generator/library plus static workbook page, not a standalone server.",
+        "Visual layout and print output were not reviewed in a browser in this audit."
+      ],
+      "blockers": [],
+      "next": [
+        "Keep the bridge contract green when the QAZ catalog changes."
+      ]
+    },
+    {
+      "id": "qaz-persona",
+      "name": "QAZ Persona",
+      "tier": "approved",
+      "kind": "persona-library",
+      "version": "split checkout",
+      "canonical_path": "split_repos/qaz-persona",
+      "app_doc": "applications/approved/qaz-persona/APP.md",
+      "approved_surfaces": [
+        "P01 identity, voice and the two boundaries",
+        "P03 tutor loop",
+        "P06 ROE-first simulated lab",
+        "P04 QAZ/Vera scope contract",
+        "P02 session core",
+        "P05 academy adapter",
+        "P07 teaching session"
+      ],
+      "excluded_surfaces": [],
+      "verification": [
+        {
+          "command": "cd split_repos/qaz-persona && python3 -m unittest discover -s tests -t .",
+          "result": "pass",
+          "detail": "107 tests, no failures"
+        }
+      ],
+      "limits": [
+        "This is a separate checkout, not a top-level package.",
+        "The StitchRIP binding lives in vera_bishop/limbs/qaz.py, not in this checkout.",
+        "It is a library/session surface, not a UI."
+      ],
+      "blockers": [],
+      "next": [
+        "Keep the persona and Vera memory scopes separate when the session binding is migrated."
+      ]
+    },
+    {
+      "id": "godot-session",
+      "name": "Godot session shell",
+      "tier": "approved",
+      "kind": "desktop-session-shell",
+      "version": "unreleased",
+      "canonical_path": "vera_bishop/limbs/godot_project",
+      "app_doc": "applications/approved/godot-session/APP.md",
+      "approved_surfaces": [
+        "Boot to login, desktop, real terminal, QAZ, Vera panel and logout at 1280x720",
+        "Window drag, resize, focus/raise and terminal/QAZ/Vera title bars",
+        "Real StitchRIP PTY input, output and resize",
+        "Vera 620x650 panel with unclipped eight-line status, live 3D body and kill switch",
+        "Six-second live 3D motion window with 13 samples, 17 bridge frames and four captures"
+      ],
+      "excluded_surfaces": [
+        "Cloth dynamics and GPU/software-render quality review",
+        "Real GPU/audio and hardware input review"
+      ],
+      "verification": [
+        {
+          "command": "python3 -m vera_bishop.tools.verify_godot_rig",
+          "result": "pass",
+          "detail": "scene references and 39-bone contract pass without an engine"
+        },
+        {
+          "command": ".tools/godot/Godot_v4.3-stable_linux.x86_64 --version",
+          "result": "pass",
+          "detail": "4.3.stable.official.77dcf97d8"
+        },
+        {
+          "command": "for name in avatar shell terminal reconnect qaz vera vera3d; do .tools/godot/Godot_v4.3-stable_linux.x86_64 --headless --path vera_bishop/limbs/godot_project --script res://os/tests/smoke_$name.gd; done",
+          "result": "pass",
+          "detail": "7/7 smokes exit 0; all OS_SMOKE lines recorded in applications/evidence/godot-smokes-2026-11-17/"
+        },
+        {
+          "command": "VISUAL_OUT=applications/evidence/godot-visual-2026-11-17 DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe .tools/godot/Godot_v4.3-stable_linux.x86_64 --path vera_bishop/limbs/godot_project --display-driver x11 --rendering-driver opengl3 --script res://os/tests/capture_visual.gd",
+          "result": "pass",
+          "detail": "7 PNGs at 1280x720; VISUAL_AVATAR bounds=(1.027288, 1.943648, 0.436211); Xvfb + Mesa llvmpipe fixture capture"
+        },
+        {
+          "command": "python3 -m stitchreaperos.session --home /tmp/godot-live-home --vera-3d --no-godot; VISUAL_OUT=applications/evidence/godot-interaction-2026-11-17 .tools/godot/Godot_v4.3-stable_linux.x86_64 --path vera_bishop/limbs/godot_project --display-driver x11 --rendering-driver opengl3 --script res://os/tests/capture_interaction.gd",
+          "result": "pass",
+          "detail": "Latest live rerun: 11 PNGs at 1280x720; boot/login/desktop/terminal/QAZ/Vera/logout; drag (244,92)->(320,120); resize 960x600->700x500 with PTY size 24 70; terminal close exit_status=0 clean=true method=exit; panel 620x650 with 8/8 status lines; six-second 3D window 13 samples/17 frames/1.70 units/four poses/four captures; skirt_bones=0; kill bridge disconnected frames 17->18; evidence in applications/evidence/godot-interaction-2026-11-17/"
+        }
+      ],
+      "limits": [
+        "The headless smokes use Godot's dummy renderer; the mesh warnings are expected.",
+        "The live pass used Xvfb and Mesa llvmpipe with synthetic Godot input events delivered to the real controls.",
+        "The six-second 3D window proves bridge/rig continuity with 13 samples, 17 frames, 1.70 units and four poses; the shipping 39-bone scene has no cloth/skirt simulation (skirt_bones=0), so the cape/skirt are rigid to the hips and cloth quality is absent, not merely unverified.",
+        "Mesa llvmpipe is software rendering; it cannot support a defensible material, shadow, anti-aliasing, cloth-intersection or GPU-quality review. Two late motion captures are also visually occluded by a room pillar.",
+        "The Linux ISO boot, Android host and hardware packaging remain separate gates."
+      ],
+      "blockers": [],
+      "next": [
+        "Treat the six-second motion window as bridge/rig continuity evidence; keep cloth dynamics, GPU rendering quality and audio as follow-on gates, and do not duplicate source into the approved migration slot.",
+        "Keep this approved Godot shell frozen as reference, regression evidence and fallback while the source-only PC-first UE5 migration under ue5/ is evaluated; do not delete it or transfer its approval."
+      ]
+    },
+    {
+      "id": "linux-os",
+      "name": "Linux OS image",
+      "tier": "incomplete",
+      "kind": "os-image-and-installer",
+      "version": "0.1.0",
+      "canonical_path": "linux",
+      "app_doc": "applications/incomplete/linux-os/APP.md",
+      "approved_surfaces": [],
+      "excluded_surfaces": [],
+      "verification": [
+        {
+          "command": "make linux-test",
+          "result": "pass",
+          "detail": "24 tests, 2 skipped because Playwright is not installed; the two browser tests skip explicitly and are not counted as passes"
+        },
+        {
+          "command": "make -C linux status",
+          "result": "pass",
+          "detail": "status: healthy on the staged GNOME payload; payload 0.1.0, host, catalog 4/121/374, Vera 5.2.54, QAZ 5.4.93 and StitchRIP 0.4.0 all pass"
+        },
+        {
+          "command": "make package-check",
+          "result": "pass",
+          "detail": "Linux tarball, portable zip and Debian package targets are READY; Android APK is blocked"
+        },
+        {
+          "command": "find linux/build -maxdepth 3 -type f",
+          "result": "skip",
+          "detail": "no built ISO was found; staging recipes exist, boot artifact does not"
+        }
+      ],
+      "limits": [
+        "The app matrix is staged, not wired: no app has been launched in a Linux session.",
+        "The two staged-host browser tests need the workspace-local Chromium prefix and Playwright; both pass with that prefix, but no Linux-session launch exists."
+      ],
+      "blockers": [
+        "No ISO was built or booted; there is no root/live-build/QEMU boot proof.",
+        "No clean-machine boot reaches the desktop or installer."
+      ],
+      "next": [
+        "Build the Debian 13 live image, boot it under QEMU, reach the desktop and run the installer once.",
+        "Launch each staged app from a Linux session and record it before moving entries from staged to wired."
+      ]
+    },
+    {
+      "id": "android-host",
+      "name": "Android read-only host",
+      "tier": "incomplete",
+      "kind": "android-host",
+      "version": "unreleased",
+      "canonical_path": "android_host",
+      "app_doc": "applications/incomplete/android-host/APP.md",
+      "approved_surfaces": [],
+      "excluded_surfaces": [],
+      "verification": [
+        {
+          "command": "python3 -m vera_bishop.tools.android_probe",
+          "result": "skip",
+          "detail": "failed=0, skipped=3: JAVA_HOME/java not found, live wire skipped, no APK"
+        },
+        {
+          "command": "make package-check",
+          "result": "fail",
+          "detail": "Android APK target is BLOCKED on JAVA_HOME with bin/keytool (JDK 17)"
+        }
+      ],
+      "limits": [
+        "The host is read-only by contract; writes are deferred until A02/A07 is decided.",
+        "The Python probe can report Termux capabilities, but no device run has happened."
+      ],
+      "blockers": [
+        "No JDK 17 / Android SDK / kotlinc, so no APK is built.",
+        "No APK at build/android/vera-host.apk.",
+        "No handset or emulator test; /dev/kvm is unavailable."
+      ],
+      "next": [
+        "Build and sign the APK on a host with the Android toolchain, then run the wire checks against a real device.",
+        "Keep the storage root parameterized and read-only until the mount decision is recorded."
+      ]
+    },
+    {
+      "id": "dictionary-pack",
+      "name": "Offline visual dictionary pilot",
+      "tier": "incomplete",
+      "kind": "data-pack",
+      "version": "v1.7 / v1.8 pilot",
+      "canonical_path": "dictionary_pack",
+      "app_doc": "applications/incomplete/dictionary-pack/APP.md",
+      "approved_surfaces": [],
+      "excluded_surfaces": [],
+      "verification": [
+        {
+          "command": "python3 dictionary_pack/check.py",
+          "result": "pass",
+          "detail": "8 files, 2,196,022 bytes; both coverage CSVs match the re-recorded canonical LF hashes"
+        },
+        {
+          "command": "git show HEAD:dictionary_pack/v1_7/coverage.csv | sha256sum",
+          "result": "pass",
+          "detail": "HEAD and both snapshots are byte-identical to the canonical files; the old record was six CR bytes larger per CSV"
+        }
+      ],
+      "limits": [
+        "Five representative A-headwords only; not a complete dictionary.",
+        "Native-speaker review is still pending.",
+        "No application imports it; the academy cites it as a source."
+      ],
+      "blockers": [
+        "The pack remains a pilot with five headwords and no native-speaker review."
+      ],
+      "next": [
+        "Expand beyond the five-headword pilot and complete native-speaker review before treating it as a finished dictionary."
+      ]
+    }
+  ]
+}

@@ -34,15 +34,15 @@ or fetches anything: the pack is offline by construction.
 | File | Bytes | sha256 (first 12) |
 |---|---:|---|
 | `build_v1_8.py` | 10,608 | `6f18dafbe5e8` |
-| `v1_7/coverage.csv` | 1,048 | `2dc50b877331` |
+| `v1_7/coverage.csv` | 1,042 | `ea9d56de3525` |
 | `v1_7/pack.json` | 951,240 | `ccdc59721f4a` |
 | `v1_7/pack.md` | 71,286 | `3bd87a199a2f` |
 | `v1_7/quality_review.md` | 3,525 | `3bc782adc37b` |
 | `v1_8/english_first_visual_dictionary_offline_pilot_v1_8.json` | 1,156,481 | `dc185378787f` |
-| `v1_8/english_first_visual_dictionary_offline_pilot_v1_8_translation_coverage.csv` | 594 | `cf1722de4773` |
+| `v1_8/english_first_visual_dictionary_offline_pilot_v1_8_translation_coverage.csv` | 588 | `80aa730a0dae` |
 | `v1_8/v1_8_validation_report.md` | 1,252 | `64d522689e69` |
 
-Total 2,196,034 bytes across 8 files.
+Total 2,196,022 bytes across 8 files.
 
 ## Check it
 

@@ -1,0 +1,13 @@
+# StitchReaperOS Linux — live init and local services
+# Debian 13.8 trixie. One group per list; validated by `make package-groups`.
+
+systemd
+systemd-sysv
+dbus
+live-boot
+live-boot-initramfs-tools
+live-config
+live-config-systemd
+sudo
+polkitd
+pkexec

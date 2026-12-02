@@ -6,8 +6,12 @@ documents that quote totals. Frozen v5.2.0 totals are the only historical values
 allowed, through the explicit ``FROZEN`` allowlist.
 
 Historical release notes and changelogs quote superseded totals and are not
-current-count documents. Run this through ``make docs-check``; the preceding
-``build_all.py --check`` refuses a tree with unstaged changes.
+current-count documents. The ``Unreleased`` section of
+``qaz_academy/CHANGELOG.md`` is the exception: its current totals are checked,
+while its older release sections remain historical. Run this through
+``make docs-check``. The preceding ``build_all.py --check`` renders a local
+working tree and reports its uncommitted inputs; CI and
+``make docs-check-strict`` require a clean Git index.
 
     python docs/check_counts.py
 """
@@ -19,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VOLUMES = ROOT / "docs" / "volumes"
+CHANGELOG = "qaz_academy/CHANGELOG.md"
 DOCUMENTS = (
     "README.md",
     "MASTER_ROADMAP.md",
@@ -36,7 +41,12 @@ DOCUMENTS = (
     "qaz_academy/README.md",
     "qaz_academy/docs/catalog/CURRICULUM.md",
     "qaz_academy/docs/RELEASE_A_PILOT.md",
+    CHANGELOG,
 )
+
+# Only the top section of the changelog is current. The rest records released
+# totals and must not be compared with the live catalog.
+CURRENT_SECTIONS = {CHANGELOG: "Unreleased"}
 
 # The frozen v5.2.0 snapshot is the only historical total allowed anywhere in
 # these current documents.
@@ -92,6 +102,21 @@ def _display(kind: str, value: int | float) -> str:
 
 def _line(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
+
+
+def _scanned_text(document: str, text: str) -> str:
+    """Limit a sectioned document to its current section, preserving lines."""
+    heading = CURRENT_SECTIONS.get(document)
+    if heading is None:
+        return text
+    match = re.search(rf"(?m)^## {re.escape(heading)}\b.*$", text)
+    if match is None:
+        raise ValueError(f"no '## {heading}' section")
+    following = re.search(r"(?m)^## ", text[match.end():])
+    end = match.end() + following.start() if following else len(text)
+    # Blank out the preamble instead of slicing it away so error line numbers
+    # still refer to the real changelog.
+    return "\n" * text.count("\n", 0, match.start()) + text[match.start():end]
 
 
 def _count_matches(text: str):
@@ -153,8 +178,9 @@ def main() -> int:
     texts: dict[str, str] = {}
     for document in DOCUMENTS:
         try:
-            texts[document] = (ROOT / document).read_text(encoding="utf-8")
-        except OSError as error:
+            text = (ROOT / document).read_text(encoding="utf-8")
+            texts[document] = _scanned_text(document, text)
+        except (OSError, ValueError) as error:
             errors.append(f"{document}: {error}")
 
     for document, text in texts.items():

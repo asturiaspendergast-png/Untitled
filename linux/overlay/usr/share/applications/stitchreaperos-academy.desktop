@@ -8,4 +8,6 @@ Exec=stitchreaperos-open academy
 Icon=applications-education
 Terminal=false
 Categories=Education;
+X-KDE-Shortcuts=Meta+Shift+A
+X-StitchReaper-Id=academy
 StartupNotify=true

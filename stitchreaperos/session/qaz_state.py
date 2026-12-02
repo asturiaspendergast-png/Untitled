@@ -367,12 +367,10 @@ class QazStateStore:
         event_kind: str = "",
     ) -> QazStateError:
         details: dict[str, Any] = {"request_id": request_id}
-        if event_type:
-            details["existing_event"] = str(existing.get("event", ""))
-            details["requested_event"] = event_type
-        if event_kind:
-            details["existing_kind"] = str(existing.get("kind", ""))
-            details["requested_kind"] = event_kind
+        for field, value in (("event", event_type), ("kind", event_kind)):
+            if value:
+                details[f"existing_{field}"] = str(existing.get(field, ""))
+                details[f"requested_{field}"] = value
         return QazStateError(
             "request_id_conflict",
             "that request id belongs to a different learner-state event",

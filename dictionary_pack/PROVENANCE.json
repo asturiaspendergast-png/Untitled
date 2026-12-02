@@ -6,9 +6,9 @@
    "sha256": "6f18dafbe5e8155726aa508c4c1ba1d5facff78a04b67186c5b9655f84b04510"
   },
   {
-   "bytes": 1048,
+   "bytes": 1042,
    "path": "v1_7/coverage.csv",
-   "sha256": "2dc50b87733177030ba07b86a1844a268c89f0494dfa71ee6f0623a36aca73d9"
+   "sha256": "ea9d56de3525586cb383b5641062acd0de161167b283dd801ff6f5beeccd9322"
   },
   {
    "bytes": 951240,
@@ -31,9 +31,9 @@
    "sha256": "dc185378787f079dcb75be9b15f86f7708b21a7db9b418799437619d6db16fce"
   },
   {
-   "bytes": 594,
+   "bytes": 588,
    "path": "v1_8/english_first_visual_dictionary_offline_pilot_v1_8_translation_coverage.csv",
-   "sha256": "cf1722de477338cae0b080efbf2836170febfaf4e2b2fd6e708be2941b997997"
+   "sha256": "80aa730a0dae2727dec3477013fb0da8472925f940a73b5969cc30e62986015f"
   },
   {
    "bytes": 1252,

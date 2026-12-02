@@ -1,0 +1,15 @@
+# StitchReaperOS Linux — local app runtime and tools
+# Debian 13.8 trixie. One group per list; validated by `make package-groups`.
+# QAZ Programming L3 and StitchRIP's host-shell workflow require git.
+
+git
+python3
+curl
+less
+nano
+ca-certificates
+xdg-utils
+xdg-user-dirs
+chromium
+gvfs
+udisks2

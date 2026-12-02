@@ -1,0 +1,6 @@
+# StitchReaperOS default keyboard (config/locale-defaults.json).
+XKBMODEL="pc105"
+XKBLAYOUT="us"
+XKBVARIANT=""
+XKBOPTIONS=""
+BACKSPACE="guess"

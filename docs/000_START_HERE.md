@@ -1,6 +1,11 @@
 # 000 — Start here
 
-This directory is the single readable account of the StitchReaperOS / Vera Bishop /
+> **Historical estate description (2026-11).** This set describes what exists; it does
+> not order work. Current planning: [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md).
+> Counts in the volumes are as of their dates; the verified baseline is in
+> [documentation/01_PROJECT_REGISTER.md](../documentation/01_PROJECT_REGISTER.md).
+
+This directory is the readable account of the StitchReaperOS / Vera Bishop /
 QAZ estate. It exists because the project's knowledge is real but scattered across
 42 control documents, 11 academy docs, 5 Vera docs, two frozen snapshots, a Drive
 corpus, a Notion workspace and a raw intake folder — and a reader cannot tell from
@@ -14,6 +19,7 @@ missing.
 
 | If you want to know | Read |
 |---|---|
+| What to do next, and in what order | [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md) |
 | What the folder structure is and why | Volume 1, Hierarchies |
 | What scaffolding exists and what is missing | Volume 2, Scaffoldings |
 | What the tree literally contains | Volume 3, Trees |
@@ -61,12 +67,16 @@ make docs          # or: python docs/build_all.py
 To prove the set matches the tree without touching it:
 
 ```bash
-make docs-check    # or: python docs/build_all.py --check
+make docs-check         # local working-tree verification
+make docs-check-strict  # clean Git-index verification
 ```
 
 `--check` renders every part in memory, compares it byte for byte with the file
 on disk, names any part that is missing or stale, and exits 1. It writes
-nothing, so it cannot paper over the drift it was asked to report.
+nothing, so it cannot paper over the drift it was asked to report. Local
+`make docs-check` renders the working tree and names its uncommitted tracked
+inputs; CI environments automatically require a clean index. A stale generated
+part, a count drift or a malformed input still fails in either mode.
 
 ### Putting a pull in
 
@@ -93,7 +103,7 @@ mixing them:
    QAZ 3.0 charter, the Workspace5 tree, the GROK log, the novel archive.
 2. **Notion** holds the learning-science layer — four catalogs, node specification,
    prerequisite graph, learner state, event ledger, eligibility rules.
-3. **GitHub** holds what runs — the Academy catalog and 360 packs, the mathematics
+3. **GitHub** holds what runs — the Academy catalog and 374 packs, the mathematics
    engine, the StitchReaperOS terminal, the Vera package, four split repositories.
 
 The gap between them is not missing content. It is missing connective scaffolding,
@@ -114,6 +124,6 @@ which Volume 2 enumerates as G1–G12.
 ## What this set does not do
 
 - It does not replace the control documents; it indexes and reconciles them.
-- It does not claim the curriculum is correct — 360 lessons remain review candidates.
+- It does not claim the curriculum is correct — 374 lessons remain review candidates.
 - It does not claim the Drive is fully enumerated; 6–9 further API passes remain.
 - It does not contain a secret, a token or a credential, and never will.

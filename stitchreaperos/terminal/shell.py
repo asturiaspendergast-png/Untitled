@@ -960,8 +960,13 @@ class Shell:
             prompt = f" {percent:>3}%  space/enter/q  {source} "
             self.out.write("\r" + self.inverse(prompt[:self.cols]) + "\x1b[K")
             self.out.flush()
+            resized = self.resize_count
             key = self.read_key()
             self.out.write("\r\x1b[K")
+            if self.resize_count != resized:
+                # The stale page above the prompt was measured at the old
+                # height; clear it so the new page starts at the top.
+                self.out.write("\x1b[2J\x1b[H")
             self.out.flush()
             if key in ("q", "Q", "\x1b", ""):
                 break

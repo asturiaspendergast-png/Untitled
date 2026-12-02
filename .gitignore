@@ -8,6 +8,18 @@ htmlcov/
 .DS_Store
 node_modules/
 
+# UE5 migration generated output
+ue5/build/
+ue5/Binaries/
+ue5/Intermediate/
+ue5/Saved/
+ue5/DerivedDataCache/
+ue5/Content/*
+!ue5/Content/README.md
+!ue5/Content/Vera/
+ue5/Content/Vera/*
+!ue5/Content/Vera/README.md
+
 # downloaded Drive content (manuscript metadata, not for publication)
 drive_dl/
 
@@ -39,8 +51,10 @@ artifacts/verify/parts_037.psv
 /vera_src/*
 !/vera_src/README.md
 
-# Derived catalog export (`make export`).
+# Derived catalog export (`make export`) and packaged artifacts
+# (`python3 scripts/package.py ...`).
 /build/
+/dist/
 
 # Packaging metadata written by `pip install .`
 *.egg-info/
@@ -50,3 +64,12 @@ artifacts/verify/parts_037.psv
 
 # Generated session boot frames (recreate with `make boot-frames`).
 vera_bishop/limbs/godot_project/os/assets/boot/
+
+# Local tool caches, clone copies and downloaded archives (not source)
+/.tools/
+/tmp/
+/Untitled_everything_*.zip
+/artifacts/ci_clean_clone/
+/artifacts/.audit_deps/
+/artifacts/*.tar.gz
+/artifacts/*.bundle

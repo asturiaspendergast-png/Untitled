@@ -1,9 +1,13 @@
 # Ratification — 2026-10-25
 
-What is actually built, what is only written down, what was eliminated, and the
-order the rest gets done in. This is the master checklist; `MASTER_ROADMAP.md`
-remains the long-form plan and this document **ratifies or corrects** it rather
-than replacing it.
+> **HISTORICAL — superseded build-status record.** Current status:
+> [documentation/01_PROJECT_REGISTER.md](../documentation/01_PROJECT_REGISTER.md).
+> Current planning: [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md).
+> This checklist recorded what was built on 2026-10-25; it is not current authority.
+
+What was built on 2026-10-25, what was only written down, what was eliminated, and the
+order the rest got done in. It **ratified or corrected** `MASTER_ROADMAP.md` at the
+time rather than replacing it; both are now historical.
 
 Every claim below carries either a command that was run or a file that can be
 opened. Anything that could not be checked is listed as unchecked.

@@ -1,8 +1,10 @@
-"""Invariants for the CI workflows.
+"""Invariants for the CI workflow.
 
-The workflows that run for pull requests must remain unprivileged, and no
-workflow may use pull_request_target. The Linux browser check runs on pushes and
-manual dispatch; its pull-request companion is linux-pr.yml.
+`.github/workflows/check.yml` is the only workflow. It runs the clean-checkout
+release gate on both supported Pythons and the staged QAZ browser suite in the
+Playwright container, so every suite is covered once per push and pull request.
+Workflows that run for pull requests must stay unprivileged, and no workflow may
+use pull_request_target.
 
 The project has no YAML runtime dependency, so this parses only the top-level
 mapping shapes these files use and fails loudly if a file stops using them.
@@ -16,8 +18,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = ROOT / ".github" / "workflows"
-
-PR_ONLY_WORKFLOWS = ("actionlint.yml", "linux-pr.yml")
 
 
 def read(name: str) -> str:
@@ -116,34 +116,30 @@ def permissions(text: str) -> dict[str, str]:
 
 
 class WorkflowInvariantTests(unittest.TestCase):
-    def test_linux_workflow_never_runs_on_a_pull_request(self) -> None:
-        text = read("linux.yml")
-        body = without_comments(text)
-        self.assertNotIn("pull_request", body)
-        self.assertIn("workflow_dispatch", triggers(text))
-        self.assertIn("push", triggers(text))
+    def test_check_workflow_is_the_only_workflow(self) -> None:
+        self.assertEqual(workflow_names(), ["check.yml"])
 
-    def test_pr_only_workflows_trigger_only_on_pull_request(self) -> None:
-        for name in PR_ONLY_WORKFLOWS:
-            with self.subTest(workflow=name):
-                text = read(name)
-                self.assertEqual(triggers(text), {"pull_request"})
-                self.assertNotIn("pull_request_target", without_comments(text))
+    def test_check_workflow_covers_every_trigger(self) -> None:
+        self.assertEqual(
+            triggers(read("check.yml")),
+            {"push", "pull_request", "workflow_dispatch"},
+        )
 
-    def test_linux_pr_suite_uses_container_without_host_installs(self) -> None:
-        text = read("linux-pr.yml")
-        self.assertIn("container:", text)
+    def test_check_workflow_runs_the_gate_and_the_browser_suite(self) -> None:
+        text = read("check.yml")
+        self.assertIn("make release-gate", text)
         self.assertIn("mcr.microsoft.com/playwright/python:", text)
-        self.assertIn("python -m unittest discover -s tests -t . -v", text)
+        self.assertIn("test_qaz_academy_browser.py", text)
+        self.assertIn('QAZ_BROWSER_REQUIRED: "1"', text)
         self.assertNotIn("--with-deps", text)
         self.assertNotIn("playwright install", text)
 
+    def test_check_workflow_installs_sympy_for_the_algebra_tests(self) -> None:
+        self.assertIn('"sympy>=1.12"', read("check.yml"))
+
     def test_every_pull_request_workflow_stays_unprivileged(self) -> None:
         found = pull_request_workflows()
-        self.assertTrue(
-            {"check.yml", "actionlint.yml", "linux-pr.yml"} <= found.keys(),
-            found.keys(),
-        )
+        self.assertEqual(set(found), {"check.yml"})
         for name in found:
             with self.subTest(workflow=name):
                 text = read(name)

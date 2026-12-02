@@ -1,23 +1,24 @@
 # The clean-checkout release gate.
 #
-# A fresh checkout contains only tracked files. This job runs the same
-# `make release-gate` command a developer can run locally, covering the Vera,
-# Stitch, QAZ, desktop, Linux, docs and workflow suites. The Linux browser tests
-# skip when Playwright is absent; the dedicated linux.yml and linux-pr.yml
-# workflows install that dependency and run them explicitly.
+# A fresh checkout contains only tracked files. This is the only workflow: the
+# `release-gate` job runs `make release-gate` (Vera, Stitch, QAZ, desktop, Linux,
+# docs and workflow checks) on both supported Pythons, installing the optional
+# sympy extra so the algebra tests exercise their real path, and the `browser`
+# job runs the one suite that gate skips — the staged QAZ browser check — in the
+# Playwright container, which already carries Chromium and the libraries it needs.
 #
-# `make docs-check` now censuses Git-tracked files only, so a clone must
-# reproduce the committed volumes byte for byte. `make probes` remains outside
-# this gate because the corpus and split-repo mirror are local state.
-#
-# The Godot tests skip themselves when no binary is present, and the catalog
-# validation runs as part of the gate.
+# `make release-gate` calls `make docs-check-strict`; in CI, `make docs-check`
+# also defaults to strict because CI is set. A clone must reproduce the committed
+# volumes byte for byte. `make probes` stays outside this gate because
+# the corpus and split-repo mirror are local state. The Godot tests skip
+# themselves when no binary is present.
 
 name: release-gate
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -36,5 +37,27 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install optional test dependency
+        run: python -m pip install --disable-pip-version-check "sympy>=1.12"
       - name: Run release gate
         run: make release-gate
+
+  browser:
+    name: staged QAZ browser check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.65.2-noble
+      options: --init
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Playwright Python package
+        working-directory: linux
+        run: python -m pip install --disable-pip-version-check -r requirements-browser.txt
+      - name: Run staged QAZ browser test
+        working-directory: linux
+        env:
+          QAZ_BROWSER_REQUIRED: "1"
+        run: python -m unittest discover -s tests -p "test_qaz_academy_browser.py" -v

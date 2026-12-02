@@ -20,7 +20,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from build_volumes import (
-    OUT, ROOT, files_under, human, is_tracked, line_count, settle, size_of,
+    OUT, ROOT, files_under, human, line_count, settle, size_of,
     workspace_areas, write as _write,
 )
 
@@ -84,7 +84,13 @@ def v15_levels() -> list[Path]:
 # ------------------------------------------------------------------ Volume 100
 
 def docs_tree() -> list[Path]:
-    return sorted(path for path in (ROOT / "docs").rglob("*.md") if is_tracked(path))
+    """Every Markdown document present in this checkout, tracked or new.
+
+    The document index is an inventory of the documentation set as it exists in
+    the working tree. Strict docs-check mode separately refuses a dirty index;
+    excluding new documents here would make a valid local inventory incomplete.
+    """
+    return sorted((ROOT / "docs").rglob("*.md"))
 
 
 def v100_index() -> Path:

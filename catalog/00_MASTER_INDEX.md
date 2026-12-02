@@ -1,5 +1,9 @@
 # MASTER INDEX CATALOG — Drive + Notion
 
+> **Historical inventory, not build truth or sequence.** This catalogue records what exists in
+> Drive/Notion. Current planning: [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md).
+> Build status: [documentation/01_PROJECT_REGISTER.md](../documentation/01_PROJECT_REGISTER.md).
+
 **Compiled:** 2026-10-25 · **Root rechecked:** 2026-11-17
 **Account:** `asturiaspendergast@gmail.com` (connected handle `googledrive_tarau-torous`)
 **Notion:** two workspaces, both displayed as *Vera Bishop's Space* — `notion_unform-nobody` (primary corpus) and `notion_mighty-purga` (9 pages, near-empty)

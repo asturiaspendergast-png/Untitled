@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bootstrap a Debian 13 amd64 host for the StitchReaperOS live-build ISO.
+# Bootstrap a Debian 13.8 amd64 host for the StitchReaperOS live-build ISO.
 #
 # This installs only the ISO build prerequisites and the repository drivers
 # needed by `make iso-gnome`. QEMU/OVMF are test prerequisites for `make smoke`
@@ -38,22 +38,27 @@ if [[ "${EUID}" -ne 0 ]]; then
   fail "run as root: sudo ${BASH_SOURCE[0]}"
 fi
 if [[ ! -r /etc/os-release ]]; then
-  fail "cannot read /etc/os-release; this script requires Debian 13"
+  fail "cannot read /etc/os-release; this script requires Debian 13.8"
 fi
 
 # shellcheck disable=SC1091
 . /etc/os-release
 [[ "${ID:-}" == "debian" ]] || fail "requires Debian, found ID=${ID:-unknown}"
 case "${VERSION_ID:-}" in
-  13|13.*) ;;
+  13) ;;
   *) fail "requires Debian 13, found VERSION_ID=${VERSION_ID:-unknown}" ;;
 esac
-[[ "${VERSION_CODENAME:-}" == "trixie" ]] || fail "requires Debian 13 trixie, found codename=${VERSION_CODENAME:-unknown}"
+[[ "${VERSION_CODENAME:-}" == "trixie" ]] || fail "requires Debian 13.8 trixie, found codename=${VERSION_CODENAME:-unknown}"
+if [[ ! -r /etc/debian_version ]]; then
+  fail "cannot read /etc/debian_version; this script requires Debian 13.8"
+fi
+POINT_RELEASE="$(cat /etc/debian_version)"
+[[ "${POINT_RELEASE}" == "13.8" ]] || fail "requires Debian 13.8 (trixie point pin), found /etc/debian_version=${POINT_RELEASE}"
 
 ARCH="$(dpkg --print-architecture)"
 [[ "${ARCH}" == "amd64" ]] || fail "requires amd64 for both GRUB module sets, found ${ARCH}"
 
-printf 'Installing Debian 13 ISO build prerequisites:\n'
+printf 'Installing Debian 13.8 ISO build prerequisites:\n'
 printf '  %s\n' "${ISO_PACKAGES[@]}"
 printf 'Repository drivers:\n'
 printf '  %s\n' "${DRIVER_PACKAGES[@]}"

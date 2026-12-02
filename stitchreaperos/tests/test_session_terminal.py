@@ -120,11 +120,25 @@ class TestTerminalApp(unittest.TestCase):
     def test_default_command_skips_the_boot_chain(self):
         self.assertEqual(session_command()[-1], "--no-boot")
 
-    def test_close_terminates_the_child(self):
+    def test_close_asks_the_child_to_exit_and_reports_clean_status(self):
+        with tempfile.TemporaryDirectory() as folder:
+            app = self.app([
+                sys.executable, "-c",
+                "import sys; sys.stdin.readline(); raise SystemExit(0)",
+            ], folder)
+            result = app.close()
+        self.assertEqual(result["exit_status"], 0)
+        self.assertTrue(result["clean"])
+        self.assertEqual(result["method"], "exit")
+
+    def test_close_terminates_a_stubborn_child_and_reports_not_clean(self):
         with tempfile.TemporaryDirectory() as folder:
             app = self.app([sys.executable, "-c", "import time; time.sleep(30)"], folder)
-            app.close()
-            self.assertIsNotNone(app.session.poll())
+            result = app.close()
+        self.assertIsNotNone(app.session.poll())
+        self.assertFalse(result["clean"])
+        self.assertNotEqual(result["exit_status"], 0)
+        self.assertEqual(result["method"], "terminated")
 
 
 if __name__ == "__main__":

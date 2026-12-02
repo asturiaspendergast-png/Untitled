@@ -1,0 +1,4 @@
+# StitchReaperOS Linux — shared desktop integration
+# Debian 13.8 trixie. One group per list; validated by `make package-groups`.
+
+xdg-desktop-portal

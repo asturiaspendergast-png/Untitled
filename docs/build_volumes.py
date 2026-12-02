@@ -23,9 +23,13 @@ difference it is complaining about — which is exactly what happened before thi
 flag existed, when ``--check`` regenerated the tree and returned 0 whether or not
 anything on disk still matched.
 
-``make docs-check`` (``build_all.py --check``) refuses a tree with unstaged
-tracked changes before calling this: the census enumerates the index, and disk is
-only where the bytes are read.
+``make docs-check`` (``build_all.py --check``) first separates two questions:
+whether the working tree matches the Git index, and whether the generated parts
+match the tree. Strict mode refuses any unstaged tracked change because the
+census enumerates the index while bytes come from disk; working-tree mode
+renders those bytes, reports which tracked inputs differ, and still fails on a
+stale generated part or a broken input. CI-style runs default to strict;
+``docs-check-strict`` is the explicit clean-index gate.
 """
 
 from __future__ import annotations
@@ -39,6 +43,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "volumes"
 HEADER = (
     "> **GENERATED FILE — do not edit by hand.**\n"
+    "> **Historical generated index; not a planning authority.** Current planning:\n"
+    "> [documentation/00_MASTER_PLAN.md](../../../documentation/00_MASTER_PLAN.md).\n"
     "> Produced by `{script}`; regenerate the whole set with `make docs`.\n"
     "> Counts are recomputed from Git-tracked files, so a disagreement with a\n"
     "> hand-written document is a defect in the hand-written document.\n"
@@ -139,24 +145,35 @@ def unstaged_paths() -> list[str]:
     ]
 
 
-def report_unstaged() -> bool:
-    """Refuse a tree that does not match its index. True when it matches.
+def report_unstaged(*, strict: bool = True) -> bool:
+    """Report tracked files that differ from the index.
 
-    The census enumerates the index while the bytes come from disk, so an
-    unstaged edit makes the two disagree. That is a different failure from stale
-    volumes and needs a different instruction: stage or stash, not regenerate.
+    Strict mode refuses the tree (False). Working-tree mode renders the bytes on
+    disk and returns True, but reports the differing inputs and tells the reader
+    that strict mode would refuse. The census itself still enumerates the index;
+    this mode only separates the dirty-input warning from generated-part drift.
     """
     paths = unstaged_paths()
     if not paths:
         return True
-    print("docs-check describes the Git index, not an arbitrary working tree.")
-    print("These tracked files have unstaged changes:")
+    if strict:
+        print("docs-check describes the Git index, not an arbitrary working tree.")
+        print("These tracked files have unstaged changes:")
+        for path in paths[:10]:
+            print(f"  {path}")
+        if len(paths) > 10:
+            print(f"  ... and {len(paths) - 10} more")
+        print("Stage or stash them, then rerun. A clean checkout is authoritative.")
+        return False
+
+    print("docs-check is rendering the working tree, not the Git index.")
+    print("These tracked inputs are uncommitted:")
     for path in paths[:10]:
         print(f"  {path}")
     if len(paths) > 10:
         print(f"  ... and {len(paths) - 10} more")
-    print("Stage or stash them, then rerun. A clean checkout is authoritative.")
-    return False
+    print("Strict mode would refuse this tree; CI defaults to strict. Use `make docs-check-strict` to require a clean index.")
+    return True
 
 
 def size_of(paths) -> int:

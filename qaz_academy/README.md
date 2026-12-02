@@ -6,6 +6,11 @@ QAZ Academy is the education arm of the QAZ system: a curriculum that treats kno
 something a learner must reconstruct, practise, verify and archive — not a list of videos to
 finish. v5 turns the scattered QAZ records into a single, testable catalog.
 
+**Project detail.** Work is sequenced from
+[documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md); the academy volume is
+[V04](../documentation/volumes/V04_QAZ_ACADEMY/V04.00_ROADMAP.md). Authored is not
+specialist-reviewed.
+
 ```text
 4 tracks      121 modules      374 lessons      373.2 learner hours
 374 full QAZ-standard lesson packs

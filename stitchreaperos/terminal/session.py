@@ -19,7 +19,6 @@ import subprocess
 import sys
 import threading
 import time
-from dataclasses import dataclass
 
 IS_WINDOWS = os.name == "nt"
 
@@ -31,9 +30,16 @@ def default_shell() -> list[str]:
     return [os.environ.get("SHELL") or "/bin/sh"]
 
 
-@dataclass
-class Exit:
-    code: int
+def _stop_process(process: subprocess.Popen | None) -> int | None:
+    """Terminate a child, reaping it before returning its final status."""
+    if process is not None and process.poll() is None:
+        process.terminate()
+        try:
+            process.wait(timeout=2.0)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait(timeout=2.0)
+    return process.poll() if process is not None else None
 
 
 class Session:
@@ -54,7 +60,7 @@ class Session:
     def start(self) -> "Session":
         raise NotImplementedError
 
-    def close(self) -> None:
+    def close(self) -> int | None:
         raise NotImplementedError
 
     # ------------------------------------------------------------------- io
@@ -180,21 +186,16 @@ class PtySession(Session):
             return None
         return self._process.poll()
 
-    def close(self) -> None:
-        if self._process is not None and self._process.poll() is None:
-            self._process.terminate()
+    def close(self) -> int | None:
+        status = _stop_process(self._process)
+        if self._master >= 0:
             try:
-                self._process.wait(timeout=2.0)
-            except subprocess.TimeoutExpired:
-                self._process.kill()
-        for descriptor in (self._master,):
-            if descriptor >= 0:
-                try:
-                    os.close(descriptor)
-                except OSError:
-                    pass
+                os.close(self._master)
+            except OSError:
+                pass
         self._master = -1
         self._running = False
+        return status
 
 
 class PipeSession(Session):
@@ -252,14 +253,10 @@ class PipeSession(Session):
     def poll(self) -> int | None:
         return self._process.poll() if self._process else None
 
-    def close(self) -> None:
-        if self._process is not None and self._process.poll() is None:
-            self._process.terminate()
-            try:
-                self._process.wait(timeout=2.0)
-            except subprocess.TimeoutExpired:
-                self._process.kill()
+    def close(self) -> int | None:
+        status = _stop_process(self._process)
         self._running = False
+        return status
 
 
 def open_session(argv: list[str] | None = None, **kwargs) -> Session:

@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+
+state_dir="${XDG_CONFIG_HOME:-${HOME}/.config}/stitchreaperos"
+marker="${state_dir}/welcome-shown"
+if [ -e "$marker" ]; then
+  exit 0
+fi
+
+page="${STITCHREAPEROS_WELCOME_PAGE:-/usr/share/stitchreaperos/help/welcome.html}"
+browser="${STITCHREAPEROS_WELCOME_BROWSER:-chromium}"
+mkdir -p "$state_dir"
+
+url="file://${page}"
+if command -v "$browser" >/dev/null 2>&1; then
+  "$browser" \
+    --app="$url" \
+    --class=StitchReaperOS-Welcome \
+    --disable-background-networking \
+    --disable-component-update \
+    --password-store=basic || exit $?
+else
+  command -v xdg-open >/dev/null 2>&1 || exit 127
+  xdg-open "$url" || exit $?
+fi
+
+: > "$marker"

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install StitchReaperOS
+GenericName=Installer
+Comment=Install StitchReaperOS to this computer
+Exec=stitchreaperos-installer
+Icon=system-software-install
+Terminal=false
+Categories=System;
+X-KDE-Shortcuts=Meta+Shift+I
+X-StitchReaper-Id=installer
+StartupNotify=true

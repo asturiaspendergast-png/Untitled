@@ -1,5 +1,10 @@
 # 05 — From tunic to armor
 
+> **HISTORICAL planning page.** Kept for design rationale. Current sequencing:
+> [documentation/00_MASTER_PLAN.md](../../documentation/00_MASTER_PLAN.md) and
+> [V02](../../documentation/volumes/V02_SHELL_SESSION_FRONTEND/V02.00_ROADMAP.md).
+> Its status lines are a 2026-11 snapshot, not the current register.
+
 **The tunic is on. The armor is earned in layers.**
 
 This is not a date-driven plan. It is a dependency order with an exit test for every
@@ -34,10 +39,15 @@ Added since the phase list below was last reconciled:
 
 Still open or only planned:
 
-- Native packaging and the external-format bridge: Linux package/ISO is staged but
-  not proven on a clean machine; Windows 10+ `.exe` handoff/WSL2 is unbuilt; Android
-  has a read-only Kotlin `vera-host/1` service and build pipeline, but no APK in the
-  tree, no device install, and no write/sensor bridge; macOS is deliberately deferred.
+- Native packaging and the external-format bridge: the Linux-first track now lives
+  in `linux/` (Debian 13.8, the current point pin; GNOME, Plasma, and Hyprland editions, Calamares), but no image has
+  been built or booted on a clean machine; Windows 10+ `.exe` handoff/WSL2 is unbuilt;
+  Android has a read-only Kotlin `vera-host/1` service and build pipeline, but no APK
+  in the tree, no device install, and no write/sensor bridge; macOS is deliberately deferred.
+- Deferred host bridges: the ZIP's `alpine` and `host-open` commands are reviewed but
+  not integrated. Their rootfs and compositor IPC contracts, explicit failure rules
+  and entry gates are in [the deferred bridge spec](../superpowers/specs/2026-11-17-alpine-and-host-open-contracts.md);
+  neither command is registered until those dependencies exist.
 - Godot QAZ topology/graph interaction and free-form window geometry.
 - Reference-desktop terminal scope and Vera/Godot integration beyond the read-only
   reference panel; name the two remaining feature gaps before claiming a terminal
@@ -155,8 +165,12 @@ Work:
   The body remains `main.tscn`; no duplicate rig. Visual/motion review remains.
 - **Lich status and consent.** A read-only status surface, a scoped recall surface,
   explicit remember/forget, and an audit of retention. No fourth store.
-- **Installer/image.** Choose a Linux base, produce a reproducible image, test boot,
-  backup, rollback and uninstall. Not a kernel from scratch.
+- **Installer/image — Linux-first decision made 2026-11-14.** Debian 13.8 "trixie"
+  is the base (the pin was 13.7 when the decision was made); `linux/` contains separate GNOME 48, Plasma 6.3, and Hyprland editions, a
+  live-build + Calamares recipe, branding, migration manifests, and staging tests.
+  Build, boot, install, backup, rollback and uninstall remain unproven until a
+  root-capable build host runs `make iso-gnome`/`make iso-plasma`/`make iso-hyprland` and the installed
+  disk boots. Not a kernel from scratch.
 - **20-layer scaffold.** Either build the `StitchReaperguildOS` layers with a purpose
   and status README for each, or record a decision to replace them with a smaller
   structure.
@@ -196,9 +210,11 @@ Exit test:
 - a restored backup reproduces the same session and learner state;
 - the operator can say "no" to memory and still use the system.
 
-## Priority queue
+## Historical priority queue (superseded)
 
-| Priority | Item | Depends on | Exit test |
+This order is history. Current sequencing is [documentation/00_MASTER_PLAN.md](../../documentation/00_MASTER_PLAN.md).
+
+| Priority (historical) | Item | Depends on | Exit test |
 |---:|---|---|---|
 | 1 | Visual pass and layout fixes — **done in working tree** | Godot 4.3 + display | Recorded 1280×720 review |
 | 2 | Endpoint retry/reconnect — **done in working tree** | Session client | Kill server; recover; no terminal lie |
@@ -230,7 +246,7 @@ Exit test:
 | Fourth agent | The Lich starts making decisions or holding private memory | Interface-only constraint; read-only façade; consent ledger |
 | LLM creep | “Just add a model” becomes the answer to every gap | Explicit decision record; provenance and offline tests |
 | Scope explosion | Every phase grows a new product | One exit test per phase; smallest reversible slice |
-| Docs drift | Another stale count, another 360 vs 368 split | Generated counts; dated pages; commands over prose |
+| Docs drift | Another stale count, another snapshot-versus-working-tree split | Generated counts; dated pages; commands over prose |
 | Dependency on the builder | Only one person can boot it | Installer, recovery, logs, documented prerequisites |
 
 ## Definition of done for the first armor

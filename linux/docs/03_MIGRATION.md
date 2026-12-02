@@ -20,7 +20,7 @@ The exact mapping is in [`../migration/manifest.json`](../migration/manifest.jso
 - `v0.4.0/`, `v5.2.0/`, `artifacts/`, `.archive-staging/` and other snapshots. They are archival.
 - `android_host/` and Android build files. Different track.
 - Windows packaging scripts and `.exe` work. Different track.
-- The old `iso/` kiosk recipe. It remains a prototype; this track supersedes it for the desktop image.
+- The old `iso/` kiosk recipe, which has been removed. No live link claims it is the installer; this track is the only installer path.
 - Tests, caches, generated build output, `.git`, and unrelated documentation. The payload is the runtime surface, not a repository copy.
 - Godot editor project assets are staged only through `vera_bishop/` as part of the existing package; the Linux image does not ship the Godot editor.
 

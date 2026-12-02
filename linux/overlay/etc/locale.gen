@@ -1,0 +1,3 @@
+# StitchReaperOS default locale. The decision lives in
+# config/locale-defaults.json; `make locale-defaults` proves these files agree.
+en_US.UTF-8 UTF-8

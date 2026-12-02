@@ -10,6 +10,10 @@ Two things live here, and they share one rule: nothing is drawn by eye.
   coordinates with a bitmap font, so it cannot be offset, cannot drift between
   frames, and cannot be blurry.
 
+**Project detail.** Work is sequenced from
+[documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md); the shell and
+session volume is [V02](../documentation/volumes/V02_SHELL_SESSION_FRONTEND/V02.00_ROADMAP.md).
+
 Standard library only. No imaging library, no font dependency, no PTY library,
 no readline dependency (readline is used when the host has it and the shell says
 so when it does not). It runs on Linux, in Termux on Android, and on Windows with
@@ -30,7 +34,7 @@ python -m stitchreaperos.terminal.shell --commands # the reference, generated fr
 python -m stitchreaperos.terminal.shell --caps     # detected capabilities as JSON
 python -m stitchreaperos.terminal.shell --doctor   # environment checks with fixes
 python -m stitchreaperos.boot --frames 16          # build the splash frames + manifest
-python -m unittest discover -s stitchreaperos/tests -t .   # 522 tests
+python -m unittest discover -s stitchreaperos/tests -t .   # 532 tests (2026-11-17)
 ```
 
 Interactive keys: everything goes to the child, including Ctrl-C and Ctrl-D.
@@ -238,7 +242,7 @@ path completion, adaptive colour and glyph output, display-width layout,
 sanitized bracketed paste, SIGWINCH-aware pagers, persistent config, repeated
 timing, `doctor --json`, a command audit that captures external output, a
 strict `/etc/stitch` boot chain, a session-local hybrid VFS, and a replayable
-transcript, 522 tests.
+transcript, 532 tests.
 
 The session also exposes the QAZ server surface: `qaz.scope` (including the
 four-catalog counts and edge integrity), `qaz.pathway`, `qaz.eligibility`

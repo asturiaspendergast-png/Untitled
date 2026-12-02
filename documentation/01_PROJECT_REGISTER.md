@@ -1,0 +1,82 @@
+# 01 — Project register
+
+**Audited 2026-11-18; Linux suite and Linux tool checks re-run 2026-11-30.** Core suites, Linux status/evidence, the application registry and the dictionary check were re-run in this workspace. One row per project. A project is a surface with a canonical
+path, an owner, a gate and evidence. Snapshots, intake and archives are **not**
+projects.
+
+## 1. Register
+
+| ID | Project | Canonical path | Version | State | Evidence | Blocking gate |
+|---|---|---|---|---|---|---|
+| **OS-LINUX** | StitchReaperOS Linux | `linux/` | 0.1.0 | recipe + staged payload, **no ISO** | 24/30 OS-T rows done (2 partial, 4 blocked); 17/86 OS-L rows done (2 partial, 67 blocked); 180 tests, 2 skipped; status/status-JSON/doctor healthy, launcher, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback, payload-budget, locale-defaults, package-removal, font-coverage, licence-audit, dependency, payload-uninstall, apt-repo, docs-bundle, welcome-page, minimal-variant and recovery-design checks green on staged payload; payload `.deb` build/extract/uninstall and a signed local test-key apt repository proved; package groups, package ledger and offline help added; `applications/check.py` incomplete | E4: build, boot, install, first boot |
+| **OS-ANDROID** | Android storage host | `android_host/` | unreleased | source + APK pipeline, no device run | probe skips cleanly | E3: built APK on a handset |
+| **OS-WINDOWS** | Windows track | none | — | **not started**; Windows only degrades in StitchRIP | documented pipe fallback | E1: decision + skeleton |
+| **OS-FUSION** | Multi-OS packaging | none | — | not started; contract defined | [`V01.05`](volumes/V01_OPERATING_SYSTEMS/V01.05_FUSION_LATER.md) | E4 on two tracks |
+| **SH-TERMINAL** | StitchRIP terminal | `stitchreaperos/` | 0.4.0 | approved | 532 tests, real PTY | gaps: mouse, insert mode, long-line redraw |
+| **SH-SESSION** | Session service + wire | `stitchreaperos/session/` | 0.4.0 | approved, used by Godot | session tests; UE5 client mirrors it | protocol version freeze |
+| **FE-DESKTOP** | Reference HTML shell + host | `desktop/` | 0.1.0 | approved reference | 7 host tests, browser pass | decide default session |
+| **FE-GODOT** | Godot session shell | `vera_bishop/limbs/godot_project/` | unreleased | approved, **frozen** | 7/7 smokes, 1280×720 pass | fallback; no feature work |
+| **FE-UE5** | UE5 front end | `ue5/` | source-only | scaffold, uncompiled | 83 tests, no engine | E2: compile + import + terminal |
+| **VERA** | Vera Bishop | `vera_bishop/` | 5.2.54 | approved core | 718 tests, 5 skipped | export/forget, unwired engines |
+| **QAZ-ACADEMY** | QAZ Academy | `qaz_academy/` | 5.4.93 (catalog 5.2.0) | approved content | 200 tests; 374 lessons | specialist review, 103 domain gaps |
+| **QAZ-PERSONA** | QAZ Persona | `split_repos/qaz-persona/` | split checkout | approved library | 107 tests | release from its own repo |
+| **MATH** | Mathematics engine | `math_engine/` | 3.0.0 | approved generator | audits + 11 bridge tests | packaged for OS |
+| **GEM** | Gem calculator/topology | `desktop/gem.*` | 0.1.0 | approved surface | browser interactions pass | offline proof in installed OS |
+| **ART** | Art, rigs, UI tokens | `art/`, `ue5/SourceAssets/` | mixed | references + rigs | rig verifier, GLB audits | 49-bone asset absent; no cloth |
+| **CORPUS** | Drive/Notion/dictionary/novels | `catalog/`, `drive_organization/`, `dictionary_pack/` | mixed | inventoried, partly unread | catalogue statuses; dictionary check passes | dictionary pilot; Notion unread |
+| **INFRA** | CI, release, docs, tests | `.github/`, `Makefile`, `docs/`, `scripts/` | — | working locally, CI unobserved | 1,463 tests; workflows modified in worktree | CI green on a clean clone |
+| **DOCS** | Documentation set | `docs/`, `documentation/` | 4.21 plan | 59-part planning set + 163 old parts | `check_plan.py` | generated/hand drift |
+
+## 2. States, exactly
+
+| State | Means | May be called |
+|---|---|---|
+| **E0 described** | A document or folder exists | “planned” |
+| **E1 scaffolded** | Source files exist, parse, and have unit tests | “source-only” |
+| **E2 built** | A toolchain produced an artifact (ISO, APK, binary, `.uasset`) | “built”, never “works” |
+| **E3 ran** | The artifact executed on a named host/device | “ran on X” |
+| **E4 proved** | The acceptance test for the surface passed and was recorded | “works on X” |
+| **E5 released** | Signed, versioned, documented, reproducible | “released” |
+
+No project is above E1 today except the approved applications, which are E4 **as
+applications** and E0 **as OS payload**. That distinction is the whole point of D4.
+
+## 3. Version register
+
+| Surface | Version | Source of truth | Note |
+|---|---|---|---|
+| Repository snapshot | `v5.2.0/` | folder name | frozen, never edited |
+| Earlier snapshot | `v0.4.0/` | folder name | frozen |
+| Working tree plan | 4.21 | this folder | planning only; 1,571 numbered items |
+| QAZ catalog | 5.2.0 | `qaz_academy` build metadata | 121 modules / 374 lessons |
+| QAZ package | 5.4.93 | `qaz_academy/VERSION` | package code, not catalog |
+| Vera | 5.2.54 | `vera_bishop/VERSION` | 5.2.22 appears in older prose |
+| StitchRIP | 0.4.0 | registry + `ver` output | terminal product |
+| Linux | 0.1.0 | `linux/VERSION` | no release yet |
+| UE5 | none | `.uproject` blank | intentional |
+
+**Rule:** a version claim names its file. “Latest” is not a version.
+
+## 4. What is not a project
+
+| Thing | Why not | Where it belongs |
+|---|---|---|
+| `v0.4.0/`, `v5.2.0/` | immutable evidence | never edited |
+| `intake/`, `.archive-staging/`, `artifacts/` | raw pulls and generated copies | evidence, not build targets |
+| `split_repos/vera-bishop` | mirror of `vera_bishop/` | mirror check keeps it honest |
+| `docs/volumes/` | description of the estate | indexed by [`02_INDEX`](02_INDEX.md) |
+| `catalog/metadata/` | inventory records | Drive catalogue |
+
+## 5. Ownership decisions still open
+
+These are the owner’s call, not an agent’s. They block work when named.
+
+| ID | Decision | Blocks | Default if unanswered |
+|---|---|---|---|
+| A02/A07 | Android: one storage root or two | Android host writes, device proof | read-only, one parameterised root |
+| O01 | Reference shell vs GNOME/Plasma as default session | Linux Phase 4 | upstream session; shell is an app |
+| O02 | Windows track start date | OS-WINDOWS | deferred |
+| V01 | Vera export/forget scope | Vera covenant | local-only export, no delete |
+| Q01 | Specialist reviewers for QAZ | content sign-off | authored, not reviewed |
+| L01 | Licence/distribution terms for UE5 and the hero asset | UE5 packaging | source-only experiment |
+| D01 | Dictionary canonical bytes | dictionary completion | pilot only |

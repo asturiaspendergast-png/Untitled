@@ -8,4 +8,6 @@ Exec=nautilus %U
 Icon=system-file-manager
 Terminal=false
 Categories=System;FileManager;
+X-KDE-Shortcuts=Meta+Shift+E
+X-StitchReaper-Id=files
 StartupNotify=true

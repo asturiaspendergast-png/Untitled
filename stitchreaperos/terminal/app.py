@@ -77,7 +77,7 @@ def child_env() -> dict[str, str]:
     have a size and does support 256 colours and truecolour, so it says so.
     """
     env = dict(os.environ)
-    if env.get("TERM") in (None, "", "dumb"):
+    if env.get("TERM") in (None, "", "dumb", "unknown"):
         env["TERM"] = "xterm-256color"
     if not env.get("COLORTERM"):
         env["COLORTERM"] = "truecolor"

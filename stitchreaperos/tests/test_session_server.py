@@ -49,6 +49,8 @@ class ServerCase(unittest.TestCase):
                 "import sys\n"
                 "print('ready', flush=True)\n"
                 "for line in sys.stdin:\n"
+                "    if line.strip() == 'exit':\n"
+                "        break\n"
                 "    print('got:' + line.strip(), flush=True)\n",
             ],
             enable_vera=self.enable_vera,
@@ -99,6 +101,21 @@ class TestServer(ServerCase):
         )
         self.assertEqual(self.server.machine.state.windows[0].app, "terminal")
         self.assertEqual(self.server.registry.running(), [])
+
+    def test_close_reports_clean_terminal_exit(self):
+        state = self._login()
+        terminal = next(window for window in state["windows"] if window["app"] == "terminal")
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "close", "window": terminal["id"],
+        }))
+        result = read_until(
+            self.client, lambda message: message.get("type") == "close.result"
+        )
+        self.assertEqual(result["window"], terminal["id"])
+        self.assertEqual(result["app"], "terminal")
+        self.assertTrue(result["clean"])
+        self.assertEqual(result["exit_status"], 0)
+        self.assertEqual(result["method"], "exit")
 
     def test_vera_panel_is_absent_and_unroutable_by_default(self):
         state = self._login()
@@ -151,6 +168,26 @@ class TestServer(ServerCase):
         window = state["windows"][0]
         self.assertEqual((window["x"], window["y"]), (310, 100))
 
+    def test_resize_updates_saved_geometry(self):
+        self.client.sendall(encode_message({"type": "intent", "name": "boot_complete"}))
+        read_until(self.client, lambda message: message.get("phase") == "login")
+        self.client.sendall(encode_message({"type": "intent", "name": "login"}))
+        read_until(self.client, lambda message: message.get("phase") == "desktop")
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "resize", "window": "win-1",
+            "x": 120, "y": 70, "w": 700, "h": 520,
+        }))
+        state = read_until(
+            self.client,
+            lambda message: message.get("type") == "state"
+            and message.get("phase") == "desktop",
+        )
+        window = state["windows"][0]
+        self.assertEqual(
+            (window["x"], window["y"], window["w"], window["h"]),
+            (120, 70, 700, 520),
+        )
+
     def test_shutdown_returns_exiting_state(self):
         self.client.sendall(encode_message({"type": "intent", "name": "boot_complete"}))
         read_until(self.client, lambda message: message.get("phase") == "login")
@@ -163,6 +200,24 @@ class TestServer(ServerCase):
 
 class TestVeraPanel(ServerCase):
     enable_vera = True
+
+    def test_panel_opens_at_visible_default_geometry(self):
+        self._login()
+        self.client.sendall(encode_message({
+            "type": "intent", "name": "launch", "app": "vera",
+        }))
+        state = read_until(
+            self.client,
+            lambda message: message.get("type") == "state"
+            and any(window.get("app") == "vera" for window in message.get("windows", [])),
+        )
+        window = next(
+            window for window in state["windows"] if window["app"] == "vera"
+        )
+        self.assertEqual(
+            (window["x"], window["y"], window["w"], window["h"]),
+            (80, 42, 620, 650),
+        )
 
     def test_panel_answers_from_real_codex(self):
         from vera_bishop.branches.memory.codex_bridge import CodexBridge

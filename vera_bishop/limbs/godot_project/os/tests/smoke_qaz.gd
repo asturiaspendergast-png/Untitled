@@ -1,8 +1,9 @@
 extends SceneTree
 ## Exercises QAZ through the real shell and client with disposable TCP servers.
 ## It proves the launch, qaz.scope, qaz.pathway, qaz.state and qaz.hint round trips,
-## banner and learner-state rendering, generic qaz.* error routing, transport loss
-## cleanup, retry, and a second response set after recovery.
+## banner and learner-state rendering, generic qaz.* and bad_eligibility error
+## routing, active-QAZ-window fallback, transport loss cleanup, retry, and a
+## second response set after recovery.
 
 var _endpoint := ""
 var _folder := ""
@@ -247,6 +248,41 @@ func _initialize() -> void:
 	assert(desktop.visible,
 		"a generic qaz error must not tear down the desktop")
 
+	qaz.record_hint_request()
+	var eligibility_hint := await _read_intent(first_peer, "qaz.hint")
+	assert(str(eligibility_hint.get("request_id", "")).begins_with("hint-"),
+		"the eligibility probe must carry a fresh request id")
+	_send(first_peer, {
+		"type": "error",
+		"code": "bad_eligibility",
+		"message": "the selected lesson is blocked by the eligibility matrix",
+	})
+	assert(await _wait_until(func() -> bool: return qaz.state_receipt_text().contains("bad_eligibility")),
+		"bad_eligibility must route through the active QAZ window")
+	assert(qaz.has_state(),
+		"bad_eligibility must preserve the loaded learner state")
+	assert(qaz.hint_enabled(),
+		"bad_eligibility must restore the hint control")
+	assert(desktop.visible,
+		"bad_eligibility must not tear down the desktop")
+
+	_send(first_peer, _state("desktop", [
+		{"id": "win-1", "app": "terminal", "x": 244, "y": 92, "w": 960, "h": 600, "z": 1},
+		{"id": "win-2", "app": "qaz", "x": 300, "y": 110, "w": 960, "h": 600, "z": 2},
+		{"id": "win-3", "app": "qaz", "x": 330, "y": 140, "w": 960, "h": 600, "z": 3},
+	]))
+	assert(await _wait_until(func() -> bool: return _qaz_window_by_id(desktop, "win-3") != null),
+		"the second QAZ window must be created for the fallback probe")
+	var older_qaz = _qaz_window_by_id(desktop, "win-2")
+	var active_qaz = _qaz_window_by_id(desktop, "win-3")
+	assert(older_qaz != null and active_qaz != null,
+		"both QAZ windows must exist for the fallback probe")
+	desktop.show_qaz_error("qaz_window_probe", "no preferred window was supplied", "")
+	assert(active_qaz.state_receipt_text().contains("qaz_window_probe"),
+		"show_qaz_error must fall back to the active QAZ window")
+	assert(not older_qaz.state_receipt_text().contains("qaz_window_probe"),
+		"show_qaz_error must not target an older QAZ window")
+
 	qaz.complete_requested.emit(qaz.window_id, qaz.next_lesson_id())
 	var complete_request := await _read_intent(first_peer, "qaz.complete")
 	assert(complete_request.get("window") == "win-2", "completion must target the QAZ window")
@@ -421,7 +457,7 @@ func _initialize() -> void:
 	assert(await _wait_until(func() -> bool: return recovered.has_state()),
 		"recovered QAZ must receive fresh learner state")
 
-	print("OS_SMOKE qaz launch=ok scope=ok pathway=ok state=ok hint=ok complete=ok mastery=ok reject=visible loss=clean retry=ok")
+	print("OS_SMOKE qaz launch=ok scope=ok pathway=ok state=ok hint=ok complete=ok mastery=ok reject=visible eligibility=ok fallback=ok loss=clean retry=ok")
 	second_peer.disconnect_from_host()
 	second.stop()
 	_cleanup()
@@ -642,9 +678,13 @@ func _learner_state(window: String) -> Dictionary:
 
 
 func _qaz_window(desktop: Node) -> Node:
+	return _qaz_window_by_id(desktop, "win-2")
+
+
+func _qaz_window_by_id(desktop: Node, window_id: String) -> Node:
 	var layer := desktop.get_node("WindowLayer")
 	for child in layer.get_children():
-		if child.get("window_id") == "win-2":
+		if child.get("window_id") == window_id:
 			return child
 	return null
 

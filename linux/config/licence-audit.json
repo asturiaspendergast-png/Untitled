@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "note": "Licence declaration coverage for every package in the shared common package lists. UNRESOLVED is an explicit, counted gap, not a licence: OWNERSHIP_AND_LICENSES.md section 7 records Debian package licence texts only on the built image. The checker in scripts/licence_audit.py validates coverage, categories, sources and evidence paths; docs/09_LICENCE_AUDIT.md records the boundary.",
+  "allowed_categories": [
+    "permissive",
+    "weak-copyleft",
+    "strong-copyleft",
+    "font",
+    "firmware",
+    "metapackage",
+    "redistribution-sensitive",
+    "unresolved",
+    "own-proprietary",
+    "own-vendored"
+  ],
+  "review_categories": [
+    "weak-copyleft",
+    "strong-copyleft",
+    "redistribution-sensitive",
+    "own-proprietary"
+  ],
+  "allowed_sources": [
+    "repo:",
+    "image:"
+  ],
+  "own": [
+    {
+      "component": "stitchreaper-estate",
+      "path": "pyproject.toml",
+      "licence": "LicenseRef-Proprietary",
+      "category": "own-proprietary",
+      "text_source": "repo:LICENSE"
+    },
+    {
+      "component": "payload (stitchreaperos, vera_bishop, qaz_academy, desktop, math_engine)",
+      "path": "OWNERSHIP_AND_LICENSES.md",
+      "licence": "LicenseRef-Proprietary",
+      "category": "own-proprietary",
+      "text_source": "repo:LICENSE"
+    },
+    {
+      "component": "veracodex",
+      "path": "vera_bishop/vendor/veracodex/LICENSE",
+      "licence": "MIT",
+      "category": "own-vendored",
+      "text_source": "repo:vera_bishop/vendor/veracodex/LICENSE"
+    }
+  ],
+  "packages": [
+    {
+      "package": "systemd",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/systemd/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/systemd/copyright, not in this tree."
+    },
+    {
+      "package": "systemd-sysv",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/systemd-sysv/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/systemd-sysv/copyright, not in this tree."
+    },
+    {
+      "package": "dbus",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/dbus/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/dbus/copyright, not in this tree."
+    },
+    {
+      "package": "live-boot",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/live-boot/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/live-boot/copyright, not in this tree."
+    },
+    {
+      "package": "live-boot-initramfs-tools",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/live-boot-initramfs-tools/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/live-boot-initramfs-tools/copyright, not in this tree."
+    },
+    {
+      "package": "live-config",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/live-config/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/live-config/copyright, not in this tree."
+    },
+    {
+      "package": "live-config-systemd",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/live-config-systemd/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/live-config-systemd/copyright, not in this tree."
+    },
+    {
+      "package": "sudo",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/sudo/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/sudo/copyright, not in this tree."
+    },
+    {
+      "package": "polkitd",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/polkitd/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/polkitd/copyright, not in this tree."
+    },
+    {
+      "package": "pkexec",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/pkexec/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/pkexec/copyright, not in this tree."
+    },
+    {
+      "package": "linux-image-amd64",
+      "licence": "UNRESOLVED",
+      "category": "metapackage",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/linux-image-amd64/copyright",
+      "reason": "Metapackage with no licence-bearing content of its own; its kernel-image dependency carries the licence, text on the built image."
+    },
+    {
+      "package": "initramfs-tools",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/initramfs-tools/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/initramfs-tools/copyright, not in this tree."
+    },
+    {
+      "package": "firmware-linux-free",
+      "licence": "UNRESOLVED",
+      "category": "firmware",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/firmware-linux-free/copyright",
+      "reason": "Firmware package; per-blob licence text is on the built image at /usr/share/doc/firmware-linux-free/copyright, not in this tree."
+    },
+    {
+      "package": "firmware-misc-nonfree",
+      "licence": "UNRESOLVED",
+      "category": "redistribution-sensitive",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/firmware-misc-nonfree/copyright",
+      "reason": "Non-free firmware component; per-blob redistribution terms are on the built image at /usr/share/doc/firmware-misc-nonfree/copyright and need review before redistribution."
+    },
+    {
+      "package": "plymouth",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/plymouth/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/plymouth/copyright, not in this tree."
+    },
+    {
+      "package": "plymouth-themes",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/plymouth-themes/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/plymouth-themes/copyright, not in this tree."
+    },
+    {
+      "package": "network-manager",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/network-manager/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/network-manager/copyright, not in this tree."
+    },
+    {
+      "package": "wpasupplicant",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/wpasupplicant/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/wpasupplicant/copyright, not in this tree."
+    },
+    {
+      "package": "rfkill",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/rfkill/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/rfkill/copyright, not in this tree."
+    },
+    {
+      "package": "pipewire-audio",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/pipewire-audio/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/pipewire-audio/copyright, not in this tree."
+    },
+    {
+      "package": "wireplumber",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/wireplumber/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/wireplumber/copyright, not in this tree."
+    },
+    {
+      "package": "alsa-utils",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/alsa-utils/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/alsa-utils/copyright, not in this tree."
+    },
+    {
+      "package": "git",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/git/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/git/copyright, not in this tree."
+    },
+    {
+      "package": "python3",
+      "licence": "PSF-2.0",
+      "category": "permissive",
+      "basis": "repo",
+      "text_source": "repo:OWNERSHIP_AND_LICENSES.md#7"
+    },
+    {
+      "package": "curl",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/curl/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/curl/copyright, not in this tree."
+    },
+    {
+      "package": "less",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/less/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/less/copyright, not in this tree."
+    },
+    {
+      "package": "nano",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/nano/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/nano/copyright, not in this tree."
+    },
+    {
+      "package": "ca-certificates",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/ca-certificates/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/ca-certificates/copyright, not in this tree."
+    },
+    {
+      "package": "xdg-utils",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/xdg-utils/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/xdg-utils/copyright, not in this tree."
+    },
+    {
+      "package": "xdg-user-dirs",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/xdg-user-dirs/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/xdg-user-dirs/copyright, not in this tree."
+    },
+    {
+      "package": "chromium",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/chromium/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/chromium/copyright, not in this tree."
+    },
+    {
+      "package": "gvfs",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/gvfs/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/gvfs/copyright, not in this tree."
+    },
+    {
+      "package": "udisks2",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/udisks2/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/udisks2/copyright, not in this tree."
+    },
+    {
+      "package": "console-setup",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/console-setup/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/console-setup/copyright, not in this tree."
+    },
+    {
+      "package": "keyboard-configuration",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/keyboard-configuration/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/keyboard-configuration/copyright, not in this tree."
+    },
+    {
+      "package": "locales",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/locales/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/locales/copyright, not in this tree."
+    },
+    {
+      "package": "tzdata",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/tzdata/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/tzdata/copyright, not in this tree."
+    },
+    {
+      "package": "fonts-dejavu-core",
+      "licence": "UNRESOLVED",
+      "category": "font",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/fonts-dejavu-core/copyright",
+      "reason": "Font package; the face licence text is on the built image at /usr/share/doc/fonts-dejavu-core/copyright, not in this tree."
+    },
+    {
+      "package": "fonts-inter",
+      "licence": "UNRESOLVED",
+      "category": "font",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/fonts-inter/copyright",
+      "reason": "Font package; the face licence text is on the built image at /usr/share/doc/fonts-inter/copyright, not in this tree."
+    },
+    {
+      "package": "fonts-jetbrains-mono",
+      "licence": "UNRESOLVED",
+      "category": "font",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/fonts-jetbrains-mono/copyright",
+      "reason": "Font package; the face licence text is on the built image at /usr/share/doc/fonts-jetbrains-mono/copyright, not in this tree."
+    },
+    {
+      "package": "fonts-noto-color-emoji",
+      "licence": "UNRESOLVED",
+      "category": "font",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/fonts-noto-color-emoji/copyright",
+      "reason": "Font package; the face licence text is on the built image at /usr/share/doc/fonts-noto-color-emoji/copyright, not in this tree."
+    },
+    {
+      "package": "dconf-cli",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/dconf-cli/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/dconf-cli/copyright, not in this tree."
+    },
+    {
+      "package": "xdg-desktop-portal",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/xdg-desktop-portal/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/xdg-desktop-portal/copyright, not in this tree."
+    },
+    {
+      "package": "calamares",
+      "licence": "GPL-3.0-or-later",
+      "category": "strong-copyleft",
+      "basis": "repo",
+      "text_source": "repo:OWNERSHIP_AND_LICENSES.md#7"
+    },
+    {
+      "package": "calamares-settings-debian",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/calamares-settings-debian/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/calamares-settings-debian/copyright, not in this tree."
+    },
+    {
+      "package": "grub2-common",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/grub2-common/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/grub2-common/copyright, not in this tree."
+    },
+    {
+      "package": "grub-pc-bin",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/grub-pc-bin/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/grub-pc-bin/copyright, not in this tree."
+    },
+    {
+      "package": "grub-efi-amd64-bin",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/grub-efi-amd64-bin/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/grub-efi-amd64-bin/copyright, not in this tree."
+    },
+    {
+      "package": "efibootmgr",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/efibootmgr/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/efibootmgr/copyright, not in this tree."
+    },
+    {
+      "package": "dosfstools",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/dosfstools/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/dosfstools/copyright, not in this tree."
+    },
+    {
+      "package": "squashfs-tools",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/squashfs-tools/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/squashfs-tools/copyright, not in this tree."
+    },
+    {
+      "package": "parted",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/parted/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/parted/copyright, not in this tree."
+    },
+    {
+      "package": "rsync",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/rsync/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/rsync/copyright, not in this tree."
+    }
+  ]
+}

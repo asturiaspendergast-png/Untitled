@@ -1,5 +1,7 @@
 # Next 30 — sequenced backlog
 
+> **Historical Drive/Notion queue — not repo work sequence.** Current planning: [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md).
+
 **Created:** 2026-10-25. **Last audited:** 2026-11-17. **Basis:** `NOTION_MIGRATION_REPORT.md`,
 `NOTION_ARCHIVE_INDEX.md`, `drive_organization/REVIEW_QUEUE.md`, and the outstanding work named
 in the mission.

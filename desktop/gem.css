@@ -486,7 +486,7 @@ button:focus-visible, select:focus-visible {
   animation: aura 12s linear infinite;
 }
 
-.gem-drift {
+.gem-mount {
   position: absolute;
   inset: 8% 7% 10%;
   display: grid;
@@ -800,11 +800,10 @@ button:focus-visible, select:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gem-drift, .gem-aura { animation: none !important; }
+  .gem-aura { animation: none !important; }
   .hybrid__fill, .gem-rotor { transition: none !important; }
 }
 
-body.reduce-motion .gem-drift,
 body.reduce-motion .gem-aura { animation: none !important; }
 body.reduce-motion .hybrid__fill,
 body.reduce-motion .gem-rotor { transition: none !important; }

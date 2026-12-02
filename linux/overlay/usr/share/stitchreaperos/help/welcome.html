@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Welcome to StitchReaperOS</title>
+<style>
+:root {
+  color-scheme: dark;
+  --void: #020507;
+  --panel: #071018;
+  --line: #1a3842;
+  --cyan: #4de6e0;
+  --ice: #a4f7ff;
+  --gold: #d9b673;
+  --bright: #eaf6f7;
+  --muted: #8aa6ad;
+  --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  color: var(--bright);
+  background:
+    radial-gradient(900px 560px at 76% 8%, rgba(27, 104, 122, 0.5), transparent 65%),
+    radial-gradient(700px 500px at 12% 94%, rgba(70, 39, 112, 0.42), transparent 62%),
+    var(--void);
+  font-family: var(--sans);
+}
+main { width: min(920px, 100%); }
+.kicker {
+  margin: 0 0 0.6rem;
+  color: var(--gold);
+  font: 0.72rem/1.2 var(--sans);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+h1 {
+  max-width: 16ch;
+  margin: 0 0 0.8rem;
+  font: 500 clamp(2rem, 5vw, 3.4rem)/1.05 var(--serif);
+  letter-spacing: 0.01em;
+}
+.lede { max-width: 62ch; margin: 0 0 1.8rem; color: var(--muted); font-size: 1.02rem; line-height: 1.55; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; }
+.card {
+  display: block;
+  min-height: 154px;
+  padding: 1.15rem;
+  color: var(--bright);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(10, 28, 36, 0.94), rgba(4, 10, 15, 0.94));
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+.card:hover, .card:focus-visible { border-color: var(--cyan); transform: translateY(-2px); }
+.card b { display: block; margin-bottom: 0.45rem; color: var(--ice); font: 500 1.22rem/1.2 var(--serif); }
+.card span { display: block; color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
+.note { margin: 0; color: var(--muted); font-size: 0.82rem; }
+button {
+  padding: 0.72rem 1.3rem;
+  color: var(--void);
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  font: 700 0.82rem/1 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+button:hover, button:focus-visible { background: var(--ice); border-color: var(--ice); }
+.is-dismissed { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">StitchReaperOS · first run</p>
+  <h1>Your workbench is already here.</h1>
+  <p class="lede">Gem is the scientific calculator and workbook, QAZ Academy is the offline lesson library, and Vera Bishop is the terminal-native rig. The guides below are local files; this page never reaches the network.</p>
+  <div class="cards">
+    <a class="card" href="gem.html"><b>Gem</b><span>Calculator, workbooks, and the mathematics ladder.</span></a>
+    <a class="card" href="qaz-academy.html"><b>QAZ Academy</b><span>Offline lessons, practice, and progress that stays on this machine.</span></a>
+    <a class="card" href="vera.html"><b>Vera Bishop</b><span>The rig, its terminal entry point, and the export covenant.</span></a>
+  </div>
+  <div class="foot">
+    <button id="welcome-dismiss" type="button">Dismiss</button>
+    <p class="note">This welcome appears once. You can reopen it from the Help pages later.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var dismiss = document.getElementById("welcome-dismiss");
+  if (!dismiss) return;
+  dismiss.addEventListener("click", function () {
+    document.body.classList.add("is-dismissed");
+    window.close();
+  });
+})();
+</script>
+</body>
+</html>

@@ -51,13 +51,18 @@ def frame_text(message: dict) -> str:
     )
 
 
-def start_server(home: Path) -> tuple[SessionServer, int]:
+def start_server(home: Path) -> tuple[SessionServer, int, threading.Thread]:
     server = SessionServer(home)
     port = server.start()
     thread = threading.Thread(target=server.serve_forever, daemon=True,
                               name="session-integration-server")
     thread.start()
-    return server, port
+    return server, port, thread
+
+
+def stop_server(server: SessionServer, thread: threading.Thread) -> None:
+    server.stop()
+    thread.join(timeout=5)
 
 
 def connect(port: int, token: str) -> socket.socket:
@@ -90,15 +95,15 @@ class TestSessionIntegration(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.home = Path(self.tmp.name) / "home"
 
-    def _start(self) -> tuple[SessionServer, socket.socket]:
-        server, port = start_server(self.home)
-        self.addCleanup(server.stop)
+    def _start(self) -> tuple[SessionServer, threading.Thread, socket.socket]:
+        server, port, thread = start_server(self.home)
+        self.addCleanup(stop_server, server, thread)
         client = connect(port, server.token)
         self.addCleanup(client.close)
-        return server, client
+        return server, thread, client
 
     def test_login_terminal_echo_logout_and_restart(self):
-        server, client = self._start()
+        server, _thread, client = self._start()
         state = login(server, client)
         self.assertEqual(state["windows"][0]["app"], "terminal")
         window = state["windows"][0]["id"]
@@ -124,7 +129,7 @@ class TestSessionIntegration(unittest.TestCase):
         self.assertEqual(server.registry.running(), [])
 
     def test_restart_restores_geometry_and_removes_endpoint(self):
-        server, client = self._start()
+        server, thread, client = self._start()
         state = login(server, client)
         client.sendall(encode_message({
             "type": "intent", "name": "move", "window": state["windows"][0]["id"],
@@ -144,11 +149,11 @@ class TestSessionIntegration(unittest.TestCase):
             and message.get("phase") == "login",
         )
         client.close()
-        server.stop()
+        stop_server(server, thread)
         self.assertFalse(server.endpoint_path.exists())
 
-        second, port = start_server(self.home)
-        self.addCleanup(second.stop)
+        second, port, second_thread = start_server(self.home)
+        self.addCleanup(stop_server, second, second_thread)
         second_client = connect(port, second.token)
         self.addCleanup(second_client.close)
         restored = login(second, second_client)

@@ -8,4 +8,6 @@ Exec=stitchreaperos-open shell
 Icon=applications-system
 Terminal=false
 Categories=System;
+X-KDE-Shortcuts=Meta+Shift+R
+X-StitchReaper-Id=shell
 StartupNotify=true

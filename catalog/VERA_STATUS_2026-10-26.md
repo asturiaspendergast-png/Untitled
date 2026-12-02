@@ -1,5 +1,7 @@
 # VERA BISHOP — what exists, what is missing, 2026-10-26
 
+> **Historical status snapshot (2026-10-26); current status is the project register.** Current planning: [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md).
+
 Updated after the point-trust and atomic-commit pass (5.2.16); the goal
 derivation, recollection, body and memory-lifecycle sections below are from the
 passes that preceded it. Every number here is reproducible from this tree; the

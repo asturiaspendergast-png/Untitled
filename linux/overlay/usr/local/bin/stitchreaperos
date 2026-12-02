@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+case "${1:-status}" in
+  status) exec python3 /opt/stitchreaperos/status.py "$@" ;;
+  doctor) exec python3 /opt/stitchreaperos/doctor.py "$@" ;;
+  *)
+    echo "stitchreaperos: unknown command '${1}' (try: status, doctor)" >&2
+    exit 2
+    ;;
+esac

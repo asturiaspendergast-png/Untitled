@@ -1,5 +1,7 @@
 # Ingestion and QAZ — 2026-10-27
 
+> **Historical session record (2026-10-27); not a current plan.** Current planning: [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md).
+
 **Question asked:** can Vera ingest files; can she learn from the Drive folder
 of AI models; strengthen the scripts; read every QAZ file to build the persona.
 

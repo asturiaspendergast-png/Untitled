@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "phase": "login",
+  "profile": "default",
+  "windows": [],
+  "dock": [
+    "terminal",
+    "qaz"
+  ],
+  "last_app": "vera"
+}

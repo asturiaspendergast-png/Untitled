@@ -8,4 +8,6 @@ Exec=gnome-control-center
 Icon=preferences-system
 Terminal=false
 Categories=Settings;System;
+X-KDE-Shortcuts=Meta+Shift+S
+X-StitchReaper-Id=settings
 StartupNotify=true

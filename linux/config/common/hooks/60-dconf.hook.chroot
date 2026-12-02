@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+# Compile the system dconf database that carries the GNOME keyboard surface.
+if [ -d /etc/dconf/db/local.d ]; then
+  command -v dconf >/dev/null 2>&1 || {
+    echo "dconf is required for the GNOME keyboard surface" >&2
+    exit 1
+  }
+  dconf update
+fi

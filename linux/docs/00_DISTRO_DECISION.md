@@ -1,7 +1,7 @@
 # Linux base decision
 
 **Decision date:** 2026-11-14  
-**Decision:** Build StitchReaperOS Linux on **Debian 13.7 “trixie”**, with separate GNOME, KDE Plasma, and Hyprland editions. Use Debian’s **live-build** for the image and **Calamares** for installation. Do not build a combined desktop image.
+**Decision:** Build StitchReaperOS Linux on **Debian 13.8 “trixie”** (point pin advanced from 13.7 on 2026-11-26; the Debian 13 base is unchanged), with separate GNOME, KDE Plasma, and Hyprland editions. Use Debian’s **live-build** for the image and **Calamares** for installation. Do not build a combined desktop image.
 
 The former root kiosk/bookworm ISO is retired. It was a Debian 12 cage/Chromium appliance, not the general desktop installer; this live-build/Calamares track is the only OS installer story.
 
@@ -13,7 +13,7 @@ Windows and Android each need a different runtime, signing path, and test device
 
 | Base | Desktop sessions | Installer / live path | Size / bloat risk | Verdict |
 | --- | --- | --- | --- | --- |
-| **Debian 13.7** | Yes: GNOME 48, Plasma 6.3.6, Hyprland via `trixie-backports` | Official live images already use Calamares; `live-build` is the Debian tool | Minimal package lists keep it controlled; three ISOs avoid carrying every session | **Chosen** |
+| **Debian 13.8** | Yes: GNOME 48, Plasma 6.3.6, Hyprland via `trixie-backports` | Official live images already use Calamares; `live-build` is the Debian tool | Minimal package lists keep it controlled; three ISOs avoid carrying every session | **Chosen** |
 | Fedora 43 | Yes, separate official editions | Anaconda / livemedia-creator; different toolchain, SELinux policy | Larger default editions; more divergence from this repo’s Debian packaging | Rejected for first track |
 | Ubuntu 26.04 LTS | Yes, via flavors | Live installer / snap-centric desktop | Snap and flavor packaging complicate “reduced bloat”; larger base | Rejected |
 | openSUSE Tumbleweed / Leap | Yes | Kiwi / Agama; strong but different build system | Heavier default patterns; more build-system work | Rejected |
@@ -25,7 +25,7 @@ The point is not that Debian is the smallest possible distro. It is the smallest
 
 ## Verified base facts
 
-- Debian 13.7 was released on 2026-09-12. Debian 13 was initially released 2025-08-09 and is supported through 2028-08-09, with LTS through 2030-06-30.  
+- Debian 13.8 was released on 2026-11-21 (13.7 was released 2026-09-12). Debian 13 was initially released 2025-08-09 and is supported through 2028-08-09, with LTS through 2030-06-30.  
   Source: <https://www.debian.org/releases/trixie>
 - Debian 13 ships GNOME 48 and KDE Plasma 6.3.  
   Source: <https://www.debian.org/News/2025/20250809>
@@ -43,7 +43,7 @@ The point is not that Debian is the smallest possible distro. It is the smallest
 ## Edition shape
 
 ```text
-Debian 13.7 base
+Debian 13.8 base
 ├── GNOME edition: GDM + GNOME Shell 48 + minimal GNOME apps
 ├── Plasma edition: SDDM + Plasma 6.3 + kde-plasma-desktop
 └── Hyprland edition: SDDM + Hyprland + Waybar/Wofi/Kitty from trixie-backports
@@ -60,7 +60,7 @@ Small means **small package lists and no duplicate stacks**, not a micro-distro:
 
 - GNOME edition uses explicit core packages, not `gnome` or `task-gnome-desktop`, so Maps, Weather, Contacts, Calendar, games, and the full app set are not pulled in by default.
 - Plasma edition uses `kde-plasma-desktop` (the minimal Plasma desktop metapackage), not `kde-standard`, `kde-full`, or `task-kde-desktop`. LibreOffice, GIMP, and the KDE application bundle are not default installs. Debian 13 has no separate `plasma-workspace-wayland` package; Plasma 6.3’s Wayland session is provided by `plasma-workspace`.
-- Hyprland edition uses `hyprland`, its portal and polkit agent, and a small Wayland shell (`waybar`, `wofi`, `kitty`, `swaybg`, `mako`) from `trixie-backports`; it does not pull a second full desktop.
+- Hyprland edition uses `hyprland`, `hyprpolkitagent` and `xdg-desktop-portal-hyprland` from `trixie-backports`, plus a stable Wayland shell (`waybar`, `wofi`, `kitty`, `swaybg`, `mako-notifier`) from trixie; it does not pull a second full desktop.
 - One browser: Chromium. No Firefox/Chromium duplication, no Snap, no Flatpak store.
 - `git` is a deliberate base exception: QAZ Programming L3 (`PROG-L3-03`, Git and Collaboration) requires commit, branch, merge, and `git log` exercises, and StitchRIP documents `git` as a host-shell command. Removing it would leave shipped lessons and terminal documentation with a command that does not exist.
 - No office suite, games, media-production suite, or cloud account in the base.
@@ -79,6 +79,6 @@ The installer is not claimed to work until it has been run on a blank virtual di
 
 ## Explicit limits
 
-- This workspace cannot build the ISO: it has no root, no `live-build`/`debootstrap`/`xorriso` toolchain, and no `/dev/kvm`. The recipe is stageable and testable; the image is not built here.
-- No Secure Boot signing, no signed repository, no automatic updates, and no hardware certification yet.
+- This workspace cannot build the ISO: it has no root and no `live-build`/`debootstrap`/`xorriso` toolchain. `/dev/kvm` is readable here, but QEMU and OVMF are absent, so the image cannot be built or booted here. The recipe is stageable and testable.
+- No Secure Boot signing, no release signing key or published signed repository, no automatic updates, and no hardware certification yet. A local test-key repository exists and is checked by `make apt-repo` (OS-T-017); it is not a release archive.
 - GNOME, Plasma, and Hyprland theming is intentionally light-touch. A broken custom login theme is worse than a clean upstream theme with a StitchReaper background and logo; custom greeter work is a P1 task with its own exit test.

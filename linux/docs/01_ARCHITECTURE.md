@@ -46,7 +46,7 @@ firmware (BIOS or UEFI)
                               └─ first boot of the installed system
 ```
 
-The live user is `stitch` (set by the live boot parameters). The installed account is created by Calamares; the live account is not copied into the installed system. Live autologin is provided by `live-config`, not by a hardcoded installed-system autologin. Debian’s stock SDDM component only knows the Plasma and LXQt sessions, so the Hyprland edition adds a live-only `lib/live/config/0086-hyprland-sddm` component that selects `hyprland.desktop`. It runs only under `live-config`; the installed system gets no autologin from it.
+The live user is `stitch` (set by the live boot parameters). The installed account is created by Calamares; the live account is not copied into the installed system. Live autologin is provided by `live-config`, not by a hardcoded installed-system autologin. Debian’s stock SDDM component only knows the Plasma and LXQt sessions, so the Hyprland edition adds a live-only `lib/live/config/0086-hyprland-sddm` component that selects `hyprland.desktop`. It runs only under `live-config`; the installed system gets no autologin from it. `make identity-boundary` enforces this source boundary: both live boot entries must name `stitch`, installed GDM/SDDM/LightDM/Calamares autologin declarations are rejected, and the live-only Hyprland component cannot be copied into an installed path. The disposable smoke account remains test-only.
 
 ## Session and app model
 
