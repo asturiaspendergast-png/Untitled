@@ -38,7 +38,7 @@ DECISIONS = ROOT / "05_DECISIONS.md"
 RESEARCH = ROOT / "03_RESEARCH_PROTOCOL.md"
 
 EXPECTED = {
-    "files": 63,
+    "files": 64,
     "items": 1909,
     "committed": 729,
     "backlog": 1180,

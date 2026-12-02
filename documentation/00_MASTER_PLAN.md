@@ -532,7 +532,7 @@ is still last and still needs Linux E4/E5 plus one sibling at E3.
 | Original tooling | [`V01.03`](volumes/V01_OPERATING_SYSTEMS/V01.03_TOOLS_AND_PACKAGES.md) | 10 | Tool identity, state ownership, offline and provenance contracts |
 | OS backlog III | [`V01.14`](volumes/V01_OPERATING_SYSTEMS/V01.14_OS_BACKLOG_III.md) | 80 | Cross-family, release, port and research embellishments (backlog) |
 
-Totals after the expansion: **63 files, 1,909 items = 729 committed + 1,180
+Totals after the expansion: **64 files, 1,909 items = 729 committed + 1,180
 backlog; 21 projects; 8 volumes**. The added sibling tracks are not claims: none
 has a host run, and the Linux gates remain the only executable OS path.
 

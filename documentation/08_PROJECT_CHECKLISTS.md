@@ -21,7 +21,7 @@ New ideas: [`V01.10`](volumes/V01_OPERATING_SYSTEMS/V01.10_OS_BACKLOG_II.md)
 - [ ] **G-L1 — three ISOs.** Debian **13.8** amd64 root host; `make iso-check` exits 0; three ISOs, three `.sha256`, one dated build note.
 - [ ] **G-L2 — six live boots.** GNOME, Plasma and Hyprland × BIOS/UEFI; each cell has a screenshot and a serial log.
 - [ ] **G-L3 — six offline installs.** Blank disk, networking off; each installed disk boots without the ISO and has no live autologin.
-- [ ] **G-L4 — session and payload.** Nine launchers open on one installed desktop; QAZ, Gem, StitchRIP and Vera work with networking disabled. Smallest run: [`V01.08`](volumes/V01_OPERATING_SYSTEMS/V01.08_BUILD_HOST_RUNBOOK.md) §10.
+- [ ] **G-L4 — session and payload.** Nine launchers open on one installed desktop; QAZ, Gem, StitchRIP and Vera work with networking disabled. Smallest run: [`V01.08`](volumes/V01_OPERATING_SYSTEMS/V01.08_BUILD_HOST_RUNBOOK.md) §10; bundle gate: [`V01.15`](volumes/V01_OPERATING_SYSTEMS/V01.15_SESSION_EVIDENCE_CONTRACT.md).
 - [ ] **G-L5 — maintainability.** Payload `.deb` installs, updates, rolls back and uninstalls cleanly; one recovery path is exercised.
 - [ ] **G-L6 — release 0.1.0.** Signed checksums, release notes, named hardware matrix, two-build reproducibility record.
 

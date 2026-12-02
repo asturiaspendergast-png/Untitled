@@ -82,6 +82,7 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 | `V01.12_OS_BSD_ROADMAP.md` | FreeBSD-first pkg, jail, boot-environment and OpenBSD portability | 38 |
 | `V01.13_OS_EMBEDDED_ROADMAP.md` | Headless RTOS bridge decision, target proof and rejection path | 42 |
 | `V01.14_OS_BACKLOG_III.md` | Cross-family, release, port and research embellishments, third pack | 80 |
+| `V01.15_SESSION_EVIDENCE_CONTRACT.md` | G-L4 session bundle fields, ten screenshots, fail-closed checker and labelled fixture | — |
 
 ### V02_SHELL_SESSION_FRONTEND — Shell, session and front end (P1/P2)
 
@@ -162,7 +163,7 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 
 | Kind | Count |
 |---|---:|
-| Markdown files in this set | 63 |
+| Markdown files in this set | 64 |
 | Committed roadmap items | 729 |
 | Backlog embellishment items | 1,180 |
 | **Total numbered items** | **1,909** |
@@ -174,7 +175,7 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 
 ### 2.1 File-size and truncation audit
 
-All 63 Markdown files stay within the 64,000-byte filing guard, which
+All 64 Markdown files stay within the 64,000-byte filing guard, which
 `check_estate.py` enforces: it fails on any file above the limit instead of
 reporting the set complete. Every volume file is also checked for balanced code
 fences, a body under every heading, no stub token and no severed final table row,
@@ -280,11 +281,13 @@ The wrong figure was **seven seams**; the verified value is **6**.
 | Backlog **0** and projects **24** in the first verifier run | `tools/recount_estate.py` | verifier defects: it split `OS-B230` into `OS` and `B230`, and counted the six state rows in `01_PROJECT_REGISTER.md` §2 as projects | fixed in the verifier; **1,100** and **18** stand |
 | The **87**-lesson math claim is local | `V05.01`, `V05.02`, `V05.04` | not a catalog total: `math_engine/src/qaz_math_bridge.json` holds 87 mappings | **87**, correct |
 
-**Recheck 2026-12-02.** After the QAZ 4.0 integration the set is 63 files and 1,909
-items (729 committed, 1,180 backlog), with 21 projects, 8 volumes and 1,451 tracked
-test functions; `plan-check`, `docs-check`, `estate-check` and `docs-check-strict`
-exit 0 on the committed tree. The 2026-11-30 paragraph above records that day's run
-and is kept as history, not as the current count.
+**Recheck 2026-12-02.** After the QAZ 4.0 integration and the session-evidence
+contract the set is 64 files and 1,909 items (729 committed, 1,180 backlog), with 21
+projects, 8 volumes and 1,451 tracked test functions; `plan-check`, `docs-check`,
+`estate-check` and `docs-check-strict` exit 0 on the committed tree. `V01.15` adds the
+contract, one file and nine Linux tests without minting an item; the 1,451 figure
+counts the three catalog suites in `V100.05`, not `linux/tests`. The 2026-11-30 paragraph
+above records that day's run and is kept as history, not as the current count.
 
 The five em-dash anchors (`#os-linux--p0` and the four sibling checklist
 links) resolve under the independent slugger and GitHub's rule: punctuation is

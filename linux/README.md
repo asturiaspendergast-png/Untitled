@@ -39,7 +39,7 @@ The numbered hierarchy is deliberate: `00_control` is this README/TODO/docs, `10
 
 Checked in the Cloud workspace on 2026-11-15; the status check was added 2026-11-18 and the suite, OS-T ledger and OS-L-016 boundary were re-measured 2026-11-30:
 
-- `make check`: 180 tests, OK, 2 skipped without Playwright. They cover all three staged editions, the package-group split, the staged host catalog check, HTTP checks for the shell, Gem, QAZ Academy, and Gem API, the staged StitchRIP/Vera entry points, the launcher contract, the shared keyboard surface, the identity boundary, the additive menu policy, preview cache headers, loopback-only binding, the payload size budget, the locale/timezone/keyboard defaults, the package removal procedure, the lesson font coverage, the licence declaration audit, the payload dependency audit, the signed local apt repository, status JSON, the package ledger, offline help, hardware report, build manifest, known issues, the recovery design, the welcome page, and the smoke runner's fake-QEMU path.
+- `make check`: 189 tests, OK, 2 skipped without Playwright. They cover all three staged editions, the package-group split, the staged host catalog check, HTTP checks for the shell, Gem, QAZ Academy, and Gem API, the staged StitchRIP/Vera entry points, the launcher contract, the shared keyboard surface, the identity boundary, the additive menu policy, preview cache headers, loopback-only binding, the payload size budget, the locale/timezone/keyboard defaults, the package removal procedure, the lesson font coverage, the licence declaration audit, the payload dependency audit, the signed local apt repository, status JSON, the package ledger, offline help, hardware report, build manifest, known issues, the recovery design, the welcome page, and the smoke runner's fake-QEMU path.
 - `make browser-test`: the staged `/qaz-academy` page rendered, all four navigation tabs worked, search and the lesson dialog ran, progress survived a reload, and art export downloaded the edited card in headless Chromium here. This is a browser-host check only: no ISO was booted and no Linux desktop session was launched.
 - Linux CI: the `browser` job in [check.yml](../.github/workflows/check.yml) runs the staged QAZ browser check in the pinned Playwright Python container, with no host package installation. The `release-gate` job runs the rest of the Linux suite; the browser tests are the only part it skips. Neither GitHub execution has been observed from this workspace.
 - `make stage`: `build/gnome`, `build/plasma`, and `build/hyprland` are generated successfully.
@@ -73,6 +73,7 @@ Checked in the Cloud workspace on 2026-11-15; the status check was added 2026-11
 - `make hardware-report`: writes `build/hardware-report.tar.gz` from local `/proc`, `/sys`, and available diagnostic commands; it needs no root or graphical session.
 - `make payload-manifest`: stages GNOME, builds the payload twice, rejects differing hashes, and writes `dist/build-manifest.json`.
 - `make known-issues`: regenerates [`docs/known-issues.md`](docs/known-issues.md) from the blocked and partial rows in the roadmap status ledger.
+- `make session-evidence`: validates a G-L4 session bundle against [`V01.15`](../documentation/volumes/V01_OPERATING_SYSTEMS/V01.15_SESSION_EVIDENCE_CONTRACT.md): seven note fields, ten OS-L rows, ten exact PNGs and no unexpected PNG. It fails closed and names every missing artifact. It proves bundle shape, not that a screenshot shows anything; no session bundle exists here, so the only passing input is the labelled fixture under `tests/fixtures/e4-session-complete/`. It needs no Debian host, VM or network.
 - No ISO has been built, booted, installed, or run on hardware. `make smoke` has therefore not been run here; see [`docs/06_SMOKE_TEST.md`](docs/06_SMOKE_TEST.md).
 
 ## Start here
@@ -102,6 +103,7 @@ make iso-plasma            # root + live-build: build the Plasma ISO
 make iso-hyprland          # root + live-build: build the Hyprland ISO
 make smoke-plan            # print the ISO smoke matrix; no ISO needed
 make evidence              # print the evidence level for every phase
+make session-evidence      # validate an E4 session bundle (SESSION_BUNDLE=<dir>)
 make status                # stage GNOME and check host/catalog/apps/versions
 make status-json           # the same report as schema-1 JSON with tool inventory
 make doctor                # diagnose a broken payload with one fix per failure

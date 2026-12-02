@@ -131,6 +131,17 @@ pass/fail gates and stop conditions — is
 [`V01.08`](volumes/V01_OPERATING_SYSTEMS/V01.08_BUILD_HOST_RUNBOOK.md) §10. Steps 3–5
 alone are E3 for one cell; do not claim E4 from them.
 
+Prove the session bundle before writing the claim:
+
+```bash
+make -C linux session-evidence SESSION_BUNDLE=../applications/evidence/<date>-gnome-uefi-e4
+```
+
+The bundle contract and its limits are
+[`V01.15`](volumes/V01_OPERATING_SYSTEMS/V01.15_SESSION_EVIDENCE_CONTRACT.md). The
+checker gates the presence and shape of the evidence; it cannot verify what a
+screenshot shows.
+
 ---
 
 ## Step 7 — Make it maintainable (1–2 days)

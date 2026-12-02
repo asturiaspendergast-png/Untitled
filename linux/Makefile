@@ -1,8 +1,9 @@
 PY ?= python3
 KEYBOARD_SURFACE_ROOT ?= .
 IDENTITY_BOUNDARY_ROOT ?= .
+SESSION_BUNDLE ?= ../applications/evidence/$(shell date -u +%Y-%m-%d)-gnome-uefi-e4
 
-.PHONY: help check test browser-test stage stage-gnome stage-plasma stage-hyprland payload-deb payload-deps payload-uninstall payload-manifest apt-repo docs-bundle welcome-page minimal-variant recovery-design package-groups package-ledger package-removal hardware-report known-issues launcher-contract keyboard-surface identity-boundary menu-policy preview-cache loopback-only payload-budget locale-defaults font-coverage licence-audit iso-check iso-gnome iso-plasma iso-hyprland smoke-plan evidence status status-json doctor smoke clean verify
+.PHONY: help check test browser-test stage stage-gnome stage-plasma stage-hyprland payload-deb payload-deps payload-uninstall payload-manifest apt-repo docs-bundle welcome-page minimal-variant recovery-design package-groups package-ledger package-removal hardware-report known-issues launcher-contract keyboard-surface identity-boundary menu-policy preview-cache loopback-only payload-budget locale-defaults font-coverage licence-audit iso-check iso-gnome iso-plasma iso-hyprland smoke-plan evidence status status-json doctor session-evidence smoke clean verify
 
 help:
 	@echo "make check          recipe, staging, and optional browser tests (no root)"
@@ -42,6 +43,7 @@ help:
 	@echo "make iso-hyprland    build the Hyprland live/install ISO (root + live-build)"
 	@echo "make smoke-plan     print the ISO smoke matrix without booting"
 	@echo "make evidence       print the current evidence level for every phase"
+	@echo "make session-evidence  validate a G-L4 session bundle (SESSION_BUNDLE=<dir>)"
 	@echo "make status         check host, catalog, Vera, QAZ, StitchRIP and versions"
 	@echo "make status-json    the same report as stable JSON with a tool inventory"
 	@echo "make doctor         diagnose a broken payload with one fix per failure"
@@ -183,6 +185,9 @@ smoke-plan:
 
 evidence:
 	$(PY) scripts/evidence.py
+
+session-evidence:
+	$(PY) scripts/session_evidence.py --bundle "$(SESSION_BUNDLE)"
 
 status: stage-gnome
 	$(PY) scripts/status.py --root build/gnome/config/includes.chroot/opt/stitchreaperos
