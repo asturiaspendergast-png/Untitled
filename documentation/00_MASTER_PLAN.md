@@ -7,6 +7,11 @@ navigation role of `docs/000_START_HERE.md`, the ordering in
 `docs/stitchreaperos/05_ROADMAP.md`. It does **not** supersede their evidence,
 their detail, or the per-track execution notes in `linux/TODO.md` and `ue5/`.
 
+**Repository state (2026-12-02):** consolidation commit `9597678` (501 files,
+40,409 insertions) is the recorded baseline; the working tree is clean and
+`git status --porcelain` is empty. This planning set is committed on top of that
+baseline, and no plan item or gate depends on uncommitted inputs.
+
 **v4.0 adds** 520 second-pack embellishments across eight volumes, one gate-ordered
 checklist per project in [`08_PROJECT_CHECKLISTS.md`](08_PROJECT_CHECKLISTS.md), and
 the Debian point-release recheck: **13.8**, released 2026-11-21. Priority, freeze and
@@ -259,12 +264,12 @@ These are the things that “feel off”. They are real, and each has a fix in t
 | ID | Drift | Evidence | Fix |
 |---|---|---|---|
 | **D1** | Five planning authorities, no single source | Root roadmap, docs set, registry, track TODOs, Drive catalogue all claim currency | This folder is the planning source; the others are indexed evidence ([`02_INDEX`](02_INDEX.md)) |
-| **D2** | The root roadmap plans a snapshot that does not exist | `MASTER_ROADMAP.md` §4 targets `v5.3.0/`; the tree has only `v0.4.0/` and `v5.2.0/` | Plans now target the **working tree**, not a future snapshot |
-| **D3** | OS progress is measured in folders, not boots | The Drive `StitchReaperguildOS` 20-layer scaffold is “almost entirely empty”; Linux has 173 recipe/staging tests (171 pass, 2 skip) but no ISO | Gate E4 requires a booted, installed image; folder counts are not evidence |
+| **D2** | The root roadmap plans a snapshot that does not exist | `MASTER_ROADMAP.md` §4 targets `v5.3.0/`; the tree has only `v0.4.0/` and `v5.2.0/` | Plans now target the **checked-out repository**, not a future snapshot |
+| **D3** | OS progress is measured in folders, not boots | The Drive `StitchReaperguildOS` 20-layer scaffold is “almost entirely empty”; Linux has 180 recipe/staging tests (178 pass, 2 skip) but no ISO | Gate E4 requires a booted, installed image; folder counts are not evidence |
 | **D4** | “Approved” is read as “shipped” | 7 approved apps, 0 running in an installed OS | Approval and migration are separate states ([`01_PROJECT_REGISTER`](01_PROJECT_REGISTER.md)) |
 | **D5** | The terminal exists three times conceptually | Python `stitchreaperos/` (canonical), Godot shell client, UE5 `SessionClient` | One wire contract in [`06_CONTRACTS_AND_RISKS`](06_CONTRACTS_AND_RISKS.md); clients are clients |
 | **D6** | Counts drifted between documents | Vera 545 in `vera_bishop/README.md` vs 718 measured; StitchRIP 522 vs 532; QAZ 360 vs 374 lessons | Verified table below; generated docs own counts |
-| **D7** | Generated and hand-written docs can drift; strict mode refuses a dirty tree | `make docs-check` renders the working tree, warns that strict/CI mode would refuse the dirty index, and exits 0 only when every generated part and count matches | Plan counts are checked by `documentation/tools/check_plan.py`; the docs generator stays separate |
+| **D7** | Generated and hand-written docs can drift; strict mode refuses an unclean index | `make docs-check` renders the checked-out files and exits 0 only when every generated part and count matches; on the clean committed tree, strict/CI mode also exits 0 | Plan counts are checked by `documentation/tools/check_plan.py`; the docs generator stays separate |
 | **D8** | Versions are per-package with no map | QAZ catalog 5.2.0, package 5.4.93, Vera 5.2.54, OS 0.1.0, snapshots v0.4.0/v5.2.0 | Version register in [`01_PROJECT_REGISTER`](01_PROJECT_REGISTER.md) |
 | **D9** | Scope expands while the first armor gate is unproven | Novels, 26-unit operator curriculum, UE5, art, dictionary all active | Freeze rule in §3.3 |
 | **D10** | Research is ad hoc | Distro facts have URLs; most other claims do not | [`03_RESEARCH_PROTOCOL`](03_RESEARCH_PROTOCOL.md) with dated source ledger |
@@ -292,10 +297,10 @@ recorded-only are labelled that way. The distro facts carry sources and access d
 
 ---
 
-## 2. Verified truth, 2026-11-30
+## 2. Verified truth, 2026-12-02
 
-Core and UE5 counts were measured 2026-11-17; the Linux count and the Linux
-checks were re-measured 2026-11-30.
+Core, Linux and UE5 counts and checks were last re-measured 2026-12-02 on the
+clean committed tree.
 
 ### 2.1 Applications
 

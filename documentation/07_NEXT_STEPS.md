@@ -3,6 +3,10 @@
 The queue is ordered by dependency. Do not start a later step because it is easier.
 Each step names its evidence; a step is done only when that evidence exists.
 
+**Repository state (2026-12-02):** consolidation commit `9597678`; the working
+tree is clean (`git status --porcelain` is empty). No step below depends on
+uncommitted inputs.
+
 ---
 
 ## Step 0 — Accept this plan (10 minutes)
@@ -189,7 +193,7 @@ Android or Windows. One, not both.
 
 | Item | Why it is safe | Limit |
 |---|---|---|
-| Restore CI workflows and run `make release-gate` on a clean clone | support work | no new features |
+| Run `make release-gate` on a clean clone and observe one CI run | support work | no new features |
 | Write the Slate terminal widget source + tests | source-only, no engine needed | cannot be called working |
 | Sample QAZ lessons for specialist review | content quality | no catalog changes |
 | Draft Vera export/forget design | P2 design | no deletion code |

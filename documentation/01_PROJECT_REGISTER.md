@@ -1,8 +1,12 @@
 # 01 — Project register
 
-**Audited 2026-11-18; Linux suite and Linux tool checks re-run 2026-11-30.** Core suites, Linux status/evidence, the application registry and the dictionary check were re-run in this workspace. One row per project. A project is a surface with a canonical
+**Audited 2026-11-18; core, Linux, doc and workflow checks re-run 2026-12-02.** Core suites, Linux status/evidence, the application registry and the dictionary check were re-run in this workspace. One row per project. A project is a surface with a canonical
 path, an owner, a gate and evidence. Snapshots, intake and archives are **not**
 projects.
+
+**Repository state:** consolidation commit `9597678` is the recorded baseline;
+the working tree is clean and `git status --porcelain` is empty. This planning set
+is committed on top of that baseline.
 
 ## 1. Register
 
@@ -24,7 +28,7 @@ projects.
 | **GEM** | Gem calculator/topology | `desktop/gem.*` | 0.1.0 | approved surface | browser interactions pass | offline proof in installed OS |
 | **ART** | Art, rigs, UI tokens | `art/`, `ue5/SourceAssets/` | mixed | references + rigs | rig verifier, GLB audits | 49-bone asset absent; no cloth |
 | **CORPUS** | Drive/Notion/dictionary/novels | `catalog/`, `drive_organization/`, `dictionary_pack/` | mixed | inventoried, partly unread | catalogue statuses; dictionary check passes | dictionary pilot; Notion unread |
-| **INFRA** | CI, release, docs, tests | `.github/`, `Makefile`, `docs/`, `scripts/` | — | working locally, CI unobserved | 1,463 tests; workflows modified in worktree | CI green on a clean clone |
+| **INFRA** | CI, release, docs, tests | `.github/`, `Makefile`, `docs/`, `scripts/` | — | working locally, CI unobserved | 1,463 tests; `check.yml` is the only workflow | CI green on a clean clone |
 | **DOCS** | Documentation set | `docs/`, `documentation/` | 4.21 plan | 59-part planning set + 163 old parts | `check_plan.py` | generated/hand drift |
 
 ## 2. States, exactly
@@ -47,7 +51,7 @@ applications** and E0 **as OS payload**. That distinction is the whole point of 
 |---|---|---|---|
 | Repository snapshot | `v5.2.0/` | folder name | frozen, never edited |
 | Earlier snapshot | `v0.4.0/` | folder name | frozen |
-| Working tree plan | 4.21 | this folder | planning only; 1,571 numbered items |
+| Planning set | 4.21 | this folder | planning only; 1,571 numbered items |
 | QAZ catalog | 5.2.0 | `qaz_academy` build metadata | 121 modules / 374 lessons |
 | QAZ package | 5.4.93 | `qaz_academy/VERSION` | package code, not catalog |
 | Vera | 5.2.54 | `vera_bishop/VERSION` | 5.2.22 appears in older prose |
