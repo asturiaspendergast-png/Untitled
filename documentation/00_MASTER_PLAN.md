@@ -1,6 +1,6 @@
 # 00 — Master plan
 
-**Version 4.22 · 2026-12-02 · Owner: Thomas R. Gilbert II (StitchReaper)**
+**Version 4.23 · 2026-12-02 · Owner: Thomas R. Gilbert II (StitchReaper)**
 **Supersedes as a planning source:** `MASTER_ROADMAP.md` v1.0 (2026-10-25), the
 navigation role of `docs/000_START_HERE.md`, the ordering in
 `applications/unstarted/README.md`, and the roadmap sections of
@@ -209,6 +209,13 @@ gates that looked only for literal `13.7` — `check_pin` and the superseded-lay
 check, plus their independent recount — now reject any live `13.x` pin other than
 `13.8`, still allowing previous/historical context. Counts and ledgers unchanged;
 no ISO was built or booted.
+
+**v4.23 integrates the QAZ 4.0 specifications:** a persona charter, a D00–D15 knowledge and
+mastery matrix, and a knowledge-acquisition and research engine are authored under
+`qaz_academy/docs/`, with adoption planned as QA-046–QA-061 and QP-009–QP-016. The live
+catalog taxonomy (`domains.json`, D01–D21, 224 subtopics) is unchanged; the Matrix is a
+wider planning view, and no capability, mastery or engine claim is made. Counts: 63 files,
+1,909 items = 729 committed + 1,180 backlog; 21 projects.
 
 ---
 
@@ -456,7 +463,7 @@ its gate is evidenced, not when its checklist is ticked.
 Checked rows have the named evidence. Unchecked rows are blocked or unproven, not
 “in progress”.
 
-- [x] **Phase 0 — planning truth.** `python3 documentation/tools/check_plan.py` exits 0; the index links resolve; 1,885 numbered items are indexed.
+- [x] **Phase 0 — planning truth.** `python3 documentation/tools/check_plan.py` exits 0; the index links resolve; 1,909 numbered items are indexed.
 - [x] **Linux L0 — truth and evidence.** `make -C linux check` = 180 tests, 2 explicit browser skips; `make -C linux status` = healthy, `make -C linux status-json` = schema-1 report with six tool versions, `make -C linux doctor` = no fault, `make -C linux launcher-contract` = 9 primary surfaces, `make -C linux keyboard-surface` = 11 surfaces and 33 accelerators across three editions, `make -C linux identity-boundary` = 2 live boot entries, 0 installed autologins and a live-only Hyprland component, `make -C linux menu-policy` = 33 additive launchers and 0 upstream app shims, `make -C linux preview-cache` = seven no-store/no-cache responses, `make -C linux loopback-only` = public bind refused and packaged entry points pinned, `make -C linux payload-budget` = 32,383,399 bytes in 861 files inside a 34,000,000-byte total with 11 component caps, `make -C linux locale-defaults` = en_US.UTF-8, Etc/UTC and us on pc105 across seven agreeing files, `make -C linux font-coverage` = 374 lesson files, 88 distinct non-ASCII characters and 10,099 occurrences covered by 5 declared scripts and 2 providers, `make -C linux licence-audit` = 53 shipped packages, 53 declarations, 2 resolved from in-tree evidence and 51 explicit gaps, `make -C linux package-groups` = 9 declared groups, 53 packages, 20 required anchors and 0 duplicates, `make -C linux package-removal` = 9 protected capabilities and 87 removable simulations re-validated against the ledger, `make -C linux payload-deps` = no dependency outside the shared base on the staged payload, `make -C linux payload-uninstall` = 916 files (861 payload) removed with 1 unit, 16 launchers, 8 wrappers, 29 help files and 0 leftovers, `make -C linux apt-repo` = one payload package, a signed `Release`, a binary public key and a successful isolated `apt-get update` while unsigned and tampered metadata are rejected, `make -C linux docs-bundle` = 20 documents, 21 local HTML pages and 0 network references, `make -C linux minimal-variant` = 96 base packages, 6 removed, 90 remaining and all 9 protected capabilities retained with no image, and `make -C linux recovery-design` = 3 restored groups, 6 exclusions, 7 flow steps, 5 failure cases and 4 unimplemented items (design only, no command); `make -C linux evidence` = L0 E1, L6 E2, other phases E0.
 - [ ] **Phase 1 / G-L1 — three ISOs.** Blocked: no Debian 13.8 amd64 root host, `live-build`, or `xorriso`.
 - [ ] **Phase 2 / G-L2 — boot matrix.** Blocked: no ISO or QEMU/OVMF; 0/6 live boots.
@@ -525,7 +532,7 @@ is still last and still needs Linux E4/E5 plus one sibling at E3.
 | Original tooling | [`V01.03`](volumes/V01_OPERATING_SYSTEMS/V01.03_TOOLS_AND_PACKAGES.md) | 10 | Tool identity, state ownership, offline and provenance contracts |
 | OS backlog III | [`V01.14`](volumes/V01_OPERATING_SYSTEMS/V01.14_OS_BACKLOG_III.md) | 80 | Cross-family, release, port and research embellishments (backlog) |
 
-Totals after the expansion: **63 files, 1,885 items = 705 committed + 1,180
+Totals after the expansion: **63 files, 1,909 items = 729 committed + 1,180
 backlog; 21 projects; 8 volumes**. The added sibling tracks are not claims: none
 has a host run, and the Linux gates remain the only executable OS path.
 
@@ -646,3 +653,4 @@ partial, 4 open/blocked**; the OS-L ledger is **17 done, 2 partial, 67 blocked**
 | 2026-12-01 | v4.20 — the last host checks that accepted any Debian 13 point release now require exactly `13.8`: `07_NEXT_STEPS.md` Step 1's stop condition and the stop-conditions list, `V01.02`'s Phase L1 stop line, and the OS-L-009 exit test, which now also states that any earlier point release fails. `make plan-check`, `make docs-check` and `make estate-check` re-run green; counts and ledgers unchanged; no ISO built or booted. |
 | 2026-12-01 | v4.21 — whole-repository host-gate sweep for any Debian 13 point release other than `13.8`: the executable gates compare the exact string (`HOST_RELEASE` in `build.py`, the bootstrap point pin, `make iso-check`, the ISO-recipe tests); `MASTER_ROADMAP.md` states no Debian point release at all, so it holds no gate, and the legacy `docs/` tree held one stale sentence (“Debian 13.8, then pinned at 13.7” in `docs/stitchreaperos/05_ROADMAP.md`), now the current point pin. `check_pin`, `check_superseded` and the independent recount now reject any live Debian 13 point release other than `13.8`, not just literal `13.7`, while previous/historical context still passes. `make plan-check`, `make docs-check` and `make estate-check` re-run green; counts and ledgers unchanged; no ISO built or booted. |
 | 2026-12-02 | v4.22 — OS-layer expansion: Linux stays first; Android and Windows remain siblings, and macOS, BSD and embedded/RTOS become separate sibling projects with P4 priority and their own roadmaps, dependencies and done definitions. Adds 314 new items (234 committed, 80 backlog), including the 50-item Linux hardening expansion, 10 original-tooling items and a fourth-family fusion matrix. Totals: 63 files, 1,885 items = 705 committed + 1,180 backlog; 21 projects. No sibling host run is claimed, and no source code changed. |
+| 2026-12-02 | v4.23 — QAZ 4.0 integration: `QAZ_4_0_PERSONA_CHARTER.md`, `QAZ_KNOWLEDGE_MASTERY_MATRIX.md` and `QAZ_RESEARCH_ENGINE.md` are authored as canonical specifications; 24 adoption items added (QA-046–061, QP-009–016). The live D01–D21 catalog taxonomy and its 224-subtopic coverage are unchanged, no engine, mastery or device claim is made, and the GemStone 5.1 prompt is indexed as intake pending a source tree. Totals: 63 files, 1,909 items = 729 committed + 1,180 backlog; 21 projects. |

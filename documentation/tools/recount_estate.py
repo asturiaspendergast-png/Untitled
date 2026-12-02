@@ -24,8 +24,8 @@ REPO = DOC.parent
 
 EXPECTED = {
     "files": 63,
-    "items": 1885,
-    "committed": 705,
+    "items": 1909,
+    "committed": 729,
     "backlog": 1180,
     "projects": 21,
     "volumes": 8,

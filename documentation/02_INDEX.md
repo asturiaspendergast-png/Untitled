@@ -110,7 +110,7 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 
 | File | Purpose | Items |
 |---|---|---:|
-| `V04.00_ROADMAP.md` | Review, assessment, coverage, pilots, explorer | 45 |
+| `V04.00_ROADMAP.md` | Review, assessment, coverage, pilots, explorer, knowledge architecture | 61 |
 | `V04.01_BACKLOG.md` | Content/assessment/UX embellishments | 90 |
 | `V04.02_RESEARCH.md` | Ledger and 8 open questions | — |
 | `V04.03_QAZ_BACKLOG_II.md` | Content/assessment/curriculum/UX embellishments, second pack | 70 |
@@ -122,7 +122,7 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 | `V05.00_OVERVIEW.md` | Shared truth, per-project map, P0–G0 order | — |
 | `V05.01_BACKLOG.md` | Persona/maths/Gem embellishments | 50 |
 | `V05.02_RESEARCH.md` | Ledger and 7 open questions | — |
-| `V05.03_QAZ_PERSONA_ROADMAP.md` | Persona surface, packaging and release | 8 |
+| `V05.03_QAZ_PERSONA_ROADMAP.md` | Persona surface, packaging, release and the QAZ 4.0 charter | 16 |
 | `V05.04_MATH_ROADMAP.md` | Subject/template coverage and bridge proof | 12 |
 | `V05.05_GEM_ROADMAP.md` | Calculator, topology, offline and launch | 8 |
 | `V05.06_PERSONA_MATH_GEM_BACKLOG_II.md` | Persona/maths/Gem embellishments, second pack | 50 |
@@ -163,9 +163,9 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 | Kind | Count |
 |---|---:|
 | Markdown files in this set | 63 |
-| Committed roadmap items | 705 |
+| Committed roadmap items | 729 |
 | Backlog embellishment items | 1,180 |
-| **Total numbered items** | **1,885** |
+| **Total numbered items** | **1,909** |
 | Decisions | 22 |
 | Risks | 30 |
 | Seams | 6 |
@@ -214,6 +214,11 @@ Disposition legend: **superseded** (no longer the planning source), **indexed**
 | `stitchreaperos/README.md`, `docs/COMMANDS.md` | current | used | terminal product and generated command reference |
 | `vera_bishop/README.md`, `TREE.md`, `CHANGELOG.md` | current | used | Vera architecture and limits |
 | `qaz_academy/README.md`, `docs/catalog/*` | current | used | catalog and curriculum |
+| `qaz_academy/docs/QAZ_4_0_PERSONA_CHARTER.md` | 2026-12-01 | used | QAZ 4.0 identity, boundaries and epistemic doctrine |
+| `qaz_academy/docs/QAZ_KNOWLEDGE_MASTERY_MATRIX.md` | 2026-12-01 | used | D00–D15 taxonomy, catalogs, mastery evidence, capability ledger |
+| `qaz_academy/docs/QAZ_RESEARCH_ENGINE.md` | 2026-12-01 | used | KAE module contracts, source/claim/evidence records, answer gates |
+| QAZ domain index and pilot nodes (attachment `QAZ_DOMAIN_INDEX_AND_PILOT_NODES_v1.md`) | 2026-12-01 | used | domain register, XC competencies, six pilot node specs |
+| QAZ GemStone v6 Phase 5.1 prompt (attachment) | 2026-12-01 | indexed | Android HUD and power manager; no source tree in this repository |
 | `android_host/README.md`, `protocol/CONTRACT.md` | current | used | Android host contract |
 | `desktop/README.md` | current | used | reference shell |
 | `OWNERSHIP_AND_LICENSES.md` | 2026-11-15 | used | licence authority |

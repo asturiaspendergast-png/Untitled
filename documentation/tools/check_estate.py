@@ -11,7 +11,7 @@ Read-only. ``make estate-check`` runs this after ``plan-check`` and
   * every volume file's ``<!-- items: N -->`` marker equals its actual rows and
     the count printed in 02_INDEX.md, and the eight second-pack volumes total
     110/70/60/70/50/50/50/60;
-  * the computed totals equal the verified figures (1,885 items = 705 committed
+  * the computed totals equal the verified figures (1,909 items = 729 committed
     + 1,180 backlog; 21 projects; 8 volumes; 22 decisions; 76 research
     questions; 121 modules; 374 lessons; 373.2 learner hours; 1,427 tests), and
     every quoted claim agrees with them;
@@ -39,8 +39,8 @@ RESEARCH = ROOT / "03_RESEARCH_PROTOCOL.md"
 
 EXPECTED = {
     "files": 63,
-    "items": 1885,
-    "committed": 705,
+    "items": 1909,
+    "committed": 729,
     "backlog": 1180,
     "projects": 21,
     "volumes": 8,

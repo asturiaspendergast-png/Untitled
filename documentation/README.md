@@ -1,6 +1,6 @@
 # documentation/ — the planning source
 
-**Plan version 4.22 · 2026-12-02.** This folder is the single planning source for every
+**Plan version 4.23 · 2026-12-02.** This folder is the single planning source for every
 project in this repository. It does not replace source code, evidence records or the
 frozen snapshots. It replaces **five current planning layers** (plus historical intake) with one indexed set.
 
@@ -44,7 +44,7 @@ Read [`00_MASTER_PLAN.md`](00_MASTER_PLAN.md) first, then
 Each project has its own committed roadmap (work that must happen) and each volume
 keeps a backlog of embellishments (work that would make it better). Backlog items are numbered and
 never counted as commitments. The 520 second-pack ideas added in v4.0 are backlog only. Together they hold **1,180 backlog ideas** and
-**705 committed items**; [`02_INDEX.md`](02_INDEX.md) carries the exact counts. V01–V08
+**729 committed items**; [`02_INDEX.md`](02_INDEX.md) carries the exact counts. V01–V08
 have second embellishment packs; V01.14 adds a third OS pack for the expanded OS
 layer.
 
@@ -66,6 +66,6 @@ make estate-check
 It runs `plan-check` and `docs-check`, then `documentation/tools/check_estate.py`:
 every file indexed, every item ID unique, every declared count matching its table,
 every link and `#fragment` resolving, every volume complete, every file within the
-64,000-byte filing guard, the 1,885-item split and
+64,000-byte filing guard, the 1,909-item split and
 the catalog totals agreeing with the source, and every superseded layer banner-ed at
 `00_MASTER_PLAN.md`. It writes nothing.

@@ -25,14 +25,14 @@ is committed on top of that baseline.
 | **FE-GODOT** | Godot session shell | `vera_bishop/limbs/godot_project/` | unreleased | approved, **frozen** | 7/7 smokes, 1280×720 pass | fallback; no feature work |
 | **FE-UE5** | UE5 front end | `ue5/` | source-only | scaffold, uncompiled | 83 tests, no engine | E2: compile + import + terminal |
 | **VERA** | Vera Bishop | `vera_bishop/` | 5.2.54 | approved core | 718 tests, 5 skipped | export/forget, unwired engines |
-| **QAZ-ACADEMY** | QAZ Academy | `qaz_academy/` | 5.4.93 (catalog 5.2.0) | approved content | 200 tests; 374 lessons | specialist review, 103 domain gaps |
+| **QAZ-ACADEMY** | QAZ Academy | `qaz_academy/` | 5.4.93 (catalog 5.2.0) | approved content; QAZ 4.0 specs authored | 200 tests; 374 lessons; 3 QAZ 4.0 specifications | specialist review, 103 domain gaps, architecture adoption |
 | **QAZ-PERSONA** | QAZ Persona | `split_repos/qaz-persona/` | split checkout | approved library | 107 tests | release from its own repo |
 | **MATH** | Mathematics engine | `math_engine/` | 3.0.0 | approved generator | audits + 11 bridge tests | packaged for OS |
 | **GEM** | Gem calculator/topology | `desktop/gem.*` | 0.1.0 | approved surface | browser interactions pass | offline proof in installed OS |
 | **ART** | Art, rigs, UI tokens | `art/`, `ue5/SourceAssets/` | mixed | references + rigs | rig verifier, GLB audits | 49-bone asset absent; no cloth |
 | **CORPUS** | Drive/Notion/dictionary/novels | `catalog/`, `drive_organization/`, `dictionary_pack/` | mixed | inventoried, partly unread | catalogue statuses; dictionary check passes | dictionary pilot; Notion unread |
 | **INFRA** | CI, release, docs, tests | `.github/`, `Makefile`, `docs/`, `scripts/` | — | working locally, CI unobserved | 1,464 tests; `check.yml` is the only workflow | CI green on a clean clone |
-| **DOCS** | Documentation set | `docs/`, `documentation/` | 4.22 plan | 63-part planning set + 163 old parts | `check_plan.py` | generated/hand drift |
+| **DOCS** | Documentation set | `docs/`, `documentation/` | 4.23 plan | 63-part planning set + 163 old parts | `check_plan.py` | generated/hand drift |
 
 ## 2. States, exactly
 
@@ -54,7 +54,7 @@ applications** and E0 **as OS payload**. That distinction is the whole point of 
 |---|---|---|---|
 | Repository snapshot | `v5.2.0/` | folder name | frozen, never edited |
 | Earlier snapshot | `v0.4.0/` | folder name | frozen |
-| Planning set | 4.22 | this folder | planning only; 1,885 numbered items |
+| Planning set | 4.23 | this folder | planning only; 1,909 numbered items |
 | QAZ catalog | 5.2.0 | `qaz_academy` build metadata | 121 modules / 374 lessons |
 | QAZ package | 5.4.93 | `qaz_academy/VERSION` | package code, not catalog |
 | Vera | 5.2.54 | `vera_bishop/VERSION` | 5.2.22 appears in older prose |
@@ -87,3 +87,4 @@ These are the owner’s call, not an agent’s. They block work when named.
 | Q01 | Specialist reviewers for QAZ | content sign-off | authored, not reviewed |
 | L01 | Licence/distribution terms for UE5 and the hero asset | UE5 packaging | source-only experiment |
 | D01 | Dictionary canonical bytes | dictionary completion | pilot only |
+| G01 | QAZ GemStone Android source: the v6 Phase 5.1 prompt names `com.aistudio.qazgemstone.kxmpzq`, but no source tree is in this repository | GemStone HUD and power work | keep the prompt as intake; no project row or build claim until the archive lands |

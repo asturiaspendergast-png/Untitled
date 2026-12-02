@@ -206,6 +206,7 @@ not wait for them.
 | Sample QAZ lessons for specialist review | content quality | no catalog changes |
 | Draft Vera export/forget design | P2 design | no deletion code |
 | Documentation checker and index upkeep | keeps this set alive | no roadmap expansion |
+| Publish the QAZ D00–D15 ↔ D01–D21 mapping (QA-046) | documentation only; the live catalog is untouched | no schema or catalog change |
 
 ---
 

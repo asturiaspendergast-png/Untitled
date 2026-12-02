@@ -137,6 +137,7 @@ Roadmap: [`V04.00`](volumes/V04_QAZ_ACADEMY/V04.00_ROADMAP.md)
 - [ ] **G-Q1.** A named specialist signs off one track or lists defects.
 - [ ] **G-Q2.** One learner pilot runs with recorded evidence.
 - [ ] Triage the 103 open domain gaps; no coverage claim until they are classified.
+- [ ] **G-Q3.** Publish the D00–D15 ↔ D01–D21 mapping and keep `domains.json` live; no catalog migration without a dated decision (QA-046, QA-061).
 
 ## QAZ-PERSONA — P2
 
@@ -145,6 +146,7 @@ Roadmap: [`V05.03`](volumes/V05_PERSONA_MATH_GEM/V05.03_QAZ_PERSONA_ROADMAP.md)
 - [ ] Release from its own repository; no split-checkout dependency.
 - [ ] Run the evaluation set and red-team set; record scores.
 - [ ] Prove the no-Vera-memory boundary.
+- [ ] Adopt the QAZ 4.0 charter: boundaries and the seven epistemic categories enforced by tests, not only documented (QP-009–011).
 
 ## MATH — P2
 
