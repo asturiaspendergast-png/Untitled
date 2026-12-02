@@ -15,6 +15,7 @@ only after Linux E5 and never gate the Linux release.
 
 Roadmap: [`V01.02`](volumes/V01_OPERATING_SYSTEMS/V01.02_LINUX_ROADMAP.md) ·
 Build host: [`V01.08`](volumes/V01_OPERATING_SYSTEMS/V01.08_BUILD_HOST_RUNBOOK.md) ·
+Distro: [`V01.01`](volumes/V01_OPERATING_SYSTEMS/V01.01_DISTRO_RECOMMENDATION.md) ·
 New ideas: [`V01.10`](volumes/V01_OPERATING_SYSTEMS/V01.10_OS_BACKLOG_II.md)
 
 - [ ] **G-L1 — three ISOs.** Debian **13.8** amd64 root host; `make iso-check` exits 0; three ISOs, three `.sha256`, one dated build note.

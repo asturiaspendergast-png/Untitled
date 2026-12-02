@@ -1,6 +1,12 @@
 # QAZ 3.0 — Master Roadmap
 **Delivery plan for turning the canonical charter (`QAZ_3.0_MASTER_PLAN.md`) into the real QAZ Academy programming course**
 
+> **HISTORICAL — intake, not the planning authority.** This QAZ 3.0 delivery plan is kept as
+> source evidence. Current plan: [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md).
+> Current QAZ canon: [QAZ 4.0 persona charter](../qaz_academy/docs/QAZ_4_0_PERSONA_CHARTER.md),
+> [knowledge and mastery matrix](../qaz_academy/docs/QAZ_KNOWLEDGE_MASTERY_MATRIX.md) and
+> [research engine](../qaz_academy/docs/QAZ_RESEARCH_ENGINE.md). It is not a competing roadmap.
+
 Status: living document. Phases A–F below are the source charter's own phasing, verbatim in spirit, with real current-state tracking added (the source didn't have this — it's new).
 
 ---

@@ -1,6 +1,13 @@
 # QAZ 3.0 — Master Plan
 **Programming course persona and curriculum, consolidated**
 
+> **HISTORICAL — intake, not the planning authority.** This QAZ 3.0 material is kept as
+> source evidence. Current plan: [documentation/00_MASTER_PLAN.md](../documentation/00_MASTER_PLAN.md).
+> Current QAZ canon: [QAZ 4.0 persona charter](../qaz_academy/docs/QAZ_4_0_PERSONA_CHARTER.md),
+> [knowledge and mastery matrix](../qaz_academy/docs/QAZ_KNOWLEDGE_MASTERY_MATRIX.md) and
+> [research engine](../qaz_academy/docs/QAZ_RESEARCH_ENGINE.md). The "canonical" status below
+> records the 3.0-era claim; it is not a competing master roadmap.
+
 Status: canonical, deduplicated. Built from `QAZ_CHARTER_MASTER_ARCHIVE_VERA_UPDATE_UPGRADE.md` (149,598 bytes, "QAZ folder"), which itself fully retains the prior `MASTER_PLAN_ROADMAP-QAZ_CHARTER.md`. Original wording is kept verbatim wherever practical, per direction ("keep canonical as possible... I like the wording of the original"); the few places content is condensed rather than quoted are marked. See the companion `QAZ_3.0_MASTER_ROADMAP.md` for delivery phasing, and `QAZ_PERSONA_PRODUCT_BOUNDARIES.md` for the two places the deployed version deliberately departs from this canon (AI-disclosure-if-asked; no romantic/flirtatious framing).
 
 This document does **not** include the Vera-Bishop source-code allocation material (the 74-artifact VBtree matrix, cognitive/memory/learning build order, etc.) that shared the same source file — that's a different project, already tracked in `VBStruct/Shell/GROK log/`, cross-referenced from there rather than duplicated here.

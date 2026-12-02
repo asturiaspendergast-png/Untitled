@@ -179,7 +179,9 @@ All 63 Markdown files stay within the 64,000-byte filing guard, which
 reporting the set complete. Every volume file is also checked for balanced code
 fences, a body under every heading, no stub token and no severed final table row,
 and the estate checker resolves every relative link. The largest file is
-`00_MASTER_PLAN.md`, well below the guard, so no volume split is needed now. If a
+`00_MASTER_PLAN.md` at about 63 KB — under the guard but the closest, so the next addition
+to it should split its history section into a volume rather than push it over; no split is
+needed today. If a
 future file exceeds that guard, split it inside its existing volume with the next
 part number, update the project-volume map and this index, and rerun `make
 estate-check`; do not truncate or silently drop the tail.
@@ -224,7 +226,7 @@ Disposition legend: **superseded** (no longer the planning source), **indexed**
 | `OWNERSHIP_AND_LICENSES.md` | 2026-11-15 | used | licence authority |
 | `CONTRIBUTING.md` | current | used | working rules |
 | `Makefile` | current | used | gate commands |
-| `.qaz_import/QAZ_3.0_MASTER_PLAN.md`, `QAZ_3.0_MASTER_ROADMAP.md` | intake | indexed | historical charter input |
+| `.qaz_import/QAZ_3.0_MASTER_PLAN.md`, `QAZ_3.0_MASTER_ROADMAP.md` | intake | indexed | historical charter input; both bannered, and QAZ 3.0 persona scope is superseded by QAZ 4.0 |
 | `.juniper_source/master_plan.md` | intake | indexed | historical input |
 | `intake/.../MASTER_PLATFORM_ROADMAP.md` | intake | indexed | historical input |
 | `intake/.../VERA_BISHOP.../DEVELOPMENT_ROADMAP.md` | intake | indexed | historical input |
@@ -277,6 +279,12 @@ The wrong figure was **seven seams**; the verified value is **6**.
 | Backlog said **1,102** in a shell count | a shell filter over `X-B###` cells | `AR-B019` and `AR-B025` are cross-references in `V06.02_RESEARCH.md`'s “Blocks” column, not item rows; the first-column rows are 1,100 | **1,100** |
 | Backlog **0** and projects **24** in the first verifier run | `tools/recount_estate.py` | verifier defects: it split `OS-B230` into `OS` and `B230`, and counted the six state rows in `01_PROJECT_REGISTER.md` §2 as projects | fixed in the verifier; **1,100** and **18** stand |
 | The **87**-lesson math claim is local | `V05.01`, `V05.02`, `V05.04` | not a catalog total: `math_engine/src/qaz_math_bridge.json` holds 87 mappings | **87**, correct |
+
+**Recheck 2026-12-02.** After the QAZ 4.0 integration the set is 63 files and 1,909
+items (729 committed, 1,180 backlog), with 21 projects, 8 volumes and 1,451 tracked
+test functions; `plan-check`, `docs-check`, `estate-check` and `docs-check-strict`
+exit 0 on the committed tree. The 2026-11-30 paragraph above records that day's run
+and is kept as history, not as the current count.
 
 The five em-dash anchors (`#os-linux--p0` and the four sibling checklist
 links) resolve under the independent slugger and GitHub's rule: punctuation is

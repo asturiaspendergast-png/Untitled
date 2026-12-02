@@ -13,7 +13,7 @@ Read-only. ``make estate-check`` runs this after ``plan-check`` and
     110/70/60/70/50/50/50/60;
   * the computed totals equal the verified figures (1,909 items = 729 committed
     + 1,180 backlog; 21 projects; 8 volumes; 22 decisions; 76 research
-    questions; 121 modules; 374 lessons; 373.2 learner hours; 1,427 tests), and
+    questions; 121 modules; 374 lessons; 373.2 learner hours; 1,451 tests), and
     every quoted claim agrees with them;
   * every superseded planning layer carries a banner naming
     00_MASTER_PLAN.md, states no live Debian pin below 13.8, and labels any
@@ -75,6 +75,8 @@ SUPERSEDED = (
     "applications/unstarted/README.md",
     "linux/TODO.md",
     "ue5/README.md",
+    ".qaz_import/QAZ_3.0_MASTER_PLAN.md",
+    ".qaz_import/QAZ_3.0_MASTER_ROADMAP.md",
 )
 SUPERSEDED_MARKERS = (
     "historical",
@@ -516,11 +518,11 @@ def check_counts(errors: list[str]) -> dict[str, object]:
                             f"{rel}:{lineno}: '{raw}' {key}, expected {EXPECTED[key]}",
                         )
 
-    # The current split must appear as 705 committed + 1,180 backlog together.
-    if not re.search(r"1,885[^\n]*705 committed", index_text + index_text):
+    # The current split must appear as 729 committed + 1,180 backlog together.
+    if not re.search(r"1,909[^\n]*729 committed", index_text):
         master = (ROOT / "00_MASTER_PLAN.md").read_text(encoding="utf-8")
-        if not re.search(r"1,885[^\n]*705 committed", master):
-            fail(errors, "no document states '1,885 ... 705 committed, 1,180 backlog'")
+        if not re.search(r"1,909[^\n]*729 committed", master):
+            fail(errors, "no document states '1,909 ... 729 committed, 1,180 backlog'")
 
     total = EXPECTED["items"]
     computed["items"] = total
