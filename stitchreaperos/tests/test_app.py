@@ -141,6 +141,14 @@ class TestChildEnvironment(unittest.TestCase):
         self.assertEqual(env["COLORTERM"], "truecolor")
         self.assertEqual(env["TERM_PROGRAM"], "stitchrip")
 
+    def test_unknown_term_is_promoted_to_what_the_emulator_supports(self):
+        from unittest import mock
+        from stitchreaperos.terminal.app import child_env
+
+        with mock.patch.dict("os.environ", {"TERM": "unknown", "COLORTERM": ""}, clear=True):
+            env = child_env()
+        self.assertEqual(env["TERM"], "xterm-256color")
+
     def test_a_real_term_is_not_overwritten(self):
         from unittest import mock
         from stitchreaperos.terminal.app import child_env

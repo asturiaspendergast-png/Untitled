@@ -191,7 +191,7 @@ and are not started in parallel.
 - Embedded/RTOS: decide scope and build the headless bridge; rejection with evidence
   is a valid outcome. Gate G-E1/G-E2.
 
-**Do not start a hybrid image.** Fusion is Phase 8 and needs two E4 tracks. macOS,
+**Do not start a hybrid image.** Fusion is Phase 8 and needs Linux E4/E5 plus one sibling E3. macOS,
 BSD and embedded/RTOS are V01 siblings with their own done definitions; Linux does
 not wait for them.
 

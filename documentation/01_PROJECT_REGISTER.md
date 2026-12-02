@@ -15,11 +15,11 @@ is committed on top of that baseline.
 | **OS-LINUX** | StitchReaperOS Linux | `linux/` | 0.1.0 | recipe + staged payload, **no ISO** | 24/30 OS-T rows done (2 partial, 4 blocked); 17/136 OS-L rows done (2 partial, 117 open/blocked); 180 tests, 2 skipped; status/status-JSON/doctor healthy, launcher, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback, payload-budget, locale-defaults, package-removal, font-coverage, licence-audit, dependency, payload-uninstall, apt-repo, docs-bundle, welcome-page, minimal-variant and recovery-design checks green on staged payload; payload `.deb` build/extract/uninstall and a signed local test-key apt repository proved; package groups, package ledger and offline help added; `applications/check.py` incomplete | E4: build, boot, install, first boot |
 | **OS-ANDROID** | Android storage host | `android_host/` | unreleased | source + APK pipeline, no device run | probe skips cleanly | E3: built APK on a handset |
 | **OS-WINDOWS** | Windows track | none | — | **not started**; Windows only degrades in StitchRIP | documented pipe fallback | E1: decision + skeleton |
-| **OS-FUSION** | Multi-OS packaging | none | — | not started; contract defined | [`V01.05`](volumes/V01_OPERATING_SYSTEMS/V01.05_FUSION_LATER.md) | E4 on two tracks |
+| **OS-FUSION** | Multi-OS packaging | none | — | not started; contract defined | [`V01.05`](volumes/V01_OPERATING_SYSTEMS/V01.05_FUSION_LATER.md) | Linux E4/E5 + sibling E3 |
 | **OS-MACOS** | macOS native host | none | — | **not started**; P4 sibling, non-blocking | [`V01.11`](volumes/V01_OPERATING_SYSTEMS/V01.11_OS_MACOS_ROADMAP.md) | E3: signed bundle on a named Mac |
 | **OS-BSD** | FreeBSD/OpenBSD host | none | — | **not started**; P4 sibling, non-blocking | [`V01.12`](volumes/V01_OPERATING_SYSTEMS/V01.12_OS_BSD_ROADMAP.md) | E3: native FreeBSD proof |
 | **OS-EMBEDDED** | Headless RTOS bridge | none | — | **not started**; P4 feasibility sibling | [`V01.13`](volumes/V01_OPERATING_SYSTEMS/V01.13_OS_EMBEDDED_ROADMAP.md) | E1: decision + bridge proof |
-| **SH-TERMINAL** | StitchRIP terminal | `stitchreaperos/` | 0.4.0 | approved | 532 tests, real PTY | gaps: mouse, insert mode, long-line redraw |
+| **SH-TERMINAL** | StitchRIP terminal | `stitchreaperos/` | 0.4.0 | approved | 533 tests, real PTY | gaps: mouse, insert mode, long-line redraw |
 | **SH-SESSION** | Session service + wire | `stitchreaperos/session/` | 0.4.0 | approved, used by Godot | session tests; UE5 client mirrors it | protocol version freeze |
 | **FE-DESKTOP** | Reference HTML shell + host | `desktop/` | 0.1.0 | approved reference | 7 host tests, browser pass | decide default session |
 | **FE-GODOT** | Godot session shell | `vera_bishop/limbs/godot_project/` | unreleased | approved, **frozen** | 7/7 smokes, 1280×720 pass | fallback; no feature work |
@@ -31,7 +31,7 @@ is committed on top of that baseline.
 | **GEM** | Gem calculator/topology | `desktop/gem.*` | 0.1.0 | approved surface | browser interactions pass | offline proof in installed OS |
 | **ART** | Art, rigs, UI tokens | `art/`, `ue5/SourceAssets/` | mixed | references + rigs | rig verifier, GLB audits | 49-bone asset absent; no cloth |
 | **CORPUS** | Drive/Notion/dictionary/novels | `catalog/`, `drive_organization/`, `dictionary_pack/` | mixed | inventoried, partly unread | catalogue statuses; dictionary check passes | dictionary pilot; Notion unread |
-| **INFRA** | CI, release, docs, tests | `.github/`, `Makefile`, `docs/`, `scripts/` | — | working locally, CI unobserved | 1,463 tests; `check.yml` is the only workflow | CI green on a clean clone |
+| **INFRA** | CI, release, docs, tests | `.github/`, `Makefile`, `docs/`, `scripts/` | — | working locally, CI unobserved | 1,464 tests; `check.yml` is the only workflow | CI green on a clean clone |
 | **DOCS** | Documentation set | `docs/`, `documentation/` | 4.22 plan | 63-part planning set + 163 old parts | `check_plan.py` | generated/hand drift |
 
 ## 2. States, exactly

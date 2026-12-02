@@ -261,7 +261,7 @@ it uses csv tables, character-shape item IDs, a hand-written link scanner and a
 character-loop anchor slugger. It re-derived 63 files, 1,885 items (705
 committed, 1,180 backlog), the second-pack counts 110/70/60/70/50/50/50/60,
 the third OS pack 80, 21 projects, 8 volumes, 22 decisions, 76 questions, 121 modules, 374 lessons,
-373.2 learner hours, 1,450 test functions, 87 bridge mappings, 6 contracts and
+373.2 learner hours, 1,451 test functions, 87 bridge mappings, 6 contracts and
 30 risks, and resolved 227 links including 5 fragments.
 
 The wrong figure was **seven seams**; the verified value is **6**.

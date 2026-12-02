@@ -49,7 +49,7 @@ EXPECTED = {
     "modules": 121,
     "lessons": 374,
     "hours": 373.2,
-    "tests": 1450,
+    "tests": 1451,
 }
 
 #: Filing guard for one markdown file. A file above this must be split inside

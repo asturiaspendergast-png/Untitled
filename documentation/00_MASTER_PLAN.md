@@ -308,7 +308,7 @@ clean committed tree.
 
 | Tier | App | Canonical path | Version | Evidence | Gate |
 |---|---|---|---|---|---|
-| Approved | StitchRIP terminal | `stitchreaperos/` | 0.4.0 | 532 tests, real PTY | migrate into OS payload |
+| Approved | StitchRIP terminal | `stitchreaperos/` | 0.4.0 | 533 tests, real PTY | migrate into OS payload |
 | Approved | QAZ Academy | `qaz_academy/` | 5.4.93 | 200 tests, 0 validation errors | specialist review |
 | Approved | Vera Bishop core | `vera_bishop/` | 5.2.54 | 718 tests, 5 skipped | export/forget covenant |
 | Approved | Reference desktop | `desktop/` | 0.1.0 | 7 host tests, browser pass | decide default session |
@@ -324,12 +324,12 @@ clean committed tree.
 | Suite | Result |
 |---|---|
 | Vera | `Ran 718 tests`, OK, 5 skipped |
-| StitchRIP | `Ran 532 tests`, OK |
+| StitchRIP | `Ran 533 tests`, OK |
 | QAZ Academy | `Ran 200 tests`, OK |
 | Docs | `Ran 13 tests`, OK |
 | Linux recipe/staging | `Ran 180 tests`, OK, 2 skipped (no browser) |
 | UE5 scaffold | `Ran 83 tests`, OK |
-| **Core total** | **1,463 run: 1,458 pass, 5 skipped** |
+| **Core total** | **1,464 run: 1,459 pass, 5 skipped** |
 | **With Linux + UE5** | **1,726 run: 1,719 pass, 7 skipped** (Linux 180 run/2 skip, UE5 83 pass) |
 
 QAZ catalog: **4 tracks · 121 modules · 374 lessons · 373.2 learner hours**, 47 sources,
@@ -357,7 +357,7 @@ QAZ catalog: **4 tracks · 121 modules · 374 lessons · 373.2 learner hours**, 
 | **P1 support** | Shell/session contract, StitchRIP gaps, critical payload fixes | The OS needs a terminal that works and a payload that stages |
 | **P2** | UE5 vertical slice, Vera covenant, QAZ review, Persona/Math | Valuable, but none is the armor |
 | **P3** | Android device proof, Windows track, corpus/novels, art polish | Deliberately after a proven Linux release |
-| **P4** | Fusion evaluation; macOS, BSD and embedded/RTOS sibling tracks | Fusion requires two E4 tracks; siblings start after Linux E5 and do not gate it |
+| **P4** | Fusion evaluation; macOS, BSD and embedded/RTOS sibling tracks | Fusion requires Linux E4/E5 and one sibling E3; siblings start after Linux E5 and do not gate it |
 
 ### 3.2 The operating-system decision
 
@@ -511,7 +511,7 @@ pack extends the existing backlog for its volume; the full per-file counts are i
 The OS layer is now seven separately maintainable projects in one volume: Linux
 leads, Android and Windows remain siblings, and macOS, BSD and embedded/RTOS are
 new P4 siblings with their own roadmaps, dependencies and done definitions. Fusion
-is still last and still needs two proven tracks.
+is still last and still needs Linux E4/E5 plus one sibling at E3.
 
 | Project | Roadmap | New items | Done definition |
 |---|---|---:|---|
@@ -645,4 +645,4 @@ partial, 4 open/blocked**; the OS-L ledger is **17 done, 2 partial, 67 blocked**
 | 2026-12-01 | v4.19 — dependency closure checked source-only for all three editions against the trixie 13.8 (2026-11-21) and trixie-backports (2026-12-01) indexes: 70/64/72 unique roots close over 984/1,082/975 packages with **0 unsatisfiable dependencies**; Hyprland needs exactly 12 backports packages. Alternatives, version constraints and versioned proves resolved with Debian ordering and apt-like suite preference; `Recommends` excluded because `--apt-recommends false`. Recorded in `linux/docs/04_BUILD_AND_TEST.md`; no install, no ISO, counts unchanged. |
 | 2026-12-01 | v4.20 — the last host checks that accepted any Debian 13 point release now require exactly `13.8`: `07_NEXT_STEPS.md` Step 1's stop condition and the stop-conditions list, `V01.02`'s Phase L1 stop line, and the OS-L-009 exit test, which now also states that any earlier point release fails. `make plan-check`, `make docs-check` and `make estate-check` re-run green; counts and ledgers unchanged; no ISO built or booted. |
 | 2026-12-01 | v4.21 — whole-repository host-gate sweep for any Debian 13 point release other than `13.8`: the executable gates compare the exact string (`HOST_RELEASE` in `build.py`, the bootstrap point pin, `make iso-check`, the ISO-recipe tests); `MASTER_ROADMAP.md` states no Debian point release at all, so it holds no gate, and the legacy `docs/` tree held one stale sentence (“Debian 13.8, then pinned at 13.7” in `docs/stitchreaperos/05_ROADMAP.md`), now the current point pin. `check_pin`, `check_superseded` and the independent recount now reject any live Debian 13 point release other than `13.8`, not just literal `13.7`, while previous/historical context still passes. `make plan-check`, `make docs-check` and `make estate-check` re-run green; counts and ledgers unchanged; no ISO built or booted. |
-| 2026-12-02 | v4.22 — OS-layer expansion: Linux stays first; Android and Windows remain siblings, and macOS, BSD and embedded/RTOS become separate sibling projects with P4 priority and their own roadmaps, dependencies and done definitions. Adds 314 new items (234 committed, 80 backlog), including the 50-item Linux hardening expansion, 40 original-tooling items and a fourth-family fusion matrix. Totals: 63 files, 1,885 items = 705 committed + 1,180 backlog; 21 projects. No sibling host run is claimed, and no source code changed. |
+| 2026-12-02 | v4.22 — OS-layer expansion: Linux stays first; Android and Windows remain siblings, and macOS, BSD and embedded/RTOS become separate sibling projects with P4 priority and their own roadmaps, dependencies and done definitions. Adds 314 new items (234 committed, 80 backlog), including the 50-item Linux hardening expansion, 10 original-tooling items and a fourth-family fusion matrix. Totals: 63 files, 1,885 items = 705 committed + 1,180 backlog; 21 projects. No sibling host run is claimed, and no source code changed. |

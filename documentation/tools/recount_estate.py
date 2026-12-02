@@ -34,7 +34,7 @@ EXPECTED = {
     "modules": 121,
     "lessons": 374,
     "hours": 373.2,
-    "tests": 1450,
+    "tests": 1451,
 }
 BACKLOG_II = {
     "V01.10_OS_BACKLOG_II.md": 110,
