@@ -7,6 +7,8 @@ Read-only. A level is derived from an artifact, never from an assertion:
 * L1 is E2 only when an ISO exists in ``dist/``;
 * L2 is E3 only when ``build/smoke/smoke.json`` records a live boot;
 * L3 is E3 only when it records an install and a first boot;
+* L4 is E4 only when ``applications/evidence/`` holds a dated bundle with
+  ``session.md`` and the ten screenshots — presence, not a promoted run;
 * L6 is E2 only when a payload ``.deb`` exists.
 
 Everything else is E0 until its own artifact is recorded. The command always
@@ -19,12 +21,19 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from session_evidence import FIRMWARE, ITEMS, MIN_SCREENSHOT_BYTES, PNG_MAGIC
+
 LINUX = Path(__file__).resolve().parents[1]
 EDITIONS = ("gnome", "plasma", "hyprland")
+E4_BUNDLE = re.compile(
+    rf"^\d{{4}}-\d{{2}}-\d{{2}}-({'|'.join(EDITIONS)})"
+    rf"-({'|'.join(FIRMWARE)})-e4$"
+)
 
 
 @dataclass(frozen=True)
@@ -166,6 +175,54 @@ def _l3(smoke: Path) -> Phase:
     return Phase("L3", "Offline install and first boot", level, basis)
 
 
+def _bundle_problems(bundle: Path) -> list[str]:
+    """Name the artifacts a session bundle is missing or not a screenshot."""
+    problems: list[str] = []
+    notes = bundle / "session.md"
+    if not notes.is_file() or not notes.stat().st_size:
+        problems.append("session.md")
+    for _item, name in ITEMS:
+        path = bundle / name
+        try:
+            data = path.read_bytes()
+        except OSError:
+            problems.append(name)
+            continue
+        if not data.startswith(PNG_MAGIC) or len(data) < MIN_SCREENSHOT_BYTES:
+            problems.append(name)
+    return problems
+
+
+def _e4_bundles(root: Path) -> list[Path]:
+    directory = root.parent / "applications" / "evidence"
+    try:
+        entries = list(directory.iterdir())
+    except OSError:
+        return []
+    return sorted(
+        path
+        for path in entries
+        if path.is_dir() and E4_BUNDLE.fullmatch(path.name)
+    )
+
+
+def _l4(root: Path) -> Phase:
+    candidates = _e4_bundles(root)
+    complete = [path for path in candidates if not _bundle_problems(path)]
+    if not complete:
+        basis = (
+            f"{len(candidates)} dated E4 bundle(s) under applications/evidence, "
+            "none complete"
+        )
+        return Phase("L4", "Session and payload proof", "E0", basis)
+    newest = complete[-1]
+    basis = (
+        f"{newest.name}: session.md + {len(ITEMS)}/{len(ITEMS)} screenshots; "
+        "artifact presence only"
+    )
+    return Phase("L4", "Session and payload proof", "E4", basis)
+
+
 def phases(root: Path, smoke: Path) -> list[Phase]:
     version = _version(root)
     debs = sorted((root / "dist").glob("*.deb")) if (root / "dist").is_dir() else []
@@ -174,7 +231,7 @@ def phases(root: Path, smoke: Path) -> list[Phase]:
         _l1(root, version),
         _l2(smoke),
         _l3(smoke),
-        Phase("L4", "Session and payload proof", "E0", "manual launcher screenshots and journal not recorded"),
+        _l4(root),
         Phase("L5", "Branding and session quality", "E0", "manual screenshots not recorded"),
         Phase(
             "L6",

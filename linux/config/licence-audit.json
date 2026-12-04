@@ -468,6 +468,14 @@
       "basis": "gap",
       "text_source": "image:/usr/share/doc/rsync/copyright",
       "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/rsync/copyright, not in this tree."
+    },
+    {
+      "package": "user-setup",
+      "licence": "UNRESOLVED",
+      "category": "unresolved",
+      "basis": "gap",
+      "text_source": "image:/usr/share/doc/user-setup/copyright",
+      "reason": "Debian package; OWNERSHIP_AND_LICENSES.md section 7 records the licence text on the built image at /usr/share/doc/user-setup/copyright, not in this tree."
     }
   ]
 }

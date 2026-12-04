@@ -8,6 +8,9 @@ live-boot
 live-boot-initramfs-tools
 live-config
 live-config-systemd
+# live-config's 0030-user-setup only creates the live user when this ships;
+# --apt-recommends false would otherwise drop it.
+user-setup
 sudo
 polkitd
 pkexec

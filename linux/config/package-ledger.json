@@ -8,7 +8,7 @@
       "packages": [
         "systemd", "systemd-sysv", "dbus", "live-boot",
         "live-boot-initramfs-tools", "live-config", "live-config-systemd",
-        "sudo", "polkitd", "pkexec"
+        "sudo", "polkitd", "pkexec", "user-setup"
       ]
     },
     {

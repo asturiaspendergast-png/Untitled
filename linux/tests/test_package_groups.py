@@ -32,7 +32,7 @@ class PackageGroupTests(unittest.TestCase):
         self.assertEqual(package_groups.check(), [])
         result = package_groups.summary()
         self.assertEqual(result["groups"], 9)
-        self.assertEqual(result["packages"], 53)
+        self.assertEqual(result["packages"], 54)
         self.assertEqual(result["anchors"], 20)
 
     def test_undeclared_list_is_rejected(self) -> None:

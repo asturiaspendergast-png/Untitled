@@ -57,11 +57,11 @@ class LicenceAuditTests(unittest.TestCase):
     def test_real_tree_is_fully_declared(self) -> None:
         result = licence_audit.check()
         self.assertEqual(result["errors"], [])
-        self.assertEqual(result["packages"], 53)
-        self.assertEqual(result["declarations"], 53)
+        self.assertEqual(result["packages"], 54)
+        self.assertEqual(result["declarations"], 54)
         self.assertEqual(result["resolved_repo"], 2)
         self.assertEqual(result["resolved_image"], 0)
-        self.assertEqual(result["gaps"], 51)
+        self.assertEqual(result["gaps"], 52)
         self.assertEqual(result["own"], 3)
         self.assertEqual(result["review"], 4)
         self.assertEqual(
@@ -73,7 +73,7 @@ class LicenceAuditTests(unittest.TestCase):
                 "permissive": 1,
                 "redistribution-sensitive": 1,
                 "strong-copyleft": 1,
-                "unresolved": 44,
+                "unresolved": 45,
             },
         )
 

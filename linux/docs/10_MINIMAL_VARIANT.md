@@ -20,7 +20,7 @@ usable there, the variant does not get a lower number.
 
 ## Package selection
 
-The proposal starts from the same 96-package ledger and removes six optional
+The proposal starts from the same 97-package ledger and removes six optional
 packages. It adds nothing.
 
 | Removed | Why |
@@ -57,6 +57,6 @@ the offline documentation bundle are unchanged.
 ## Check
 
 `make minimal-variant` validates `config/minimal-variant.json` against the
-package ledger and the protected-capability record. It reports 96 base
-packages, 6 removed, 90 remaining, 9 protected capabilities retained, 0 added
+package ledger and the protected-capability record. It reports 97 base
+packages, 6 removed, 91 remaining, 9 protected capabilities retained, 0 added
 and no image.

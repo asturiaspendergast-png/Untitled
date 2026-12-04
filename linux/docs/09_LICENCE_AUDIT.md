@@ -43,7 +43,7 @@ no redistribution permission. They are identified, not approved.
 
 | Category | Packages | Meaning |
 |---|---:|---|
-| `unresolved` | 44 | Debian package; licence family not recorded in the tree |
+| `unresolved` | 45 | Debian package; licence family not recorded in the tree |
 | `font` | 4 | Font face; licence text on the built image |
 | `metapackage` | 1 | `linux-image-amd64`; no licence-bearing content of its own |
 | `firmware` | 1 | `firmware-linux-free`; per-blob text on the built image |
@@ -51,7 +51,7 @@ no redistribution permission. They are identified, not approved.
 | `permissive` | 1 | `python3` (PSF-2.0) |
 | `strong-copyleft` | 1 | `calamares` (GPL-3.0-or-later) |
 
-Totals: **53 shipped packages, 53 declarations, 2 resolved, 51 explicit gaps,
+Totals: **54 shipped packages, 54 declarations, 2 resolved, 52 explicit gaps,
 3 own components, 4 review rows** (Calamares, the non-free firmware and the two
 proprietary own rows). The `font`, `metapackage` and `firmware` classes are
 explicit so those packages are not silently folded into “unresolved code”.
