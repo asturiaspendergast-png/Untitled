@@ -1,0 +1,30 @@
+Evidence for OS-L-024/025: the shipped artifact's directory modes block every
+non-root user. Read on the host from the artifact's own squashfs with
+`unsquashfs -o 12161024 -ll` (offset of /live/filesystem.squashfs in the ISO):
+
+drwx------ root/root   314 2026-12-04 00:56 /          (squashfs root)
+drwx------ root/root  2780 2026-12-04 00:56 /etc
+drwx------ root/root   178 2026-12-03 16:36 /usr
+drwxr-xr-x root/root 12784 2026-12-04 00:56 /usr/bin
+-rwxr-xr-x root/root  1298416 ... /usr/bin/bash
+
+Read again inside the live system through a root shell (`init=/bin/bash`), same ISO:
+
+/ drwx------ ; /etc drwx------ ; /usr drwx------ ; /usr/bin drwxr-xr-x
+id: 'stitch': no such user
+
+Live console transcript, normal boot of the same ISO:
+login[1269]: pam_motd(login:session): error scanning directory /etc/motd.d: Permission denied
+login[1269]: pam_motd(login:session): error scanning directory /usr/lib/motd.d: Permission denied
+login[1269]: pam_unix(login:session): session opened for user stitch(uid=1000)
+login[1269]: pam_unix(login:session): session closed for user stitch
+sddm-helper: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-cQdmYD"
+sddm: Auth: sddm-helper exited with 2
+
+Repair demonstration through `init=/bin/bash` on the same ISO:
+chmod 755 / /etc /usr  ->  /, /etc, /usr become drwxr-xr-x
+useradd -m -s /bin/bash -u 1000 stitch ; id stitch -> uid=1000(stitch) groups=stitch,sudo
+printf '[Autologin]\nUser=stitch\nSession=hyprland.desktop\n' > /etc/sddm.conf
+exec /sbin/init -> systemd starts, dbus.service FAILED (repeatedly), sddm.service started
+loginctl over ttyS0: the stitch session still closes (remaining 0700 directories in
+/usr/lib*, /etc/motd.d), so no Hyprland session is reached.

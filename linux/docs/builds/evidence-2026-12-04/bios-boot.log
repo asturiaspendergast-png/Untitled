@@ -1,0 +1,745 @@
+[    0.016521] Kernel command line: BOOT_IMAGE=(cd)/live/vmlinuz-6.12.118+deb13-amd64 boot=live components username=stitch hostname=stitchreaperos console=ttyS0,115200n8 systemd.journald.forward_to_console=1
+Kernel command line: BOOT_IMAGE=(cd)/live/vmlinuz-6.12.118+deb13-amd64 boot=live components username=stitch hostname=stitchreaperos console=ttyS0,115200n8 systemd.journald.forward_to_console=1
+systemd[1]: Inserted m[    5.322997] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    5.752125] systemd[1]: Queued start job for default target graphical.target.
+systemd[1]: Queued start job for default target graphical.target.
+[    5.796145] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[  OK  ] Created slice system-serial\x2dget…slice - Slice /system/serial-getty.
+[    5.805834] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    6.123978] systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    6.125289] systemd[1]: Started systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+         Starting live-config.service - liv…e boot process (late userspace)....
+[    6.822442] systemd[1]: Starting live-config.service - live-config contains the components that configure a live system during the boot process (late userspace)....
+[    6.958176] live-config[682]: live-config: debconf hostname user-setupperl: warning: Setting locale failed.
+[    6.958244] live-config[682]: perl: warning: Please check that your locale settings:
+[    6.958264] live-config[682]: 	LANGUAGE = (unset),
+[    6.958281] live-config[682]: 	LC_ALL = (unset),
+[    6.958297] live-config[682]: 	LC_CTYPE = (unset),
+[    6.958313] live-config[682]: 	LC_NUMERIC = (unset),
+[    6.958331] live-config[682]: 	LC_COLLATE = (unset),
+[    6.958348] live-config[682]: 	LC_TIME = (unset),
+[    6.958364] live-config[682]: 	LC_MESSAGES = (unset),
+[    6.958380] live-config[682]: 	LC_MONETARY = (unset),
+[    6.958399] live-config[682]: 	LC_ADDRESS = (unset),
+[    6.958417] live-config[682]: 	LC_IDENTIFICATION = (unset),
+[    6.958434] live-config[682]: 	LC_MEASUREMENT = (unset),
+[    6.958449] live-config[682]: 	LC_PAPER = (unset),
+[    6.958466] live-config[682]: 	LC_TELEPHONE = (unset),
+[    6.958482] live-config[682]: 	LC_NAME = (unset),
+[    6.958499] live-config[682]: 	LANG = "en_US.UTF-8"
+[    6.958515] live-config[682]:     are supported and installed on your system.
+[    6.958531] live-config[682]: perl: warning: Falling back to the standard locale ("C").
+[    7.054337] live-config[682]: locale: Cannot set LC_CTYPE to default locale: No such file or directory
+[    7.054423] live-config[682]: locale: Cannot set LC_MESSAGES to default locale: No such file or directory
+[    7.054457] live-config[682]: locale: Cannot set LC_ALL to default locale: No such file or directory
+[    7.987360] live-config[682]: perl: warning: Setting locale failed.
+[    7.987438] live-config[682]: perl: warning: Please check that your locale settings:
+[    7.987471] live-config[682]: 	LANGUAGE = (unset),
+[    7.987502] live-config[682]: 	LC_ALL = (unset),
+[    7.987783] live-config[682]: 	LC_CTYPE = (unset),
+[    7.988107] live-config[682]: 	LC_NUMERIC = (unset),
+[    7.988340] live-config[682]: 	LC_COLLATE = (unset),
+[    7.988358] live-config[682]: 	LC_TIME = (unset),
+[    7.988373] live-config[682]: 	LC_MESSAGES = (unset),
+[    7.988389] live-config[682]: 	LC_MONETARY = (unset),
+[    7.988405] live-config[682]: 	LC_ADDRESS = (unset),
+[    7.988421] live-config[682]: 	LC_IDENTIFICATION = (unset),
+[    7.988456] live-config[682]: 	LC_MEASUREMENT = (unset),
+[    7.988487] live-config[682]: 	LC_PAPER = (unset),
+[    7.988746] live-config[682]: 	LC_TELEPHONE = (unset),
+[    7.988906] live-config[682]: 	LC_NAME = (unset),
+[    7.988937] live-config[682]: 	LANG = "en_US.UTF-8"
+[    7.988973] live-config[682]:     are supported and installed on your system.
+[    7.989086] live-config[682]: perl: warning: Falling back to the standard locale ("C").
+[    7.989130] live-config[682]: locale: Cannot set LC_CTYPE to default locale: No such file or directory
+[    7.989399] live-config[682]: locale: Cannot set LC_MESSAGES to default locale: No such file or directory
+[    7.989654] live-config[682]: locale: Cannot set LC_ALL to default locale: No such file or directory
+[    7.989921] live-config[682]: perl: warning: Setting locale failed.
+[    7.990196] live-config[682]: perl: warning: Please check that your locale settings:
+[    7.990456] live-config[682]: 	LANGUAGE = (unset),
+[    7.990611] live-config[682]: 	LC_ALL = (unset),
+[    7.990628] live-config[682]: 	LC_CTYPE = (unset),
+[    7.990648] live-config[682]: 	LC_NUMERIC = (unset),
+[    7.990664] live-config[682]: 	LC_COLLATE = (unset),
+[    7.990728] live-config[682]: 	LC_TIME = (unset),
+[    7.990746] live-config[682]: 	LC_MESSAGES = (unset),
+[    7.990762] live-config[682]: 	LC_MONETARY = (unset),
+[    7.990778] live-config[682]: 	LC_ADDRESS = (unset),
+[    7.990793] live-config[682]: 	LC_IDENTIFICATION = (unset),
+[    7.990809] live-config[682]: 	LC_MEASUREMENT = (unset),
+[    7.991089] live-config[682]: 	LC_PAPER = (unset),
+[    7.991368] live-config[682]: 	LC_TELEPHONE = (unset),
+[    7.991418] live-config[682]: 	LC_NAME = (unset),
+[    7.991434] live-config[682]: 	LANG = "en_US.UTF-8"
+[    7.991460] live-config[682]:     are supported and installed on your system.
+[    7.991476] live-config[682]: perl: warning: Falling back to the standard locale ("C").
+[    8.036277] live-config[682]:  sudosudo: unable to execute /usr/bin/sh: Permission denied
+[    8.045628] live-config[682]: sudo: unable to execute /usr/bin/sh: Permission denied
+[    9.305128] live-config[682]:  locales tzdata
+[    9.305204] live-config[682]: Current default time zone: 'Etc/UTC'
+[    9.307542] live-config[682]: Local time is now:      Fri Dec  4 02:02:32 UTC 2026.
+[    9.307874] live-config[682]: Universal Time is now:  Fri Dec  4 02:02:32 UTC 2026.
+[    9.348939] live-config[682]:  sddm/usr/lib/live/config/0086-hyprland-sddm: 43: Cmdline: not found
+[    9.599172] live-config[682]:  hyprland-sddm keyboard-configuration policykit util-linux login xserver-xorg.
+[  OK  ] Finished live-config.service - liv…the boot process (late userspace)..
+[    9.616701] systemd[1]: Finished live-config.service - live-config contains the components that configure a live system during the boot process (late userspace)..
+[    9.996328] systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+[   10.126852] systemd[1]: Started serial-getty@ttyS0.service - Serial Getty on ttyS0.
+[   10.131859] systemd[1]: Reached target graphical.target - Graphical Interface.
+[!p]104[   10.133634] systemd[1]: Startup finished in 4.881s (kernel) + 5.244s (userspace) = 10.126s.
+[   10.220569] sddm-helper[1271]: pam_unix(sddm-autologin:account): could not identify user (from getpwnam(user))
+[   10.224261] sddm-helper[1271]: [0;1;38:5:185m[PAM] acctMgmt: Authentication failure
+[   10.227241] sddm-helper[1271]: [0;1;38:5:185mFailed to write utmpx:  No such file or directory
+[   10.230252] sddm[1266]: [0;1;38:5:185mAuthentication error: SDDM::Auth::ERROR_AUTHENTICATION "Authentication failure"
+[   10.233792] sddm[1266]: [0;1;38:5:185mAutologin failed!
+[   10.235823] sddm-helper[1271]: [0;1;38:5:185m[PAM] Asked to close the session but it wasn't previously open
+[!p]104[   10.889253] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   10.892922] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   10.895863] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 1
+[   10.912376] sddm-helper[1288]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   10.915371] sddm-helper[1288]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   10.918854] sddm-helper[1288]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   10.921338] sddm-helper[1288]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-pJBbyT"
+[   10.924373] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   11.756333] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   11.759839] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   11.781173] sddm-helper[1307]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   11.785617] sddm-helper[1307]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   11.790634] sddm-helper[1307]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-kuwhhT"
+[   11.795826] sddm-helper[1307]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   11.800608] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+stitchreaperos login: [   12.572810] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   12.573939] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   12.593939] sddm-helper[1326]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   12.594429] sddm-helper[1326]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   12.594952] sddm-helper[1326]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-nJstYj"
+[   12.596618] sddm-helper[1326]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   12.597821] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   13.460718] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   13.465281] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   13.487616] sddm-helper[1345]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   13.491484] sddm-helper[1345]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   13.492132] sddm-helper[1345]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-fXhUbb"
+[   13.493231] sddm-helper[1345]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   13.494600] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   14.300257] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   14.302869] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   14.320481] sddm-helper[1364]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   14.323922] sddm-helper[1364]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   14.327301] sddm-helper[1364]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   14.329700] sddm-helper[1364]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HGrbRs"
+[   14.332710] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   15.080476] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   15.084109] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   15.104652] sddm-helper[1383]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   15.107411] sddm-helper[1383]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   15.107862] sddm-helper[1383]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-DykDmD"
+[   15.109027] sddm-helper[1383]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   15.110315] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   15.932377] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   15.935590] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   15.957997] sddm-helper[1402]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   15.962505] sddm-helper[1402]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   15.963090] sddm-helper[1402]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-NYJhPy"
+[   15.971297] sddm-helper[1402]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   15.974631] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   16.732533] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   16.735237] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   16.761826] sddm-helper[1421]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   16.766937] sddm-helper[1421]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   16.767433] sddm-helper[1421]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-hKkKdB"
+[   16.777425] sddm-helper[1421]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   16.781735] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   17.552531] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   17.556410] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   17.577980] sddm-helper[1440]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   17.582369] sddm-helper[1440]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   17.582894] sddm-helper[1440]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-QFCEcG"
+[   17.588996] sddm-helper[1440]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   17.591433] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   18.392354] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   18.397506] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   18.416325] sddm-helper[1459]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   18.421195] sddm-helper[1459]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   18.421658] sddm-helper[1459]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-IhOedS"
+[   18.432319] sddm-helper[1459]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   18.438282] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   19.340354] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   19.344379] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   19.364674] sddm-helper[1478]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   19.368113] sddm-helper[1478]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   19.372102] sddm-helper[1478]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-WmDTsL"
+[   19.376183] sddm-helper[1478]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   19.381746] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   20.144412] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   20.149777] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   20.172411] sddm-helper[1497]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   20.175663] sddm-helper[1497]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   20.179320] sddm-helper[1497]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-KOLkld"
+[   20.183132] sddm-helper[1497]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   20.187314] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   20.928424] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   20.931754] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   20.953088] sddm-helper[1516]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   20.957305] sddm-helper[1516]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   20.957430] sddm-helper[1516]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-iieBJw"
+[   20.963681] sddm-helper[1516]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   20.966238] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   21.764393] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   21.768478] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   21.787221] sddm-helper[1535]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   21.790611] sddm-helper[1535]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   21.791214] sddm-helper[1535]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-uOdzqF"
+[   21.793447] sddm-helper[1535]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   21.797286] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   22.575444] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   22.580154] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   22.601887] sddm-helper[1554]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   22.605249] sddm-helper[1554]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   22.608881] sddm-helper[1554]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-XaazoG"
+[   22.615182] sddm-helper[1554]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   22.618875] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   23.384549] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   23.387790] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   23.409771] sddm-helper[1573]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   23.412835] sddm-helper[1573]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   23.416212] sddm-helper[1573]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   23.418638] sddm-helper[1573]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-gjuWqa"
+[   23.421780] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   24.342369] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   24.344678] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   24.364575] sddm-helper[1592]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   24.367636] sddm-helper[1592]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   24.370920] sddm-helper[1592]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   24.373904] sddm-helper[1592]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-NDpKkX"
+[   24.377734] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   25.192359] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   25.195192] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   25.216669] sddm-helper[1611]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   25.219525] sddm-helper[1611]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   25.219579] sddm-helper[1611]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   25.219609] sddm-helper[1611]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-VGUGUw"
+[   25.219689] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   26.000403] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   26.001463] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   26.019553] sddm-helper[1630]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   26.020071] sddm-helper[1630]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   26.020581] sddm-helper[1630]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HCGntC"
+[   26.022183] sddm-helper[1630]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   26.023478] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   26.820286] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   26.822858] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   26.839621] sddm-helper[1649]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   26.842755] sddm-helper[1649]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   26.847146] sddm-helper[1649]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   26.850970] sddm-helper[1649]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-dSjvlh"
+[   26.855932] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   27.624515] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   27.628568] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   27.646868] sddm-helper[1668]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   27.651808] sddm-helper[1668]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   27.657358] sddm-helper[1668]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   27.660342] sddm-helper[1668]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-JNHNjr"
+[   27.663289] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   28.452582] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   28.456973] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   28.475342] sddm-helper[1687]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   28.478277] sddm-helper[1687]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   28.482699] sddm-helper[1687]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   28.486402] sddm-helper[1687]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-ziWrAU"
+[   28.490613] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   29.288620] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   29.293863] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   29.313237] sddm-helper[1706]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   29.318562] sddm-helper[1706]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   29.324224] sddm-helper[1706]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   29.328286] sddm-helper[1706]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-xXGAFA"
+[   29.333322] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   30.112469] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   30.116521] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   30.135682] sddm-helper[1725]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   30.139222] sddm-helper[1725]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   30.143967] sddm-helper[1725]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   30.147568] sddm-helper[1725]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-ZkamGt"
+[   30.151984] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   30.916435] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   30.921309] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   30.941425] sddm-helper[1744]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   30.945740] sddm-helper[1744]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   30.949732] sddm-helper[1744]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   30.952315] sddm-helper[1744]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HRbJjG"
+[   30.955481] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   31.728367] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   31.731825] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   31.752252] sddm-helper[1763]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   31.755380] sddm-helper[1763]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   31.758780] sddm-helper[1763]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-EHtYyK"
+[   31.763211] sddm-helper[1763]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   31.768963] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   32.544984] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   32.548355] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   32.568361] sddm-helper[1782]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   32.573787] sddm-helper[1782]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   32.578290] sddm-helper[1782]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   32.580770] sddm-helper[1782]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-eLfKXw"
+[   32.583733] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   33.344533] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   33.349822] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   33.372905] sddm-helper[1801]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   33.376278] sddm-helper[1801]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   33.380185] sddm-helper[1801]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-gYOyZV"
+[   33.384771] sddm-helper[1801]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   33.389245] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   34.224635] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   34.227826] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   34.246043] sddm-helper[1820]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   34.249521] sddm-helper[1820]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   34.253287] sddm-helper[1820]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   34.256319] sddm-helper[1820]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-MsiVpV"
+[   34.260076] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   35.082135] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   35.085078] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   35.102254] sddm-helper[1839]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   35.105546] sddm-helper[1839]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   35.109175] sddm-helper[1839]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   35.112522] sddm-helper[1839]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-fATfju"
+[   35.115575] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   35.904453] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   35.907803] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   35.935984] sddm-helper[1858]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   35.941742] sddm-helper[1858]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   35.942378] sddm-helper[1858]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-RcvYBB"
+[   35.947908] sddm-helper[1858]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   35.949856] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   36.711377] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   36.715681] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   36.741481] sddm-helper[1877]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   36.746841] sddm-helper[1877]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   36.752366] sddm-helper[1877]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-eWNQaP"
+[   36.758353] sddm-helper[1877]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   36.765656] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   37.564994] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   37.570151] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   37.602354] sddm-helper[1896]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   37.607496] sddm-helper[1896]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   37.613757] sddm-helper[1896]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-kNTcyP"
+[   37.618999] sddm-helper[1896]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   37.623770] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   38.388630] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   38.392353] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   38.412943] sddm-helper[1915]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   38.416315] sddm-helper[1915]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   38.419878] sddm-helper[1915]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-VpPGdw"
+[   38.425317] sddm-helper[1915]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   38.428976] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   39.244761] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   39.247684] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   39.269289] sddm-helper[1934]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   39.272684] sddm-helper[1934]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   39.273172] sddm-helper[1934]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-NFSltD"
+[   39.279177] sddm-helper[1934]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   39.281602] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   40.076460] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   40.079118] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   40.100550] sddm-helper[1953]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   40.104783] sddm-helper[1953]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   40.105297] sddm-helper[1953]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-EwWjzf"
+[   40.111408] sddm-helper[1953]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   40.113877] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   40.940401] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   40.944485] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   40.964875] sddm-helper[1972]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   40.968102] sddm-helper[1972]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   40.968754] sddm-helper[1972]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-XyVcrg"
+[   40.974175] sddm-helper[1972]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   40.978070] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   41.741096] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   41.745975] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   41.771404] sddm-helper[1991]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   41.775416] sddm-helper[1991]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   41.776109] sddm-helper[1991]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-TFpoaW"
+[   41.782828] sddm-helper[1991]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   41.785581] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   42.580607] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   42.583922] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   42.605800] sddm-helper[2010]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   42.609263] sddm-helper[2010]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   42.609930] sddm-helper[2010]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-OBcHEQ"
+[   42.616428] sddm-helper[2010]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   42.620802] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   43.436460] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   43.439993] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   43.460939] sddm-helper[2029]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   43.463981] sddm-helper[2029]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   43.467518] sddm-helper[2029]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-lFCSND"
+[   43.473625] sddm-helper[2029]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   43.477353] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   44.280390] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   44.283330] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   44.306954] sddm-helper[2048]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   44.310298] sddm-helper[2048]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   44.310897] sddm-helper[2048]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-aqLSoi"
+[   44.317277] sddm-helper[2048]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   44.320510] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   45.104408] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   45.108267] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   45.126548] sddm-helper[2067]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   45.129767] sddm-helper[2067]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   45.130310] sddm-helper[2067]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-VmPlUP"
+[   45.136277] sddm-helper[2067]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   45.138639] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   45.900455] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   45.905096] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   45.922622] sddm-helper[2086]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   45.927291] sddm-helper[2086]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   45.933116] sddm-helper[2086]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   45.937257] sddm-helper[2086]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-fEsssZ"
+[   45.942535] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   46.740930] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   46.746093] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   46.767730] sddm-helper[2105]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   46.772417] sddm-helper[2105]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   46.777694] sddm-helper[2105]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-TbDsTO"
+[   46.782625] sddm-helper[2105]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   46.786634] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   47.569275] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   47.573874] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   47.597471] sddm-helper[2124]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   47.602236] sddm-helper[2124]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   47.606834] sddm-helper[2124]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-uZStIu"
+[   47.611836] sddm-helper[2124]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   47.616075] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   48.356378] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   48.359351] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   48.380366] sddm-helper[2143]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   48.383678] sddm-helper[2143]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   48.384392] sddm-helper[2143]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-tsPxjJ"
+[   48.390429] sddm-helper[2143]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   48.392883] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   49.176400] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   49.179859] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   49.200556] sddm-helper[2162]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   49.203714] sddm-helper[2162]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   49.207386] sddm-helper[2162]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-fVrWTY"
+[   49.211841] sddm-helper[2162]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   49.215516] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   49.972486] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   49.976859] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   49.995214] sddm-helper[2181]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   49.998362] sddm-helper[2181]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   50.001973] sddm-helper[2181]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   50.004308] sddm-helper[2181]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-BTEOtk"
+[   50.007269] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   50.776656] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   50.779346] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   50.800447] sddm-helper[2200]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   50.803570] sddm-helper[2200]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   50.804106] sddm-helper[2200]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-hZOYeQ"
+[   50.809367] sddm-helper[2200]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   50.811930] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   51.604391] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   51.612283] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   51.630401] sddm-helper[2219]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   51.633578] sddm-helper[2219]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   51.633901] sddm-helper[2219]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-xACPNl"
+[   51.634814] sddm-helper[2219]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   51.635923] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   52.408439] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   52.411241] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   52.432435] sddm-helper[2238]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   52.435802] sddm-helper[2238]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   52.436536] sddm-helper[2238]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HKFWdm"
+[   52.442639] sddm-helper[2238]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   52.445331] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   53.236574] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   53.240136] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   53.261639] sddm-helper[2257]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   53.264931] sddm-helper[2257]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   53.265642] sddm-helper[2257]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-FQmMhz"
+[   53.271909] sddm-helper[2257]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   53.274741] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   54.024314] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   54.027931] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   54.048535] sddm-helper[2276]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   54.052090] sddm-helper[2276]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   54.052633] sddm-helper[2276]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-iZGnGt"
+[   54.059724] sddm-helper[2276]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   54.062513] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   54.868514] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   54.871289] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   54.893255] sddm-helper[2295]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   54.897634] sddm-helper[2295]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   54.898318] sddm-helper[2295]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-nNaKIF"
+[   54.907135] sddm-helper[2295]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   54.910117] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   55.676880] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   55.682265] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   55.738002] sddm-helper[2314]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   55.743111] sddm-helper[2314]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   55.743922] sddm-helper[2314]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-AHQJRo"
+[   55.752678] sddm-helper[2314]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   55.755625] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   56.572731] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   56.578263] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   56.601746] sddm-helper[2333]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   56.606040] sddm-helper[2333]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   56.614331] sddm-helper[2333]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-KGLmlm"
+[   56.623163] sddm-helper[2333]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   56.625201] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   57.412370] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   57.416944] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   57.435356] sddm-helper[2352]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   57.439781] sddm-helper[2352]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   57.440396] sddm-helper[2352]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-uWWWHA"
+[   57.442504] sddm-helper[2352]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   57.444237] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   58.228530] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   58.233760] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   58.258783] sddm-helper[2371]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   58.262541] sddm-helper[2371]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   58.263153] sddm-helper[2371]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-CywCKA"
+[   58.270271] sddm-helper[2371]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   58.274873] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+Password: [   59.064559] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   59.069036] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   59.087474] sddm-helper[2391]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   59.090633] sddm-helper[2391]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   59.094079] sddm-helper[2391]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   59.096610] sddm-helper[2391]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-MMYiqL"
+[   59.099670] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   59.840488] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   59.845096] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   59.865856] sddm-helper[2410]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   59.869496] sddm-helper[2410]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   59.873870] sddm-helper[2410]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-PvlKEU"
+[   59.878840] sddm-helper[2410]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   59.883184] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   60.636782] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   60.638406] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   60.657593] sddm-helper[2429]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   60.658361] sddm-helper[2429]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   60.658807] sddm-helper[2429]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-dFpFAi"
+[   60.660252] sddm-helper[2429]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   60.661646] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   60.832987] login[1269]: pam_motd(login:session): error scanning directory /etc/motd.d: Permission denied
+[   60.833404] login[1269]: pam_motd(login:session): error scanning directory /usr/lib/motd.d: Permission denied
+[   60.833654] login[1269]: pam_unix(login:session): session opened for user stitch(uid=1000) by stitch(uid=0)
+[   60.841911] login[1269]: pam_systemd(login:session): Failed to connect to system bus: Connection refused
+[   60.842449] login[1269]: DIALUP AT ttyS0 BY stitch
+[   60.847630] login[1269]: pam_unix(login:session): session closed for user stitch
+[   60.850372] systemd[1]: serial-getty@ttyS0.service: Deactivated successfully.
+[!p]104[   61.187543] systemd[1]: serial-getty@ttyS0.service: Scheduled restart job, restart counter is at 1.
+[   61.191273] systemd[1]: Started serial-getty@ttyS0.service - Serial Getty on ttyS0.
+[!p]104[   61.480881] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   61.484187] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   61.503009] sddm-helper[2456]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   61.505825] sddm-helper[2456]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   61.509258] sddm-helper[2456]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   61.511546] sddm-helper[2456]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-cQdmYD"
+[   61.514606] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[!p]104[   62.288460] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   62.290101] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   62.308608] sddm-helper[2476]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   62.309437] sddm-helper[2476]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   62.309717] sddm-helper[2476]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-JIvDyT"
+[   62.310415] sddm-helper[2476]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   62.311639] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+stitchreaperos login: [   63.108429] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   63.110768] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   63.129315] sddm-helper[2495]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   63.131881] sddm-helper[2495]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   63.134899] sddm-helper[2495]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   63.137250] sddm-helper[2495]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-ciKRvz"
+[   63.139967] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   63.904412] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   63.907002] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   63.927697] sddm-helper[2514]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   63.931795] sddm-helper[2514]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   63.932565] sddm-helper[2514]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-eSNDNY"
+[   63.940821] sddm-helper[2514]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   63.944134] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   64.700920] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   64.704525] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   64.725229] sddm-helper[2533]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   64.728688] sddm-helper[2533]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   64.732304] sddm-helper[2533]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-eNFeHq"
+[   64.736298] sddm-helper[2533]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   64.740131] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   65.540525] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   65.545710] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   65.578521] sddm-helper[2552]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   65.583805] sddm-helper[2552]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   65.589457] sddm-helper[2552]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HIsoDb"
+[   65.595565] sddm-helper[2552]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   65.601485] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   66.380769] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   66.382019] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   66.401209] sddm-helper[2571]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   66.402098] sddm-helper[2571]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   66.402586] sddm-helper[2571]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-WfWlNM"
+[   66.404155] sddm-helper[2571]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   66.405223] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   67.220485] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   67.221688] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   67.241704] sddm-helper[2590]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   67.242541] sddm-helper[2590]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   67.242986] sddm-helper[2590]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-TSHCOP"
+[   67.245887] sddm-helper[2590]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   67.246613] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   68.080538] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   68.084660] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   68.106289] sddm-helper[2609]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   68.110557] sddm-helper[2609]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   68.114871] sddm-helper[2609]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-IbtevV"
+[   68.119285] sddm-helper[2609]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   68.123139] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   68.872558] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   68.877030] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   68.898008] sddm-helper[2628]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   68.901491] sddm-helper[2628]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   68.905194] sddm-helper[2628]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-YzGKoi"
+[   68.909026] sddm-helper[2628]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   68.912494] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   69.692230] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   69.695855] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   69.716581] sddm-helper[2647]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   69.719643] sddm-helper[2647]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   69.723351] sddm-helper[2647]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-oETswx"
+[   69.727731] sddm-helper[2647]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   69.731356] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   70.496440] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   70.500076] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   70.521302] sddm-helper[2666]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   70.524647] sddm-helper[2666]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   70.528400] sddm-helper[2666]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-dtddNL"
+[   70.532226] sddm-helper[2666]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   70.535923] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   71.280385] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   71.281774] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   71.299870] sddm-helper[2685]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   71.300627] sddm-helper[2685]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   71.300948] sddm-helper[2685]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-yXHSIC"
+[   71.303218] sddm-helper[2685]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   71.303493] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   72.088469] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   72.092081] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   72.109829] sddm-helper[2704]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   72.113812] sddm-helper[2704]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   72.117612] sddm-helper[2704]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   72.120558] sddm-helper[2704]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-rLlLrJ"
+[   72.123571] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   72.937391] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   72.939715] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   72.958091] sddm-helper[2723]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   72.960653] sddm-helper[2723]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   72.963678] sddm-helper[2723]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   72.965914] sddm-helper[2723]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-OxGMnH"
+[   72.968646] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   73.768703] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   73.773885] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   73.793133] sddm-helper[2742]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   73.796560] sddm-helper[2742]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   73.800861] sddm-helper[2742]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   73.804234] sddm-helper[2742]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HnEvyF"
+[   73.808228] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   74.588453] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   74.591836] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   74.612886] sddm-helper[2761]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   74.616302] sddm-helper[2761]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   74.622154] sddm-helper[2761]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-sbJLYV"
+[   74.626378] sddm-helper[2761]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   74.630090] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   75.388638] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   75.391888] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   75.411341] sddm-helper[2780]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   75.415226] sddm-helper[2780]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   75.419694] sddm-helper[2780]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   75.423119] sddm-helper[2780]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-bjuMLe"
+[   75.427438] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   76.200666] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   76.204568] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   76.225101] sddm-helper[2799]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   76.228433] sddm-helper[2799]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   76.232688] sddm-helper[2799]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HhpxQm"
+[   76.236599] sddm-helper[2799]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   76.240222] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   77.000457] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   77.004685] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   77.020087] sddm-helper[2818]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   77.022625] sddm-helper[2818]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   77.025537] sddm-helper[2818]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   77.027688] sddm-helper[2818]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-DaPEbx"
+[   77.030488] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   77.812469] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   77.815403] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   77.832531] sddm-helper[2837]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   77.835705] sddm-helper[2837]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   77.839942] sddm-helper[2837]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   77.842650] sddm-helper[2837]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-zaqjVU"
+[   77.845514] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   78.632620] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   78.635175] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   78.652465] sddm-helper[2856]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   78.655329] sddm-helper[2856]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   78.658522] sddm-helper[2856]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   78.660854] sddm-helper[2856]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-ECtbDw"
+[   78.663791] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   79.452389] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   79.455315] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   79.476607] sddm-helper[2875]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   79.479758] sddm-helper[2875]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   79.480578] sddm-helper[2875]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-xvDJSx"
+[   79.486305] sddm-helper[2875]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   79.489131] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   80.272526] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   80.274984] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   80.293615] sddm-helper[2894]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   80.296473] sddm-helper[2894]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   80.299541] sddm-helper[2894]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   80.301788] sddm-helper[2894]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-achHkj"
+[   80.304592] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   81.132650] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   81.135221] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   81.155104] sddm-helper[2913]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   81.157982] sddm-helper[2913]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   81.161245] sddm-helper[2913]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   81.163776] sddm-helper[2913]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-asymgw"
+[   81.167193] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   81.936550] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   81.939965] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   81.960965] sddm-helper[2932]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   81.963926] sddm-helper[2932]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   81.967437] sddm-helper[2932]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   81.969889] sddm-helper[2932]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-CRoNOp"
+[   81.973224] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   82.756527] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   82.759160] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   82.776591] sddm-helper[2951]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   82.779470] sddm-helper[2951]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   82.782745] sddm-helper[2951]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   82.785321] sddm-helper[2951]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-qqsVGC"
+[   82.788430] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   83.592676] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   83.595002] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   83.614072] sddm-helper[2970]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   83.616791] sddm-helper[2970]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   83.619711] sddm-helper[2970]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   83.623730] sddm-helper[2970]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-InvXER"
+[   83.626500] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   84.388511] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   84.391348] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   84.408523] sddm-helper[2989]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   84.411390] sddm-helper[2989]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   84.417622] sddm-helper[2989]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   84.419898] sddm-helper[2989]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-wbrQnQ"
+[   84.422788] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2
+[   85.200599] sddm[1266]: [0;1;38:5:185mCould not setup default cursor
+[   85.203036] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead
+[   85.225381] sddm-helper[3008]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   85.228189] sddm-helper[3008]: pam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused
+[   85.228254] sddm-helper[3008]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   85.228281] sddm-helper[3008]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-fxAjBx"
+[   85.229229] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2

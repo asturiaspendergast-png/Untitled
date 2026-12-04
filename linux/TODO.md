@@ -5,11 +5,11 @@
 > [V01.02](../documentation/volumes/V01_OPERATING_SYSTEMS/V01.02_LINUX_ROADMAP.md).
 > This file keeps the exact commands, checkboxes and evidence notes.
 
-This is the Linux-only queue. It is ordered by dependency, not by date. A task is done only when its exit test is true on a clean machine. The OS-T ledger is 24 done, 2 partial and 4 open/blocked; the OS-L ledger is 17 done, 2 partial and 67 blocked (2026-11-30).
+This is the Linux-only queue. It is ordered by dependency, not by date. A task is done only when its exit test is true on a clean machine. The OS-T ledger is 24 of 40 done, 2 partial and 14 open/blocked (2026-12-03, re-derived from the V01.03 State column: 30 stated rows at 24 done, 2 partial and 4 open, plus OS-T-031–OS-T-040, which have no State column); the OS-L ledger is 24 of 136 done, 5 partial and 107 open/blocked (2026-12-04, re-derived from the V01.02 item-status table; OS-L-024/025 are partial on measured boot evidence).
 
 ## Current verification (2026-11-15; status added 2026-11-18; suite, OS-T ledger and OS-L-016 boundary re-measured 2026-11-30, Cloud workspace)
 
-- [x] `make check`: 180 tests, OK, 2 skipped (no Playwright). All recipe, staging, staged HTTP, terminal-entry, status/doctor, status-json, launcher-contract, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback-only, payload-budget, locale-defaults, package-groups, package-removal, font-coverage, licence-audit, dependency-audit, payload-uninstall, apt-repo, docs-bundle, welcome-page, minimal-variant, recovery-design, package-ledger, help, hardware-report, manifest, known-issues and fake-QEMU tests pass.
+- [x] `make check`: 189 tests, OK, 2 skipped (no Playwright). All recipe, staging, staged HTTP, terminal-entry, status/doctor, status-json, launcher-contract, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback-only, payload-budget, locale-defaults, package-groups, package-removal, font-coverage, licence-audit, dependency-audit, payload-uninstall, apt-repo, docs-bundle, welcome-page, minimal-variant, recovery-design, package-ledger, help, hardware-report, manifest, known-issues and fake-QEMU tests pass.
 - [x] `make browser-test`: the staged `/qaz-academy` route and all four tabs render and switch, search filters the curriculum, the lesson dialog opens and closes, progress persists across a reload, and art export downloads the edited card in headless Chromium. This is a browser-host check, not an ISO boot or Linux desktop-session launch.
 - [x] Linux CI: `.github/workflows/check.yml` has a `release-gate` job for the full unprivileged suite and a `browser` job for the staged QAZ check in the pinned Playwright Python container. Neither GitHub execution has been observed from this workspace.
 - [x] `make stage`: all three editions stage; each staged host returns `catalog.available`.
@@ -191,7 +191,7 @@ This is the Linux-only queue. It is ordered by dependency, not by date. A task i
   - Manifest side done 2026-11-18: `make payload-manifest` builds twice, rejects differing hashes, and writes `dist/build-manifest.json`; `test_build_manifest` proves the record. Signing remains blocked by the absent release key (OS-L-075).
 - [ ] Write release notes and a known-issues page generated from the roadmap status ledger.
   - Exit test: no claim exceeds the evidence in `docs/builds/`.
-  - Known-issues side done 2026-11-18; count reconciled 2026-11-30: `make known-issues` generates `docs/known-issues.md` from the 69 blocked/partial rows in V01.02 (17 done); 3 tests ensure no P0 item is hidden. Release notes remain blocked by the absent release (OS-L-076).
+  - Known-issues side done 2026-11-18; count reconciled 2026-12-04: `make known-issues` generates `docs/known-issues.md` from the 62 blocked/partial rows in the V01.02 item-status table (24 done; the 50 Phase L10 rows carry no state row yet, so the page covers the 86 stated rows); 3 tests ensure no P0 item is hidden. Release notes remain blocked by the absent release (OS-L-076).
 - [ ] Tag the Linux track separately from Windows and Android.
   - Exit test: an annotated tag points at this tree; older tracks are untouched.
 

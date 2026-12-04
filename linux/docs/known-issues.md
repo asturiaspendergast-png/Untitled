@@ -4,27 +4,24 @@ Generated from the blocked and partial rows in
 [V01.02](../../documentation/volumes/V01_OPERATING_SYSTEMS/V01.02_LINUX_ROADMAP.md).
 Do not edit by hand; run `make known-issues`.
 
-Open items: 69 (blocked or partial); the other 17 are done.
+Open items: 62 (blocked or partial); the other 24 are done.
+
+Scope: rows with a State column only. The 50 Phase L10 rows
+(OS-L-087–OS-L-136) have none yet, so V01.02 counts them as open/blocked:
+24 done, 5 partial and 107 open/blocked of 136 ids.
 
 | State | ID | Phase | Gate / prerequisite |
 | --- | --- | --- | --- |
 | PARTIAL | OS-L-004 | L0 | Template exists; the first dated build note is gated by G-L1 (ISO build). |
-| BLOCKED | OS-L-009 | L1 | G-L1: Debian 13.8 amd64 root host (VM or privileged container). |
 | BLOCKED | OS-L-010 | L1 | G-L1: root host + bootstrap network/toolchain. |
-| BLOCKED | OS-L-011 | L1 | G-L1: root host with live-build/debootstrap/xorriso/GRUB. |
-| BLOCKED | OS-L-012 | L1 | G-L1: root host + live-build toolchain. |
-| BLOCKED | OS-L-013 | L1 | G-L1: a built GNOME ISO. |
-| BLOCKED | OS-L-014 | L1 | G-L1: a built ISO and recorded host/tool data. |
-| BLOCKED | OS-L-015 | L1 | G-L1: built ISO/package list diff. |
-| BLOCKED | OS-L-017 | L1 | G-L1: root host + live-build; Plasma package resolution. |
-| BLOCKED | OS-L-018 | L1 | G-L1: root host + trixie-backports network and live-build. |
+| PARTIAL | OS-L-016 | L1 | Plasma artifact: `stitch` (uid 1000) is the SDDM session user; the `/etc/sddm.conf` autologin is boot-time live-only and no installed GDM/SDDM/LightDM/Calamares autologin ships. GNOME artifact: 978 packages, no `user-setup`; `0030-user-setup` exits, so its live user is not created; not rebuilt per instruction. |
 | BLOCKED | OS-L-019 | L2 | G-L2: root/network to install QEMU and OVMF. |
 | BLOCKED | OS-L-020 | L2 | G-L2: GNOME ISO + QEMU/BIOS + display/software rendering. |
 | BLOCKED | OS-L-021 | L2 | G-L2: GNOME ISO + QEMU/OVMF (UEFI). |
 | BLOCKED | OS-L-022 | L2 | G-L2: Plasma ISO + QEMU/BIOS. |
 | BLOCKED | OS-L-023 | L2 | G-L2: Plasma ISO + QEMU/OVMF (UEFI). |
-| BLOCKED | OS-L-024 | L2 | G-L2: Hyprland ISO + QEMU/BIOS + live session. |
-| BLOCKED | OS-L-025 | L2 | G-L2: Hyprland ISO + QEMU/OVMF (UEFI). |
+| PARTIAL | OS-L-024 | L2 | Measured 2026-12-04 in QEMU/BIOS: ISO → live system → `graphical.target` → SDDM + serial getty; no session because `/etc/motd.d` is permission denied and `sddm-helper exited with 2` (shipped `/`, `/etc`, `/usr` are 0700). Repair demonstrated, not shipped. |
+| PARTIAL | OS-L-025 | L2 | Measured 2026-12-04 in QEMU/OVMF: BdsDxe starts the CD, then GRUB's EFI image loops on `file '/boot/grub/fonts/unicode.pf2' not found`; no menu, no live system. |
 | BLOCKED | OS-L-026 | L2 | G-L2: all six live boots/artifacts. |
 | BLOCKED | OS-L-027 | L3 | G-L3: live GNOME ISO + blank virtual disk + offline Calamares. |
 | BLOCKED | OS-L-028 | L3 | G-L3: completed offline install. |

@@ -1,0 +1,2171 @@
+[    0.000000] Linux version 6.12.118+deb13-amd64 (debian-kernel@lists.debian.org) (x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT_DYNAMIC Debian 6.12.118-1 (2026-11-20)
+[    0.000000] Command line: BOOT_IMAGE=(cd)/live/vmlinuz-6.12.118+deb13-amd64 boot=live components username=stitch hostname=stitchreaperos console=ttyS0,115200n8 systemd.journald.forward_to_console=1
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000007ffdefff] usable
+[    0.000000] BIOS-e820: [mem 0x000000007ffdf000-0x000000007fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000b0000000-0x00000000bfffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fed1c000-0x00000000fed1ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x000000017fffffff] usable
+[    0.000000] BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 29026445231 cycles
+[    0.000003] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000006] tsc: Detected 3899.998 MHz processor
+[    0.000769] last_pfn = 0x180000 max_arch_pfn = 0x400000000
+[    0.001026] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    0.001035] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.001379] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+[    0.003337] found SMP MP-table at [mem 0x000f5480-0x000f548f]
+[    0.003352] Using GB pages for direct mapping
+[    0.003432] RAMDISK: [mem 0x24e21000-0x2e707fff]
+[    0.004012] ACPI: Early table checksum verification disabled
+[    0.004015] ACPI: RSDP 0x00000000000F52A0 000014 (v00 BOCHS )
+[    0.004019] ACPI: RSDT 0x000000007FFE2414 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.004023] ACPI: FACP 0x000000007FFE21F4 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.004027] ACPI: DSDT 0x000000007FFE0040 0021B4 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.004029] ACPI: FACS 0x000000007FFE0000 000040
+[    0.004031] ACPI: APIC 0x000000007FFE22E8 000090 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.004033] ACPI: HPET 0x000000007FFE2378 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.004035] ACPI: MCFG 0x000000007FFE23B0 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.004036] ACPI: WAET 0x000000007FFE23EC 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.004038] ACPI: Reserving FACP table memory at [mem 0x7ffe21f4-0x7ffe22e7]
+[    0.004039] ACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe21f3]
+[    0.004040] ACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f]
+[    0.004040] ACPI: Reserving APIC table memory at [mem 0x7ffe22e8-0x7ffe2377]
+[    0.004041] ACPI: Reserving HPET table memory at [mem 0x7ffe2378-0x7ffe23af]
+[    0.004041] ACPI: Reserving MCFG table memory at [mem 0x7ffe23b0-0x7ffe23eb]
+[    0.004042] ACPI: Reserving WAET table memory at [mem 0x7ffe23ec-0x7ffe2413]
+[    0.004969] No NUMA configuration found
+[    0.004970] Faking a node at [mem 0x0000000000000000-0x000000017fffffff]
+[    0.004977] NODE_DATA(0) allocated [mem 0x17ffd5680-0x17fffffff]
+[    0.005351] Zone ranges:
+[    0.005351]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.005353]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+[    0.005354]   Normal   [mem 0x0000000100000000-0x000000017fffffff]
+[    0.005355]   Device   empty
+[    0.005355] Movable zone start for each node
+[    0.005357] Early memory node ranges
+[    0.005357]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.005359]   node   0: [mem 0x0000000000100000-0x000000007ffdefff]
+[    0.005359]   node   0: [mem 0x0000000100000000-0x000000017fffffff]
+[    0.005361] Initmem setup node 0 [mem 0x0000000000001000-0x000000017fffffff]
+[    0.005535] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.005549] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.010478] On node 0, zone Normal: 33 pages in unavailable ranges
+[    0.011570] ACPI: PM-Timer IO Port: 0x608
+[    0.011602] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.011723] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.011725] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.011727] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.011728] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.011728] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.011729] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.011732] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.011733] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.011737] TSC deadline timer available
+[    0.011741] CPU topo: Max. logical packages:   1
+[    0.011742] CPU topo: Max. logical dies:       1
+[    0.011742] CPU topo: Max. dies per package:   1
+[    0.011745] CPU topo: Max. threads per core:   1
+[    0.011746] CPU topo: Num. cores per package:     4
+[    0.011746] CPU topo: Num. threads per package:   4
+[    0.011747] CPU topo: Allowing 4 present CPUs plus 0 hotplug CPUs
+[    0.011783] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.011839] kvm-guest: KVM setup pv remote TLB flush
+[    0.011861] kvm-guest: setup PV sched yield
+[    0.011869] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.011870] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.011871] PM: hibernation: Registered nosave memory: [mem 0x7ffdf000-0xffffffff]
+[    0.011873] [mem 0xc0000000-0xfed1bfff] available for PCI devices
+[    0.011874] Booting paravirtualized kernel on KVM
+[    0.011876] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.016098] setup_percpu: NR_CPUS:8192 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+[    0.016420] percpu: Embedded 66 pages/cpu s233472 r8192 d28672 u524288
+[    0.016517] kvm-guest: PV spinlocks enabled
+[    0.016519] PV qspinlock hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.016521] Kernel command line: BOOT_IMAGE=(cd)/live/vmlinuz-6.12.118+deb13-amd64 boot=live components username=stitch hostname=stitchreaperos console=ttyS0,115200n8 systemd.journald.forward_to_console=1
+[    0.016590] Unknown kernel command line parameters "components boot=live username=stitch", will be passed to user space.
+[    0.016608] random: crng init done
+[    0.017125] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.017367] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.017447] Fallback order for Node 0: 0 
+[    0.017450] Built 1 zonelists, mobility grouping on.  Total pages: 1048445
+[    0.017450] Policy zone: Normal
+[    0.017456] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.017461] software IO TLB: area num 4.
+[    0.034643] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.040960] ftrace: allocating 45312 entries in 180 pages
+[    0.040963] ftrace: allocated 180 pages with 4 groups
+[    0.041514] Dynamic Preempt: voluntary
+[    0.041770] rcu: Preemptible hierarchical RCU implementation.
+[    0.041771] rcu: 	RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=4.
+[    0.041772] 	Trampoline variant of Tasks RCU enabled.
+[    0.041772] 	Rude variant of Tasks RCU enabled.
+[    0.041772] 	Tracing variant of Tasks RCU enabled.
+[    0.041773] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.041774] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.041779] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.041781] RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.041782] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.045595] NR_IRQS: 524544, nr_irqs: 456, preallocated irqs: 16
+[    0.045965] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.045979] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.091303] Console: colour VGA+ 80x25
+[    0.091414] printk: legacy console [ttyS0] enabled
+[    0.414718] ACPI: Core revision 20240827
+[    0.417089] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.421882] APIC: Switch to symmetric I/O mode setup
+[    0.425376] x2apic enabled
+[    0.427887] APIC: Switched APIC routing to: physical x2apic
+[    0.430719] kvm-guest: APIC: send_IPI_mask() replaced with kvm_send_ipi_mask()
+[    0.433995] kvm-guest: APIC: send_IPI_mask_allbutself() replaced with kvm_send_ipi_mask_allbutself()
+[    0.438350] kvm-guest: setup PV IPIs
+[    0.444650] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.447448] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x706eb38f3d8, max_idle_ns: 881591117856 ns
+[    0.451669] Calibrating delay loop (skipped) preset value.. 7799.99 BogoMIPS (lpj=15599992)
+[    0.456358] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.460171] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+[    0.462383] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+[    0.463698] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.467668] Spectre V2 : Mitigation: Retpolines
+[    0.469525] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    0.471667] Spectre V2 : Enabling Speculation Barrier for firmware calls
+[    0.475667] active return thunk: retbleed_return_thunk
+[    0.477779] RETBleed: Mitigation: untrained return thunk
+[    0.479669] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.483668] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.487758] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.491668] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.495667] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.497811] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.499695] x86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'compacted' format.
+[    0.523208] Freeing SMP alternatives memory: 40K
+[    0.523668] pid_max: default: 32768 minimum: 301
+[    0.527739] LSM: initializing lsm=lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm
+[    0.531719] landlock: Up and running.
+[    0.535667] Yama: disabled by default; enable with sysctl kernel.yama.*
+[    0.539771] AppArmor: AppArmor initialized
+[    0.541403] TOMOYO Linux initialized
+[    0.543835] LSM support for eBPF active
+[    0.545594] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.547670] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.552065] smpboot: CPU0: AMD Ryzen 7 3800X 8-Core Processor (family: 0x17, model: 0x71, stepping: 0x0)
+[    0.555866] Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+[    0.558450] ... version:                0
+[    0.559674] ... bit width:              48
+[    0.561282] ... generic registers:      6
+[    0.562830] ... value mask:             0000ffffffffffff
+[    0.563675] ... max period:             00007fffffffffff
+[    0.565736] ... fixed-purpose events:   0
+[    0.567366] ... event mask:             000000000000003f
+[    0.567825] signal: max sigframe size: 1776
+[    0.569546] rcu: Hierarchical SRCU implementation.
+[    0.571486] rcu: 	Max phase no-delay instances is 1000.
+[    0.571711] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.577879] smp: Bringing up secondary CPUs ...
+[    0.579950] smpboot: x86: Booting SMP configuration:
+[    0.583003] .... node  #0, CPUs:      #1 #2 #3
+[    0.587757] smp: Brought up 1 node, 4 CPUs
+[    0.593697] smpboot: Total of 4 processors activated (31199.98 BogoMIPS)
+[    0.600122] node 0 deferred pages initialised in 0ms
+[    0.603812] Memory: 3846936K/4193780K available (16384K kernel code, 2499K rwdata, 11840K rodata, 4180K init, 4880K bss, 341600K reserved, 0K cma-reserved)
+[    0.607957] devtmpfs: initialized
+[    0.609019] x86/mm: Memory block size: 128MB
+[    0.611742] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.614445] pinctrl core: initialized pinctrl subsystem
+[    0.616436] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.618895] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.619708] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.622721] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.623684] audit: initializing netlink subsys (disabled)
+[    0.625793] audit: type=2000 audit(1796349743.129:1): state=initialized audit_enabled=0 res=1
+[    0.625793] thermal_sys: Registered thermal governor 'fair_share'
+[    0.627689] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.630053] thermal_sys: Registered thermal governor 'step_wise'
+[    0.631682] thermal_sys: Registered thermal governor 'user_space'
+[    0.634074] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.635695] cpuidle: using governor ladder
+[    0.639689] cpuidle: using governor menu
+[    0.643733] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    0.646557] PCI: ECAM [mem 0xb0000000-0xbfffffff] (base 0xb0000000) for domain 0000 [bus 00-ff]
+[    0.647677] PCI: ECAM [mem 0xb0000000-0xbfffffff] reserved as E820 entry
+[    0.650234] PCI: Using configuration type 1 for base access
+[    0.651853] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.655736] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.655736] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.657924] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.663675] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.666052] ACPI: Added _OSI(Module Device)
+[    0.666052] ACPI: Added _OSI(Processor Device)
+[    0.666052] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.667665] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.672116] ACPI: Interpreter enabled
+[    0.675691] ACPI: PM: (supports S0 S3 S4 S5)
+[    0.678448] ACPI: Using IOAPIC for interrupt routing
+[    0.679723] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.683682] PCI: Using E820 reservations for host bridge windows
+[    0.686360] ACPI: Enabled 2 GPEs in block 00 to 3F
+[    0.689850] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.691696] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+[    0.695437] acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR]
+[    0.695728] acpi PNP0A08:00: _OSC: OS now controls [SHPCHotplug PME AER PCIeCapability]
+[    0.699283] PCI host bridge to bus 0000:00
+[    0.699679] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.702382] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.703675] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.706706] pci_bus 0000:00: root bus resource [mem 0x80000000-0xafffffff window]
+[    0.707691] pci_bus 0000:00: root bus resource [mem 0xc0000000-0xfebfffff window]
+[    0.710621] pci_bus 0000:00: root bus resource [mem 0x180000000-0x97fffffff window]
+[    0.711694] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.714102] pci 0000:00:00.0: [8086:29c0] type 00 class 0x060000 conventional PCI endpoint
+[    0.717008] pci 0000:00:01.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+[    0.721258] pci 0000:00:01.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]
+[    0.725893] pci 0000:00:01.0: BAR 2 [mem 0xfebf0000-0xfebf0fff]
+[    0.731988] pci 0000:00:01.0: ROM [mem 0xfebe0000-0xfebeffff pref]
+[    0.734730] pci 0000:00:01.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.736849] pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
+[    0.741183] pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+[    0.744381] pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+[    0.750727] pci 0000:00:1f.2: BAR 4 [io  0xc040-0xc05f]
+[    0.752904] pci 0000:00:1f.2: BAR 5 [mem 0xfebf1000-0xfebf1fff]
+[    0.757433] pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
+[    0.761567] pci 0000:00:1f.3: BAR 4 [io  0x0700-0x073f]
+[    0.767533] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    0.767846] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    0.770438] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    0.771847] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    0.775345] ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+[    0.775851] ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+[    0.779866] ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+[    0.783886] ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+[    0.787759] ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+[    0.791466] ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+[    0.791691] ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+[    0.795447] ACPI: PCI: Interrupt link GSID configured for IRQ 19
+[    0.795688] ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+[    0.798293] ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+[    0.799682] ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+[    0.802021] ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+[    0.804205] iommu: Default domain type: Translated
+[    0.805578] iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.807785] pps_core: LinuxPPS API ver. 1 registered
+[    0.809756] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.811695] PTP clock support registered
+[    0.813318] EDAC MC: Ver: 3.0.0
+[    0.814865] NetLabel: Initializing
+[    0.815675] NetLabel:  domain hash size = 128
+[    0.817360] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.819689] NetLabel:  unlabeled traffic allowed by default
+[    0.823465] PCI: Using ACPI for IRQ routing
+[    1.030230] pci 0000:00:01.0: vgaarb: setting as boot VGA device
+[    1.030313] pci 0000:00:01.0: vgaarb: bridge control possible
+[    1.031665] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    1.031677] vgaarb: loaded
+[    1.033003] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    1.035208] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    1.039765] clocksource: Switched to clocksource kvm-clock
+[    1.042554] VFS: Disk quotas dquot_6.6.0
+[    1.044439] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.048107] AppArmor: AppArmor Filesystem Enabled
+[    1.050490] pnp: PnP ACPI init
+[    1.052131] system 00:05: [mem 0xb0000000-0xbfffffff window] has been reserved
+[    1.055664] pnp: PnP ACPI: found 6 devices
+[    1.065508] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    1.068634] NET: Registered PF_INET protocol family
+[    1.070389] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    1.082933] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    1.085926] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.088533] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    1.091464] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    1.094032] TCP: Hash tables configured (established 32768 bind 32768)
+[    1.096298] MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+[    1.098846] UDP hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    1.101110] UDP-Lite hash table entries: 2048 (order: 4, 65536 bytes, linear)
+[    1.103570] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.105486] NET: Registered PF_XDP protocol family
+[    1.107152] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    1.109230] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    1.111345] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    1.113654] pci_bus 0000:00: resource 7 [mem 0x80000000-0xafffffff window]
+[    1.116031] pci_bus 0000:00: resource 8 [mem 0xc0000000-0xfebfffff window]
+[    1.118380] pci_bus 0000:00: resource 9 [mem 0x180000000-0x97fffffff window]
+[    1.120940] PCI: CLS 0 bytes, default 64
+[    1.122472] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    1.122564] Trying to unpack rootfs image as initramfs...
+[    1.124717] software IO TLB: mapped [mem 0x000000007bfdf000-0x000000007ffdf000] (64MB)
+[    1.124777] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x706eb38f3d8, max_idle_ns: 881591117856 ns
+[    1.134811] Initialise system trusted keyrings
+[    1.136538] Key type blacklist registered
+[    1.138191] workingset: timestamp_bits=36 max_order=20 bucket_order=0
+[    1.140396] zbud: loaded
+[    1.141431] fuse: init (API version 7.41)
+[    1.143208] integrity: Platform Keyring initialized
+[    1.144896] integrity: Machine keyring initialized
+[    1.160019] Key type asymmetric registered
+[    1.161499] Asymmetric key parser 'x509' registered
+[    1.924450] Freeing initrd memory: 156572K
+[    1.931583] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 246)
+[    1.934849] io scheduler mq-deadline registered
+[    1.938810] ledtrig-cpu: registered to indicate activity on CPUs
+[    1.941537] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    1.945195] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    1.948974] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    1.953033] Linux agpgart interface v0.103
+[    1.955720] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    1.959946] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    1.961493] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    1.963294] mousedev: PS/2 mouse device common for all mice
+[    1.966022] rtc_cmos 00:04: RTC can wake from S4
+[    1.969804] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+[    1.973904] rtc_cmos 00:04: registered as rtc0
+[    1.974226] rtc_cmos 00:04: setting system clock to 2026-12-04T02:02:24 UTC (1796349744)
+[    1.979325] rtc_cmos 00:04: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    1.982383] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    1.986191] NET: Registered PF_INET6 protocol family
+[    1.992650] Segment Routing with IPv6
+[    1.994150] In-situ OAM (IOAM) with IPv6
+[    1.995762] mip6: Mobile IPv6
+[    1.996970] NET: Registered PF_PACKET protocol family
+[    1.999094] mpls_gso: MPLS GSO support
+[    2.001254] IPI shorthand broadcast: enabled
+[    2.004567] sched_clock: Marking stable (1621736827, 381686538)->(2088509661, -85086296)
+[    2.008338] registered taskstats version 1
+[    2.010326] Loading compiled-in X.509 certificates
+[    2.031033] Loaded X.509 cert 'Build time autogenerated kernel key: 825d854a580bb9b1f068667c77eeae28c59ab556'
+[    2.036660] Demotion targets for Node 0: null
+[    2.039036] Key type .fscrypt registered
+[    2.040815] Key type fscrypt-provisioning registered
+[    2.057347] Key type encrypted registered
+[    2.059263] AppArmor: AppArmor sha256 policy hashing enabled
+[    2.061812] ima: No TPM chip found, activating TPM-bypass!
+[    2.064056] ima: Allocated hash algorithm: sha256
+[    2.065943] ima: No architecture policies found
+[    2.067789] evm: Initialising EVM extended attributes:
+[    2.069637] evm: security.selinux
+[    2.070773] evm: security.SMACK64 (disabled)
+[    2.072102] evm: security.SMACK64EXEC (disabled)
+[    2.073856] evm: security.SMACK64TRANSMUTE (disabled)
+[    2.075959] evm: security.SMACK64MMAP (disabled)
+[    2.077965] evm: security.apparmor
+[    2.079416] evm: security.ima
+[    2.080687] evm: security.capability
+[    2.082236] evm: HMAC attrs: 0x1
+[    2.094202] RAS: Correctable Errors collector initialized.
+[    2.103925] clk: Disabling unused clocks
+[    2.105647] PM: genpd: Disabling unused power domains
+[    2.115901] Freeing unused decrypted memory: 2028K
+[    2.121625] Freeing unused kernel image (initmem) memory: 4180K
+[    2.124092] Write protecting the kernel read-only data: 28672k
+[    2.126028] Freeing unused kernel image (rodata/data gap) memory: 448K
+[    2.181784] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    2.183519] Run /init as init process
+Loading, please wait...
+Starting systemd-udevd version 257.13-1~deb13u1
+[    2.248960] input: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input2
+[    2.262297] lpc_ich 0000:00:1f.0: I/O space for GPIO uninitialized
+[    2.279266] ACPI: \_SB_.GSIA: Enabled at IRQ 16
+[    2.280137] ACPI: button: Power Button [PWRF]
+[    2.281503] i801_smbus 0000:00:1f.3: SMBus using PCI interrupt
+[    2.283718] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD
+[    2.310974] ACPI: bus type drm_connector registered
+[    2.312081] input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input4
+[    2.315295] iTCO_vendor_support: vendor-support=0
+[    2.315814] SCSI subsystem initialized
+[    2.317514] input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input3
+[    2.328752] iTCO_wdt iTCO_wdt.1.auto: Found a ICH9 TCO device (Version=2, TCOBASE=0x0660)
+[    2.331427] iTCO_wdt iTCO_wdt.1.auto: initialized. heartbeat=30 sec (nowayout=0)
+[    2.370962] bochs-drm 0000:00:01.0: vgaarb: deactivate vga console
+[    2.376183] ahci 0000:00:1f.2: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode
+[    2.376187] ahci 0000:00:1f.2: 6/6 ports implemented (port mask 0x3f)
+[    2.376189] ahci 0000:00:1f.2: flags: 64bit ncq only 
+[    2.380012] scsi host0: ahci
+[    2.380259] scsi host1: ahci
+[    2.380448] scsi host2: ahci
+[    2.380635] scsi host3: ahci
+[    2.380841] scsi host4: ahci
+[    2.381073] scsi host5: ahci
+[    2.381142] ata1: SATA max UDMA/133 abar m4096@0xfebf1000 port 0xfebf1100 irq 24 lpm-pol 1
+[    2.381165] ata2: SATA max UDMA/133 abar m4096@0xfebf1000 port 0xfebf1180 irq 24 lpm-pol 1
+[    2.381187] ata3: SATA max UDMA/133 abar m4096@0xfebf1000 port 0xfebf1200 irq 24 lpm-pol 1
+[    2.381209] ata4: SATA max UDMA/133 abar m4096@0xfebf1000 port 0xfebf1280 irq 24 lpm-pol 1
+[    2.381231] ata5: SATA max UDMA/133 abar m4096@0xfebf1000 port 0xfebf1300 irq 24 lpm-pol 1
+[    2.381252] ata6: SATA max UDMA/133 abar m4096@0xfebf1000 port 0xfebf1380 irq 24 lpm-pol 1
+[    2.383464] Console: switching to colour dummy device 80x25
+[    2.410279] [drm] Found bochs VGA, ID 0xb0c5.
+[    2.411439] [drm] Framebuffer size 16384 kB @ 0xfd000000, mmio @ 0xfebf0000.
+[    2.420311] [drm] Found EDID data blob.
+[    2.421586] [drm] Initialized bochs-drm 1.0.0 for 0000:00:01.0 on minor 0
+[    2.424921] fbcon: bochs-drmdrmfb (fb0) is primary device
+[    2.521909] Console: switching to colour frame buffer device 160x50
+[    2.530994] bochs-drm 0000:00:01.0: [drm] fb0: bochs-drmdrmfb frame buffer device
+[    2.713383] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[    2.715651] ata3: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[    2.716913] ata3.00: LPM support broken, forcing max_power
+[    2.717935] ata3.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[    2.718955] ata3.00: applying bridge limits
+[    2.720293] ata4: SATA link down (SStatus 0 SControl 300)
+[    2.721960] ata1.00: LPM support broken, forcing max_power
+[    2.722983] ata1.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[    2.724033] ata1.00: applying bridge limits
+[    2.725048] ata3.00: LPM support broken, forcing max_power
+[    2.726224] ata3.00: configured for UDMA/100
+[    2.727438] ata5: SATA link down (SStatus 0 SControl 300)
+[    2.729136] ata1.00: LPM support broken, forcing max_power
+[    2.730186] ata1.00: configured for UDMA/100
+[    2.731452] ata2: SATA link down (SStatus 0 SControl 300)
+[    2.731581] scsi 0:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[    2.733093] ata6: SATA link down (SStatus 0 SControl 300)
+[    2.770489] scsi 2:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[    2.825767] sr 0:0:0:0: [sr0] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+[    2.897990] cdrom: Uniform CD-ROM driver Revision: 3.20
+[    2.978326] sr 2:0:0:0: [sr1] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+Begin: Loading essential drivers ... done.
+Begin: Running /scripts/init-premount ... [0;21;32mLinux version 6.12.118+deb13-amd64 (debian-kernel@lists.debian.org) (x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT_DYNAMIC Debian 6.12.118-1 (2026-11-20)[0m
+[0;21;39mCommand line: BOOT_IMAGE=(cd)/live/vmlinuz-6.12.118+deb13-amd64 boot=live components username=stitch hostname=stitchreaperos console=ttyS0,115200n8 systemd.journald.forward_to_console=1[0m
+[0;21;39mBIOS-provided physical RAM map:[0m
+[0;21;39mBIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable[0m
+[0;21;39mBIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved[0m
+[0;21;39mBIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved[0m
+[0;21;39mBIOS-e820: [mem 0x0000000000100000-0x000000007ffdefff] usable[0m
+[0;21;39mBIOS-e820: [mem 0x000000007ffdf000-0x000000007fffffff] reserved[0m
+[0;21;39mBIOS-e820: [mem 0x00000000b0000000-0x00000000bfffffff] reserved[0m
+[0;21;39mBIOS-e820: [mem 0x00000000fed1c000-0x00000000fed1ffff] reserved[0m
+[0;21;39mBIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff] reserved[0m
+[0;21;39mBIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved[0m
+[0;21;39mBIOS-e820: [mem 0x0000000100000000-0x000000017fffffff] usable[0m
+[0;21;39mBIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff] reserved[0m
+[0;21;39mNX (Execute Disable) protection: active[0m
+[0;21;39mAPIC: Static calls initialized[0m
+[0;21;39mSMBIOS 3.0.0 present.[0m
+[0;21;39mDMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014[0m
+[0;21;39mDMI: Memory slots populated: 1/1[0m
+[0;21;39mHypervisor detected: KVM[0m
+[0;21;39mlast_pfn = 0x7ffdf max_arch_pfn = 0x400000000[0m
+[0;21;39mkvm-clock: Using msrs 4b564d01 and 4b564d00[0m
+[0;21;39mkvm-clock: using sched offset of 29026445231 cycles[0m
+[0;21;39mclocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns[0m
+[0;21;39mtsc: Detected 3899.998 MHz processor[0m
+[0;21;39me820: update [mem 0x00000000-0x00000fff] usable ==> reserved[0m
+[0;21;39me820: remove [mem 0x000a0000-0x000fffff] usable[0m
+[0;21;39mlast_pfn = 0x180000 max_arch_pfn = 0x400000000[0m
+[0;21;39mMTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs[0m
+[0;21;39mx86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  [0m
+[0;21;39mlast_pfn = 0x7ffdf max_arch_pfn = 0x400000000[0m
+[0;21;39mfound SMP MP-table at [mem 0x000f5480-0x000f548f][0m
+[0;21;39mUsing GB pages for direct mapping[0m
+[0;21;39mRAMDISK: [mem 0x24e21000-0x2e707fff][0m
+[0;21;39mACPI: Early table checksum verification disabled[0m
+[0;21;39mACPI: RSDP 0x00000000000F52A0 000014 (v00 BOCHS )[0m
+[0;21;39mACPI: RSDT 0x000000007FFE2414 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)[0m
+[0;21;39mACPI: FACP 0x000000007FFE21F4 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)[0m
+[0;21;39mACPI: DSDT 0x000000007FFE0040 0021B4 (v01 BOCHS  BXPC     00000001 BXPC 00000001)[0m
+[0;21;39mACPI: FACS 0x000000007FFE0000 000040[0m
+[0;21;39mACPI: APIC 0x000000007FFE22E8 000090 (v03 BOCHS  BXPC     00000001 BXPC 00000001)[0m
+[0;21;39mACPI: HPET 0x000000007FFE2378 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)[0m
+[0;21;39mACPI: MCFG 0x000000007FFE23B0 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)[0m
+[0;21;39mACPI: WAET 0x000000007FFE23EC 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)[0m
+[0;21;39mACPI: Reserving FACP table memory at [mem 0x7ffe21f4-0x7ffe22e7][0m
+[0;21;39mACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe21f3][0m
+[0;21;39mACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f][0m
+[0;21;39mACPI: Reserving APIC table memory at [mem 0x7ffe22e8-0x7ffe2377][0m
+[0;21;39mACPI: Reserving HPET table memory at [mem 0x7ffe2378-0x7ffe23af][0m
+[0;21;39mACPI: Reserving MCFG table memory at [mem 0x7ffe23b0-0x7ffe23eb][0m
+[0;21;39mACPI: Reserving WAET table memory at [mem 0x7ffe23ec-0x7ffe2413][0m
+[0;21;39mNo NUMA configuration found[0m
+[0;21;39mFaking a node at [mem 0x0000000000000000-0x000000017fffffff][0m
+[0;21;39mNODE_DATA(0) allocated [mem 0x17ffd5680-0x17fffffff][0m
+[0;21;39mZone ranges:[0m
+[0;21;39m  DMA      [mem 0x0000000000001000-0x0000000000ffffff][0m
+[0;21;39m  DMA32    [mem 0x0000000001000000-0x00000000ffffffff][0m
+[0;21;39m  Normal   [mem 0x0000000100000000-0x000000017fffffff][0m
+[0;21;39m  Device   empty[0m
+[0;21;39mMovable zone start for each node[0m
+[0;21;39mEarly memory node ranges[0m
+[0;21;39m  node   0: [mem 0x0000000000001000-0x000000000009efff][0m
+[0;21;39m  node   0: [mem 0x0000000000100000-0x000000007ffdefff][0m
+[0;21;39m  node   0: [mem 0x0000000100000000-0x000000017fffffff][0m
+[0;21;39mInitmem setup node 0 [mem 0x0000000000001000-0x000000017fffffff][0m
+[0;21;39mOn node 0, zone DMA: 1 pages in unavailable ranges[0m
+[0;21;39mOn node 0, zone DMA: 97 pages in unavailable ranges[0m
+[0;21;39mOn node 0, zone Normal: 33 pages in unavailable ranges[0m
+[0;21;39mACPI: PM-Timer IO Port: 0x608[0m
+[0;21;39mACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])[0m
+[0;21;39mIOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23[0m
+[0;21;39mACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)[0m
+[0;21;39mACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)[0m
+[0;21;39mACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)[0m
+[0;21;39mACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)[0m
+[0;21;39mACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)[0m
+[0;21;39mACPI: Using ACPI (MADT) for SMP configuration information[0m
+[0;21;39mACPI: HPET id: 0x8086a201 base: 0xfed00000[0m
+[0;21;39mTSC deadline timer available[0m
+[0;21;39mCPU topo: Max. logical packages:   1[0m
+[0;21;39mCPU topo: Max. logical dies:       1[0m
+[0;21;39mCPU topo: Max. dies per package:   1[0m
+[0;21;39mCPU topo: Max. threads per core:   1[0m
+[0;21;39mCPU topo: Num. cores per package:     4[0m
+[0;21;39mCPU topo: Num. threads per package:   4[0m
+[0;21;39mCPU topo: Allowing 4 present CPUs plus 0 hotplug CPUs[0m
+[0;21;39mkvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()[0m
+[0;21;39mkvm-guest: KVM setup pv remote TLB flush[0m
+[0;21;39mkvm-guest: setup PV sched yield[0m
+[0;21;39mPM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff][0m
+[0;21;39mPM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff][0m
+[0;21;39mPM: hibernation: Registered nosave memory: [mem 0x7ffdf000-0xffffffff][0m
+[0;21;39m[mem 0xc0000000-0xfed1bfff] available for PCI devices[0m
+[0;21;39mBooting paravirtualized kernel on KVM[0m
+[0;21;39mclocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns[0m
+[0;21;39msetup_percpu: NR_CPUS:8192 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1[0m
+[0;21;39mpercpu: Embedded 66 pages/cpu s233472 r8192 d28672 u524288[0m
+[0;21;39mpcpu-alloc: s233472 r8192 d28672 u524288 alloc=1*2097152[0m
+[0;21;39mpcpu-alloc: [0] 0 1 2 3 [0m
+[0;21;39mkvm-guest: PV spinlocks enabled[0m
+[0;21;39mPV qspinlock hash table entries: 256 (order: 0, 4096 bytes, linear)[0m
+[0;21;32mKernel command line: BOOT_IMAGE=(cd)/live/vmlinuz-6.12.118+deb13-amd64 boot=live components username=stitch hostname=stitchreaperos console=ttyS0,115200n8 systemd.journald.forward_to_console=1[0m
+[0;21;32mUnknown kernel command line parameters "components boot=live username=stitch", will be passed to user space.[0m
+[0;21;32mrandom: crng init done[0m
+[0;21;39mDentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)[0m
+[0;21;39mInode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)[0m
+[0;21;39mFallback order for Node 0: 0 [0m
+[0;21;39mBuilt 1 zonelists, mobility grouping on.  Total pages: 1048445[0m
+[0;21;39mPolicy zone: Normal[0m
+[0;21;39mmem auto-init: stack:all(zero), heap alloc:on, heap free:off[0m
+[0;21;39msoftware IO TLB: area num 4.[0m
+[0;21;39mSLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1[0m
+[0;21;39mftrace: allocating 45312 entries in 180 pages[0m
+[0;21;39mftrace: allocated 180 pages with 4 groups[0m
+[0;21;39mDynamic Preempt: voluntary[0m
+[0;21;39mrcu: Preemptible hierarchical RCU implementation.[0m
+[0;21;39mrcu: 	RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=4.[0m
+[0;21;39m	Trampoline variant of Tasks RCU enabled.[0m
+[0;21;39m	Rude variant of Tasks RCU enabled.[0m
+[0;21;39m	Tracing variant of Tasks RCU enabled.[0m
+[0;21;39mrcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.[0m
+[0;21;39mrcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4[0m
+[0;21;39mRCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.[0m
+[0;21;39mRCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.[0m
+[0;21;39mRCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.[0m
+[0;21;39mNR_IRQS: 524544, nr_irqs: 456, preallocated irqs: 16[0m
+[0;21;39mrcu: srcu_init: Setting srcu_struct sizes based on contention.[0m
+[0;21;39mclocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns[0m
+[0;21;39mConsole: colour VGA+ 80x25[0m
+[0;21;39mprintk: legacy console [ttyS0] enabled[0m
+[0;21;39mACPI: Core revision 20240827[0m
+[0;21;39mclocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns[0m
+[0;21;39mAPIC: Switch to symmetric I/O mode setup[0m
+[0;21;39mx2apic enabled[0m
+[0;21;39mAPIC: Switched APIC routing to: physical x2apic[0m
+[0;21;39mkvm-guest: APIC: send_IPI_mask() replaced with kvm_send_ipi_mask()[0m
+[0;21;39mkvm-guest: APIC: send_IPI_mask_allbutself() replaced with kvm_send_ipi_mask_allbutself()[0m
+[0;21;39mkvm-guest: setup PV IPIs[0m
+[0;21;39m..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1[0m
+[0;21;39mclocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x706eb38f3d8, max_idle_ns: 881591117856 ns[0m
+[0;21;39mCalibrating delay loop (skipped) preset value.. 7799.99 BogoMIPS (lpj=15599992)[0m
+[0;21;39mx86/cpu: User Mode Instruction Prevention (UMIP) activated[0m
+[0;21;39mLast level iTLB entries: 4KB 512, 2MB 255, 4MB 127[0m
+[0;21;39mLast level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0[0m
+[0;21;39mSpectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization[0m
+[0;21;39mSpectre V2 : Mitigation: Retpolines[0m
+[0;21;39mSpectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT[0m
+[0;21;39mSpectre V2 : Enabling Speculation Barrier for firmware calls[0m
+[0;21;39mactive return thunk: retbleed_return_thunk[0m
+[0;21;39mRETBleed: Mitigation: untrained return thunk[0m
+[0;21;39mSpectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier[0m
+[0;21;39mSpeculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl[0m
+[0;21;39mx86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'[0m
+[0;21;39mx86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'[0m
+[0;21;39mx86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'[0m
+[0;21;39mx86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256[0m
+[0;21;39mx86/fpu: Enabled xstate features 0x7, context size is 832 bytes, using 'compacted' format.[0m
+[0;21;39mFreeing SMP alternatives memory: 40K[0m
+[0;21;39mpid_max: default: 32768 minimum: 301[0m
+[0;21;39mLSM: initializing lsm=lockdown,capability,landlock,yama,apparmor,tomoyo,bpf,ipe,ima,evm[0m
+[0;21;39mlandlock: Up and running.[0m
+[0;21;39mYama: disabled by default; enable with sysctl kernel.yama.*[0m
+[0;21;39mAppArmor: AppArmor initialized[0m
+[0;21;39mTOMOYO Linux initialized[0m
+[0;21;39mLSM support for eBPF active[0m
+[0;21;39mMount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)[0m
+[0;21;39mMountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)[0m
+[0;21;39msmpboot: CPU0: AMD Ryzen 7 3800X 8-Core Processor (family: 0x17, model: 0x71, stepping: 0x0)[0m
+[0;21;39mPerformance Events: Fam17h+ core perfctr, AMD PMU driver.[0m
+[0;21;39m... version:                0[0m
+[0;21;39m... bit width:              48[0m
+[0;21;39m... generic registers:      6[0m
+[0;21;39m... value mask:             0000ffffffffffff[0m
+[0;21;39m... max period:             00007fffffffffff[0m
+[0;21;39m... fixed-purpose events:   0[0m
+[0;21;39m... event mask:             000000000000003f[0m
+[0;21;39msignal: max sigframe size: 1776[0m
+[0;21;39mrcu: Hierarchical SRCU implementation.[0m
+[0;21;39mrcu: 	Max phase no-delay instances is 1000.[0m
+[0;21;39mTimer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level[0m
+[0;21;39msmp: Bringing up secondary CPUs ...[0m
+[0;21;39msmpboot: x86: Booting SMP configuration:[0m
+[0;21;39m.... node  #0, CPUs:      #1 #2 #3[0m
+[0;21;39msmp: Brought up 1 node, 4 CPUs[0m
+[0;21;39msmpboot: Total of 4 processors activated (31199.98 BogoMIPS)[0m
+[0;21;39mnode 0 deferred pages initialised in 0ms[0m
+[0;21;39mMemory: 3846936K/4193780K available (16384K kernel code, 2499K rwdata, 11840K rodata, 4180K init, 4880K bss, 341600K reserved, 0K cma-reserved)[0m
+[0;21;39mdevtmpfs: initialized[0m
+[0;21;39mx86/mm: Memory block size: 128MB[0m
+[0;21;39mfutex hash table entries: 1024 (order: 4, 65536 bytes, linear)[0m
+[0;21;39mpinctrl core: initialized pinctrl subsystem[0m
+[0;21;39mNET: Registered PF_NETLINK/PF_ROUTE protocol family[0m
+[0;21;39mDMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations[0m
+[0;21;39mDMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations[0m
+[0;21;39mDMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations[0m
+[0;21;39maudit: initializing netlink subsys (disabled)[0m
+[0;21;32maudit: type=2000 audit(1796349743.129:1): state=initialized audit_enabled=0 res=1[0m
+[0;21;39mthermal_sys: Registered thermal governor 'fair_share'[0m
+[0;21;39mthermal_sys: Registered thermal governor 'bang_bang'[0m
+[0;21;39mthermal_sys: Registered thermal governor 'step_wise'[0m
+[0;21;39mthermal_sys: Registered thermal governor 'user_space'[0m
+[0;21;39mthermal_sys: Registered thermal governor 'power_allocator'[0m
+[0;21;39mcpuidle: using governor ladder[0m
+[0;21;39mcpuidle: using governor menu[0m
+[0;21;39macpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5[0m
+[0;21;39mPCI: ECAM [mem 0xb0000000-0xbfffffff] (base 0xb0000000) for domain 0000 [bus 00-ff][0m
+[0;21;39mPCI: ECAM [mem 0xb0000000-0xbfffffff] reserved as E820 entry[0m
+[0;21;39mPCI: Using configuration type 1 for base access[0m
+[0;21;39mkprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.[0m
+[0;21;39mHugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages[0m
+[0;21;39mHugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page[0m
+[0;21;39mHugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages[0m
+[0;21;39mHugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page[0m
+[0;21;39mACPI: Added _OSI(Module Device)[0m
+[0;21;39mACPI: Added _OSI(Processor Device)[0m
+[0;21;39mACPI: Added _OSI(Processor Aggregator Device)[0m
+[0;21;39mACPI: 1 ACPI AML tables successfully acquired and loaded[0m
+[0;21;39mACPI: Interpreter enabled[0m
+[0;21;39mACPI: PM: (supports S0 S3 S4 S5)[0m
+[0;21;39mACPI: Using IOAPIC for interrupt routing[0m
+[0;21;39mPCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug[0m
+[0;21;39mPCI: Using E820 reservations for host bridge windows[0m
+[0;21;39mACPI: Enabled 2 GPEs in block 00 to 3F[0m
+[0;21;39mACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])[0m
+[0;21;39macpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3][0m
+[0;21;39macpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR][0m
+[0;21;39macpi PNP0A08:00: _OSC: OS now controls [SHPCHotplug PME AER PCIeCapability][0m
+[0;21;39mPCI host bridge to bus 0000:00[0m
+[0;21;39mpci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window][0m
+[0;21;39mpci_bus 0000:00: root bus resource [io  0x0d00-0xffff window][0m
+[0;21;39mpci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window][0m
+[0;21;39mpci_bus 0000:00: root bus resource [mem 0x80000000-0xafffffff window][0m
+[0;21;39mpci_bus 0000:00: root bus resource [mem 0xc0000000-0xfebfffff window][0m
+[0;21;39mpci_bus 0000:00: root bus resource [mem 0x180000000-0x97fffffff window][0m
+[0;21;39mpci_bus 0000:00: root bus resource [bus 00-ff][0m
+[0;21;39mpci 0000:00:00.0: [8086:29c0] type 00 class 0x060000 conventional PCI endpoint[0m
+[0;21;39mpci 0000:00:01.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint[0m
+[0;21;39mpci 0000:00:01.0: BAR 0 [mem 0xfd000000-0xfdffffff pref][0m
+[0;21;39mpci 0000:00:01.0: BAR 2 [mem 0xfebf0000-0xfebf0fff][0m
+[0;21;39mpci 0000:00:01.0: ROM [mem 0xfebe0000-0xfebeffff pref][0m
+[0;21;39mpci 0000:00:01.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff][0m
+[0;21;39mpci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint[0m
+[0;21;39mpci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO[0m
+[0;21;39mpci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint[0m
+[0;21;39mpci 0000:00:1f.2: BAR 4 [io  0xc040-0xc05f][0m
+[0;21;39mpci 0000:00:1f.2: BAR 5 [mem 0xfebf1000-0xfebf1fff][0m
+[0;21;39mpci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint[0m
+[0;21;39mpci 0000:00:1f.3: BAR 4 [io  0x0700-0x073f][0m
+[0;21;39mACPI: PCI: Interrupt link LNKA configured for IRQ 10[0m
+[0;21;39mACPI: PCI: Interrupt link LNKB configured for IRQ 10[0m
+[0;21;39mACPI: PCI: Interrupt link LNKC configured for IRQ 11[0m
+[0;21;39mACPI: PCI: Interrupt link LNKD configured for IRQ 11[0m
+[0;21;39mACPI: PCI: Interrupt link LNKE configured for IRQ 10[0m
+[0;21;39mACPI: PCI: Interrupt link LNKF configured for IRQ 10[0m
+[0;21;39mACPI: PCI: Interrupt link LNKG configured for IRQ 11[0m
+[0;21;39mACPI: PCI: Interrupt link LNKH configured for IRQ 11[0m
+[0;21;39mACPI: PCI: Interrupt link GSIA configured for IRQ 16[0m
+[0;21;39mACPI: PCI: Interrupt link GSIB configured for IRQ 17[0m
+[0;21;39mACPI: PCI: Interrupt link GSIC configured for IRQ 18[0m
+[0;21;39mACPI: PCI: Interrupt link GSID configured for IRQ 19[0m
+[0;21;39mACPI: PCI: Interrupt link GSIE configured for IRQ 20[0m
+[0;21;39mACPI: PCI: Interrupt link GSIF configured for IRQ 21[0m
+[0;21;39mACPI: PCI: Interrupt link GSIG configured for IRQ 22[0m
+[0;21;39mACPI: PCI: Interrupt link GSIH configured for IRQ 23[0m
+[0;21;39miommu: Default domain type: Translated[0m
+[0;21;39miommu: DMA domain TLB invalidation policy: lazy mode[0m
+[0;21;39mpps_core: LinuxPPS API ver. 1 registered[0m
+[0;21;39mpps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>[0m
+[0;21;39mPTP clock support registered[0m
+[0;21;39mEDAC MC: Ver: 3.0.0[0m
+[0;21;39mNetLabel: Initializing[0m
+[0;21;39mNetLabel:  domain hash size = 128[0m
+[0;21;39mNetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO[0m
+[0;21;39mNetLabel:  unlabeled traffic allowed by default[0m
+[0;21;39mPCI: Using ACPI for IRQ routing[0m
+[0;21;39mPCI: pci_cache_line_size set to 64 bytes[0m
+[0;21;39me820: reserve RAM buffer [mem 0x0009fc00-0x0009ffff][0m
+[0;21;39me820: reserve RAM buffer [mem 0x7ffdf000-0x7fffffff][0m
+[0;21;39mpci 0000:00:01.0: vgaarb: setting as boot VGA device[0m
+[0;21;39mpci 0000:00:01.0: vgaarb: bridge control possible[0m
+[0;21;39mpci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none[0m
+[0;21;39mvgaarb: loaded[0m
+[0;21;39mhpet0: at MMIO 0xfed00000, IRQs 2, 8, 0[0m
+[0;21;39mhpet0: 3 comparators, 64-bit 100.000000 MHz counter[0m
+[0;21;39mclocksource: Switched to clocksource kvm-clock[0m
+[0;21;32mVFS: Disk quotas dquot_6.6.0[0m
+[0;21;39mVFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)[0m
+[0;21;39mAppArmor: AppArmor Filesystem Enabled[0m
+[0;21;39mpnp: PnP ACPI init[0m
+[0;21;39msystem 00:05: [mem 0xb0000000-0xbfffffff window] has been reserved[0m
+[0;21;39mpnp: PnP ACPI: found 6 devices[0m
+[0;21;39mclocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns[0m
+[0;21;39mNET: Registered PF_INET protocol family[0m
+[0;21;39mIP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)[0m
+[0;21;39mtcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)[0m
+[0;21;39mTable-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)[0m
+[0;21;39mTCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)[0m
+[0;21;39mTCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)[0m
+[0;21;39mTCP: Hash tables configured (established 32768 bind 32768)[0m
+[0;21;39mMPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)[0m
+[0;21;39mUDP hash table entries: 2048 (order: 4, 65536 bytes, linear)[0m
+[0;21;39mUDP-Lite hash table entries: 2048 (order: 4, 65536 bytes, linear)[0m
+[0;21;39mNET: Registered PF_UNIX/PF_LOCAL protocol family[0m
+[0;21;39mNET: Registered PF_XDP protocol family[0m
+[0;21;39mpci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window][0m
+[0;21;39mpci_bus 0000:00: resource 5 [io  0x0d00-0xffff window][0m
+[0;21;39mpci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window][0m
+[0;21;39mpci_bus 0000:00: resource 7 [mem 0x80000000-0xafffffff window][0m
+[0;21;39mpci_bus 0000:00: resource 8 [mem 0xc0000000-0xfebfffff window][0m
+[0;21;39mpci_bus 0000:00: resource 9 [mem 0x180000000-0x97fffffff window][0m
+[0;21;39mPCI: CLS 0 bytes, default 64[0m
+[0;21;39mPCI-DMA: Using software bounce buffering for IO (SWIOTLB)[0m
+[0;21;39mTrying to unpack rootfs image as initramfs...[0m
+[0;21;39msoftware IO TLB: mapped [mem 0x000000007bfdf000-0x000000007ffdf000] (64MB)[0m
+[0;21;39mclocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x706eb38f3d8, max_idle_ns: 881591117856 ns[0m
+[0;21;32mInitialise system trusted keyrings[0m
+[0;21;32mKey type blacklist registered[0m
+[0;21;39mworkingset: timestamp_bits=36 max_order=20 bucket_order=0[0m
+[0;21;39mzbud: loaded[0m
+[0;21;39mfuse: init (API version 7.41)[0m
+[0;21;32mintegrity: Platform Keyring initialized[0m
+[0;21;32mintegrity: Machine keyring initialized[0m
+[0;21;32mKey type asymmetric registered[0m
+[0;21;32mAsymmetric key parser 'x509' registered[0m
+[0;21;39mFreeing initrd memory: 156572K[0m
+[0;21;39mBlock layer SCSI generic (bsg) driver version 0.4 loaded (major 246)[0m
+[0;21;39mio scheduler mq-deadline registered[0m
+[0;21;39mledtrig-cpu: registered to indicate activity on CPUs[0m
+[0;21;39mshpchp: Standard Hot Plug PCI Controller Driver version: 0.4[0m
+[0;21;39mSerial: 8250/16550 driver, 4 ports, IRQ sharing enabled[0m
+[0;21;39m00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A[0m
+[0;21;39mLinux agpgart interface v0.103[0m
+[0;21;39mi8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12[0m
+[0;21;39mserio: i8042 KBD port at 0x60,0x64 irq 1[0m
+[0;21;39mserio: i8042 AUX port at 0x60,0x64 irq 12[0m
+[0;21;39mmousedev: PS/2 mouse device common for all mice[0m
+[0;21;39mrtc_cmos 00:04: RTC can wake from S4[0m
+[0;21;39minput: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0[0m
+[0;21;39mrtc_cmos 00:04: registered as rtc0[0m
+done.
+Begin: Mounting root file system ... [0;21;39mrtc_cmos 00:04: setting system clock to 2026-12-04T02:02:24 UTC (1796349744)[0m
+[0;21;39mrtc_cmos 00:04: alarms up to one day, y3k, 242 bytes nvram, hpet irqs[0m
+[0;21;33mamd_pstate: the _CPC object is not present in SBIOS or ACPI disabled[0m
+[0;21;39mNET: Registered PF_INET6 protocol family[0m
+[0;21;39mSegment Routing with IPv6[0m
+[0;21;39mIn-situ OAM (IOAM) with IPv6[0m
+[0;21;39mmip6: Mobile IPv6[0m
+[0;21;39mNET: Registered PF_PACKET protocol family[0m
+[0;21;39mmpls_gso: MPLS GSO support[0m
+[0;21;39mIPI shorthand broadcast: enabled[0m
+[0;21;39msched_clock: Marking stable (1621736827, 381686538)->(2088509661, -85086296)[0m
+[0;21;39mregistered taskstats version 1[0m
+[0;21;32mLoading compiled-in X.509 certificates[0m
+[0;21;32mLoaded X.509 cert 'Build time autogenerated kernel key: 825d854a580bb9b1f068667c77eeae28c59ab556'[0m
+[0;21;39mDemotion targets for Node 0: null[0m
+[0;21;32mKey type .fscrypt registered[0m
+[0;21;32mKey type fscrypt-provisioning registered[0m
+[0;21;32mKey type encrypted registered[0m
+[0;21;39mAppArmor: AppArmor sha256 policy hashing enabled[0m
+[0;21;39mima: No TPM chip found, activating TPM-bypass![0m
+[0;21;39mima: Allocated hash algorithm: sha256[0m
+[0;21;39mima: No architecture policies found[0m
+[0;21;39mevm: Initialising EVM extended attributes:[0m
+[0;21;39mevm: security.selinux[0m
+[0;21;39mevm: security.SMACK64 (disabled)[0m
+[0;21;39mevm: security.SMACK64EXEC (disabled)[0m
+[0;21;39mevm: security.SMACK64TRANSMUTE (disabled)[0m
+[0;21;39mevm: security.SMACK64MMAP (disabled)[0m
+[0;21;39mevm: security.apparmor[0m
+[0;21;39mevm: security.ima[0m
+[0;21;39mevm: security.capability[0m
+[0;21;39mevm: HMAC attrs: 0x1[0m
+[0;21;39mRAS: Correctable Errors collector initialized.[0m
+[0;21;39mclk: Disabling unused clocks[0m
+[0;21;39mPM: genpd: Disabling unused power domains[0m
+[0;21;39mFreeing unused decrypted memory: 2028K[0m
+[0;21;39mFreeing unused kernel image (initmem) memory: 4180K[0m
+[0;21;39mWrite protecting the kernel read-only data: 28672k[0m
+[0;21;39mFreeing unused kernel image (rodata/data gap) memory: 448K[0m
+[0;21;39mx86/mm: Checked W+X mappings: passed, no W+X pages found.[0m
+[0;21;39mRun /init as init process[0m
+[0;21;39m  with arguments:[0m
+[0;21;39m    /init[0m
+[0;21;39m    components[0m
+[0;21;39m  with environment:[0m
+[0;21;39m    HOME=/[0m
+[0;21;39m    TERM=linux[0m
+[0;21;39m    boot=live[0m
+[0;21;39m    username=stitch[0m
+[0;21;39minput: Power Button as /devices/LNXSYSTM:00/LNXPWRBN:00/input/input2[0m
+[0;21;32mlpc_ich 0000:00:1f.0: I/O space for GPIO uninitialized[0m
+[0;21;39mACPI: \_SB_.GSIA: Enabled at IRQ 16[0m
+[0;21;39mACPI: button: Power Button [PWRF][0m
+[0;21;39mi801_smbus 0000:00:1f.3: SMBus using PCI interrupt[0m
+[0;21;39mi2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD[0m
+[0;21;39mACPI: bus type drm_connector registered[0m
+[0;21;39minput: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input4[0m
+[0;21;39miTCO_vendor_support: vendor-support=0[0m
+[0;21;32mSCSI subsystem initialized[0m
+[0;21;39minput: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input3[0m
+[0;21;39miTCO_wdt iTCO_wdt.1.auto: Found a ICH9 TCO device (Version=2, TCOBASE=0x0660)[0m
+[0;21;39miTCO_wdt iTCO_wdt.1.auto: initialized. heartbeat=30 sec (nowayout=0)[0m
+[0;21;39mlibata version 3.00 loaded.[0m
+[0;21;39mbochs-drm 0000:00:01.0: vgaarb: deactivate vga console[0m
+[0;21;39mahci 0000:00:1f.2: version 3.0[0m
+[0;21;39mahci 0000:00:1f.2: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode[0m
+[0;21;39mahci 0000:00:1f.2: 6/6 ports implemented (port mask 0x3f)[0m
+[0;21;39mahci 0000:00:1f.2: flags: 64bit ncq only [0m
+[0;21;39mscsi host0: ahci[0m
+[0;21;39mscsi host1: ahci[0m
+[0;21;39mscsi host2: ahci[0m
+[0;21;39mscsi host3: ahci[0m
+[0;21;39mscsi host4: ahci[0m
+[0;21;39mscsi host5: ahci[0m
+[0;21;39mata1: SATA max UDMA/133 abar m4096@0xfebf1000 port 0xfebf1100 irq 24 lpm-pol 1[0m
+[0;21;39mata2: SATA max UDMA/133 abar m4096@0xfebf1000 port 0xfebf1180 irq 24 lpm-pol 1[0m
+[0;21;39mata3: SATA max UDMA/133 abar m4096@0xfebf1000 port 0xfebf1200 irq 24 lpm-pol 1[0m
+[0;21;39mata4: SATA max UDMA/133 abar m4096@0xfebf1000 port 0xfebf1280 irq 24 lpm-pol 1[0m
+[0;21;39mata5: SATA max UDMA/133 abar m4096@0xfebf1000 port 0xfebf1300 irq 24 lpm-pol 1[0m
+[0;21;39mata6: SATA max UDMA/133 abar m4096@0xfebf1000 port 0xfebf1380 irq 24 lpm-pol 1[0m
+[0;21;39mConsole: switching to colour dummy device 80x25[0m
+[0;21;39m[drm] Found bochs VGA, ID 0xb0c5.[0m
+[0;21;39m[drm] Framebuffer size 16384 kB @ 0xfd000000, mmio @ 0xfebf0000.[0m
+[0;21;39m[drm] Found EDID data blob.[0m
+[0;21;39m[drm] Initialized bochs-drm 1.0.0 for 0000:00:01.0 on minor 0[0m
+[0;21;39mfbcon: bochs-drmdrmfb (fb0) is primary device[0m
+[0;21;39mConsole: switching to colour frame buffer device 160x50[0m
+[0;21;39mbochs-drm 0000:00:01.0: [drm] fb0: bochs-drmdrmfb frame buffer device[0m
+[0;21;39mata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)[0m
+[0;21;39mata3: SATA link up 1.5 Gbps (SStatus 113 SControl 300)[0m
+[0;21;33mata3.00: LPM support broken, forcing max_power[0m
+[0;21;39mata3.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100[0m
+[0;21;39mata3.00: applying bridge limits[0m
+[0;21;39mata4: SATA link down (SStatus 0 SControl 300)[0m
+[0;21;33mata1.00: LPM support broken, forcing max_power[0m
+[0;21;39mata1.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100[0m
+[0;21;39mata1.00: applying bridge limits[0m
+[0;21;33mata3.00: LPM support broken, forcing max_power[0m
+[0;21;39mata3.00: configured for UDMA/100[0m
+[0;21;39mata5: SATA link down (SStatus 0 SControl 300)[0m
+[0;21;33mata1.00: LPM support broken, forcing max_power[0m
+[0;21;39mata1.00: configured for UDMA/100[0m
+[0;21;39mata2: SATA link down (SStatus 0 SControl 300)[0m
+[0;21;32mscsi 0:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5[0m
+[0;21;39mata6: SATA link down (SStatus 0 SControl 300)[0m
+[0;21;32mscsi 2:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5[0m
+[0;21;39msr 0:0:0:0: [sr0] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray[0m
+[0;21;39mcdrom: Uniform CD-ROM driver Revision: 3.20[0m
+[0;21;39msr 0:0:0:0: Attached scsi CD-ROM sr0[0m
+[0;21;39msr 2:0:0:0: [sr1] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray[0m
+[0;21;39msr 2:0:0:0: Attached scsi CD-ROM sr1[0m
+Begin: Running /scripts/live-top ... done.
+Begin: Running /scripts/live-premount ... done.
+[0;21;39mISO 9660 Extensions: Microsoft Joliet Level 3[0m
+[0;21;39mISO 9660 Extensions: RRIP_1991A[0m
+[    4.441771] loop: module loaded
+[0;21;39mloop: module loaded[0m
+[    4.450175] loop0: detected capacity change from 0 to 2796784
+[0;21;39mloop0: detected capacity change from 0 to 2796784[0m
+[    4.476436] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[0;21;39msquashfs: version 4.0 (2009/01/31) Phillip Lougher[0m
+[    4.492167] evm: overlay not supported
+[0;21;39mevm: overlay not supported[0m
+done.
+Begin: Running /scripts/live-bottom ... done.
+Begin: Running /scripts/init-bottom ... done.
+[    5.198564] Not activating Mandatory Access Control as /sbin/tomoyo-init does not exist.
+[0;21;39mNot activating Mandatory Access Control as /sbin/tomoyo-init does not exist.[0m
+[    5.290568] systemd[1]: Inserted module 'autofs4'
+[0;21;39msystemd[1]: Inserted m[    5.322997] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[!p]104[?7h[    5.500314] systemd[1]: Detected virtualization kvm.
+[    5.501771] systemd[1]: Detected architecture x86-64.
+[0;21;39msystemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)[0m
+[0;21;39msystemd[1]: Detected virtualization kvm.[0m
+[0;21;39msystemd[1]: Detected architecture x86-64.[0m
+
+[0;1;39mWelcome to [0m[1mStitchReaperOS Linux 0.1.0 (trixie)[0m[0;1;39m![0m
+
+[    5.520417] systemd[1]: Initializing machine ID from random generator.
+[0;21;39msystemd[1]: Initializing machine ID from random generator.[0m
+[    5.655746] systemd[1]: bpf-restrict-fs: LSM BPF program attached
+[0;21;39msystemd[1]: bpf-restrict-fs: LSM BPF program attached[0m
+[    5.752125] systemd[1]: Queued start job for default target graphical.target.
+[0;21;39msystemd[1]: Queued start job for default target graphical.target.[0m
+[    5.786767] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[0;21;39msystemd[1]: Created slice system-getty.slice - Slice /system/getty.[0m
+[    5.792175] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[    5.796145] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[0;21;39msystemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.[0m
+[0;21;39msystemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.[0m
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[    5.804238] systemd[1]: Created slice user.slice - User and Session Slice.
+[    5.805834] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[0;21;39msystemd[1]: Created slice user.slice - User and Session Slice.[0m
+[0;21;39msystemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.[0m
+[    5.815930] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[    5.818555] systemd[1]: Expecting device dev-ttyS0.device - /dev/ttyS0...
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+         Expecting device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0...[0;21;39msystemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.[0m
+[0;21;39msystemd[1]: Expecting device dev-ttyS0.device - /dev/ttyS0...[0m
+
+[    5.830826] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[    5.834576] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-user-lookup.target[0m - User and Group Name Lookups.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[0;21;39msystemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.[0m
+[0;21;39msystemd[1]: Reached target remote-fs.target - Remote File Systems.[0m
+[0;21;39msystemd[1]: Reached target slices.target - Slice Units.[0m
+[    5.840148] systemd[1]: Reached target slices.target - Slice Units.
+[    5.846504] systemd[1]: Reached target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[0;21;39msystemd[1]: Reached target swap.target - Swaps.[0m
+[    5.852817] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    5.854681] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-creds.socket[0m - Credential Encryption/Decryption.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[0;21;39msystemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.[0m
+[0;21;39msystemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.[0m
+[    5.865235] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    5.867230] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[0;21;39msystemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).[0m
+[0;21;39msystemd[1]: Listening on systemd-journald.socket - Journal Sockets.[0m
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Sockets.
+[    5.876447] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[    5.878914] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    5.881444] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[0;21;39msystemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki[0m
+[0;21;39msystemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki[0m
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[0;21;39msystemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.[0m
+[    5.892225] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+[0;21;39msystemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.[0m
+[    5.900609] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+[0;21;39msystemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...[0m
+[    5.918624] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+[0;21;39msystemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...[0m
+[    5.926197] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+         Mounting [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock...
+[0;21;39msystemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...[0m
+[    5.933538] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+[0;21;39msystemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...[0m
+[    5.941151] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    5.945836] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+         Mounting [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System...
+         Starting [0;1;39mkeyboard-setup.service[0m - Set the console keyboard layout...
+[0;21;39msystemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...[0m
+[0;21;39msystemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...[0m
+[    5.956014] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+[    5.960960] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[0;21;39msystemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...[0m
+[0;21;39msystemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...[0m
+[    5.968249] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load [    5.971021] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+Kernel Module configfs...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[0;21;39msystemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...[    5.977249] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[0m
+[0;21;39msystemd[1]: Starting modprobe@efi_pstore.service [    5.985720] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+- Load Kernel Module efi_pstore...[0m
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+[0;21;39msystemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...[0m
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+[0;21;39msystemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67[0m
+[    6.012349] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msyste[    6.014904] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+md-journald.service[0m - Journa[    6.018215] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+l Service...
+[0;21;39msystemd[1]: Starting systemd-journald.[    6.022637] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+service - Journal Service...[0m
+[0;21;39msyst[    6.027381] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+emd[1]: Starting systemd-modules-load.service - Load Kernel Modu[    6.031646] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+les...[0m
+[0;21;39msystemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=m[    6.038049] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+easured-uki[0m
+[0;21;39msystemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...[0m
+      [    6.047316] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+   Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt[    6.054845] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+ Root and Kernel File Systems...[    6.059325] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+
+[0;21;39msy[    6.061207] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+stemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup[    6.064054] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+ skipped, unmet condition check ConditionSecurity=measured-uki[[    6.067708] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+0m
+[0;21;39msystemd[1]: Starting systemd-udev-load-credentials.service - Load [    6.071276] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+udev Rules from [    6.073154] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+Credentials...[0m
+[0;21;39msystemd[1]: Starting systemd-udev-[    6.077429] systemd[1]: modprobe@drm.service: Deactivated successfully.
+trigger.service [    6.079113] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+- Coldplug All udev Devices...[0m
+         Sta[    6.081643] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+rting [0;1;39msystemd-udev-load[    6.083895] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+-credent…[0mLoad udev Rules f[    6.086136] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+rom Credentials.[    6.087810] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+..
+         Starting [0;1;39msystemd-udev-tr[    6.090373] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+igger.service[0m - Coldplug All udev Devices...
+[0;21;39msystemd[1]: Mounted dev-hugepages.[    6.093463] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+mount - Huge Pages File System.[0m
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mrun-lock.mount[0m - Legacy Locks Directory /run/lock.
+[0;21;39msystemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.[0m
+[0;21;39msystemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.[0m
+[0;21;39msystemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.[0m
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[0;21;39msystemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.[0m
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-tracing.mount[0m - Kernel Trace File System.
+[0;21;39msystemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.[0m
+[[0;32m  OK  [0m] Finished [0;1;39mkmod-static-nodes.service[0m…Create List of Static Device Nodes.
+[0;21;39msystemd[1]: modprobe@configfs.service: Deactivated successfully.[0m
+[0;21;39msystemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.[0m
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[0;21;39msystemd[1]: modprobe@drm.service: Deactivated successfully.[0m
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[0;21;39msystemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.[0m
+[0;21;39msystemd[1]: modprobe@efi_pstore.service: Deactivated successfully.[0m
+[0;21;39msystemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.[0m
+[0;21;39msystemd[1]: modprobe@fuse.service: Deactivated successfully.[0m
+[0;21;39msystemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.[0m
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[0;21;39msystemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.[0m
+[0;21;39msystemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...[0m
+         Mounting [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System...
+[    6.143005] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[0;21;39msystemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...[0m
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+[    6.151411] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[    6.157877] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[0;21;39msystemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...[0m
+[0;21;39msystemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...[0m
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Devi[    6.168527] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+ce Nodes in /dev gracefully...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel Fi[    6.175210] systemd-journald[432]: Collecting audit messages is disabled.
+le Systems.
+[0;21;39msystemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.[0m
+[0;21;39msystemd-journald[432]: Collecting audit messages is disabled.[0m
+[    6.184317] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-ud[    6.187825] systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+ev-load-credent…[0m- Load udev Rules from Cre[    6.193102] systemd[1]: Started systemd-journald.service - Journal Service.
+dentials.
+[0;21;39msystemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.[0m
+[0;21;39msystemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.[0m
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[0;21;39msystemd[1]: Started systemd-journald.service - Journal Service.[0m
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-fs-fuse-connections.mount[0m - FUSE Control File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[    5.815371] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[    5.816596] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[    5.835093] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+[    5.839263] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+         Starting [0;1;39mifupdown-pre.service[0m - He…synchronize boot up for ifupdown...
+[    5.845248] systemd[1]: Starting ifupdown-pre.service - Helper to synchronize boot up for ifupdown...
+[    5.848690] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[    5.852289] systemd[1]: Starting systemd-journal-flush.service - Flush Journal to Persistent Storage...
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+[    5.853263] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+[    5.884441] systemd[1]: Starting systemd-random-seed.service [    6.270801] systemd-journald[432]: Received client request to flush runtime journal.
+- Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[    5.884902] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+[    5.884980] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[[0;32m  OK  [0m] Finished [0;1;39mkeyboard-setup.service[0m - Set the console keyboard layout.
+[    5.885569] systemd[1]: Finished keyboard-setup.service - Set the console keyboard layout.
+[[0;32m  OK  [0m] Finished [0;1;39mifupdown-pre.service[0m - He…o synchronize boot up for ifupdown.
+[    5.888135] systemd[1]: Finished ifupdown-pre.service - Helper to synchronize boot up for ifupdown.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[0;21;39msystemd-journald[432]: Received client request to flush runtime journal.[0m
+[    5.898283] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[    5.899396] systemd[1]: Finished systemd-journal-flush.service - Flush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[    5.931931] systemd[1]: Finished systemd-sysusers.service - Create System Users.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[    5.936368] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[    5.948516] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[    5.948700] systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[    5.951145] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[    5.987197] systemd-udevd[483]: Using default interface naming scheme 'v257'.
+[    5.998409] systemd-udevd[483]: [0;1;31m/usr/lib/udev/rules.d/90-alsa-restore.rules:18 GOTO="alsa_restore_std" has no matching label, ignoring.[0m
+[    5.998499] systemd-udevd[483]: [0;1;38:5:185m/usr/lib/udev/rules.d/90-alsa-restore.rules:18 The line has no effect any more, dropping.[0m
+[    5.998533] systemd-udevd[483]: [0;1;31m/usr/lib/udev/rules.d/90-alsa-restore.rules:22 GOTO="alsa_restore_std" has no matching label, ignoring.[0m
+[    5.998576] systemd-udevd[483]: [0;1;38:5:185m/usr/lib/udev/rules.d/90-alsa-restore.rules:22 The line has no effect any more, dropping.[0m
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[    6.001096] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+         Starting [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen...
+[    6.003861] systemd[1]: Starting plymouth-start.service - Show Plymouth Boot Screen...
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0.
+[    6.034287] systemd[1]: Found device dev-ttyS0.device - /dev/ttyS0.
+[    6.462841] sr 0:0:0:0: Attached scsi generic sg0 type 5
+[0;21;32msr 0:0[    6.465962] sr 2:0:0:0: Attached scsi generic sg1 type 5
+:0:0: Attached scsi generic sg0 type 5[0m
+[0;21;32msr 2:0:0:0: Attached scsi generic sg1 type 5[0m
+[    6.474836] input: PC Speaker as /devices/platform/pcspkr/input/input5
+[0;21;39minput: PC Speaker as /devices/platform/pcspkr/input/input5[0m
+[    6.102500] systemd[1]: Started plymouth-start.service - Show Plymouth Boot S[    6.488895] cryptd: max_cpu_qlen set to 1000
+creen.
+[[0;32m  OK  [0m] Started [0;1;39mplymouth-start.service[0m - Show Plymouth Boot Screen.
+[0;21;39mcryptd: max_cpu_qlen set to 1000[0m
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-plymo…[0mquests to Plymouth Directory Watch.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[    6.123978] systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    6.125289] systemd[1]: Started systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+[    6.125320] systemd[1]: Reached target paths.target - Path Units.
+[    6.563563] parport_pc 00:02: reported by Plug and Play ACPI
+[    6.570816] parport0: PC-style at 0x378, irq 7 [PCSPP,TRISTATE]
+[0;21;39mparport_pc 00:02: reported by Plug and Play ACPI[0m
+[0;21;39mparport0: PC-style at 0x378, irq 7 [PCSPP,TRISTATE][0m
+[    6.583347] AES CTR mode by8 optimization enabled
+[0;21;39mAES CTR mode by8 optimization enabled[0m
+[    6.689629] ppdev: user-space parallel port driver
+[0;21;39mppdev: user-space parallel port driver[0m
+[    6.796817] kvm_amd: TSC scaling supported
+[    6.797871] kvm_amd: Nested Virtualization enabled
+[    6.799082] kvm_amd: Nested Paging enabled
+[    6.800098] kvm_amd: LBR virtualization supported
+[    6.801084] kvm_amd: Virtual VMLOAD VMSAVE supported
+[    6.802158] kvm_amd: Virtual GIF supported
+[0;21;39mkvm_amd: TSC scaling supported[0m
+[0;21;39mkvm_amd: Nested Virtualization enabled[0m
+[0;21;39mkvm_amd: Nested Paging enabled[0m
+[0;21;39mkvm_amd: LBR virtualization supported[0m
+[0;21;39mkvm_amd: Virtual VMLOAD VMSAVE supported[0m
+[0;21;39mkvm_amd: Virtual GIF supported[0m
+         Mounting [0;1;39mtmp.mount[0m - /tmp...
+[    6.666021] systemd[1]: Mounting tmp.mount - /tmp...
+[[0;32m  OK  [0m] Mounted [0;1;39mtmp.mount[0m - /tmp.
+[    6.694190] systemd[1]: Mounted tmp.mount - /tmp.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[    6.697435] systemd[1]: Reached target local-fs.target - Local File Systems.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m… System Extension Image Management.
+[    6.702654] systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management.
+         Starting [0;1;39mconsole-setup.service[0m - Set console font and keymap...
+[    6.708467] systemd[1]: Starting console-setup.service - Set console font and keymap...
+         Starting [0;1;39mnetworking.service[0m - Raise network interfaces...
+[    6.714396] systemd[1]: Starting networking.service - Raise network interfaces...
+         Starting [0;1;39mplymouth-read-write.servi…[0mymouth To Write Out Runtime Data...
+[    6.764869] systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[    6.766898] systemd[1]: Starting systemd-binfmt.service - Set Up Additional Binary Formats...
+         Starting [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats...
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0mate System Files and Directories...
+[    6.768744] systemd[1]: Starting systemd-tmpfiles-setup.service - Create System Files and Directories...
+[    6.779440] systemd[1]: proc-sys-fs-binfmt_misc.automount: Got automount request for /proc/sys/fs/binfmt_misc, triggered by 619 (systemd-binfmt)
+[    6.781411] systemd[1]: Mounting proc-sys-fs-binfmt_misc.mount - Arbitrary Executable File Formats File System...
+         Mounting [0;1;39mproc-sys-fs-binfmt_misc.m…[0mcutable File Formats File System...
+[    6.795680] systemd-tmpfiles[620]: [0;1;39m/usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.[0m
+[    6.800712] systemd[1]: Mounted proc-sys-fs-binfmt_misc.mount - Arbitrary Executable File Formats File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mproc-sys-fs-binfmt_misc.mo…[0mxecutable File Formats File System.
+[    6.803979] systemd[1]: Finished systemd-binfmt.service - Set Up Additional Binary Formats.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+[    6.809718] systemd[1]: Received SIGRTMIN+20 from PID 251 (plymouthd).
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-read-write.servi…[0mPlymouth To Write Out Runtime Data.
+[    6.810854] systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+[    6.816243] systemd[1]: Finished systemd-tmpfiles-setup.service - Create System Files and Directories.
+[    6.820511] systemd[1]: Starting ldconfig.service - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39mlive-config.service[0m - liv…e boot process (late userspace)....
+[    6.822442] systemd[1]: Starting live-config.service - live-config contains the components that configure a live system during the boot process (late userspace)....
+[    6.822605] systemd[1]: systemd-firstboot.service - First Boot Wizard skipped, unmet condition check ConditionFirstBoot=yes
+[    6.823121] systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[    6.825255] systemd[1]: Starting systemd-journal-catalog-update.service - Rebuild Journal Catalog...
+[    6.825454] systemd[1]: systemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[[0;32m  OK  [0m] Finished [0;1;39mnetworking.service[0m - Raise network interfaces.
+[    6.865450] systemd[1]: Finished networking.service - Raise network interfaces.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[    6.886809] systemd[1]: Finished systemd-journal-catalog-update.service - Rebuild Journal Catalog.
+[    6.958176] live-config[682]: live-config: debconf hostname user-setupperl: warning: Setting locale failed.
+[    6.958244] live-config[682]: perl: warning: Please check that your locale settings:
+[    6.958264] live-config[682]: 	LANGUAGE = (unset),
+[    6.958281] live-config[682]: 	LC_ALL = (unset),
+[    6.958297] live-config[682]: 	LC_CTYPE = (unset),
+[    6.958313] live-config[682]: 	LC_NUMERIC = (unset),
+[    6.958331] live-config[682]: 	LC_COLLATE = (unset),
+[    6.958348] live-config[682]: 	LC_TIME = (unset),
+[    6.958364] live-config[682]: 	LC_MESSAGES = (unset),
+[    6.958380] live-config[682]: 	LC_MONETARY = (unset),
+[    6.958399] live-config[682]: 	LC_ADDRESS = (unset),
+[    6.958417] live-config[682]: 	LC_IDENTIFICATION = (unset),
+[    6.958434] live-config[682]: 	LC_MEASUREMENT = (unset),
+[    6.958449] live-config[682]: 	LC_PAPER = (unset),
+[    6.958466] live-config[682]: 	LC_TELEPHONE = (unset),
+[    6.958482] live-config[682]: 	LC_NAME = (unset),
+[    6.958499] live-config[682]: 	LANG = "en_US.UTF-8"
+[    6.958515] live-config[682]:     are supported and installed on your system.
+[    6.958531] live-config[682]: perl: warning: Falling back to the standard locale ("C").
+[    7.054337] live-config[682]: locale: Cannot set LC_CTYPE to default locale: No such file or directory
+[    7.054423] live-config[682]: locale: Cannot set LC_MESSAGES to default locale: No such file or directory
+[    7.054457] live-config[682]: locale: Cannot set LC_ALL to default locale: No such file or directory
+[    7.276475] usermod[892]: change user 'root' password
+[[0;32m  OK  [0m] Finished [0;1;39mconsole-setup.service[0m - Set console font and keymap.
+[    7.336994] systemd[1]: Finished console-setup.service - Set console font and keymap.
+[    7.349953] adduser[919]: Adding user `stitch' ...
+[    7.353362] adduser[919]: Adding new group `stitch' (1000) ...
+[    7.357819] groupadd[943]: group added to /etc/group: name=stitch, GID=1000
+[    7.357900] groupadd[943]: group added to /etc/gshadow: name=stitch
+[    7.359753] groupadd[943]: new group: name=stitch, GID=1000
+[    7.361812] adduser[919]: Adding new user `stitch' (1000) with group `stitch (1000)' ...
+[    7.371793] useradd[948]: new user: name=stitch, UID=1000, GID=1000, home=/home/stitch, shell=/bin/bash, from=none
+[    7.382135] adduser[919]: Creating home directory `/home/stitch' ...
+[    7.383606] adduser[919]: Copying files from `/etc/skel' ...
+[    7.402318] adduser[919]: Adding new user `stitch' to supplemental / extra groups `users' ...
+[    7.404116] adduser[919]: Adding user `stitch' to group `users' ...
+[    7.407625] gpasswd[964]: members of group users set by root to stitch
+[    7.428497] chfn[968]: changed user 'stitch' information
+[    7.443131] usermod[975]: change user 'stitch' password
+[    7.496957] adduser[980]: Adding user `stitch' to group `audio' ...
+[    7.502271] usermod[982]: add 'stitch' to group 'audio'
+[    7.502728] usermod[982]: add 'stitch' to shadow group 'audio'
+[    7.552755] adduser[987]: Adding user `stitch' to group `cdrom' ...
+[    7.556650] usermod[989]: add 'stitch' to group 'cdrom'
+[    7.557384] usermod[989]: add 'stitch' to shadow group 'cdrom'
+[    7.609157] adduser[994]: Adding user `stitch' to group `dip' ...
+[    7.614516] usermod[996]: add 'stitch' to group 'dip'
+[    7.614603] usermod[996]: add 'stitch' to shadow group 'dip'
+[    7.659425] adduser[1001]: Adding user `stitch' to group `floppy' ...
+[    7.663928] usermod[1003]: add 'stitch' to group 'floppy'
+[    7.664069] usermod[1003]: add 'stitch' to shadow group 'floppy'
+[    7.703948] adduser[1008]: Adding user `stitch' to group `video' ...
+[    7.707848] usermod[1010]: add 'stitch' to group 'video'
+[    7.707932] usermod[1010]: add 'stitch' to shadow group 'video'
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[    7.734465] systemd[1]: Finished ldconfig.service - Rebuild Dynamic Linker Cache.
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[    7.741011] systemd[1]: Starting systemd-update-done.service - Update is Completed...
+[    7.753671] adduser[1015]: Adding user `stitch' to group `plugdev' ...
+[    7.755915] usermod[1019]: add 'stitch' to group 'plugdev'
+[    7.756036] usermod[1019]: add 'stitch' to shadow group 'plugdev'
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[    7.769124] systemd[1]: Finished systemd-update-done.service - Update is Completed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[    7.770038] systemd[1]: Reached target sysinit.target - System Initialization.
+[    7.779004] systemd[1]: Started apt-daily.timer - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[    7.779355] systemd[1]: Started apt-daily-upgrade.timer - Daily apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[    7.779726] systemd[1]: Started dpkg-db-backup.timer - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[    7.780205] systemd[1]: Started e2scrub_all.timer - Periodic ext4 Online Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[    7.780593] systemd[1]: Started fstrim.timer - Discard unused filesystem blocks once a week.
+[    7.781029] systemd[1]: Started logrotate.timer - Daily rotation of log files.
+[[0;32m  OK  [0m] Started [0;1;39mlogrotate.timer[0m - Daily rotation of log files.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[    7.781269] systemd[1]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[    7.781338] systemd[1]: Reached target timers.target - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[    7.781962] systemd[1]: Listening on dbus.socket - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[    7.782750] systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[    7.783121] systemd[1]: Reached target sockets.target - Socket Units.
+[    7.783486] systemd[1]: systemd-pcrphase-sysinit.service - TPM PCR Barrier (Initialization) skipped, unmet condition check ConditionSecurity=measured-uki
+[    7.806621] adduser[1024]: Adding user `stitch' to group `netdev' ...
+[    7.811212] usermod[1027]: add 'stitch' to group 'netdev'
+[    7.811665] usermod[1027]: add 'stitch' to shadow group 'netdev'
+[    7.864496] adduser[1032]: [0;1;31mThe group `powerdev' does not exist.[0m
+[    7.904688] adduser[1034]: Adding user `stitch' to group `scanner' ...
+[    7.906783] usermod[1036]: add 'stitch' to group 'scanner'
+[    7.906863] usermod[1036]: add 'stitch' to shadow group 'scanner'
+[    7.946588] adduser[1041]: [0;1;31mThe group `bluetooth' does not exist.[0m
+[    7.982609] adduser[1043]: [0;1;31mThe group `debian-tor' does not exist.[0m
+[    7.987360] live-config[682]: perl: warning: Setting locale failed.
+[    7.987438] live-config[682]: perl: warning: Please check that your locale settings:
+[    7.987471] live-config[682]: 	LANGUAGE = (unset),
+[    7.987502] live-config[682]: 	LC_ALL = (unset),
+[    7.987783] live-config[682]: 	LC_CTYPE = (unset),
+[    7.988107] live-config[682]: 	LC_NUMERIC = (unset),
+[    7.988340] live-config[682]: 	LC_COLLATE = (unset),
+[    7.988358] live-config[682]: 	LC_TIME = (unset),
+[    7.988373] live-config[682]: 	LC_MESSAGES = (unset),
+[    7.988389] live-config[682]: 	LC_MONETARY = (unset),
+[    7.988405] live-config[682]: 	LC_ADDRESS = (unset),
+[    7.988421] live-config[682]: 	LC_IDENTIFICATION = (unset),
+[    7.988456] live-config[682]: 	LC_MEASUREMENT = (unset),
+[    7.988487] live-config[682]: 	LC_PAPER = (unset),
+[    7.988746] live-config[682]: 	LC_TELEPHONE = (unset),
+[    7.988906] live-config[682]: 	LC_NAME = (unset),
+[    7.988937] live-config[682]: 	LANG = "en_US.UTF-8"
+[    7.988973] live-config[682]:     are supported and installed on your system.
+[    7.989086] live-config[682]: perl: warning: Falling back to the standard locale ("C").
+[    7.989130] live-config[682]: locale: Cannot set LC_CTYPE to default locale: No such file or directory
+[    7.989399] live-config[682]: locale: Cannot set LC_MESSAGES to default locale: No such file or directory
+[    7.989654] live-config[682]: locale: Cannot set LC_ALL to default locale: No such file or directory
+[    7.989921] live-config[682]: perl: warning: Setting locale failed.
+[    7.990196] live-config[682]: perl: warning: Please check that your locale settings:
+[    7.990456] live-config[682]: 	LANGUAGE = (unset),
+[    7.990611] live-config[682]: 	LC_ALL = (unset),
+[    7.990628] live-config[682]: 	LC_CTYPE = (unset),
+[    7.990648] live-config[682]: 	LC_NUMERIC = (unset),
+[    7.990664] live-config[682]: 	LC_COLLATE = (unset),
+[    7.990728] live-config[682]: 	LC_TIME = (unset),
+[    7.990746] live-config[682]: 	LC_MESSAGES = (unset),
+[    7.990762] live-config[682]: 	LC_MONETARY = (unset),
+[    7.990778] live-config[682]: 	LC_ADDRESS = (unset),
+[    7.990793] live-config[682]: 	LC_IDENTIFICATION = (unset),
+[    7.990809] live-config[682]: 	LC_MEASUREMENT = (unset),
+[    7.991089] live-config[682]: 	LC_PAPER = (unset),
+[    7.991368] live-config[682]: 	LC_TELEPHONE = (unset),
+[    7.991418] live-config[682]: 	LC_NAME = (unset),
+[    7.991434] live-config[682]: 	LANG = "en_US.UTF-8"
+[    7.991460] live-config[682]:     are supported and installed on your system.
+[    7.991476] live-config[682]: perl: warning: Falling back to the standard locale ("C").
+[    8.004329] usermod[1051]: add 'stitch' to group 'sudo'
+[    8.004411] usermod[1051]: add 'stitch' to shadow group 'sudo'
+[    8.032489] sudo[1056]: [0;1;39m    root : PWD=/ ; USER=stitch ; COMMAND=/usr/bin/sh -c 'echo \'SU_TO_ROOT_SU=sudo\' >> /home/stitch/.su-to-rootrc'[0m
+[    8.034550] sudo[1056]: pam_unix(sudo:session): session opened for user stitch(uid=1000) by (uid=0)
+[    8.035014] sudo[1056]: pam_unix(sudo:session): session closed for user stitch
+[    8.036277] live-config[682]:  sudosudo: unable to execute /usr/bin/sh: Permission denied
+[    8.044182] sudo[1059]: [0;1;39m    root : PWD=/ ; USER=stitch ; COMMAND=/usr/bin/sh -c 'umask 0077 && mkdir -p /home/stitch/.kde/share/config && cat > /home/stitch/.kde/share/config/kdesurc'[0m
+[    8.044617] sudo[1059]: pam_unix(sudo:session): session opened for user stitch(uid=1000) by (uid=0)
+[    8.044906] sudo[1059]: pam_unix(sudo:session): session closed for user stitch
+[    8.045628] live-config[682]: sudo: unable to execute /usr/bin/sh: Permission denied
+[    9.305128] live-config[682]:  locales tzdata
+[    9.305204] live-config[682]: Current default time zone: 'Etc/UTC'
+[    9.307542] live-config[682]: Local time is now:      Fri Dec  4 02:02:32 UTC 2026.
+[    9.307874] live-config[682]: Universal Time is now:  Fri Dec  4 02:02:32 UTC 2026.
+[    9.348939] live-config[682]:  sddm/usr/lib/live/config/0086-hyprland-sddm: 43: Cmdline: not found
+[    9.599172] live-config[682]:  hyprland-sddm keyboard-configuration policykit util-linux login xserver-xorg.
+[[0;32m  OK  [0m] Finished [0;1;39mlive-config.service[0m - liv…the boot process (late userspace)..
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
+[[0;32m  OK  [0m] Started [0;1;39mcron.service[0m - Regular background program processing daemon.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[    9.616701] systemd[1]: Finished live-config.service - live-config contains the components that configure a live system during the boot process (late userspace)..
+[    9.616791] systemd[1]: Reached target basic.target - Basic System.
+[    9.616861] systemd[1]: [0;1;39mSystem is tainted: unmerged-bin[0m
+[    9.616920] systemd[1]: Starting accounts-daemon.service - Accounts Service...
+[    9.616976] systemd[1]: Started cron.service - Regular background program processing daemon.
+[    9.617035] systemd[1]: Starting dbus.service - D-Bus System Message Bus...
+         Starting [0;1;39me2scrub_reap.service[0m - Re…ne ext4 Metadata Check Snapshots...
+[    9.644685] systemd[1]: Starting e2scrub_reap.service - Remove Stale Online ext4 Metadata Check Snapshots...
+[    9.645018] (s-daemon)[1213]: [0;1;31mdbus.service: Failed to execute /usr/bin/dbus-daemon: Permission denied[0m
+[    9.645125] (s-daemon)[1213]: [0;1;31mdbus.service: Failed at step EXEC spawning /usr/bin/dbus-daemon: Permission denied[0m
+[    9.649816] cron[1212]: (CRON) INFO (pidfile fd = 3)
+[    9.654478] cron[1212]: (CRON) INFO (Running @reboot jobs)
+[    9.667193] systemd[1]: getty-static.service - getty on tty2-tty6 if dbus and logind are not available skipped, unmet condition check ConditionPathExists=!/usr/bin/dbus-daemon
+[    9.667417] systemd[1]: grub-common.service - Record successful boot for GRUB skipped, unmet condition check ConditionPathExists=/boot/grub/grub.cfg
+[    9.667930] systemd[1]: stitchreaperos-smoke.service - StitchReaperOS QEMU smoke request skipped, unmet condition check ConditionPathExists=/sys/firmware/qemu_fw_cfg/by_name/opt/stitchreaperos/smoke/raw
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[    9.685765] systemd[1]: Starting systemd-logind.service - User Login Management...
+[    9.685871] systemd[1]: systemd-pcrphase.service - TPM PCR Barrier (User) skipped, unmet condition check ConditionSecurity=measured-uki
+[    9.686178] systemd[1]: Starting udisks2.service - Disk Manager...
+         Starting [0;1;39mudisks2.service[0m - Disk Manager...
+[    9.688643] systemd[1]: [0;1;39mdbus.service: Main process exited, code=exited, status=203/EXEC[0m
+[    9.688830] systemd[1]: [0;1;38:5:185mdbus.service: Failed with result 'exit-code'.[0m
+[    9.689033] systemd[1]: [0;1;31mFailed to start dbus.service - D-Bus System Message Bus.[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+See 'systemctl status dbus.service' for details.
+[    9.689143] systemd[1]: [0;1;38:5:185mDependency failed for NetworkManager.service - Network Manager.[0m
+[[0;1;38:5:185mDEPEND[0m] Dependency failed for [0;1;39mNetworkManager.service[0m - Network Manager.
+[    9.689201] systemd[1]: [0;1;39mNetworkManager.service: Job NetworkManager.service/start failed with result 'dependency'.[0m
+[    9.707966] udisksd[1217]: [0;1;39mudisks daemon version 2.10.1 starting[0m
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[    9.723827] systemd[1]: Starting dbus.service - D-Bus System Message Bus...
+[    9.729188] (s-daemon)[1224]: [0;1;31mdbus.service: Failed to execute /usr/bin/dbus-daemon: Permission denied[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+See 'systemctl status dbus.service' for details.
+[    9.729310] (s-daemon)[1224]: [0;1;31mdbus.service: Failed at step EXEC spawning /usr/bin/dbus-daemon: Permission denied[0m
+[    9.729358] systemd[1]: [0;1;39mdbus.service: Main process exited, code=exited, status=203/EXEC[0m
+[    9.729400] systemd[1]: [0;1;38:5:185mdbus.service: Failed with result 'exit-code'.[0m
+[    9.729434] systemd[1]: [0;1;31mFailed to start dbus.service - D-Bus System Message Bus.[0m
+[    9.734327] systemd[1]: Starting dbus.service - D-Bus System Message Bus...
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[    9.736642] systemd[1]: e2scrub_reap.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.service[0m - Re…line ext4 Metadata Check Snapshots.
+[    9.737295] systemd[1]: Finished e2scrub_reap.service - Remove Stale Online ext4 Metadata Check Snapshots.
+[    9.739462] (s-daemon)[1229]: [0;1;31mdbus.service: Failed to execute /usr/bin/dbus-daemon: Permission denied[0m
+[    9.739553] (s-daemon)[1229]: [0;1;31mdbus.service: Failed at step EXEC spawning /usr/bin/dbus-daemon: Permission denied[0m
+[    9.739718] systemd[1]: [0;1;39mdbus.service: Main process exited, code=exited, status=203/EXEC[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[    9.740672] systemd[1]: [0;1;38:5:185mdbus.service: Failed with result 'exit-code'.[0m
+[    9.740705] systemd[1]: [0;1;31mFailed to start dbus.service - D-Bus System Message Bus.[0m
+See 'systemctl status dbus.service' for details.
+[    9.742112] systemd[1]: Starting dbus.service - D-Bus System Message Bus...
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[    9.747036] (s-daemon)[1236]: [0;1;31mdbus.service: Failed to execute /usr/bin/dbus-daemon: Permission denied[0m
+[    9.747126] (s-daemon)[1236]: [0;1;31mdbus.service: Failed at step EXEC spawning /usr/bin/dbus-daemon: Permission denied[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+See 'systemctl status dbus.service' for details.
+[    9.748109] systemd[1]: [0;1;39mdbus.service: Main process exited, code=exited, status=203/EXEC[0m
+[    9.748160] systemd[1]: [0;1;38:5:185mdbus.service: Failed with result 'exit-code'.[0m
+[    9.748190] systemd[1]: [0;1;31mFailed to start dbus.service - D-Bus System Message Bus.[0m
+[    9.748826] systemd[1]: Starting dbus.service - D-Bus System Message Bus...
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[    9.753705] (s-daemon)[1238]: [0;1;31mdbus.service: Failed to execute /usr/bin/dbus-daemon: Permission denied[0m
+[    9.753753] (s-daemon)[1238]: [0;1;31mdbus.service: Failed at step EXEC spawning /usr/bin/dbus-daemon: Permission denied[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+See 'systemctl status dbus.service' for details.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+See 'systemctl status dbus.service' for details.
+[    9.755460] systemd[1]: [0;1;39mdbus.service: Main process exited, code=exited, status=203/EXEC[0m
+[    9.755501] systemd[1]: [0;1;38:5:185mdbus.service: Failed with result 'exit-code'.[0m
+[    9.755529] systemd[1]: [0;1;31mFailed to start dbus.service - D-Bus System Message Bus.[0m
+[    9.755554] systemd[1]: [0;1;38:5:185mdbus.service: Start request repeated too quickly.[0m
+[    9.755576] systemd[1]: [0;1;38:5:185mdbus.service: Failed with result 'exit-code'.[0m
+[    9.755598] systemd[1]: [0;1;31mFailed to start dbus.service - D-Bus System Message Bus.[0m
+[    9.755620] systemd[1]: [0;1;38:5:185mdbus.socket: Failed with result 'service-start-limit-hit'.[0m
+[    9.755741] systemd[1]: Starting wpa_supplicant.service - WPA supplicant...
+         Starting [0;1;39mwpa_supplicant.service[0m - WPA supplicant...
+[    9.759426] udisksd[1217]: [0;1;38:5:185mFailed to connect to the system message bus[0m
+[    9.759606] udisksd[1217]: [0;1;39mudisks daemon version 2.10.1 exiting[0m
+[[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
+[    9.763596] systemd[1]: udisks2.service: Deactivated successfully.
+[    9.763680] systemd[1]: Started udisks2.service - Disk Manager.
+[    9.768525] systemd-logind[1216]: [0;1;31mFailed to connect to system bus: Connection refused[0m
+[    9.768646] systemd-logind[1216]: [0;1;31mFailed to fully start up daemon: Connection refused[0m
+[[0;32m  OK  [0m] Started [0;1;39maccounts-daemon.service[0m - Accounts Service.
+[    9.768718] systemd[1]: accounts-daemon.service: Deactivated successfully.
+[    9.769028] systemd[1]: Started accounts-daemon.service - Accounts Service.
+[    9.770460] systemd[1]: [0;1;39msystemd-logind.service: Main process exited, code=exited, status=1/FAILURE[0m
+[    9.770555] systemd[1]: [0;1;38:5:185msystemd-logind.service: Failed with result 'exit-code'.[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+See 'systemctl status systemd-logind.service' for details.
+[    9.770663] systemd[1]: [0;1;31mFailed to start systemd-logind.service - User Login Management.[0m
+[    9.792091] wpa_supplicant[1240]: [0;1;31mdbus: Could not acquire the system bus: org.freedesktop.DBus.Error.NoServer - Failed to connect to socket /run/dbus/system_bus_socket: Connection refused[0m
+[    9.792746] wpa_supplicant[1240]: [0;1;31mFailed to initialize wpa_supplicant[0m
+[    9.900602] systemd[1]: [0;1;39mwpa_supplicant.service: Main process exited, code=exited, status=255/EXCEPTION[0m
+[    9.900729] systemd[1]: [0;1;38:5:185mwpa_supplicant.service: Failed with result 'exit-code'.[0m
+[    9.900823] systemd[1]: [0;1;31mFailed to start wpa_supplicant.service - WPA supplicant.[0m
+[[0;1;31mFAILED[0m] Failed to start [0;1;39mwpa_supplicant.service[0m - WPA supplicant.
+See 'systemctl status wpa_supplicant.service' for details.
+[    9.914943] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 1.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[    9.916108] systemd[1]: Reached target network.target - Network.
+[    9.916177] systemd[1]: Listening on dbus.socket - D-Bus System Message Bus Socket.
+[    9.916553] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[    9.935988] systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+[    9.948297] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    9.948468] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[    9.952501] systemd[1]: Starting systemd-logind.service - User Login Management...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[    9.963721] systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+         Starting [0;1;39mplymouth-quit-wait.servic…[0md until boot process finishes up...
+[    9.966360] systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+[    9.966706] systemd[1]: Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+         Starting [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen...
+[    9.992826] systemd[1]: [0;1;38:5:185mdbus.service: Start request repeated too quickly.[0m
+[    9.996328] systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+[   10.099602] systemd[1]: Received SIGRTMIN+21 from PID 251 (plymouthd).
+[   10.101560] systemd[1]: Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+[   10.124253] systemd[1]: Finished plymouth-quit-wait.service - Hold until boot process finishes up.
+[   10.126852] systemd[1]: Started serial-getty@ttyS0.service - Serial Getty on ttyS0.
+[   10.128698] systemd[1]: Reached target getty.target - Login Prompts.
+[   10.130228] systemd[1]: Reached target multi-user.target - Multi-User System.
+[   10.131859] systemd[1]: Reached target graphical.target - Graphical Interface.
+[!p]104[?7h[6n[32766;32766H[6n[   10.133634] systemd[1]: Startup finished in 4.881s (kernel) + 5.244s (userspace) = 10.126s.
+[   10.220569] sddm-helper[1271]: [0;1;31mpam_unix(sddm-autologin:account): could not identify user (from getpwnam(user))[0m
+[   10.224261] sddm-helper[1271]: [0;1;38:5:185m[PAM] acctMgmt: Authentication failure[0m
+[   10.227241] sddm-helper[1271]: [0;1;38:5:185mFailed to write utmpx:  No such file or directory[0m
+[   10.230252] sddm[1266]: [0;1;38:5:185mAuthentication error: SDDM::Auth::ERROR_AUTHENTICATION "Authentication failure"[0m
+[   10.233792] sddm[1266]: [0;1;38:5:185mAutologin failed![0m
+[   10.235823] sddm-helper[1271]: [0;1;38:5:185m[PAM] Asked to close the session but it wasn't previously open[0m
+[!p]104[?7h[6n[32766;32766H[6n[   10.889253] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   10.892922] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   10.895863] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 1[0m
+[   10.912376] sddm-helper[1288]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   10.915371] sddm-helper[1288]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   10.918854] sddm-helper[1288]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   10.921338] sddm-helper[1288]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-pJBbyT"
+[   10.924373] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   11.756333] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   11.759839] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   11.781173] sddm-helper[1307]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   11.785617] sddm-helper[1307]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   11.790634] sddm-helper[1307]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-kuwhhT"
+[   11.795826] sddm-helper[1307]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   11.800608] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+
+StitchReaperOS Linux 0.1.0 stitchreaperos ttyS0
+stitchreaperos login: [   12.572810] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   12.573939] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   12.593939] sddm-helper[1326]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   12.594429] sddm-helper[1326]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   12.594952] sddm-helper[1326]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-nJstYj"
+[   12.596618] sddm-helper[1326]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   12.597821] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   13.460718] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   13.465281] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   13.487616] sddm-helper[1345]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   13.491484] sddm-helper[1345]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   13.492132] sddm-helper[1345]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-fXhUbb"
+[   13.493231] sddm-helper[1345]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   13.494600] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   14.300257] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   14.302869] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   14.320481] sddm-helper[1364]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   14.323922] sddm-helper[1364]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   14.327301] sddm-helper[1364]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   14.329700] sddm-helper[1364]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HGrbRs"
+[   14.332710] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   15.080476] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   15.084109] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   15.104652] sddm-helper[1383]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   15.107411] sddm-helper[1383]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   15.107862] sddm-helper[1383]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-DykDmD"
+[   15.109027] sddm-helper[1383]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   15.110315] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   15.932377] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   15.935590] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   15.957997] sddm-helper[1402]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   15.962505] sddm-helper[1402]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   15.963090] sddm-helper[1402]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-NYJhPy"
+[   15.971297] sddm-helper[1402]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   15.974631] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   16.732533] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   16.735237] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   16.761826] sddm-helper[1421]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   16.766937] sddm-helper[1421]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   16.767433] sddm-helper[1421]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-hKkKdB"
+[   16.777425] sddm-helper[1421]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   16.781735] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   17.552531] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   17.556410] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   17.577980] sddm-helper[1440]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   17.582369] sddm-helper[1440]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   17.582894] sddm-helper[1440]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-QFCEcG"
+[   17.588996] sddm-helper[1440]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   17.591433] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   18.392354] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   18.397506] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   18.416325] sddm-helper[1459]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   18.421195] sddm-helper[1459]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   18.421658] sddm-helper[1459]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-IhOedS"
+[   18.432319] sddm-helper[1459]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   18.438282] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   19.340354] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   19.344379] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   19.364674] sddm-helper[1478]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   19.368113] sddm-helper[1478]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   19.372102] sddm-helper[1478]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-WmDTsL"
+[   19.376183] sddm-helper[1478]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   19.381746] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   20.144412] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   20.149777] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   20.172411] sddm-helper[1497]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   20.175663] sddm-helper[1497]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   20.179320] sddm-helper[1497]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-KOLkld"
+[   20.183132] sddm-helper[1497]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   20.187314] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   20.928424] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   20.931754] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   20.953088] sddm-helper[1516]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   20.957305] sddm-helper[1516]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   20.957430] sddm-helper[1516]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-iieBJw"
+[   20.963681] sddm-helper[1516]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   20.966238] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   21.764393] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   21.768478] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   21.787221] sddm-helper[1535]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   21.790611] sddm-helper[1535]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   21.791214] sddm-helper[1535]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-uOdzqF"
+[   21.793447] sddm-helper[1535]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   21.797286] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   22.575444] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   22.580154] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   22.601887] sddm-helper[1554]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   22.605249] sddm-helper[1554]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   22.608881] sddm-helper[1554]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-XaazoG"
+[   22.615182] sddm-helper[1554]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   22.618875] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   23.384549] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   23.387790] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   23.409771] sddm-helper[1573]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   23.412835] sddm-helper[1573]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   23.416212] sddm-helper[1573]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   23.418638] sddm-helper[1573]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-gjuWqa"
+[   23.421780] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   24.342369] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   24.344678] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   24.364575] sddm-helper[1592]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   24.367636] sddm-helper[1592]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   24.370920] sddm-helper[1592]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   24.373904] sddm-helper[1592]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-NDpKkX"
+[   24.377734] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   25.192359] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   25.195192] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   25.216669] sddm-helper[1611]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   25.219525] sddm-helper[1611]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   25.219579] sddm-helper[1611]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   25.219609] sddm-helper[1611]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-VGUGUw"
+[   25.219689] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   26.000403] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   26.001463] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   26.019553] sddm-helper[1630]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   26.020071] sddm-helper[1630]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   26.020581] sddm-helper[1630]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HCGntC"
+[   26.022183] sddm-helper[1630]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   26.023478] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   26.820286] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   26.822858] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   26.839621] sddm-helper[1649]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   26.842755] sddm-helper[1649]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   26.847146] sddm-helper[1649]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   26.850970] sddm-helper[1649]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-dSjvlh"
+[   26.855932] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   27.624515] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   27.628568] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   27.646868] sddm-helper[1668]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   27.651808] sddm-helper[1668]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   27.657358] sddm-helper[1668]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   27.660342] sddm-helper[1668]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-JNHNjr"
+[   27.663289] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   28.452582] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   28.456973] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   28.475342] sddm-helper[1687]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   28.478277] sddm-helper[1687]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   28.482699] sddm-helper[1687]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   28.486402] sddm-helper[1687]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-ziWrAU"
+[   28.490613] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   29.288620] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   29.293863] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   29.313237] sddm-helper[1706]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   29.318562] sddm-helper[1706]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   29.324224] sddm-helper[1706]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   29.328286] sddm-helper[1706]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-xXGAFA"
+[   29.333322] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   30.112469] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   30.116521] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   30.135682] sddm-helper[1725]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   30.139222] sddm-helper[1725]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   30.143967] sddm-helper[1725]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   30.147568] sddm-helper[1725]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-ZkamGt"
+[   30.151984] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   30.916435] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   30.921309] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   30.941425] sddm-helper[1744]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   30.945740] sddm-helper[1744]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   30.949732] sddm-helper[1744]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   30.952315] sddm-helper[1744]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HRbJjG"
+[   30.955481] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   31.728367] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   31.731825] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   31.752252] sddm-helper[1763]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   31.755380] sddm-helper[1763]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   31.758780] sddm-helper[1763]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-EHtYyK"
+[   31.763211] sddm-helper[1763]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   31.768963] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   32.544984] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   32.548355] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   32.568361] sddm-helper[1782]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   32.573787] sddm-helper[1782]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   32.578290] sddm-helper[1782]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   32.580770] sddm-helper[1782]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-eLfKXw"
+[   32.583733] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   33.344533] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   33.349822] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   33.372905] sddm-helper[1801]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   33.376278] sddm-helper[1801]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   33.380185] sddm-helper[1801]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-gYOyZV"
+[   33.384771] sddm-helper[1801]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   33.389245] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   34.224635] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   34.227826] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   34.246043] sddm-helper[1820]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   34.249521] sddm-helper[1820]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   34.253287] sddm-helper[1820]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   34.256319] sddm-helper[1820]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-MsiVpV"
+[   34.260076] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   35.082135] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   35.085078] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   35.102254] sddm-helper[1839]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   35.105546] sddm-helper[1839]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   35.109175] sddm-helper[1839]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   35.112522] sddm-helper[1839]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-fATfju"
+[   35.115575] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   35.904453] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   35.907803] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   35.935984] sddm-helper[1858]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   35.941742] sddm-helper[1858]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   35.942378] sddm-helper[1858]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-RcvYBB"
+[   35.947908] sddm-helper[1858]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   35.949856] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   36.711377] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   36.715681] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   36.741481] sddm-helper[1877]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   36.746841] sddm-helper[1877]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   36.752366] sddm-helper[1877]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-eWNQaP"
+[   36.758353] sddm-helper[1877]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   36.765656] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   37.564994] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   37.570151] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   37.602354] sddm-helper[1896]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   37.607496] sddm-helper[1896]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   37.613757] sddm-helper[1896]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-kNTcyP"
+[   37.618999] sddm-helper[1896]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   37.623770] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   38.388630] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   38.392353] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   38.412943] sddm-helper[1915]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   38.416315] sddm-helper[1915]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   38.419878] sddm-helper[1915]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-VpPGdw"
+[   38.425317] sddm-helper[1915]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   38.428976] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   39.244761] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   39.247684] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   39.269289] sddm-helper[1934]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   39.272684] sddm-helper[1934]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   39.273172] sddm-helper[1934]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-NFSltD"
+[   39.279177] sddm-helper[1934]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   39.281602] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   40.076460] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   40.079118] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   40.100550] sddm-helper[1953]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   40.104783] sddm-helper[1953]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   40.105297] sddm-helper[1953]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-EwWjzf"
+[   40.111408] sddm-helper[1953]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   40.113877] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   40.940401] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   40.944485] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   40.964875] sddm-helper[1972]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   40.968102] sddm-helper[1972]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   40.968754] sddm-helper[1972]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-XyVcrg"
+[   40.974175] sddm-helper[1972]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   40.978070] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   41.741096] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   41.745975] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   41.771404] sddm-helper[1991]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   41.775416] sddm-helper[1991]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   41.776109] sddm-helper[1991]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-TFpoaW"
+[   41.782828] sddm-helper[1991]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   41.785581] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   42.580607] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   42.583922] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   42.605800] sddm-helper[2010]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   42.609263] sddm-helper[2010]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   42.609930] sddm-helper[2010]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-OBcHEQ"
+[   42.616428] sddm-helper[2010]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   42.620802] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   43.436460] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   43.439993] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   43.460939] sddm-helper[2029]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   43.463981] sddm-helper[2029]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   43.467518] sddm-helper[2029]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-lFCSND"
+[   43.473625] sddm-helper[2029]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   43.477353] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   44.280390] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   44.283330] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   44.306954] sddm-helper[2048]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   44.310298] sddm-helper[2048]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   44.310897] sddm-helper[2048]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-aqLSoi"
+[   44.317277] sddm-helper[2048]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   44.320510] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   45.104408] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   45.108267] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   45.126548] sddm-helper[2067]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   45.129767] sddm-helper[2067]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   45.130310] sddm-helper[2067]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-VmPlUP"
+[   45.136277] sddm-helper[2067]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   45.138639] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   45.900455] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   45.905096] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   45.922622] sddm-helper[2086]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   45.927291] sddm-helper[2086]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   45.933116] sddm-helper[2086]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   45.937257] sddm-helper[2086]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-fEsssZ"
+[   45.942535] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   46.740930] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   46.746093] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   46.767730] sddm-helper[2105]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   46.772417] sddm-helper[2105]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   46.777694] sddm-helper[2105]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-TbDsTO"
+[   46.782625] sddm-helper[2105]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   46.786634] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   47.569275] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   47.573874] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   47.597471] sddm-helper[2124]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   47.602236] sddm-helper[2124]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   47.606834] sddm-helper[2124]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-uZStIu"
+[   47.611836] sddm-helper[2124]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   47.616075] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   48.356378] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   48.359351] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   48.380366] sddm-helper[2143]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   48.383678] sddm-helper[2143]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   48.384392] sddm-helper[2143]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-tsPxjJ"
+[   48.390429] sddm-helper[2143]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   48.392883] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   49.176400] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   49.179859] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   49.200556] sddm-helper[2162]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   49.203714] sddm-helper[2162]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   49.207386] sddm-helper[2162]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-fVrWTY"
+[   49.211841] sddm-helper[2162]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   49.215516] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   49.972486] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   49.976859] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   49.995214] sddm-helper[2181]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   49.998362] sddm-helper[2181]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   50.001973] sddm-helper[2181]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   50.004308] sddm-helper[2181]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-BTEOtk"
+[   50.007269] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   50.776656] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   50.779346] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   50.800447] sddm-helper[2200]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   50.803570] sddm-helper[2200]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   50.804106] sddm-helper[2200]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-hZOYeQ"
+[   50.809367] sddm-helper[2200]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   50.811930] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   51.604391] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   51.612283] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   51.630401] sddm-helper[2219]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   51.633578] sddm-helper[2219]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   51.633901] sddm-helper[2219]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-xACPNl"
+[   51.634814] sddm-helper[2219]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   51.635923] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   52.408439] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   52.411241] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   52.432435] sddm-helper[2238]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   52.435802] sddm-helper[2238]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   52.436536] sddm-helper[2238]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HKFWdm"
+[   52.442639] sddm-helper[2238]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   52.445331] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   53.236574] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   53.240136] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   53.261639] sddm-helper[2257]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   53.264931] sddm-helper[2257]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   53.265642] sddm-helper[2257]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-FQmMhz"
+[   53.271909] sddm-helper[2257]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   53.274741] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   54.024314] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   54.027931] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   54.048535] sddm-helper[2276]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   54.052090] sddm-helper[2276]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   54.052633] sddm-helper[2276]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-iZGnGt"
+[   54.059724] sddm-helper[2276]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   54.062513] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   54.868514] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   54.871289] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   54.893255] sddm-helper[2295]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   54.897634] sddm-helper[2295]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   54.898318] sddm-helper[2295]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-nNaKIF"
+[   54.907135] sddm-helper[2295]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   54.910117] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   55.676880] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   55.682265] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   55.738002] sddm-helper[2314]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   55.743111] sddm-helper[2314]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   55.743922] sddm-helper[2314]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-AHQJRo"
+[   55.752678] sddm-helper[2314]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   55.755625] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   56.572731] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   56.578263] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   56.601746] sddm-helper[2333]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   56.606040] sddm-helper[2333]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   56.614331] sddm-helper[2333]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-KGLmlm"
+[   56.623163] sddm-helper[2333]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   56.625201] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   57.412370] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   57.416944] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   57.435356] sddm-helper[2352]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   57.439781] sddm-helper[2352]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   57.440396] sddm-helper[2352]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-uWWWHA"
+[   57.442504] sddm-helper[2352]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   57.444237] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   58.228530] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   58.233760] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   58.258783] sddm-helper[2371]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   58.262541] sddm-helper[2371]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   58.263153] sddm-helper[2371]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-CywCKA"
+[   58.270271] sddm-helper[2371]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   58.274873] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+stitch
+Password: [   59.064559] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   59.069036] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   59.087474] sddm-helper[2391]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   59.090633] sddm-helper[2391]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   59.094079] sddm-helper[2391]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   59.096610] sddm-helper[2391]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-MMYiqL"
+[   59.099670] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   59.840488] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   59.845096] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   59.865856] sddm-helper[2410]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   59.869496] sddm-helper[2410]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   59.873870] sddm-helper[2410]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-PvlKEU"
+[   59.878840] sddm-helper[2410]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   59.883184] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   60.636782] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   60.638406] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   60.657593] sddm-helper[2429]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   60.658361] sddm-helper[2429]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   60.658807] sddm-helper[2429]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-dFpFAi"
+[   60.660252] sddm-helper[2429]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   60.661646] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+
+Linux stitchreaperos 6.12.118+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.118-1 (2026-11-20) x86_64
+[   60.832987] login[1269]: [0;1;31mpam_motd(login:session): error scanning directory /etc/motd.d: Permission denied[0m
+[   60.833404] login[1269]: [0;1;31mpam_motd(login:session): error scanning directory /usr/lib/motd.d: Permission denied[0m
+[   60.833654] login[1269]: pam_unix(login:session): session opened for user stitch(uid=1000) by stitch(uid=0)
+[   60.841911] login[1269]: [0;1;31mpam_systemd(login:session): Failed to connect to system bus: Connection refused[0m
+[   60.842449] login[1269]: DIALUP AT ttyS0 BY stitch
+ -- stitch: no shell: Permission denied
+[   60.847630] login[1269]: pam_unix(login:session): session closed for user stitch
+[   60.850372] systemd[1]: serial-getty@ttyS0.service: Deactivated successfully.
+[!p]104[?7h[6n[32766;32766H[6n[   61.187543] systemd[1]: serial-getty@ttyS0.service: Scheduled restart job, restart counter is at 1.
+[   61.191273] systemd[1]: Started serial-getty@ttyS0.service - Serial Getty on ttyS0.
+[!p]104[?7h[6n[32766;32766H[6n[   61.480881] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   61.484187] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   61.503009] sddm-helper[2456]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   61.505825] sddm-helper[2456]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   61.509258] sddm-helper[2456]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   61.511546] sddm-helper[2456]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-cQdmYD"
+[   61.514606] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[!p]104[?7h[6n[32766;32766H[6n[   62.288460] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   62.290101] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   62.308608] sddm-helper[2476]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   62.309437] sddm-helper[2476]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   62.309717] sddm-helper[2476]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-JIvDyT"
+[   62.310415] sddm-helper[2476]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   62.311639] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+
+StitchReaperOS Linux 0.1.0 stitchreaperos ttyS0
+stitchreaperos login: [   63.108429] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   63.110768] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   63.129315] sddm-helper[2495]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   63.131881] sddm-helper[2495]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   63.134899] sddm-helper[2495]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   63.137250] sddm-helper[2495]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-ciKRvz"
+[   63.139967] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   63.904412] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   63.907002] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   63.927697] sddm-helper[2514]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   63.931795] sddm-helper[2514]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   63.932565] sddm-helper[2514]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-eSNDNY"
+[   63.940821] sddm-helper[2514]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   63.944134] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   64.700920] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   64.704525] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   64.725229] sddm-helper[2533]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   64.728688] sddm-helper[2533]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   64.732304] sddm-helper[2533]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-eNFeHq"
+[   64.736298] sddm-helper[2533]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   64.740131] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   65.540525] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   65.545710] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   65.578521] sddm-helper[2552]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   65.583805] sddm-helper[2552]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   65.589457] sddm-helper[2552]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HIsoDb"
+[   65.595565] sddm-helper[2552]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   65.601485] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   66.380769] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   66.382019] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   66.401209] sddm-helper[2571]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   66.402098] sddm-helper[2571]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   66.402586] sddm-helper[2571]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-WfWlNM"
+[   66.404155] sddm-helper[2571]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   66.405223] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   67.220485] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   67.221688] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   67.241704] sddm-helper[2590]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   67.242541] sddm-helper[2590]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   67.242986] sddm-helper[2590]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-TSHCOP"
+[   67.245887] sddm-helper[2590]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   67.246613] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   68.080538] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   68.084660] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   68.106289] sddm-helper[2609]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   68.110557] sddm-helper[2609]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   68.114871] sddm-helper[2609]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-IbtevV"
+[   68.119285] sddm-helper[2609]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   68.123139] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   68.872558] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   68.877030] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   68.898008] sddm-helper[2628]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   68.901491] sddm-helper[2628]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   68.905194] sddm-helper[2628]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-YzGKoi"
+[   68.909026] sddm-helper[2628]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   68.912494] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   69.692230] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   69.695855] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   69.716581] sddm-helper[2647]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   69.719643] sddm-helper[2647]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   69.723351] sddm-helper[2647]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-oETswx"
+[   69.727731] sddm-helper[2647]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   69.731356] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   70.496440] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   70.500076] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   70.521302] sddm-helper[2666]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   70.524647] sddm-helper[2666]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   70.528400] sddm-helper[2666]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-dtddNL"
+[   70.532226] sddm-helper[2666]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   70.535923] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   71.280385] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   71.281774] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   71.299870] sddm-helper[2685]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   71.300627] sddm-helper[2685]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   71.300948] sddm-helper[2685]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-yXHSIC"
+[   71.303218] sddm-helper[2685]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   71.303493] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   72.088469] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   72.092081] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   72.109829] sddm-helper[2704]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   72.113812] sddm-helper[2704]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   72.117612] sddm-helper[2704]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   72.120558] sddm-helper[2704]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-rLlLrJ"
+[   72.123571] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   72.937391] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   72.939715] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   72.958091] sddm-helper[2723]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   72.960653] sddm-helper[2723]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   72.963678] sddm-helper[2723]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   72.965914] sddm-helper[2723]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-OxGMnH"
+[   72.968646] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   73.768703] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   73.773885] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   73.793133] sddm-helper[2742]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   73.796560] sddm-helper[2742]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   73.800861] sddm-helper[2742]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   73.804234] sddm-helper[2742]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HnEvyF"
+[   73.808228] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   74.588453] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   74.591836] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   74.612886] sddm-helper[2761]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   74.616302] sddm-helper[2761]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   74.622154] sddm-helper[2761]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-sbJLYV"
+[   74.626378] sddm-helper[2761]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   74.630090] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   75.388638] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   75.391888] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   75.411341] sddm-helper[2780]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   75.415226] sddm-helper[2780]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   75.419694] sddm-helper[2780]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   75.423119] sddm-helper[2780]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-bjuMLe"
+[   75.427438] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   76.200666] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   76.204568] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   76.225101] sddm-helper[2799]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   76.228433] sddm-helper[2799]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   76.232688] sddm-helper[2799]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-HhpxQm"
+[   76.236599] sddm-helper[2799]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   76.240222] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   77.000457] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   77.004685] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   77.020087] sddm-helper[2818]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   77.022625] sddm-helper[2818]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   77.025537] sddm-helper[2818]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   77.027688] sddm-helper[2818]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-DaPEbx"
+[   77.030488] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   77.812469] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   77.815403] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   77.832531] sddm-helper[2837]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   77.835705] sddm-helper[2837]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   77.839942] sddm-helper[2837]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   77.842650] sddm-helper[2837]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-zaqjVU"
+[   77.845514] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   78.632620] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   78.635175] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   78.652465] sddm-helper[2856]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   78.655329] sddm-helper[2856]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   78.658522] sddm-helper[2856]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   78.660854] sddm-helper[2856]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-ECtbDw"
+[   78.663791] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   79.452389] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   79.455315] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   79.476607] sddm-helper[2875]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   79.479758] sddm-helper[2875]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   79.480578] sddm-helper[2875]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-xvDJSx"
+[   79.486305] sddm-helper[2875]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   79.489131] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   80.272526] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   80.274984] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   80.293615] sddm-helper[2894]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   80.296473] sddm-helper[2894]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   80.299541] sddm-helper[2894]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   80.301788] sddm-helper[2894]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-achHkj"
+[   80.304592] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   81.132650] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   81.135221] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   81.155104] sddm-helper[2913]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   81.157982] sddm-helper[2913]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   81.161245] sddm-helper[2913]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   81.163776] sddm-helper[2913]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-asymgw"
+[   81.167193] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   81.936550] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   81.939965] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   81.960965] sddm-helper[2932]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   81.963926] sddm-helper[2932]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   81.967437] sddm-helper[2932]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   81.969889] sddm-helper[2932]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-CRoNOp"
+[   81.973224] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   82.756527] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   82.759160] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   82.776591] sddm-helper[2951]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   82.779470] sddm-helper[2951]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   82.782745] sddm-helper[2951]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   82.785321] sddm-helper[2951]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-qqsVGC"
+[   82.788430] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   83.592676] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   83.595002] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   83.614072] sddm-helper[2970]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   83.616791] sddm-helper[2970]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   83.619711] sddm-helper[2970]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   83.623730] sddm-helper[2970]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-InvXER"
+[   83.626500] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   84.388511] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   84.391348] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   84.408523] sddm-helper[2989]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   84.411390] sddm-helper[2989]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   84.417622] sddm-helper[2989]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   84.419898] sddm-helper[2989]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-wbrQnQ"
+[   84.422788] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m
+[   85.200599] sddm[1266]: [0;1;38:5:185mCould not setup default cursor[0m
+[   85.203036] sddm[1266]: [0;1;38:5:185mThe configured theme "debian-theme" doesn't exist, using the embedded theme instead[0m
+[   85.225381] sddm-helper[3008]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=101) by sddm(uid=0)
+[   85.228189] sddm-helper[3008]: [0;1;31mpam_systemd(sddm-greeter:session): Failed to connect to system bus: Connection refused[0m
+[   85.228254] sddm-helper[3008]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   85.228281] sddm-helper[3008]: Starting X11 session: "" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm-:0-fxAjBx"
+[   85.229229] sddm[1266]: [0;1;38:5:185mAuth: sddm-helper exited with 2[0m

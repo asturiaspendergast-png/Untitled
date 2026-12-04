@@ -28,6 +28,26 @@ For the smoke runner, also install `qemu-system-x86` and `ovmf`; `make smoke-pla
 
 The **Hyprland edition** is the only edition that enables `trixie-backports`; `config/auto/config` adds `--backports true` when `config/edition` is `hyprland`. The build host needs network access to Debian’s backports archive, and the package lists must resolve there rather than being copied from a newer Debian suite. The 2026-12-01 index carries `hyprland` 0.55.2+ds-1~bpo13+1; the build note must record the version actually selected.
 
+**The archive alone is not installable.** The backports Release sets
+`NotAutomatic: yes` and `ButAutomaticUpgrades: yes`, so the archive is added at a
+priority below trixie and apt keeps trixie's `libxkbcommon0` 1.7.0-2. The first
+real build stopped in the chroot install with
+`hyprland : Depends: libxkbcommon0 (>= 1.12.3) but 1.7.0-2 is to be installed`.
+The edition therefore also ships
+`config/editions/hyprland/includes.chroot_before_packages/etc/apt/preferences.d/00-hyprland-backports.pref`,
+which pins only `libxkbcommon0`, `libxkbregistry0` and `libxkbcommon-x11-0` to
+`release n=trixie-backports` at priority 500. `stage.py` copies an edition's
+`includes.chroot_before_packages` tree into the stage, and live-build installs it
+before any package. Do not reach for `--apt-options "-t trixie-backports"`: it
+leaks into live-build's own `apt-get update`/`upgrade` (`E: Invalid operation
+trixie-backports`, then an interactive upgrade prompt). Do not pin `Package: *`
+either: a trial build then selected 96 backports packages, including
+`linux-image 7.3.4`, mesa and pipewire, instead of the trixie base this edition
+keeps. The pin selects on the codename because the backports Release names
+`Suite: stable-backports` and `Codename: trixie-backports` and carries no
+`Archive:` field, so `release a=` matches nothing. The real build installed 15
+backports packages; see [`builds/2026-12-04.md`](builds/2026-12-04.md).
+
 ### Package-name verification (2026-12-01)
 
 Every entry in the common and edition `*.list.chroot` files was checked against
@@ -37,7 +57,7 @@ the Debian archive indexes for **trixie 13.8** and **trixie-backports**:
 - `https://deb.debian.org/debian/dists/trixie-backports/Release` — dated 2026-12-01.
 - `https://deb.debian.org/debian/dists/<suite>/<component>/binary-amd64/Packages.xz` for `main`, `contrib`, `non-free` and `non-free-firmware`.
 
-All **96 unique names** (100 entries) resolve. 93 are in trixie; only
+All **97 unique names** (101 entries) resolve. 94 are in trixie; only
 `hyprland` 0.55.2+ds-1~bpo13+1, `hyprpolkitagent` 0.1.3-2~bpo13+1 and
 `xdg-desktop-portal-hyprland` 1.4.1-1~bpo13+1 are backports-only, and those
 three are confined to the Hyprland edition. `mako-notifier` 1.10.0-1 is the
@@ -66,17 +86,21 @@ version ordering; a virtual dependency is satisfied by a package whose versioned
 |---|---|---|---|---|---|---|
 | GNOME | 70 | 984 | 4,786 | 28 | 0 | 0 |
 | Plasma | 64 | 1,082 | 6,299 | 18 | 0 | 0 |
-| Hyprland | 72 | 975 | 4,648 | 29 | 12 | 0 |
+| Hyprland | 72 | 975 | 4,648 | 29 | 15 | 0 |
 
 **Unsatisfied dependencies: none in any edition.** Only Hyprland reaches outside
-trixie, for exactly 12 backports packages: `hyprland` 0.55.2+ds-1~bpo13+1,
+trixie, for 15 backports packages: `hyprland` 0.55.2+ds-1~bpo13+1,
 `hyprpolkitagent` 0.1.3-2~bpo13+1, `libaquamarine10` 0.11.0-2~bpo13+1,
 `libhyprcursor0` 0.1.14-1~bpo13+1, `libhyprgraphics4` 0.5.1-2~bpo13+1,
 `libhyprlang2` 0.6.8-4~bpo13+2, `libhyprutils10` 0.11.1-1~bpo13+1,
 `libhyprutils12` 0.13.1-2~bpo13+1, `libhyprutils13` 0.14.4-2~bpo13+1,
 `libhyprwire3` 0.3.1-4~bpo13+1, `qml6-module-org-hyprland-style` 0.1.0-1~bpo13+1
-and `xdg-desktop-portal-hyprland` 1.4.1-1~bpo13+1. GNOME and Plasma select no
-backports package.
+`libxkbcommon0` 1.13.1-1~bpo13+1, `libxkbregistry0` 1.13.1-1~bpo13+1,
+`libxkbcommon-x11-0` 1.13.1-1~bpo13+1 and
+`xdg-desktop-portal-hyprland` 1.4.1-1~bpo13+1. The three xkbcommon names are
+the ones this pass left out: it preferred trixie wherever a version satisfied the
+constraint, while a real 2026-12-04 build installed the backports `libxkbcommon0`
+and with it all 15. GNOME and Plasma select no backports package.
 
 The resolver was falsified against known negatives before the run: a non-existent
 name, a version above every candidate and a wrong versioned `Provides` all fail,
@@ -94,9 +118,12 @@ Limits: this proves declared dependency metadata resolves in the named indexes o
 amd64. It does not prove installability — `Conflicts`/`Breaks`, file conflicts,
 maintainer scripts, free space and the `trixie` security/update suites are not
 resolved, recommends are out of scope, and no package was installed, no image was
-built and no session was run.
+built and no session was run. A later real build (2026-12-04) did install the
+chroot and build the Hyprland ISO; it needed the pin above, so this pass's `0
+unsatisfied` did not by itself make the edition installable. See
+[`builds/2026-12-04.md`](builds/2026-12-04.md).
 
-The current Cloud workspace is **not** a build host: it has no root and no live-build/debootstrap/xorriso toolchain. `/dev/kvm` is readable here, but QEMU and OVMF are absent, so no image can be booted. Staging and recipe tests run here; ISO building does not. The OS-T ledger at 2026-11-30 is 24 done, 2 partial and 4 open/blocked; a closed row names the test or target below that covers it, and an open row names the missing session, build host, root system or installer.
+The current Cloud workspace is **not** a build host: it has no root and no live-build/debootstrap/xorriso toolchain. `/dev/kvm` is readable here, but QEMU and OVMF are absent, so no image can be booted. Staging and recipe tests run here; ISO building does not. The OS-T ledger is 24 of 40 done, 2 partial and 14 open/blocked, re-derived 2026-12-03 (30 stated rows at 24 done, 2 partial and 4 open; OS-T-031–OS-T-040 have no State column and are open by derivation); a closed row names the test or target below that covers it, and an open row names the missing session, build host, root system or installer.
 
 ## Commands
 
@@ -223,7 +250,7 @@ and requires one row in `config/payload-budget.json` per entry, with a byte cap
 and a reason; a component over its cap, a total over the total cap, an entry with
 no row, a row with no entry, or component caps that add up above the total all
 fail. `make stage` and `make stage-gnome` run it after staging, so an over-budget
-stage exits non-zero. It reports 32,383,399 bytes in 861 files across 11
+stage exits non-zero. It reports 32,424,726 bytes in 864 files across 11
 components against a 34,000,000-byte total. It measures the staged payload only;
 it says nothing about the ISO, and it does not prove the payload runs.
 
@@ -245,7 +272,7 @@ and the installer's locale page is not exercised.
 `config/common/package-lists/*.list.chroot`. It requires nine groups, one declared
 file per group, the files in manifest order, a non-empty list, every declared
 required anchor and no package shared with another group. An undeclared file, an empty group, a missing group, an out-of-order manifest, a
-moved required package, a duplicate package or a missing group entry fails. It reports 9 groups, 53 packages, 20 required anchors and 0 duplicates.
+moved required package, a duplicate package or a missing group entry fails. It reports 9 groups, 54 packages, 20 required anchors and 0 duplicates.
 `make stage`, `make stage-gnome`, `make stage-plasma` and `make stage-hyprland` run
 it before staging. Source-level only: no package is installed and no image is built.
 
@@ -256,7 +283,7 @@ protected capabilities — `python3`, `chromium`, `xdg-utils`, `systemd`,
 each with a file or hook in this tree that fails without it. Every other package
 is removed from a disposable copy of the lists and the ledger, and
 `package_ledger.validate` is re-run on that copy; a one-sided edit (list only or
-ledger only) fails. It reports 96 packages, 9 protected and 87 removable
+ledger only) fails. It reports 97 packages, 9 protected and 88 removable
 simulations. Recipe-level only: no `apt`/`dpkg` removal, no ISO rebuild and no
 session; the procedure is [`07_PACKAGE_REMOVAL.md`](07_PACKAGE_REMOVAL.md).
 
@@ -278,8 +305,8 @@ installed and no session is started. See [`08_FONT_COVERAGE.md`](08_FONT_COVERAG
 `config/common/package-lists` and the repository evidence paths. It requires one
 declaration per shipped common package with a licence expression or the explicit
 `UNRESOLVED` gap, a category from the record's allowed set, and a text source
-(`repo:` evidence or `image:` built-image metadata). It reports 53 packages, 2
-resolved from in-tree evidence, 51 counted gaps, 3 own components and 4 review
+(`repo:` evidence or `image:` built-image metadata). It reports 54 packages, 2
+resolved from in-tree evidence, 52 counted gaps, 3 own components and 4 review
 rows. An unaccounted or stale package, a blank licence, a bad category, a
 duplicate, a missing `repo:` evidence path or a malformed record fails; a
 malformed record exits 2. `make stage` and `make stage-gnome` run it. This is
@@ -303,7 +330,7 @@ root/system-gated and is not proved by this build check.
 `make payload-uninstall` builds the same `.deb`, reads its data archive, requires
 every packaged path to be one of the owned surfaces, extracts it, removes exactly
 the package's file list, and requires no payload, unit, wrapper, launcher or help
-path to remain. It reports `payload uninstall: ok (916 files; payload=861;
+path to remain. It reports `payload uninstall: ok (919 files; payload=864;
 units=1; launchers=16; wrappers=8; help=29; leftovers=0)`. This is a source-side
 uninstall simulation, not `apt remove`; it does not run maintainer scripts or
 prove a running system.
@@ -342,12 +369,12 @@ no browser was opened.
 ## Minimal variant proposal
 
 `make minimal-variant` validates `config/minimal-variant.json` against the
-96-package ledger and the nine protected capabilities. The proposal is GNOME
+97-package ledger and the nine protected capabilities. The proposal is GNOME
 only, targets 2,048 MB RAM and 8 GB disk, removes six optional packages
 (`gnome-backgrounds`, `gnome-disk-utility`, `gnome-system-monitor`, `loupe`,
 `plymouth-themes`, `sddm`), adds nothing, and leaves 90 packages. It reports
-`minimal variant: ok (GNOME; 2,048 MB RAM target; 8 GB disk; 96 base packages;
-6 removed; 90 remaining; 9 protected capabilities retained; 0 added; no image)`.
+`minimal variant: ok (GNOME; 2,048 MB RAM target; 8 GB disk; 97 base packages;
+6 removed; 91 remaining; 9 protected capabilities retained; 0 added; no image)`.
 It refuses a protected package, an unknown package, an addition, or a proposal
 that claims a tested memory limit. This is a document-only proposal: the
 current lists are unchanged and no image, session, installer or hardware was

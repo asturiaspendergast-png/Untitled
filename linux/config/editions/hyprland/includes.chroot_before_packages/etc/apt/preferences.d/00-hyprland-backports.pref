@@ -1,0 +1,21 @@
+# Hyprland is packaged in trixie-backports only, and its dependency closure
+# needs the backports libxkbcommon0 (>= 1.12.3) while trixie ships 1.7.0-2.
+# live-build adds the backports archive at its automatic priority (the Release
+# file sets NotAutomatic: yes + ButAutomaticUpgrades: yes), so apt keeps trixie's
+# 1.7.0-2 and the chroot install stops with
+#   hyprland : Depends: libxkbcommon0 (>= 1.12.3) but 1.7.0-2 is to be installed
+# This file is copied by `lb chroot_includes_before_packages`, so it is in place
+# before any package is installed.
+#
+# Only these three names are pinned. A `Package: *` pin at 500 also lifts the
+# rest of the backports archive with it: a trial build selected 96 backports
+# packages, including linux-image 7.3.4, mesa and pipewire, instead of the trixie
+# 13.8 base this edition is meant to keep. libxkbregistry0 and
+# libxkbcommon-x11-0 are version-locked to libxkbcommon0 (each depends on
+# `libxkbcommon0 (= 1.13.1-1~bpo13+1)`), so they move with it or the install
+# breaks. Pin by codename: the backports Release names Suite: stable-backports
+# and Codename: trixie-backports and carries no Archive field, so a `release a=`
+# selector matches nothing.
+Package: libxkbcommon0 libxkbregistry0 libxkbcommon-x11-0
+Pin: release n=trixie-backports
+Pin-Priority: 500

@@ -55,6 +55,9 @@ def render(text: str) -> str:
     if len(items) != 86:
         raise ValueError(f"roadmap ledger has {len(items)} rows; expected 86")
     open_items = [item for item in items if item[0] in {"BLOCKED", "PARTIAL"}]
+    blocked = [item for item in items if item[0] == "BLOCKED"]
+    partial = [item for item in items if item[0] == "PARTIAL"]
+    l10 = 50
     lines = [
         "# Known issues",
         "",
@@ -63,6 +66,11 @@ def render(text: str) -> str:
         "Do not edit by hand; run `make known-issues`.",
         "",
         f"Open items: {len(open_items)} (blocked or partial); the other {86 - len(open_items)} are done.",
+        "",
+        "Scope: rows with a State column only. The 50 Phase L10 rows",
+        "(OS-L-087–OS-L-136) have none yet, so V01.02 counts them as open/blocked:",
+        f"{len(items) - len(open_items)} done, {len(partial)} partial and "
+        f"{len(blocked) + l10} open/blocked of {len(items) + l10} ids.",
         "",
         "| State | ID | Phase | Gate / prerequisite |",
         "| --- | --- | --- | --- |",

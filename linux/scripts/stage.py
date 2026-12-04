@@ -273,6 +273,11 @@ def stage(edition: str, *, build_root: Path | None = None) -> Path:
     includes.mkdir(parents=True)
     _copy_overlay(LINUX / "overlay", includes)
     _copy_overlay(LINUX / "config" / "editions" / edition / "overlay", includes)
+    # live-build copies this tree before it installs any package, so an edition
+    # can ship apt configuration (e.g. a backports pin) that its install needs.
+    before = LINUX / "config" / "editions" / edition / "includes.chroot_before_packages"
+    if before.is_dir():
+        _copy_overlay(before, target / "config" / "includes.chroot_before_packages")
     _copy_help(includes)
     _copy_branding(includes)
     _copy_payload(includes)
