@@ -18,7 +18,8 @@ Read [`00_MASTER_PLAN.md`](00_MASTER_PLAN.md) first, then
 
 | File | Answers |
 |---|---|
-| [`00_MASTER_PLAN.md`](00_MASTER_PLAN.md) | What is the plan, what drifted, what is the order |
+| [`00_MASTER_PLAN.md`](00_MASTER_PLAN.md) | What is the plan, what drifted, what is the order (part 1 of 2) |
+| [`00_MASTER_PLAN_PART2.md`](00_MASTER_PLAN_PART2.md) | Part 2: the findings, the verified status table with the OS-L and OS-T splits, the phases and gates, the supersession map |
 | [`01_PROJECT_REGISTER.md`](01_PROJECT_REGISTER.md) | Which projects exist, where they live, what state they are in |
 | [`02_INDEX.md`](02_INDEX.md) | Every file in this set, every planning document reviewed, every item count |
 | [`03_RESEARCH_PROTOCOL.md`](03_RESEARCH_PROTOCOL.md) | How to research a topic before touching it, with citations and dates |

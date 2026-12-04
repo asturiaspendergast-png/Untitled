@@ -23,7 +23,7 @@ DOC = Path(__file__).resolve().parent.parent
 REPO = DOC.parent
 
 EXPECTED = {
-    "files": 64,
+    "files": 65,
     "items": 1909,
     "committed": 729,
     "backlog": 1180,

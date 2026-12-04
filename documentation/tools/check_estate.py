@@ -38,7 +38,7 @@ DECISIONS = ROOT / "05_DECISIONS.md"
 RESEARCH = ROOT / "03_RESEARCH_PROTOCOL.md"
 
 EXPECTED = {
-    "files": 64,
+    "files": 65,
     "items": 1909,
     "committed": 729,
     "backlog": 1180,
@@ -519,9 +519,10 @@ def check_counts(errors: list[str]) -> dict[str, object]:
                         )
 
     # The current split must appear as 729 committed + 1,180 backlog together.
-    if not re.search(r"1,909[^\n]*729 committed", index_text):
+    split = re.compile(r"1,909[^\n]*729 committed[^\n]*1,180 backlog")
+    if not split.search(index_text):
         master = (ROOT / "00_MASTER_PLAN.md").read_text(encoding="utf-8")
-        if not re.search(r"1,909[^\n]*729 committed", master):
+        if not split.search(master):
             fail(errors, "no document states '1,909 ... 729 committed, 1,180 backlog'")
 
     total = EXPECTED["items"]

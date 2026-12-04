@@ -4,15 +4,22 @@
 path, an owner, a gate and evidence. Snapshots, intake and archives are **not**
 projects.
 
-**Repository state:** consolidation commit `9597678` is the recorded baseline;
-the working tree is clean and `git status --porcelain` is empty. This planning set
-is committed on top of that baseline.
+**Repository state (2026-12-04):** consolidation commit `9597678` is the recorded
+baseline; planning tip `6d338cb` sat on top of it. The 2026-12-04 series
+commits the planning corrections that were in the working tree, including this
+register, the index and the next steps. The current list is in
+[`00_MASTER_PLAN`](00_MASTER_PLAN.md). `make docs-check-strict` was run
+afterwards in a fresh worktree of the committed tip and exits 0, so `release-gate`
+has the clean index it requires. The probe bundle
+`applications/evidence/2026-12-03-headless-vnc-probe/` stays untracked and is
+outside this set; the stray `qemu.pid` was removed. A register row is proven when
+its evidence exists and is committed, not when its edit exists in the tree.
 
 ## 1. Register
 
 | ID | Project | Canonical path | Version | State | Evidence | Blocking gate |
 |---|---|---|---|---|---|---|
-| **OS-LINUX** | StitchReaperOS Linux | `linux/` | 0.1.0 | recipe + staged payload, **no ISO** | 24/30 OS-T rows done (2 partial, 4 blocked); 17/136 OS-L rows done (2 partial, 117 open/blocked); 180 tests, 2 skipped; status/status-JSON/doctor healthy, launcher, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback, payload-budget, locale-defaults, package-removal, font-coverage, licence-audit, dependency, payload-uninstall, apt-repo, docs-bundle, welcome-page, minimal-variant and recovery-design checks green on staged payload; payload `.deb` build/extract/uninstall and a signed local test-key apt repository proved; package groups, package ledger and offline help added; `applications/check.py` incomplete | E4: build, boot, install, first boot |
+| **OS-LINUX** | StitchReaperOS Linux | `linux/` | 0.1.0 | three ISOs + checksums, **no boot or install** | 24/40 OS-T rows done (2 partial, 14 open/blocked); 24/136 OS-L rows done (5 partial, 107 open/blocked); 189 tests, 2 skipped; status/status-JSON/doctor healthy, launcher, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback, payload-budget, locale-defaults, package-removal, font-coverage, licence-audit, dependency, payload-uninstall, apt-repo, docs-bundle, welcome-page, minimal-variant and recovery-design checks green on staged payload; payload `.deb` build/extract/uninstall and a signed local test-key apt repository proved; package groups, package ledger and offline help added; `applications/check.py` incomplete | E4: build, boot, install, first boot |
 | **OS-ANDROID** | Android storage host | `android_host/` | unreleased | source + APK pipeline, no device run | probe skips cleanly | E3: built APK on a handset |
 | **OS-WINDOWS** | Windows track | none | — | **not started**; Windows only degrades in StitchRIP | documented pipe fallback | E1: decision + skeleton |
 | **OS-FUSION** | Multi-OS packaging | none | — | not started; contract defined | [`V01.05`](volumes/V01_OPERATING_SYSTEMS/V01.05_FUSION_LATER.md) | Linux E4/E5 + sibling E3 |

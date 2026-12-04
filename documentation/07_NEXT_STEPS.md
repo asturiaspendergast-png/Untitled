@@ -3,9 +3,14 @@
 The queue is ordered by dependency. Do not start a later step because it is easier.
 Each step names its evidence; a step is done only when that evidence exists.
 
-**Repository state (2026-12-02):** consolidation commit `9597678`; the working
-tree is clean (`git status --porcelain` is empty). No step below depends on
-uncommitted inputs.
+**Repository state (2026-12-04):** consolidation commit `9597678`, planning tip
+`6d338cb`. The 2026-12-04 series commits the planning corrections, including
+this page, the master-plan split and the build notes under `linux/docs/builds/`.
+`make docs-check-strict` was then run in a fresh worktree of the committed tip
+and exits 0, so the strict step is no longer provisional. The probe bundle
+`applications/evidence/2026-12-03-headless-vnc-probe/` stays untracked and is
+outside this set; the stray `qemu.pid` was removed. `plan-check` reads no Git
+state, so the planning checks in Step 0 are unaffected.
 
 ---
 

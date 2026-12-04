@@ -49,7 +49,8 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 | File | Purpose | Items |
 |---|---|---:|
 | `README.md` | Entry point, rule, volume map | — |
-| `00_MASTER_PLAN.md` | Diagnosis, truth table, ruling, phases, laws, supersession | — |
+| `00_MASTER_PLAN.md` | Part 1: diagnosis, ruling, laws, change log | — |
+| `00_MASTER_PLAN_PART2.md` | Part 2: findings, verified truth and status table, phases and gates, supersession | — |
 | `01_PROJECT_REGISTER.md` | Projects, states, versions, open owner decisions | — |
 | `02_INDEX.md` | This file | — |
 | `03_RESEARCH_PROTOCOL.md` | Mandatory research procedure and self-instructions | — |
@@ -163,7 +164,7 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 
 | Kind | Count |
 |---|---:|
-| Markdown files in this set | 64 |
+| Markdown files in this set | 65 |
 | Committed roadmap items | 729 |
 | Backlog embellishment items | 1,180 |
 | **Total numbered items** | **1,909** |
@@ -175,17 +176,19 @@ is named exactly once and has exactly one roadmap; every volume directory appear
 
 ### 2.1 File-size and truncation audit
 
-All 64 Markdown files stay within the 64,000-byte filing guard, which
+All 65 Markdown files stay within the 64,000-byte filing guard, which
 `check_estate.py` enforces: it fails on any file above the limit instead of
 reporting the set complete. Every volume file is also checked for balanced code
 fences, a body under every heading, no stub token and no severed final table row,
-and the estate checker resolves every relative link. The largest file is
-`00_MASTER_PLAN.md` at about 63 KB — under the guard but the closest, so the next addition
-to it should split its history section into a volume rather than push it over; no split is
-needed today. If a
-future file exceeds that guard, split it inside its existing volume with the next
-part number, update the project-volume map and this index, and rerun `make
-estate-check`; do not truncate or silently drop the tail.
+and the estate checker resolves every relative link. The master plan is split
+into two parts, [`00_MASTER_PLAN.md`](00_MASTER_PLAN.md) (about 45 KB) and
+[`00_MASTER_PLAN_PART2.md`](00_MASTER_PLAN_PART2.md) (about 21 KB), so neither is
+near the guard; Part 2 owns the status table that quotes the OS-L and OS-T splits
+and names each ledger and the 2026-12-03 re-derivation date. If a future file
+exceeds the guard, split it the same way — inside its existing volume with the
+next part number, or as another numbered master-plan part — update the
+project-volume map and this index, and rerun `make estate-check`; do not truncate
+or silently drop the tail.
 
 `make estate-check` recomputes the item totals and compares every quoted figure with
 the catalog and the tables. If a table changes and this page does not, the checker fails.
@@ -282,9 +285,12 @@ The wrong figure was **seven seams**; the verified value is **6**.
 | The **87**-lesson math claim is local | `V05.01`, `V05.02`, `V05.04` | not a catalog total: `math_engine/src/qaz_math_bridge.json` holds 87 mappings | **87**, correct |
 
 **Recheck 2026-12-02.** After the QAZ 4.0 integration and the session-evidence
-contract the set is 64 files and 1,909 items (729 committed, 1,180 backlog), with 21
+contract the set was 64 files and 1,909 items (729 committed, 1,180 backlog), with 21
 projects, 8 volumes and 1,451 tracked test functions; `plan-check`, `docs-check`,
-`estate-check` and `docs-check-strict` exit 0 on the committed tree. `V01.15` adds the
+`estate-check` and `docs-check-strict` exit 0 on the committed tree **at that
+date**. That run predates the 2026-12-04 series, which commits the corrections and
+proves the strict pass in a fresh worktree — see
+[`00_MASTER_PLAN`](00_MASTER_PLAN.md) for the current state. `V01.15` adds the
 contract, one file and nine Linux tests without minting an item; the 1,451 figure
 counts the three catalog suites in `V100.05`, not `linux/tests`. The 2026-11-30 paragraph
 above records that day's run and is kept as history, not as the current count.
