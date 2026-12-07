@@ -25,8 +25,6 @@ import stage  # noqa: E402
 
 VOLUME_LABELS = {
     "gnome": "STITCHREAPEROS_GNOME",
-    "plasma": "STITCHREAPEROS_PLASMA",
-    "hyprland": "STITCHREAPEROS_HYPRLAND",
 }
 
 
@@ -192,7 +190,7 @@ class IsoRecipeTests(unittest.TestCase):
             self._image_with_sidecar(root, "gnome")
             fake_xorriso = root / "xorriso"
             fake_xorriso.write_text(
-                "#!/bin/sh\nprintf 'Volume id: STITCHREAPEROS_PLASMA\\n'\n",
+                "#!/bin/sh\nprintf 'Volume id: OTHEROS_LABEL\\n'\n",
                 encoding="utf-8",
             )
             fake_xorriso.chmod(0o755)

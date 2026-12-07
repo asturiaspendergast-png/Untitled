@@ -77,9 +77,6 @@ class LinuxTreeTests(unittest.TestCase):
             "calamares-settings-debian",
             "gnome-shell",
             "gdm3",
-            "kde-plasma-desktop",
-            "hyprland",
-            "sddm",
             "chromium",
             "grub-pc-bin",
             "grub-efi-amd64-bin",
@@ -91,13 +88,9 @@ class LinuxTreeTests(unittest.TestCase):
         for banned in (
             "gnome",
             "task-gnome-desktop",
-            "task-kde-desktop",
-            "kde-standard",
-            "kde-full",
             "grub-pc",
             "grub-efi-amd64",
             "grub-efi",
-            "plasma-workspace-wayland",
         ):
             self.assertNotIn(banned, packages)
 
@@ -118,17 +111,9 @@ class LinuxTreeTests(unittest.TestCase):
         self.assertIn("Hidden=true", autostart)
 
         gnome = desktop_entries(LINUX / "config" / "editions" / "gnome" / "overlay")
-        plasma = desktop_entries(LINUX / "config" / "editions" / "plasma" / "overlay")
-        hyprland = desktop_entries(LINUX / "config" / "editions" / "hyprland" / "overlay")
         self.assertIn("nautilus", gnome["stitchreaperos-files.desktop"]["Exec"])
-        self.assertIn("dolphin", plasma["stitchreaperos-files.desktop"]["Exec"])
-        self.assertIn("thunar", hyprland["stitchreaperos-files.desktop"]["Exec"])
         self.assertIn("gnome-text-editor", gnome["stitchreaperos-notes.desktop"]["Exec"])
-        self.assertIn("kate", plasma["stitchreaperos-notes.desktop"]["Exec"])
-        self.assertIn("mousepad", hyprland["stitchreaperos-notes.desktop"]["Exec"])
         self.assertIn("gnome-control-center", gnome["stitchreaperos-settings.desktop"]["Exec"])
-        self.assertIn("systemsettings", plasma["stitchreaperos-settings.desktop"]["Exec"])
-        self.assertIn("gnome-control-center", hyprland["stitchreaperos-settings.desktop"]["Exec"])
 
     def test_migration_and_app_manifests(self) -> None:
         migration = read_json(LINUX / "migration" / "manifest.json")
@@ -209,12 +194,11 @@ class LinuxTreeTests(unittest.TestCase):
         auto = LINUX / "config" / "auto" / "config"
         result = subprocess.run(["sh", "-n", str(auto)], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, f"{auto}: {result.stderr}")
-        self.assertIn("--backports true", auto.read_text(encoding="utf-8"))
 
-    def test_stage_all_editions(self) -> None:
+    def test_stage_the_edition(self) -> None:
         targets = []
         try:
-            for edition in ("gnome", "plasma", "hyprland"):
+            for edition in stager.EDITIONS:
                 target = stager.stage(edition)
                 targets.append(target)
                 includes = target / "config" / "includes.chroot"
@@ -241,13 +225,6 @@ class LinuxTreeTests(unittest.TestCase):
                 self.assertTrue((target / "auto/config").is_file())
                 self.assertTrue((target / "config" / "hooks" / "live" / "20-calamares.hook.chroot").is_file())
                 self.assertEqual((target / "config" / "edition").read_text().strip(), edition)
-                if edition == "hyprland":
-                    self.assertTrue((includes / "etc/skel/.config/hypr/hyprland.conf").is_file())
-                    self.assertTrue((includes / "etc/skel/.config/waybar/config").is_file())
-                    self.assertTrue((includes / "usr/share/applications/stitchreaperos-files.desktop").is_file())
-                    live_sddm = includes / "lib/live/config/0086-hyprland-sddm"
-                    self.assertTrue(live_sddm.is_file())
-                    self.assertTrue(os.access(live_sddm, os.X_OK))
         finally:
             for target in targets:
                 shutil.rmtree(target, ignore_errors=True)

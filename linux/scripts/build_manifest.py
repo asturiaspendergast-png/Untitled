@@ -81,7 +81,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Write a reproducible payload build manifest.")
     parser.add_argument("--stage-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--edition", default="gnome", choices=("gnome", "plasma", "hyprland"))
+    parser.add_argument("--edition", default="gnome", choices=("gnome",))
     args = parser.parse_args(argv)
     try:
         output = write_manifest(args.stage_root, args.output, args.edition)

@@ -1,18 +1,10 @@
 #!/usr/bin/env python3
-"""Check the shared keyboard surface for all three desktop editions.
+"""Check the shared keyboard surface for the GNOME edition.
 
 OS-T-006 is no longer a claim about a screenshot: every user-facing launcher
 must be visible in the application menu and carry one unambiguous accelerator.
-The same surface and the same accelerator are required from GNOME, Plasma and
-Hyprland, so an edition cannot quietly drift.
-
-Native sources are deliberate:
-
-* Hyprland: ``bind = ... exec ...`` lines in ``hyprland.conf``.
-* Plasma: ``X-KDE-Shortcuts`` plus a ``/usr/share/kglobalaccel`` registration
-  symlink for every desktop entry.
-* GNOME: a system dconf database keyfile, its profile and the ``dconf update``
-  build hook.
+The surface and the accelerator are required from the GNOME edition, so the
+menu cannot quietly drift from the manifest.
 
 The checker proves declarations, not key events in a live session. It needs no
 root, display, package installation or network.
@@ -33,7 +25,7 @@ from pathlib import Path
 
 LINUX = Path(__file__).resolve().parent.parent
 APPLICATIONS = Path("usr") / "share" / "applications"
-EDITIONS = ("gnome", "plasma", "hyprland")
+EDITIONS = ("gnome",)
 MODIFIERS = {
     "SUPER": "Super",
     "META": "Super",
@@ -138,13 +130,6 @@ def _canonical_parts(parts: list[str], key: str) -> str:
     return "+".join([*order, key])
 
 
-def _kde_accelerator(value: str) -> str:
-    parts = [part.strip() for part in value.split("+") if part.strip()]
-    if not parts:
-        return ""
-    return _canonical_parts(parts[:-1], parts[-1])
-
-
 def _dconf_accelerator(value: str) -> str:
     value = value.strip().strip("'\"")
     modifiers = DCONF_BINDING.findall(value)
@@ -152,43 +137,6 @@ def _dconf_accelerator(value: str) -> str:
     if not key:
         return ""
     return _canonical_parts(modifiers, key)
-
-
-def _hypr_variables(text: str) -> dict[str, str]:
-    variables: dict[str, str] = {}
-    for line in text.splitlines():
-        match = re.match(r"^\s*\$([A-Za-z0-9_]+)\s*=\s*(.+?)\s*$", line)
-        if match:
-            variables[f"${match.group(1)}"] = match.group(2)
-    return variables
-
-
-def _resolve_command(command: str, variables: dict[str, str]) -> str:
-    tokens = command.split()
-    resolved = []
-    for token in tokens:
-        if token in variables:
-            resolved.extend(variables[token].split())
-        else:
-            resolved.append(token)
-    return " ".join(resolved)
-
-
-def _hypr_binds(text: str) -> list[tuple[str, str]]:
-    variables = _hypr_variables(text)
-    binds: list[tuple[str, str]] = []
-    for line in text.splitlines():
-        match = re.match(r"^\s*bind\s*=\s*(.*)$", line)
-        if not match:
-            continue
-        parts = [part.strip() for part in match.group(1).split(",", 3)]
-        if len(parts) != 4 or parts[2] != "exec":
-            continue
-        modifiers = parts[0].replace("$mod", variables.get("$mod", "")).split()
-        accelerator = _canonical_parts(modifiers, parts[1])
-        command = _resolve_command(parts[3], variables)
-        binds.append((accelerator, command))
-    return binds
 
 
 def _dconf_keyfile(path: Path) -> dict[str, dict[str, str]]:
@@ -254,99 +202,6 @@ def _check_gnome(
             )
         seen[binding] = surface_id
         rows.append(("gnome", surface_id, binding))
-    return errors, rows
-
-
-def _check_plasma(root: Path, config: dict, surfaces: list[dict], desktops: dict[str, Path]) -> tuple[list[str], list[tuple[str, str, str]]]:
-    errors: list[str] = []
-    rows: list[tuple[str, str, str]] = []
-    key = config["key"]
-    registry = root / config["registry"]
-    seen: dict[str, str] = {}
-    for surface in surfaces:
-        surface_id = surface["id"]
-        path = desktops.get(surface["desktop"])
-        if path is None:
-            errors.append(f"plasma/{surface_id}: missing {surface['desktop']}")
-            continue
-        fields = _desktop(path)
-        value = fields.get(key, "").strip()
-        binding = _kde_accelerator(value)
-        if binding != surface["accelerator"]:
-            errors.append(
-                f"plasma/{surface_id}: {key}={value or '(missing)'} does not match "
-                f"{surface['accelerator']}"
-            )
-        registration = registry / surface["desktop"]
-        if not registration.is_file():
-            errors.append(f"plasma/{surface_id}: missing KGlobalAccel registration {registration}")
-        elif registration.read_text(encoding="utf-8") != path.read_text(encoding="utf-8"):
-            errors.append(
-                f"plasma/{surface_id}: KGlobalAccel registration differs from {surface['desktop']}"
-            )
-        if binding in seen:
-            errors.append(
-                f"plasma/{surface_id}: accelerator {binding} also used by {seen[binding]}"
-            )
-        seen[binding] = surface_id
-        rows.append(("plasma", surface_id, binding))
-    return errors, rows
-
-
-def _check_hyprland(
-    root: Path, config: dict, surfaces: list[dict], desktops: dict[str, Path]
-) -> tuple[list[str], list[tuple[str, str, str]]]:
-    errors: list[str] = []
-    rows: list[tuple[str, str, str]] = []
-    path = root / config["config"]
-    if not path.is_file():
-        return [f"hyprland: missing config {path}"], rows
-    text = path.read_text(encoding="utf-8")
-    binds = _hypr_binds(text)
-    if not binds:
-        return [f"hyprland: no exec bindings in {path}"], rows
-    variables = _hypr_variables(text)
-    launcher = config.get("launcher", {})
-    launcher_command = _resolve_command(launcher.get("command", ""), variables)
-    launcher_found = any(
-        accelerator == launcher.get("shortcut") and command == launcher_command
-        for accelerator, command in binds
-    )
-    if not launcher_found:
-        errors.append(
-            "hyprland: menu launcher "
-            f"{launcher.get('shortcut', '(missing)')} -> {launcher_command or '(missing)'} is not bound"
-        )
-    by_accelerator: dict[str, list[str]] = {}
-    for accelerator, command in binds:
-        by_accelerator.setdefault(accelerator, []).append(command)
-    for surface in surfaces:
-        surface_id = surface["id"]
-        desktop = desktops.get(surface["desktop"])
-        if desktop is None:
-            errors.append(f"hyprland/{surface_id}: missing {surface['desktop']}")
-            continue
-        command = _exec_command(_desktop(desktop).get("Exec", ""))
-        matches = by_accelerator.get(surface["accelerator"], [])
-        if not matches:
-            errors.append(
-                f"hyprland/{surface_id}: no binding for {surface['accelerator']}"
-            )
-        elif command not in matches:
-            errors.append(
-                f"hyprland/{surface_id}: {surface['accelerator']} runs "
-                f"{', '.join(matches)} instead of {command}"
-            )
-        if len(matches) > 1:
-            errors.append(
-                f"hyprland/{surface_id}: conflicting bindings for {surface['accelerator']}"
-            )
-        rows.append(("hyprland", surface_id, surface["accelerator"]))
-    for accelerator, commands in by_accelerator.items():
-        if len(commands) > 1:
-            errors.append(
-                f"hyprland: accelerator {accelerator} maps to multiple commands: {', '.join(commands)}"
-            )
     return errors, rows
 
 
@@ -444,16 +299,6 @@ def check(linux_root: Path = LINUX) -> tuple[list[str], list[tuple[str, str, str
         if kind == "dconf":
             edition_errors, edition_rows = _check_gnome(
                 linux_root, config["accelerators"], surfaces, desktops
-            )
-        elif kind == "desktop":
-            edition_errors, edition_rows = _check_plasma(
-                linux_root, config["accelerators"], surfaces, desktops
-            )
-        elif kind == "hyprland":
-            hyprland_config = dict(config["accelerators"])
-            hyprland_config["launcher"] = launcher
-            edition_errors, edition_rows = _check_hyprland(
-                linux_root, hyprland_config, surfaces, desktops
             )
         else:
             edition_errors, edition_rows = [f"{edition}: unknown accelerator source {kind!r}"], []

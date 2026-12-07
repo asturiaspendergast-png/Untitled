@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the StitchReaperOS Linux ISO smoke matrix in headless QEMU.
 
-For each edition (GNOME, Plasma, Hyprland) and firmware (BIOS, UEFI), the runner performs:
+For the GNOME edition and each firmware (BIOS, UEFI), the runner performs:
 
 1. a live-ISO boot and branded-frame screenshot;
 2. a second live boot with QEMU ``fw_cfg`` set, which makes the gated service
@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 DEFAULT_OUT = ROOT / "build" / "smoke"
 VERSION_FILE = ROOT / "VERSION"
-EDITIONS = ("gnome", "plasma", "hyprland")
+EDITIONS = ("gnome",)
 FIRMWARE = ("bios", "uefi")
 MIN_PALETTE = 250
 MIN_BRIGHT = 400

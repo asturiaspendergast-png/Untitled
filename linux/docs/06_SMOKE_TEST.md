@@ -7,7 +7,7 @@
 Every requested combination runs three phases in order:
 
 ```text
-edition: gnome | plasma | hyprland
+edition: gnome
 firmware: bios | uefi
 
 live ISO boot
@@ -25,11 +25,10 @@ A cell is `ok` only when all three phases pass. A missing image, QEMU, or OVMF p
 ```bash
 cd linux
 
-make smoke-plan                 # print the 3 × 2 matrix; needs no ISO
-make smoke                      # run all editions and both firmwares
+make smoke-plan                 # print the 1 × 2 matrix; needs no ISO
+make smoke                      # run GNOME under both firmwares
 python3 scripts/smoke_iso.py --edition gnome --firmware bios
-python3 scripts/smoke_iso.py --edition plasma --firmware uefi --no-kvm
-python3 scripts/smoke_iso.py --edition hyprland --firmware bios
+python3 scripts/smoke_iso.py --edition gnome --firmware uefi --no-kvm
 ```
 
 Useful options:
@@ -60,8 +59,6 @@ ExecStart=/usr/local/lib/stitchreaperos/smoke-install --service
 ```
 
 The test configuration is deliberately narrow: one blank virtio disk, erase-disk GPT/msdos selected by Calamares from the booted firmware, no swap, no LUKS/LVM, and a disposable `stitchsmoke` account with an empty password (explicitly allowed in the test preset) and autologin. It is not a production install policy.
-
-For the Hyprland cell, the live image also carries `lib/live/config/0086-hyprland-sddm`; Debian’s stock SDDM live-config component has no Hyprland mapping. The component writes `Session=hyprland.desktop` for the live `stitch` account only and is inert on the installed disk.
 
 Debian 13 ships Calamares 3.3.14. The runner sends `Return` to the live-session Calamares window every few seconds; the preseeded pages are already valid, so this advances the normal Debian sequence without choosing anything destructive. The test config deliberately keeps Debian's module sequence rather than adding version-specific unattended keys.
 

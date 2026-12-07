@@ -23,7 +23,7 @@ from pathlib import Path
 from launcher_contract import parse_entry
 
 LINUX = Path(__file__).resolve().parent.parent
-EDITIONS = ("gnome", "plasma", "hyprland")
+EDITIONS = ("gnome",)
 APPLICATIONS = Path("usr") / "share" / "applications"
 NATIVE_SURFACES = ("files", "notes", "settings", "browser")
 
@@ -31,18 +31,6 @@ EXPECTED_EXEC = {
     "gnome": {
         "files": "nautilus",
         "notes": "gnome-text-editor",
-        "settings": "gnome-control-center",
-        "browser": "chromium",
-    },
-    "plasma": {
-        "files": "dolphin",
-        "notes": "kate",
-        "settings": "systemsettings",
-        "browser": "chromium",
-    },
-    "hyprland": {
-        "files": "thunar",
-        "notes": "mousepad",
         "settings": "gnome-control-center",
         "browser": "chromium",
     },
@@ -173,7 +161,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(
         "menu policy: ok "
-        f"({len(EDITIONS)} editions, {branded} branded launchers, "
+        f"({len(EDITIONS)} edition, {branded} branded launchers, "
         f"{len(rows)} native surfaces, 0 upstream app shims)"
     )
     return 0

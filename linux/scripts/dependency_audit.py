@@ -2,9 +2,9 @@
 """Audit the payload .deb dependencies against the shared image base.
 
 Every package named in the .deb's ``Pre-Depends`` or ``Depends`` must resolve
-from ``config/common/package-lists`` — the packages present on all three
-editions. A dependency that exists only in an edition list is rejected, because
-the payload package must install on GNOME, Plasma and Hyprland alike.
+from ``config/common/package-lists`` — the packages present in the shared
+base. A dependency that exists only in an edition list is rejected, because
+the payload package must install on the GNOME edition.
 
     make payload-deps
     python3 scripts/dependency_audit.py --deb dist/stitchreaperos-linux_0.1.0_all.deb

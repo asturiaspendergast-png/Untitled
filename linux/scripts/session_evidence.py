@@ -47,7 +47,7 @@ ITEMS: tuple[tuple[str, str], ...] = (
 )
 
 FIELDS = ("bundle", "host", "commit", "date", "edition", "firmware", "qemu")
-EDITIONS = ("gnome", "plasma", "hyprland")
+EDITIONS = ("gnome",)
 FIRMWARE = ("bios", "uefi")
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 MIN_SCREENSHOT_BYTES = 1024

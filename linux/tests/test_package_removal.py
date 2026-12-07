@@ -29,7 +29,7 @@ class PackageRemovalTests(unittest.TestCase):
     def test_every_package_is_protected_or_removable(self) -> None:
         result = package_removal.self_check()
         self.assertEqual(result["failures"], [])
-        self.assertGreater(result["packages"], 90)
+        self.assertGreater(result["packages"], 70)
         self.assertGreater(result["protected"], 0)
         self.assertEqual(
             result["packages"], result["protected"] + result["removable"]

@@ -243,12 +243,14 @@ The ruling is therefore simple:
    content track, no second front end rewrite, no engine experiment may delay it.
 3. **Fusion comes later.** One OS at a time, in layers. A fused image before two
    proven tracks would hide which layer failed.
-4. **Debian 13.8 “trixie” remains the base.** Three editions: GNOME, Plasma,
-   Hyprland. The recommendation and its reversal conditions are in
+4. **Debian 13.8 “trixie” remains the base.** One GNOME edition and one kernel
+   (`linux-image-amd64`); Plasma and Hyprland were retired on 2026-12-07. The
+   decision is in
+   [`00_DISTRO_DECISION`](../linux/docs/00_DISTRO_DECISION.md) and
    [`V01.01`](volumes/V01_OPERATING_SYSTEMS/V01.01_DISTRO_RECOMMENDATION.md).
 5. **The tools stay original, the base stays upstream.** StitchRIP, Gem, QAZ,
    Vera, the local host and the boot frames are the original surface. GNOME,
-   Plasma, Hyprland, Calamares and Debian are not forked.
+   Calamares and Debian are not forked.
 
 **Base decision (2026-11-26):** ship **Debian 13.8 “trixie” amd64**. The Debian 13
 base is unchanged; 13.8 is the current point release (2026-11-21) and supersedes the
@@ -307,10 +309,10 @@ Debian’s package names, archive layout and image tooling:
 
 | Existing tree evidence | What it already assumes | Why that favours Debian |
 |---|---|---|
-| `linux/config/auto/config` | `lb config --mode debian --distribution trixie --bootloaders "grub-efi grub-pc"`; Hyprland adds `--backports true` only for its edition | This is Debian `live-build` syntax and Debian archive naming. Ubuntu or Fedora would replace the image pipeline, not just the logo. |
+| `linux/config/auto/config` | `lb config --mode debian --distribution trixie --bootloaders "grub-efi grub-pc"`; no backports branch | This is Debian `live-build` syntax and Debian archive naming. Ubuntu or Fedora would replace the image pipeline, not just the logo. |
 | `linux/config/common/package-lists/{60-installer,70-boot}.list.chroot` | `calamares`, `calamares-settings-debian`, `grub-pc-bin`, `grub-efi-amd64-bin` | The installer and its Debian settings are Debian packages; using them removes a port and keeps the supported module sequence. |
 | `linux/config/common/package-lists/*.list.chroot` | `live-boot`, `network-manager`, `pipewire-audio`, `python3`, `chromium`, `git` | All resolve from Debian 13 main. The payload is Python and HTML, so a stable base is an advantage, not a limitation. |
-| Edition package lists | `gdm3`/`gnome-shell`; `sddm`/`kde-plasma-desktop`; `hyprland`/`waybar`/`wofi` | GNOME and Plasma are in trixie; Hyprland is scoped to `trixie-backports`. Three editions need no third-party repository except that one. |
+| Edition package list | `gdm3`/`gnome-shell` | GNOME is in trixie; the one edition needs no third-party repository and no backports archive. |
 | `linux/scripts/build.py`, `linux/scripts/stage.py` | `lb`, `debootstrap`, `mksquashfs`, `xorriso`, `grub-mkrescue`, `mcopy`; payload under `includes.chroot` at `/opt/stitchreaperos` | These are the tools and layout `live-build` already expects. The stage is the unit the tests exercise. |
 | `linux/VERSION`, `linux/migration/manifest.json` | OS `0.1.0`; payload entries for `desktop`, `art`, `math_engine`, `qaz_academy`, `vera_bishop`, `stitchreaperos` | The tree is a reduced Debian desktop with an original payload, not a distro fork. |
 
@@ -392,7 +394,7 @@ The per-workstream table now lives in [`03_RESEARCH_PROTOCOL`](03_RESEARCH_PROTO
 - A combined GNOME + Plasma + Hyprland image.
 - A hybrid Windows/Linux/Android image.
 - Cloud accounts, telemetry, a store, or a subscription.
-- Reimplementing GNOME, Plasma or Hyprland.
+- Reimplementing GNOME.
 - Porting the Python/QAZ/PTY backend to C++ for UE5.
 - Claiming VR, cloth, final art, or hardware certification that has not been run.
 
@@ -455,4 +457,5 @@ history, not a current count.
 | 2026-12-01 | v4.20 — the last host checks that accepted any Debian 13 point release now require exactly `13.8`: `07_NEXT_STEPS.md` Step 1's stop condition and the stop-conditions list, `V01.02`'s Phase L1 stop line, and the OS-L-009 exit test, which now also states that any earlier point release fails. `make plan-check`, `make docs-check` and `make estate-check` re-run green; counts and ledgers unchanged; no ISO built or booted. |
 | 2026-12-01 | v4.21 — whole-repository host-gate sweep for any Debian 13 point release other than `13.8`: the executable gates compare the exact string (`HOST_RELEASE` in `build.py`, the bootstrap point pin, `make iso-check`, the ISO-recipe tests); `MASTER_ROADMAP.md` states no Debian point release at all, so it holds no gate, and the legacy `docs/` tree held one stale sentence (“Debian 13.8, then pinned at 13.7” in `docs/stitchreaperos/05_ROADMAP.md`), now the current point pin. `check_pin`, `check_superseded` and the independent recount now reject any live Debian 13 point release other than `13.8`, not just literal `13.7`, while previous/historical context still passes. `make plan-check`, `make docs-check` and `make estate-check` re-run green; counts and ledgers unchanged; no ISO built or booted. |
 | 2026-12-02 | v4.22 — OS-layer expansion: Linux stays first; Android and Windows remain siblings, and macOS, BSD and embedded/RTOS become separate sibling projects with P4 priority and their own roadmaps, dependencies and done definitions. Adds 314 new items (234 committed, 80 backlog), including the 50-item Linux hardening expansion, 10 original-tooling items and a fourth-family fusion matrix. Totals: 63 files, 1,885 items = 705 committed + 1,180 backlog; 21 projects. No sibling host run is claimed, and no source code changed. |
+| 2026-12-07 | v4.24 — Linux consolidated to one GNOME edition on Debian 13.8 trixie with one shared kernel; Plasma and Hyprland are retired as targets (edition trees, Makefile targets, backports branch and edition-only package tests removed). The Linux suite is 182 tests, OK, 2 skipped; keyboard surface 11 accelerators, menu policy 11 branded launchers and 4 native surfaces, package ledger 71 packages, smoke matrix 2 cells. Dated build records for the retired editions remain under `linux/docs/builds/` as evidence. No ISO was built, installed or booted in this workspace. |
 | 2026-12-02 | v4.23 — QAZ 4.0 integration: `QAZ_4_0_PERSONA_CHARTER.md`, `QAZ_KNOWLEDGE_MASTERY_MATRIX.md` and `QAZ_RESEARCH_ENGINE.md` are authored as canonical specifications; 24 adoption items added (QA-046–061, QP-009–016). The live D01–D21 catalog taxonomy and its 224-subtopic coverage are unchanged, no engine, mastery or device claim is made, and the GemStone 5.1 prompt is indexed as intake pending a source tree. Totals: 63 files, 1,909 items = 729 committed + 1,180 backlog; 21 projects. |

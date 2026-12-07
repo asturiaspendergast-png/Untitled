@@ -33,15 +33,11 @@ class KeyboardSurfaceTests(unittest.TestCase):
     def test_real_tree_has_keyboard_paths(self) -> None:
         errors, rows = keyboard_surface.check(LINUX)
         self.assertEqual(errors, [])
-        self.assertEqual(len(rows), 33)
+        self.assertEqual(len(rows), 11)
         help_rows = [row for row in rows if row[1] == "help"]
         self.assertEqual(
             help_rows,
-            [
-                ("gnome", "help", "Super+Shift+H"),
-                ("plasma", "help", "Super+Shift+H"),
-                ("hyprland", "help", "Super+Shift+H"),
-            ],
+            [("gnome", "help", "Super+Shift+H")],
         )
 
     def test_hidden_help_entry_is_rejected(self) -> None:
@@ -100,59 +96,6 @@ class KeyboardSurfaceTests(unittest.TestCase):
         errors, _ = self.check()
         self.assertTrue(any("gnome/help: binding Super+Shift+J does not match" in error for error in errors), errors)
 
-    def test_missing_plasma_accelerator_is_rejected(self) -> None:
-        path = self.common_entry("stitchreaperos-help.desktop")
-        path.write_text(
-            path.read_text(encoding="utf-8").replace(
-                "X-KDE-Shortcuts=Meta+Shift+H\n", ""
-            ),
-            encoding="utf-8",
-        )
-        errors, _ = self.check()
-        self.assertTrue(
-            any("plasma/help: X-KDE-Shortcuts=(missing)" in error for error in errors),
-            errors,
-        )
-
-    def test_missing_plasma_registration_is_rejected(self) -> None:
-        path = self.root / "config/editions/plasma/overlay/usr/share/kglobalaccel/stitchreaperos-help.desktop"
-        path.unlink()
-        errors, _ = self.check()
-        self.assertTrue(any("plasma/help: missing KGlobalAccel registration" in error for error in errors), errors)
-
-    def test_conflicting_plasma_accelerator_is_rejected(self) -> None:
-        path = self.common_entry("stitchreaperos-help.desktop")
-        path.write_text(
-            path.read_text(encoding="utf-8").replace(
-                "X-KDE-Shortcuts=Meta+Shift+H", "X-KDE-Shortcuts=Meta+Shift+G"
-            ),
-            encoding="utf-8",
-        )
-        errors, _ = self.check()
-        self.assertTrue(any("plasma/help: accelerator Super+Shift+G also used by gem" in error for error in errors), errors)
-
-    def test_missing_hyprland_binding_is_rejected(self) -> None:
-        path = self.root / "config/editions/hyprland/overlay/etc/skel/.config/hypr/hyprland.conf"
-        path.write_text(
-            path.read_text(encoding="utf-8").replace(
-                "bind = $mod SHIFT, H, exec, stitchreaperos-help\n", ""
-            ),
-            encoding="utf-8",
-        )
-        errors, _ = self.check()
-        self.assertTrue(any("hyprland/help: no binding for Super+Shift+H" in error for error in errors), errors)
-
-    def test_missing_hyprland_launcher_is_rejected(self) -> None:
-        path = self.root / "config/editions/hyprland/overlay/etc/skel/.config/hypr/hyprland.conf"
-        path.write_text(
-            path.read_text(encoding="utf-8").replace(
-                "bind = $mod, D, exec, $menu\n", ""
-            ),
-            encoding="utf-8",
-        )
-        errors, _ = self.check()
-        self.assertTrue(any("hyprland: menu launcher Super+D" in error for error in errors), errors)
-
     def test_make_target_passes_on_real_tree(self) -> None:
         result = subprocess.run(
             [
@@ -192,23 +135,6 @@ class KeyboardSurfaceTests(unittest.TestCase):
         )
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("keyboard surface:", result.stderr)
-
-    def test_edition_drift_is_rejected(self) -> None:
-        path = (
-            self.root
-            / "config/editions/plasma/overlay/usr/share/applications/stitchreaperos-rogue.desktop"
-        )
-        path.write_text(
-            "[Desktop Entry]\n"
-            "Type=Application\n"
-            "Name=Rogue\n"
-            "Exec=rogue\n"
-            "Categories=Utility;\n"
-            "X-StitchReaper-Id=rogue\n",
-            encoding="utf-8",
-        )
-        errors, _ = self.check()
-        self.assertTrue(any("plasma/stitchreaperos-rogue.desktop" in error for error in errors), errors)
 
 
 if __name__ == "__main__":

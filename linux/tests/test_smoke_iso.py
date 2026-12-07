@@ -111,14 +111,7 @@ class SmokeRunnerTests(unittest.TestCase):
     def test_plan_needs_no_image_or_qemu(self) -> None:
         result = self.run_cli("--plan")
         self.assertEqual(result.returncode, 0, result.stderr)
-        for token in (
-            "gnome/bios",
-            "gnome/uefi",
-            "plasma/bios",
-            "plasma/uefi",
-            "hyprland/bios",
-            "hyprland/uefi",
-        ):
+        for token in ("gnome/bios", "gnome/uefi"):
             self.assertIn(token, result.stdout)
 
     def test_missing_iso_is_blocked(self) -> None:
@@ -168,11 +161,11 @@ class SmokeRunnerTests(unittest.TestCase):
             variables = root / "OVMF_VARS.fd"
             code.write_bytes(b"code")
             variables.write_bytes(b"vars")
-            iso = root / smoke_iso.iso_name("plasma")
+            iso = root / smoke_iso.iso_name("gnome")
             iso.write_bytes(b"fake iso")
             out = root / "out"
             result = self.run_cli(
-                "--edition", "plasma", "--firmware", "uefi", "--iso-dir", tmp,
+                "--edition", "gnome", "--firmware", "uefi", "--iso-dir", tmp,
                 "--qemu", str(fake), "--out", str(out), "--disk-size", "1M",
                 "--ovmf-code", str(code), "--ovmf-vars", str(variables),
                 "--timeout", "5", "--install-timeout", "5",
@@ -184,10 +177,10 @@ class SmokeRunnerTests(unittest.TestCase):
             cell = report["cells"][0]
             self.assertEqual(cell["firmware"], "uefi")
             self.assertEqual(cell["status"], "ok")
-            self.assertTrue((out / "plasma" / "uefi" / "ovmf-vars.fd").is_file())
+            self.assertTrue((out / "gnome" / "uefi" / "ovmf-vars.fd").is_file())
             self.assertIn(
                 "if=pflash",
-                (out / "plasma" / "uefi" / "live" / "qemu.log").read_text(encoding="utf-8"),
+                (out / "gnome" / "uefi" / "live" / "qemu.log").read_text(encoding="utf-8"),
             )
 
     def test_fake_qemu_runs_live_install_and_firstboot(self) -> None:

@@ -6,20 +6,6 @@ set -eu
 EDITION="${STITCHREAPEROS_EDITION:-$(cat config/edition 2>/dev/null || echo gnome)}"
 case "$EDITION" in
   gnome) ISO_VOLUME="STITCHREAPEROS_GNOME" ;;
-  plasma) ISO_VOLUME="STITCHREAPEROS_PLASMA" ;;
-  hyprland)
-    ISO_VOLUME="STITCHREAPEROS_HYPRLAND"
-    # Hyprland is packaged in trixie-backports, not trixie main. Keep the
-    # backports archive scoped to this edition instead of enabling it globally.
-    # The archive alone is not enough: hyprland needs libxkbcommon0 (>=
-    # 1.12.3) and trixie's 1.7.0-2 outranks the backports 1.13.1 at the
-    # default pin, so apt stops with "Depends: libxkbcommon0 (>= 1.12.3) but
-    # 1.7.0-2 is to be installed". The edition overlay pins backports at
-    # parity in includes.chroot_before_packages, which lb copies before this
-    # install runs. Do not use --apt-options here: live-build shares
-    # APT_OPTIONS with its own `apt-get upgrade`, which then prompts.
-    set -- --backports true "$@"
-    ;;
   *) echo "unknown edition: $EDITION" >&2; exit 2 ;;
 esac
 

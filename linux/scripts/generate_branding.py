@@ -108,7 +108,7 @@ def make_welcome() -> None:
     draw.text((390, 175), "STITCHREAPEROS", font=font("DejaVuSerif-Bold.ttf", 34), fill=SILVER)
     draw.text(
         (394, 230),
-        "LINUX  ·  GNOME / PLASMA",
+        "LINUX  ·  GNOME",
         font=font("DejaVuSansMono.ttf", 17),
         fill=CYAN,
     )

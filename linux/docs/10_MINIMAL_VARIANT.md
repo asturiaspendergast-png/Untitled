@@ -20,7 +20,7 @@ usable there, the variant does not get a lower number.
 
 ## Package selection
 
-The proposal starts from the same 97-package ledger and removes six optional
+The proposal starts from the same 71-package ledger and removes five optional
 packages. It adds nothing.
 
 | Removed | Why |
@@ -30,7 +30,6 @@ packages. It adds nothing.
 | `gnome-system-monitor` | `stitchreaperos status` and `doctor` are the supported diagnostics. |
 | `loupe` | Image viewing is not a primary surface; the browser can open local images. |
 | `plymouth-themes` | The StitchReaper Plymouth theme is in the overlay; only generic themes are dropped. |
-| `sddm` | GNOME uses GDM; SDDM belongs to the Plasma and Hyprland editions. |
 
 Every protected capability is retained: `python3`, `chromium`, `xdg-utils`,
 `systemd`, `locales`, `calamares`, `calamares-settings-debian`, `grub-pc-bin`
@@ -39,7 +38,7 @@ the offline documentation bundle are unchanged.
 
 ## What this is not
 
-- Not a fourth edition or a new image recipe.
+- Not a new edition or a new image recipe.
 - Not a custom kernel, compositor, package manager, browser, store or fork.
 - Not a removal of the installer, firmware, recovery path or offline docs.
 - Not proof that GNOME runs in 2 GB; no VM or hardware was measured.

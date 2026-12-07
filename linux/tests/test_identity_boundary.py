@@ -36,7 +36,6 @@ class IdentityBoundaryTests(unittest.TestCase):
         self.assertEqual(report["live_user"], "stitch")
         self.assertEqual(report["boot_entries"], 2)
         self.assertEqual(report["installed_autologins"], 0)
-        self.assertTrue(report["live_component"])
         self.assertTrue(report["smoke_test_only"])
 
     def test_missing_live_user_is_rejected(self) -> None:
@@ -91,7 +90,7 @@ class IdentityBoundaryTests(unittest.TestCase):
 
     def test_sddm_autologin_is_rejected(self) -> None:
         path = self.root / "overlay" / "etc" / "sddm.conf"
-        path.write_text("[Autologin]\nUser=stitch\nSession=hyprland.desktop\n", encoding="utf-8")
+        path.write_text("[Autologin]\nUser=stitch\nSession=gnome.desktop\n", encoding="utf-8")
         errors, _ = self.check()
         self.assertTrue(any("SDDM [Autologin] section" in error for error in errors), errors)
 
@@ -108,35 +107,6 @@ class IdentityBoundaryTests(unittest.TestCase):
         path.write_text("doAutologin: true\n", encoding="utf-8")
         errors, _ = self.check()
         self.assertTrue(any("doautologin=true" in error for error in errors), errors)
-
-    def test_live_component_must_be_executable(self) -> None:
-        path = self.root / identity_boundary.LIVE_COMPONENT
-        path.chmod(path.stat().st_mode & ~stat.S_IXUSR)
-        errors, _ = self.check()
-        self.assertTrue(any("not executable" in error for error in errors), errors)
-
-    def test_live_component_must_select_hyprland(self) -> None:
-        path = self.root / identity_boundary.LIVE_COMPONENT
-        text = path.read_text(encoding="utf-8")
-        path.write_text(
-            text.replace("Session=hyprland.desktop", "Session=plasma.desktop"),
-            encoding="utf-8",
-        )
-        errors, _ = self.check()
-        self.assertTrue(any("Session=hyprland.desktop" in error for error in errors), errors)
-
-    def test_missing_live_component_is_rejected(self) -> None:
-        (self.root / identity_boundary.LIVE_COMPONENT).unlink()
-        errors, _ = self.check()
-        self.assertTrue(any("live-only Hyprland SDDM component is missing" in error for error in errors), errors)
-
-    def test_live_component_copied_outside_live_config_is_rejected(self) -> None:
-        source = self.root / identity_boundary.LIVE_COMPONENT
-        copied = self.root / "overlay" / "etc" / source.name
-        copied.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, copied)
-        errors, _ = self.check()
-        self.assertTrue(any("copied outside lib/live/config" in error for error in errors), errors)
 
     def test_smoke_autologin_is_test_only(self) -> None:
         smoke = self.root / identity_boundary.SMOKE_CONFIG

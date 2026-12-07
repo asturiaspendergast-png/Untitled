@@ -26,7 +26,7 @@ The old 20-layer `StitchReaperguildOS` scaffold is a Drive target, not a built t
 | --- | --- |
 | control and identity | `README.md`, `docs/00_DISTRO_DECISION.md`, `/etc/os-release` |
 | kernel and base | Debian 13.8 kernel, the numbered `config/common/package-lists/*.list.chroot` groups |
-| desktop | GNOME/Plasma/Hyprland edition lists |
+| desktop | GNOME edition list |
 | branding | `branding/`, `overlay/` |
 | apps | `apps/`, `overlay/usr/share/applications` |
 | Vera / QAZ / Gem | `migration/manifest.json` and `/opt/stitchreaperos` |

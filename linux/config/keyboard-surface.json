@@ -71,30 +71,6 @@
         "profile": "overlay/etc/dconf/profile/user",
         "hook": "config/common/hooks/60-dconf.hook.chroot"
       }
-    },
-    "plasma": {
-      "launcher": {
-        "kind": "launcher",
-        "shortcut": "Super",
-        "package": "kde-plasma-desktop"
-      },
-      "accelerators": {
-        "kind": "desktop",
-        "key": "X-KDE-Shortcuts",
-        "registry": "config/editions/plasma/overlay/usr/share/kglobalaccel"
-      }
-    },
-    "hyprland": {
-      "launcher": {
-        "kind": "wofi",
-        "shortcut": "Super+D",
-        "package": "wofi",
-        "command": "wofi --show drun"
-      },
-      "accelerators": {
-        "kind": "hyprland",
-        "config": "config/editions/hyprland/overlay/etc/skel/.config/hypr/hyprland.conf"
-      }
     }
   }
 }

@@ -22,7 +22,7 @@ import help_pages
 LINUX = Path(__file__).resolve().parent.parent
 REPO = LINUX.parent
 BUILD = LINUX / "build"
-EDITIONS = ("gnome", "plasma", "hyprland")
+EDITIONS = ("gnome",)
 EXCLUDES = (
     "__pycache__",
     "*.pyc",
@@ -127,21 +127,6 @@ def _copy_payload(includes: Path) -> None:
         path = includes / relative
         if path.is_file():
             path.chmod(0o755)
-    plasma_env = includes / "etc/skel/.config/plasma-workspace/env/stitchreaperos-wallpaper.sh"
-    if plasma_env.is_file():
-        plasma_env.chmod(0o755)
-
-    for relative in (
-        "etc/skel/.config/hypr/hyprland.conf",
-        "etc/skel/.config/waybar/config",
-        "etc/skel/.config/waybar/style.css",
-    ):
-        path = includes / relative
-        if path.is_file():
-            path.chmod(0o644)
-    live_sddm = includes / "lib/live/config/0086-hyprland-sddm"
-    if live_sddm.is_file():
-        live_sddm.chmod(0o755)
 
 
 def _copy_help(includes: Path) -> None:

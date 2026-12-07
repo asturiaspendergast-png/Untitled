@@ -48,9 +48,9 @@ class MenuPolicyTests(unittest.TestCase):
         result = self.policy()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("menu policy: ok", result.stdout)
-        self.assertIn("3 editions", result.stdout)
-        self.assertIn("33 branded launchers", result.stdout)
-        self.assertIn("12 native surfaces", result.stdout)
+        self.assertIn("1 edition", result.stdout)
+        self.assertIn("11 branded launchers", result.stdout)
+        self.assertIn("4 native surfaces", result.stdout)
         self.assertIn("0 upstream app shims", result.stdout)
 
     def test_upstream_app_shadow_is_rejected(self) -> None:

@@ -2,8 +2,8 @@
 """Prove the live user boundary and the installed-autologin boundary (OS-L-016).
 
 This is a source-config inspection, not an ISO or installed-system test. It
-reads the live-build boot parameters, the shipped display-manager and Calamares
-configuration, and the Hyprland live-only SDDM component. It proves the source
+reads the live-build boot parameters and the shipped display-manager and
+Calamares configuration. It proves the source
 tree does not declare an installed-system autologin and that the live account is
 ``stitch``.
 
@@ -14,9 +14,6 @@ Failure modes:
 * an installed GDM, SDDM or LightDM configuration enables automatic or timed
   login;
 * a production Calamares users module sets ``doAutologin: true``;
-* the Hyprland live-only SDDM component is missing, not executable, selects a
-  different session, does not resolve the live account by uid, or is copied
-  outside ``lib/live/config``;
 * the test-only smoke account is moved into the production Calamares path.
 
 It needs no root, display, installer, ISO or network.
@@ -36,9 +33,6 @@ from pathlib import Path
 LIVE_USER = "stitch"
 LIVE_HOST = "stitchreaperos"
 BOOT_FLAGS = ("--bootappend-live", "--bootappend-live-failsafe")
-LIVE_COMPONENT = Path(
-    "config/editions/hyprland/overlay/lib/live/config/0086-hyprland-sddm"
-)
 SMOKE_CONFIG = Path(
     "overlay/usr/share/stitchreaperos-smoke/calamares/modules/users.conf"
 )
@@ -141,7 +135,6 @@ def check(root: Path = Path(".")) -> tuple[list[str], dict[str, object]]:
         "boot_entries": 0,
         "installed_configs": 0,
         "installed_autologins": 0,
-        "live_component": False,
         "smoke_test_only": False,
     }
 
@@ -177,40 +170,6 @@ def check(root: Path = Path(".")) -> tuple[list[str], dict[str, object]]:
         if reason:
             errors.append(f"{path.relative_to(root)}: installed autologin declaration ({reason})")
             report["installed_autologins"] = int(report["installed_autologins"]) + 1
-
-    component = root / LIVE_COMPONENT
-    if not component.is_file():
-        errors.append(f"{LIVE_COMPONENT}: live-only Hyprland SDDM component is missing")
-    else:
-        try:
-            text = component.read_text(encoding="utf-8")
-        except OSError as error:
-            errors.append(f"{LIVE_COMPONENT}: cannot read: {error}")
-        else:
-            # live-config's LIVE_USERNAME stays at its built-in "user" default
-            # after user-setup creates the real account, so the component must
-            # resolve that account by uid and write it as User=.
-            for token in (
-                ". /lib/live/config.sh",
-                "getent passwd",
-                "User=${username}",
-                "Session=hyprland.desktop",
-            ):
-                if token not in text:
-                    errors.append(f"{LIVE_COMPONENT}: missing {token!r}")
-            if not os.access(component, os.X_OK):
-                errors.append(f"{LIVE_COMPONENT}: live-only component is not executable")
-            report["live_component"] = True
-
-        for base in _overlay_roots(root):
-            for candidate in base.rglob(component.name):
-                if candidate == component:
-                    continue
-                if "lib/live/config" not in candidate.parts:
-                    relative = candidate.relative_to(root)
-                    errors.append(
-                        f"{relative}: live-only SDDM component copied outside lib/live/config"
-                    )
 
     smoke = root / SMOKE_CONFIG
     if not smoke.is_file():
@@ -249,7 +208,6 @@ def main(argv: list[str] | None = None) -> int:
         "identity boundary: ok "
         f"(live user {report['live_user']}; {report['boot_entries']} live boot entries; "
         f"{report['installed_autologins']} installed autologins; "
-        f"live-only Hyprland component={'yes' if report['live_component'] else 'no'}; "
         f"smoke autologin test-only={'yes' if report['smoke_test_only'] else 'no'})"
     )
     return 0

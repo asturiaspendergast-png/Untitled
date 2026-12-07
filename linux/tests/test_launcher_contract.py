@@ -85,7 +85,7 @@ class LauncherContractTests(unittest.TestCase):
     def test_source_launchers_carry_unique_keys(self) -> None:
         common = LINUX / "overlay" / APPLICATIONS
         seen: dict[str, Path] = {}
-        for edition in ("gnome", "plasma", "hyprland"):
+        for edition in ("gnome",):
             edition_dir = LINUX / "config" / "editions" / edition / "overlay" / APPLICATIONS
             for path in sorted([*common.glob("*.desktop"), *edition_dir.glob("*.desktop")]):
                 fields = launcher_contract.parse_entry(path)

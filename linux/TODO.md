@@ -12,11 +12,11 @@ This is the Linux-only queue. It is ordered by dependency, not by date. A task i
 - [x] `make check`: 192 tests, OK, 2 skipped (no Playwright). All recipe, staging, staged HTTP, terminal-entry, status/doctor, status-json, launcher-contract, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback-only, payload-budget, locale-defaults, package-groups, package-removal, font-coverage, licence-audit, dependency-audit, payload-uninstall, apt-repo, docs-bundle, welcome-page, minimal-variant, recovery-design, package-ledger, help, hardware-report, manifest, known-issues and fake-QEMU tests pass.
 - [x] `make browser-test`: the staged `/qaz-academy` route and all four tabs render and switch, search filters the curriculum, the lesson dialog opens and closes, progress persists across a reload, and art export downloads the edited card in headless Chromium. This is a browser-host check, not an ISO boot or Linux desktop-session launch.
 - [x] Linux CI: `.github/workflows/check.yml` has a `release-gate` job for the full unprivileged suite and a `browser` job for the staged QAZ check in the pinned Playwright Python container. Neither GitHub execution has been observed from this workspace.
-- [x] `make stage`: all three editions stage; each staged host returns `catalog.available`.
+- [x] `make stage`: the GNOME edition stages; the staged host returns `catalog.available`.
 - [x] `scripts/bootstrap-build-host.sh`: shell syntax and package/GRUB assertions are covered by tests; not executed here because this workspace is not a Debian 13 root build host.
-- [x] `make smoke-plan`: prints the GNOME/Plasma/Hyprland × BIOS/UEFI matrix without booting.
+- [x] `make smoke-plan`: prints the GNOME × BIOS/UEFI matrix (two cells) without booting.
 - [x] `make iso-check`: exits 2 as expected; the missing tool set, the missing root privilege and the `Debian 13.8 trixie amd64 host (found …)` entry are all named in `missing`.
-- [x] `make evidence`: one command prints the evidence level per phase from artifacts; with the payload `.deb` built, L0 is E1, L6 is E2, and L1–L5/L7–L9 are E0 because no ISO, boot, install or session artifact exists under `linux/dist/` or `build/`. The rebuilt Hyprland images live in `.tools/vm/out/`, which the report does not scan, so it prints `0/3 ISOs`.
+- [x] `make evidence`: one command prints the evidence level per phase from artifacts; with the payload `.deb` built, L0 is E1, L6 is E2, and L1–L5/L7–L9 are E0 because no ISO, boot, install or session artifact exists under `linux/dist/` or `build/`. The rebuilt Hyprland images live in `.tools/vm/out/`, which the report does not scan, so it printed `0/3 ISOs` before the retired images were removed; the report now counts one edition.
 - [x] `make status`: stages GNOME and reports `status: healthy` for payload versions, host, catalog, Vera, QAZ and StitchRIP. This is staged-payload proof, not a Linux session launch.
 - [ ] Real ISO smoke run (`make smoke`): the runner ran here on 2026-12-04, but the GNOME cell was blocked (no ISO in the tree) and the Hyprland cell failed (no branded frame; the 2026-12-05 OVMF re-run reaches GRUB's menu, whose font glyphs are missing, but selects no entry), so no cell is `ok`. No offline Calamares install and no first boot ran; see `docs/06_SMOKE_TEST.md` and `docs/builds/2026-12-04.md`.
 - [ ] Display-manager login, app launch, and hardware checks: SDDM starts but no session is reached, and no app launch or hardware check was run.
@@ -24,7 +24,7 @@ This is the Linux-only queue. It is ordered by dependency, not by date. A task i
 ## Done in the recipe
 
 - [x] Choose Debian 13 (point pin 13.8 “trixie”, rechecked 2026-11-26) as the base; record why and the alternatives in `docs/00_DISTRO_DECISION.md`.
-- [x] Split into one shared base and three editions: GNOME 48, Plasma 6.3, and Hyprland from `trixie-backports`.
+- [x] One shared base. The GNOME edition is the single shipped edition; Plasma and Hyprland were retired on 2026-12-07.
 - [x] Define the minimal package policy: no office suite, no games, no duplicate browser, no full GNOME/KDE application bundles. Keep `git` as the explicit QAZ/StitchRIP workflow dependency.
 - [x] Add a Calamares installer package and Debian settings package to the build recipe.
 - [x] Add non-conflicting GRUB module packages plus an offline bootloader helper for BIOS and UEFI installs.
@@ -34,7 +34,7 @@ This is the Linux-only queue. It is ordered by dependency, not by date. A task i
 - [x] Add branded launchers for the reference shell, StitchRIP, Gem, QAZ Academy, Vera, Files, Notes, Settings, and Browser.
 - [x] Add a local user service for the read-only StitchReaper host and an autostart fallback.
 - [x] Add unprivileged recipe/staging tests and a deterministic payload check (`host.py --check`).
-- [x] Add a repeatable QEMU smoke runner covering all three editions, BIOS/UEFI, an offline Calamares install, and first boot; add a QEMU-only fw_cfg hook and fake-QEMU tests. Real execution remains in P0.
+- [x] Add a repeatable QEMU smoke runner covering GNOME, BIOS/UEFI, an offline Calamares install, and first boot; add a QEMU-only fw_cfg hook and fake-QEMU tests. Real execution remains in P0.
 
 ## P0 — build and prove the base OS
 
@@ -45,9 +45,8 @@ This is the Linux-only queue. It is ordered by dependency, not by date. A task i
     in this workspace (`linux/dist/` is absent).
 - [x] Build the Plasma ISO with `make iso-plasma` (2026-12-02); `sha256sum -c` OK.
 - [x] Build the Hyprland ISO with `make iso-hyprland` (2026-12-04); this is the only edition that enables `trixie-backports`.
-  - Exit test: all three editions have separate images and volume labels; three
-    later Hyprland rebuilds are under `.tools/vm/out/`.
-- [ ] Boot all three images in QEMU with UEFI and BIOS firmware, with software rendering.
+  - Exit test (historical): the retired editions had separate images and volume labels. The images are no longer present in this workspace.
+- [ ] (Historical, retired editions) Boot the built images in QEMU with UEFI and BIOS firmware, with software rendering.
   - Attempted 2026-12-04: the Hyprland BIOS boot reaches SDDM but no session; its
     UEFI boot prints GRUB's `unicode.pf2` but still reaches the menu on the
     original artifact (no live system under UEFI, 2026-12-05); the GNOME cell
@@ -66,20 +65,20 @@ This is the Linux-only queue. It is ordered by dependency, not by date. A task i
 
 - [ ] Confirm GDM shows the StitchReaper logo and dark wallpaper on a clean profile.
   - Exit test: greeter screenshot and no fallback Debian branding.
-- [ ] Confirm SDDM uses the upstream Breeze theme, opens Plasma, and autologins only in the live session, never on the installed system.
+- [ ] (Retired 2026-12-07) Confirm SDDM uses the upstream Breeze theme, opens Plasma, and autologins only in the live session, never on the installed system.
   - Exit test: installed system asks for the account password after logout.
-- [ ] Confirm the Hyprland edition selects the `hyprland.desktop` Wayland session under SDDM, starts Waybar, and does not fall back to another desktop.
+- [ ] (Retired 2026-12-07) Confirm the Hyprland edition selects the `hyprland.desktop` Wayland session under SDDM, starts Waybar, and does not fall back to another desktop.
   - Exit test: `echo $XDG_CURRENT_DESKTOP` reports Hyprland; the installed system asks for the account password after logout.
-- [ ] Confirm Plymouth theme appears on all three editions and falls back cleanly when `splash` is removed.
+- [ ] Confirm the Plymouth theme appears on the GNOME edition and falls back cleanly when `splash` is removed.
   - Exit test: normal boot + `plymouth.enable=0` boot both work.
-- [ ] Replace the current Plasma first-login workaround with a tested wallpaper/look-and-feel package.
+- [ ] (Retired 2026-12-07) Replace the current Plasma first-login workaround with a tested wallpaper/look-and-feel package.
   - Exit test: a fresh Plasma account gets the StitchReaper wallpaper without a script error.
 - [ ] Add a GRUB theme and a branded boot menu; keep BIOS and UEFI entries identical.
   - Exit test: both firmware modes show StitchReaperOS labels and boot the same kernel.
 - [ ] Add a first-run welcome that states the three authorities and links to Gem, QAZ Academy, and Vera.
   - Exit test: dismissible, keyboard reachable, no network requirement.
 - [ ] Replace placeholder launcher icons with a complete icon set at 16/32/48/64/128/256 px.
-  - Exit test: no missing-icon boxes in GNOME, Plasma, or Hyprland launchers.
+  - Exit test: no missing-icon boxes in GNOME launchers.
 
 ## P2 — app migration and integration
 
@@ -110,7 +109,7 @@ This is the Linux-only queue. It is ordered by dependency, not by date. A task i
 - [x] Audit licence declaration coverage for every shared-base package.
   - Exit test: `make licence-audit` fails on an unaccounted or stale package, a blank licence, a category outside the allowed set, a duplicate declaration, a missing evidence path or a malformed record.
   - Verified 2026-11-26: `make licence-audit` reports `licence audit: ok (53 shipped packages; 53 declarations; 2 resolved from in-tree evidence; 0 resolved from image metadata; 51 explicit gaps; categories firmware 1, font 4, metapackage 1, permissive 1, redistribution-sensitive 1, strong-copyleft 1, unresolved 44; 3 own components; 4 review rows)`. Ten tests cover the pass path, each refusal, the CLI exit codes and an untouched-tree hash. Declaration coverage only: no legal compatibility review, no licence text read from an installed package, no install or ISO and no session. Procedure: [`docs/09_LICENCE_AUDIT.md`](docs/09_LICENCE_AUDIT.md).
-- [ ] Make `stitchreaperos-host.service` start reliably on GNOME, Plasma, and Hyprland and bind only to loopback.
+- [ ] Make `stitchreaperos-host.service` start reliably on GNOME and bind only to loopback.
   - Exit test: `systemctl --user status` is active; a second start does not bind a second port; no external listener.
 - [ ] Make the QAZ Academy page work fully offline from the staged file.
   - Exit test: all tabs, search, lesson dialog, progress, and art export work with the network physically disconnected.
@@ -119,17 +118,17 @@ This is the Linux-only queue. It is ordered by dependency, not by date. A task i
   - Exit test: calculator, topology, settings, touch/nib/keyboard, and `7+8=15` pass on the installed system.
 - [ ] Give Vera a proper desktop surface rather than a terminal-only demo, or explicitly keep the terminal surface.
   - Exit test: launch from the menu, send one prompt, close cleanly; no orphan process.
-- [ ] Decide whether the reference HTML shell is the default session or an app on top of GNOME/Plasma/Hyprland.
+- [ ] Decide whether the reference HTML shell is the default session or an app on top of GNOME.
   - Exit test: recorded decision; the installed system does not have two competing desktops by accident.
 - [x] Add a single `/usr/local/bin/stitchreaperos` status command covering host, catalog, Vera, QAZ, and versions.
   - Exit test: one command prints healthy/unhealthy without opening a browser.
   - Verified 2026-11-18 on the staged GNOME payload: `make status` prints `status: healthy`; four tests cover healthy, missing Vera, broken catalog, and a migration-version mismatch.
 - [x] Give every launcher a stable `X-StitchReaper-Id` and enforce the launcher contract.
   - Exit test: all nine primary launchers expose the key; a test fails on a missing or duplicate key.
-  - Verified 2026-11-23 on the staged GNOME payload: `make launcher-contract` prints 17 launchers and `9 primary surfaces`; four tests cover the staged contract, a missing key, a duplicate id, and the source launchers for all three editions. Menu metadata only: no menu or session was opened.
+  - Verified 2026-11-23 on the staged GNOME payload: `make launcher-contract` prints 17 launchers and `9 primary surfaces`; four tests cover the staged contract, a missing key, a duplicate id, and the source launchers for the GNOME edition. Menu metadata only: no menu or session was opened.
 - [x] Keep upstream app names visible in advanced menus.
   - Exit test: no branded entry shadows or hides an upstream app entry.
-  - Verified 2026-11-23: `make menu-policy` scans the common overlay and all three editions, reports 33 branded launchers, 12 native surfaces and 0 upstream app shims, and rejects a shadowing filename, a `Hidden`/`NoDisplay`/`OnlyShowIn`/`NotShowIn` launcher, or an edition-wrong native binary. Menu metadata only; no menu was opened.
+  - Verified 2026-11-23: `make menu-policy` scans the common overlay and the GNOME edition, reports 11 branded launchers, 4 native surfaces and 0 upstream app shims, and rejects a shadowing filename, a `Hidden`/`NoDisplay`/`OnlyShowIn`/`NotShowIn` launcher, or an edition-wrong native binary. Menu metadata only; no menu was opened.
 - [x] Send no-store/no-cache headers from the local preview server.
   - Exit test: every preview response carries `Cache-Control: no-store`, `Pragma: no-cache` and `Expires: 0`.
   - Verified 2026-11-23 on the staged GNOME payload: `make preview-cache` probes seven responses and reports `cache headers: ok`; two tests cover the clean payload and a deliberately removed header. No browser was opened.
@@ -146,8 +145,8 @@ This is the Linux-only queue. It is ordered by dependency, not by date. A task i
   - Exit test: every preloaded app has a menu-accessible help entry.
   - Verified 2026-11-18: `scripts/help_pages.py` writes one page per app README, the stage verifies the index, and the Help menu entry calls `stitchreaperos-help`; `test_help_pages` has 4 passing tests, including one per-app menu entry.
 - [x] Prove the shared keyboard surface (OS-T-006).
-  - Exit test: all 11 user-facing surfaces are visible in the menu and bound to the same accelerator in GNOME, Plasma and Hyprland; a missing, hidden, untracked, unbound or conflicting surface fails the stage.
-  - Verified 2026-11-30: `make keyboard-surface` reports 3 editions and 33 accelerators; `test_keyboard_surface` has 14 tests, including the clean tree and one rejection case per failure mode. Hyprland binds, Plasma `X-KDE-Shortcuts`/KGlobalAccel entries and the GNOME dconf keyfile/profile/hook are declaration-level proof only; no keypress or session was run.
+  - Exit test: all 11 user-facing surfaces are visible in the menu and bound to the same accelerator in GNOME; a missing, hidden, untracked, unbound or conflicting surface fails the stage.
+  - Verified 2026-12-07: `make keyboard-surface` reports 1 edition and 11 accelerators; `test_keyboard_surface` covers the clean tree and each rejection case. The GNOME dconf keyfile/profile/hook are declaration-level proof only; no keypress or session was run.
 - [x] Prove the live-user and installed-autologin boundary (OS-L-016).
   - Exit test: both live boot entries name `stitch`; no installed GDM, SDDM, LightDM or Calamares configuration enables autologin; the Hyprland SDDM autologin component stays live-only; the smoke account stays test-only.
   - Verified 2026-11-30: `make identity-boundary` reports 2 live boot entries, 0 installed autologins, a live-only Hyprland component and a test-only smoke account; `test_identity_boundary` has 16 tests. Source-config inspection only; no ISO, display manager, installer or installed system was run.

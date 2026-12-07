@@ -26,81 +26,45 @@ sudo apt-get install -y --no-install-recommends \
 
 For the smoke runner, also install `qemu-system-x86` and `ovmf`; `make smoke-plan` does not need them. Optional: `qemu-utils`, `shellcheck`, `actionlint`.
 
-The **Hyprland edition** is the only edition that enables `trixie-backports`; `config/auto/config` adds `--backports true` when `config/edition` is `hyprland`. The build host needs network access to Debian’s backports archive, and the package lists must resolve there rather than being copied from a newer Debian suite. The 2026-12-01 index carries `hyprland` 0.55.2+ds-1~bpo13+1; the build note must record the version actually selected.
-
-**The archive alone is not installable.** The backports Release sets
-`NotAutomatic: yes` and `ButAutomaticUpgrades: yes`, so the archive is added at a
-priority below trixie and apt keeps trixie's `libxkbcommon0` 1.7.0-2. The first
-real build stopped in the chroot install with
-`hyprland : Depends: libxkbcommon0 (>= 1.12.3) but 1.7.0-2 is to be installed`.
-The edition therefore also ships
-`config/editions/hyprland/includes.chroot_before_packages/etc/apt/preferences.d/00-hyprland-backports.pref`,
-which pins only `libxkbcommon0`, `libxkbregistry0` and `libxkbcommon-x11-0` to
-`release n=trixie-backports` at priority 500. `stage.py` copies an edition's
-`includes.chroot_before_packages` tree into the stage, and live-build installs it
-before any package. Do not reach for `--apt-options "-t trixie-backports"`: it
-leaks into live-build's own `apt-get update`/`upgrade` (`E: Invalid operation
-trixie-backports`, then an interactive upgrade prompt). Do not pin `Package: *`
-either: a trial build then selected 96 backports packages, including
-`linux-image 7.3.4`, mesa and pipewire, instead of the trixie base this edition
-keeps. The pin selects on the codename because the backports Release names
-`Suite: stable-backports` and `Codename: trixie-backports` and carries no
-`Archive:` field, so `release a=` matches nothing. The real build installed 15
-backports packages; see [`builds/2026-12-04.md`](builds/2026-12-04.md).
+The single GNOME edition builds from **trixie main** only. `config/auto/config` enables no backports archive, so no `trixie-backports` index, apt pin or version workaround is needed. The retired Hyprland edition's backports pin and build note remain under [`builds/2026-12-04.md`](builds/2026-12-04.md) as history, not as a current build path.
 
 ### Package-name verification (2026-12-01)
 
-Every entry in the common and edition `*.list.chroot` files was checked against
-the Debian archive indexes for **trixie 13.8** and **trixie-backports**:
+Every entry in the common and GNOME `*.list.chroot` files was checked against the
+Debian archive index for **trixie 13.8**:
 
 - `https://deb.debian.org/debian/dists/trixie/Release` — Version 13.8, dated 2026-11-21.
-- `https://deb.debian.org/debian/dists/trixie-backports/Release` — dated 2026-12-01.
 - `https://deb.debian.org/debian/dists/<suite>/<component>/binary-amd64/Packages.xz` for `main`, `contrib`, `non-free` and `non-free-firmware`.
 
-All **97 unique names** (101 entries) resolve. 94 are in trixie; only
-`hyprland` 0.55.2+ds-1~bpo13+1, `hyprpolkitagent` 0.1.3-2~bpo13+1 and
-`xdg-desktop-portal-hyprland` 1.4.1-1~bpo13+1 are backports-only, and those
-three are confined to the Hyprland edition. `mako-notifier` 1.10.0-1 is the
-Debian package that provides `/usr/bin/mako`; the invalid `mako` name is not
-used in any suite.
+All **71 unique names** resolve in trixie. No shipped package is backports-only;
+the three that were — `hyprland`, `hyprpolkitagent` and
+`xdg-desktop-portal-hyprland` — left with the retired Hyprland list.
+`mako-notifier` 1.10.0-1 is the Debian package that provides `/usr/bin/mako`; the
+invalid `mako` name is not used.
 
 ### Dependency-closure verification (2026-12-01)
 
 Every package list was resolved through its declared `Pre-Depends` and `Depends`,
-transitively, against the same archive indexes. This is a metadata check: nothing
-was installed, no package was built and no ISO exists.
+transitively, against the trixie 13.8 archive indexes. This is a metadata check:
+nothing was installed, no package was built and no ISO exists.
 
 - `https://deb.debian.org/debian/dists/trixie/Release` — Version 13.8, dated 2026-11-21.
-- `https://deb.debian.org/debian/dists/trixie-backports/Release` — dated 2026-12-01.
 - `https://deb.debian.org/debian/dists/<suite>/<component>/binary-amd64/Packages.xz` for `main`, `contrib`, `non-free` and `non-free-firmware`.
 
-Method: every edition resolves against `trixie`; Hyprland also resolves against
-`trixie-backports`, the same suites `--backports true` enables. Alternative
-dependencies use the first branch that resolves; version constraints use Debian
-version ordering; a virtual dependency is satisfied by a package whose versioned
-`Provides` matches; package selection prefers `trixie` (apt pin 500) over
-`trixie-backports` (pin 100). `Recommends` and `Suggests` are excluded because
-`config/auto/config` passes `--apt-recommends false`.
+Method: the GNOME edition resolves against `trixie`. Alternative dependencies use
+the first branch that resolves; version constraints use Debian version ordering;
+a virtual dependency is satisfied by a package whose versioned `Provides`
+matches. `Recommends` and `Suggests` are excluded because `config/auto/config`
+passes `--apt-recommends false`.
 
 | Edition | Root names | Closure | Clauses | Virtual names | From backports | Unsatisfied |
 |---|---|---|---|---|---|---|
 | GNOME | 70 | 984 | 4,786 | 28 | 0 | 0 |
-| Plasma | 64 | 1,082 | 6,299 | 18 | 0 | 0 |
-| Hyprland | 72 | 975 | 4,648 | 29 | 15 | 0 |
 
-**Unsatisfied dependencies: none in any edition.** Only Hyprland reaches outside
-trixie, for 15 backports packages: `hyprland` 0.55.2+ds-1~bpo13+1,
-`hyprpolkitagent` 0.1.3-2~bpo13+1, `libaquamarine10` 0.11.0-2~bpo13+1,
-`libhyprcursor0` 0.1.14-1~bpo13+1, `libhyprgraphics4` 0.5.1-2~bpo13+1,
-`libhyprlang2` 0.6.8-4~bpo13+2, `libhyprutils10` 0.11.1-1~bpo13+1,
-`libhyprutils12` 0.13.1-2~bpo13+1, `libhyprutils13` 0.14.4-2~bpo13+1,
-`libhyprwire3` 0.3.1-4~bpo13+1, `qml6-module-org-hyprland-style` 0.1.0-1~bpo13+1
-`libxkbcommon0` 1.13.1-1~bpo13+1, `libxkbregistry0` 1.13.1-1~bpo13+1,
-`libxkbcommon-x11-0` 1.13.1-1~bpo13+1 and
-`xdg-desktop-portal-hyprland` 1.4.1-1~bpo13+1. The three xkbcommon names are
-the ones this pass left out: it preferred trixie wherever a version satisfied the
-constraint, while a real 2026-12-04 build installed the backports `libxkbcommon0`
-and with it all 15. GNOME and Plasma select no backports package.
+**Unsatisfied dependencies: none.** No shipped package comes from outside
+trixie, so there is no backports archive or pin in the current path. The former
+Plasma and Hyprland rows described editions retired on 2026-12-07; their build
+records remain under [`builds/`](builds/).
 
 The resolver was falsified against known negatives before the run: a non-existent
 name, a version above every candidate and a wrong versioned `Provides` all fail,
@@ -108,22 +72,11 @@ while real packages and the virtual names resolve (`default-logind` via
 `libpam-systemd`, `localsearch` via `tracker-miner-fs`/`tracker-extract`,
 `libndr6` via `samba-libs`, `qt6-base-private-abi` via `libqt6core6t64`).
 
-A Recommends-inclusive pass, which is **not** what the image does, reports three
-unavailable names: `wsdd` (via `gvfs-backends`), `touchegg` (via `cinnamon`) and
-`software-properties-qt` (via `plasma-discover`). None exists in trixie or
-trixie-backports and nothing provides them; `--apt-recommends false` keeps them
-out of the image.
-
 Limits: this proves declared dependency metadata resolves in the named indexes on
 amd64. It does not prove installability — `Conflicts`/`Breaks`, file conflicts,
 maintainer scripts, free space and the `trixie` security/update suites are not
 resolved, recommends are out of scope, and no package was installed, no image was
-built and no session was run. A later real build (2026-12-04) did install the
-chroot and build the Hyprland ISO; it needed the pin above, so this pass's `0
-unsatisfied` did not by itself make the edition installable. See
-[`builds/2026-12-04.md`](builds/2026-12-04.md).
-
-The current Cloud workspace is **not** a Debian build host: it has no root and no live-build/debootstrap toolchain, so `lb build` cannot run here. `/dev/kvm` is readable, and QEMU 8.2.2 plus OVMF from `.tools` booted the Hyprland ISO under BIOS; the squashfs was built in a KVM guest and the ISO was reassembled with a host-side `xorriso`. Staging and recipe tests run here; `lb build` does not. The OS-T ledger is 24 of 40 done, 2 partial and 14 open/blocked, re-derived 2026-12-03 (30 stated rows at 24 done, 2 partial and 4 open; OS-T-031–OS-T-040 have no State column and are open by derivation); a closed row names the test or target below that covers it, and an open row names the missing session, build host, root system or installer.
+built and no session was run.
 
 ## Commands
 
@@ -132,10 +85,8 @@ cd linux
 
 make check                 # recipe + staging tests, no root
 make browser-test          # headless QAZ route, tab, and workflow check
-make stage                 # stage all editions under build/
+make stage                 # stage the GNOME edition under build/
 make stage-gnome
-make stage-plasma
-make stage-hyprland
 make payload-deb           # build the staged payload .deb; no root
 make payload-deps          # audit .deb dependencies against the shared base
 make payload-uninstall     # prove the .deb file list leaves no unit, launcher or payload
@@ -153,16 +104,14 @@ make hardware-report       # collect a local hardware/boot report; no root
 make payload-manifest      # two build comparison + dist/build-manifest.json
 make known-issues          # regenerate docs/known-issues.md from the roadmap
 make iso-check             # exit 0 only on a root Debian 13.8 host with the tools; exit 2 otherwise
-make iso-gnome             # build GNOME live/install ISO
-make iso-plasma            # build Plasma live/install ISO
-make iso-hyprland          # build Hyprland live/install ISO
+make iso-gnome             # build the GNOME live/install ISO
 make smoke-plan            # print the ISO smoke matrix; no ISO needed
 make evidence              # print the current evidence level for every phase
 make status                # stage GNOME and check host/catalog/apps/versions
 make status-json           # the same report as schema-1 JSON with tool inventory
 make doctor                # diagnose a broken payload with one fix per failure
 make launcher-contract     # check stable launcher ids and the nine primary surfaces
-make keyboard-surface      # prove all three editions bind the shared keyboard surface
+make keyboard-surface      # prove the GNOME edition binds the shared keyboard surface
 make identity-boundary     # prove the live user and installed-autologin boundary
 make smoke                 # BIOS/UEFI boot -> offline Calamares -> first boot
 make verify                # inspect images, sidecars and volume labels (needs xorriso)
@@ -195,38 +144,33 @@ terminal, gem, academy, vera, files, notes, settings, browser) must exist. It al
 covers the per-app help entries generated at stage time. This proves menu metadata,
 not that a desktop menu rendered or a launcher started a program.
 
-`make keyboard-surface` reads `config/keyboard-surface.json` and checks the same
-11 user-facing surfaces in all three editions: shell, terminal, Gem, QAZ
-Academy, Vera, Files, Notes, Settings, Browser, Help and installer. Each must be
-visible in the menu, carry a unique accelerator, and agree with the edition's
-native source: Hyprland `bind` lines, Plasma `X-KDE-Shortcuts` plus a
-`/usr/share/kglobalaccel` registration copy, and the GNOME system dconf keyfile
-with its `system-db:local` profile and executable `dconf update` hook. A missing
-or hidden entry, an untracked visible launcher, an absent or conflicting
-accelerator, a wrong command, or an edition whose menu launcher/package is
-missing fails; `make stage`, `make stage-gnome`, `make stage-plasma` and
-`make stage-hyprland` run it before staging. It reports 3 editions, 11 surfaces
-and 33 accelerators. This is declaration-level proof only: no keypress, menu
-traversal, display manager or desktop session was run, and `dconf update` itself
-runs only on a real Debian build host.
+`make keyboard-surface` reads `config/keyboard-surface.json` and checks the 11
+user-facing surfaces in the GNOME edition: shell, terminal, Gem, QAZ Academy,
+Vera, Files, Notes, Settings, Browser, Help and installer. Each must be visible
+in the menu, carry a unique accelerator, and agree with the GNOME system dconf
+keyfile, its `system-db:local` profile and its executable `dconf update` hook. A
+missing or hidden entry, an untracked visible launcher, an absent or conflicting
+accelerator, a wrong command, or a missing menu launcher/package fails;
+`make stage` and `make stage-gnome` run it before staging. It reports 1 edition,
+11 surfaces and 11 accelerators. This is declaration-level proof only: no
+keypress, menu traversal, display manager or desktop session was run, and
+`dconf update` itself runs only on a real Debian build host.
 
-`make identity-boundary` reads the live-build boot parameters, the shipped GDM,
-SDDM, LightDM and Calamares configuration, and the Hyprland live-only SDDM
-component. It requires both live boot entries to set `username=stitch` and
-`hostname=stitchreaperos`, rejects any installed-system automatic or timed login
-(including `doAutologin: true`), rejects a live-only component copied outside
-`lib/live/config`, and requires the disposable smoke account to remain test-only.
-`make stage`, `make stage-gnome`, `make stage-plasma` and `make stage-hyprland`
-run it before staging. This is source-config inspection only: no ISO, display
-manager, installer or installed system was run.
+`make identity-boundary` reads the live-build boot parameters and the shipped
+GDM, SDDM, LightDM and Calamares configuration. It requires both live boot
+entries to set `username=stitch` and `hostname=stitchreaperos`, rejects any
+installed-system automatic or timed login (including `doAutologin: true`), and
+requires the disposable smoke account to remain test-only. `make stage` and
+`make stage-gnome` run it before staging. This is source-config inspection only:
+no ISO, display manager, installer or installed system was run.
 
-`make menu-policy` runs `scripts/menu_policy.py` over the common overlay and all
-three edition overlays. It rejects a branded entry that shadows a known upstream
-application desktop id, sets `Hidden`, `NoDisplay`, `OnlyShowIn` or `NotShowIn`,
-or points a native surface at another edition's binary. It reports 33 branded
-launchers, 12 native surfaces and 0 upstream app shims across GNOME, Plasma and
-Hyprland. The one non-application exception, the hidden Debian Calamares alias,
-must exec the branded installer. This is source metadata; no menu was opened.
+`make menu-policy` runs `scripts/menu_policy.py` over the common overlay and
+the GNOME edition overlay. It rejects a branded entry that shadows a known
+upstream application desktop id, sets `Hidden`, `NoDisplay`, `OnlyShowIn` or
+`NotShowIn`, or points a native surface at another edition's binary. It reports
+11 branded launchers, 4 native surfaces and 0 upstream app shims. The one
+non-application exception, the hidden Debian Calamares alias, must exec the
+branded installer. This is source metadata; no menu was opened.
 
 `make preview-cache` runs `scripts/cache_headers.py` against the staged payload.
 It starts `desktop/host.py` on `127.0.0.1` with an ephemeral port and probes `/`,
@@ -273,8 +217,7 @@ and the installer's locale page is not exercised.
 file per group, the files in manifest order, a non-empty list, every declared
 required anchor and no package shared with another group. An undeclared file, an empty group, a missing group, an out-of-order manifest, a
 moved required package, a duplicate package or a missing group entry fails. It reports 9 groups, 54 packages, 20 required anchors and 0 duplicates.
-`make stage`, `make stage-gnome`, `make stage-plasma` and `make stage-hyprland` run
-it before staging. Source-level only: no package is installed and no image is built.
+`make stage` and `make stage-gnome` run it before staging. Source-level only: no package is installed and no image is built.
 
 `make package-removal` runs `scripts/package_removal.py --self-check` over
 `config/package-removal.json` and the package lists. The record names nine
@@ -283,7 +226,7 @@ protected capabilities — `python3`, `chromium`, `xdg-utils`, `systemd`,
 each with a file or hook in this tree that fails without it. Every other package
 is removed from a disposable copy of the lists and the ledger, and
 `package_ledger.validate` is re-run on that copy; a one-sided edit (list only or
-ledger only) fails. It reports 97 packages, 9 protected and 88 removable
+ledger only) fails. It reports 71 packages, 9 protected and 62 removable
 simulations. Recipe-level only: no `apt`/`dpkg` removal, no ISO rebuild and no
 session; the procedure is [`07_PACKAGE_REMOVAL.md`](07_PACKAGE_REMOVAL.md).
 
@@ -369,12 +312,12 @@ no browser was opened.
 ## Minimal variant proposal
 
 `make minimal-variant` validates `config/minimal-variant.json` against the
-97-package ledger and the nine protected capabilities. The proposal is GNOME
-only, targets 2,048 MB RAM and 8 GB disk, removes six optional packages
+71-package ledger and the nine protected capabilities. The proposal is GNOME
+only, targets 2,048 MB RAM and 8 GB disk, removes five optional packages
 (`gnome-backgrounds`, `gnome-disk-utility`, `gnome-system-monitor`, `loupe`,
-`plymouth-themes`, `sddm`), adds nothing, and leaves 90 packages. It reports
-`minimal variant: ok (GNOME; 2,048 MB RAM target; 8 GB disk; 97 base packages;
-6 removed; 91 remaining; 9 protected capabilities retained; 0 added; no image)`.
+`plymouth-themes`), adds nothing, and leaves 66 packages. It reports
+`minimal variant: ok (GNOME; 2,048 MB RAM target; 8 GB disk; 71 base packages;
+5 removed; 66 remaining; 9 protected capabilities retained; 0 added; no image)`.
 It refuses a protected package, an unknown package, an addition, or a proposal
 that claims a tested memory limit. This is a document-only proposal: the
 current lists are unchanged and no image, session, installer or hardware was
@@ -420,9 +363,9 @@ display-manager autostart or hardware run exists. The design is
 
 `make payload-deps` builds the `.deb`, then reads its `Pre-Depends` and `Depends`
 fields with `dpkg-deb -f` and requires every entry to resolve from
-`config/common/package-lists` — the packages present on all three editions. An
-edition-only dependency is rejected because the package must install on GNOME,
-Plasma and Hyprland alike. It reports the dependency, the resolving package and
+`config/common/package-lists` — the packages present in the shared base. An
+edition-only dependency is rejected because the payload package must install on
+the GNOME edition. It reports the dependency, the resolving package and
 the shared-base count, then exits 0 only for `dependency audit: ok`. This is a
 metadata audit: it does not install the package, resolve apt versions, or prove
 the package can be fetched.
@@ -462,10 +405,10 @@ The dependency is test-only and is not staged into the image. `make check` disco
 - Package lists are syntactically valid, non-empty, and free of obvious duplicates.
 - Every migration source exists and every installed target is inside `/opt/stitchreaperos`.
 - Every app launcher parses, has the required desktop-entry keys, and carries a unique `X-StitchReaper-Id`; the nine primary surfaces exist and a missing or duplicate id fails the contract.
-- Both live boot entries use `username=stitch` and `hostname=stitchreaperos`; no installed GDM, SDDM, LightDM or Calamares configuration enables autologin; the Hyprland SDDM component stays live-only; the smoke account stays test-only.
-- Edition launchers use the correct file manager/editor/settings binary.
+- Both live boot entries use `username=stitch` and `hostname=stitchreaperos`; no installed GDM, SDDM, LightDM or Calamares configuration enables autologin; the smoke account stays test-only.
+- GNOME launchers use the expected `nautilus`, `gnome-text-editor` and `gnome-control-center` binaries.
 - Branding files, Calamares descriptor, Plymouth files, service unit, and wrappers exist.
-- All three editions stage into separate temporary trees.
+- The GNOME edition stages into a temporary tree.
 - The staged host runs its own `--check` from the staged layout and sees the catalog.
 - The staged host serves `/api/state`, `/api/gem`, the reference shell, Gem, and QAZ Academy over HTTP; server paths outside the allowed roots return 404.
 - When Playwright and Chromium are installed, headless Chromium loads `/qaz-academy` from a disposable stage and exercises all four navigation tabs, search, the lesson dialog, progress persistence across a reload, and art export. This is separate from ISO/session verification; see “Staged QAZ browser check” above.
@@ -490,25 +433,23 @@ The dependency is test-only and is not staged into the image. `make check` disco
 
 Run these on the build host and record results in `docs/builds/YYYY-MM-DD.md`. The automated subset is described in [`06_SMOKE_TEST.md`](06_SMOKE_TEST.md); do not replace a blank manual row with a claim from a dry run.
 
-| Test | GNOME | Plasma | Hyprland | Evidence |
-| --- | --- | --- | --- | --- |
-| ISO generated and checksum verified | ☐ | ☐ | ☐ | file list + sha256 |
-| BIOS boot to live desktop | ☐ | ☐ | ☐ | QEMU screenshot |
-| UEFI/OVMF boot to live desktop | ☐ | ☐ | ☐ | QEMU screenshot |
-| Plymouth theme visible | ☐ | ☐ | ☐ | boot screenshot |
-| Display manager login | ☐ | ☐ | ☐ | screenshot |
-| Calamares starts from live session | ☐ | ☐ | ☐ | screenshot |
-| Install to blank disk succeeds | ☐ | ☐ | ☐ | installer log |
-| Installed disk boots | ☐ | ☐ | ☐ | QEMU screenshot |
-| Network (virtio) works | ☐ | ☐ | ☐ | `ip addr`, browser |
-| Audio device appears | ☐ | ☐ | ☐ | `wpctl status` |
-| StitchRIP opens | ☐ | ☐ | ☐ | screenshot |
-| Gem opens and `7+8=15` | ☐ | ☐ | ☐ | screenshot |
-| QAZ Academy works offline | ☐ | ☐ | ☐ | screenshot |
-| Vera opens and exits cleanly | ☐ | ☐ | ☐ | terminal transcript |
-| No console errors in the session journal | ☐ | ☐ | ☐ | `journalctl -b` excerpt |
-
-The Hyprland column includes the backports package resolution and must confirm that SDDM selects `hyprland.desktop`, not a fallback session.
+| Test | GNOME | Evidence |
+| --- | --- | --- |
+| ISO generated and checksum verified | ☐ | file list + sha256 |
+| BIOS boot to live desktop | ☐ | QEMU screenshot |
+| UEFI/OVMF boot to live desktop | ☐ | QEMU screenshot |
+| Plymouth theme visible | ☐ | boot screenshot |
+| Display manager login | ☐ | screenshot |
+| Calamares starts from live session | ☐ | screenshot |
+| Install to blank disk succeeds | ☐ | installer log |
+| Installed disk boots | ☐ | QEMU screenshot |
+| Network (virtio) works | ☐ | `ip addr`, browser |
+| Audio device appears | ☐ | `wpctl status` |
+| StitchRIP opens | ☐ | screenshot |
+| Gem opens and `7+8=15` | ☐ | screenshot |
+| QAZ Academy works offline | ☐ | screenshot |
+| Vera opens and exits cleanly | ☐ | terminal transcript |
+| No console errors in the session journal | ☐ | `journalctl -b` excerpt |
 
 ## QEMU examples
 
@@ -521,7 +462,7 @@ qemu-system-x86_64 -m 4096 -smp 2 -enable-kvm \
 # UEFI (OVMF path varies)
 qemu-system-x86_64 -m 4096 -smp 2 -enable-kvm \
   -bios /usr/share/OVMF/OVMF_CODE.fd \
-  -drive file=dist/stitchreaperos-linux-plasma-0.1.0-amd64.iso,media=cdrom,readonly=on \
+  -drive file=dist/stitchreaperos-linux-gnome-0.1.0-amd64.iso,media=cdrom,readonly=on \
   -boot d
 ```
 

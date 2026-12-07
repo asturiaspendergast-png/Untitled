@@ -29,7 +29,7 @@ from pathlib import Path
 from session_evidence import FIRMWARE, ITEMS, MIN_SCREENSHOT_BYTES, PNG_MAGIC
 
 LINUX = Path(__file__).resolve().parents[1]
-EDITIONS = ("gnome", "plasma", "hyprland")
+EDITIONS = ("gnome",)
 E4_BUNDLE = re.compile(
     rf"^\d{{4}}-\d{{2}}-\d{{2}}-({'|'.join(EDITIONS)})"
     rf"-({'|'.join(FIRMWARE)})-e4$"

@@ -430,7 +430,7 @@ def extract(deb: Path, destination: Path) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the StitchReaperOS payload .deb.")
-    parser.add_argument("--edition", default="gnome", choices=("gnome", "plasma", "hyprland"))
+    parser.add_argument("--edition", default="gnome", choices=("gnome",))
     parser.add_argument("--stage-root", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument(

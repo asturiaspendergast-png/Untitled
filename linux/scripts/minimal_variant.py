@@ -21,7 +21,7 @@ import package_removal
 LINUX = Path(__file__).resolve().parent.parent
 CONFIG = LINUX / "config"
 PROPOSAL = CONFIG / "minimal-variant.json"
-EDITIONS = ("gnome", "plasma", "hyprland")
+EDITIONS = ("gnome",)
 FIRMWARE = ("bios", "uefi")
 
 

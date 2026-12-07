@@ -12,6 +12,3 @@ do
   ln -sf "/usr/share/applications/${entry}" "/etc/skel/Desktop/${entry}"
 done
 
-if [ -f /etc/skel/.config/plasma-workspace/env/stitchreaperos-wallpaper.sh ]; then
-  chmod 0755 /etc/skel/.config/plasma-workspace/env/stitchreaperos-wallpaper.sh
-fi

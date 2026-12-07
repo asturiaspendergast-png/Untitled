@@ -3,7 +3,7 @@ KEYBOARD_SURFACE_ROOT ?= .
 IDENTITY_BOUNDARY_ROOT ?= .
 SESSION_BUNDLE ?= ../applications/evidence/$(shell date -u +%Y-%m-%d)-gnome-uefi-e4
 
-.PHONY: help check test browser-test stage stage-gnome stage-plasma stage-hyprland payload-deb payload-deps payload-uninstall payload-manifest apt-repo docs-bundle welcome-page minimal-variant recovery-design package-groups package-ledger package-removal hardware-report known-issues launcher-contract keyboard-surface identity-boundary menu-policy preview-cache loopback-only payload-budget locale-defaults font-coverage licence-audit iso-check iso-gnome iso-plasma iso-hyprland smoke-plan evidence status status-json doctor session-evidence smoke clean verify
+.PHONY: help check test browser-test stage stage-gnome payload-deb payload-deps payload-uninstall payload-manifest apt-repo docs-bundle welcome-page minimal-variant recovery-design package-groups package-ledger package-removal hardware-report known-issues launcher-contract keyboard-surface identity-boundary menu-policy preview-cache loopback-only payload-budget locale-defaults font-coverage licence-audit iso-check iso-gnome smoke-plan evidence status status-json doctor session-evidence smoke clean verify
 
 help:
 	@echo "make check          recipe, staging, and optional browser tests (no root)"
@@ -11,8 +11,6 @@ help:
 	@echo "make browser-test   headless QAZ route/tab check (Playwright + Chromium)"
 	@echo "make stage           stage all editions under build/"
 	@echo "make stage-gnome     stage the GNOME edition only"
-	@echo "make stage-plasma    stage the Plasma edition only"
-	@echo "make stage-hyprland  stage the Hyprland edition only"
 	@echo "make payload-deb    build the staged payload .deb (no root)"
 	@echo "make payload-deps   audit .deb dependencies against the shared base"
 	@echo "make payload-uninstall prove removing the .deb leaves no unit, launcher or payload"
@@ -39,8 +37,6 @@ help:
 	@echo "make licence-audit  prove every shipped package has a licence declaration"
 	@echo "make iso-check       report missing build-host prerequisites, incl. a non-13.8 host (exit 2 when blocked)"
 	@echo "make iso-gnome       build the GNOME live/install ISO (root + live-build)"
-	@echo "make iso-plasma      build the Plasma live/install ISO (root + live-build)"
-	@echo "make iso-hyprland    build the Hyprland live/install ISO (root + live-build)"
 	@echo "make smoke-plan     print the ISO smoke matrix without booting"
 	@echo "make evidence       print the current evidence level for every phase"
 	@echo "make session-evidence  validate a G-L4 session bundle (SESSION_BUNDLE=<dir>)"
@@ -68,7 +64,7 @@ stage:
 	$(PY) scripts/package_groups.py
 	$(PY) scripts/keyboard_surface.py
 	$(PY) scripts/identity_boundary.py
-	$(PY) scripts/stage.py --edition all
+	$(PY) scripts/stage.py --edition gnome
 	$(PY) scripts/payload_budget.py --stage build/gnome/config/includes.chroot
 	$(PY) scripts/locale_defaults.py --stage build/gnome/config/includes.chroot
 	$(PY) scripts/font_coverage.py --report
@@ -83,18 +79,6 @@ stage-gnome:
 	$(PY) scripts/locale_defaults.py --stage build/gnome/config/includes.chroot
 	$(PY) scripts/font_coverage.py --report
 	$(PY) scripts/licence_audit.py --report
-
-stage-plasma:
-	$(PY) scripts/package_groups.py
-	$(PY) scripts/keyboard_surface.py
-	$(PY) scripts/identity_boundary.py
-	$(PY) scripts/stage.py --edition plasma
-
-stage-hyprland:
-	$(PY) scripts/package_groups.py
-	$(PY) scripts/keyboard_surface.py
-	$(PY) scripts/identity_boundary.py
-	$(PY) scripts/stage.py --edition hyprland
 
 payload-deb:
 	$(PY) scripts/payload_deb.py --edition gnome
@@ -174,12 +158,6 @@ iso-check:
 iso-gnome:
 	$(PY) scripts/build.py iso --edition gnome
 
-iso-plasma:
-	$(PY) scripts/build.py iso --edition plasma
-
-iso-hyprland:
-	$(PY) scripts/build.py iso --edition hyprland
-
 smoke-plan:
 	$(PY) scripts/smoke_iso.py --plan
 
@@ -203,8 +181,6 @@ smoke:
 
 verify:
 	$(PY) scripts/build.py verify --edition gnome
-	$(PY) scripts/build.py verify --edition plasma
-	$(PY) scripts/build.py verify --edition hyprland
 
 clean:
 	rm -rf build dist

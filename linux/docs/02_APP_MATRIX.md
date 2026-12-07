@@ -4,21 +4,21 @@ The personality comes from **selection, naming, defaults and integration**, not 
 
 ## Included by default
 
-| Menu name | Technical surface | GNOME package / launcher | Plasma package / launcher | Hyprland package / launcher | State |
-| --- | --- | --- | --- | --- | --- |
-| **StitchReaperOS** | reference HTML shell | `stitchreaperos-open shell` | same | same | staged |
-| **StitchRIP** | real terminal | `stitchrip` | same | same | staged |
-| **Gem** | calculator + topology | `stitchreaperos-open gem` | same | same | staged |
-| **QAZ Academy** | offline explorer | `stitchreaperos-open academy` | same | same | staged |
-| **Vera Bishop** | Python terminal surface | `vera-bishop` | same | same | staged |
-| **Reaper Files** | files | `nautilus` | `dolphin` | `thunar` | staged |
-| **Reaper Notes** | text | `gnome-text-editor` | `kate` | `mousepad` | staged |
-| **Reaper Settings** | settings | `gnome-control-center` | `systemsettings` | `gnome-control-center` | staged |
-| **Reaper Browser** | web | `chromium` | `chromium` | `chromium` | staged |
+| Menu name | Technical surface | GNOME package / launcher | State |
+| --- | --- | --- | --- |
+| **StitchReaperOS** | reference HTML shell | `stitchreaperos-open shell` | staged |
+| **StitchRIP** | real terminal | `stitchrip` | staged |
+| **Gem** | calculator + topology | `stitchreaperos-open gem` | staged |
+| **QAZ Academy** | offline explorer | `stitchreaperos-open academy` | staged |
+| **Vera Bishop** | Python terminal surface | `vera-bishop` | staged |
+| **Reaper Files** | files | `nautilus` | staged |
+| **Reaper Notes** | text | `gnome-text-editor` | staged |
+| **Reaper Settings** | settings | `gnome-control-center` | staged |
+| **Reaper Browser** | web | `chromium` | staged |
 
 `staged` means the source, installed target, desktop entry, and launcher contract are present and covered by staging tests. It does **not** mean the application has been launched in a Linux session. None of these entries has Linux runtime proof yet.
 
-`stitchreaperos-open` is the only shared app launcher. It starts or reuses the loopback host, then opens Chromium in app mode. Native apps are launched directly; there is no wrapper around Nautilus or Dolphin that could drift from the installed version.
+`stitchreaperos-open` is the only shared app launcher. It starts or reuses the loopback host, then opens Chromium in app mode. Native apps are launched directly; there is no wrapper around Nautilus that could drift from the installed version.
 
 ## What is deliberately absent
 
@@ -30,7 +30,7 @@ The personality comes from **selection, naming, defaults and integration**, not 
 ## Personality rules
 
 1. **Straight to the point.** Launchers open a task, not a hub with three steps. The reference shell is one entry; individual apps remain reachable directly.
-2. **No duplicate authority.** GNOME, Plasma, and Hyprland own the session; the upstream settings application owns system settings. StitchReaper owns its own apps and local payload.
+2. **No duplicate authority.** GNOME owns the session; the upstream settings application owns system settings. StitchReaper owns its own apps and local payload.
 3. **Offline first.** Gem, QAZ Academy, and the reference shell work from `127.0.0.1`; no account or network is required.
 4. **Quiet branding.** Names and launcher descriptions carry the identity. Do not plaster the wallpaper over every app or replace system icons wholesale.
 5. **Reduced surface, not reduced capability.** Files, notes, settings and browser are present; the reduction is in what is installed by default, not in hidden functionality.
@@ -44,7 +44,7 @@ Upstream apps may still appear under their original names in advanced menus. Rem
 ## App acceptance
 
 - Every launcher has a valid `Type=Application`, `Name`, `Exec`, and `Categories`.
-- Every launcher is edition-appropriate: no `dolphin` on GNOME, no `nautilus` on Plasma, and no GNOME/Plasma file manager on Hyprland.
+- Every launcher is edition-appropriate: the GNOME edition ships `nautilus`, `gnome-text-editor` and `gnome-control-center`, never a KDE or Hyprland binary.
 - Every StitchReaper launcher points at an executable installed in the image.
 - No launcher starts a network service or binds beyond loopback.
 - Opening Gem, QAZ Academy, and the shell with the network physically disconnected must still work.

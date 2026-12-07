@@ -20,9 +20,9 @@ class MinimalVariantTests(unittest.TestCase):
         self.assertEqual(result["edition"], "gnome")
         self.assertEqual(result["ram_mb"], 2048)
         self.assertEqual(result["disk_gb"], 8)
-        self.assertEqual(result["base_packages"], 97)
-        self.assertEqual(result["removed"], 6)
-        self.assertEqual(result["remaining"], 91)
+        self.assertEqual(result["base_packages"], 71)
+        self.assertEqual(result["removed"], 5)
+        self.assertEqual(result["remaining"], 66)
         self.assertEqual(result["protected"], 9)
         self.assertEqual(result["added"], 0)
 

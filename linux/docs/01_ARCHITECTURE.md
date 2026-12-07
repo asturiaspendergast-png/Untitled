@@ -5,7 +5,7 @@
 ```text
 linux/
 ├── config/common/          live-build base: packages, hooks, shared overlay
-├── config/editions/        GNOME, Plasma, or Hyprland package list + edition overlay
+├── config/editions/        GNOME package list + edition overlay
 ├── branding/               identity, Calamares, Plymouth, images
 ├── overlay/                files copied into the live/installed root
 ├── migration/manifest.json source → /opt/stitchreaperos mapping
@@ -38,22 +38,20 @@ firmware (BIOS or UEFI)
           └─ squashfs root + writable tmpfs overlay
               ├─ Plymouth branded boot
               └─ display manager
-                  ├─ GNOME edition: GDM → GNOME Shell
-                  ├─ Plasma edition: SDDM → Plasma
-                  └─ Hyprland edition: SDDM → Hyprland
+                  └─ GNOME edition: GDM → GNOME Shell
                       └─ Calamares available from the menu
                           └─ install to disk
                               └─ first boot of the installed system
 ```
 
-The live user is `stitch` (set by the live boot parameters). The installed account is created by Calamares; the live account is not copied into the installed system. Live autologin is provided by `live-config`, not by a hardcoded installed-system autologin. Debian’s stock SDDM component only knows the Plasma and LXQt sessions, so the Hyprland edition adds a live-only `lib/live/config/0086-hyprland-sddm` component that selects `hyprland.desktop`. It runs only under `live-config`; the installed system gets no autologin from it. `make identity-boundary` enforces this source boundary: both live boot entries must name `stitch`, installed GDM/SDDM/LightDM/Calamares autologin declarations are rejected, and the live-only Hyprland component cannot be copied into an installed path. The disposable smoke account remains test-only.
+The live user is `stitch` (set by the live boot parameters). The installed account is created by Calamares; the live account is not copied into the installed system. Live autologin is provided by `live-config`, not by a hardcoded installed-system autologin. `make identity-boundary` enforces this source boundary: both live boot entries must name `stitch`, and installed GDM/SDDM/LightDM/Calamares autologin declarations are rejected. The disposable smoke account remains test-only.
 
 ## Session and app model
 
-The desktop session is GNOME, Plasma, or Hyprland. GNOME and Plasma use their upstream shells; Hyprland uses the upstream tiling Wayland compositor. StitchReaperOS is a set of applications and a local host on top of that session, not a replacement compositor.
+The desktop session is GNOME, with GDM and the upstream GNOME Shell. StitchReaperOS is a set of applications and a local host on top of that session, not a replacement compositor.
 
 ```text
-GNOME / Plasma / Hyprland
+GNOME
   └─ StitchReaper launcher (stitchreaperos-open)
       ├─ local host on 127.0.0.1:8788
       │   ├─ reference shell (desktop/index.html)
@@ -81,7 +79,7 @@ The host is read-only. It serves only the staged payload, never arbitrary filesy
 | StitchReaper payload | `/opt/stitchreaperos/` | migration stage |
 | Local host | `/usr/lib/systemd/user/stitchreaperos-host.service` | overlay |
 | App launchers | `/usr/share/applications/stitchreaperos-*.desktop` | overlay |
-| Session defaults | `/etc/skel/`, `/etc/dconf/`, GDM greeter config, Hyprland/Waybar config | overlay |
+| Session defaults | `/etc/skel/`, `/etc/dconf/`, GDM greeter config | overlay |
 | Build products | `linux/build/`, `linux/dist/` | scripts, ignored |
 
 ## Authority boundaries
