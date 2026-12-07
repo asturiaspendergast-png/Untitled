@@ -194,8 +194,10 @@ and requires one row in `config/payload-budget.json` per entry, with a byte cap
 and a reason; a component over its cap, a total over the total cap, an entry with
 no row, a row with no entry, or component caps that add up above the total all
 fail. `make stage` and `make stage-gnome` run it after staging, so an over-budget
-stage exits non-zero. It reports 32,424,726 bytes in 864 files across 11
-components against a 34,000,000-byte total. It measures the staged payload only;
+stage exits non-zero. It reports 27,142,608 bytes in 786 files across 11
+components against a 34,000,000-byte total. Staging skips anything git ignores
+(the Godot editor cache under `godot_project/`), so a fresh clone and a used
+working tree stage the same payload. It measures the staged payload only;
 it says nothing about the ISO, and it does not prove the payload runs.
 
 `make locale-defaults` stages GNOME, then runs `scripts/locale_defaults.py`
