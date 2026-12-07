@@ -15,6 +15,7 @@ from __future__ import annotations
 import codecs
 from typing import Callable
 
+from .mouse import MouseEvent, MouseMode
 from .screen import Screen
 
 #: What this parser implements. Anything else is ignored, never guessed at.
@@ -22,7 +23,8 @@ SUPPORTED = (
     "C0: BEL BS HT LF VT FF CR SO SI",
     "ESC: 7 8 D E M c \\",
     "CSI: A B C D E F G H f d G ` J K L M P @ S T X m n c h l r s u g Z",
-    "CSI private: ?1 ?6 ?7 ?25 ?47 ?1047 ?1049 ?1000-?1006 ?2004",
+    "CSI private: ?1 ?6 ?7 ?25 ?47 ?1047 ?1049 ?2004",
+    "Mouse: ?1000 ?1002 ?1003 tracking, ?1005 ?1006 ?1015 encoding",
     "Modes: 4 (insert, IRM); 20 (LNM) accepted and ignored",
     "Tabs: HT, ESC H set, CSI g clear (0, 3), CSI Z backward",
     "SGR: 0 1 2 3 4 5 7 9 21-29 30-37 39 40-47 49 90-97 100-107 38;5 48;5 38;2 48;2",
@@ -42,11 +44,14 @@ class AnsiParser:
         on_title: Callable[[str], None] | None = None,
         on_reply: Callable[[str], None] | None = None,
         on_bell: Callable[[], None] | None = None,
+        on_mouse: Callable[[MouseEvent], None] | None = None,
     ) -> None:
         self.screen = screen
         self.on_title = on_title
         self.on_reply = on_reply
         self.on_bell = on_bell
+        self.on_mouse = on_mouse
+        self.mouse = MouseMode()
         self._state = "ground"
         self._buffer = ""
         self._decoder = codecs.getincrementaldecoder("utf-8")("replace")
@@ -59,6 +64,19 @@ class AnsiParser:
     def feed(self, text: str) -> None:
         for ch in text:
             self._consume(ch)
+
+    def feed_input(self, text: str) -> list[MouseEvent]:
+        """Decode host mouse reports; the bytes still go to the child.
+
+        This is the input side, not the child's output stream: a report like
+        ``ESC [ < 0 ; 3 ; 5 M`` arrives when the user clicks, and the child
+        that enabled reporting is the one that must receive it unchanged.
+        """
+        events = self.mouse.decode(text)
+        if self.on_mouse is not None:
+            for event in events:
+                self.on_mouse(event)
+        return events
 
     def flush(self) -> None:
         """Drop a half-received sequence. Called when a session ends."""
@@ -286,6 +304,8 @@ class AnsiParser:
     def _set_private(self, params: list[int], enabled: bool) -> None:
         screen = self.screen
         for mode in params:
+            if self.mouse.set_mode(mode, enabled):
+                continue
             if mode == 25:
                 screen.cursor_visible = enabled
             elif mode == 7:
@@ -295,9 +315,10 @@ class AnsiParser:
                     screen.enter_alternate_screen()
                 else:
                     screen.leave_alternate_screen()
-            # 1 (application cursor keys), 6 (origin), 1000-1006 (mouse),
-            # 2004 (bracketed paste) and 12 (cursor blink) are tracked by the
-            # protocol but change nothing in a cell grid, so they are ignored.
+            # 1 (application cursor keys), 6 (origin), 2004 (bracketed
+            # paste) and 12 (cursor blink) are tracked by the protocol but
+            # change nothing in a cell grid, so they are ignored. The mouse
+            # modes are handled above by MouseMode.
 
     def _set_modes(self, params: list[int], enabled: bool) -> None:
         # ANSI mode 4 (IRM) inserts instead of overwriting. Mode 20 (LNM)

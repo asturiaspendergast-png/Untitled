@@ -24,6 +24,7 @@ import time
 from pathlib import Path
 
 from .ansi import AnsiParser
+from .mouse import MouseEvent
 from .paste import PasteFilter
 from .screen import Cell, Screen
 from .session import IS_WINDOWS, Session, open_session
@@ -99,6 +100,8 @@ class Terminal:
             on_reply=session.write,
         )
         self.dirty = True
+        #: The last 64 decoded mouse reports, oldest first, for the chrome.
+        self.mouse_events: list[MouseEvent] = []
         self.transcript_path = str(transcript) if transcript else None
         self._transcript = None
         if transcript:
@@ -136,6 +139,12 @@ class Terminal:
         self.dirty = True
 
     def write(self, data: bytes) -> None:
+        # Keep the model's copy of any mouse reports, then forward every byte:
+        # the child that asked for reporting still owns the real input stream.
+        for event in self.parser.feed_input(data.decode("utf-8", "replace")):
+            self.mouse_events.append(event)
+        if len(self.mouse_events) > 64:
+            del self.mouse_events[:-64]
         self.session.write(data)
 
     def alive(self) -> bool:

@@ -50,7 +50,8 @@ Implemented, and each one covered by a test:
 | scroll | `S T r` (region), `s u` (save/restore) |
 | colour | SGR 0–9, 21–29, 30–37/39, 40–47/49, 90–97, 100–107, `38;5`, `48;5`, `38;2`, `48;2`, and the colon form `38:2::r:g:b` |
 | reports | `n` (DSR 5 and 6), `c` (DA → VT102 identity) |
-| modes | `?25` cursor, `?47/?1047/?1049` alternate screen; `4` insert mode (IRM); `?1 ?6 ?7 ?1000–?1006 ?2004` accepted, with `?2004` forwarded to the paste filter |
+| modes | `?25` cursor, `?47/?1047/?1049` alternate screen; `4` insert mode (IRM); `?1000/?1002/?1003` mouse tracking and `?1005/?1006/?1015` encoding recorded by `MouseMode`; `?1 ?6 ?7 ?2004` accepted, with `?2004` forwarded to the paste filter |
+| mouse | press, release, drag and wheel reports decoded to `MouseEvent` in SGR, X10 and urxvt forms, and forwarded to the child unchanged; malformed and split reports are safe |
 | tabs | HT to the next stop, `ESC H` sets a stop at the cursor, `CSI g` clears it (`3` clears all), `CSI Z` moves backward |
 
 Bracketed paste (DEC 2004) is handled above the parser by
@@ -59,8 +60,8 @@ line before the child sees it, so a multi-line paste cannot execute as several
 commands. The parser itself only records the mode.
 
 Not implemented, therefore dropped rather than half-applied: origin mode
-semantics, mouse reporting, sixel/kitty graphics, OSC 8 hyperlinks (parsed and
-discarded, never printed), character-set designation.
+semantics, sixel/kitty graphics, OSC 8 hyperlinks (parsed and discarded, never
+printed), character-set designation.
 
 **Replies** (DSR, DA) go back through a callback wired to the session's write.
 
@@ -424,6 +425,7 @@ PNG is written directly (IHDR/IDAT/IEND with zlib), filter type 0, no alpha.
 | boot stages are ordered, strict and startup-visible | `test_bootchain.TestBootChain` |
 | host/memory mounts, longest-prefix lookup, escapes and read-only writes | `test_vfs` |
 | mount, umount and vfs commands, including boot-stage mounts | `test_vfs.TestVfsCommands` |
+| mouse modes, encodings and malformed reports | `test_mouse` |
 | frames are crisp and stable | `test_boot` |
 
 Run everything with:
@@ -438,7 +440,8 @@ python -m unittest discover -s stitchreaperos/tests -t .
    Fix by aligning the wrap model with readline's assumptions.
 2. An external stage in a mixed pipeline sees a pipe, not a terminal, and cannot
    run a full-screen program; that belongs in a pure external pipeline.
-3. Mouse reporting remains parsed and ignored.
+3. Mouse reports are decoded for the host and forwarded to the child unchanged;
+   the shell's own chrome does not act on them yet.
 4. Insert mode and tab stops are implemented; tab stops are session state, so
    `RIS` restores the eight-column grid and the alternate screen does not carry
    a separate set.

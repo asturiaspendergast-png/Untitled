@@ -85,7 +85,7 @@ Roadmap: [`V01.13`](volumes/V01_OPERATING_SYSTEMS/V01.13_OS_EMBEDDED_ROADMAP.md)
 
 Roadmap: [`V02.03`](volumes/V02_SHELL_SESSION_FRONTEND/V02.03_SH_TERMINAL_ROADMAP.md)
 
-- [ ] Each claimed gap (mouse, long-line redraw) is fixed with a test or listed as a limit.
+- [ ] The remaining claimed gap (long-line redraw) is fixed with a test or listed as a limit.
 - [ ] Run the full terminal suite and record the count.
 - [ ] Pass the shared protocol fixture without client-only fields.
 
