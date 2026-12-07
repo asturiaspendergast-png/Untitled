@@ -148,7 +148,9 @@ def run_headless(command: list[str] | None, *, rows: int = 24, cols: int = 80,
                  feed: list[str] | None = None, feed_delay: float = 0.3,
                  transcript: str | None = None,
                  script: list[tuple[str, object]] | None = None,
-                 normalize_paste: bool = False) -> Terminal:
+                 normalize_paste: bool = False,
+                 env: dict[str, str] | None = None,
+                 cwd: str | Path | None = None) -> Terminal:
     """Run a child with no local terminal and return the final screen.
 
     ``feed`` types lines into the child, which is how an interactive shell can
@@ -164,7 +166,11 @@ def run_headless(command: list[str] | None, *, rows: int = 24, cols: int = 80,
     elif feed:
         steps = [("write", (line + "\n").encode("utf-8")) for line in feed]
     paste_filter = PasteFilter() if normalize_paste else None
-    session = open_session(command, rows=rows, cols=cols, env=child_env())
+    child = child_env()
+    if env:
+        child.update(env)
+    session = open_session(command, rows=rows, cols=cols, env=child,
+                           cwd=str(cwd) if cwd is not None else None)
     terminal = Terminal(session, transcript=transcript)
     deadline = time.time() + timeout
     started = time.time()

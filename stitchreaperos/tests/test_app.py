@@ -1,6 +1,7 @@
 """The emulator end to end: a real child, a real screen, a rendered frame."""
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 import unittest
@@ -111,10 +112,19 @@ class TestLiveUpgrades(unittest.TestCase):
 
     def test_pager_repages_after_a_real_sigwinch(self):
         with tempfile.TemporaryDirectory() as folder:
+            # A minimal prompt is two columns wide, so the shell's closing
+            # prompt-and-echo cannot wrap and scroll a paged line off the
+            # screen; the default prompt carries the working directory, which
+            # made this test depend on where the checkout lives.
+            home = Path(folder) / "config"
+            home.mkdir()
+            (home / "config.json").write_text(json.dumps({"prompt": "minimal"}),
+                                             encoding="utf-8")
             path = Path(folder) / "long.txt"
             path.write_text("\n".join(f"line-{index}" for index in range(80)) + "\n",
                             encoding="utf-8")
-            terminal = self.shell(rows=30, cols=80, feed_delay=1.2, script=[
+            terminal = self.shell(rows=30, cols=80, feed_delay=1.2,
+                                  env={"STITCHRIP_HOME": str(home)}, script=[
                 ("write", b"\r"),
                 ("write", (f"page {path}\r").encode()),
                 ("resize", (10, 80)),

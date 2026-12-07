@@ -48,7 +48,9 @@ class PayloadBudgetTests(unittest.TestCase):
         self.assertEqual(payload_budget.validate(self.payload), [])
         measured = payload_budget.measure(self.payload)
         self.assertEqual(len(measured), 11)
-        self.assertGreater(payload_budget.count_files(self.payload), 800)
+        # 786 files in a clean clone; the caps above guard the size, so this
+        # only has to catch a stage that silently copied almost nothing.
+        self.assertGreater(payload_budget.count_files(self.payload), 700)
         data = json.loads(payload_budget.BUDGET.read_text(encoding="utf-8"))
         caps = {row["name"]: row["max_bytes"] for row in data["components"]}
         self.assertEqual(set(caps), set(measured))
@@ -133,7 +135,8 @@ class PayloadBudgetTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("payload budget: ok", result.stdout)
         self.assertIn("11 components", result.stdout)
-        self.assertIn("largest vera_bishop", result.stdout)
+        measured = payload_budget.measure(self.payload)
+        self.assertIn(f"largest {max(measured, key=measured.get)}", result.stdout)
 
         with tempfile.TemporaryDirectory() as temporary:
             missing = subprocess.run(

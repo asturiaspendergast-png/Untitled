@@ -57,11 +57,44 @@ def _assert_inside(root: Path, candidate: Path) -> None:
         raise StageError(f"target escapes stage root: {candidate}")
 
 
+def _ignored(source: Path) -> set[Path]:
+    """Paths git ignores under ``source``.
+
+    A stage is built from the source tree, not from whatever cache the working
+    copy happens to carry. The Godot editor cache (``.godot/`` and
+    ``godot_project/os/assets/``) exists only on a machine that opened the
+    project, so copying it made the staged payload - and its budget - depend
+    on who ran the stage. Ignored paths are therefore never staged, which
+    makes a clean checkout and a used working tree produce the same tree.
+    """
+    try:
+        listed = subprocess.run(
+            ["git", "-C", str(REPO), "ls-files", "--others", "--ignored",
+             "--exclude-standard", "--directory", "-z", "--",
+             str(source.relative_to(REPO))],
+            capture_output=True, check=True, text=True,
+        )
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return set()
+    return {(REPO / entry.rstrip("/")).resolve()
+            for entry in listed.stdout.split("\0") if entry}
+
+
 def _copy_tree(source: Path, target: Path) -> None:
     if not source.is_dir():
         raise StageError(f"missing source directory: {source}")
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(source, target, ignore=shutil.ignore_patterns(*EXCLUDES))
+    ignored = _ignored(source)
+    patterns = shutil.ignore_patterns(*EXCLUDES)
+
+    def ignore(directory: str, names: list[str]) -> set[str]:
+        dropped = set(patterns(directory, names))
+        for name in names:
+            if (Path(directory) / name).resolve() in ignored:
+                dropped.add(name)
+        return dropped
+
+    shutil.copytree(source, target, ignore=ignore)
 
 
 def _copy_file(source: Path, target: Path) -> None:
