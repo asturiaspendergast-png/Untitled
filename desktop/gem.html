@@ -46,7 +46,7 @@
         </div>
       </div>
       <span class="angle" id="angle-readout">DEG</span>
-      <span class="version">GEM / 0.1</span>
+      <span class="version">GEM / 0.2</span>
     </div>
   </header>
 
@@ -68,7 +68,17 @@
       <div class="calc__modes">
         <button type="button" class="mode is-on" data-angle="deg" id="angle-deg">DEG</button>
         <button type="button" class="mode" data-angle="rad" id="angle-rad">RAD</button>
-        <span class="calc__hint">keyboard: enter · esc · backspace</span>
+        <span class="calc__memory" id="memory-chip" title="Memory register" hidden>M 0</span>
+        <span class="calc__hint">keyboard: type · enter · esc</span>
+        <button type="button" class="mode calc__copy" id="copy-result" title="Copy the result" aria-label="Copy the result">copy</button>
+      </div>
+
+      <div class="keypad keypad--memory" id="memory-pad" role="group" aria-label="Memory">
+        <button type="button" class="key key--mem" data-action="memory-clear" title="Clear the memory register">MC</button>
+        <button type="button" class="key key--mem" data-action="memory-recall" title="Insert the memory register">MR</button>
+        <button type="button" class="key key--mem" data-action="memory-add" title="Add the displayed value to memory">M+</button>
+        <button type="button" class="key key--mem" data-action="memory-subtract" title="Subtract the displayed value from memory">M−</button>
+        <button type="button" class="key key--mem" data-action="answer" title="Insert the last answer">Ans</button>
       </div>
 
       <div class="keypad" id="keypad">
@@ -262,7 +272,7 @@
   </main>
 
   <footer class="gem-foot">
-    <span>GEM · scientific calculator</span>
+    <span>GEM · scientific calculator · 0.2</span>
     <span id="foot-note">QAZ Academy mathematics bridge · all 33 workbook subjects</span>
     <span>status <b id="foot-status">booting</b></span>
   </footer>

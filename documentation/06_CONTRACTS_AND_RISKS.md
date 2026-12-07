@@ -164,7 +164,7 @@ Likelihood/impact: L/M/H. A risk with no trigger is a worry, not a risk.
 
 | ID | Risk | L | I | Mitigation | Trigger to act |
 |---|---|---|---|---|---|
-| R01 | No Debian root build host is available | H | H | prepare host bootstrap; use a VM or CI runner | 30 days with no ISO attempt |
+| R01 | No Debian root build host is available | H | H | prepare host bootstrap; use a VM or CI runner (done: KVM guest plus host-side `xorriso`) | no ISO rebuild on a named Debian 13.8 host within 30 days |
 | R02 | Debian 13 Calamares 3.3.14 lags upstream 3.4.x | M | M | stay on Debian package; test install offline; no module fork | installer bug reproduced on 3.3.14 |
 | R03 | Offline BIOS/UEFI install fails on GRUB modules | M | H | narrow bootloader helper; keep both module sets; test blank disk | first install log shows missing module |
 | R04 | Hyprland backports package disappears or breaks | M | M | pin version in build note; edition optional | package not resolvable |

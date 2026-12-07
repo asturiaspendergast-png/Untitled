@@ -7,6 +7,8 @@ navigation role of `docs/000_START_HERE.md`, the ordering in
 `docs/stitchreaperos/05_ROADMAP.md`. It does **not** supersede their evidence,
 their detail, or the per-track execution notes in `linux/TODO.md` and `ue5/`.
 
+**The status table is in Part 2:** §1, §2, §4 and §7 live in [`00_MASTER_PLAN_PART2.md`](00_MASTER_PLAN_PART2.md), whose §2 holds the verified status table.
+
 **Repository state (2026-12-04):** consolidation commit `9597678` (501 files,
 40,409 insertions) is the recorded baseline; planning tip `6d338cb` sat on top of
 it. The 2026-12-04 series commits the planning corrections that were in the
@@ -14,9 +16,9 @@ working tree — this plan, the register, the index, the next steps, the V01 and
 V08 pages, the Linux docs and tests, the estate checker, the master-plan split,
 and the regenerated `docs/` index, ledger and census parts. `make
 docs-check-strict` was then run in a fresh worktree of the committed tip and
-exits 0, so `release-gate` has the clean index it requires. One untracked entry
-stays outside this set: the probe bundle
-`applications/evidence/2026-12-03-headless-vnc-probe/`; the build notes under
+exits 0, so `release-gate` has the clean index it requires. Every evidence entry is tracked: the probe bundle
+`applications/evidence/2026-12-03-headless-vnc-probe/` was committed on
+2026-12-05 (it had stayed outside the 2026-12-04 set), the build notes under
 `linux/docs/builds/` are committed, and the stray `qemu.pid` (written by
 `linux/scripts/smoke_iso.py`) was removed. A plan item is done when its named
 evidence exists and is committed, not when its edit exists in the tree.
@@ -400,8 +402,9 @@ The per-workstream table now lives in [`03_RESEARCH_PROTOCOL`](03_RESEARCH_PROTO
 
 The `v4.x` notes above and the dated rows preserve the Linux and combined
 totals measured at that version; only the current totals below are refreshed.
-The current v4.21 totals are **189 Linux tests** (187 pass, 2 browser skips) and
-**1,736 combined tests** (1,729 pass, 7 skipped). Both splits were re-derived on
+The current v4.21 totals are **192 Linux tests** (190 pass, 2 browser skips) and
+**1,739 combined tests** (1,732 pass, 7 skipped). The Linux total was re-measured
+with `make -C linux check` on 2026-12-04. Both ledger splits were re-derived on
 2026-12-03 (OS-T) and 2026-12-04 (OS-L) from the ledgers, not from prose: the
 OS-T ledger is **24 of 40 done, 2 partial, 14 open/blocked** (30 rows with a State
 column read 24 done, 2 partial and 4 open; OS-T-031–OS-T-040 have no State column

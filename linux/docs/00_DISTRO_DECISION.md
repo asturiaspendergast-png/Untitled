@@ -79,6 +79,6 @@ The installer is not claimed to work until it has been run on a blank virtual di
 
 ## Explicit limits
 
-- This workspace cannot build the ISO: it has no root and no `live-build`/`debootstrap`/`xorriso` toolchain. `/dev/kvm` is readable here, but QEMU and OVMF are absent, so the image cannot be built or booted here. The recipe is stageable and testable.
+- This workspace cannot run `lb build`: it has no root and no `live-build`/`debootstrap` toolchain. The Hyprland squashfs was built in a Debian 13.8 KVM guest and the ISO was reassembled here with a host-side `xorriso` from `.tools/iso-root`; QEMU 8.2.2 and OVMF from `.tools/qemu-root` booted it under BIOS. No install, session or hardware result is claimed, and the recipe is stageable and testable.
 - No Secure Boot signing, no release signing key or published signed repository, no automatic updates, and no hardware certification yet. A local test-key repository exists and is checked by `make apt-repo` (OS-T-017); it is not a release archive.
 - GNOME, Plasma, and Hyprland theming is intentionally light-touch. A broken custom login theme is worse than a clean upstream theme with a StitchReaper background and logo; custom greeter work is a P1 task with its own exit test.

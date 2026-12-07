@@ -44,7 +44,7 @@ These are the things that “feel off”. They are real, and each has a fix in t
 |---|---|---|---|
 | **D1** | Five planning authorities, no single source | Root roadmap, docs set, registry, track TODOs, Drive catalogue all claim currency | This folder is the planning source; the others are indexed evidence ([`02_INDEX`](02_INDEX.md)) |
 | **D2** | The root roadmap plans a snapshot that does not exist | `MASTER_ROADMAP.md` §4 targets `v5.3.0/`; the tree has only `v0.4.0/` and `v5.2.0/` | Plans now target the **checked-out repository**, not a future snapshot |
-| **D3** | OS progress is measured in folders, not boots | The Drive `StitchReaperguildOS` 20-layer scaffold is “almost entirely empty”; Linux has 189 recipe/staging tests (187 pass, 2 skip) but no ISO | Gate E4 requires a booted, installed image; folder counts are not evidence |
+| **D3** | OS progress is measured in folders, not boots | The Drive `StitchReaperguildOS` 20-layer scaffold is “almost entirely empty”; Linux has 192 recipe/staging tests (190 pass, 2 skip) and three edition ISOs, but 0/6 live cells | Gate E4 requires a booted, installed image; folder counts and a built ISO are not evidence |
 | **D4** | “Approved” is read as “shipped” | 7 approved apps, 0 running in an installed OS | Approval and migration are separate states ([`01_PROJECT_REGISTER`](01_PROJECT_REGISTER.md)) |
 | **D5** | The terminal exists three times conceptually | Python `stitchreaperos/` (canonical), Godot shell client, UE5 `SessionClient` | One wire contract in [`06_CONTRACTS_AND_RISKS`](06_CONTRACTS_AND_RISKS.md); clients are clients |
 | **D6** | Counts drifted between documents | Vera 545 in `vera_bishop/README.md` vs 718 measured; StitchRIP 522 vs 532; QAZ 360 vs 374 lessons | Verified table below; generated docs own counts |
@@ -87,14 +87,14 @@ clean committed tree.
 
 | Tier | App | Canonical path | Version | Evidence | Gate |
 |---|---|---|---|---|---|
-| Approved | StitchRIP terminal | `stitchreaperos/` | 0.4.0 | 533 tests, real PTY | migrate into OS payload |
+| Approved | StitchRIP terminal | `stitchreaperos/` | 0.4.0 | 533 tests, real PTY; staged in the OS payload allow-list | launched from a booted image |
 | Approved | QAZ Academy | `qaz_academy/` | 5.4.93 | 200 tests, 0 validation errors | specialist review |
 | Approved | Vera Bishop core | `vera_bishop/` | 5.2.54 | 718 tests, 5 skipped | export/forget covenant |
 | Approved | Reference desktop | `desktop/` | 0.1.0 | 7 host tests, browser pass | decide default session |
 | Approved | Math engine | `math_engine/` | 3.0.0 | audits + 11 bridge tests | package for OS |
 | Approved | QAZ Persona | `split_repos/qaz-persona/` | split checkout | 107 tests | separate repo release |
 | Approved | Godot session shell | `vera_bishop/limbs/godot_project/` | unreleased | 7/7 smokes, 1280×720 pass | frozen; fallback only |
-| Incomplete | Linux OS image | `linux/` | 0.1.0 | 189 tests, 2 skipped; 24/40 OS-T rows done (2 partial, 14 open/blocked); 24/136 OS-L rows done (5 partial, 107 open/blocked); all three ISOs and their checksums built, none booted; status/status-JSON/doctor healthy, launcher, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback, payload-budget, locale-defaults, package-removal, font-coverage, licence-audit, dependency, payload-uninstall, apt-repo, docs-bundle, minimal-variant and recovery-design checks green on staged payload | **boot, install** |
+| Incomplete | Linux OS image | `linux/` | 0.1.0 | 192 tests, 2 skipped; 24/40 OS-T rows done (2 partial, 14 open/blocked); 24/136 OS-L rows done (5 partial, 107 open/blocked); all three ISOs and their checksums built, none booted; status/status-JSON/doctor healthy, launcher, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback, payload-budget, locale-defaults, package-removal, font-coverage, licence-audit, dependency, payload-uninstall, apt-repo, docs-bundle, minimal-variant and recovery-design checks green on staged payload | **boot, install** |
 | Incomplete | Android host | `android_host/` | unreleased | probe skips cleanly | device proof |
 | Incomplete | Dictionary pack | `dictionary_pack/` | v1.7/v1.8 pilot | check passes: 8 files, 2,196,022 bytes | pilot completion |
 
@@ -106,17 +106,17 @@ clean committed tree.
 | StitchRIP | `Ran 533 tests`, OK |
 | QAZ Academy | `Ran 200 tests`, OK |
 | Docs | `Ran 13 tests`, OK |
-| Linux recipe/staging | `Ran 189 tests`, OK, 2 skipped (no browser) |
+| Linux recipe/staging | `Ran 192 tests`, OK, 2 skipped (no browser) |
 | UE5 scaffold | `Ran 83 tests`, OK |
 | **Core total** | **1,464 run: 1,459 pass, 5 skipped** |
-| **With Linux + UE5** | **1,736 run: 1,729 pass, 7 skipped** (Linux 189 run/2 skip, UE5 83 pass) |
+| **With Linux + UE5** | **1,739 run: 1,732 pass, 7 skipped** (Linux 192 run/2 skip, UE5 83 pass) |
 
 QAZ catalog: **4 tracks · 121 modules · 374 lessons · 373.2 learner hours**, 47 sources,
 36 language-art cards. Domain coverage: 121 of 224 subtopics mapped, 103 open.
 
 ### 2.3 What does not exist
 
-- No built ISO, no booted image, no installer run, no installed system.
+- No `ok` live cell (one Hyprland BIOS boot reaches SDDM; the UEFI cell reaches GRUB's menu with the font glyphs missing), no installer run, no installed system.
 - No Unreal Engine build, no `.uasset`, no Slate terminal widget.
 - No Android APK built here, no device run.
 - No cloth simulation, no GPU-quality render review, no 49-bone GLB.
@@ -148,9 +148,9 @@ Checked rows have the named evidence. Unchecked rows are blocked or unproven, no
 “in progress”.
 
 - [x] **Phase 0 — planning truth.** `python3 documentation/tools/check_plan.py` exits 0; the index links resolve; 1,909 numbered items are indexed.
-- [x] **Linux L0 — truth and evidence.** `make -C linux check` = 189 tests, 2 explicit browser skips; `make -C linux status` = healthy, `make -C linux status-json` = schema-1 report with six tool versions, `make -C linux doctor` = no fault, `make -C linux launcher-contract` = 9 primary surfaces, `make -C linux keyboard-surface` = 11 surfaces and 33 accelerators across three editions, `make -C linux identity-boundary` = 2 live boot entries, 0 installed autologins and a live-only Hyprland component, `make -C linux menu-policy` = 33 additive launchers and 0 upstream app shims, `make -C linux preview-cache` = seven no-store/no-cache responses, `make -C linux loopback-only` = public bind refused and packaged entry points pinned, `make -C linux payload-budget` = 32,424,726 bytes in 864 files inside a 34,000,000-byte total with 11 component caps, `make -C linux locale-defaults` = en_US.UTF-8, Etc/UTC and us on pc105 across seven agreeing files, `make -C linux font-coverage` = 374 lesson files, 88 distinct non-ASCII characters and 10,099 occurrences covered by 5 declared scripts and 2 providers, `make -C linux licence-audit` = 54 shipped packages, 54 declarations, 2 resolved from in-tree evidence and 52 explicit gaps, `make -C linux package-groups` = 9 declared groups, 54 packages, 20 required anchors and 0 duplicates, `make -C linux package-removal` = 9 protected capabilities and 88 removable simulations re-validated against the ledger, `make -C linux payload-deps` = no dependency outside the shared base on the staged payload, `make -C linux payload-uninstall` = 919 files (864 payload) removed with 1 unit, 16 launchers, 8 wrappers, 29 help files and 0 leftovers, `make -C linux apt-repo` = one payload package, a signed `Release`, a binary public key and a successful isolated `apt-get update` while unsigned and tampered metadata are rejected, `make -C linux docs-bundle` = 20 documents, 21 local HTML pages and 0 network references, `make -C linux minimal-variant` = 97 base packages, 6 removed, 91 remaining and all 9 protected capabilities retained with no image, and `make -C linux recovery-design` = 3 restored groups, 6 exclusions, 7 flow steps, 5 failure cases and 4 unimplemented items (design only, no command); `make -C linux evidence` = L0 E1, L6 E2, other phases E0.
-- [ ] **Phase 1 / G-L1 — three ISOs.** Blocked: no Debian 13.8 amd64 root host, `live-build`, or `xorriso`.
-- [ ] **Phase 2 / G-L2 — boot matrix.** Blocked: no ISO or QEMU/OVMF; 0/6 live boots.
+- [x] **Linux L0 — truth and evidence.** `make -C linux check` = 192 tests, 2 explicit browser skips; `make -C linux status` = healthy, `make -C linux status-json` = schema-1 report with six tool versions, `make -C linux doctor` = no fault, `make -C linux launcher-contract` = 9 primary surfaces, `make -C linux keyboard-surface` = 11 surfaces and 33 accelerators across three editions, `make -C linux identity-boundary` = 2 live boot entries, 0 installed autologins and a live-only Hyprland component, `make -C linux menu-policy` = 33 additive launchers and 0 upstream app shims, `make -C linux preview-cache` = seven no-store/no-cache responses, `make -C linux loopback-only` = public bind refused and packaged entry points pinned, `make -C linux payload-budget` = 32,424,726 bytes in 864 files inside a 34,000,000-byte total with 11 component caps, `make -C linux locale-defaults` = en_US.UTF-8, Etc/UTC and us on pc105 across seven agreeing files, `make -C linux font-coverage` = 374 lesson files, 88 distinct non-ASCII characters and 10,099 occurrences covered by 5 declared scripts and 2 providers, `make -C linux licence-audit` = 54 shipped packages, 54 declarations, 2 resolved from in-tree evidence and 52 explicit gaps, `make -C linux package-groups` = 9 declared groups, 54 packages, 20 required anchors and 0 duplicates, `make -C linux package-removal` = 9 protected capabilities and 88 removable simulations re-validated against the ledger, `make -C linux payload-deps` = no dependency outside the shared base on the staged payload, `make -C linux payload-uninstall` = 919 files (864 payload) removed with 1 unit, 16 launchers, 8 wrappers, 29 help files and 0 leftovers, `make -C linux apt-repo` = one payload package, a signed `Release`, a binary public key and a successful isolated `apt-get update` while unsigned and tampered metadata are rejected, `make -C linux docs-bundle` = 20 documents, 21 local HTML pages and 0 network references, `make -C linux minimal-variant` = 97 base packages, 6 removed, 91 remaining and all 9 protected capabilities retained with no image, and `make -C linux recovery-design` = 3 restored groups, 6 exclusions, 7 flow steps, 5 failure cases and 4 unimplemented items (design only, no command); `make -C linux evidence` = L0 E1, L6 E2, other phases E0.
+- [x] **Phase 1 / G-L1 — three ISOs.** GNOME and Plasma built 2026-12-02, Hyprland 2026-12-04, each with a `.sha256`; the later Hyprland rebuilds are not sidecar'd, and `make iso-check` ran in the guest, not on this host.
+- [ ] **Phase 2 / G-L2 — boot matrix.** Open: 0/6 live cells are `ok`. QEMU 8.2.2 and OVMF from `.tools` ran the Hyprland BIOS/UEFI cells; BIOS reaches SDDM, UEFI reaches GRUB's menu with missing font glyphs. Neither selects an entry.
 - [ ] **Phase 3 / G-L3 — offline install and first boot.** Blocked: no installer run or installed disk.
 - [ ] **Phase 4 / G-L4 — session and payload proof.** Blocked: no Linux display session; nine launchers are staged but unopened.
 - [ ] **Phase 5 / G-L5 — maintainability.** Staged status, status JSON and doctor, launcher contract, keyboard surface, additive menu policy, preview cache headers, loopback-only binding, lesson font coverage, licence declaration coverage, dependency audit, package-group split, package ledger, offline help, hardware report, two-build manifest and generated known issues pass; the payload `.deb` builder/extraction proof and signed local repository proof pass; `apt install`/uninstall, update/rollback and recovery remain open.
@@ -159,10 +159,12 @@ Checked rows have the named evidence. Unchecked rows are blocked or unproven, no
 - [ ] **Phase 8 — fusion evaluation.** Blocked: requires Linux E4/E5, one other track E3, and owner sign-off.
 - [ ] **Installed wrapper proof.** `/usr/local/bin/stitchreaperos` and `/opt/stitchreaperos/status.py` are staged and tested; no real `/opt` install has executed the wrapper.
 
-Phase 1 cannot start in this runner: it has no root and no `live-build`/`xorriso`
-toolchain, and the host is not Debian 13.8 trixie amd64. `/dev/kvm` is readable,
-but QEMU/OVMF are absent. It must run on a Debian 13.8 amd64 build host.
-Everything up to Phase 1 is prepared and tested here.
+Phase 1 ran outside this runner's own build path: the GNOME/Plasma ISOs were
+built in a Debian 13.8 KVM guest on 2026-12-02 and the Hyprland ISO on
+2026-12-04; the later Hyprland images were reassembled host-side with `xorriso`
+from `.tools/iso-root`. This runner still has no root, so `make iso-check`
+cannot run here; `/dev/kvm` is readable and QEMU 8.2.2/OVMF from `.tools` ran the
+boot attempts. Phase 2 stays open at 0/6 live cells.
 
 ### 4.2 Project checklists
 

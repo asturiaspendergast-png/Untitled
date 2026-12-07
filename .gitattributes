@@ -16,6 +16,12 @@
 *.yaml     text eol=lf
 Makefile   text eol=lf
 
+# Evidence transcripts are measured bytes: the hash ledger reads the working
+# tree, so normalizing a serial log would make its recorded hash differ from a
+# fresh clone's. Never convert them.
+applications/evidence/**/*.log  -text
+linux/docs/builds/evidence-*/**/*.log  -text
+
 # Binary: never converted, never diffed as text.
 *.glb      binary
 *.zip      binary

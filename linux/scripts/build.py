@@ -191,6 +191,10 @@ def verify(edition: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # The cloud build guest runs as root with umask 0077, so debootstrap creates
+    # `/`, `/etc` and `/usr` as 0700 in the squashfs and no live user can log in.
+    # 0022 makes every staged directory and file world-readable.
+    os.umask(0o022)
     parser = argparse.ArgumentParser(description="Build or verify StitchReaperOS Linux images.")
     parser.add_argument("action", choices=("check", "iso", "verify"))
     parser.add_argument("--edition", choices=EDITIONS, default="gnome")

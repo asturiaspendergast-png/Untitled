@@ -11,15 +11,17 @@ register, the index and the next steps. The current list is in
 [`00_MASTER_PLAN`](00_MASTER_PLAN.md). `make docs-check-strict` was run
 afterwards in a fresh worktree of the committed tip and exits 0, so `release-gate`
 has the clean index it requires. The probe bundle
-`applications/evidence/2026-12-03-headless-vnc-probe/` stays untracked and is
-outside this set; the stray `qemu.pid` was removed. A register row is proven when
+`applications/evidence/2026-12-03-headless-vnc-probe/` is tracked with this set
+and indexed in [`applications/evidence/README.md`](../applications/evidence/README.md);
+the stray `qemu.pid` was removed. The 2026-12-05 commit records the OVMF re-run,
+the Plasma artifact blocker and the tracked probe bundle. A register row is proven when
 its evidence exists and is committed, not when its edit exists in the tree.
 
 ## 1. Register
 
 | ID | Project | Canonical path | Version | State | Evidence | Blocking gate |
 |---|---|---|---|---|---|---|
-| **OS-LINUX** | StitchReaperOS Linux | `linux/` | 0.1.0 | three ISOs + checksums, **no boot or install** | 24/40 OS-T rows done (2 partial, 14 open/blocked); 24/136 OS-L rows done (5 partial, 107 open/blocked); 189 tests, 2 skipped; status/status-JSON/doctor healthy, launcher, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback, payload-budget, locale-defaults, package-removal, font-coverage, licence-audit, dependency, payload-uninstall, apt-repo, docs-bundle, welcome-page, minimal-variant and recovery-design checks green on staged payload; payload `.deb` build/extract/uninstall and a signed local test-key apt repository proved; package groups, package ledger and offline help added; `applications/check.py` incomplete | E4: build, boot, install, first boot |
+| **OS-LINUX** | StitchReaperOS Linux | `linux/` | 0.1.0 | three edition ISOs + checksums; one Hyprland BIOS boot to SDDM, **no session or install** | 24/40 OS-T rows done (2 partial, 14 open/blocked); 24/136 OS-L rows done (5 partial, 107 open/blocked); 192 tests, 2 skipped; status/status-JSON/doctor healthy, launcher, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback, payload-budget, locale-defaults, package-removal, font-coverage, licence-audit, dependency, payload-uninstall, apt-repo, docs-bundle, welcome-page, minimal-variant and recovery-design checks green on staged payload; payload `.deb` build/extract/uninstall and a signed local test-key apt repository proved; package groups, package ledger and offline help added; `applications/check.py` incomplete | E4: build, boot, install, first boot |
 | **OS-ANDROID** | Android storage host | `android_host/` | unreleased | source + APK pipeline, no device run | probe skips cleanly | E3: built APK on a handset |
 | **OS-WINDOWS** | Windows track | none | — | **not started**; Windows only degrades in StitchRIP | documented pipe fallback | E1: decision + skeleton |
 | **OS-FUSION** | Multi-OS packaging | none | — | not started; contract defined | [`V01.05`](volumes/V01_OPERATING_SYSTEMS/V01.05_FUSION_LATER.md) | Linux E4/E5 + sibling E3 |
@@ -38,7 +40,7 @@ its evidence exists and is committed, not when its edit exists in the tree.
 | **GEM** | Gem calculator/topology | `desktop/gem.*` | 0.1.0 | approved surface | browser interactions pass | offline proof in installed OS |
 | **ART** | Art, rigs, UI tokens | `art/`, `ue5/SourceAssets/` | mixed | references + rigs | rig verifier, GLB audits | 49-bone asset absent; no cloth |
 | **CORPUS** | Drive/Notion/dictionary/novels | `catalog/`, `drive_organization/`, `dictionary_pack/` | mixed | inventoried, partly unread | catalogue statuses; dictionary check passes | dictionary pilot; Notion unread |
-| **INFRA** | CI, release, docs, tests | `.github/`, `Makefile`, `docs/`, `scripts/` | — | working locally, CI unobserved | 1,464 tests; `check.yml` is the only workflow | CI green on a clean clone |
+| **INFRA** | CI, release, docs, tests | `.github/`, `Makefile`, `docs/`, `scripts/` | — | working locally, CI unobserved | 1,464 core tests, 192 Linux, 83 UE5 (1,739 combined); `check.yml` is the only workflow | CI green on a clean clone |
 | **DOCS** | Documentation set | `docs/`, `documentation/` | 4.23 plan | 63-part planning set + 163 old parts | `check_plan.py` | generated/hand drift |
 
 ## 2. States, exactly

@@ -22,6 +22,10 @@
     busy: false,
     justEvaluated: false,
     lastAnswer: 0,
+    hasAnswer: false,
+    memory: 0,
+    memorySet: false,
+    copyTimer: 0,
     rotate: { x: -12, y: 24 },
     drag: { active: false, x: 0, y: 0 },
     invertY: false,
@@ -39,6 +43,9 @@
     angleRad: $("angle-rad"),
     angleReadout: $("angle-readout"),
     keypad: $("keypad"),
+    memoryPad: $("memory-pad"),
+    memoryChip: $("memory-chip"),
+    copyResult: $("copy-result"),
     statusLabel: $("status-label"),
     statusPct: $("status-pct"),
     statusFill: $("status-fill"),
@@ -75,6 +82,27 @@
     frame: $("math-engine-frame"),
     footNote: $("foot-note")
   };
+
+  /* ---- local persistence -------------------------------------------------- */
+
+  const STORAGE = { history: "gem.history.v1", memory: "gem.memory.v1" };
+
+  function readStored(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (error) {
+      return null; // private mode or a blocked storage partition
+    }
+  }
+
+  function writeStored(key, value) {
+    try {
+      if (value === null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key, value);
+    } catch (error) {
+      /* the instrument still works without persistence */
+    }
+  }
 
   /* ---- status hybrid ------------------------------------------------------ */
 
@@ -214,39 +242,49 @@
       return value;
     }
 
+    // A term parses to { value, percent }: `10%` is worth 0.1 but still
+    // remembers the literal 10, so `200 + 10%` means 220 the way a desk
+    // calculator does. Only a lone trailing `%` marks the term; `10% * 2` is 0.2.
     additive() {
-      let value = this.multiplicative();
+      let value = this.multiplicative().value;
       while (this.peek().type === "op" && (this.peek().value === "+" || this.peek().value === "-")) {
         const operator = this.take("op").value;
         const right = this.multiplicative();
-        value = operator === "+" ? value + right : value - right;
+        const amount = right.percent === null ? right.value : (value * right.percent) / 100;
+        value = operator === "+" ? value + amount : value - amount;
       }
       return value;
     }
 
     multiplicative() {
-      let value = this.unary();
+      let { value, percent } = this.unary();
       while (true) {
         const token = this.peek();
         if (token.type === "op" && (token.value === "*" || token.value === "/")) {
           const operator = this.take("op").value;
           const right = this.unary();
-          value = operator === "*" ? value * right : value / right;
+          value = operator === "*" ? value * right.value : value / right.value;
+          percent = null;
         } else if (this.startsPrimary(token)) {
           // Implicit multiplication: 2pi, 3(4+1), 2sin(30).
-          value *= this.unary();
+          value *= this.unary().value;
+          percent = null;
         } else {
           break;
         }
       }
-      return value;
+      return { value, percent };
     }
 
     unary() {
       const token = this.peek();
       if (token.type === "op" && (token.value === "+" || token.value === "-")) {
         const sign = this.take("op").value;
-        return (sign === "-" ? -1 : 1) * this.unary();
+        const inner = this.unary();
+        return {
+          value: (sign === "-" ? -1 : 1) * inner.value,
+          percent: sign === "-" && inner.percent !== null ? -inner.percent : inner.percent
+        };
       }
       return this.power();
     }
@@ -255,18 +293,25 @@
       const base = this.postfix();
       if (this.peek().type === "op" && this.peek().value === "^") {
         this.take("op");
-        return Math.pow(base, this.unary());
+        return { value: Math.pow(base.value, this.unary().value), percent: null };
       }
       return base;
     }
 
     postfix() {
       let value = this.primary();
+      let percent = null;
       while (this.peek().type === "op" && (this.peek().value === "!" || this.peek().value === "%")) {
         const operator = this.take("op").value;
-        value = operator === "!" ? factorial(value) : value / 100;
+        if (operator === "!") {
+          value = factorial(value);
+          percent = null;
+        } else {
+          percent = value;
+          value /= 100;
+        }
       }
-      return value;
+      return { value, percent };
     }
 
     primary() {
@@ -315,6 +360,33 @@
       return value.toExponential(8).replace(/\.?0+e/, "e");
     }
     return String(Number(value.toPrecision(12)));
+  }
+
+  /* ---- memory register ----------------------------------------------------- */
+
+  function renderMemory() {
+    dom.memoryChip.hidden = !state.memorySet;
+    dom.memoryChip.textContent = state.memorySet ? `M ${formatNumber(state.memory)}` : "M 0";
+  }
+
+  function persistMemory() {
+    writeStored(STORAGE.memory, state.memorySet ? JSON.stringify({ value: state.memory }) : null);
+  }
+
+  function restoreMemory() {
+    const raw = readStored(STORAGE.memory);
+    if (!raw) return;
+    let value;
+    try {
+      value = Number(JSON.parse(raw)?.value);
+    } catch (error) {
+      writeStored(STORAGE.memory, null);
+      return;
+    }
+    if (Number.isFinite(value) && value !== 0) {
+      state.memory = value;
+      state.memorySet = true;
+    }
   }
 
   function updateExpression() {
@@ -372,9 +444,36 @@
     updateExpression();
   }
 
-  function addHistory(expression, result) {
-    state.history.unshift({ expression, result });
+  function addHistory(expression, result, value) {
+    state.history.unshift({ expression, result, value });
     state.history = state.history.slice(0, 24);
+    renderHistory();
+    persistHistory();
+  }
+
+  function persistHistory() {
+    writeStored(STORAGE.history, JSON.stringify(state.history));
+  }
+
+  function restoreHistory() {
+    const raw = readStored(STORAGE.history);
+    if (!raw) return;
+    let rows;
+    try {
+      rows = JSON.parse(raw);
+    } catch (error) {
+      writeStored(STORAGE.history, null);
+      return;
+    }
+    if (!Array.isArray(rows)) return;
+    state.history = rows
+      .filter((row) => row && typeof row.expression === "string" && typeof row.result === "string")
+      .slice(0, 24)
+      .map((row) => ({
+        expression: row.expression,
+        result: row.result,
+        value: Number.isFinite(Number(row.value)) ? Number(row.value) : Number(row.result)
+      }));
     renderHistory();
   }
 
@@ -396,8 +495,13 @@
       button.addEventListener("click", () => {
         state.expression = entry.expression;
         state.justEvaluated = true;
+        if (Number.isFinite(entry.value)) {
+          state.lastAnswer = entry.value;
+          state.hasAnswer = true;
+        }
         updateExpression();
         setResult(entry.result);
+        setStatus("history recalled", 100, `${entry.expression} = ${entry.result}`);
       });
       item.append(button);
       dom.history.append(item);
@@ -421,13 +525,102 @@
       const value = evaluate(autoCloseParentheses(source));
       const formatted = formatNumber(value);
       state.lastAnswer = value;
+      state.hasAnswer = true;
       state.justEvaluated = true;
       setResult(formatted);
-      addHistory(source, formatted);
+      addHistory(source, formatted, value);
       setStatus("result ready", 100, `${source} = ${formatted}`);
     } catch (error) {
       setResult(error instanceof CalcError ? error.message : "could not evaluate this expression", true);
       setErrorStatus(error instanceof CalcError ? error.message : "unexpected calculator error");
+    }
+  }
+
+  /* ---- memory, answer and clipboard ---------------------------------------- */
+
+  function currentValue() {
+    if (state.justEvaluated) return state.lastAnswer;
+    const source = state.expression.trim();
+    if (!source) return 0;
+    return evaluate(autoCloseParentheses(source));
+  }
+
+  function setMemory(value, label) {
+    if (!Number.isFinite(value)) throw new CalcError("memory needs a finite number");
+    state.memory = value;
+    state.memorySet = value !== 0;
+    renderMemory();
+    persistMemory();
+    setStatus(label, 100, `memory ${formatNumber(value)}`);
+  }
+
+  function addToMemory(sign) {
+    try {
+      setMemory(state.memory + sign * currentValue(), sign > 0 ? "memory add" : "memory subtract");
+    } catch (error) {
+      setErrorStatus(error instanceof CalcError ? error.message : "the memory update failed");
+    }
+  }
+
+  function recallMemory() {
+    insert(formatNumber(state.memory));
+    setStatus("memory recalled", 100, `memory ${formatNumber(state.memory)}`);
+  }
+
+  function clearMemory() {
+    state.memory = 0;
+    state.memorySet = false;
+    renderMemory();
+    persistMemory();
+    setStatus("memory cleared", 100, "the memory register is empty");
+  }
+
+  function recallAnswer() {
+    if (!state.hasAnswer) {
+      setErrorStatus("there is no answer yet; press = once");
+      return;
+    }
+    insert(formatNumber(state.lastAnswer));
+    setStatus("answer recalled", 100, `ans ${formatNumber(state.lastAnswer)}`);
+  }
+
+  function flashCopy(label) {
+    window.clearTimeout(state.copyTimer);
+    dom.copyResult.textContent = label;
+    dom.copyResult.classList.add("is-flash");
+    state.copyTimer = window.setTimeout(() => {
+      dom.copyResult.textContent = "copy";
+      dom.copyResult.classList.remove("is-flash");
+    }, 1200);
+  }
+
+  async function copyResult() {
+    const text = dom.result.textContent.trim();
+    if (!text || dom.result.classList.contains("is-error")) {
+      setErrorStatus("there is no result to copy yet");
+      return;
+    }
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    } catch (error) {
+      // A denied permission or a non-secure origin still gets the fallback path.
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.top = "-1000px";
+      document.body.append(helper);
+      helper.select();
+      copied = Boolean(document.execCommand && document.execCommand("copy"));
+      helper.remove();
+    }
+    if (copied) {
+      flashCopy("copied");
+      setStatus("result copied", 100, text);
+    } else {
+      setErrorStatus("the browser blocked the clipboard");
     }
   }
 
@@ -770,7 +963,7 @@
 
   /* ---- wiring ------------------------------------------------------------- */
 
-  dom.keypad.addEventListener("click", (event) => {
+  function keypadClick(event) {
     const button = event.target.closest("button");
     if (!button) return;
     if (button.dataset.insert) insert(button.dataset.insert);
@@ -779,19 +972,30 @@
     if (action === "backspace") backspace();
     if (action === "negate") negate();
     if (action === "evaluate") calculate();
-  });
+    if (action === "memory-clear") clearMemory();
+    if (action === "memory-recall") recallMemory();
+    if (action === "memory-add") addToMemory(1);
+    if (action === "memory-subtract") addToMemory(-1);
+    if (action === "answer") recallAnswer();
+  }
+
+  dom.keypad.addEventListener("click", keypadClick);
+  dom.memoryPad.addEventListener("click", keypadClick);
+  dom.copyResult.addEventListener("click", copyResult);
 
   dom.angleDeg.addEventListener("click", () => setAngle("deg"));
   dom.angleRad.addEventListener("click", () => setAngle("rad"));
   dom.clearHistory.addEventListener("click", () => {
     state.history = [];
     renderHistory();
+    persistHistory();
     setStatus("history cleared", 100, "ready for a new calculation");
   });
 
   document.addEventListener("keydown", (event) => {
     const target = event.target;
     if (target && ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName)) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === "Escape" && !dom.settingsMenu.hidden) { event.preventDefault(); showSettings(false); return; }
     if (event.key === "Escape" && state.view === "topology") { event.preventDefault(); showView("calc"); return; }
     if (state.view === "topology" && event.key.startsWith("Arrow")) {
@@ -809,6 +1013,12 @@
     if (/^[0-9.+\-*/^%!()]$/.test(event.key)) {
       event.preventDefault();
       insert(event.key === "*" ? "×" : event.key === "/" ? "÷" : event.key === "-" ? "−" : event.key);
+      return;
+    }
+    if (/^[A-Za-z]$/.test(event.key)) {
+      // Function and constant names can be typed: sqrt(16), 2pi, ln(e).
+      event.preventDefault();
+      insert(event.key.toLowerCase());
     }
   });
 
@@ -858,8 +1068,16 @@
   });
 
   applyRotation();
+  restoreHistory();
+  restoreMemory();
   renderHistory();
+  renderMemory();
   updateExpression();
+
+  // The parser stays reachable for the shell and for scripted checks; it is pure,
+  // so exposing it adds no state and no write path.
+  window.GemCalc = { evaluate, formatNumber };
+
   setStatus("initialising instrument", 8, "loading the safe parser and math engine catalogue");
   loadCatalogue();
 })();

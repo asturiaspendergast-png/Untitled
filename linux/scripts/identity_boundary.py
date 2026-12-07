@@ -15,7 +15,8 @@ Failure modes:
   login;
 * a production Calamares users module sets ``doAutologin: true``;
 * the Hyprland live-only SDDM component is missing, not executable, selects a
-  different session, or is copied outside ``lib/live/config``;
+  different session, does not resolve the live account by uid, or is copied
+  outside ``lib/live/config``;
 * the test-only smoke account is moved into the production Calamares path.
 
 It needs no root, display, installer, ISO or network.
@@ -186,12 +187,14 @@ def check(root: Path = Path(".")) -> tuple[list[str], dict[str, object]]:
         except OSError as error:
             errors.append(f"{LIVE_COMPONENT}: cannot read: {error}")
         else:
+            # live-config's LIVE_USERNAME stays at its built-in "user" default
+            # after user-setup creates the real account, so the component must
+            # resolve that account by uid and write it as User=.
             for token in (
                 ". /lib/live/config.sh",
-                "LIVE_USERNAME",
-                "User=${LIVE_USERNAME}",
+                "getent passwd",
+                "User=${username}",
                 "Session=hyprland.desktop",
-                "Cmdline",
             ):
                 if token not in text:
                     errors.append(f"{LIVE_COMPONENT}: missing {token!r}")

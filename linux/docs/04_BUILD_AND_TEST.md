@@ -123,7 +123,7 @@ chroot and build the Hyprland ISO; it needed the pin above, so this pass's `0
 unsatisfied` did not by itself make the edition installable. See
 [`builds/2026-12-04.md`](builds/2026-12-04.md).
 
-The current Cloud workspace is **not** a build host: it has no root and no live-build/debootstrap/xorriso toolchain. `/dev/kvm` is readable here, but QEMU and OVMF are absent, so no image can be booted. Staging and recipe tests run here; ISO building does not. The OS-T ledger is 24 of 40 done, 2 partial and 14 open/blocked, re-derived 2026-12-03 (30 stated rows at 24 done, 2 partial and 4 open; OS-T-031–OS-T-040 have no State column and are open by derivation); a closed row names the test or target below that covers it, and an open row names the missing session, build host, root system or installer.
+The current Cloud workspace is **not** a Debian build host: it has no root and no live-build/debootstrap toolchain, so `lb build` cannot run here. `/dev/kvm` is readable, and QEMU 8.2.2 plus OVMF from `.tools` booted the Hyprland ISO under BIOS; the squashfs was built in a KVM guest and the ISO was reassembled with a host-side `xorriso`. Staging and recipe tests run here; `lb build` does not. The OS-T ledger is 24 of 40 done, 2 partial and 14 open/blocked, re-derived 2026-12-03 (30 stated rows at 24 done, 2 partial and 4 open; OS-T-031–OS-T-040 have no State column and are open by derivation); a closed row names the test or target below that covers it, and an open row names the missing session, build host, root system or installer.
 
 ## Commands
 

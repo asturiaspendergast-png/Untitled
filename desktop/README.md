@@ -29,7 +29,7 @@ It cannot run commands, write files or list directories.
 | QAZ Academy | `qaz_academy/data/academy.json`: track, module and lesson counts |
 | Vera Bishop | the 39-bone runtime / 49-bone detail contract and whether the detail GLB exists. Says plainly that no engine import or visual review has happened |
 | Reference | `art/stitchreaperos/concept_board.png`, the locked palette and the art-direction doc |
-| Gem | scientific calculator with a safe expression parser, a calculator/topology mode switch, pointer/touch/nib/gamepad gem rotation, settings, and the real 33-subject math workbook bridge with a `StitchGems` PDF/print action |
+| Gem | scientific calculator with a safe expression parser (desk-calculator percent, implicit multiplication, factorials), a memory register (`MC`/`MR`/`M+`/`M−`), `Ans`, copy-result, a persisted history, a calculator/topology mode switch, pointer/touch/nib/gamepad gem rotation, settings, and the real 33-subject math workbook bridge with a `StitchGems` PDF/print action |
 
 Boot stages and the dock are configured in `desktop.json`; the chrome follows
 `art/stitchreaperos/ART_DIRECTION.md`. Gem is also reachable directly at

@@ -5,15 +5,17 @@ because a check exists behind it; none is aspirational.
 
 ```bash
 make release-gate # Vera, Stitch, QAZ, desktop, Linux, docs and workflow checks
-make test        # 1,463 tests: Vera 718, StitchRIP 532, QAZ 200, docs 13
+make test        # 1,464 tests: Vera 718, StitchRIP 533, QAZ 200, docs 13
 make plan-check  # documentation/ index, item counts and links
 make validate    # the academy catalog: prerequisites and lesson specifications
 make docs-check  # generated volumes and quoted counts match, writing nothing
 make check       # the release gate plus the probes
 ```
 
-`make test` runs **1,463** tests in the current working tree (Vera 718, StitchRIP
-532, QAZ 200, docs 13), measured 2026-11-22. Work is sequenced from
+`make test` runs **1,464** tests in the current working tree (Vera 718, StitchRIP
+533, QAZ 200, docs 13), measured 2026-12-04. The Linux suite adds 192 tests
+(190 pass, 2 skipped); with UE5's 83 the combined total is 1,739 run (1,732 pass,
+7 skipped). Work is sequenced from
 [`documentation/00_MASTER_PLAN.md`](documentation/00_MASTER_PLAN.md); a passing
 suite proves the code, not that the content is reviewed or the OS is shipped.
 

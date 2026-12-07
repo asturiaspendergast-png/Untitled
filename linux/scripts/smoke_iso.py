@@ -44,6 +44,9 @@ EDITIONS = ("gnome", "plasma", "hyprland")
 FIRMWARE = ("bios", "uefi")
 MIN_PALETTE = 250
 MIN_BRIGHT = 400
+# A bootloader menu covers a few percent of the screen; a live desktop covers
+# much more. Without this, the GRUB menu's branding alone passed as "live".
+MIN_COVER = 0.25
 PALETTE = {
     "cyan": (0x4D, 0xE6, 0xE0),
     "gold": (0xD9, 0xB6, 0x73),
@@ -346,6 +349,16 @@ class Qmp:
                 return message["return"]
 
     def press_return(self) -> None:
+        # HMP ``sendkey`` is the path the workspace boot probe proved; QMP
+        # ``send-key`` stays as a fallback.
+        try:
+            self.command(
+                "human-monitor-command",
+                {"command-line": "sendkey ret"},
+            )
+            return
+        except (OSError, SmokeFailed):
+            pass
         try:
             self.command(
                 "send-key",
@@ -395,24 +408,33 @@ def capture_frame(
     png_name: str,
     timeout: float,
     poll: float,
+    press_boot: bool = False,
 ) -> dict[str, int]:
     deadline = time.monotonic() + timeout
     frame_path = out / "frame.ppm"
     last_stats: dict[str, int] | None = None
+    cover = 0.0
     while time.monotonic() < deadline:
+        if press_boot:
+            qmp.press_return()
         frame_path.unlink(missing_ok=True)
         qmp.command("screendump", {"filename": str(frame_path)})
         wait_for_file(frame_path, 10)
         width, height, pixels = read_ppm(frame_path)
         last_stats = image_stats(pixels)
-        if last_stats["palette"] >= MIN_PALETTE and last_stats["bright"] >= MIN_BRIGHT:
+        cover = last_stats["nonblack"] / (width * height)
+        if (
+            last_stats["palette"] >= MIN_PALETTE
+            and last_stats["bright"] >= MIN_BRIGHT
+            and cover >= MIN_COVER
+        ):
             write_png(out / png_name, width, height, pixels)
             frame_path.unlink(missing_ok=True)
             return last_stats
         time.sleep(poll)
     raise SmokeFailed(
-        f"no branded frame after {timeout:.0f}s: {last_stats or 'no frames'}; "
-        f"serial: {out / 'serial.log'}"
+        f"no branded frame after {timeout:.0f}s: {last_stats or 'no frames'}, "
+        f"{cover:.0%} covered (needs {MIN_COVER:.0%}); serial: {out / 'serial.log'}"
     )
 
 
@@ -484,7 +506,14 @@ def run_cell(cell: Cell, options: Options) -> dict:
         live = qemu_command(cell, "live", options)
         process, qmp, log = start_vm(live, live_out)
         try:
-            stats = capture_frame(qmp, live_out, "live.png", options.timeout, options.poll)
+            stats = capture_frame(
+                qmp,
+                live_out,
+                "live.png",
+                options.timeout,
+                options.poll,
+                press_boot=True,
+            )
             phases["live"] = {
                 "status": "ok",
                 "screenshot": str(live_out / "live.png"),
@@ -534,6 +563,7 @@ def run_cell(cell: Cell, options: Options) -> dict:
                 "firstboot.png",
                 options.firstboot_timeout,
                 options.poll,
+                press_boot=True,
             )
             phases["firstboot"] = {
                 "status": "ok",
@@ -548,6 +578,11 @@ def run_cell(cell: Cell, options: Options) -> dict:
     except Exception as error:  # noqa: BLE001 - report the whole matrix
         result["error"] = str(error)
         result["status"] = "failed"
+    result["recorded"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    cell.out.mkdir(parents=True, exist_ok=True)
+    (cell.out / "attempt.json").write_text(
+        json.dumps(result, indent=2) + "\n", encoding="utf-8"
+    )
     return result
 
 
@@ -587,6 +622,83 @@ def print_plan(editions: tuple[str, ...], firmware: tuple[str, ...]) -> None:
             print(f"  iso: {DIST / iso_name(edition)}")
 
 
+def cell_specs(
+    editions: tuple[str, ...], firmware: tuple[str, ...]
+) -> list[tuple[str, str]]:
+    return [(edition, item) for edition in editions for item in firmware]
+
+
+def probe_host(args: argparse.Namespace, isos: dict[str, Path]) -> dict:
+    """Record what this host offers before any boot is attempted."""
+    candidate = args.qemu or shutil.which("qemu-system-x86_64")
+    probe: dict[str, object] = {
+        "date": time.strftime("%Y-%m-%d"),
+        "kvm": has_kvm(),
+        "display": os.environ.get("DISPLAY", ""),
+        "qemu": candidate,
+        "ovmf": None,
+        "isos": {},
+    }
+    if candidate:
+        try:
+            run = subprocess.run(
+                [candidate, "--version"], capture_output=True, text=True, timeout=10
+            )
+            lines = (run.stdout or run.stderr).strip().splitlines()
+            probe["qemu_version"] = lines[0] if lines else None
+            probe["qemu_version_exit"] = run.returncode
+        except (OSError, subprocess.SubprocessError) as error:
+            probe["qemu_error"] = str(error)
+    for code_path, vars_path in OVMF_CANDIDATES:
+        if code_path.is_file() and vars_path.is_file():
+            probe["ovmf"] = [str(code_path), str(vars_path)]
+            break
+    if args.ovmf_code and args.ovmf_vars:
+        probe["ovmf"] = [args.ovmf_code, args.ovmf_vars]
+    entries: dict[str, dict] = {}
+    for name, iso in isos.items():
+        entries[name] = {
+            "path": str(iso),
+            "exists": iso.is_file(),
+            "bytes": iso.stat().st_size if iso.is_file() else 0,
+        }
+    probe["isos"] = entries
+    return probe
+
+
+def record_attempts(
+    specs: list[tuple[str, str]],
+    out_root: Path,
+    status: str,
+    reason: str,
+    probes: dict,
+) -> None:
+    """Write a cell record for every requested cell, even when QEMU never ran."""
+    out_root.mkdir(parents=True, exist_ok=True)
+    for edition, firmware in specs:
+        cell_out = out_root / edition / firmware
+        cell_out.mkdir(parents=True, exist_ok=True)
+        record = {
+            "edition": edition,
+            "firmware": firmware,
+            "status": status,
+            "error": reason,
+            "recorded": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "phases": {},
+            "probes": probes,
+        }
+        (cell_out / "attempt.json").write_text(
+            json.dumps(record, indent=2) + "\n", encoding="utf-8"
+        )
+
+
+def write_report(out_root: Path, report: dict) -> Path:
+    out_root.mkdir(parents=True, exist_ok=True)
+    path = out_root / "smoke.json"
+    path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    return path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -616,8 +728,17 @@ def main(argv: list[str] | None = None) -> int:
         print_plan(editions, firmware)
         return 0
 
+    out_root = Path(args.out).resolve()
+    iso_dir = Path(args.iso_dir).resolve()
+    specs = cell_specs(editions, firmware)
+    isos = {
+        f"{edition}/{item}": iso_dir / iso_name(edition)
+        for edition, item in specs
+    }
+    probes = probe_host(args, isos)
+
     try:
-        cells = build_cells(editions, firmware, Path(args.iso_dir).resolve(), Path(args.out).resolve())
+        cells = build_cells(editions, firmware, iso_dir, out_root)
         qemu = resolve_qemu(args.qemu)
         ovmf_code: Path | None = None
         ovmf_vars: Path | None = None
@@ -654,7 +775,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"# iso {cell.iso} ({cell.iso.stat().st_size} bytes)")
             return 0
 
-        Path(args.out).resolve().mkdir(parents=True, exist_ok=True)
+        out_root.mkdir(parents=True, exist_ok=True)
         results: list[dict] = []
         for cell in cells:
             print(f"smoke {cell.edition}/{cell.firmware} ...", flush=True)
@@ -665,18 +786,57 @@ def main(argv: list[str] | None = None) -> int:
             "status": "ok" if all(item["status"] == "ok" for item in results) else "failed",
             "qemu": qemu,
             "accel": "kvm" if has_kvm() and not args.no_kvm else "tcg",
-            "iso_dir": str(Path(args.iso_dir).resolve()),
+            "iso_dir": str(iso_dir),
             "cells": results,
+            "probes": probes,
             "limitations": "QEMU smoke only; no physical hardware, Secure Boot, or audio coverage.",
         }
-        report_path = Path(args.out).resolve() / "smoke.json"
-        report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        report_path = write_report(out_root, report)
         print(f"report {report_path}")
         return 0 if report["status"] == "ok" else 1
     except Blocked as error:
+        record_attempts(specs, out_root, "blocked", str(error), probes)
+        write_report(
+            out_root,
+            {
+                "status": "blocked",
+                "error": str(error),
+                "date": probes["date"],
+                "probes": probes,
+                "cells": [
+                    {
+                        "edition": edition,
+                        "firmware": item,
+                        "status": "blocked",
+                        "error": str(error),
+                    }
+                    for edition, item in specs
+                ],
+                "limitations": "No QEMU boot was attempted; a named prerequisite is missing.",
+            },
+        )
         print(f"BLOCKED: {error}", file=sys.stderr)
         return 2
     except (OSError, ValueError, SmokeFailed) as error:
+        record_attempts(specs, out_root, "failed", str(error), probes)
+        write_report(
+            out_root,
+            {
+                "status": "failed",
+                "error": str(error),
+                "date": probes["date"],
+                "probes": probes,
+                "cells": [
+                    {
+                        "edition": edition,
+                        "firmware": item,
+                        "status": "failed",
+                        "error": str(error),
+                    }
+                    for edition, item in specs
+                ],
+            },
+        )
         print(f"FAILED: {error}", file=sys.stderr)
         return 1
 

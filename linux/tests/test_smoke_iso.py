@@ -44,7 +44,7 @@ def ppm(target):
     buf = bytearray(b"P6\\n%d %d\\n255\\n" % (w, h))
     for y in range(h):
         for x in range(w):
-            if 20 <= x < 140 and 20 <= y < 60:
+            if y < 80:
                 rgb = (0x4D, 0xE6, 0xE0)
             elif 20 <= x < 300 and 100 <= y < 104:
                 rgb = (0xD9, 0xB6, 0x73)
@@ -124,7 +124,8 @@ class SmokeRunnerTests(unittest.TestCase):
     def test_missing_iso_is_blocked(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             result = self.run_cli(
-                "--edition", "gnome", "--firmware", "bios", "--iso-dir", tmp, "--qemu", "/bin/true"
+                "--edition", "gnome", "--firmware", "bios", "--iso-dir", tmp,
+                "--qemu", "/bin/true", "--out", str(Path(tmp) / "out"),
             )
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertIn("ISO not found", result.stderr)
@@ -138,6 +139,7 @@ class SmokeRunnerTests(unittest.TestCase):
                 "--edition", "gnome", "--firmware", "uefi", "--iso-dir", tmp,
                 "--qemu", "/bin/true", "--ovmf-code", str(root / "missing-code"),
                 "--ovmf-vars", str(root / "missing-vars"),
+                "--out", str(root / "out"),
             )
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertIn("OVMF code not found", result.stderr)
@@ -211,6 +213,7 @@ class SmokeRunnerTests(unittest.TestCase):
             self.assertEqual(set(cell["phases"]), {"live", "install", "firstboot"})
             self.assertTrue((out / "gnome" / "bios" / "live" / "live.png").is_file())
             self.assertTrue((out / "gnome" / "bios" / "firstboot" / "firstboot.png").is_file())
+
 
 
 if __name__ == "__main__":

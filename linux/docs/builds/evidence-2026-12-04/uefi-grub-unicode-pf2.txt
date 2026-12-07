@@ -1,0 +1,72 @@
+Evidence for OS-L-025: the Hyprland artifact's EFI GRUB on QEMU/OVMF, re-run
+2026-12-05. The missing font is printed as an error but it is **not** fatal:
+GRUB falls back to its built-in font and reaches an interactive menu.
+
+## Artifact and firmware
+
+    iso     .tools/vm/out/stitchreaperos-linux-hyprland-0.1.0-amd64.iso
+            1,617,020,928 bytes
+            b62532f016b128ef33d0c31aa341259ed807959fdc9edd23857a40e1daef4565
+    sidecar sha256sum -c stitchreaperos-linux-hyprland-0.1.0-amd64.iso.sha256
+            -> OK, run immediately before both boots; .tools/boot/vmctl.py
+            re-checks the same digest before it starts QEMU
+    firmware OVMF_CODE_4M.fd + a fresh copy of OVMF_VARS_4M.fd (4 MiB pflash
+            pair from .tools/qemu-root/usr/share/OVMF/)
+    qemu    QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20), from
+            the rootless unpacked tree; -machine q35 -accel kvm -cpu host
+            -m 4096 -smp 4, the ISO as a read-only CD-ROM, -boot
+            order=d,menu=off, -vga std -display none -nic none -audiodev
+            none,id=noaudio, monitor and serial on unix sockets; started with
+            .tools/boot/vmctl.py start uefi
+
+Run 1: the serial marker `unicode.pf2` appeared 4 s after start. Frames at 6 s
+and 12 s are byte-identical (50,721 bytes, 800x600, 31,623 non-black and 29,213
+bright pixels), so the frame is static and nothing loops. The menu frame is also
+byte-identical to the BIOS cell's `bios-01-grub-menu.png` (50,721 bytes, sha256
+`684747e6d0d71181…`): the same menu renders under both firmwares.
+
+Run 2: the same boot, then `e` on the menu, which opened GRUB's entry editor.
+A third frame after `escape` was byte-identical to the editor frame, so Escape
+did not return that frame to the menu; no entry was booted in either run. Both
+VMs were quit with the QEMU monitor (`quit`), and no QEMU process was left.
+
+## Serial transcript, 359 bytes, complete
+
+Raw file: `uefi-grub-unicode-pf2-serial.log` in this folder.
+
+    BdsDxe: loading Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+    BdsDxe: starting Boot0001 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+    error: file `/boot/grub/fonts/unicode.pf2' not found.
+
+No kernel or live-system line follows: this image's `grub.cfg` has no
+`console=ttyS0`, so serial output stops at GRUB.
+
+## Screenshots
+
+`uefi-01-grub-menu.png` (800x600, 50,721 bytes) is the artifact's own GRUB menu,
+after the error: "Debian GNU/Linux 0.1 (trixie) amd64", "Built: 2026-12-04
+00:56:35 UTC" (the same build stamp as the shipped squashfs), the entries "Live
+system (amd64)", "Live system (amd64 fail-safe mode)" and "Utilities...", and the
+footer "enter: boot, 'e': options, 'c': cmd-line".
+
+`uefi-02-grub-editor.png` (800x600, 32,757 bytes) is what `e` opens: GRUB's entry
+editor with `linux /live/vmlinuz-6.12.118+deb13-amd64 boot=live components ...`
+and `initrd /live/initrd.img-6.12.118+deb13-amd64`. Its box border and padding
+render as empty boxes, which is the built-in fallback font lacking those glyphs.
+
+## What this measures, and what it does not
+
+Measured: BdsDxe starts the CD; the artifact's EFI GRUB prints the missing-font
+error; GRUB still reaches an interactive menu and can open an entry editor; the
+font gap is therefore cosmetic for reaching the menu.
+
+Not measured: any live system, session or install under UEFI. No entry was booted
+in either run.
+
+The earlier 2026-12-04 cell (`linux/build/smoke-2026-12-04/hyprland/uefi/`:
+`serial.log` 359 bytes, `frame.ppm` 1280x800 with 16 non-black pixels,
+`attempt.json` `status: failed ... palette 0, bright 16, nonblack 16, 0 %
+covered`) ran `capture_frame(..., press_boot=True)` in
+`linux/scripts/smoke_iso.py`, which sends Return before every screendump. It
+therefore never measured the menu, and its black frame cannot show that GRUB
+stops before the menu.

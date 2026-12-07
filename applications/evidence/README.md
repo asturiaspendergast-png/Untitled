@@ -20,6 +20,15 @@ QAZ_BROWSER_REQUIRED=1 make linux-test
 
 Result: **Ran 20 tests in 7.007s — OK; 0 skipped**, including both staged-host QAZ browser tests. `QAZ_BROWSER_REQUIRED=1` makes a missing browser a failure instead of a skip.
 
+## Headless VNC boot probe (2026-12-03)
+
+[`2026-12-03-headless-vnc-probe/`](2026-12-03-headless-vnc-probe/README.md) is the
+measured half of V01.08 §10.5: QEMU's host-loopback VNC server with no display
+server and no guest NIC, against an Alpine netboot kernel and a busybox probe
+initramfs. It is **not** an ISO boot, a Calamares install or a desktop session.
+Raw files: `serial.log` (23,501 bytes), `guest-probe.txt`, `host-result.json` and
+`vnc-framebuffer.png` (720×400, 6,887 bytes).
+
 ## Godot session proof (2026-11-17)
 
 Godot **4.3.stable.official.77dcf97d8** is installed at `.tools/godot/Godot_v4.3-stable_linux.x86_64`. The seven existing headless smokes were run with that binary and the real Godot project. All seven exit 0 and print their `OS_SMOKE` line:

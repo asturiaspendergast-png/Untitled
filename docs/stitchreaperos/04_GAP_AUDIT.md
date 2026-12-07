@@ -140,7 +140,7 @@ These are **known boundaries**, not hidden stubs. The terminal's own README name
 | O2 | Workspace5 tree and live GROK log absent | `V06.04` G2/G10 | The original operating record is not in the repo | A `workspace/` with logs, or a decision to archive it |
 | O3 | Art and UI tokens absent | `V06.04` G9; only two `.glb` | The visual direction has no shared token set | Palette/type/spacing tokens consumed by shell and docs |
 | O4 | `v5.3.0` snapshot not cut | `V06.04` H03 | The next whole-repo snapshot is undefined | A snapshot build and a green clean-clone test |
-| O5 | Installer/ISO/recovery absent | `V06.04` packaging; `V06.05` | The OS cannot leave the development machine | Install, boot, roll back, uninstall |
+| O5 | Installer/recovery absent; ISOs built | `V06.04` packaging; `V06.05` | The OS boots to a live system but cannot install | Install, roll back, uninstall |
 | O6 | Stale “current state” documents | See the drift table below | Readers cannot tell what is true | Generated counts or dated headers |
 
 ## The TODO and placeholder scan

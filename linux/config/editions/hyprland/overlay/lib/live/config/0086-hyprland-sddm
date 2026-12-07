@@ -27,12 +27,18 @@ Init ()
 
 Config ()
 {
-	if [ -n "${LIVE_USERNAME}" ] && \
+	# live-config's LIVE_USERNAME stays at its built-in default ("user")
+	# even after user-setup creates the real live account, so resolve the
+	# account by uid instead of trusting the variable.
+	username=$(getent passwd | \
+	           awk -F: '$3 >= 1000 && $3 < 60000 && $7 !~ /(nologin|false)$/ { print $1; exit }')
+
+	if [ -n "${username}" ] && \
 	   [ -f /usr/share/wayland-sessions/hyprland.desktop ]
 	then
 		cat > /etc/sddm.conf <<EOF
 [Autologin]
-User=${LIVE_USERNAME}
+User=${username}
 Session=hyprland.desktop
 EOF
 	fi
@@ -40,6 +46,5 @@ EOF
 	touch /var/lib/live/config/hyprland-sddm
 }
 
-Cmdline
 Init
 Config

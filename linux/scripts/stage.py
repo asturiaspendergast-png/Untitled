@@ -90,6 +90,8 @@ def _copy_config(edition: str, target: Path) -> None:
         _copy_file(path, config / "package-lists" / path.name)
     for path in sorted((common / "hooks").glob("*.hook.chroot")):
         _copy_file(path, config / "hooks" / "live" / path.name)
+    for path in sorted((common / "hooks").glob("*.binary")):
+        _copy_file(path, config / "hooks" / "live" / path.name)
     (config / "edition").write_text(f"{edition}\n", encoding="utf-8")
 
 

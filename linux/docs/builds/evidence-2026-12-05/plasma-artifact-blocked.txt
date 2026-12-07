@@ -1,0 +1,75 @@
+Evidence for OS-L-023: the Plasma/UEFI cell could not run in this workspace,
+measured 2026-12-05. No Plasma artifact exists here, and the build refuses.
+
+## The artifact the cell needs
+
+2026-12-02 record (linux/docs/builds/2026-12-02.md, OS-L-017):
+
+    linux/dist/stitchreaperos-linux-plasma-0.1.0-amd64.iso
+    1,881,892,864 bytes
+    a56ab1c05be5146af68712239c4b3807dc573e07bdacb6e1b86d7efb71de7b7f
+    volume label STITCHREAPEROS_PLASMA
+
+It is not in this workspace: `linux/dist/` is absent (`ls: cannot access
+'linux/dist': No such file or directory`), and `.tools/vm/out/` holds only four
+Hyprland images (`hyprland-final.iso`, `hyprland-final2.iso`, `new-hyprland.iso`,
+`stitchreaperos-linux-hyprland-0.1.0-amd64.iso` + its sidecar). A `find` for
+`*.iso` across the tree returns those four and nothing else, and the 442 MB
+`Untitled_everything_2026-11-02.zip` (10,947 entries) contains no `.iso`.
+
+## The build refuses before it does anything
+
+    $ make -C linux iso-plasma
+    python3 scripts/build.py iso --edition plasma
+    build failed: missing prerequisites: lb, debootstrap, mksquashfs, xorriso, grub-mkrescue, mcopy, Debian 13.8 trixie amd64 host (found Ubuntu 24.04.5 LTS (x86_64), /etc/debian_version=trixie/sid), root
+    make: *** [Makefile:178: iso-plasma] Error 1
+    exit:2
+
+    $ make -C linux iso-check
+    python3 scripts/build.py check
+    {
+      "root": false,
+      "missing": [
+        "lb",
+        "debootstrap",
+        "mksquashfs",
+        "xorriso",
+        "grub-mkrescue",
+        "mcopy",
+        "Debian 13.8 trixie amd64 host (found Ubuntu 24.04.5 LTS (x86_64), /etc/debian_version=trixie/sid)",
+        "root"
+      ],
+      "ready": false
+    }
+    make: *** [Makefile:172: iso-check] Error 2
+    exit:2
+
+`build_iso()` raises that `BuildError` before `stage()`, `lb config` or
+`lb build`, so nothing was written under `linux/build/` and no image was made.
+
+## The 2026-12-02 Plasma/UEFI frame is not in this workspace either
+
+That note says UEFI (`OVMF_CODE_4M.fd` plus a fresh `OVMF_VARS_4M.fd`) reached
+the Plasma Wayland desktop and names the frame
+`build/e4-host/shots/puefi-32.png`, with a UEFI serial transcript. Neither is
+here: `linux/build/e4-host/` is absent, a `find` for
+`puefi*`, `pbios*`, `pedit2*` or `disc-uefi*` returns nothing, and `linux/build/`
+holds only `e5hd/`, `probe-boot/`, `smoke/`, `smoke-dry/`,
+`smoke-rerun-2026-12-04/` and `smoke-2026-12-04/` (Hyprland). The claim in that
+record therefore cannot be re-checked from this tree.
+
+## What the same harness needs for this cell
+
+`.tools/boot/vmctl.py` already carries the OVMF 4M pflash pair, `-machine q35`,
+`-vga std -display none`, monitor and serial sockets, and a fresh
+`OVMF_VARS_4M.fd` per boot. Its `ISO` and `ISO_SHA` are fixed to the Hyprland
+artifact (`stitchreaperos-linux-hyprland-0.1.0-amd64.iso`, `b62532f0…`), so a
+Plasma cell needs those two constants pointed at the Plasma image and
+`a56ab1c0…`. That is a two-line edit, and it was not made because there is no
+image to boot or to verify the digest against.
+
+## What this does not claim
+
+No QEMU process was started for this cell, so there is no firmware hand-off
+frame, no console transcript and no screenshot. OS-L-023 stays **blocked**, on the
+artifact plus a Debian 13.8 root build host, not on the harness.

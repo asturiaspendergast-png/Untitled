@@ -343,6 +343,19 @@ button:focus-visible, select:focus-visible {
   cursor: pointer;
 }
 .mode.is-on { border-color: var(--cyan); color: var(--cyan); background: rgba(44, 200, 204, 0.1); }
+.calc__memory {
+  padding: 2px 6px;
+  border: 1px solid #4b3f78;
+  background: rgba(179, 140, 255, 0.1);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  color: #cfbcff;
+  font-variant-numeric: tabular-nums;
+}
+.calc__copy { margin-left: 6px; border-color: #24505f; font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; }
+.calc__copy:hover { border-color: var(--cyan); color: var(--ice); }
+.calc__copy.is-flash { border-color: var(--ok); color: var(--ok); }
 .calc__hint { margin-left: auto; font-family: var(--mono); font-size: 8px; color: #4d6c77; text-align: right; }
 
 .keypad {
@@ -351,6 +364,8 @@ button:focus-visible, select:focus-visible {
   gap: 5px;
   padding: 0 12px;
 }
+.keypad--memory { margin-bottom: 5px; }
+.keypad--memory .key { min-height: clamp(23px, 2.6vw, 30px); font-size: 10px; letter-spacing: 0.04em; }
 
 .key {
   min-width: 0;
@@ -371,6 +386,8 @@ button:focus-visible, select:focus-visible {
 .key--fn { color: #9fe8ee; background: linear-gradient(180deg, #0a1d2b, #08131f); }
 .key--op { color: var(--gold); font-size: clamp(15px, 1.4vw, 19px); }
 .key--action { color: var(--pink); }
+.key--mem { color: #cfbcff; background: linear-gradient(180deg, #10162a, #0a0f1e); }
+.key--mem:hover { border-color: #6b5aa8; background: linear-gradient(180deg, #151d38, #0c1226); }
 .key--equals {
   color: #031316;
   border-color: #7ffff3;

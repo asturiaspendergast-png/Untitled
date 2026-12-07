@@ -7,9 +7,12 @@ be traced to the exact version that introduced it.
 ## Current working tree
 
 - QAZ Academy: 4 tracks, 121 modules, 374 lessons, 373.2 learner hours.
-- Core test baseline (measured 2026-11-22): `make test` runs **1,463** — Vera 718,
-  StitchRIP 532, QAZ 200, docs 13. The frozen `v5.2.0` snapshot keeps its own
+- Core test baseline (measured 2026-12-04): `make test` runs **1,464** — Vera 718,
+  StitchRIP 533, QAZ 200, docs 13. The frozen `v5.2.0` snapshot keeps its own
   historical counts.
+- Linux suite: `make -C linux check` runs **192** (190 pass, 2 skipped without
+  Playwright). With UE5's 83 the combined total is **1,739 run (1,732 pass,
+  7 skipped)**.
 - Start with [`documentation/00_MASTER_PLAN.md`](documentation/00_MASTER_PLAN.md)
   for the order of work, [`qaz_academy/README.md`](qaz_academy/README.md) for the
   curriculum, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the working rules.

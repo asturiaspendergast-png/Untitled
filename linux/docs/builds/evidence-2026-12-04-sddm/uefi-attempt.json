@@ -1,0 +1,11 @@
+{
+  "edition": "hyprland",
+  "firmware": "uefi",
+  "iso": "/workspace/chats/8c34f76425c3fa75a3290502/.tools/vm/out/stitchreaperos-linux-hyprland-0.1.0-amd64.iso",
+  "iso_bytes": 1617020928,
+  "disk": "/workspace/chats/8c34f76425c3fa75a3290502/linux/build/smoke-2026-12-04/hyprland/uefi/disk.raw",
+  "status": "failed",
+  "phases": {},
+  "error": "no branded frame after 120s: {'palette': 0, 'bright': 16, 'nonblack': 16}, 0% covered (needs 25%); serial: /workspace/chats/8c34f76425c3fa75a3290502/linux/build/smoke-2026-12-04/hyprland/uefi/live/serial.log",
+  "recorded": "2026-12-04T17:48:42Z"
+}

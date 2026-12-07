@@ -1,0 +1,52 @@
+{
+  "qemu_version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1)\nCopyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers",
+  "command": "-name stitchreaperos-vnc-probe -m 512 -smp 1 -machine q35 -accel kvm -cpu host -kernel vmlinuz-lts -initrd probe-initramfs.cpio.gz -append console=ttyS0,115200 rdinit=/init panic=-1 -vga std -display none -vnc 127.0.0.1:1 -nic none -serial file:serial.log -qmp unix:qmp.sock,server=on,wait=off -no-shutdown -no-reboot -L /workspace/chats/8c34f76425c3fa75a3290502/.tools/qemu/usr/share/qemu",
+  "ss_ltnp": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                    \nLISTEN 0      1          127.0.0.1:5901       0.0.0.0:*    users:((\"qemu-system-x86\",pid=4334,fd=15))\nLISTEN 0      128          0.0.0.0:22022      0.0.0.0:*                                              \nLISTEN 0      128             [::]:22022         [::]:*                                              \n",
+  "vnc_rows": [
+    "LISTEN 0      1          127.0.0.1:5901       0.0.0.0:*    users:((\"qemu-system-x86\",pid=4334,fd=15))"
+  ],
+  "other_listeners": [
+    "LISTEN 0      128          0.0.0.0:22022      0.0.0.0:*                                              ",
+    "LISTEN 0      128             [::]:22022         [::]:*                                              "
+  ],
+  "serial_has_probe_end": true,
+  "guest_probe": "\n## uname\nLinux (none) 6.6.134-0-lts #1-Alpine SMP PREEMPT_DYNAMIC 2026-04-11 17:03:51 x86_64 GNU/Linux\n## ip link\n1: lo: <LOOPBACK> mtu 65536 qdisc noop qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n## ip -o addr\n## /proc/net/dev\nInter-|   Receive                                                |  Transmit\n face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed\n    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0\n## /sys/class/net\nlo\n## /proc/net/route\n",
+  "guest_interfaces": [
+    "lo"
+  ],
+  "net_dev_faces": [
+    "lo"
+  ],
+  "kernel_nic_mentions": [],
+  "rfb_handshake": {
+    "server_greeting": "RFB 003.008",
+    "security_type_count": 1,
+    "security_types": [
+      1
+    ],
+    "security_result": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "framebuffer": "720x400",
+    "desktop_name": "QEMU (stitchreaperos-vnc-probe)",
+    "framebuffer_png": "vnc-framebuffer.png 6887 bytes",
+    "distinct_colours": 2,
+    "non_black_pixels": 14843
+  },
+  "qmp": {
+    "query_status": {
+      "status": "running",
+      "singlestep": false,
+      "running": true
+    },
+    "query_netdevs": "unsupported",
+    "hmp_info_network": "",
+    "hmp_info_usernet": "",
+    "hmp_info_pci": "Bus  0, device   0, function 0:\r\n    Host bridge: PCI device 8086:29c0\r\n      PCI subsystem 1af4:1100\r\n      id \"\"\r\n  Bus  0, device   1, function 0:\r\n    VGA controller: PCI device 1234:1111\r\n      PCI subsystem 1af4:1100\r\n      BAR0: 32 bit prefetchable memory at 0xfd000000 [0xfdffffff].\r\n      BAR2: 32 bit memory at 0xfebf0000 [0xfebf0fff].\r\n      BAR6: 32 bit memory at 0xffffffffffffffff [0x0000fffe].\r\n      id \"\"\r\n  Bus  0, device  31, function 0:\r\n    ISA bridge: PCI device 8086:2918\r\n      PCI subsystem 1af4:1100\r\n      id \"\"\r\n  Bus  0, device  31, function 2:\r\n    SATA controller: PCI device 8086:2922\r\n      PCI subsystem 1af4:1100\r\n      IRQ 10, pin A\r\n      BAR4: I/O at 0xc040 [0xc05f].\r\n      BAR5: 32 bit memory at 0xfebf1000 [0xfebf1fff].\r\n      id \"\"\r\n  Bus  0, device  31, function 3:\r\n    SMBus: PCI device 8086:2930\r\n      PCI subsystem 1af4:1100\r\n      IRQ 10, pin A\r\n      BAR4: I/O at 0x0700 [0x073f].\r\n      id \"\""
+  },
+  "qemu_exit_code": 0,
+  "qemu_log": ""
+}

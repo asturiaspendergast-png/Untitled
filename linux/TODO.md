@@ -9,17 +9,17 @@ This is the Linux-only queue. It is ordered by dependency, not by date. A task i
 
 ## Current verification (2026-11-15; status added 2026-11-18; suite, OS-T ledger and OS-L-016 boundary re-measured 2026-11-30, Cloud workspace)
 
-- [x] `make check`: 189 tests, OK, 2 skipped (no Playwright). All recipe, staging, staged HTTP, terminal-entry, status/doctor, status-json, launcher-contract, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback-only, payload-budget, locale-defaults, package-groups, package-removal, font-coverage, licence-audit, dependency-audit, payload-uninstall, apt-repo, docs-bundle, welcome-page, minimal-variant, recovery-design, package-ledger, help, hardware-report, manifest, known-issues and fake-QEMU tests pass.
+- [x] `make check`: 192 tests, OK, 2 skipped (no Playwright). All recipe, staging, staged HTTP, terminal-entry, status/doctor, status-json, launcher-contract, keyboard-surface, identity-boundary, menu-policy, preview-cache, loopback-only, payload-budget, locale-defaults, package-groups, package-removal, font-coverage, licence-audit, dependency-audit, payload-uninstall, apt-repo, docs-bundle, welcome-page, minimal-variant, recovery-design, package-ledger, help, hardware-report, manifest, known-issues and fake-QEMU tests pass.
 - [x] `make browser-test`: the staged `/qaz-academy` route and all four tabs render and switch, search filters the curriculum, the lesson dialog opens and closes, progress persists across a reload, and art export downloads the edited card in headless Chromium. This is a browser-host check, not an ISO boot or Linux desktop-session launch.
 - [x] Linux CI: `.github/workflows/check.yml` has a `release-gate` job for the full unprivileged suite and a `browser` job for the staged QAZ check in the pinned Playwright Python container. Neither GitHub execution has been observed from this workspace.
 - [x] `make stage`: all three editions stage; each staged host returns `catalog.available`.
 - [x] `scripts/bootstrap-build-host.sh`: shell syntax and package/GRUB assertions are covered by tests; not executed here because this workspace is not a Debian 13 root build host.
 - [x] `make smoke-plan`: prints the GNOME/Plasma/Hyprland × BIOS/UEFI matrix without booting.
 - [x] `make iso-check`: exits 2 as expected; the missing tool set, the missing root privilege and the `Debian 13.8 trixie amd64 host (found …)` entry are all named in `missing`.
-- [x] `make evidence`: one command prints the evidence level per phase from artifacts; with the payload `.deb` built, L0 is E1, L6 is E2, and L1–L5/L7–L9 are E0 because no ISO, boot, install or session artifact exists.
+- [x] `make evidence`: one command prints the evidence level per phase from artifacts; with the payload `.deb` built, L0 is E1, L6 is E2, and L1–L5/L7–L9 are E0 because no ISO, boot, install or session artifact exists under `linux/dist/` or `build/`. The rebuilt Hyprland images live in `.tools/vm/out/`, which the report does not scan, so it prints `0/3 ISOs`.
 - [x] `make status`: stages GNOME and reports `status: healthy` for payload versions, host, catalog, Vera, QAZ and StitchRIP. This is staged-payload proof, not a Linux session launch.
-- [ ] Real ISO smoke run (`make smoke`): BIOS/UEFI boot, offline Calamares install, and first boot are **not run**. The runner and test-only QEMU hook are prepared; see `docs/06_SMOKE_TEST.md`.
-- [ ] Display-manager login, app launch, and hardware checks: **not run**.
+- [ ] Real ISO smoke run (`make smoke`): the runner ran here on 2026-12-04, but the GNOME cell was blocked (no ISO in the tree) and the Hyprland cell failed (no branded frame; the 2026-12-05 OVMF re-run reaches GRUB's menu, whose font glyphs are missing, but selects no entry), so no cell is `ok`. No offline Calamares install and no first boot ran; see `docs/06_SMOKE_TEST.md` and `docs/builds/2026-12-04.md`.
+- [ ] Display-manager login, app launch, and hardware checks: SDDM starts but no session is reached, and no app launch or hardware check was run.
 
 ## Done in the recipe
 
@@ -40,19 +40,27 @@ This is the Linux-only queue. It is ordered by dependency, not by date. A task i
 
 - [ ] Bootstrap a root-capable Debian 13.8 amd64 machine with `sudo ./scripts/bootstrap-build-host.sh`; it installs the exact ISO prerequisites and checks both GRUB module directories.
   - Exit test: the bootstrap prints `/usr/lib/grub/i386-pc` and `/usr/lib/grub/x86_64-efi`, then `make iso-check` exits 0, not 2.
-- [ ] Build the GNOME ISO with `make iso-gnome`.
-  - Exit test: `linux/dist/stitchreaperos-linux-gnome-0.1.0-amd64.iso` and `.sha256` exist.
-- [ ] Build the Plasma ISO with `make iso-plasma`.
-- [ ] Build the Hyprland ISO with `make iso-hyprland`; this is the only edition that enables `trixie-backports`.
-  - Exit test: all three editions have separate images and volume labels.
+- [x] Build the GNOME ISO with `make iso-gnome` (2026-12-02).
+  - Exit test: the ISO and `.sha256` were verified on the build host; they are not
+    in this workspace (`linux/dist/` is absent).
+- [x] Build the Plasma ISO with `make iso-plasma` (2026-12-02); `sha256sum -c` OK.
+- [x] Build the Hyprland ISO with `make iso-hyprland` (2026-12-04); this is the only edition that enables `trixie-backports`.
+  - Exit test: all three editions have separate images and volume labels; three
+    later Hyprland rebuilds are under `.tools/vm/out/`.
 - [ ] Boot all three images in QEMU with UEFI and BIOS firmware, with software rendering.
-  - Exit test: GRUB → Plymouth → display manager → live desktop; no missing library dialog.
+  - Attempted 2026-12-04: the Hyprland BIOS boot reaches SDDM but no session; its
+    UEFI boot prints GRUB's `unicode.pf2` but still reaches the menu on the
+    original artifact (no live system under UEFI, 2026-12-05); the GNOME cell
+    was blocked (no ISO in the tree); the Plasma artifact is absent too, and
+    `make iso-plasma` refuses on `missing prerequisites` (2026-12-05). No live
+    desktop was reached.
 - [ ] Run Calamares from the live desktop and install to a blank virtual disk with networking disabled.
   - Exit test: partitioned disk, GRUB installed for the booted firmware, first boot reaches the same desktop; no leftover live user assumptions and no network fetch for the bootloader.
 - [ ] Verify the first boot of the installed system with networking disabled.
   - Exit test: settings, terminal, file manager, browser, Gem, QAZ Academy, and StitchRIP open without a network.
-- [ ] Record the ISO size, build time, and SHA-256 in a dated build note.
-  - Exit test: `docs/builds/YYYY-MM-DD.md` exists with the exact image hashes.
+- [x] Record the ISO size, build time, and SHA-256 in a dated build note (GNOME and
+  Plasma in `docs/builds/2026-12-02.md`, Hyprland in `docs/builds/2026-12-04.md`).
+  - Exit test: both dated notes exist with the exact image hashes.
 
 ## P1 — branding and session quality
 

@@ -1,0 +1,10 @@
+#!/bin/sh
+# live-build binary hook: EFI GRUB's gfxterm loads its fallback font from
+# $prefix/fonts/unicode.pf2. The ISO ships boot/grub/i386-pc/unicode.pf2 only, so
+# the EFI cell stops at "file `/boot/grub/fonts/unicode.pf2' not found" before the
+# menu. The font is in the chroot (grub-common) at /usr/share/grub/unicode.pf2;
+# copy it where GRUB looks, so both firmwares reach the menu.
+set -e
+mkdir -p boot/grub/fonts
+cp -a ../chroot/usr/share/grub/unicode.pf2 boot/grub/fonts/unicode.pf2
+chmod 0644 boot/grub/fonts/unicode.pf2

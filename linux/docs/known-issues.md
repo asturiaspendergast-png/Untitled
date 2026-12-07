@@ -19,9 +19,9 @@ Scope: rows with a State column only. The 50 Phase L10 rows
 | BLOCKED | OS-L-020 | L2 | G-L2: GNOME ISO + QEMU/BIOS + display/software rendering. |
 | BLOCKED | OS-L-021 | L2 | G-L2: GNOME ISO + QEMU/OVMF (UEFI). |
 | BLOCKED | OS-L-022 | L2 | G-L2: Plasma ISO + QEMU/BIOS. |
-| BLOCKED | OS-L-023 | L2 | G-L2: Plasma ISO + QEMU/OVMF (UEFI). |
+| BLOCKED | OS-L-023 | L2 | Measured 2026-12-05: no Plasma artifact in this workspace (`linux/dist/` absent; `.tools/vm/out/` has Hyprland only) and `make iso-plasma` refuses on `missing prerequisites` (lb, debootstrap, mksquashfs, xorriso, grub-mkrescue, mcopy, Debian 13.8 host, root); no QEMU cell ran. `linux/docs/builds/evidence-2026-12-05/plasma-artifact-blocked.txt`. |
 | PARTIAL | OS-L-024 | L2 | Measured 2026-12-04 in QEMU/BIOS: ISO → live system → `graphical.target` → SDDM + serial getty; no session because `/etc/motd.d` is permission denied and `sddm-helper exited with 2` (shipped `/`, `/etc`, `/usr` are 0700). Repair demonstrated, not shipped. |
-| PARTIAL | OS-L-025 | L2 | Measured 2026-12-04 in QEMU/OVMF: BdsDxe starts the CD, then GRUB's EFI image loops on `file '/boot/grub/fonts/unicode.pf2' not found`; no menu, no live system. |
+| PARTIAL | OS-L-025 | L2 | Measured 2026-12-05 in QEMU/OVMF: BdsDxe starts the CD, GRUB's EFI image prints `error: file '/boot/grub/fonts/unicode.pf2' not found` and still reaches an interactive menu with its built-in font; no live system or session under UEFI. Screenshots and transcript in `linux/docs/builds/evidence-2026-12-04/`. |
 | BLOCKED | OS-L-026 | L2 | G-L2: all six live boots/artifacts. |
 | BLOCKED | OS-L-027 | L3 | G-L3: live GNOME ISO + blank virtual disk + offline Calamares. |
 | BLOCKED | OS-L-028 | L3 | G-L3: completed offline install. |
@@ -67,7 +67,7 @@ Scope: rows with a State column only. The 50 Phase L10 rows
 | BLOCKED | OS-L-075 | L8 | Release signing key (gpg absent) + artifacts. |
 | BLOCKED | OS-L-076 | L8 | Release artifacts and evidence levels; no release exists. |
 | BLOCKED | OS-L-078 | L8 | Owner approval + annotated tag; this instruction forbids commit/tag. |
-| BLOCKED | OS-L-079 | L8 | Published artifacts and hashes; no ISO exists. |
+| BLOCKED | OS-L-079 | L8 | Published artifacts and hashes; no published artifact or download page (four Hyprland ISOs exist locally, none published). |
 | BLOCKED | OS-L-080 | L8 | Clean clone + root build host + QEMU/OVMF + release gate. |
 | BLOCKED | OS-L-081 | L9 | Future Debian 13 point release + monitoring network. |
 | BLOCKED | OS-L-082 | L9 | Future Calamares 3.3.x/3.4.x upstream change. |

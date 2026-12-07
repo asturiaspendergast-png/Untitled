@@ -197,7 +197,7 @@
       "app_doc": "applications/approved/reference-desktop/APP.md",
       "approved_surfaces": [
         "reference HTML shell with boot plate, dock and draggable windows",
-        "Gem calculator and topology modes",
+        "Gem calculator and topology modes with memory, Ans, copy-result and a persisted history",
         "stdlib host with /api/state, /api/gem and /qaz-academy",
         "static serving of the math workbook and art reference"
       ],
