@@ -34,7 +34,7 @@ python -m stitchreaperos.terminal.shell --commands # the reference, generated fr
 python -m stitchreaperos.terminal.shell --caps     # detected capabilities as JSON
 python -m stitchreaperos.terminal.shell --doctor   # environment checks with fixes
 python -m stitchreaperos.boot --frames 16          # build the splash frames + manifest
-python -m unittest discover -s stitchreaperos/tests -t .   # 532 tests (2026-11-17)
+python -m unittest discover -s stitchreaperos/tests -t .   # 545 tests (2026-12-07)
 ```
 
 Interactive keys: everything goes to the child, including Ctrl-C and Ctrl-D.
@@ -242,7 +242,7 @@ path completion, adaptive colour and glyph output, display-width layout,
 sanitized bracketed paste, SIGWINCH-aware pagers, persistent config, repeated
 timing, `doctor --json`, a command audit that captures external output, a
 strict `/etc/stitch` boot chain, a session-local hybrid VFS, and a replayable
-transcript, 532 tests.
+transcript, insert mode, settable tab stops, 545 tests.
 
 The session also exposes the QAZ server surface: `qaz.scope` (including the
 four-catalog counts and edge integrity), `qaz.pathway`, `qaz.eligibility`
@@ -293,7 +293,6 @@ receives a Vera intent and QAZ payloads are checked for Vera's records.
 Not there yet, and listed so it is not mistaken for done:
 
 * **Mouse reporting** (DEC 1000–1006) is parsed and ignored.
-* **Insert mode** (ANSI 4) and tab stops are not implemented.
 * **GNU readline redraw of a command longer than one visual line** can leave
   fragments: the line wraps, readline repaints, and our scroll-relative cursor
   model disagrees with its assumptions. Short commands and full-screen programs

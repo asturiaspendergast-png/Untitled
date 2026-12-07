@@ -124,6 +124,37 @@ class TestSequences(unittest.TestCase):
         parser.feed("\x1b[?9999h\x1b[99zX")
         self.assertEqual(screen.row_text(0).strip(), "X")
 
+    def test_insert_mode_is_ansi_mode_four(self):
+        screen, parser, _, _ = make(2, 12)
+        parser.feed("abcdef\x1b[1;3H\x1b[4hXY\x1b[4lZ")
+        self.assertEqual(screen.row_text(0), "abXYZdef    ")
+        self.assertFalse(screen.insert_mode)
+
+    def test_tab_stops_through_the_parser(self):
+        screen, parser, _, _ = make(2, 40)
+        parser.feed("ab\tc")
+        self.assertEqual(screen.row_text(0)[:10], "ab      c ")
+        parser.feed("\x1b[3g\x1b[1;1H\t")
+        self.assertEqual(screen.col, 39)
+        parser.feed("\x1b[1;5H\x1bH\x1b[1;1H\t")
+        self.assertEqual(screen.col, 4)
+        parser.feed("\x1b[2Z")
+        self.assertEqual(screen.col, 0)
+
+    def test_osc_eight_hyperlink_leaves_no_escape_leakage(self):
+        screen, parser, _, _ = make()
+        parser.feed("\x1b]8;;https://example.invalid/x\x1b\\link\x1b]8;;\x1b\\")
+        self.assertEqual(screen.row_text(0).strip(), "link")
+        self.assertEqual(screen.title, "")
+
+    def test_malformed_mouse_and_mode_sequences_are_safe(self):
+        screen, parser, _, _ = make()
+        parser.feed("\x1b[?1000;1006hSGR")
+        parser.feed("\x1b[?1002h\x1b[?1006l")
+        parser.feed("\x1b[<0;10;5M\x1b[<0;10;5m")
+        parser.feed("\x1b[?999999999999999999999h")
+        self.assertEqual(screen.row_text(0).strip(), "SGR")
+
     def test_bell_callback(self):
         screen = Screen(2, 4)
         rings = []

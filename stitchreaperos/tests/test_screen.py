@@ -63,6 +63,78 @@ class TestWriting(unittest.TestCase):
         self.assertEqual(screen.row_text(0), "    ")
 
 
+class TestInsertMode(unittest.TestCase):
+    def test_insert_mode_shifts_the_rest_of_the_line(self):
+        screen = Screen(2, 10)
+        screen.write("abcdef")
+        screen.move(0, 2)
+        screen.insert_mode = True
+        screen.write("XY")
+        self.assertEqual(screen.row_text(0), "abXYcdef  ")
+        self.assertEqual(screen.col, 4)
+
+    def test_insert_mode_off_overwrites_again(self):
+        screen = Screen(2, 10)
+        screen.write("abcdef")
+        screen.move(0, 2)
+        screen.insert_mode = True
+        screen.write("X")
+        screen.insert_mode = False
+        screen.write("Y")
+        self.assertEqual(screen.row_text(0), "abXYdef   ")
+
+    def test_insert_mode_crops_at_the_right_margin(self):
+        screen = Screen(2, 6)
+        screen.write("abcdef")
+        screen.move(0, 1)
+        screen.insert_mode = True
+        screen.write("Z")
+        self.assertEqual(screen.row_text(0), "aZbcde")
+
+
+class TestTabStops(unittest.TestCase):
+    def test_default_tab_moves_to_the_next_eighth_column(self):
+        screen = Screen(2, 40)
+        screen.write("ab")
+        screen.tab()
+        self.assertEqual(screen.col, 8)
+        screen.tab()
+        self.assertEqual(screen.col, 16)
+
+    def test_tab_clamps_to_the_last_column_with_no_stop_ahead(self):
+        screen = Screen(2, 10)
+        screen.move(0, 9)
+        screen.tab()
+        self.assertEqual(screen.col, 9)
+
+    def test_set_and_clear_a_stop_changes_the_target(self):
+        screen = Screen(2, 40)
+        screen.write("ab")
+        screen.set_tab_stop()  # stop at column 2 is behind the next HT
+        screen.clear_all_tab_stops()
+        screen.move(0, 1)
+        screen.set_tab_stop()
+        screen.move(0, 0)
+        screen.tab()
+        self.assertEqual(screen.col, 1)
+
+    def test_backtab_returns_to_the_previous_stop(self):
+        screen = Screen(2, 40)
+        screen.move(0, 17)
+        screen.backtab()
+        self.assertEqual(screen.col, 16)
+        screen.backtab()
+        self.assertEqual(screen.col, 8)
+
+    def test_reset_restores_insert_mode_and_default_stops(self):
+        screen = Screen(2, 20)
+        screen.insert_mode = True
+        screen.clear_all_tab_stops()
+        screen.reset()
+        self.assertFalse(screen.insert_mode)
+        self.assertEqual(screen.tab_stops, {8, 16})
+
+
 class TestErasing(unittest.TestCase):
     def test_erase_to_end_of_line(self):
         screen = Screen(2, 8)

@@ -15,6 +15,9 @@ from typing import Iterable
 #: A colour is either an xterm palette index (0-255) or a 24-bit tuple.
 Colour = int | tuple[int, int, int] | None
 
+#: Default horizontal-tab interval, in columns, when no stop is set.
+DEFAULT_TAB_WIDTH = 8
+
 #: Attributes a cell can carry. Order is stable so they can be reported.
 FLAGS = ("bold", "dim", "italic", "underline", "blink", "reverse", "strike")
 
@@ -129,6 +132,9 @@ class Screen:
         self.cursor_visible = True
         self.wrap_pending = False
         self.title = ""
+        #: ANSI mode 4 (IRM): printing shifts the rest of the line right.
+        self.insert_mode = False
+        self.tab_stops: set[int] = set(range(DEFAULT_TAB_WIDTH, cols, DEFAULT_TAB_WIDTH))
         self.scrollback: list[list[Cell]] = []
         self.top = 0
         self.bottom = rows - 1
@@ -170,6 +176,8 @@ class Screen:
             self.grid[self.row][self.col] = self.pen.cell(" ")
             self._line_feed()
             self.col = 0
+        if self.insert_mode:
+            self.insert_characters(width)
         self.grid[self.row][self.col] = self.pen.cell(ch)
         if width == 2:
             self.grid[self.row][self.col + 1] = self.pen.cell(" ", wide_tail=True)
@@ -220,10 +228,31 @@ class Screen:
             self.col -= 1
         self.wrap_pending = False
 
-    def tab(self, *, width: int = 8) -> None:
-        next_stop = ((self.col // width) + 1) * width
-        self.col = min(self.cols - 1, next_stop)
+    def tab(self) -> None:
+        """Horizontal tabulation (HT): move to the next stop.
+
+        Stops live in :attr:`tab_stops` so ``ESC H`` and ``CSI g`` can set and
+        clear them like a real terminal. With no stop ahead, HT moves to the
+        last column, as xterm does at the right margin.
+        """
+        ahead = [stop for stop in self.tab_stops if stop > self.col]
+        self.col = min(self.cols - 1, min(ahead) if ahead else self.cols - 1)
         self.wrap_pending = False
+
+    def backtab(self) -> None:
+        """Cursor backward tabulation (CBT): move to the previous stop."""
+        behind = [stop for stop in self.tab_stops if stop < self.col]
+        self.col = max(0, max(behind) if behind else 0)
+        self.wrap_pending = False
+
+    def set_tab_stop(self) -> None:
+        self.tab_stops.add(self.col)
+
+    def clear_tab_stop(self) -> None:
+        self.tab_stops.discard(self.col)
+
+    def clear_all_tab_stops(self) -> None:
+        self.tab_stops.clear()
 
     # ----------------------------------------------------------- scrolling
     def _scroll_up(self, count: int = 1) -> None:
@@ -374,6 +403,8 @@ class Screen:
         self._alt = None
         self.cursor_visible = True
         self.title = ""
+        self.insert_mode = False
+        self.tab_stops = set(range(DEFAULT_TAB_WIDTH, self.cols, DEFAULT_TAB_WIDTH))
 
     # -------------------------------------------------------------- resizing
     def resize(self, rows: int, cols: int) -> None:
@@ -403,6 +434,7 @@ class Screen:
                 self.grid.pop()
             self.row -= drop_top
         self.rows, self.cols = rows, cols
+        self.tab_stops = set(range(DEFAULT_TAB_WIDTH, cols, DEFAULT_TAB_WIDTH))
         self.reset_scroll_region()
         self.row = min(self.row, rows - 1)
         self.col = min(self.col, cols - 1)

@@ -4,7 +4,7 @@ These applications passed the audit gate recorded in [`../registry.json`](../reg
 
 | Slot | Application | Canonical source | Evidence summary |
 |---|---|---|---|
-| [`stitchrip/`](stitchrip/APP.md) | StitchRIP terminal | [`stitchreaperos/`](../../stitchreaperos) | 532 tests; real PTY; default shell renders `ver` |
+| [`stitchrip/`](stitchrip/APP.md) | StitchRIP terminal | [`stitchreaperos/`](../../stitchreaperos) | 545 tests; real PTY; default shell renders `ver` |
 | [`qaz-academy/`](qaz-academy/APP.md) | QAZ Academy | [`qaz_academy/`](../../qaz_academy) | 200 tests; 0 validation/integrity errors; real Chromium search/progress/art |
 | [`vera-bishop/`](vera-bishop/APP.md) | Vera Bishop core | [`vera_bishop/`](../../vera_bishop) | 718 tests, 5 sympy-only skips; rig and mirror checks pass |
 | [`reference-desktop/`](reference-desktop/APP.md) | Reference desktop | [`desktop/`](../../desktop) | 7 host tests; real Chromium drag/focus/touch + Gem |

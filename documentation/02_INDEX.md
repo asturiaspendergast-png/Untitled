@@ -272,7 +272,7 @@ it uses csv tables, character-shape item IDs, a hand-written link scanner and a
 character-loop anchor slugger. It re-derived 63 files, 1,885 items (705
 committed, 1,180 backlog), the second-pack counts 110/70/60/70/50/50/50/60,
 the third OS pack 80, 21 projects, 8 volumes, 22 decisions, 76 questions, 121 modules, 374 lessons,
-373.2 learner hours, 1,451 test functions, 87 bridge mappings, 6 contracts and
+373.2 learner hours, 1,463 test functions, 87 bridge mappings, 6 contracts and
 30 risks, and resolved 227 links including 5 fragments.
 
 The wrong figure was **seven seams**; the verified value is **6**.
@@ -286,12 +286,12 @@ The wrong figure was **seven seams**; the verified value is **6**.
 
 **Recheck 2026-12-02.** After the QAZ 4.0 integration and the session-evidence
 contract the set was 64 files and 1,909 items (729 committed, 1,180 backlog), with 21
-projects, 8 volumes and 1,451 tracked test functions; `plan-check`, `docs-check`,
+projects, 8 volumes and 1,463 tracked test functions; `plan-check`, `docs-check`,
 `estate-check` and `docs-check-strict` exit 0 on the committed tree **at that
 date**. That run predates the 2026-12-04 series, which commits the corrections and
 proves the strict pass in a fresh worktree — see
 [`00_MASTER_PLAN`](00_MASTER_PLAN.md) for the current state. `V01.15` adds the
-contract, one file and nine Linux tests without minting an item; the 1,451 figure
+contract, one file and nine Linux tests without minting an item; the 1,463 figure
 counts the three catalog suites in `V100.05`, not `linux/tests`. The 2026-11-30 paragraph
 above records that day's run and is kept as history, not as the current count.
 

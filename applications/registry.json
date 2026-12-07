@@ -29,7 +29,7 @@
         {
           "command": "python3 -m unittest discover -s stitchreaperos/tests -t .",
           "result": "pass",
-          "detail": "532 tests, no failures"
+          "detail": "545 tests, no failures"
         },
         {
           "command": "python3 -m stitchreaperos.terminal --headless --send 'ver' --timeout 8",
@@ -49,7 +49,7 @@
       ],
       "limits": [
         "Mouse reporting (DEC 1000-1006) is parsed and ignored.",
-        "ANSI insert mode and tab stops are not implemented.",
+        "Insert mode and tab stops are implemented; tab stops are not persisted across a reset.",
         "Readline redraw of a command longer than one visual line can leave fragments.",
         "An external stage in a mixed pipeline is not interactive.",
         "Redirection and globbing are delegated to the host shell.",

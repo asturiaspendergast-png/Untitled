@@ -21,10 +21,12 @@ from .screen import Screen
 SUPPORTED = (
     "C0: BEL BS HT LF VT FF CR SO SI",
     "ESC: 7 8 D E M c \\",
-    "CSI: A B C D E F G H f d G ` J K L M P @ S T X m n c h l r s u",
+    "CSI: A B C D E F G H f d G ` J K L M P @ S T X m n c h l r s u g Z",
     "CSI private: ?1 ?6 ?7 ?25 ?47 ?1047 ?1049 ?1000-?1006 ?2004",
+    "Modes: 4 (insert, IRM); 20 (LNM) accepted and ignored",
+    "Tabs: HT, ESC H set, CSI g clear (0, 3), CSI Z backward",
     "SGR: 0 1 2 3 4 5 7 9 21-29 30-37 39 40-47 49 90-97 100-107 38;5 48;5 38;2 48;2",
-    "OSC: 0 1 2 (title), terminated by BEL or ST",
+    "OSC: 0 1 2 (title), 8 (hyperlink, ignored), terminated by BEL or ST",
 )
 
 MAX_SEQUENCE = 4096
@@ -131,6 +133,8 @@ class AnsiParser:
                 screen.scroll_down(1)
             else:
                 screen.move_relative(-1, 0)
+        elif ch == "H":
+            screen.set_tab_stop()
         elif ch == "c":
             screen.reset()
         elif ch == "\\":
@@ -253,6 +257,14 @@ class AnsiParser:
             screen.save_cursor()
         elif final == "u":
             screen.restore_cursor()
+        elif final == "Z":
+            screen.backtab()
+        elif final == "g":
+            # TBC: 0 (or absent) clears this column, 3 clears every stop.
+            if params and params[0] == 3:
+                screen.clear_all_tab_stops()
+            else:
+                screen.clear_tab_stop()
         elif final == "n":
             self._dsr(params)
         elif final == "c":
@@ -288,10 +300,12 @@ class AnsiParser:
             # protocol but change nothing in a cell grid, so they are ignored.
 
     def _set_modes(self, params: list[int], enabled: bool) -> None:
-        # ANSI modes 4 (insert) and 20 (automatic newline) are the only ones
-        # that matter to a screen; neither is implemented yet, so both are
-        # ignored rather than pretended.
-        return
+        # ANSI mode 4 (IRM) inserts instead of overwriting. Mode 20 (LNM)
+        # would make LF imply CR; StitchRIP keeps the VT meaning of LF and
+        # says so in the spec, so 20 is accepted and ignored.
+        for mode in params:
+            if mode == 4:
+                self.screen.insert_mode = enabled
 
     def _dsr(self, params: list[int]) -> None:
         if not self.on_reply:
