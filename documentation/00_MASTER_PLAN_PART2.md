@@ -87,7 +87,7 @@ clean committed tree.
 
 | Tier | App | Canonical path | Version | Evidence | Gate |
 |---|---|---|---|---|---|
-| Approved | StitchRIP terminal | `stitchreaperos/` | 0.4.0 | 645 tests, real PTY; staged in the OS payload allow-list | launched from a booted image |
+| Approved | StitchRIP terminal | `stitchreaperos/` | 0.4.0 | 665 tests, real PTY; staged in the OS payload allow-list | launched from a booted image |
 | Approved | QAZ Academy | `qaz_academy/` | 5.4.93 | 200 tests, 0 validation errors | specialist review |
 | Approved | Vera Bishop core | `vera_bishop/` | 5.2.54 | 718 tests, 5 skipped | export/forget covenant |
 | Approved | Reference desktop | `desktop/` | 0.1.0 | 7 host tests, browser pass | decide default session |
@@ -103,7 +103,7 @@ clean committed tree.
 | Suite | Result |
 |---|---|
 | Vera | `Ran 718 tests`, OK, 5 skipped |
-| StitchRIP | `Ran 645 tests`, OK |
+| StitchRIP | `Ran 665 tests`, OK |
 | QAZ Academy | `Ran 200 tests`, OK |
 | Docs | `Ran 13 tests`, OK |
 | Linux recipe/staging | `Ran 192 tests`, OK, 2 skipped (no browser) |

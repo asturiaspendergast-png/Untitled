@@ -483,7 +483,7 @@ absent. The seven that remain are named in V10.05 §6 rather than merged blind �
 the `open` loaders differ in what they return, and `hot_room` is a fixture meant
 to be identical in four tests.
 
-Suite 664 tests (5 skipped).
+Suite 665 tests (5 skipped).
 
 ## 5.2.29 — 2026-10-29 · The diagnostics harness, built and measuring
 

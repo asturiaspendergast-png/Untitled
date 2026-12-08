@@ -6,7 +6,7 @@ import unittest
 from stitchreaperos.terminal.ansi import AnsiParser
 from stitchreaperos.terminal.app import Terminal
 from stitchreaperos.terminal.mouse import (
-    MouseEvent, MouseMode, Pointer, Selection, word_bounds,
+    MouseEvent, MouseMode, Pointer, Selection, encode_report, word_bounds,
 )
 from stitchreaperos.terminal.screen import Screen
 
@@ -126,10 +126,10 @@ class TestParserAndTerminal(unittest.TestCase):
         self.assertEqual(events, seen)
         self.assertEqual(events[0], MouseEvent(2, 3, 8, "press"))
 
-    def test_terminal_records_reports_and_forwards_every_byte(self):
+    def test_terminal_records_reports_and_forwards_claimed_ones(self):
         session = FakeSession()
         terminal = Terminal(session)
-        terminal.parser.feed("\x1b[?1000h")
+        terminal.parser.feed("\x1b[?1000h\x1b[?1006h")
         terminal.write(b"\x1b[<0;3;2M")
         self.assertEqual(terminal.mouse_events, [MouseEvent(0, 1, 2, "press")])
         self.assertEqual(session.written, [b"\x1b[<0;3;2M"])
@@ -210,11 +210,21 @@ class TestPointer(unittest.TestCase):
         terminal.write(b"\x1b[<0;2;1M")
         terminal.write(b"\x1b[<32;4;1M")
         self.assertEqual(terminal.selection_text, "bcd")
-        terminal.parser.feed("\x1b[?1000h")
+        # No child claimed the mouse, so neither report may be typed into it.
+        self.assertEqual(session.written, [])
+        terminal.parser.feed("\x1b[?1000h\x1b[?1006h")
         terminal.pointer.clear()
         terminal.write(b"\x1b[<0;2;1M\x1b[<32;4;1M")
         self.assertEqual(terminal.selection_text, "")
-        self.assertEqual(len(session.written), 3)
+        self.assertEqual(session.written,
+                         [b"\x1b[<0;2;1M\x1b[<32;4;1M"])
+
+    def test_lines_never_exceed_the_window(self):
+        screen, pointer = self.make(rows=2, cols=8)
+        for index in range(6):
+            screen.write(f"row{index}\n")
+        pointer.scroll(99)
+        self.assertEqual(len(pointer.lines()), 2)
 
     def test_scroll_offset_survives_a_new_selection(self):
         screen, pointer = self.make(rows=2, cols=8)
@@ -224,6 +234,89 @@ class TestPointer(unittest.TestCase):
         pointer.handle(MouseEvent(0, 0, 0, "press"))
         self.assertEqual(pointer.scroll_offset, 0)
         self.assertIsInstance(pointer.selection, Selection)
+
+
+class TestReportFiltering(unittest.TestCase):
+    """Host reports are the glass's, unless the child claimed the mouse."""
+
+    def test_an_unclaimed_report_is_not_typed_into_the_child(self):
+        session = FakeSession()
+        terminal = Terminal(session)
+        terminal.screen.write("abcdef")
+        terminal.write(b"a\x1b[<0;2;1Mb")
+        self.assertEqual(session.written, [b"ab"])
+        self.assertEqual(terminal.selection_text, "b")
+
+    def test_a_split_report_is_held_until_it_completes(self):
+        session = FakeSession()
+        terminal = Terminal(session)
+        terminal.write(b"\x1b[<0;2")
+        self.assertEqual(session.written, [])
+        terminal.write(b";1M")
+        self.assertEqual(session.written, [])
+        self.assertEqual(len(terminal.mouse_events), 1)
+        terminal.write(b"x")
+        self.assertEqual(session.written, [b"x"])
+
+    def test_a_lone_escape_is_forwarded_at_once(self):
+        session = FakeSession()
+        terminal = Terminal(session)
+        terminal.write(b"\x1b")
+        self.assertEqual(session.written, [b"\x1b"])
+
+    def test_ordinary_keys_are_forwarded_byte_for_byte(self):
+        session = FakeSession()
+        terminal = Terminal(session)
+        terminal.write("héllo€".encode("utf-8"))
+        terminal.write(b"\x1b[A")
+        self.assertEqual(session.written,
+                         ["héllo€".encode("utf-8"), b"\x1b[A"])
+
+    def test_x10_and_urxvt_reports_are_filtered_too(self):
+        session = FakeSession()
+        terminal = Terminal(session)
+        terminal.write(x10(0, 3, 2).encode("latin-1"))
+        terminal.write(b"\x1b[0;3;2M")
+        self.assertEqual(session.written, [])
+        self.assertEqual(len(terminal.mouse_events), 2)
+
+    def test_a_claimed_child_receives_reports_unchanged(self):
+        session = FakeSession()
+        terminal = Terminal(session)
+        terminal.parser.feed("\x1b[?1000h\x1b[?1006h")
+        terminal.write(b"\x1b[<0;2;1M")
+        self.assertEqual(session.written, [b"\x1b[<0;2;1M"])
+
+    def test_a_child_tracking_in_x10_receives_x10_not_sgr(self):
+        session = FakeSession()
+        terminal = Terminal(session)
+        terminal.parser.feed("\x1b[?1000h")  # child's protocol stays x10
+        terminal.write(b"\x1b[<0;2;1M")
+        self.assertEqual(session.written, [x10(0, 2, 1).encode("latin-1")])
+        self.assertEqual(terminal.mouse_events, [MouseEvent(0, 0, 1, "press")])
+
+    def test_a_child_tracking_in_urxvt_receives_urxvt(self):
+        session = FakeSession()
+        terminal = Terminal(session)
+        terminal.parser.feed("\x1b[?1000h\x1b[?1015h")
+        terminal.write(b"\x1b[<0;2;1M")
+        self.assertEqual(session.written, [b"\x1b[0;2;1M"])
+
+    def test_encoding_one_event_round_trips_in_every_protocol(self):
+        event = MouseEvent(65, 4, 2, "press", frozenset({"ctrl"}))
+        for protocol in ("sgr", "urxvt", "x10", "utf8"):
+            with self.subTest(protocol=protocol):
+                decoder = MouseMode()
+                decoded = decoder.decode(encode_report(event, protocol))
+                self.assertEqual(len(decoded), 1)
+                self.assertEqual((decoded[0].button, decoded[0].row, decoded[0].col),
+                                 (65, 4, 2))
+
+    def test_the_filter_and_the_decoder_agree(self):
+        mouse = MouseMode()
+        clean, events = mouse.decode_and_strip("pre\x1b[<0;2;3Mpost")
+        self.assertEqual(clean, "prepost")
+        self.assertEqual(events, [MouseEvent(0, 2, 1, "press")])
 
 
 if __name__ == "__main__":

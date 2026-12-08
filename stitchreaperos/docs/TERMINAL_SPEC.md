@@ -54,8 +54,8 @@ Implemented, and each one covered by a test:
 | colour | SGR 0–9, 21–29, 30–37/39, 40–47/49, 90–97, 100–107, `38;5`, `48;5`, `38;2`, `48;2`, and the colon form `38:2::r:g:b` |
 | reports | `n` (DSR 5 and 6), `c` (DA → VT102 identity) |
 | modes | `?25` cursor, `?47/?1047/?1049` alternate screen; `4` insert mode (IRM); `?1000/?1002/?1003` mouse tracking and `?1005/?1006/?1015` encoding recorded by `MouseMode`; `?1 ?6 ?7 ?2004` accepted, with `?2004` forwarded to the paste filter |
-| mouse | press, release, drag and wheel reports decoded to `MouseEvent` in SGR, X10 and urxvt forms, and forwarded to the child unchanged; malformed and split reports are safe |
-| pointer | when no child claims the mouse, `Pointer` scrolls the scrollback on the wheel (three rows a notch) and builds a drag or word selection; when the child claims it, local handling stops at `"claimed"` |
+| mouse | press, release, drag and wheel reports decoded to `MouseEvent` in SGR, X10 and urxvt forms; forwarded unchanged only when the child enabled tracking, otherwise `decode_and_strip` keeps them out of the child's input stream. Malformed and split reports are safe |
+| pointer | the interactive glass enables host `?1000/?1006` at start and releases it on exit. When no child claims the mouse, `Pointer` scrolls the scrollback on the wheel (three rows a notch) and builds a drag or word selection that the frame paints; when the child claims it, local handling stops at `"claimed"` and the report is forwarded |
 | links | OSC 8 records the target on every cell it wraps; closing the link clears it. Length, control characters and scheme are checked (`http/https/mailto/ftp/ftps/file`); anything else is counted in `Screen.links_rejected` and never stored |
 | graphics | DCS (sixel), APC (kitty), PM, SOS and OSC 1337 are consumed to ST/BEL and counted in `Screen.graphics_ignored` (`sixel`, `kitty`, `dcs`, `apc`, `pm`, `sos`, `iterm`); none reaches the grid |
 | tabs | HT to the next stop, `ESC H` sets a stop at the cursor, `CSI g` clears it (`3` clears all), `CSI Z` moves backward |
@@ -107,6 +107,13 @@ diff is a corrupted screen.
 
 Style runs are emitted as complete SGR sequences per cell (`\x1b[0m` at the end
 of each row), so no attribute can leak across a row boundary.
+
+`render_ansi(screen, offset=..., selection=...)` is the interactive frame. A
+non-zero `offset` paints the scrollback instead of the live grid (rows are
+clipped or padded to the current width, and the cursor is hidden); a selection
+is drawn in reverse video and mapped through the same offset, so the highlight
+stays on its text instead of on whatever now occupies that row number. The
+frame is always exactly `rows × cols` cells.
 
 ## 5. Command layer
 
@@ -434,6 +441,8 @@ PNG is written directly (IHDR/IDAT/IEND with zlib), filter type 0, no alpha.
 | mount, umount and vfs commands, including boot-stage mounts | `test_vfs.TestVfsCommands` |
 | mouse modes, encodings and malformed reports | `test_mouse` |
 | drag selection, word selection, wheel scrollback and claimed-mouse handoff | `test_mouse.TestPointer` |
+| reports are kept out of an unclaimed child, split reports held, Escape not delayed | `test_mouse.TestReportFiltering` |
+| scroll-offset frame, selection paint, offset mapping, host mouse enabled and released in a PTY | `test_pointer_render` |
 | OSC 8 links, unsafe schemes and split reads | `test_ansi.TestHyperlinks` |
 | sixel, kitty, iTerm2 and generic string rejection | `test_ansi.TestGraphicsRejection` |
 | every claimed `SUPPORTED` group has a conformance case | `test_conformance` |
@@ -459,10 +468,14 @@ python -m unittest discover -s stitchreaperos/tests -t .
    assumes a one-line prompt and StitchRIP cannot shorten another program's.
 2. An external stage in a mixed pipeline sees a pipe, not a terminal, and cannot
    run a full-screen program; that belongs in a pure external pipeline.
-3. Mouse reports are decoded for the host and forwarded to the child unchanged.
-   When no child claims the mouse, the local `Pointer` offers wheel scrollback
-   and drag/word selection; the interactive chrome does not paint a selection
-   itself, so a copy is done through `Terminal.selection_text`.
+3. Mouse reports are decoded for the host. When no child claims the mouse, the
+   local `Pointer` offers wheel scrollback and drag/word selection, the frame
+   paints the selection in reverse video, and a copy is done through
+   `Terminal.selection_text`. There is no clipboard integration and no OSC 52:
+   the selection is visible and readable, not copied to the host clipboard.
+   A selection is held in live-grid coordinates: pressing the mouse returns the
+   view to the live screen, so history cannot be selected by dragging (wheel
+   scrolling during a drag moves the view but not the anchor).
 4. Insert mode and tab stops are implemented; tab stops are session state, so
    `RIS` restores the eight-column grid and the alternate screen does not carry
    a separate set.

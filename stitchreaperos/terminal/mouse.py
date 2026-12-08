@@ -46,6 +46,44 @@ class MouseEvent:
         return self.button >= 64
 
 
+def _modifier_bits(modifiers: frozenset[str]) -> int:
+    bits = 0
+    if "shift" in modifiers:
+        bits |= 4
+    if "alt" in modifiers:
+        bits |= 8
+    if "ctrl" in modifiers:
+        bits |= 16
+    return bits
+
+
+def encode_report(event: MouseEvent, protocol: str) -> str:
+    """Encode one event in the encoding the child actually asked for.
+
+    The host terminal is asked for SGR (1006), but a child may have enabled
+    tracking in X10, urxvt (1015) or UTF-8 (1005) form. Forwarding SGR bytes to
+    an X10 reader corrupts its mouse input, so the host report is decoded once
+    and re-encoded here.
+    """
+    button = event.button + _modifier_bits(event.modifiers)
+    if event.action == "move":
+        button |= 32
+    if event.action == "release" and protocol != "sgr":
+        button = 3 | (button & 28)  # release is button 3 with the same modifiers
+    if protocol == "sgr":
+        final = "m" if event.action == "release" else "M"
+        return f"\x1b[<{button};{event.col + 1};{event.row + 1}{final}"
+    if protocol == "urxvt":
+        return f"\x1b[{button};{event.col + 1};{event.row + 1}M"
+    # X10 and UTF-8 share the three-byte shape; UTF-8 allows values over 127.
+    values = (button + 32, event.col + 33, event.row + 33)
+    if protocol == "utf8":
+        body = "".join(chr(value) for value in values)
+    else:
+        body = "".join(chr(min(255, value)) for value in values)
+    return "\x1b[M" + body
+
+
 def _modifiers(bits: int) -> frozenset[str]:
     found: set[str] = set()
     if bits & 4:
@@ -124,6 +162,11 @@ class MouseMode:
         self._modes.clear()
         self._buffer = ""
 
+    @property
+    def pending(self) -> bool:
+        """True while a partly received report is still buffered."""
+        return bool(self._buffer)
+
     # ----------------------------------------------------------- decoding
     def decode(self, text: str) -> list[MouseEvent]:
         """Decode complete reports from ``text`` and keep any partial tail."""
@@ -168,6 +211,78 @@ class MouseMode:
             # Not a mouse report; step past the introducer.
             self._buffer = buffer[2:]
         return events
+
+    def decode_and_strip(self, text: str) -> tuple[str, list[MouseEvent]]:
+        """Split input into ordinary text and mouse reports.
+
+        The interactive glass asks the host terminal for SGR reports. A child
+        that has not enabled reporting must never see those bytes — typing a
+        report into a shell prompt corrupts the line — so this returns the text
+        with every complete report removed, plus the decoded events. A partial
+        report is held until it completes rather than forwarded in pieces.
+        """
+        return self._transform(text, None)
+
+    def translate(self, text: str, protocol: str) -> tuple[str, list[MouseEvent]]:
+        """Rewrite host reports into the child's own mouse encoding."""
+        return self._transform(text, protocol)
+
+    def _transform(self, text: str, protocol: str | None) -> tuple[str, list[MouseEvent]]:
+        events: list[MouseEvent] = []
+        clean: list[str] = []
+        self._buffer += text
+        while self._buffer:
+            buffer = self._buffer
+            start = buffer.find("\x1b[")
+            if start < 0:
+                # No report can start here. A lone ESC is forwarded at once:
+                # holding it would delay Escape in every child.
+                clean.append(buffer)
+                self._buffer = ""
+                break
+            if start:
+                clean.append(buffer[:start])
+                buffer = self._buffer = buffer[start:]
+            if buffer.startswith("\x1b[<"):
+                match = _SGR.match(buffer)
+                if match is None:
+                    if len(buffer) <= MAX_PENDING:
+                        break  # possibly split across two reads
+                    clean.append(buffer[0])
+                    self._buffer = buffer[1:]
+                    continue
+                button, col, row = (int(match.group(index)) for index in (1, 2, 3))
+                event = _event(button, row, col, release=match.group(4) == "m")
+                events.append(event)
+                if protocol is not None:
+                    clean.append(encode_report(event, protocol))
+                self._buffer = buffer[match.end():]
+                continue
+            if buffer.startswith("\x1b[M"):
+                if len(buffer) < 6:
+                    break
+                values = [ord(ch) - 32 for ch in buffer[3:6]]
+                if all(0 <= value <= 255 for value in values):
+                    button, col, row = values
+                    event = _event(button, row, col, release=(button & 3) == 3)
+                    events.append(event)
+                    if protocol is not None:
+                        clean.append(encode_report(event, protocol))
+                self._buffer = buffer[6:]
+                continue
+            match = _URXVT.match(buffer)
+            if match is not None:
+                button, col, row = (int(match.group(index)) for index in (1, 2, 3))
+                event = _event(button, row, col)
+                events.append(event)
+                if protocol is not None:
+                    clean.append(encode_report(event, protocol))
+                self._buffer = buffer[match.end():]
+                continue
+            # An ordinary key sequence: keep it exactly as received.
+            clean.append(buffer[0])
+            self._buffer = buffer[1:]
+        return "".join(clean), events
 
 
 #: Characters that count as part of a word for a double-click selection.
@@ -292,7 +407,7 @@ class Pointer:
         history = self.screen.scrollback[-self.scroll_offset:]
         visible = [cells_text(row) for row in history]
         visible += self.screen.lines()[: self.screen.rows - len(visible)]
-        return visible
+        return visible[: self.screen.rows]
 
     def text(self) -> str:
         """The selected text, or an empty string when nothing is selected."""

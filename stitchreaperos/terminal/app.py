@@ -21,6 +21,7 @@ import signal
 import sys
 import time
 
+from dataclasses import replace
 from pathlib import Path
 
 from .ansi import AnsiParser
@@ -30,6 +31,11 @@ from .screen import Cell, Screen
 from .session import IS_WINDOWS, Session, open_session
 
 DETACH = b"\x1d"  # Ctrl-] leaves the emulator without killing the child.
+
+#: Ask the host terminal for SGR mouse reports, and give the mouse back on
+#: exit. 1006 is the encoding; 1000 is press/release only (no motion flood).
+MOUSE_ENABLE = "\x1b[?1000h\x1b[?1006h"
+MOUSE_DISABLE = "\x1b[?1006l\x1b[?1000l"
 
 
 # ---------------------------------------------------------------- rendering
@@ -58,15 +64,78 @@ def _row_ansi(cells: list[Cell]) -> str:
     return "".join(out)
 
 
-def render_ansi(screen: Screen, *, cursor: bool = True, home: bool = True) -> str:
-    """A full frame as an ANSI string, one style run per stretch of cells."""
+def display_rows(screen: Screen, offset: int = 0) -> list[list[Cell]]:
+    """The rows the glass should show, history first when scrolled back.
+
+    Scrollback rows can predate a resize, so every row is clipped or padded to
+    the current width. A frame is always exactly ``screen.rows`` rows of
+    ``screen.cols`` cells, whatever history contains.
+    """
+    offset = max(0, min(int(offset), len(screen.scrollback)))
+    if offset == 0:
+        source = screen.grid
+    else:
+        source = list(screen.scrollback[-offset:])
+        source += screen.grid[: screen.rows - len(source)]
+    rows: list[list[Cell]] = []
+    for row in source:
+        cells = list(row[: screen.cols])
+        if len(cells) < screen.cols:
+            cells.extend(Cell() for _ in range(screen.cols - len(cells)))
+        rows.append(cells)
+    return rows[: screen.rows]
+
+
+def highlight_selection(
+    screen: Screen,
+    rows: list[list[Cell]],
+    selection: object | None,
+    offset: int = 0,
+) -> list[list[Cell]]:
+    """Invert the selected cells in place of the rows being displayed.
+
+    A selection is held in grid coordinates, so when the view is scrolled back
+    the highlight moves with the text instead of painting whatever now sits at
+    the same row number.
+    """
+    if selection is None:
+        return rows
+    (first_row, first_col), (last_row, last_col) = selection.ordered  # type: ignore[attr-defined]
+    offset = max(0, int(offset))
+    for index, row in enumerate(rows):
+        grid_row = index - offset
+        if not first_row <= grid_row <= last_row:
+            continue
+        start = first_col if grid_row == first_row else 0
+        end = last_col if grid_row == last_row else screen.cols - 1
+        for col in range(max(0, start), min(screen.cols - 1, end) + 1):
+            row[col] = replace(row[col], reverse=not row[col].reverse)
+    return rows
+
+
+def render_ansi(
+    screen: Screen,
+    *,
+    cursor: bool = True,
+    home: bool = True,
+    offset: int = 0,
+    selection: object | None = None,
+) -> str:
+    """A full frame as an ANSI string, one style run per stretch of cells.
+
+    ``offset`` walks the scrollback (positive = back); the cursor is hidden
+    while the view is not at the live screen. ``selection`` is drawn in reverse
+    video, mapped through the same offset so it stays on its text.
+    """
+    offset = max(0, min(int(offset), len(screen.scrollback)))
+    rows = highlight_selection(screen, display_rows(screen, offset), selection, offset)
     parts: list[str] = ["\x1b[H" if home else ""]
     for index in range(screen.rows):
-        parts.append(_row_ansi(screen.grid[index]))
+        parts.append(_row_ansi(rows[index]))
         parts.append("\x1b[K")
         if index != screen.rows - 1:
             parts.append("\r\n")
-    if cursor and screen.cursor_visible:
+    if cursor and offset == 0 and screen.cursor_visible:
         parts.append(f"\x1b[{screen.row + 1};{screen.col + 1}H\x1b[?25h")
     else:
         parts.append("\x1b[?25l")
@@ -150,16 +219,32 @@ class Terminal:
         self.dirty = True
 
     def write(self, data: bytes) -> None:
-        # Keep the model's copy of any mouse reports, then forward every byte:
-        # the child that asked for reporting still owns the real input stream.
-        for event in self.parser.feed_input(data.decode("utf-8", "replace")):
+        """Feed host input, keeping mouse reports out of an unclaimed child.
+
+        The interactive glass asks the host terminal for SGR reports. A child
+        that enabled reporting owns every report byte; otherwise the report is
+        the glass's own selection or scroll wheel, and typing it into a shell
+        prompt would corrupt the line. Ordinary input is forwarded untouched.
+        """
+        text = data.decode("utf-8", "replace")
+        if self.parser.mouse.enabled:
+            # The child asked for tracking, possibly in another encoding than
+            # the SGR the host sends; translate rather than forward raw bytes.
+            translated, events = self.parser.mouse.translate(
+                text, self.parser.mouse.protocol)
+            outgoing = data if translated == text else translated.encode("utf-8")
+        else:
+            clean, events = self.parser.mouse.decode_and_strip(text)
+            outgoing = data if clean == text else clean.encode("utf-8")
+        for event in events:
             self.mouse_events.append(event)
             action = self.pointer.handle(event, claimed=self.parser.mouse.enabled)
             if action in ("scroll", "select"):
                 self.dirty = True
         if len(self.mouse_events) > 64:
             del self.mouse_events[:-64]
-        self.session.write(data)
+        if outgoing:
+            self.session.write(outgoing)
 
     # ------------------------------------------------------ pointer conveniences
     @property
@@ -295,7 +380,7 @@ def interactive(command: list[str] | None, *, fps: float = 30.0,
 
     _install_resize(on_resize)
     tty.setraw(stdin)
-    sys.stdout.write("\x1b[?1049h\x1b[?25l")
+    sys.stdout.write("\x1b[?1049h\x1b[?25l" + MOUSE_ENABLE)
     if paste_filter is not None:
         sys.stdout.write("\x1b[?2004h")
     sys.stdout.flush()
@@ -315,17 +400,26 @@ def interactive(command: list[str] | None, *, fps: float = 30.0,
             if terminal.pump():
                 terminal.dirty = True
             if terminal.dirty:
-                os.write(stdout, render_ansi(terminal.screen).encode("utf-8"))
+                os.write(stdout, render_ansi(
+                    terminal.screen,
+                    offset=terminal.scroll_offset,
+                    selection=terminal.pointer.selection,
+                ).encode("utf-8"))
                 terminal.dirty = False
             if session.poll() is not None:
                 terminal.pump()
-                os.write(stdout, render_ansi(terminal.screen).encode("utf-8"))
+                os.write(stdout, render_ansi(
+                    terminal.screen,
+                    offset=terminal.scroll_offset,
+                    selection=terminal.pointer.selection,
+                ).encode("utf-8"))
                 break
             time.sleep(min(frame_budget, 0.05))
     except KeyboardInterrupt:
         pass
     finally:
         termios.tcsetattr(stdin, termios.TCSADRAIN, saved)
+        sys.stdout.write(MOUSE_DISABLE)
         sys.stdout.write("\x1b[?2004l" if paste_filter is not None else "")
         sys.stdout.write("\x1b[?25h\x1b[?1049l")
         sys.stdout.flush()

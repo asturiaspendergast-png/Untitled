@@ -34,7 +34,7 @@ python -m stitchreaperos.terminal.shell --commands # the reference, generated fr
 python -m stitchreaperos.terminal.shell --caps     # detected capabilities as JSON
 python -m stitchreaperos.terminal.shell --doctor   # environment checks with fixes
 python -m stitchreaperos.boot --frames 16          # build the splash frames + manifest
-python -m unittest discover -s stitchreaperos/tests -t .   # 645 tests (2026-12-08)
+python -m unittest discover -s stitchreaperos/tests -t .   # 665 tests (2026-12-08)
 ```
 
 Interactive keys: everything goes to the child, including Ctrl-C and Ctrl-D.
@@ -243,10 +243,10 @@ path completion, adaptive colour and glyph output, display-width layout,
 sanitized bracketed paste, SIGWINCH-aware pagers, persistent config, repeated
 timing, `doctor --json`, a command audit that captures external output, a
 strict `/etc/stitch` boot chain, a session-local hybrid VFS, and a replayable
-transcript, insert mode, settable tab stops, mouse reporting with drag selection
-and wheel scrollback, OSC 8 links, inline-image rejection, wrapped-line redraw,
-a versioned session protocol with endpoint diagnosis and bounded hardening,
-645 tests.
+transcript, insert mode, settable tab stops, host mouse reporting (DEC 1000/1006)
+with drag selection painted in reverse and wheel scrollback, OSC 8 links,
+inline-image rejection, wrapped-line redraw, a versioned session protocol with
+endpoint diagnosis and bounded hardening, 665 tests.
 
 The session wire is frozen as protocol 1 in
 [`docs/SESSION_PROTOCOL.md`](docs/SESSION_PROTOCOL.md): endpoint discovery,
@@ -321,6 +321,9 @@ Not there yet, and listed so it is not mistaken for done:
   namespace for the shell and RPG API; `cd`, `source`, `page`, `test` and
   external programs still use host paths. There is no chroot/namespace, no
   mount persistence, and a memory mount is process-local.
+* **No clipboard integration.** A mouse selection is drawn and available as
+  `Terminal.selection_text`, but StitchRIP does not write to the host clipboard
+  (no OSC 52), so copying out of the glass is a future feature.
 * **Graphics are rejected, not drawn.** Sixel, kitty and iTerm2 inline images
   are consumed whole and counted in `Screen.graphics_ignored`, never painted, so
   they cannot corrupt the grid. OSC 8 hyperlinks are tracked per cell and
