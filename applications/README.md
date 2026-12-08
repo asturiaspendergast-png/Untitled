@@ -44,7 +44,7 @@ The validator enforces the shape: an approved entry has no blockers and at least
 
 | Tier | Application | Canonical source | Evidence | Main limit |
 |---|---|---|---|---|
-| Approved | StitchRIP | `stitchreaperos/` | 559 tests; real PTY; `--send 'ver'` rendered 0.4.0 | Documented terminal gap: wrapped-readline redraw |
+| Approved | StitchRIP | `stitchreaperos/` | 561 tests; real PTY; `--send 'ver'` rendered 0.4.0 | Windows has no PTY path; a foreign over-long prompt is the redraw bound |
 | Approved | QAZ Academy | `qaz_academy/` | 200 tests; validate 0 errors; catalogs 0 integrity errors; real Chromium search/progress/art pass | Authored, not specialist-reviewed; 103 of 224 subtopics remain unmapped |
 | Approved | Vera Bishop core | `vera_bishop/` | 718 tests, 5 sympy-only skips; rig verifier; mirror 235 identical; mapping 374/374 | Godot shell is approved separately; cloth and GPU-quality review remain visual limits |
 | Approved | Reference desktop | `desktop/` | 7 host tests; real Chromium drag/focus/touch + Gem pass | Reference HTML shell, not the Godot session desktop; no PTY/login/persistence |
@@ -79,7 +79,7 @@ See [`unstarted/README.md`](unstarted/README.md) for the ordered backlog.
 On 2026-11-17, in this working tree:
 
 ```text
-make test                         # 718 Vera + 559 StitchRIP + 200 QAZ + 6 docs, all pass
+make test                         # 718 Vera + 561 StitchRIP + 200 QAZ + 6 docs, all pass
 make desktop-test                 # 7 tests pass
 PATH=/tmp/pw-venv/bin:$PATH \
 LD_LIBRARY_PATH=.tools/chromium-libs/usr/lib/x86_64-linux-gnu \

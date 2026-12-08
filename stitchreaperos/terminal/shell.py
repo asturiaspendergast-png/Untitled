@@ -52,6 +52,9 @@ BANNER = r"""
 /____/_/ /_/____/    /_/   \____/ /_/   /____/
 """
 
+#: Non-printing sequences readline must not count towards the prompt width.
+_READLINE_ESCAPE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+
 #: Backwards-compatible names for code that imported them from the shell.
 PALETTES = theme.SPECS
 BUILTINS = {name: item.summary for name, item in command_module.COMMANDS.items()}
@@ -285,8 +288,14 @@ class Shell:
             painted = self.paint("accent", visible)
         # The markers are for readline only. A captured prompt must not carry
         # control bytes, and `prompt` prints one outside an interactive session.
+        #
+        # They wrap only the non-printing escapes, never the visible text: a
+        # prompt hidden wholesale is measured as zero columns, and readline then
+        # breaks every wrapped row in the wrong place. This is the long-line
+        # redraw bug, fixed at its cause rather than worked around.
         if self.caps.readline and self.interactive:
-            return "\001" + painted + "\002"
+            return _READLINE_ESCAPE.sub(
+                lambda match: "\001" + match.group(0) + "\002", painted)
         return painted
 
     def _short_path(self) -> str:

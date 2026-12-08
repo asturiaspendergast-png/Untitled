@@ -34,7 +34,7 @@ python -m stitchreaperos.terminal.shell --commands # the reference, generated fr
 python -m stitchreaperos.terminal.shell --caps     # detected capabilities as JSON
 python -m stitchreaperos.terminal.shell --doctor   # environment checks with fixes
 python -m stitchreaperos.boot --frames 16          # build the splash frames + manifest
-python -m unittest discover -s stitchreaperos/tests -t .   # 559 tests (2026-12-07)
+python -m unittest discover -s stitchreaperos/tests -t .   # 561 tests (2026-12-07)
 ```
 
 Interactive keys: everything goes to the child, including Ctrl-C and Ctrl-D.
@@ -242,7 +242,7 @@ path completion, adaptive colour and glyph output, display-width layout,
 sanitized bracketed paste, SIGWINCH-aware pagers, persistent config, repeated
 timing, `doctor --json`, a command audit that captures external output, a
 strict `/etc/stitch` boot chain, a session-local hybrid VFS, and a replayable
-transcript, insert mode, settable tab stops, mouse reporting, 559 tests.
+transcript, insert mode, settable tab stops, mouse reporting, wrapped-line redraw, 561 tests.
 
 The session also exposes the QAZ server surface: `qaz.scope` (including the
 four-catalog counts and edge integrity), `qaz.pathway`, `qaz.eligibility`
@@ -292,10 +292,6 @@ receives a Vera intent and QAZ payloads are checked for Vera's records.
 
 Not there yet, and listed so it is not mistaken for done:
 
-* **GNU readline redraw of a command longer than one visual line** can leave
-  fragments: the line wraps, readline repaints, and our scroll-relative cursor
-  model disagrees with its assumptions. Short commands and full-screen programs
-  are unaffected.
 * **An external stage in a mixed pipeline is not interactive**: it sees a pipe,
   not a terminal, so full-screen programs need a pure external pipeline or a
   direct call.

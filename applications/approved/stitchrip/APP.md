@@ -10,7 +10,7 @@ This is the real terminal, not a text-box imitation. The emulator can run any ch
 
 ## Evidence
 
-- `python3 -m unittest discover -s stitchreaperos/tests -t .` — **559 tests pass**. This is the current count; older README counts are stale but the suite is green.
+- `python3 -m unittest discover -s stitchreaperos/tests -t .` — **561 tests pass**. This is the current count; older README counts are stale but the suite is green.
 - `python3 -m stitchreaperos.terminal --headless --send 'ver' --timeout 8` — the default interactive shell rendered `StitchRIP 0.4.0 (StitchReaperOS)`.
 - The suite covers a real PTY, `isatty()`, mixed builtin/external pipelines, error statuses, resize, boot-chain failures, VFS refusal paths and the generated command reference.
 - `python3 -m compileall -q stitchreaperos` — clean.
@@ -21,7 +21,7 @@ This is the real terminal, not a text-box imitation. The emulator can run any ch
 
 - Mouse reports are decoded and forwarded to the child; the shell's chrome does not act on them yet.
 - Insert mode and tab stops are implemented; tab stops are session state and are not persisted across a reset.
-- Wrapped readline redraw can leave fragments on a command longer than one visual line.
+- Readline redraw is exact for StitchRIP's own prompt; a foreign shell's prompt wider than the window is the documented bound.
 - An external stage in a mixed pipeline sees a pipe, not a terminal.
 - Redirection and globbing are the host shell’s; builtins do not redirect or glob themselves.
 - No sixel, kitty graphics or hyperlinks; Windows has no PTY path.

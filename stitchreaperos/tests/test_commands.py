@@ -548,8 +548,14 @@ class TestThemeAndPrompt(ShellCase):
         shell = self.make_shell(interactive=True)
         with mock.patch.object(Caps, "resize", lambda self: self):
             full = shell.prompt()
-        self.assertTrue(full.startswith("\001") and full.endswith("\002"))
-        self.assertIn("@", full)
+        # The markers wrap the escape sequences only: readline must still count
+        # the visible text, or it breaks a wrapped command in the wrong place.
+        self.assertIn("\001", full)
+        self.assertIn("\001\x1b", full)
+        self.assertNotIn("\001fb8", full)
+        visible = re.sub(r"\x1b\[[0-9;]*m|\001|\002", "", full)
+        self.assertIn("@", visible)
+        self.assertTrue(visible.endswith("$ "), repr(visible))
 
     def test_narrow_prompt_falls_back_to_minimal(self):
         shell = self.make_shell(interactive=False, caps=make_caps(cols=20))

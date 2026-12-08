@@ -317,9 +317,10 @@ chooses mono at depth 1 and the default otherwise. Shipped: `prism`, `ember`,
 
 Modes `auto · full · short · minimal`. `auto` is full at ≥72 columns, short at
 ≥40, minimal below; a mode that would not fit is downgraded. The visible text is
-measured against the real width, truncated from the left if still too long, and
-wrapped in `\001…\002` **only** when readline is present and the session is
-interactive.
+measured against the real width and truncated from the left if still too long.
+When readline is present and the session is interactive, each escape sequence in
+the prompt is wrapped in `\001…\002`; the visible text stays outside the
+markers so readline measures the prompt's real width.
 
 ### Pager
 
@@ -436,8 +437,11 @@ python -m unittest discover -s stitchreaperos/tests -t .
 
 ## 9. Limits and open items
 
-1. Readline repaint of a command longer than one visual line can leave fragments.
-   Fix by aligning the wrap model with readline's assumptions.
+1. Readline redraw is exact for StitchRIP's own prompt, including a command of
+   three or more visual rows, because the prompt marks only its escape
+   sequences invisible. A child that brings its own prompt longer than the
+   window (a foreign shell's `PS1`) can still redraw badly: GNU readline
+   assumes a one-line prompt and StitchRIP cannot shorten another program's.
 2. An external stage in a mixed pipeline sees a pipe, not a terminal, and cannot
    run a full-screen program; that belongs in a pure external pipeline.
 3. Mouse reports are decoded for the host and forwarded to the child unchanged;

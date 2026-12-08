@@ -165,9 +165,12 @@ def run_headless(command: list[str] | None, *, rows: int = 24, cols: int = 80,
     ``feed`` types lines into the child, which is how an interactive shell can
     be captured as a real session instead of as a list of one-shot commands.
     ``script`` is the lower-level form: a list of ``("write", bytes)``,
-    ``("resize", (rows, cols))`` or ``("call", fn)`` steps, used by the tests to
-    resize or paste in the middle of a session. ``normalize_paste`` routes those
-    writes through the same bracketed-paste filter the interactive glass uses.
+    ``("resize", (rows, cols))``, ``("wait", text)`` or ``("call", fn)`` steps,
+    used by the tests to wait for a prompt, resize or paste in the middle of a
+    session. A ``wait`` step holds the queue until the screen contains the text,
+    so keystrokes are never fed to a shell that has not drawn its prompt yet.
+    ``normalize_paste`` routes those writes through the same bracketed-paste
+    filter the interactive glass uses.
     """
     steps: list[tuple[str, object]] = []
     if script is not None:
@@ -188,17 +191,21 @@ def run_headless(command: list[str] | None, *, rows: int = 24, cols: int = 80,
         while time.time() < deadline:
             if sent < len(steps) and time.time() - started > feed_delay * (sent + 1):
                 action, value = steps[sent]
-                if action == "write":
-                    data = value if isinstance(value, bytes) else str(value).encode("utf-8")
-                    if paste_filter is not None:
-                        data = paste_filter.feed(data)
-                    session.write(data)
-                elif action == "resize":
-                    new_rows, new_cols = value  # type: ignore[misc]
-                    terminal.resize(int(new_rows), int(new_cols))
-                elif action == "call" and callable(value):
-                    value(session)
-                sent += 1
+                if action == "wait":
+                    if str(value) in terminal.screen.text(trim=False):
+                        sent += 1
+                else:
+                    if action == "write":
+                        data = value if isinstance(value, bytes) else str(value).encode("utf-8")
+                        if paste_filter is not None:
+                            data = paste_filter.feed(data)
+                        session.write(data)
+                    elif action == "resize":
+                        new_rows, new_cols = value  # type: ignore[misc]
+                        terminal.resize(int(new_rows), int(new_cols))
+                    elif action == "call" and callable(value):
+                        value(session)
+                    sent += 1
             terminal.pump()
             if session.poll() is not None:
                 # The child has exited, but its last writes may still be in the
