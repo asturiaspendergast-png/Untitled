@@ -17,6 +17,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from .screen import Screen, cells_text
+
 #: DEC private modes this terminal tracks.
 MODES = (1000, 1002, 1003, 1005, 1006, 1015)
 
@@ -166,3 +168,138 @@ class MouseMode:
             # Not a mouse report; step past the introducer.
             self._buffer = buffer[2:]
         return events
+
+
+#: Characters that count as part of a word for a double-click selection.
+WORD_EXTRA = set("_-./:\\@")
+
+
+def is_word_char(ch: str) -> bool:
+    return bool(ch) and (ch.isalnum() or ch in WORD_EXTRA)
+
+
+def word_bounds(screen: Screen, row: int, col: int) -> tuple[int, int]:
+    """The half-open column range of the word under ``(row, col)``.
+
+    Empty space selects nothing (start == end), so a double-click on a gap
+    does not select a whole line by accident.
+    """
+    if not 0 <= row < screen.rows:
+        return 0, 0
+    cells = screen.grid[row]
+    index = max(0, min(screen.cols - 1, col))
+    if cells[index].wide_tail and index > 0:
+        index -= 1
+    if not is_word_char(cells[index].ch[:1]):
+        return index, index
+    start = index
+    while start > 0 and is_word_char(cells[start - 1].ch[:1]):
+        start -= 1
+    end = index + 1
+    while end < screen.cols and is_word_char(cells[end].ch[:1]):
+        end += 1
+    return start, end
+
+
+@dataclass
+class Selection:
+    """An anchor and a cursor: drag, then read the text between them."""
+
+    anchor: tuple[int, int]
+    cursor: tuple[int, int]
+
+    def extend(self, row: int, col: int) -> None:
+        self.cursor = (row, col)
+
+    @property
+    def ordered(self) -> tuple[tuple[int, int], tuple[int, int]]:
+        """Start and end with the earlier corner first, as a drag implies."""
+        return (self.anchor, self.cursor) if self.anchor <= self.cursor else (self.cursor, self.anchor)
+
+    def is_empty(self) -> bool:
+        return self.anchor == self.cursor
+
+    def text(self, screen: Screen) -> str:
+        """The selected cells, one line per row, trailing blanks removed."""
+        (first_row, first_col), (last_row, last_col) = self.ordered
+        first_row = max(0, min(screen.rows - 1, first_row))
+        last_row = max(0, min(screen.rows - 1, last_row))
+        lines: list[str] = []
+        for row in range(first_row, last_row + 1):
+            start = first_col if row == first_row else 0
+            end = last_col + 1 if row == last_row else screen.cols
+            lines.append(cells_text(screen.grid[row][start:end]).rstrip())
+        return "\n".join(lines)
+
+
+class Pointer:
+    """What the glass does with the mouse when no child has claimed it.
+
+    A full-screen program that enables DEC 1000 owns every report, so this
+    model stays out of the way (``"claimed"``). Otherwise the wheel walks the
+    scrollback and a drag builds a selection the chrome can copy, which is the
+    behaviour a user expects from a terminal that tracks the mouse at all.
+    """
+
+    #: Rows a single wheel notch moves through the history.
+    SCROLL_STEP = 3
+
+    def __init__(self, screen: Screen) -> None:
+        self.screen = screen
+        self.selection: Selection | None = None
+        self.scroll_offset = 0
+
+    def handle(self, event: MouseEvent, *, claimed: bool = False) -> str:
+        """Apply one report; return claimed/scroll/select/ignored."""
+        if claimed:
+            return "claimed"
+        if event.button in (64, 65):
+            # Wheel up walks back into history; wheel down returns to the live
+            # screen. Positive offsets mean "rows behind the bottom".
+            step = self.SCROLL_STEP if event.button == 64 else -self.SCROLL_STEP
+            self.scroll(step)
+            return "scroll"
+        if event.button >= 64:
+            return "ignored"  # horizontal wheel: nothing to scroll sideways
+        if event.action == "press" and event.button == 0:
+            self.scroll_offset = 0
+            self.selection = Selection((event.row, event.col), (event.row, event.col))
+            return "select"
+        if event.action in ("move", "release") and self.selection is not None:
+            self.selection.extend(event.row, event.col)
+            return "select"
+        return "ignored"
+
+    def select(self, row: int, col: int, *, word: bool = False) -> Selection:
+        """Start a selection, optionally snapping to the word under the cell."""
+        if word:
+            start, end = word_bounds(self.screen, row, col)
+            self.selection = Selection((row, start), (row, max(start, end - 1)))
+        else:
+            self.selection = Selection((row, col), (row, col))
+        return self.selection
+
+    def scroll(self, rows: int) -> int:
+        """Move through history; positive scrolls back. Returns the offset."""
+        limit = len(self.screen.scrollback)
+        self.scroll_offset = max(0, min(limit, self.scroll_offset + rows))
+        return self.scroll_offset
+
+    def lines(self) -> list[str]:
+        """The visible rows, history first when scrolled back."""
+        if self.scroll_offset <= 0:
+            return self.screen.lines()
+        history = self.screen.scrollback[-self.scroll_offset:]
+        visible = [cells_text(row) for row in history]
+        visible += self.screen.lines()[: self.screen.rows - len(visible)]
+        return visible
+
+    def text(self) -> str:
+        """The selected text, or an empty string when nothing is selected."""
+        if self.selection is None:
+            return ""
+        return self.selection.text(self.screen)
+
+    def clear(self) -> None:
+        self.selection = None
+        self.scroll_offset = 0

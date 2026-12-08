@@ -7,10 +7,22 @@ import unittest
 from unittest import mock
 
 from stitchreaperos.terminal import caps
+from pathlib import Path
+
 from stitchreaperos.terminal.caps import (
     ANSI16, ANSI256, MONO, TRUECOLOUR, ASCII_GLYPHS, UNICODE_GLYPHS,
-    collapses, detect, platform_label,
+    caps_json, collapses, detect, platform_label,
 )
+
+#: The schema ``caps --json`` promises (SH-015). Adding a key is allowed;
+#: renaming or removing one is a breaking change and must fail this test.
+CAPS_KEYS = {
+    "tty", "rows", "cols", "term", "term_program", "colourterm", "depth",
+    "depth_name", "depth_reason", "encoding", "unicode", "unicode_reason",
+    "platform", "release", "machine", "python", "shell", "readline",
+    "termux", "wsl", "android", "windows", "paste", "signals",
+    "color_depth_effective", "platform_label", "config",
+}
 
 
 class Stream:
@@ -178,6 +190,35 @@ class TestPasteSignalsAndEffectiveDepth(unittest.TestCase):
         self.assertEqual(data["paste"], "bracketed")
         self.assertIsInstance(data["signals"], list)
         self.assertEqual(data["color_depth_effective"], data["depth"])
+
+
+class TestSchema(unittest.TestCase):
+    """SH-015: the JSON keys are stable, flat and serialisable."""
+
+    def report(self) -> dict[str, object]:
+        import json
+
+        data = caps_json(detect(Stream(), {"TERM": "xterm-256color"}),
+                         Path("/home/user/.stitchrip/config.toml"))
+        return json.loads(json.dumps(data))
+
+    def test_key_set_is_exactly_the_published_schema(self):
+        self.assertEqual(set(self.report()), CAPS_KEYS)
+
+    def test_new_keys_are_appended_never_inserted(self):
+        data = self.report()
+        self.assertEqual(list(data)[-2:], ["platform_label", "config"])
+
+    def test_values_keep_their_types(self):
+        data = self.report()
+        self.assertIsInstance(data["rows"], int)
+        self.assertIsInstance(data["paste"], str)
+        self.assertIsInstance(data["signals"], list)
+        self.assertIsInstance(data["depth_name"], str)
+        self.assertEqual(data["config"], "/home/user/.stitchrip/config.toml")
+
+    def test_without_a_config_path_the_key_is_absent(self):
+        self.assertNotIn("config", caps_json(detect(Stream(), {"TERM": "xterm"})))
 
 
 if __name__ == "__main__":

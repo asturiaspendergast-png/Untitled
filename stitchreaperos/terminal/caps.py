@@ -238,6 +238,7 @@ class Caps:
         return self.with_size(rows, cols)
 
     def as_dict(self) -> dict[str, object]:
+        """The stable JSON shape quoted by ``stitchrip --caps`` and ``caps --json``."""
         return {
             "tty": self.tty, "rows": self.rows, "cols": self.cols,
             "term": self.term, "term_program": self.term_program,
@@ -252,6 +253,19 @@ class Caps:
             "paste": self.paste, "signals": list(self.signals),
             "color_depth_effective": self.color_depth_effective,
         }
+
+
+def caps_json(caps: Caps, config_path: object = None) -> dict[str, object]:
+    """The schema ``caps --json`` promises: a flat, JSON-safe, ordered report.
+
+    Keys are added at the end, never renamed, so a script that reads
+    ``depth_name`` today keeps working when a new fact is measured.
+    """
+    data = caps.as_dict()
+    data["platform_label"] = platform_label(caps)
+    if config_path is not None:
+        data["config"] = str(config_path)
+    return data
 
 
 def has_readline() -> bool:

@@ -34,7 +34,7 @@ python -m stitchreaperos.terminal.shell --commands # the reference, generated fr
 python -m stitchreaperos.terminal.shell --caps     # detected capabilities as JSON
 python -m stitchreaperos.terminal.shell --doctor   # environment checks with fixes
 python -m stitchreaperos.boot --frames 16          # build the splash frames + manifest
-python -m unittest discover -s stitchreaperos/tests -t .   # 561 tests (2026-12-07)
+python -m unittest discover -s stitchreaperos/tests -t .   # 607 tests (2026-12-08)
 ```
 
 Interactive keys: everything goes to the child, including Ctrl-C and Ctrl-D.
@@ -149,6 +149,7 @@ use the emulator's `--transcript FILE`, which is replayable through the parser.
 |---|---|
 | `terminal/screen.py` | cells, pen/SGR state, cursor, scroll region, scrollback, alternate screen, resize |
 | `terminal/ansi.py` | incremental VT parser: CSI, SGR, OSC, DEC private modes, replies |
+| `terminal/mouse.py` | mouse decoding, selection and the scrollback wheel |
 | `terminal/session.py` | the child: real PTY on POSIX, pipes on Windows, and it says which |
 | `terminal/caps.py` | what the terminal can do, and which rule decided |
 | `terminal/theme.py` | palette roles, rendered per colour depth |
@@ -242,7 +243,9 @@ path completion, adaptive colour and glyph output, display-width layout,
 sanitized bracketed paste, SIGWINCH-aware pagers, persistent config, repeated
 timing, `doctor --json`, a command audit that captures external output, a
 strict `/etc/stitch` boot chain, a session-local hybrid VFS, and a replayable
-transcript, insert mode, settable tab stops, mouse reporting, wrapped-line redraw, 561 tests.
+transcript, insert mode, settable tab stops, mouse reporting with drag selection
+and wheel scrollback, OSC 8 links, inline-image rejection, wrapped-line redraw,
+607 tests.
 
 The session also exposes the QAZ server surface: `qaz.scope` (including the
 four-catalog counts and edge integrity), `qaz.pathway`, `qaz.eligibility`
@@ -307,7 +310,11 @@ Not there yet, and listed so it is not mistaken for done:
   namespace for the shell and RPG API; `cd`, `source`, `page`, `test` and
   external programs still use host paths. There is no chroot/namespace, no
   mount persistence, and a memory mount is process-local.
-* **No sixel / kitty graphics / hyperlinks**; OSC 8 is ignored.
+* **Graphics are rejected, not drawn.** Sixel, kitty and iTerm2 inline images
+  are consumed whole and counted in `Screen.graphics_ignored`, never painted, so
+  they cannot corrupt the grid. OSC 8 hyperlinks are tracked per cell and
+  re-emitted by `render_ansi`; a terminal that ignores them still shows the
+  label, and unsafe schemes (`javascript:`, `data:`) are dropped and counted.
 * **Windows has no PTY path**, so `top`-class programs degrade.
 
 ## Where it belongs in the OS tree

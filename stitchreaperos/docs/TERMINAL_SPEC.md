@@ -33,9 +33,12 @@ Rules that are deliberate, not incidental:
 
 ## 2. Parser
 
-Incremental state machine with four states: ground, escape, CSI, OSC (plus the
-OSC-escape and charset sub-states). Incomplete input is buffered up to 4096
-characters per sequence and resumed on the next read. Bytes are decoded with an
+Incremental state machine with six states: ground, escape, CSI, OSC, a
+DCS/APC/PM/SOS string state, and the shared ESC-exit for a terminated string
+(plus the OSC-escape and charset sub-states). Incomplete input is buffered up to
+4096 characters per sequence and resumed on the next read; a graphics string is
+never buffered at all — only its 16-character introducer is kept, to name it in
+the rejection count. Bytes are decoded with an
 incremental UTF-8 decoder, so a multi-byte character split across reads is not
 corrupted.
 
@@ -52,6 +55,9 @@ Implemented, and each one covered by a test:
 | reports | `n` (DSR 5 and 6), `c` (DA → VT102 identity) |
 | modes | `?25` cursor, `?47/?1047/?1049` alternate screen; `4` insert mode (IRM); `?1000/?1002/?1003` mouse tracking and `?1005/?1006/?1015` encoding recorded by `MouseMode`; `?1 ?6 ?7 ?2004` accepted, with `?2004` forwarded to the paste filter |
 | mouse | press, release, drag and wheel reports decoded to `MouseEvent` in SGR, X10 and urxvt forms, and forwarded to the child unchanged; malformed and split reports are safe |
+| pointer | when no child claims the mouse, `Pointer` scrolls the scrollback on the wheel (three rows a notch) and builds a drag or word selection; when the child claims it, local handling stops at `"claimed"` |
+| links | OSC 8 records the target on every cell it wraps; closing the link clears it. Length, control characters and scheme are checked (`http/https/mailto/ftp/ftps/file`); anything else is counted in `Screen.links_rejected` and never stored |
+| graphics | DCS (sixel), APC (kitty), PM, SOS and OSC 1337 are consumed to ST/BEL and counted in `Screen.graphics_ignored` (`sixel`, `kitty`, `dcs`, `apc`, `pm`, `sos`, `iterm`); none reaches the grid |
 | tabs | HT to the next stop, `ESC H` sets a stop at the cursor, `CSI g` clears it (`3` clears all), `CSI Z` moves backward |
 
 Bracketed paste (DEC 2004) is handled above the parser by
@@ -60,8 +66,8 @@ line before the child sees it, so a multi-line paste cannot execute as several
 commands. The parser itself only records the mode.
 
 Not implemented, therefore dropped rather than half-applied: origin mode
-semantics, sixel/kitty graphics, OSC 8 hyperlinks (parsed and discarded, never
-printed), character-set designation.
+semantics, character-set designation, actual image decoding (sixel, kitty and
+inline images are recognised, counted and rejected, not drawn).
 
 **Replies** (DSR, DA) go back through a callback wired to the session's write.
 
@@ -427,6 +433,15 @@ PNG is written directly (IHDR/IDAT/IEND with zlib), filter type 0, no alpha.
 | host/memory mounts, longest-prefix lookup, escapes and read-only writes | `test_vfs` |
 | mount, umount and vfs commands, including boot-stage mounts | `test_vfs.TestVfsCommands` |
 | mouse modes, encodings and malformed reports | `test_mouse` |
+| drag selection, word selection, wheel scrollback and claimed-mouse handoff | `test_mouse.TestPointer` |
+| OSC 8 links, unsafe schemes and split reads | `test_ansi.TestHyperlinks` |
+| sixel, kitty, iTerm2 and generic string rejection | `test_ansi.TestGraphicsRejection` |
+| every claimed `SUPPORTED` group has a conformance case | `test_conformance` |
+| 256/truecolour frame renders byte-identically (ANSI and PNG digest) | `test_colour_regression` |
+| wide and combining cells, overwrite halves, margin behaviour | `test_screen.TestWideAndCombining` |
+| paste cannot inject links, graphics or C1 escapes | `test_paste.TestInjection` |
+| `caps --json` schema keys are stable | `test_caps.TestSchema`, `test_commands` |
+| `--commands` output equals the checked-in reference | `test_commands.TestDocs` |
 | frames are crisp and stable | `test_boot` |
 
 Run everything with:
@@ -444,15 +459,19 @@ python -m unittest discover -s stitchreaperos/tests -t .
    assumes a one-line prompt and StitchRIP cannot shorten another program's.
 2. An external stage in a mixed pipeline sees a pipe, not a terminal, and cannot
    run a full-screen program; that belongs in a pure external pipeline.
-3. Mouse reports are decoded for the host and forwarded to the child unchanged;
-   the shell's own chrome does not act on them yet.
+3. Mouse reports are decoded for the host and forwarded to the child unchanged.
+   When no child claims the mouse, the local `Pointer` offers wheel scrollback
+   and drag/word selection; the interactive chrome does not paint a selection
+   itself, so a copy is done through `Terminal.selection_text`.
 4. Insert mode and tab stops are implemented; tab stops are session state, so
    `RIS` restores the eight-column grid and the alternate screen does not carry
    a separate set.
 5. Bracketed paste needs a terminal that sends DEC 2004 markers; without them
    the shell can only treat input line by line. `caps` and `doctor` report which
    mode is active.
-6. No sixel / kitty graphics / OSC 8 hyperlinks.
+6. Graphics are rejected, not drawn: sixel, kitty and iTerm2 inline images are
+   consumed and counted. OSC 8 links are tracked and re-emitted as OSC 8, which
+   means a terminal without link support still shows the label but no link.
 7. VFS mounts are an explicit namespace: existing file builtins and external
    child processes still use host paths. There is no chroot/namespace isolation,
    no persistence and no on-disk mount format; a memory mount is process-local.

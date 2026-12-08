@@ -15,7 +15,7 @@ from .screen import char_width
 
 _ANSI = re.compile(
     r"\x1b\[[0-?]*[ -/]*[@-~]"
-    r"|\x1b\][^\x07]*(?:\x07|\x1b\\)"
+    r"|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)"
     r"|\x1b[@-_]"
 )
 

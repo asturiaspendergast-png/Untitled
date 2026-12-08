@@ -163,5 +163,90 @@ class TestSequences(unittest.TestCase):
         self.assertEqual(rings, [1])
 
 
+class TestHyperlinks(unittest.TestCase):
+    """SH-013: OSC 8 is tracked on the cells it wraps, never printed."""
+
+    def test_visible_text_carries_the_link_and_nothing_else(self):
+        screen, parser, _, _ = make()
+        parser.feed("\x1b]8;;https://example.com/x\x1b\\linked\x1b]8;;\x1b\\plain")
+        self.assertEqual(screen.grid[0][0].link, "https://example.com/x")
+        self.assertEqual(screen.grid[0][5].link, "https://example.com/x")
+        self.assertIsNone(screen.grid[0][6].link)
+        self.assertEqual(screen.row_text(0)[:11], "linkedplain")
+        self.assertNotIn("example.com", screen.text())
+
+    def test_bel_terminated_and_split_links(self):
+        screen, parser, _, _ = make()
+        parser.feed("\x1b]8;id=7;https://a.test/")
+        parser.feed("p\x07x")
+        self.assertEqual(screen.grid[0][0].link, "https://a.test/p")
+
+    def test_unsafe_and_malformed_targets_are_dropped(self):
+        screen, parser, _, _ = make()
+        for uri in ("javascript:alert(1)", "data:text/html,x", "https://a.test/\x01bad",
+                    "https://a.test/" + "a" * 2100):
+            parser.feed(f"\x1b]8;;{uri}\x1b\\x\x1b]8;;\x1b\\")
+        self.assertIsNone(screen.grid[0][0].link)
+        self.assertGreaterEqual(screen.links_rejected, 4)
+        self.assertNotIn("javascript", screen.text())
+
+    def test_a_title_still_works_beside_links(self):
+        screen, parser, _, _ = make()
+        parser.feed("\x1b]0;a title\x07\x1b]8;;mailto:a@b.test\x07m\x1b]8;;\x07")
+        self.assertEqual(screen.title, "a title")
+        self.assertEqual(screen.grid[0][0].link, "mailto:a@b.test")
+
+
+class TestGraphicsRejection(unittest.TestCase):
+    """SH-014: sixel, kitty and inline images are consumed, not painted."""
+
+    def test_sixel_dcs_prints_nothing_and_is_counted(self):
+        screen, parser, _, _ = make()
+        parser.feed("a\x1bPq#0;2;0;0;0#0~~@@\x1b\\b")
+        self.assertEqual(screen.row_text(0).strip(), "ab")
+        self.assertEqual(screen.graphics_ignored, {"sixel": 1})
+
+    def test_kitty_apc_is_consumed(self):
+        screen, parser, _, _ = make()
+        parser.feed("a\x1b_Gf=100;AAAA\x1b\\b")
+        self.assertEqual(screen.row_text(0).strip(), "ab")
+        self.assertEqual(screen.graphics_ignored, {"kitty": 1})
+
+    def test_iterm_inline_image_osc_is_consumed(self):
+        screen, parser, _, _ = make()
+        parser.feed("a\x1b]1337;File=inline=1:AAAA\x07b")
+        self.assertEqual(screen.row_text(0).strip(), "ab")
+        self.assertEqual(screen.graphics_ignored, {"iterm": 1})
+
+    def test_generic_device_and_private_strings_are_consumed(self):
+        screen, parser, _, _ = make()
+        parser.feed("\x1bP1$r0m\x1b\\\x1b^private\x1b\\\x1bXstart\x1b\\x")
+        self.assertEqual(screen.row_text(0).strip(), "x")
+        self.assertEqual(screen.graphics_ignored, {"dcs": 1, "pm": 1, "sos": 1})
+
+    def test_a_string_split_across_reads_is_still_consumed(self):
+        screen, parser, _, _ = make()
+        parser.feed("a\x1bPq#0~~")
+        parser.feed("@@\x1b")
+        parser.feed("\\b")
+        self.assertEqual(screen.row_text(0).strip(), "ab")
+        self.assertEqual(screen.graphics_ignored, {"sixel": 1})
+
+    def test_an_unterminated_string_never_leaks_and_escape_recovers(self):
+        screen, parser, _, _ = make()
+        parser.feed("\x1bPqAAAA")
+        self.assertEqual(screen.text().strip(), "")
+        parser.feed("\x1b\\after")
+        self.assertEqual(screen.row_text(0).strip(), "after")
+        self.assertEqual(screen.graphics_ignored, {"sixel": 1})
+
+    def test_flush_drops_a_partial_string(self):
+        screen, parser, _, _ = make()
+        parser.feed("\x1b_Gf=100")
+        parser.flush()
+        parser.feed("plain")
+        self.assertEqual(screen.row_text(0).strip(), "plain")
+
+
 if __name__ == "__main__":
     unittest.main()

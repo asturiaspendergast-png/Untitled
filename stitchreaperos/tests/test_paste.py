@@ -97,5 +97,32 @@ class TestShellFallback(unittest.TestCase):
         self.assertFalse(has_markers("x"))
 
 
+class TestInjection(unittest.TestCase):
+    """SH-019: a paste cannot smuggle a link, a graphic or a C1 escape."""
+
+    def test_osc8_link_is_stripped_leaving_only_the_label(self):
+        text = "\x1b]8;;https://evil.test/\x1b\\click\x1b]8;;\x1b\\"
+        self.assertEqual(normalize_line(text), "click")
+
+    def test_sixel_and_kitty_payloads_are_removed(self):
+        self.assertEqual(normalize_block(b"a\x1bPq#0~~@@\x1b\\b"), b"ab")
+        self.assertEqual(normalize_block(b"a\x1b_Gf=100;AAAA\x1b\\b"), b"ab")
+        self.assertEqual(normalize_block(b"a\x1b]1337;File=inline=1:AAAA\x07b"), b"ab")
+
+    def test_an_unterminated_graphics_string_does_not_survive(self):
+        self.assertEqual(normalize_block(b"safe\x1bPq####"), b"safe")
+
+    def test_c1_controls_are_rewritten_and_stripped(self):
+        self.assertEqual(normalize_block(b"a\x9b31mb"), b"ab")
+        self.assertEqual(normalize_block(b"a\x9d0;owned\x07b"), b"ab")
+        self.assertEqual(normalize_block(b"a\x90q%%%%\x9cb"), b"ab")
+        self.assertEqual(normalize_line("a\x9b31mb"), "ab")
+
+    def test_a_hostile_block_through_the_filter_is_one_safe_line(self):
+        stream = PasteFilter()
+        payload = START + b"rm -rf x\x1b]8;;https://evil.test/\x07\x1b[2J\x1bPq####\x1b\\-rf y" + END
+        self.assertEqual(stream.feed(payload), b"rm -rf x-rf y")
+
+
 if __name__ == "__main__":
     unittest.main()

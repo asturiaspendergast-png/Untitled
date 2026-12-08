@@ -4,6 +4,7 @@ from __future__ import annotations
 import unittest
 
 from stitchreaperos.terminal.screen import Cell, Screen, char_width
+from stitchreaperos.terminal.text import display_width
 
 
 class TestWriting(unittest.TestCase):
@@ -231,6 +232,62 @@ class TestCursorAndModes(unittest.TestCase):
         self.assertTrue(Cell().is_blank())
         self.assertFalse(Cell(bold=True).is_blank())
         self.assertFalse(Cell(bg=1).is_blank())
+
+
+class TestWideAndCombining(unittest.TestCase):
+    """SH-018: a cell is a column, not a character."""
+
+    def test_a_wide_character_occupies_two_cells(self):
+        screen = Screen(2, 6)
+        screen.write("ab\u754c")
+        self.assertEqual(screen.grid[0][2].ch, "\u754c")
+        self.assertTrue(screen.grid[0][3].wide_tail)
+        self.assertEqual(screen.col, 4)
+        self.assertEqual(screen.row_text(0), "ab\u754c  ")
+
+    def test_a_combining_mark_attaches_without_moving_the_cursor(self):
+        screen = Screen(2, 6)
+        screen.write("e\u0301x")
+        self.assertEqual(screen.grid[0][0].ch, "e\u0301")
+        self.assertEqual(screen.grid[0][1].ch, "x")
+        self.assertEqual(screen.col, 2)
+
+    def test_a_combining_mark_after_a_wide_head_attaches_to_the_head(self):
+        screen = Screen(2, 6)
+        screen.write("\u754c\u0301")
+        self.assertEqual(screen.grid[0][0].ch, "\u754c\u0301")
+        self.assertTrue(screen.grid[0][1].wide_tail)
+
+    def test_overwriting_either_half_leaves_no_orphan(self):
+        screen = Screen(2, 6)
+        screen.write("\u754c")
+        screen.move(0, 0)
+        screen.write("x")
+        self.assertFalse(screen.grid[0][1].wide_tail)
+        self.assertEqual(screen.row_text(0), "x     ")
+        screen.move(0, 1)
+        screen.write("y")
+        self.assertEqual(screen.row_text(0), "xy    ")
+
+    def test_a_wide_character_never_straddles_the_right_margin(self):
+        screen = Screen(3, 4)
+        screen.write("abc\u754c")
+        self.assertEqual(screen.row_text(0), "abc ")
+        self.assertEqual(screen.row_text(1)[0], "\u754c")
+        self.assertTrue(screen.grid[1][1].wide_tail)
+
+    def test_display_width_matches_the_cells_written(self):
+        screen = Screen(2, 10)
+        screen.write("\u754ce\u0301")
+        self.assertEqual(display_width("\u754ce\u0301"), 3)
+        self.assertEqual(screen.col, 3)
+        self.assertEqual(char_width("\u0301"), 0)
+        self.assertEqual(char_width("\u754c"), 2)
+
+    def test_a_one_column_screen_does_not_crash_on_a_wide_character(self):
+        screen = Screen(2, 1)
+        screen.write("\u754c")
+        self.assertEqual(screen.cols, 1)
 
 
 if __name__ == "__main__":

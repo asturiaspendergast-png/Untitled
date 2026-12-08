@@ -13,6 +13,7 @@ tested; sequences that are not listed are dropped rather than half-applied.
 from __future__ import annotations
 
 import codecs
+import re
 from typing import Callable
 
 from .mouse import MouseEvent, MouseMode
@@ -28,10 +29,28 @@ SUPPORTED = (
     "Modes: 4 (insert, IRM); 20 (LNM) accepted and ignored",
     "Tabs: HT, ESC H set, CSI g clear (0, 3), CSI Z backward",
     "SGR: 0 1 2 3 4 5 7 9 21-29 30-37 39 40-47 49 90-97 100-107 38;5 48;5 38;2 48;2",
-    "OSC: 0 1 2 (title), 8 (hyperlink, ignored), terminated by BEL or ST",
+    "OSC: 0 1 2 (title), 8 (hyperlink, tracked), 1337 (inline image, rejected)",
+    "DCS: consumed and discarded (sixel, DECRQSS and other device strings)",
+    "APC/PM/SOS: consumed and discarded (kitty graphics, tmux passthrough)",
 )
 
 MAX_SEQUENCE = 4096
+
+#: Longest OSC 8 target kept; longer ones are treated as malformed.
+MAX_LINK = 2048
+#: Schemes a link may carry. Anything else (javascript:, data:) is dropped.
+LINK_SCHEMES = ("http://", "https://", "mailto:", "ftp://", "ftps://", "file://")
+
+_LINK_CONTROLS = re.compile(r"[\x00-\x1f\x7f]")
+
+
+def safe_link(uri: str) -> str | None:
+    """The URI to record for an OSC 8 link, or None when it is not safe."""
+    if not uri or len(uri) > MAX_LINK or _LINK_CONTROLS.search(uri):
+        return None
+    if not uri.lower().startswith(LINK_SCHEMES):
+        return None
+    return uri
 
 
 class AnsiParser:
@@ -54,6 +73,8 @@ class AnsiParser:
         self.mouse = MouseMode()
         self._state = "ground"
         self._buffer = ""
+        self._string_kind = ""
+        self._string_prefix = ""
         self._decoder = codecs.getincrementaldecoder("utf-8")("replace")
         self.saved_pen = None
 
@@ -83,6 +104,8 @@ class AnsiParser:
         if self._state != "ground":
             self._state = "ground"
             self._buffer = ""
+            self._string_kind = ""
+            self._string_prefix = ""
 
     # ---------------------------------------------------------------- states
     def _consume(self, ch: str) -> None:
@@ -101,6 +124,24 @@ class AnsiParser:
                 self._osc_dispatch(payload)
         elif self._state == "charset":
             self._state = "ground"
+        elif self._state == "string":
+            # DCS/APC/PM/SOS payload: never printed, never interpreted. Only
+            # the introducer is remembered, enough to name a sixel or kitty
+            # string in the rejection count.
+            if ch == "\x1b":
+                self._state = "string_esc"
+            elif len(self._string_prefix) < 16:
+                self._string_prefix += ch
+        elif self._state == "string_esc":
+            if ch == "\\":
+                self._finish_string()
+                self._state = "ground"
+            else:
+                # ESC cancels the string and starts a new sequence.
+                self._finish_string()
+                self._state = "esc"
+                self._buffer = ""
+                self._escape(ch)
 
     def _ground(self, ch: str) -> None:
         screen = self.screen
@@ -153,11 +194,28 @@ class AnsiParser:
                 screen.move_relative(-1, 0)
         elif ch == "H":
             screen.set_tab_stop()
+        elif ch == "P" or ch == "^" or ch == "_" or ch == "X":
+            self._state = "string"
+            self._string_kind = {"P": "dcs", "^": "pm", "_": "apc", "X": "sos"}[ch]
+            self._string_prefix = ""
         elif ch == "c":
             screen.reset()
         elif ch == "\\":
             pass
         # Unknown escapes are dropped.
+
+    def _finish_string(self) -> None:
+        """Count one consumed graphics/device string by its real name."""
+        kind = self._string_kind
+        prefix = self._string_prefix
+        if kind == "dcs" and "q" in prefix:
+            kind = "sixel"
+        elif kind == "apc" and prefix.startswith("G"):
+            kind = "kitty"
+        if kind:
+            self.screen.note_graphics(kind)
+        self._string_kind = ""
+        self._string_prefix = ""
 
     def _csi(self, ch: str) -> None:
         if len(self._buffer) > MAX_SEQUENCE:
@@ -186,9 +244,24 @@ class AnsiParser:
 
     def _osc_dispatch(self, payload: str) -> None:
         code, _, value = payload.partition(";")
-        if code in ("0", "1", "2") and self.on_title:
+        if code in ("0", "1", "2"):
             self.screen.title = value
-            self.on_title(value)
+            if self.on_title:
+                self.on_title(value)
+        elif code == "8":
+            _params, _, uri = value.partition(";")
+            if not uri:
+                self.screen.end_link()
+                return
+            link = safe_link(uri)
+            if link is None:
+                self.screen.links_rejected += 1
+                self.screen.end_link()
+                return
+            self.screen.begin_link(link)
+        elif code == "1337":
+            # iTerm2 inline images: a file payload, not text.
+            self.screen.note_graphics("iterm")
 
     # ------------------------------------------------------------- dispatch
     @staticmethod

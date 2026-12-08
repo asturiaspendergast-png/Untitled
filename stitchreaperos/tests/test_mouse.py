@@ -5,7 +5,9 @@ import unittest
 
 from stitchreaperos.terminal.ansi import AnsiParser
 from stitchreaperos.terminal.app import Terminal
-from stitchreaperos.terminal.mouse import MouseEvent, MouseMode
+from stitchreaperos.terminal.mouse import (
+    MouseEvent, MouseMode, Pointer, Selection, word_bounds,
+)
 from stitchreaperos.terminal.screen import Screen
 
 
@@ -138,6 +140,90 @@ class TestParserAndTerminal(unittest.TestCase):
             terminal.write(f"\x1b[<0;{index + 1};1M".encode("ascii"))
         self.assertEqual(len(terminal.mouse_events), 64)
         self.assertEqual(terminal.mouse_events[-1].col, 69)
+
+
+class TestPointer(unittest.TestCase):
+    """The local pointer: drag selects, wheel walks history, child wins."""
+
+    def make(self, rows: int = 3, cols: int = 12) -> tuple[Screen, Pointer]:
+        screen = Screen(rows, cols)
+        return screen, Pointer(screen)
+
+    def test_drag_selects_a_row_and_reverse_drag_is_normalized(self):
+        screen, pointer = self.make()
+        screen.write("hello world")
+        pointer.handle(MouseEvent(0, 0, 0, "press"))
+        pointer.handle(MouseEvent(0, 0, 4, "move"))
+        self.assertEqual(pointer.text(), "hello")
+        pointer.handle(MouseEvent(0, 0, 10, "move"))
+        pointer.handle(MouseEvent(0, 0, 10, "release"))
+        self.assertEqual(pointer.text(), "hello world")
+        pointer.handle(MouseEvent(0, 0, 1, "move"))
+        self.assertEqual(pointer.text(), "he")
+
+    def test_selection_spans_rows(self):
+        screen, pointer = self.make()
+        screen.write("abcdef")
+        screen.move(1, 0)
+        screen.write("ghijkl")
+        pointer.handle(MouseEvent(0, 0, 2, "press"))
+        pointer.handle(MouseEvent(0, 1, 3, "release"))
+        self.assertEqual(pointer.text(), "cdef\nghij")
+
+    def test_word_bounds_and_word_selection(self):
+        screen, pointer = self.make()
+        screen.write("foo-bar baz")
+        self.assertEqual(word_bounds(screen, 0, 1), (0, 7))
+        self.assertEqual(word_bounds(screen, 0, 8), (8, 11))
+        self.assertEqual(word_bounds(screen, 0, 7), (7, 7))
+        pointer.select(0, 1, word=True)
+        self.assertEqual(pointer.text(), "foo-bar")
+
+    def test_wheel_scrolls_scrollback_and_clamps(self):
+        screen, pointer = self.make(rows=3, cols=8)
+        for index in range(8):
+            screen.write(f"line{index}\n")
+        self.assertGreaterEqual(len(screen.scrollback), 1)
+        self.assertEqual(pointer.handle(MouseEvent(64, 0, 0, "press")), "scroll")
+        self.assertEqual(pointer.scroll_offset,
+                         min(Pointer.SCROLL_STEP, len(screen.scrollback)))
+        self.assertTrue(pointer.lines()[0].startswith("line"))
+        pointer.scroll(10_000)
+        self.assertEqual(pointer.scroll_offset, len(screen.scrollback))
+        pointer.scroll(-10_000)
+        self.assertEqual(pointer.scroll_offset, 0)
+        self.assertEqual(pointer.lines(), screen.lines())
+
+    def test_a_claimed_mouse_is_left_to_the_child(self):
+        screen, pointer = self.make()
+        screen.write("abcdef")
+        event = MouseEvent(0, 0, 2, "press")
+        self.assertEqual(pointer.handle(event, claimed=True), "claimed")
+        self.assertIsNone(pointer.selection)
+        self.assertEqual(pointer.handle(MouseEvent(64, 0, 0, "press"), claimed=True), "claimed")
+        self.assertEqual(pointer.scroll_offset, 0)
+
+    def test_terminal_applies_pointer_only_when_unclaimed(self):
+        session = FakeSession()
+        terminal = Terminal(session)
+        terminal.screen.write("abcdef")
+        terminal.write(b"\x1b[<0;2;1M")
+        terminal.write(b"\x1b[<32;4;1M")
+        self.assertEqual(terminal.selection_text, "bcd")
+        terminal.parser.feed("\x1b[?1000h")
+        terminal.pointer.clear()
+        terminal.write(b"\x1b[<0;2;1M\x1b[<32;4;1M")
+        self.assertEqual(terminal.selection_text, "")
+        self.assertEqual(len(session.written), 3)
+
+    def test_scroll_offset_survives_a_new_selection(self):
+        screen, pointer = self.make(rows=2, cols=8)
+        for index in range(5):
+            screen.write(f"row{index}\n")
+        pointer.scroll(2)
+        pointer.handle(MouseEvent(0, 0, 0, "press"))
+        self.assertEqual(pointer.scroll_offset, 0)
+        self.assertIsInstance(pointer.selection, Selection)
 
 
 if __name__ == "__main__":

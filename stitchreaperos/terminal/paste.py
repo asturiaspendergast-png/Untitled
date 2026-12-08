@@ -32,26 +32,55 @@ def _partial_suffix(buffer: bytes, marker: bytes) -> int:
 
 _CONTROL_BYTES = re.compile(
     rb"\x1b\[[0-?]*[ -/]*[@-~]"
-    rb"|\x1b\][^\x07]*(?:\x07|\x1b\\)"
+    rb"|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)"
+    # DCS, APC, PM and SOS run to ST (or BEL); an unterminated one runs to
+    # the end of the block, because a graphics payload is never literal text.
+    rb"|\x1b[P^_X].*?(?:\x1b\\|\x07)"
+    rb"|\x1b[P^_X].*"
     rb"|\x1b[@-_]"
-    rb"|[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]"
+    # C0 controls, DEL and the C1 block. A C1 CSI (0x9b) is an escape in
+    # disguise on an 8-bit terminal and must never survive a paste.
+    rb"|[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\x80-\x9f]"
 )
 _CONTROL_TEXT = re.compile(
     r"\x1b\[[0-?]*[ -/]*[@-~]"
-    r"|\x1b\][^\x07]*(?:\x07|\x1b\\)"
+    r"|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)"
+    r"|\x1b[P^_X].*?(?:\x1b\\|\x07)"
+    r"|\x1b[P^_X].*"
     r"|\x1b[@-_]"
-    r"|[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]"
+    r"|[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\x80-\x9f]"
 )
+
+
+#: 8-bit C1 controls and the 7-bit escape they stand for. They are rewritten
+#: first so ``0x9b 3 1 m`` is removed as a CSI, not left as the text "31m".
+_C1_AS_ESCAPE = {
+    0x90: b"\x1bP", 0x98: b"\x1bX", 0x9B: b"\x1b[", 0x9C: b"\x1b\\",
+    0x9D: b"\x1b]", 0x9E: b"\x1b^", 0x9F: b"\x1b_",
+}
+
+
+def _c1_as_escape_bytes(block: bytes) -> bytes:
+    for code, replacement in _C1_AS_ESCAPE.items():
+        block = block.replace(bytes([code]), replacement)
+    return block
+
+
+def _c1_as_escape_text(text: str) -> str:
+    for code, replacement in _C1_AS_ESCAPE.items():
+        text = text.replace(chr(code), replacement.decode("latin-1"))
+    return text
 
 
 def _clean_bytes(block: bytes) -> bytes:
     """Remove controls copied alongside text, but keep tabs as spaces."""
-    block = block.replace(b"\t", b" ")
+    block = _c1_as_escape_bytes(block.replace(b"\t", b" "))
     return _CONTROL_BYTES.sub(b"", block)
 
 
 def _clean_text(text: str) -> str:
-    return _CONTROL_TEXT.sub("", text.replace("\t", " "))
+    cleaned = _c1_as_escape_text(text.replace("\t", " "))
+    return _CONTROL_TEXT.sub("", cleaned)
 
 
 def normalize_block(block: bytes) -> bytes:
@@ -59,7 +88,9 @@ def normalize_block(block: bytes) -> bytes:
 
     CRLF, CR and LF each become a space. Control bytes and escape sequences
     copied from a coloured terminal are removed: a paste must not be able to
-    inject a cursor movement or an operating-system command into the line.
+    inject a cursor movement, an OSC 8 link, a graphics string or an
+    operating-system command into the line. C1 escapes count too, because an
+    8-bit terminal would read ``0x9b`` as CSI.
     """
     text = _clean_bytes(block)
     text = text.replace(b"\r\n", b"\n").replace(b"\r", b"\n")

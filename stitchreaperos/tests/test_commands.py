@@ -101,6 +101,21 @@ class TestDocs(unittest.TestCase):
         self.assertTrue(path.exists(), "docs/COMMANDS.md is missing; run --commands")
         self.assertEqual(path.read_text(encoding="utf-8"), command_reference())
 
+    def test_the_cli_generates_the_same_file(self):
+        """SH-020: the documented generation path, not just the function."""
+        path = Path(__file__).resolve().parents[1] / "docs" / "COMMANDS.md"
+        completed = subprocess.run(
+            [sys.executable, "-m", "stitchreaperos.terminal.shell", "--commands"],
+            capture_output=True, text=True, timeout=60,
+            cwd=str(Path(__file__).resolve().parents[2]))
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(completed.stdout, path.read_text(encoding="utf-8"))
+
+    def test_the_reference_ends_with_one_newline(self):
+        reference = command_reference()
+        self.assertTrue(reference.endswith("\n"))
+        self.assertFalse(reference.endswith("\n\n"))
+
 
 class TestHelp(ShellCase):
     def test_help_lists_every_command(self):
@@ -1069,6 +1084,14 @@ class TestCapsAndDoctorFields(ShellCase):
         text = plain.out.getvalue()
         self.assertIn("STITCHRIP_PASTE", text)
         self.assertIn("SIGWINCH", text)
+
+    def test_caps_json_command_emits_the_stable_schema(self):
+        self.assertEqual(self.shell.execute("caps --json"), 0)
+        payload = json.loads(self.plain())
+        for key in ("cols", "rows", "depth", "depth_name", "depth_reason",
+                    "paste", "signals", "platform_label", "config"):
+            self.assertIn(key, payload)
+        self.assertEqual(payload["cols"], 100)
 
     def test_caps_cli_is_valid_json(self):
         completed = subprocess.run(

@@ -1183,12 +1183,19 @@ def cmd_about(shell: "Shell", args: list[str], stdin: str | None) -> int:
 
 
 @command("caps", summary="what this terminal supports, and why",
-         usage="caps", group="system", aliases=("term",),
+         usage="caps [--json]", group="system", aliases=("term",),
          detail="Every adaptive decision reads this. depth_reason names the rule that chose the "
-                "colour depth, so an unexpected monochrome session can be explained rather than guessed at.")
+                "colour depth, so an unexpected monochrome session can be explained rather than guessed at. "
+                "--json emits the same facts with stable keys, for scripts and bug reports.")
 def cmd_caps(shell: "Shell", args: list[str], stdin: str | None) -> int:
     c = shell.caps
-    from .caps import platform_label
+    from .caps import caps_json, platform_label
+
+    if "--json" in args:
+        import json
+
+        shell.write(json.dumps(caps_json(c, shell.config_path), indent=2, sort_keys=True))
+        return 0
 
     rows = [
         ("terminal", f"{c.term or 'unset'} {c.term_program}".strip()),

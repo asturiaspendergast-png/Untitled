@@ -36,6 +36,8 @@ class Cell:
     strike: bool = False
     #: True for the right-hand half of a double-width character.
     wide_tail: bool = False
+    #: The OSC 8 target this cell belongs to, or None for ordinary text.
+    link: str | None = None
 
     def is_blank(self) -> bool:
         return self.ch == " " and self.bg is None and not any(
@@ -102,12 +104,14 @@ class Pen:
     blink: bool = False
     reverse: bool = False
     strike: bool = False
+    #: The OSC 8 hyperlink currently open, inherited by every new cell.
+    link: str | None = None
 
     def cell(self, ch: str = " ", *, wide_tail: bool = False) -> Cell:
         return Cell(ch=ch, fg=self.fg, bg=self.bg, bold=self.bold, dim=self.dim,
                     italic=self.italic, underline=self.underline,
                     blink=self.blink, reverse=self.reverse, strike=self.strike,
-                    wide_tail=wide_tail)
+                    wide_tail=wide_tail, link=self.link)
 
     def reset(self) -> None:
         for flag in FLAGS:
@@ -117,6 +121,11 @@ class Pen:
 
     def copy(self) -> "Pen":
         return replace(self)
+
+
+def cells_text(cells: Iterable[Cell]) -> str:
+    """The visible text of one row: wide tails dropped, marks kept attached."""
+    return "".join(cell.ch for cell in cells if not cell.wide_tail)
 
 
 class Screen:
@@ -134,6 +143,9 @@ class Screen:
         self.title = ""
         #: ANSI mode 4 (IRM): printing shifts the rest of the line right.
         self.insert_mode = False
+        #: Graphics strings (sixel, kitty) and unsafe links seen and dropped.
+        self.graphics_ignored: dict[str, int] = {}
+        self.links_rejected = 0
         self.tab_stops: set[int] = set(range(DEFAULT_TAB_WIDTH, cols, DEFAULT_TAB_WIDTH))
         self.scrollback: list[list[Cell]] = []
         self.top = 0
@@ -160,6 +172,8 @@ class Screen:
         if width == 0:
             self._combine(ch)
             return
+        if width == 2 and self.cols < 2:
+            return  # a single-column screen cannot show half a character
         if self.wrap_pending:
             self._line_feed()
             self.col = 0
@@ -178,13 +192,28 @@ class Screen:
             self.col = 0
         if self.insert_mode:
             self.insert_characters(width)
+        # Overwriting either half of a double-width character must not leave
+        # the other half behind: an orphan tail drops a column of text.
+        self._clear_wide_at(self.col)
         self.grid[self.row][self.col] = self.pen.cell(ch)
         if width == 2:
+            self._clear_wide_at(self.col + 1)
             self.grid[self.row][self.col + 1] = self.pen.cell(" ", wide_tail=True)
         self.col += width
         if self.col >= self.cols:
             self.col = self.cols - 1
             self.wrap_pending = True
+
+    def _clear_wide_at(self, col: int) -> None:
+        """Blank the partner of a wide cell at ``col`` before overwriting it."""
+        if not 0 <= col < self.cols:
+            return
+        row = self.grid[self.row]
+        if row[col].wide_tail:
+            if col > 0:
+                row[col - 1] = self.pen.cell()
+        elif col + 1 < self.cols and row[col + 1].wide_tail:
+            row[col + 1] = self.pen.cell()
 
     def _combine(self, ch: str) -> None:
         index = self.col - 1
@@ -253,6 +282,18 @@ class Screen:
 
     def clear_all_tab_stops(self) -> None:
         self.tab_stops.clear()
+
+    # ----------------------------------------------------------- hyperlinks
+    def begin_link(self, uri: str) -> None:
+        """Open an OSC 8 hyperlink; later cells carry :attr:`Cell.link`."""
+        self.pen.link = uri
+
+    def end_link(self) -> None:
+        self.pen.link = None
+
+    def note_graphics(self, kind: str) -> None:
+        """Count one rejected graphics or device string by name."""
+        self.graphics_ignored[kind] = self.graphics_ignored.get(kind, 0) + 1
 
     # ----------------------------------------------------------- scrolling
     def _scroll_up(self, count: int = 1) -> None:
@@ -404,6 +445,8 @@ class Screen:
         self.cursor_visible = True
         self.title = ""
         self.insert_mode = False
+        self.graphics_ignored.clear()
+        self.links_rejected = 0
         self.tab_stops = set(range(DEFAULT_TAB_WIDTH, self.cols, DEFAULT_TAB_WIDTH))
 
     # -------------------------------------------------------------- resizing
@@ -442,13 +485,7 @@ class Screen:
 
     # ------------------------------------------------------------- reading
     def row_text(self, row: int) -> str:
-        cells = self.grid[row]
-        out: list[str] = []
-        for cell in cells:
-            if cell.wide_tail:
-                continue
-            out.append(cell.ch)
-        return "".join(out)
+        return cells_text(self.grid[row])
 
     def lines(self, *, trim: bool = False) -> list[str]:
         rows = [self.row_text(index) for index in range(self.rows)]

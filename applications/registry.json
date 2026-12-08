@@ -29,7 +29,7 @@
         {
           "command": "python3 -m unittest discover -s stitchreaperos/tests -t .",
           "result": "pass",
-          "detail": "561 tests, no failures"
+          "detail": "607 tests, no failures"
         },
         {
           "command": "python3 -m stitchreaperos.terminal --headless --send 'ver' --timeout 8",

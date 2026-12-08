@@ -305,11 +305,11 @@ With no option, replays the splash and the five stages. --list shows the recogni
 what this terminal supports, and why
 
 ```
-caps
+caps [--json]
 ```
 Aliases: `term`
 
-Every adaptive decision reads this. depth_reason names the rule that chose the colour depth, so an unexpected monochrome session can be explained rather than guessed at.
+Every adaptive decision reads this. depth_reason names the rule that chose the colour depth, so an unexpected monochrome session can be explained rather than guessed at. --json emits the same facts with stable keys, for scripts and bug reports.
 
 ### `clear`
 

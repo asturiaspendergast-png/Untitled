@@ -24,7 +24,7 @@ import time
 from pathlib import Path
 
 from .ansi import AnsiParser
-from .mouse import MouseEvent
+from .mouse import MouseEvent, Pointer
 from .paste import PasteFilter
 from .screen import Cell, Screen
 from .session import IS_WINDOWS, Session, open_session
@@ -36,14 +36,23 @@ DETACH = b"\x1d"  # Ctrl-] leaves the emulator without killing the child.
 def _row_ansi(cells: list[Cell]) -> str:
     out: list[str] = []
     previous: str | None = None
+    link: str | None = None
     for cell in cells:
         if cell.wide_tail:
             continue
+        if cell.link != link:
+            if link is not None:
+                out.append("\x1b]8;;\x1b\\")
+            if cell.link is not None:
+                out.append(f"\x1b]8;;{cell.link}\x1b\\")
+            link = cell.link
         style = cell.ansi()
         if style != previous:
             out.append(style)
             previous = style
         out.append(cell.ch)
+    if link is not None:
+        out.append("\x1b]8;;\x1b\\")
     if previous is not None:
         out.append("\x1b[0m")
     return "".join(out)
@@ -102,6 +111,8 @@ class Terminal:
         self.dirty = True
         #: The last 64 decoded mouse reports, oldest first, for the chrome.
         self.mouse_events: list[MouseEvent] = []
+        #: Local wheel/selection behaviour, unused while a child claims reports.
+        self.pointer = Pointer(self.screen)
         self.transcript_path = str(transcript) if transcript else None
         self._transcript = None
         if transcript:
@@ -143,9 +154,29 @@ class Terminal:
         # the child that asked for reporting still owns the real input stream.
         for event in self.parser.feed_input(data.decode("utf-8", "replace")):
             self.mouse_events.append(event)
+            action = self.pointer.handle(event, claimed=self.parser.mouse.enabled)
+            if action in ("scroll", "select"):
+                self.dirty = True
         if len(self.mouse_events) > 64:
             del self.mouse_events[:-64]
         self.session.write(data)
+
+    # ------------------------------------------------------ pointer conveniences
+    @property
+    def selection_text(self) -> str:
+        return self.pointer.text()
+
+    @property
+    def scroll_offset(self) -> int:
+        return self.pointer.scroll_offset
+
+    def scroll(self, rows: int) -> int:
+        """Scroll the history; positive goes back. Returns the new offset."""
+        self.dirty = True
+        return self.pointer.scroll(rows)
+
+    def visible_lines(self) -> list[str]:
+        return self.pointer.lines()
 
     def alive(self) -> bool:
         return self.session.poll() is None
