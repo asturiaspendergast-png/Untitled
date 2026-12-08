@@ -10,13 +10,14 @@ PY ?= $(shell command -v python3 >/dev/null 2>&1 && echo python3 || echo python)
 ACTIONLINT ?= $(shell test -x build/ci/actionlint && echo build/ci/actionlint || command -v actionlint)
 WORKFLOW_FILES := $(wildcard .github/workflows/*.yml .github/workflows/*.yaml)
 
-.PHONY: help test test-vera test-stitch test-qaz docs-test release-gate validate probes dupes pack deliver drive push status build export docs docs-check docs-check-strict intake check plan-check estate-check session boot-frames desktop desktop-test linux-test package package-check workflows-check
+.PHONY: help test test-vera test-stitch test-qaz docs-test release-gate validate probes dupes pack deliver drive push status build export docs docs-check docs-check-strict intake check plan-check estate-check session boot-frames desktop desktop-test linux-test package package-check workflows-check terminal-ownership
 
 help:
 	@echo "make test        every Python suite (Vera, Stitch, QAZ, docs)"
 	@echo "make test-vera   one suite, the way a CI job runs it"
+	@echo "make terminal-ownership  fail if PTY allocation appears outside stitchreaperos/"
 	@echo "make docs-test   the count checker's focused tests"
-	@echo "make release-gate  the clean-checkout gate: Vera, Stitch, QAZ, desktop, Linux, docs and workflows"
+	@echo "make release-gate  the clean-checkout gate: ownership, Vera, Stitch, QAZ, desktop, Linux, docs and workflows"
 	@echo "make validate    the academy catalog: prerequisites and lesson specifications"
 	@echo "make probes      corpus, mirror and recovery checks (needs local state)"
 	@echo "make dupes       fail on a duplicate function shape not in the baseline"
@@ -54,10 +55,13 @@ test-stitch:
 test-qaz:
 	$(PY) -m unittest discover -s qaz_academy/tests -t .
 
+terminal-ownership:
+	$(PY) scripts/check_terminal_ownership.py
+
 docs-test:
 	$(PY) -m unittest discover -s docs/tests -t .
 
-release-gate: test validate desktop-test linux-test docs-check-strict workflows-check
+release-gate: terminal-ownership test validate desktop-test linux-test docs-check-strict workflows-check
 
 validate:
 	$(PY) -m qaz_academy validate

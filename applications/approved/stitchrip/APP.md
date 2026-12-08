@@ -10,7 +10,7 @@ This is the real terminal, not a text-box imitation. The emulator can run any ch
 
 ## Evidence
 
-- `python3 -m unittest discover -s stitchreaperos/tests -t .` — **665 tests pass**. This is the current count; older README counts are stale but the suite is green.
+- `python3 -m unittest discover -s stitchreaperos/tests -t .` — **679 tests pass**. This is the current count; older README counts are stale but the suite is green.
 - `python3 -m stitchreaperos.terminal --headless --send 'ver' --timeout 8` — the default interactive shell rendered `StitchRIP 0.4.0 (StitchReaperOS)`.
 - The suite covers a real PTY, `isatty()`, mixed builtin/external pipelines, error statuses, resize, boot-chain failures, VFS refusal paths and the generated command reference.
 - `python3 -m compileall -q stitchreaperos` — clean.
@@ -21,6 +21,7 @@ This is the real terminal, not a text-box imitation. The emulator can run any ch
 
 - Mouse reports are decoded. The interactive glass enables host `?1000/?1006` and releases it on exit; when no child claims the mouse, `Pointer` offers wheel scrollback and drag/word selection, and the frame paints the selection in reverse video. `Terminal.selection_text` is the copy path: there is no clipboard integration (no OSC 52).
 - Insert mode and tab stops are implemented; tab stops are session state and are not persisted across a reset.
+- One PTY authority: `terminal/session.py` is the only production allocator. `scripts/check_terminal_ownership.py` rejects recognised PTY code outside `stitchreaperos/`; the guard is static and cannot inspect an opaque native library loaded at runtime.
 - Readline redraw is exact for StitchRIP's own prompt; a foreign shell's prompt wider than the window is the documented bound.
 - An external stage in a mixed pipeline sees a pipe, not a terminal.
 - Redirection and globbing are the host shell’s; builtins do not redirect or glob themselves.

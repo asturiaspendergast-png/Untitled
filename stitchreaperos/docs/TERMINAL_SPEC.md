@@ -73,6 +73,14 @@ inline images are recognised, counted and rejected, not drawn).
 
 ## 3. Session
 
+`terminal/session.py` is the only production owner of PTY allocation.
+`scripts/check_terminal_ownership.py` scans live Python with the AST and
+native/script sources lexically; it fails on `import pty`, `openpty`, `forkpty`,
+`posix_openpt`, `login_tty`, `TIOCSCTTY` or `node-pty` outside
+`stitchreaperos/`. Tests inside the package may allocate a PTY to drive a real
+child. Frozen snapshots, imported corpora and build output are skipped as
+evidence.
+
 `open_session(argv)` returns a `PtySession` on POSIX and a `PipeSession`
 elsewhere. The PTY path allocates a master/slave pair, sets the window size,
 starts the child in its own session, closes the slave in the parent, and reads
@@ -396,6 +404,7 @@ PNG is written directly (IHDR/IDAT/IEND with zlib), filter type 0, no alpha.
 | claim | test |
 |---|---|
 | child really has a terminal | `test_session.test_child_sees_a_terminal` |
+| one PTY authority | `test_terminal_ownership`; `scripts/check_terminal_ownership.py` |
 | keys reach the child | `test_session.test_input_reaches_the_child` |
 | sequences are interpreted | `test_ansi` (all groups), `test_app.test_escape_sequences_are_interpreted_not_printed` |
 | cursor addressing through a PTY | `test_app.test_cursor_addressing_works_through_a_pty` |
@@ -501,3 +510,9 @@ python -m unittest discover -s stitchreaperos/tests -t .
     files are listed as ignored rather than executed. There is no bootloader
     menu, timeout or recovery shell. The VFS stage is a normal script stage, but
     it can call `mount`/`vfs` and those mounts remain in the session.
+12. The terminal-ownership guard is static. Python is parsed, so comments and
+    strings are not false positives, and C/C++/C#/Kotlin/Swift/Rust/Go/GDScript/
+    shell/JavaScript/TypeScript sources are checked for named allocation
+    primitives. It cannot inspect the internals of an opaque native library or
+    a runtime-loaded extension; no dynamic sandbox proves the absence of a
+    second PTY.

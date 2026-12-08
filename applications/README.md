@@ -44,7 +44,7 @@ The validator enforces the shape: an approved entry has no blockers and at least
 
 | Tier | Application | Canonical source | Evidence | Main limit |
 |---|---|---|---|---|
-| Approved | StitchRIP | `stitchreaperos/` | 665 tests; real PTY; `--send 'ver'` rendered 0.4.0 | Windows has no PTY path; a foreign over-long prompt is the redraw bound |
+| Approved | StitchRIP | `stitchreaperos/` | 679 tests; real PTY; `--send 'ver'` rendered 0.4.0; static ownership scan | Windows has no PTY path; a foreign over-long prompt is the redraw bound |
 | Approved | QAZ Academy | `qaz_academy/` | 200 tests; validate 0 errors; catalogs 0 integrity errors; real Chromium search/progress/art pass | Authored, not specialist-reviewed; 103 of 224 subtopics remain unmapped |
 | Approved | Vera Bishop core | `vera_bishop/` | 718 tests, 5 sympy-only skips; rig verifier; mirror 235 identical; mapping 374/374 | Godot shell is approved separately; cloth and GPU-quality review remain visual limits |
 | Approved | Reference desktop | `desktop/` | 7 host tests; real Chromium drag/focus/touch + Gem pass | Reference HTML shell, not the Godot session desktop; no PTY/login/persistence |

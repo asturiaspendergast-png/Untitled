@@ -86,7 +86,8 @@ Roadmap: [`V01.13`](volumes/V01_OPERATING_SYSTEMS/V01.13_OS_EMBEDDED_ROADMAP.md)
 Roadmap: [`V02.03`](volumes/V02_SHELL_SESSION_FRONTEND/V02.03_SH_TERMINAL_ROADMAP.md)
 
 - [x] Each formerly claimed gap is fixed with a test or listed as a limit: mouse, insert mode, tab stops and long-line redraw are now covered by tests, and a foreign over-long prompt is the documented bound.
-- [ ] Run the full terminal suite and record the count.
+- [x] Run the full terminal suite and record the count: 679 tests, OK, on 2026-12-08.
+- [x] One PTY authority: `terminal/session.py` is the only production owner; `make terminal-ownership` and `test_terminal_ownership` reject PTY allocation outside `stitchreaperos/`.
 - [ ] Pass the shared protocol fixture without client-only fields.
 
 ## SH-SESSION — P1 support
