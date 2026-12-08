@@ -34,7 +34,7 @@ python -m stitchreaperos.terminal.shell --commands # the reference, generated fr
 python -m stitchreaperos.terminal.shell --caps     # detected capabilities as JSON
 python -m stitchreaperos.terminal.shell --doctor   # environment checks with fixes
 python -m stitchreaperos.boot --frames 16          # build the splash frames + manifest
-python -m unittest discover -s stitchreaperos/tests -t .   # 607 tests (2026-12-08)
+python -m unittest discover -s stitchreaperos/tests -t .   # 645 tests (2026-12-08)
 ```
 
 Interactive keys: everything goes to the child, including Ctrl-C and Ctrl-D.
@@ -245,7 +245,18 @@ timing, `doctor --json`, a command audit that captures external output, a
 strict `/etc/stitch` boot chain, a session-local hybrid VFS, and a replayable
 transcript, insert mode, settable tab stops, mouse reporting with drag selection
 and wheel scrollback, OSC 8 links, inline-image rejection, wrapped-line redraw,
-607 tests.
+a versioned session protocol with endpoint diagnosis and bounded hardening,
+645 tests.
+
+The session wire is frozen as protocol 1 in
+[`docs/SESSION_PROTOCOL.md`](docs/SESSION_PROTOCOL.md): endpoint discovery,
+handshake, messages, intents and their owners, error codes, frame shape, window
+lifecycle and the no-auto-reconnect rule. `python -m stitchreaperos.session
+--doctor` reads the same endpoint a client reads and names the fix for a missing
+file, a stale pid, wrong permissions or a refused socket. The service bounds a
+line (256 KiB), a frame (1 MiB), windows (32) and clients (4), refuses a reused
+`request_id`, keeps one frame snapshot per client, and contains a handler crash
+to the connection that caused it.
 
 The session also exposes the QAZ server surface: `qaz.scope` (including the
 four-catalog counts and edge integrity), `qaz.pathway`, `qaz.eligibility`

@@ -56,3 +56,7 @@ class AppRegistry:
 
     def running(self) -> list[str]:
         return list(self._open)
+
+    def app_ids(self) -> list[str]:
+        """Registered app ids, sorted, for the capability report."""
+        return sorted(self._specs)

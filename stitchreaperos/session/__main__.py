@@ -50,18 +50,31 @@ def _parser() -> argparse.ArgumentParser:
                         help="Godot executable (default: $GODOT, godot4, godot)")
     parser.add_argument("--scene", default=DEFAULT_SCENE,
                         help="Godot scene to run")
+    parser.add_argument("--doctor", action="store_true",
+                        help="check the endpoint and explain any failure, then exit")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.doctor:
+        from .doctor import diagnose, failed, report_lines
+
+        checks = diagnose(args.home)
+        for line in report_lines(checks):
+            print(line)
+        return 0 if not failed(checks) else 1
     server = SessionServer(
         home=args.home,
         skip_boot=args.skip_boot,
         enable_vera=args.vera or args.vera_3d,
         enable_vera_3d=args.vera_3d,
     )
-    server.start()
+    try:
+        server.start()
+    except RuntimeError as exc:
+        print(f"stitch-session: {exc}", file=sys.stderr)
+        return 1
 
     if args.no_godot:
         print(f"session endpoint: {server.endpoint_path}", flush=True)

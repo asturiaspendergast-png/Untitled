@@ -47,6 +47,11 @@ Rules:
 - Framing is one JSON object per line, UTF-8, newline-terminated.
 - A line over **256 KiB** is discarded, and the connection records the discard; it is
   not a crash.
+- At most **4** clients share one service; the fifth is refused with `server_full`.
+- One window is at most **32** open windows, one frame at most **1 MiB**.
+- An optional `request_id` (1–64 printable characters) may not be reused on one
+  connection (`duplicate_request`); `qaz.hint` is the deliberate exception, where
+  the id is an idempotency key and a replay returns the same receipt.
 - Unknown message types are ignored by clients, not fatal.
 - `qaz.*` and `vera.*` are separate memory scopes; a QAZ payload must not carry Vera
   records and vice versa.

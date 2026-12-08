@@ -28,8 +28,8 @@ its evidence exists and is committed, not when its edit exists in the tree.
 | **OS-MACOS** | macOS native host | none | — | **not started**; P4 sibling, non-blocking | [`V01.11`](volumes/V01_OPERATING_SYSTEMS/V01.11_OS_MACOS_ROADMAP.md) | E3: signed bundle on a named Mac |
 | **OS-BSD** | FreeBSD/OpenBSD host | none | — | **not started**; P4 sibling, non-blocking | [`V01.12`](volumes/V01_OPERATING_SYSTEMS/V01.12_OS_BSD_ROADMAP.md) | E3: native FreeBSD proof |
 | **OS-EMBEDDED** | Headless RTOS bridge | none | — | **not started**; P4 feasibility sibling | [`V01.13`](volumes/V01_OPERATING_SYSTEMS/V01.13_OS_EMBEDDED_ROADMAP.md) | E1: decision + bridge proof |
-| **SH-TERMINAL** | StitchRIP terminal | `stitchreaperos/` | 0.4.0 | approved | 607 tests, real PTY | bound: a foreign prompt wider than the window; no chrome selection paint |
-| **SH-SESSION** | Session service + wire | `stitchreaperos/session/` | 0.4.0 | approved, used by Godot | session tests; UE5 client mirrors it | protocol version freeze |
+| **SH-TERMINAL** | StitchRIP terminal | `stitchreaperos/` | 0.4.0 | approved | 645 tests, real PTY | bound: a foreign prompt wider than the window; no chrome selection paint |
+| **SH-SESSION** | Session service + wire | `stitchreaperos/session/` | 0.4.0 | approved, used by Godot | protocol v1 in `docs/SESSION_PROTOCOL.md`; hardening suite over real sockets; `session --doctor` | Godot and UE5 must run the shared conformance suite on their hosts; one service per home |
 | **FE-DESKTOP** | Reference HTML shell + host | `desktop/` | 0.1.0 | approved reference | 7 host tests, browser pass | decide default session |
 | **FE-GODOT** | Godot session shell | `vera_bishop/limbs/godot_project/` | unreleased | approved, **frozen** | 7/7 smokes, 1280×720 pass | fallback; no feature work |
 | **FE-UE5** | UE5 front end | `ue5/` | source-only | scaffold, uncompiled | 83 tests, no engine | E2: compile + import + terminal |

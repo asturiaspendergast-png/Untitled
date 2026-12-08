@@ -10,13 +10,22 @@ from .apps import AppRegistry
 from .state import Phase, SessionState, WindowState
 from .store import Store
 
+#: Ceiling on simultaneously open windows. A desktop that accepts unbounded
+#: windows is a memory attack with a launcher, so exhaustion is a named refusal.
+MAX_WINDOWS = 32
+
 VERA_PANEL_GEOMETRY = (80, 42, 620, 650)
 
 
+class WindowLimitError(ValueError):
+    """The desktop already has as many windows as it will accept."""
+
+
 class SessionMachine:
-    def __init__(self, store: Store, apps: AppRegistry) -> None:
+    def __init__(self, store: Store, apps: AppRegistry, *, max_windows: int = MAX_WINDOWS) -> None:
         self.store = store
         self.apps = apps
+        self.max_windows = max(1, int(max_windows))
         self._state = store.load_session()
         self._state.phase = Phase.BOOTING
         for app in ("terminal", "qaz"):
@@ -63,6 +72,9 @@ class SessionMachine:
     def launch(self, app: str) -> WindowState:
         if self._state.phase is not Phase.DESKTOP:
             raise ValueError("apps can only launch from the desktop")
+        if len(self._state.windows) >= self.max_windows:
+            raise WindowLimitError(
+                f"the desktop is limited to {self.max_windows} windows")
         used = {window.id for window in self._state.windows}
         number = 1
         while f"win-{number}" in used:

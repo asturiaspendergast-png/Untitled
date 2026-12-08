@@ -93,10 +93,10 @@ Roadmap: [`V02.03`](volumes/V02_SHELL_SESSION_FRONTEND/V02.03_SH_TERMINAL_ROADMA
 
 Roadmap: [`V02.04`](volumes/V02_SHELL_SESSION_FRONTEND/V02.04_SH_SESSION_ROADMAP.md)
 
-- [ ] Freeze the protocol version and document every message type.
-- [ ] Both clients pass the same conformance test.
-- [ ] Prove token, socket-permission and oversized-line refusals.
-- [ ] Prove attach, detach and restart behaviour.
+- [x] Freeze the protocol version and document every message type: `docs/SESSION_PROTOCOL.md` version 1.
+- [ ] Both clients pass the same conformance test: the Python suite is green; Godot and UE5 have not been run on this host.
+- [x] Prove token, socket-permission and oversized-line refusals: `test_session_conformance` and the endpoint/doctor tests.
+- [x] Prove attach, detach and restart behaviour: last-client logout, per-client frame snapshots, and window restoration after restart.
 
 ## FE-DESKTOP — P2
 

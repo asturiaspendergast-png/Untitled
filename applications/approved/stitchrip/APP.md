@@ -10,7 +10,7 @@ This is the real terminal, not a text-box imitation. The emulator can run any ch
 
 ## Evidence
 
-- `python3 -m unittest discover -s stitchreaperos/tests -t .` — **607 tests pass**. This is the current count; older README counts are stale but the suite is green.
+- `python3 -m unittest discover -s stitchreaperos/tests -t .` — **645 tests pass**. This is the current count; older README counts are stale but the suite is green.
 - `python3 -m stitchreaperos.terminal --headless --send 'ver' --timeout 8` — the default interactive shell rendered `StitchRIP 0.4.0 (StitchReaperOS)`.
 - The suite covers a real PTY, `isatty()`, mixed builtin/external pipelines, error statuses, resize, boot-chain failures, VFS refusal paths and the generated command reference.
 - `python3 -m compileall -q stitchreaperos` — clean.
