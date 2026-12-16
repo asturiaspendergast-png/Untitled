@@ -9,7 +9,12 @@ These applications passed the audit gate recorded in [`../registry.json`](../reg
 | [`vera-bishop/`](vera-bishop/APP.md) | Vera Bishop core | [`vera_bishop/`](../../vera_bishop) | 718 tests, 5 sympy-only skips; rig and mirror checks pass |
 | [`reference-desktop/`](reference-desktop/APP.md) | Reference desktop | [`desktop/`](../../desktop) | 7 host tests; real Chromium drag/focus/touch + Gem |
 | [`math-engine/`](math-engine/APP.md) | QAZ mathematics engine | [`math_engine/`](../../math_engine) | `npm test`: audits + 11 bridge tests pass |
-| [`qaz-persona/`](qaz-persona/APP.md) | QAZ Persona | [`split_repos/qaz-persona/`](../../split_repos/qaz-persona) | 107 tests pass |
+| [`qaz-persona/`](qaz-persona/APP.md) | QAZ Persona | [`split_repos/qaz-persona/`](../../split_repos/qaz-persona) | 107 tests; standalone text session entry point |
+| [`qaz-book/`](qaz-book/APP.md) | QAZ Book | [`split_repos/qaz-persona/juniper_breeze/`](../../split_repos/qaz-persona/juniper_breeze) | Reader tests; 27 chapters across three volumes |
+| [`qaz-terminal/`](qaz-terminal/APP.md) | QAZ Terminal | [`stitchreaperos/`](../../stitchreaperos) | Profile test; single PTY owner |
+| [`qaz-calculator/`](qaz-calculator/APP.md) | QAZ Calculator | [`apps/qaz_calculator.py`](../../apps/qaz_calculator.py) | Evaluator and CLI tests |
+| [`vera-panel/`](vera-panel/APP.md) | Vera Panel | [`stitchreaperos/session/vera_panel.py`](../../stitchreaperos/session/vera_panel.py) | Session panel tests; launch profile |
+| [`vera-body/`](vera-body/APP.md) | Vera Body | [`vera_bishop/`](../../vera_bishop) | Rig verifier OK; launch profile |
 | [`godot-session/`](godot-session/APP.md) | Godot session shell | [`vera_bishop/limbs/godot_project/`](../../vera_bishop/limbs/godot_project) | 7/7 headless smokes; live 1280×720 boot-to-logout; PTY/QAZ/Vera interaction and 3D kill switch |
 
 ## What “approved” means

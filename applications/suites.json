@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "updated": "2026-12-16",
+  "rule": "One project is one app. An app is not a tool inside another app. The canonical source stays in place; this file records grouping and launch only.",
+  "suites": [
+    {
+      "id": "stitchreaper-os",
+      "name": "StitchReaper OS",
+      "split": false,
+      "role": "operating system and shell",
+      "note": "Left in place. The OS is the platform that hosts the apps; it is not split into QAZ or Vera apps.",
+      "apps": [
+        {
+          "id": "stitchrip",
+          "role": "app",
+          "summary": "The real StitchRIP terminal and shell.",
+          "launch": ["@python", "-m", "stitchreaperos.terminal"]
+        },
+        {
+          "id": "reference-desktop",
+          "role": "app",
+          "summary": "The scriptable HTML reference desktop.",
+          "launch": ["@python", "desktop/host.py"]
+        },
+        {
+          "id": "godot-session",
+          "role": "shell",
+          "summary": "The frozen Godot boot-to-logout session shell.",
+          "launch": null,
+          "launch_note": "Needs the Godot 4.3 binary and a display; use make session on a host that has both."
+        },
+        {
+          "id": "linux-os",
+          "role": "system-image",
+          "summary": "The Debian live image and installer track.",
+          "launch": null,
+          "launch_note": "No ISO is built on this host."
+        },
+        {
+          "id": "android-host",
+          "role": "system-image",
+          "summary": "The read-only Android storage host.",
+          "launch": null,
+          "launch_note": "No APK or device run exists."
+        }
+      ]
+    },
+    {
+      "id": "qaz",
+      "name": "QAZ",
+      "split": true,
+      "role": "app suite",
+      "note": "Five individual apps. QAZ Book, QAZ Academy and QAZ Persona are the projects the owner named; QAZ Terminal and QAZ Calculator are separate apps, not tools inside another app.",
+      "apps": [
+        {
+          "id": "qaz-book",
+          "role": "app",
+          "summary": "Reads the Juniper's Breeze rebuild by volume and chapter.",
+          "launch": ["@python", "-m", "apps.qaz_book"]
+        },
+        {
+          "id": "qaz-academy",
+          "role": "app",
+          "summary": "The 374-lesson academy, catalog and offline explorer.",
+          "launch": ["@python", "-m", "qaz_academy"]
+        },
+        {
+          "id": "qaz-persona",
+          "role": "app",
+          "summary": "A small standalone QAZ teaching session over the persona package.",
+          "launch": ["@python", "-m", "apps.qaz_persona"]
+        },
+        {
+          "id": "qaz-terminal",
+          "role": "app",
+          "summary": "A QAZ launch profile over the real StitchRIP terminal.",
+          "launch": ["@python", "-m", "apps.qaz_terminal"]
+        },
+        {
+          "id": "qaz-calculator",
+          "role": "app",
+          "summary": "A quick expression calculator for QAZ work.",
+          "launch": ["@python", "-m", "apps.qaz_calculator"]
+        },
+        {
+          "id": "math-engine",
+          "role": "library",
+          "summary": "The workbook generator and bridge behind QAZ mathematics.",
+          "launch": null,
+          "launch_note": "A generator library, not an app window."
+        },
+        {
+          "id": "dictionary-pack",
+          "role": "library",
+          "summary": "The offline visual dictionary pilot.",
+          "launch": null,
+          "launch_note": "A data pack, not an app window."
+        }
+      ]
+    },
+    {
+      "id": "vera",
+      "name": "Vera",
+      "split": true,
+      "role": "app suite",
+      "note": "Three individual apps. The core persona, the opt-in panel and the body rig are separate surfaces with separate evidence.",
+      "apps": [
+        {
+          "id": "vera-bishop",
+          "role": "app",
+          "summary": "Vera's deterministic core, senses, memory and codex.",
+          "launch": ["@python", "-m", "vera_bishop.leaves.headless", "--ticks", "2"]
+        },
+        {
+          "id": "vera-panel",
+          "role": "app",
+          "summary": "The opt-in session panel with codex recall and a live 3D switch.",
+          "launch": ["@python", "-m", "apps.vera_panel"]
+        },
+        {
+          "id": "vera-body",
+          "role": "app",
+          "summary": "The 39-bone rig contract and scene-wiring check.",
+          "launch": ["@python", "-m", "apps.vera_body"]
+        }
+      ]
+    }
+  ]
+}

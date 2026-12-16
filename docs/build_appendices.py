@@ -251,7 +251,7 @@ def v100_duplicates() -> Path:
 def v100_tests() -> Path:
     rows = ["| Package | Test files | `def test_` | Skipped by marker |", "|---|---:|---:|---:|"]
     total_files = total_defs = 0
-    for area in ("vera_bishop", "qaz_academy", "stitchreaperos"):
+    for area in ("vera_bishop", "qaz_academy", "stitchreaperos", "apps"):
         tests = [p for p in files_under(ROOT / area / "tests") if p.name.startswith("test_") and p.suffix == ".py"]
         defs = 0
         skips = 0

@@ -110,7 +110,7 @@ Untitled/
     └── …                     all of v0.4.0 carried forward
 ```
 
-Current catalog: **Languages 28/84 · Programming 31/101 · Mathematics 29/87 · Science 33/102** (modules/lessons), 121 modules and 374 lessons, every lesson carrying a 13-part pack, 1,597 tracked test functions, four Node audit harnesses (62,000 + 65,400 + 15,750 checks).
+Current catalog: **Languages 28/84 · Programming 31/101 · Mathematics 29/87 · Science 33/102** (modules/lessons), 121 modules and 374 lessons, every lesson carrying a 13-part pack, 1,614 tracked test functions, four Node audit harnesses (62,000 + 65,400 + 15,750 checks).
 
 ---
 
@@ -213,7 +213,7 @@ Root also carries `MASTER_ROADMAP.md` (this file), `docs/COVERAGE_LEDGER.md`, an
 | S03 | Add `.gitattributes` (LF normalization for md/py/json) | Checkout is stable across platforms |
 | S04 | Add `CONTRIBUTING.md` (lesson + review rules) | Rules match the 13-part standard |
 | S05 | Add a PR checklist template | Checklist covers tests, sources, review status |
-| S06 | Add CI workflow running the 1,597 tracked test functions | Green on push |
+| S06 | Add CI workflow running the 1,614 tracked test functions | Green on push |
 | S07 | Add Python 3.11 + 3.12 matrix | Both green |
 | S08 | Add `Makefile` targets `validate/test/build/export` | Each target runs the documented command |
 | S09 | Add version + test-count badge to README | Badge matches `VERSION` |
@@ -325,7 +325,7 @@ Every lesson, pack and assessment remains a **reviewed candidate** until a subje
 
 ## 9. Comparative review — what evolved, what did not
 
-**Evolved and landed in GitHub.** The QAZ Academy catalog (374 lessons, 47 sources), the 13-part lesson standard enforced in code, the mathematics engine (v3, 33 subjects, 218 templates, four audit harnesses), the StitchReaperOS terminal with a real VFS and test suite, Vera Bishop's Python structure, the dictionary pack, and the Drive reconciliation records. These are executable and verified — 1,597 tracked test functions, zero validation errors, fresh-clone reproducible.
+**Evolved and landed in GitHub.** The QAZ Academy catalog (374 lessons, 47 sources), the 13-part lesson standard enforced in code, the mathematics engine (v3, 33 subjects, 218 templates, four audit harnesses), the StitchReaperOS terminal with a real VFS and test suite, Vera Bishop's Python structure, the dictionary pack, and the Drive reconciliation records. These are executable and verified — 1,614 tracked test functions, zero validation errors, fresh-clone reproducible.
 
 **Evolved but stayed in Notion.** The four-catalog data model, controlled node specification, prerequisite and dependency graph, assessment and mastery specification, roadmap generation engine, learner-state schema, event ledger, event-sourced projection, eligibility evaluator, method and assessment pilots, governance and analytics models. The project's most sophisticated thinking is here and has never been executed inside the repository.
 

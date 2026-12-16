@@ -2,7 +2,7 @@
  "schema": 1,
  "planning_authority": "documentation/00_MASTER_PLAN.md",
  "registry_role": "application status and evidence; not a work sequence",
- "updated": "2026-11-17",
+ "updated": "2026-12-16",
   "policy": {
     "approval_gate": "Approved only when the entry point, package tests, syntax checks, error-path coverage, interactive-surface evidence and the approved surface's blocker state all pass.",
     "canonical_rule": "Canonical source stays in its package. applications/ holds status documents and migration slots, never a second copy of the implementation.",
@@ -188,6 +188,90 @@
       ]
     },
     {
+      "id": "vera-panel",
+      "name": "Vera Panel",
+      "tier": "approved",
+      "kind": "session-panel",
+      "version": "0.4.0",
+      "canonical_path": "stitchreaperos/session/vera_panel.py",
+      "app_doc": "applications/approved/vera-panel/APP.md",
+      "approved_surfaces": [
+        "opt-in panel that opens Vera's real codex",
+        "codex-backed recall answers through the existing bridge",
+        "live status and a 3D feed owned by the panel"
+      ],
+      "excluded_surfaces": [
+        "a second Vera or a second body",
+        "a model or network answer path"
+      ],
+      "verification": [
+        {
+          "command": "python3 -m apps.vera_panel --print",
+          "result": "pass",
+          "detail": "prints python3 -m stitchreaperos.session --vera --no-godot"
+        },
+        {
+          "command": "python3 -m unittest discover -s stitchreaperos/tests -t .",
+          "result": "pass",
+          "detail": "session server suite covers panel enable, ask, live feed and close"
+        },
+        {
+          "command": "python3 -m unittest discover -s apps/tests -t .",
+          "result": "pass",
+          "detail": "launch-profile tests pass"
+        }
+      ],
+      "limits": [
+        "The panel is opt-in; the default session does not import Vera.",
+        "The 3D window needs the Godot client; --no-godot starts the service without it.",
+        "Answers come from the codex through the bridge; there is no model and no invented offline success.",
+        "The panel is a UI surface, not a new memory scope."
+      ],
+      "blockers": [],
+      "next": [
+        "Stage it with the session allow-list when migration is authorized; keep the opt-in default."
+      ]
+    },
+    {
+      "id": "vera-body",
+      "name": "Vera Body",
+      "tier": "approved",
+      "kind": "body-rig",
+      "version": "5.2.54",
+      "canonical_path": "vera_bishop",
+      "app_doc": "applications/approved/vera-body/APP.md",
+      "approved_surfaces": [
+        "39-bone rig contract and seven face bones",
+        "joint facts and bind-error check",
+        "scene reference and wiring check"
+      ],
+      "excluded_surfaces": [
+        "cloth dynamics, GPU rendering quality and audio"
+      ],
+      "verification": [
+        {
+          "command": "python3 -m apps.vera_body",
+          "result": "pass",
+          "detail": "OK: 39 bones, bind error 4.98e-07 m, jaw isolation -0.0404 m, 7 face bones, 4 scene references"
+        },
+        {
+          "command": "python3 -m unittest discover -s apps/tests -t .",
+          "result": "pass",
+          "detail": "launch-profile tests pass"
+        }
+      ],
+      "limits": [
+        "The verifier is not engine proof; it checks the contract and scene references without Godot.",
+        "No cloth or skirt simulation; the cape and skirt are rigid to the hips.",
+        "Fingers have one bone each, so pip and dip are intent only; blinking is an eye-and-lash squash.",
+        "No GPU or visual-quality review is claimed."
+      ],
+      "blockers": [],
+      "next": [
+        "Stage the rig and contract tools when migration is authorized; keep the visual review as a separate gate."
+      ]
+    },
+    {
       "id": "reference-desktop",
       "name": "Reference desktop",
       "tier": "approved",
@@ -282,7 +366,7 @@
       "id": "qaz-persona",
       "name": "QAZ Persona",
       "tier": "approved",
-      "kind": "persona-library",
+      "kind": "persona-app",
       "version": "split checkout",
       "canonical_path": "split_repos/qaz-persona",
       "app_doc": "applications/approved/qaz-persona/APP.md",
@@ -293,7 +377,8 @@
         "P04 QAZ/Vera scope contract",
         "P02 session core",
         "P05 academy adapter",
-        "P07 teaching session"
+        "P07 teaching session",
+        "standalone terminal text session over QazSession"
       ],
       "excluded_surfaces": [],
       "verification": [
@@ -301,16 +386,148 @@
           "command": "cd split_repos/qaz-persona && python3 -m unittest discover -s tests -t .",
           "result": "pass",
           "detail": "107 tests, no failures"
+        },
+        {
+          "command": "python3 -m unittest discover -s apps/tests -t .",
+          "result": "pass",
+          "detail": "QAZ Persona entry point, boundary, status, interactive-loop and error-path tests pass"
+        },
+        {
+          "command": "python3 -m apps.qaz_persona --status",
+          "result": "pass",
+          "detail": "prints scope qaz-persona, 0 turns and the lab disabled by default"
         }
       ],
       "limits": [
         "This is a separate checkout, not a top-level package.",
         "The StitchRIP binding lives in vera_bishop/limbs/qaz.py, not in this checkout.",
-        "It is a library/session surface, not a UI."
+        "The persona package remains a library/session surface. The standalone app is a terminal text session, not a graphical window.",
+        "The standalone app runs the session core only; it does not attach the Vera codex or an academy track. Those stay in the session host and StitchRIP binding."
       ],
       "blockers": [],
       "next": [
-        "Keep the persona and Vera memory scopes separate when the session binding is migrated."
+        "Stage the app entry point and persona package by allow-list when migration is authorized; keep the persona and Vera memory scopes separate."
+      ]
+    },
+    {
+      "id": "qaz-book",
+      "name": "QAZ Book",
+      "tier": "approved",
+      "kind": "book-reader",
+      "version": "0.1.0",
+      "canonical_path": "split_repos/qaz-persona/juniper_breeze",
+      "app_doc": "applications/approved/qaz-book/APP.md",
+      "approved_surfaces": [
+        "ordered index of the 27 drafted chapters across three volumes",
+        "read and search over the Juniper's Breeze rebuild in place",
+        "series bible, spines and educational design as extra documents"
+      ],
+      "excluded_surfaces": [
+        "editing, pagination, export and audio"
+      ],
+      "verification": [
+        {
+          "command": "python3 -m unittest discover -s apps/tests -t .",
+          "result": "pass",
+          "detail": "catalog, chapter index, read, search, refusal and CLI tests pass"
+        },
+        {
+          "command": "python3 -m apps.qaz_book list",
+          "result": "pass",
+          "detail": "27 chapters: Volume One 10, Volume Two 13, Volume Three 4"
+        }
+      ],
+      "limits": [
+        "The manuscript stays in split_repos/qaz-persona; this app reads it in place and never copies it.",
+        "Volume Three has four drafted chapters; Chapters Five to Twelve are outline only.",
+        "The rebuild is story development, not deployed product canon; the old PG-13 entry belongs to an earlier draft.",
+        "No editor, pagination, export, annotation or audio."
+      ],
+      "blockers": [],
+      "next": [
+        "Keep the chapter order declared in the app when new chapters land; do not infer order from filenames."
+      ]
+    },
+    {
+      "id": "qaz-terminal",
+      "name": "QAZ Terminal",
+      "tier": "approved",
+      "kind": "terminal-profile",
+      "version": "0.4.0",
+      "canonical_path": "stitchreaperos",
+      "app_doc": "applications/approved/qaz-terminal/APP.md",
+      "approved_surfaces": [
+        "QAZ launch profile over the real StitchRIP terminal",
+        "separate QAZ config home at ~/.qaz/terminal",
+        "no second PTY owner and no added commands"
+      ],
+      "excluded_surfaces": [
+        "a second shell implementation"
+      ],
+      "verification": [
+        {
+          "command": "python3 -m apps.qaz_terminal --print",
+          "result": "pass",
+          "detail": "prints the real python3 -m stitchreaperos.terminal command"
+        },
+        {
+          "command": "python3 -m unittest discover -s apps/tests -t .",
+          "result": "pass",
+          "detail": "profile command and CLI tests pass"
+        },
+        {
+          "command": "python3 scripts/check_terminal_ownership.py",
+          "result": "pass",
+          "detail": "terminal/session.py remains the only production PTY owner"
+        }
+      ],
+      "limits": [
+        "This is a profile, not a second terminal; it allocates no PTY.",
+        "It carries every StitchRIP limit: no sixel or kitty graphics, no hyperlinks and no Windows PTY path.",
+        "The QAZ config home is separate from the operator's StitchRIP home by design."
+      ],
+      "blockers": [],
+      "next": [
+        "Stage the profile with the terminal allow-list when migration is authorized; keep the single PTY owner."
+      ]
+    },
+    {
+      "id": "qaz-calculator",
+      "name": "QAZ Calculator",
+      "tier": "approved",
+      "kind": "calculator",
+      "version": "0.1.0",
+      "canonical_path": "apps",
+      "app_doc": "applications/approved/qaz-calculator/APP.md",
+      "approved_surfaces": [
+        "safe expression evaluator with an explicit AST allow list",
+        "one-shot, standard-input and REPL modes",
+        "degrees or radians for trigonometry and JSON output"
+      ],
+      "excluded_surfaces": [
+        "symbolic algebra, graphing and unit conversion"
+      ],
+      "verification": [
+        {
+          "command": "python3 -m unittest discover -s apps/tests -t .",
+          "result": "pass",
+          "detail": "precedence, power, functions, degrees, JSON and refusal tests pass"
+        },
+        {
+          "command": "python3 -m apps.qaz_calculator 'sqrt(144) + 2^3'",
+          "result": "pass",
+          "detail": "prints 20"
+        }
+      ],
+      "limits": [
+        "It is not a computer-algebra system; it does not simplify, factor or solve symbolically.",
+        "Results are IEEE floats; exponents above 1,000 are refused.",
+        "Gem on the reference desktop is the full visual instrument; the JavaScript and Python parsers are separate and are not guaranteed to agree.",
+        "No unit conversion, matrices or graphing."
+      ],
+      "blockers": [],
+      "next": [
+        "Stage the module and its tests when migration is authorized; do not fork Gem into a second visual calculator."
       ]
     },
     {

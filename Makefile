@@ -44,7 +44,7 @@ help:
 	@echo "make package     build the Linux tarball, portable zip and .deb"
 	@echo "make package-check report which install targets this machine can build"
 
-test: test-vera test-stitch test-qaz docs-test
+test: test-vera test-stitch test-qaz apps-test docs-test
 
 test-vera:
 	$(PY) -m unittest discover -s vera_bishop/tests -t .
@@ -55,13 +55,16 @@ test-stitch:
 test-qaz:
 	$(PY) -m unittest discover -s qaz_academy/tests -t .
 
+apps-test:
+	$(PY) -m unittest discover -s apps/tests -t .
+
 terminal-ownership:
 	$(PY) scripts/check_terminal_ownership.py
 
 docs-test:
 	$(PY) -m unittest discover -s docs/tests -t .
 
-release-gate: terminal-ownership test validate desktop-test linux-test docs-check-strict workflows-check
+release-gate: terminal-ownership test apps-test validate desktop-test linux-test docs-check-strict workflows-check
 
 validate:
 	$(PY) -m qaz_academy validate

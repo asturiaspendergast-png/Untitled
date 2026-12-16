@@ -110,6 +110,14 @@ def main() -> int:
             if app["approved_surfaces"]:
                 errors.append(f"{app_id}: incomplete entries must not claim approved surfaces")
 
+    # The suite map groups every registry app into exactly one app suite.
+    sys.path.insert(0, str(ROOT))
+    from apps.catalog import validate as validate_suites
+
+    suite_errors = validate_suites()
+    for error in suite_errors:
+        errors.append(f"suites: {error}")
+
     if errors:
         for error in errors:
             print(f"FAIL {error}")
@@ -118,7 +126,7 @@ def main() -> int:
 
     print(
         f"OK applications={len(apps)} approved={approved} incomplete={incomplete} "
-        f"registry={REGISTRY.relative_to(ROOT)}"
+        f"suites=valid registry={REGISTRY.relative_to(ROOT)}"
     )
     return 0
 

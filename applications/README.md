@@ -40,6 +40,27 @@ applications/
 
 The validator enforces the shape: an approved entry has no blockers and at least one passing verification; an incomplete entry has at least one named blocker; every entry’s canonical path exists; every `APP.md` sits in the matching tier folder.
 
+## App suites — one project, one app
+
+Every registry app belongs to exactly one suite in [`suites.json`](suites.json).
+An app is not a tool inside another app. The OS hosts the apps and stays in
+place; it is not split into the QAZ or Vera suites.
+
+| Suite | Individual apps | Libraries | Rule |
+|---|---|---|---|
+| StitchReaper OS | StitchRIP terminal, Reference desktop, Godot session shell, Linux image, Android host | — | Left in place. The OS is the platform. |
+| QAZ | QAZ Book, QAZ Academy, QAZ Persona, QAZ Terminal, QAZ Calculator | Mathematics engine, dictionary pack | Each project is its own app. The terminal and calculator are separate apps, not tools in another app. |
+| Vera | Vera Bishop, Vera Panel, Vera Body | — | The core, the panel and the body are separate surfaces with separate evidence. |
+
+The map is checked by `python3 applications/check.py` and
+`python3 -m apps check`. It lists, shows and runs the apps:
+
+```bash
+python3 -m apps list qaz
+python3 -m apps show qaz-book
+python3 -m apps run qaz-calculator "2 + 2"
+```
+
 ## Current classification
 
 | Tier | Application | Canonical source | Evidence | Main limit |
@@ -49,7 +70,12 @@ The validator enforces the shape: an approved entry has no blockers and at least
 | Approved | Vera Bishop core | `vera_bishop/` | 718 tests, 5 sympy-only skips; rig verifier; mirror 235 identical; mapping 374/374 | Godot shell is approved separately; cloth and GPU-quality review remain visual limits |
 | Approved | Reference desktop | `desktop/` | 7 host tests; real Chromium drag/focus/touch + Gem pass | Reference HTML shell, not the Godot session desktop; no PTY/login/persistence |
 | Approved | Math engine | `math_engine/` | `npm test`: audits + 11 bridge tests pass | Generator/library, not a standalone server; no visual workbook review |
-| Approved | QAZ Persona | `split_repos/qaz-persona/` | 107 tests | Separate checkout; library/session surface, no UI |
+| Approved | QAZ Persona | `split_repos/qaz-persona/` | 107 tests; app entry-point tests | Text session; separate checkout; no Vera codex or academy track |
+| Approved | QAZ Book | `split_repos/qaz-persona/juniper_breeze/` | Reader tests; 27 ordered chapters | Volume Three has four drafted chapters; reader only |
+| Approved | QAZ Terminal | `stitchreaperos/` | Profile test and single-owner scan | A launch profile, not a second terminal |
+| Approved | QAZ Calculator | `apps/qaz_calculator.py` | Evaluator and CLI tests | Not a CAS; separate parser from Gem |
+| Approved | Vera Panel | `stitchreaperos/session/vera_panel.py` | Session panel tests; launch profile | Opt-in; 3D window needs the Godot client |
+| Approved | Vera Body | `vera_bishop/` | Rig verifier OK; launch profile | No cloth; no GPU or visual review |
 | Approved | Godot session shell | `vera_bishop/limbs/godot_project/` | Rig verifier; 7/7 headless smokes; live 1280×720 boot-to-logout; real PTY clean exit, QAZ/Vera focus, panel 620×650; six-second 3D motion window (13 samples, 17 frames, four captures) and kill switch | Software llvmpipe and synthetic input; no cloth simulation; 13c/13d pillar occlusion; no GPU/audio review |
 | Incomplete | Linux OS image | `linux/` | 127 tests, 2 skipped without browser; status healthy on staged payload; deb build/extract/uninstall clean; offline docs bundle verified; minimal-variant proposal and recovery design checked; zip/tar targets ready | No ISO built or booted; no app launched from a Linux session |
 | Incomplete | Android host | `android_host/` | Probe contract checks skip cleanly | No JDK/Android SDK/APK; no device or emulator test |

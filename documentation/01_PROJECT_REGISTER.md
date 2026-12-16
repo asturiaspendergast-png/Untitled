@@ -35,13 +35,29 @@ its evidence exists and is committed, not when its edit exists in the tree.
 | **FE-UE5** | UE5 front end | `ue5/` | source-only | scaffold, uncompiled | 83 tests, no engine | E2: compile + import + terminal |
 | **VERA** | Vera Bishop | `vera_bishop/` | 5.2.54 | approved core | 718 tests, 5 skipped | export/forget, unwired engines |
 | **QAZ-ACADEMY** | QAZ Academy | `qaz_academy/` | 5.4.93 (catalog 5.2.0) | approved content; QAZ 4.0 specs authored | 200 tests; 374 lessons; 3 QAZ 4.0 specifications | specialist review, 103 domain gaps, architecture adoption |
-| **QAZ-PERSONA** | QAZ Persona | `split_repos/qaz-persona/` | split checkout | approved library | 107 tests | release from its own repo |
+| **QAZ-PERSONA** | QAZ Persona | `split_repos/qaz-persona/` | split checkout | approved app and library | 107 tests; app entry tests; standalone text session | release from its own repo |
 | **MATH** | Mathematics engine | `math_engine/` | 3.0.0 | approved generator | audits + 11 bridge tests | packaged for OS |
 | **GEM** | Gem calculator/topology | `desktop/gem.*` | 0.1.0 | approved surface | browser interactions pass | offline proof in installed OS |
 | **ART** | Art, rigs, UI tokens | `art/`, `ue5/SourceAssets/` | mixed | references + rigs | rig verifier, GLB audits | 49-bone asset absent; no cloth |
 | **CORPUS** | Drive/Notion/dictionary/novels | `catalog/`, `drive_organization/`, `dictionary_pack/` | mixed | inventoried, partly unread | catalogue statuses; dictionary check passes | dictionary pilot; Notion unread |
 | **INFRA** | CI, release, docs, tests | `.github/`, `Makefile`, `docs/`, `scripts/` | — | working locally, CI unobserved | 1,464 core tests, 192 Linux, 83 UE5 (1,739 combined); `check.yml` is the only workflow | CI green on a clean clone |
 | **DOCS** | Documentation set | `docs/`, `documentation/` | 4.23 plan | 63-part planning set + 163 old parts | `check_plan.py` | generated/hand drift |
+
+## 1a. App suite map
+
+Every application project is one individual app in
+[`applications/suites.json`](../applications/suites.json). An app is not a tool
+inside another app. The OS is left in place and hosts the apps.
+
+| Suite | Individual apps | Libraries | Decision |
+|---|---|---|---|
+| StitchReaper OS | StitchRIP terminal, Reference desktop, Godot session shell, Linux image, Android host | — | Left in place; not split. |
+| QAZ | QAZ Book (Juniper's Breeze), QAZ Academy, QAZ Persona, QAZ Terminal, QAZ Calculator | Mathematics engine, dictionary pack | The terminal and calculator are separate apps. |
+| Vera | Vera Bishop, Vera Panel, Vera Body | — | Core, panel and body are separate apps. |
+
+All five QAZ apps have launch entries. `python3 -m apps list` and
+`python3 applications/check.py` keep the map honest. The map groups and
+launches; it does not copy source.
 
 ## 2. States, exactly
 
