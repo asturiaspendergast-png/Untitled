@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>QAZ Store — v1.00</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b101b'/%3E%3Cpath d='M32 10l16 22-16 22-16-22z' fill='%2338d9ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body data-layout="auto">
+<div class="qaz-shell" id="shell">
+  <header class="qaz-topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <div class="brand-text">
+        <h1>QAZ STORE</h1>
+        <p id="brand-sub">restructured · v1.00</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <label class="layout-picker" for="layout-select">Layout
+        <select id="layout-select" aria-label="Layout mode">
+          <option value="auto">Auto</option>
+          <option value="desktop">Desktop</option>
+          <option value="mobile">Mobile</option>
+        </select>
+      </label>
+      <button class="btn ghost" id="home-btn" type="button">Store home</button>
+    </div>
+  </header>
+
+  <nav class="qaz-rail" id="qaz-rail" aria-label="QAZ apps"></nav>
+
+  <main class="qaz-main" id="main">
+    <section class="qaz-home" id="qaz-home" aria-live="polite"></section>
+    <section class="qaz-window" id="qaz-window" hidden>
+      <div class="window-bar">
+        <button class="btn ghost" id="back-btn" type="button">← Store</button>
+        <div class="window-title">
+          <strong id="window-title">App</strong>
+          <span id="window-sub"></span>
+        </div>
+        <span class="window-badge" id="window-badge"></span>
+      </div>
+      <div class="window-body" id="window-body"></div>
+    </section>
+  </main>
+
+  <footer class="qaz-status" id="qaz-status"></footer>
+</div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
