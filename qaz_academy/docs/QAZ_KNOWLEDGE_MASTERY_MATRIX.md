@@ -264,7 +264,22 @@ subtopics, with 121 linked and 103 unmapped. The Matrix is the **wider** plannin
 
 ## 11. Adoption status
 
-This matrix is authored and unreviewed. No catalog migration, node store, capability
-ledger or assessment change exists in code. Adoption is planned as QA-046–QA-061 in
-[`V04.00`](../../documentation/volumes/V04_QAZ_ACADEMY/V04.00_ROADMAP.md); the first step
-is the mapping table in §10, not a schema rewrite.
+**Updated 2026-12-22.** The first executable projection now exists in
+`qaz_academy/knowledge.py` (`python -m qaz_academy knowledge`). It keeps the live
+21-domain catalog unchanged and adds:
+
+- the ten separately named catalogs (knowledge, skill, procedure, strategy,
+  competency, method, assessment, resource, roadmap, event history);
+- the D00–D15 planning view with an explicit partition of all 224 subtopics
+  (121 mapped, 103 none) and the `D18 -> D00` extension recorded in code;
+- typed relationships with strengths and reasons, plus node-lifecycle
+  transition checks;
+- XC-01–XC-12 links (11 linked, 1 explicit gap);
+- legacy pilot IDs QAZ-001–QAZ-019, with unnamed IDs left opaque;
+- one C0–C5 capability ledger record per Matrix domain, all at C0 (not evaluated).
+
+The operator curriculum exists as `qaz_academy/operator/` (Units 00–02 full
+13-part, Units 03–25 scaffolds). The matrix itself remains an authored,
+unreviewed planning view. No catalog migration, specialist review, learner
+mastery record or capability claim above C0 is asserted. QA-046–QA-061 remain
+open until their remaining review and data-migration evidence exists.

@@ -1,9 +1,14 @@
 """Terminal-ownership guard (SH-051).
 
-The Python terminal is the only PTY authority in the live tree. A client may
+The Python terminal is the only PTY authority in StitchReaperOS. A client may
 speak the session protocol, but it must not open its own pseudo-terminal and
 become a second shell. This module scans the working tree and reports every
 recognised PTY allocation outside ``stitchreaperos/`` with its file and line.
+
+``qaz_gemstone/`` is a separate Android product with its own app-private native
+PTY module (SH-051 predates that project joining the repository). It is excluded
+from this StitchReaperOS ownership scan; keeping the exclusion at the top-level
+product boundary prevents it from masking a second owner inside this estate.
 
 Python files are inspected with :mod:`ast`, so imports, calls and references
 are distinguished from comments and strings. C, C++, C#, Kotlin, Swift, Rust,
@@ -31,6 +36,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OWNER_PREFIX = "stitchreaperos/"
 PRODUCTION_OWNER = "stitchreaperos/terminal/session.py"
+
+#: Separate products in this repository that own their own terminal module.
+SEPARATE_PRODUCT_ROOTS = frozenset({"qaz_gemstone"})
 
 #: Directories that hold evidence, imports or generated material, not live code.
 SKIP_DIRS = frozenset(
@@ -250,7 +258,11 @@ def scan(root: str | Path = ROOT) -> ScanResult:
     violations: list[Violation] = []
 
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = sorted(name for name in dirnames if name not in SKIP_DIRS)
+        at_root = Path(dirpath).resolve() == root
+        dirnames[:] = sorted(
+            name for name in dirnames
+            if name not in SKIP_DIRS and not (at_root and name in SEPARATE_PRODUCT_ROOTS)
+        )
         for name in sorted(filenames):
             path = Path(dirpath) / name
             suffix = path.suffix.lower()

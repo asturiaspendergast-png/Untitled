@@ -1,6 +1,13 @@
 # 00 — Master plan
 
 **Version 4.23 · 2026-12-02 · Owner: Thomas R. Gilbert II (StitchReaper)**
+**Owner directive amendment · 2026-12-22:** the delivery order is now **QAZ GEMSTONE
+Android app → StitchReaperOS → Windows**, one operating system at a time until
+completion. This supersedes the Linux-first sequencing below and in Part 2 for
+work order only; the Linux research, gates and evidence remain valid and become
+the StitchReaperOS stage. Android device proof is no longer deferred behind a
+Linux release.
+
 **Supersedes as a planning source:** `MASTER_ROADMAP.md` v1.0 (2026-10-25), the
 navigation role of `docs/000_START_HERE.md`, the ordering in
 `applications/unstarted/README.md`, and the roadmap sections of
@@ -237,10 +244,12 @@ booted image.
 
 The ruling is therefore simple:
 
-1. **The operating systems are P0.** Linux first. Windows and Android stay
-   separate until Linux reaches a booted, installed, recoverable release.
-2. **Everything else is maintenance or support** until that gate passes. No new
-   content track, no second front end rewrite, no engine experiment may delay it.
+1. **The operating systems are P0, in the owner’s 2026-12-22 order:** QAZ
+   GEMSTONE Android app first, then StitchReaperOS, then Windows. Each stage runs
+   to a verified stopping point before the next starts.
+2. **Everything else is maintenance or support** until each stage’s gate passes.
+   No new content track, no second front end rewrite, no engine experiment may
+   delay the active stage.
 3. **Fusion comes later.** One OS at a time, in layers. A fused image before two
    proven tracks would hide which layer failed.
 4. **Debian 13.8 “trixie” remains the base.** One GNOME edition and one kernel
@@ -280,12 +289,12 @@ its current-totals paragraph and treats the dated rows as history.
 
 | Priority | Work | Why this order |
 |---|---|---|
-| **P0** | Linux image: build → boot → install → first boot → apps offline | Until this passes, no app is shipped and no OS claim is true |
-| **P1** | Linux session quality, payload `.deb`, recovery, release 0.1.0 | Makes the first OS maintainable, not just bootable |
+| **P0** | QAZ GEMSTONE Android app: tests, lint, debug APK, device proof where hardware exists | First stage of the owner’s 2026-12-22 order |
+| **P1** | StitchReaperOS: Linux image build → boot → install → first boot → apps offline, then release 0.1.0 | Second stage; starts after the Android stage reaches its verified stopping point |
 | **P1 support** | Shell/session contract, StitchRIP gaps, critical payload fixes | The OS needs a terminal that works and a payload that stages |
 | **P2** | UE5 vertical slice, Vera covenant, QAZ review, Persona/Math | Valuable, but none is the armor |
-| **P3** | Android device proof, Windows track, corpus/novels, art polish | Deliberately after a proven Linux release |
-| **P4** | Fusion evaluation; macOS, BSD and embedded/RTOS sibling tracks | Fusion requires Linux E4/E5 and one sibling E3; siblings start after Linux E5 and do not gate it |
+| **P3** | Windows track, corpus/novels, art polish | Windows starts only after the StitchReaperOS stage |
+| **P4** | Fusion evaluation; macOS, BSD and embedded/RTOS sibling tracks | Fusion requires StitchReaperOS E4/E5 and one sibling E3; siblings start after StitchReaperOS E5 and do not gate it |
 
 ### 3.2 The operating-system decision
 
@@ -296,11 +305,14 @@ its current-totals paragraph and treats the dated rows as history.
   [`V01.05`](volumes/V01_OPERATING_SYSTEMS/V01.05_FUSION_LATER.md). The shared
   contract (payload layout, launcher names, state paths) is defined now so fusion
   is a packaging change, not a rewrite.
-- **Linux is the first track** because it is the only one that can be built,
-  booted and installed end to end from a Debian host with free tools.
-- **Fusion waits for Linux.** Windows and Android stay separated for maintenance.
-  Fusion is not evaluated until Linux is E4/E5 and one other track is E3, with the
-  owner’s signature on the shared contract ([`V01.05`](volumes/V01_OPERATING_SYSTEMS/V01.05_FUSION_LATER.md)).
+- **Android is the first track under the 2026-12-22 owner directive.**
+  StitchReaperOS is second and Windows third. Linux remains the only track that
+  can be built, booted and installed end to end from a Debian host with free
+  tools once its stage begins.
+- **Fusion waits for StitchReaperOS.** Windows and Android stay separate for
+  maintenance and are not fused. Fusion is not evaluated until StitchReaperOS is
+  E4/E5 and one other track is E3, with the owner’s signature on the shared
+  contract ([`V01.05`](volumes/V01_OPERATING_SYSTEMS/V01.05_FUSION_LATER.md)).
 
 ### 3.3 Why Debian, from this tree
 

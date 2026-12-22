@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "note": "Apparent bytes of the staged /opt/stitchreaperos payload, measured by scripts/payload_budget.py. Every top-level entry needs one row. Raise a cap only with a recorded reason in the same commit; `make stage` fails when any entry or the total exceeds its cap.",
-  "total_bytes": 34000000,
+  "note": "Apparent bytes of the staged /opt/stitchreaperos payload, measured by scripts/payload_budget.py. Every top-level entry needs one row. Raise a cap only with a recorded reason in the same commit; `make stage` fails when any entry or the total exceeds its cap. Total raised from 34,000,000 to 34,100,000 on 2026-12-22 to fit the revised stitchreaperos row; the measured staged payload is 27,392,863 bytes.",
+  "total_bytes": 34100000,
   "components": [
     {
       "name": "vera_bishop",
@@ -25,8 +25,8 @@
     },
     {
       "name": "stitchreaperos",
-      "max_bytes": 520000,
-      "reason": "Status, doctor, hardware-report, help pages and the wrapper."
+      "max_bytes": 620000,
+      "reason": "Status, doctor, hardware-report, help pages and the wrapper. Raised 2026-12-22 from 520,000 after the measured staged tree reached 556,841 bytes; the terminal session, docs and QA modules had outgrown the old cap. Total raised to 34,100,000 in the same change; measured total 27,392,863 bytes."
     },
     {
       "name": "desktop",

@@ -1,0 +1,18 @@
+# Gradle and Android build outputs
+.gradle/
+build/
+app/build/
+desktop-app/build/
+shared-contracts/build/
+local.properties
+*.iml
+.idea/
+
+# Local secrets and signing material
+.env
+*.jks
+*.keystore
+
+# Python caches from persona bridge tests
+__pycache__/
+*.pyc

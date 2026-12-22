@@ -1,0 +1,6 @@
+{
+  "name": "QAZ GEMSTONE",
+  "description": "Standalone rootless Android desktop shell, 4-tier isolated terminal, Vim editor, X11 display host, and Python storage container.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

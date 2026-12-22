@@ -17,9 +17,24 @@ from .assessments import (
 from .catalogs import CatalogError, format_catalogs, load_catalogs
 from .domains import DomainMapError, format_domain_map, load_domains
 from .docsgen import build_docs
+from .knowledge import (
+    KnowledgeError,
+    build_knowledge_architecture,
+    format_knowledge_domains,
+    format_knowledge_summary,
+    validate_architecture,
+)
 from .lesson_resources import LessonResources, load_lesson_resources
 from .methods import MethodError, format_methods, load_methods
 from .model import Academy, CurriculumError
+from .operator import (
+    OperatorError,
+    format_operator,
+    format_operator_unit,
+    load_operator,
+    operator_graph,
+)
+from .resume import ResumeError, build_resume, format_resume_markdown
 from .sitegen import build as build_site
 from .syllabus import format_syllabus, load_syllabus
 
@@ -228,6 +243,72 @@ def cmd_build(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_operator(args: argparse.Namespace) -> int:
+    curriculum = load_operator()
+    if args.check:
+        graph = operator_graph(curriculum)
+        full = sum(1 for unit in curriculum.units if unit.status == "full")
+        print(
+            f"operator curriculum OK — {len(curriculum.units)} units, {full} full 13-part, "
+            f"{len(curriculum.units) - full} scaffolds, {len(graph['edges'])} typed edges, 0 error(s)"
+        )
+        return 0
+    if args.unit:
+        print(format_operator_unit(curriculum, args.unit, full=args.full))
+        return 0
+    if args.json:
+        payload = curriculum.to_dict()
+        payload["graph"] = operator_graph(curriculum)
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    print(format_operator(curriculum))
+    return 0
+
+
+def cmd_knowledge(args: argparse.Namespace) -> int:
+    academy = _academy(args)
+    domain_map = load_domains(academy)
+    payload = build_knowledge_architecture(academy, domain_map)
+    errors = validate_architecture(payload)
+    if args.check:
+        if errors:
+            for problem in errors:
+                print(f"[error] {problem}")
+        print(format_knowledge_summary(payload))
+        print(f"\n{len(errors)} error(s)")
+        return 1 if errors else 0
+    if args.json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    if args.domains:
+        print(format_knowledge_domains(payload))
+        return 0
+    print(format_knowledge_summary(payload))
+    return 0
+
+
+def cmd_resume(args: argparse.Namespace) -> int:
+    academy = _academy(args)
+    state_path = Path(args.state)
+    try:
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ResumeError(f"cannot read learner state: {exc}") from exc
+    resume = build_resume(academy, state)
+    if args.format == "json":
+        text = json.dumps(resume, indent=2, ensure_ascii=False) + "\n"
+    else:
+        text = format_resume_markdown(resume)
+    if args.output:
+        destination = Path(args.output)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(text, encoding="utf-8")
+        print(destination)
+    else:
+        print(text, end="")
+    return 0
+
+
 def cmd_export(args: argparse.Namespace) -> int:
     academy = _academy(args)
     destination = Path(args.output)
@@ -321,6 +402,31 @@ def build_parser() -> argparse.ArgumentParser:
     export.add_argument("output")
     export.add_argument("--format", choices=["json", "markdown"], default="json")
     export.set_defaults(func=cmd_export)
+
+    operator = sub.add_parser(
+        "operator", help="show the 26-unit QAZ operator curriculum QAZ-U00 to QAZ-U25"
+    )
+    operator.add_argument("--json", action="store_true", help="print units and graph as JSON")
+    operator.add_argument("--check", action="store_true", help="validate units and graph")
+    operator.add_argument("--unit", help="show one unit, for example QAZ-U02")
+    operator.add_argument("--full", action="store_true", help="with --unit, include the full page")
+    operator.set_defaults(func=cmd_operator)
+
+    knowledge = sub.add_parser(
+        "knowledge", help="project the ten-catalog QAZ 4.0 knowledge architecture"
+    )
+    knowledge.add_argument("--json", action="store_true", help="print the architecture as JSON")
+    knowledge.add_argument("--domains", action="store_true", help="print D00-D15 coverage")
+    knowledge.add_argument("--check", action="store_true", help="validate and print a summary")
+    knowledge.set_defaults(func=cmd_knowledge)
+
+    resume = sub.add_parser(
+        "resume", help="export an evidence-backed learning resume from learner state JSON"
+    )
+    resume.add_argument("state", help="path to learner state JSON with completed and mastery lists")
+    resume.add_argument("--format", choices=["json", "markdown"], default="markdown")
+    resume.add_argument("--output", help="write the resume to this path")
+    resume.set_defaults(func=cmd_resume)
     return parser
 
 
@@ -329,8 +435,21 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return int(args.func(args))
-    except (AssessmentError, CatalogError, CurriculumError, DomainMapError, MethodError) as exc:
+    except (
+        AssessmentError,
+        CatalogError,
+        CurriculumError,
+        DomainMapError,
+        KnowledgeError,
+        MethodError,
+        OperatorError,
+        ResumeError,
+    ) as exc:
         print(f"qaz-academy: {exc}", file=sys.stderr)
+        issues = getattr(exc, "issues", None)
+        if issues:
+            for problem in issues[:20]:
+                print(f"  - {problem}", file=sys.stderr)
         return 2
 
 

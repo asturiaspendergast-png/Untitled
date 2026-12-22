@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "runtimeLabel": "QAZ Python-Compatible Subset (Not CPython)",
+  "versionBaseline": "Beta_Version 1.0 (v1.0 / vc1)",
+  "moduleCount": 18,
+  "modules": [
+    {
+      "name": "qaz_sys",
+      "basedOn": "sys",
+      "category": "STDLIB_QAZ",
+      "summary": "QAZ runtime identity, version truth, sandbox limits, and platform boundaries.",
+      "functions": [
+        "version",
+        "version_info",
+        "limits",
+        "platform",
+        "verify_version"
+      ],
+      "example": "qaz_sys.version_info()",
+      "assetFile": "qaz_sys.py",
+      "sha256": "49264b4a911f95054f3578e4cfee1f5199d4db3dcfa1f950784978f97f3f2979",
+      "lines": 44
+    },
+    {
+      "name": "qaz_os",
+      "basedOn": "os",
+      "category": "STDLIB_QAZ",
+      "summary": "Rootless L1-L4 workspace tier inspector, uname, and safe sandbox environment.",
+      "functions": [
+        "uname",
+        "tiers",
+        "getenv",
+        "normpath",
+        "is_rootless"
+      ],
+      "example": "qaz_os.tiers()",
+      "assetFile": "qaz_os.py",
+      "sha256": "aa4eab9b63ab0a61c2248a407f64601a055782436b0adc4a60209e73eec7f080",
+      "lines": 49
+    },
+    {
+      "name": "qaz_pathlib",
+      "basedOn": "pathlib",
+      "category": "STDLIB_QAZ",
+      "summary": "Canonical sandboxed Path utilities with traversal, NUL, and percent-encoding defense.",
+      "functions": [
+        "safe_join",
+        "stem",
+        "suffix",
+        "parent",
+        "is_safe"
+      ],
+      "example": "qaz_pathlib.safe_join(\"notebooks\", \"demo.py\")",
+      "assetFile": "qaz_pathlib.py",
+      "sha256": "aa5d2d43248541b63d8dfdd42f3fc9147060924cb5526c37a946c01c1803f9bf",
+      "lines": 33
+    },
+    {
+      "name": "qaz_json",
+      "basedOn": "json",
+      "category": "STDLIB_QAZ",
+      "summary": "Deterministic JSON formatting, parsing, key lookup, and schema sanity checks.",
+      "functions": [
+        "dumps",
+        "loads",
+        "pretty",
+        "validate",
+        "keys"
+      ],
+      "example": "qaz_json.pretty(\"{\\\"app\\\":\\\"QAZ\\\",\\\"vc\\\":1}\")",
+      "assetFile": "qaz_json.py",
+      "sha256": "c068dac6fb3f9fce38528a81ff9ca3f82561a5cdcd0dbbbabd8d6a3e2656b24e",
+      "lines": 29
+    },
+    {
+      "name": "qaz_math",
+      "basedOn": "math",
+      "category": "STDLIB_QAZ",
+      "summary": "Deterministic math, geometry, interpolation, and number-theory functions.",
+      "functions": [
+        "sqrt",
+        "gcd",
+        "factorial",
+        "clamp",
+        "lerp",
+        "hypot"
+      ],
+      "example": "qaz_math.gcd(84, 36)",
+      "assetFile": "qaz_math.py",
+      "sha256": "e75351fc78945d04c83e080843809b4670fd70e7dd37248751d81498543dfb60",
+      "lines": 39
+    },
+    {
+      "name": "qaz_hashlib",
+      "basedOn": "hashlib",
+      "category": "STDLIB_QAZ",
+      "summary": "Offline SHA-256, SHA-512, HMAC-SHA256, and constant-time digest verification.",
+      "functions": [
+        "sha256",
+        "sha512",
+        "hmac_sha256",
+        "compare_digest",
+        "fingerprint"
+      ],
+      "example": "qaz_hashlib.sha256(\"QAZ GEMSTONE\")",
+      "assetFile": "qaz_hashlib.py",
+      "sha256": "bf94fc024290b038963c1810f2fd8d6612cea9121a9a47aeb6310a862d45ae6c",
+      "lines": 25
+    },
+    {
+      "name": "qaz_datetime",
+      "basedOn": "datetime",
+      "category": "STDLIB_QAZ",
+      "summary": "UTC/local ISO-8601 timestamps, strftime formatting, and monotonic timers.",
+      "functions": [
+        "now_iso",
+        "utc_now",
+        "strftime",
+        "epoch_sec",
+        "monotonic"
+      ],
+      "example": "qaz_datetime.utc_now()",
+      "assetFile": "qaz_datetime.py",
+      "sha256": "7a202a76fa4516920a375baccfdbd78110dc298d19639f13e0bdd71825c2b148",
+      "lines": 24
+    },
+    {
+      "name": "qaz_collections",
+      "basedOn": "collections",
+      "category": "STDLIB_QAZ",
+      "summary": "Frequency counters, top-N histograms, and order-preserving deduplication.",
+      "functions": [
+        "counter",
+        "most_common",
+        "dedupe",
+        "chunk"
+      ],
+      "example": "qaz_collections.counter([\"L1\", \"L4\", \"L4\", \"L3\"])",
+      "assetFile": "qaz_collections.py",
+      "sha256": "6ed2376ecc011eff76799c45e1dc4702b0e75c3b1482a102dc8b90be6ca604b5",
+      "lines": 29
+    },
+    {
+      "name": "qaz_re",
+      "basedOn": "re",
+      "category": "STDLIB_QAZ",
+      "summary": "Regex matching, extraction, substitution, and secret-redaction scrubbing.",
+      "functions": [
+        "search",
+        "findall",
+        "sub",
+        "split",
+        "redact_secrets"
+      ],
+      "example": "qaz_re.findall(\"[A-Z]+\", \"QAZ_GEMSTONE_01\")",
+      "assetFile": "qaz_re.py",
+      "sha256": "a64be82a868120f1186671dd8f241d7a47c564571bb85d294f1693378ecffa48",
+      "lines": 24
+    },
+    {
+      "name": "qaz_statistics",
+      "basedOn": "statistics",
+      "category": "STDLIB_QAZ",
+      "summary": "Descriptive statistics for telemetry, latency benchmarks, and signal series.",
+      "functions": [
+        "mean",
+        "median",
+        "stdev",
+        "variance",
+        "summary"
+      ],
+      "example": "qaz_statistics.summary([12, 16, 18, 22, 32])",
+      "assetFile": "qaz_statistics.py",
+      "sha256": "80caf658d8a8468c6003e62948c9d9747902b7697a530a78fb4bfff6a4a6867a",
+      "lines": 29
+    },
+    {
+      "name": "qaz_base64",
+      "basedOn": "base64",
+      "category": "STDLIB_QAZ",
+      "summary": "Standard and URL-safe Base64 encoding and decoding helpers.",
+      "functions": [
+        "encode",
+        "decode",
+        "urlsafe_encode",
+        "urlsafe_decode"
+      ],
+      "example": "qaz_base64.encode(\"QAZ GEMSTONE\")",
+      "assetFile": "qaz_base64.py",
+      "sha256": "a5d118e1c403893cdae2dbe1d006666184e6abe47a78c1506f29deb2cb18506f",
+      "lines": 19
+    },
+    {
+      "name": "qaz_security",
+      "basedOn": "secrets",
+      "category": "STDLIB_QAZ",
+      "summary": "Zero-trust token generation, secret redaction, traversal checks, and Play policy guards.",
+      "functions": [
+        "token_hex",
+        "audit_path",
+        "redact",
+        "policy_summary"
+      ],
+      "example": "qaz_security.policy_summary()",
+      "assetFile": "qaz_security.py",
+      "sha256": "145e89dc0696e3093b3c3f96e3be27b76ee27c984f22a9fd6c4b2e9165fae9ef",
+      "lines": 28
+    },
+    {
+      "name": "qaz_atlas",
+      "basedOn": "qaz.atlas",
+      "category": "APP_BRIDGE",
+      "summary": "Live bridge to QAZ 4K Icon Atlas Pack (7 sheets, 190 sprites, orthogonal Style/Mood/Ship/FX).",
+      "functions": [
+        "status",
+        "families",
+        "active_state",
+        "list_styles",
+        "list_ships"
+      ],
+      "example": "qaz_atlas.status()",
+      "assetFile": "qaz_atlas.py",
+      "sha256": "2ba2d79e87fac9b26f3b0fd958fdc3e8b24d33b624e835749ef24fa8dd0547c5",
+      "lines": 24
+    },
+    {
+      "name": "qaz_ocarina",
+      "basedOn": "qaz.ocarina",
+      "category": "APP_BRIDGE",
+      "summary": "Live bridge to QAZ Bubble Ocarina Studio (touch-only PCM notes, timbres, zero raw audio saved).",
+      "functions": [
+        "notes",
+        "timbres",
+        "note_hz",
+        "privacy_contract"
+      ],
+      "example": "qaz_ocarina.note_hz(\"c5\")",
+      "assetFile": "qaz_ocarina.py",
+      "sha256": "0cd4dfd9e4ae7912486c74492eca6576d1f717f01cfddc40d50fa911434bcb5a",
+      "lines": 30
+    },
+    {
+      "name": "qaz_gems",
+      "basedOn": "qaz.gems",
+      "category": "APP_BRIDGE",
+      "summary": "Live bridge to Hidden GEMS Shuttle Arcade rules, alien families, and isolation contract.",
+      "functions": [
+        "rules",
+        "alien_families",
+        "isolation_guarantee"
+      ],
+      "example": "qaz_gems.rules()",
+      "assetFile": "qaz_gems.py",
+      "sha256": "8dd9e712675e74c397eb9ea0b3c0b7bb83367cdd261f1d5848410ac2f0de26b8",
+      "lines": 25
+    },
+    {
+      "name": "qaz_desktop",
+      "basedOn": "qaz.desktop",
+      "category": "APP_BRIDGE",
+      "summary": "Live bridge to QAZ Desktop Mode presets, 4 semantic icon packs, and Mobile/Desktop boundaries.",
+      "functions": [
+        "presets",
+        "icon_packs",
+        "mode_rules"
+      ],
+      "example": "qaz_desktop.presets()",
+      "assetFile": "qaz_desktop.py",
+      "sha256": "2bc92dd6282eeca356a131a92c358e3488026a490981d9623848f55d9b56f972",
+      "lines": 25
+    },
+    {
+      "name": "qaz_phase",
+      "basedOn": "qaz.phase",
+      "category": "APP_BRIDGE",
+      "summary": "Live bridge to Qphase 00-50 checklist and Step 50 Q Evolution Phase (00 Remaster + 1,000 steps).",
+      "functions": [
+        "summary",
+        "list_qphases",
+        "evolution_summary",
+        "remaster_gate"
+      ],
+      "example": "qaz_phase.summary()",
+      "assetFile": "qaz_phase.py",
+      "sha256": "84b8257a974d7adf16766e06ecaae0f3b9022617ef981022386e26758ba68906",
+      "lines": 16
+    },
+    {
+      "name": "qaz_telemetry",
+      "basedOn": "qaz.telemetry",
+      "category": "APP_BRIDGE",
+      "summary": "Live bridge to honest rootless device, memory, and version-truth diagnostics.",
+      "functions": [
+        "version_check",
+        "memory_mb",
+        "honest_disclosure"
+      ],
+      "example": "qaz_telemetry.version_check()",
+      "assetFile": "qaz_telemetry.py",
+      "sha256": "ef2042a60e826480abce7d1622b53f83b28b17f3f06fdae4e157cb584657f530",
+      "lines": 9
+    }
+  ]
+}

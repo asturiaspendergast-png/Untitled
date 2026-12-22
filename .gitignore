@@ -73,3 +73,7 @@ vera_bishop/limbs/godot_project/os/assets/boot/
 /artifacts/.audit_deps/
 /artifacts/*.tar.gz
 /artifacts/*.bundle
+
+# Local archive snapshots are evidence only; keep them out of Git.
+/StitchRIP-*.zip
+/StitchRIP-ARCHIVES-MANIFEST-2026-12-08.txt

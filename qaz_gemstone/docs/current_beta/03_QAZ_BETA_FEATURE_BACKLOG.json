@@ -1,0 +1,60 @@
+{
+  "project": "QAZ GEMSTONE",
+  "roadmap": "Beta_Version 1.0 / Phase 9",
+  "status": "IMPLEMENTED_IN_SOURCE_AND_ROBOLECTRIC_TESTED",
+  "canonicalVersionConfig": "config/qaz-version.properties",
+  "features": [
+    {
+      "id": "QAZ-F09-01",
+      "name": "Hidden GEMS Mode — QAZ Shuttle Arcade",
+      "origin": "User request",
+      "priority": "P2",
+      "status": "PASS",
+      "activation": "Crowded QAZ desktop eligibility plus explicit user launch; four-tap orb gesture and accessible launch button",
+      "isolation": "Separate game-only virtual workspace; never mutate Android home-screen shortcuts or live QAZ desktop records"
+    },
+    {
+      "id": "QAZ-F09-02",
+      "name": "QAZ Mood Icon and Animated Persona Packs",
+      "origin": "User request",
+      "priority": "P1",
+      "status": "PASS",
+      "formats": ["PNG", "WebP", "GIF", "animated WebP", "Lottie JSON", "Built-in Vector"],
+      "moods": ["neutral", "happy", "excited", "surprised", "frustrated", "disappointed", "shielded", "celebrating"]
+    },
+    {
+      "id": "QAZ-F09-03",
+      "name": "Companion Orb Physics Refinement",
+      "origin": "User request",
+      "priority": "P1",
+      "status": "PASS",
+      "elements": ["direct drag ownership", "velocity cap", "friction", "settle threshold", "immediate freeze", "palette edge flash", "rate-limited sparkler particles", "reduced-motion support"]
+    },
+    {
+      "id": "QAZ-F09-04",
+      "name": "QAZ Bubble Ocarina",
+      "origin": "User request",
+      "priority": "P2",
+      "status": "PASS",
+      "privacy": "Microphone disabled by default; local-only envelope detection; zero raw audio storage"
+    },
+    {
+      "id": "QAZ-F09-05..09",
+      "name": "Orb Workshop, GEM Ledger Offline Achievements, Workspace Scene Profiles, Adaptive Sensory Controls & Desktop Arrangement Preview",
+      "origin": "Assistant proposal",
+      "priority": "P2/P3",
+      "status": "PASS"
+    }
+  ],
+  "versionPolicy": {
+    "displayVersionInitial": "Beta_Version 1.0",
+    "displayVersionNext": "Beta_Version 1.01",
+    "displayVersionArithmetic": "integer ordinal/string formatting; never floating point",
+    "currentSourceAndroidVersionCode": 21,
+    "proposedNextAndroidVersionCode": 22,
+    "androidVersionCodeRule": "monotonically increase; never reset to 1",
+    "immutableApplicationId": "com.aistudio.qazgemstone.kxmpzq",
+    "immutableNamespace": "com.example",
+    "historicalArchive": "docs/old_version_records/ — preserve unchanged"
+  }
+}

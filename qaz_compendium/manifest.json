@@ -1,0 +1,202 @@
+{
+  "title": "QAZ // PROGRAMMING COMPENDIUM",
+  "edition": "QAZ Edition 1.0",
+  "compiled": "22 December 2026",
+  "research_snapshot": "19 December 2026",
+  "source_edition": "Source Edition 1.0",
+  "voice_source": "qaz_academy/docs/QAZ_4_0_PERSONA_CHARTER.md",
+  "method_sources": [
+    "qaz_academy/docs/QAZ_ACADEMY_CHARTER.md",
+    "qaz_academy/docs/QAZ_KNOWLEDGE_MASTERY_MATRIX.md",
+    "qaz_academy/docs/QAZ_RESEARCH_ENGINE.md"
+  ],
+  "source_files": [
+    {
+      "file": "source_edition_1.0/volume_one/Programming_Language_Bibliography_Compendium_Volume_One.md",
+      "bytes": 49360,
+      "sha256": "310f24fd592bf37d0361b64c664fa6f1d378e07dadb897e62d82ec25994cdc8a"
+    },
+    {
+      "file": "source_edition_1.0/volume_one/README.source.md",
+      "bytes": 1224,
+      "sha256": "c17658c1a6910a8cfd78b0e550f0cc959a2ce2893bc748618a19fff05ad38188"
+    },
+    {
+      "file": "source_edition_1.0/volume_three/Final_Programming_Compendium_Volume_Three.md",
+      "bytes": 106867,
+      "sha256": "fa94f8c0876dd0bff1936f9639ffbf59b02634ae19b7a6a4b5f08cd4b0b87fcd"
+    },
+    {
+      "file": "source_edition_1.0/volume_three/README.source.md",
+      "bytes": 2127,
+      "sha256": "a87a6a45f28d1a5a51bfefee581a0a579fda64eba7bb1792197ce4f750221468"
+    },
+    {
+      "file": "source_edition_1.0/volume_two/Programming_Language_Execution_Atlas_Volume_Two.md",
+      "bytes": 57527,
+      "sha256": "8906451fbd66d7e0193d245b07fbf4f6711ed63b0709a37fc1248ea26422f184"
+    },
+    {
+      "file": "source_edition_1.0/volume_two/README.source.md",
+      "bytes": 1129,
+      "sha256": "9fdfbf6695e83f6f2331ff8c3d14e017fe1424bd0732c523855f9b2463193796"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "v1",
+      "label": "VOLUME I",
+      "title": "Language Landscape, Execution Order, and Name Resolution",
+      "format": "markdown",
+      "file": "Programming_Language_Bibliography_Volume_One_QAZ_Edition.md",
+      "bytes": 68666,
+      "sha256": "393f37db706cf5236ed5e2349ffea1431ad00c06cb62de77c2a07fd8f903e447"
+    },
+    {
+      "id": "v1",
+      "label": "VOLUME I",
+      "title": "Language Landscape, Execution Order, and Name Resolution",
+      "format": "docx",
+      "file": "Programming_Language_Bibliography_Volume_One_QAZ_Edition.docx",
+      "bytes": 171144,
+      "sha256": "eeb7a92f725fb5a166af3bb155cdf0c42dd4acc964bdbaa2013d1ab266b4bef0"
+    },
+    {
+      "id": "v1",
+      "label": "VOLUME I",
+      "title": "Language Landscape, Execution Order, and Name Resolution",
+      "format": "pdf",
+      "file": "Programming_Language_Bibliography_Volume_One_QAZ_Edition.pdf",
+      "bytes": 375268,
+      "sha256": "0c2fd8b3430fb4bdf433cf6a0e0a0b4c33ee9dc323cc96272c8b06189daf9afa",
+      "pages": 28
+    },
+    {
+      "id": "v2",
+      "label": "VOLUME II",
+      "title": "Universal Programming Structure & Execution Atlas",
+      "format": "markdown",
+      "file": "Programming_Language_Execution_Atlas_Volume_Two_QAZ_Edition.md",
+      "bytes": 82696,
+      "sha256": "d8a5f10ffe70bdd18895767950bf247b8e7236623cfa966d5c2f7943a3f18397"
+    },
+    {
+      "id": "v2",
+      "label": "VOLUME II",
+      "title": "Universal Programming Structure & Execution Atlas",
+      "format": "docx",
+      "file": "Programming_Language_Execution_Atlas_Volume_Two_QAZ_Edition.docx",
+      "bytes": 182572,
+      "sha256": "6696dfa24bc66d7d9dd3d95ffed2d5984457e37121d5f4bab20ed5f5317157e2"
+    },
+    {
+      "id": "v2",
+      "label": "VOLUME II",
+      "title": "Universal Programming Structure & Execution Atlas",
+      "format": "pdf",
+      "file": "Programming_Language_Execution_Atlas_Volume_Two_QAZ_Edition.pdf",
+      "bytes": 435245,
+      "sha256": "8c9cf7d24ae6ecd30dd13adcf57026f040abf7a1ae37d883f5f3894a0b64018e",
+      "pages": 44
+    },
+    {
+      "id": "v3",
+      "label": "VOLUME III",
+      "title": "The Complete Programming, Computer Science & Secure Software Engineering Compendium",
+      "format": "markdown",
+      "file": "Final_Programming_Compendium_Volume_Three_QAZ_Edition.md",
+      "bytes": 129658,
+      "sha256": "7f0ae9fe3ea4f0350faa323c0e83976e108440d2d178fcaa4c5c5da09f964f74"
+    },
+    {
+      "id": "v3",
+      "label": "VOLUME III",
+      "title": "The Complete Programming, Computer Science & Secure Software Engineering Compendium",
+      "format": "docx",
+      "file": "Final_Programming_Compendium_Volume_Three_QAZ_Edition.docx",
+      "bytes": 221413,
+      "sha256": "8c9aebd5833996f3cda0a8832cee3e6db33a736647e34dff93028585be2bfd7a"
+    },
+    {
+      "id": "v3",
+      "label": "VOLUME III",
+      "title": "The Complete Programming, Computer Science & Secure Software Engineering Compendium",
+      "format": "pdf",
+      "file": "Final_Programming_Compendium_Volume_Three_QAZ_Edition.pdf",
+      "bytes": 474618,
+      "sha256": "fcd21468292fcd5c9832f136b2f0ab5b4097a61f489fb2aace90e0d2fc4f756a",
+      "pages": 57
+    },
+    {
+      "id": "complete",
+      "label": "COMPLETE EDITION",
+      "title": "The Complete Three-Volume Reference",
+      "format": "markdown",
+      "file": "QAZ_Programming_Compendium_Complete_Edition.md",
+      "bytes": 266373,
+      "sha256": "0563769770bb23e0c89e4c500ef8ff1b57e1b490a7408abad855f51c5dc3a983"
+    },
+    {
+      "id": "complete",
+      "label": "COMPLETE EDITION",
+      "title": "The Complete Three-Volume Reference",
+      "format": "docx",
+      "file": "QAZ_Programming_Compendium_Complete_Edition.docx",
+      "bytes": 262438,
+      "sha256": "c79bbb21bb3c74ddd26b80ee19ae25cb5c46517b396d65cd46253b75f7dc4e80"
+    },
+    {
+      "id": "complete",
+      "label": "COMPLETE EDITION",
+      "title": "The Complete Three-Volume Reference",
+      "format": "pdf",
+      "file": "QAZ_Programming_Compendium_Complete_Edition.pdf",
+      "bytes": 682956,
+      "sha256": "ed49fe885efc84932ab0517b90b3cb18b389ddc5135dac0b112f1725ab46b769",
+      "pages": 121
+    }
+  ],
+  "validation": {
+    "volumes": {},
+    "checks": {
+      "v1_bad_pg_link_absent": true,
+      "v1_source_use_map_present": true,
+      "v1_r11_cited_in_body": true,
+      "v2_cover_title_correct": true,
+      "v2_old_wrong_title_absent": true,
+      "v2_go_import_present": true,
+      "v2_pragma_note_present": true,
+      "v2_diagnostic_table_present": true,
+      "v3_kotlin_citation_fixed": true,
+      "v3_go_citation_fixed": true,
+      "v3_no_duplicate_r16_r17_entries": true,
+      "v3_owasp_link_correct": true,
+      "complete_contains_all": true,
+      "v3_existing_bib_sections_preserved": true
+    },
+    "marker_counts": {
+      "v1": 12,
+      "v2": 24,
+      "v3": 23,
+      "complete": 57
+    },
+    "frames": {
+      "v1": {
+        "chapters": 9,
+        "frames": 9,
+        "markers": 9
+      },
+      "v2": {
+        "chapters": 21,
+        "frames": 21,
+        "markers": 21
+      },
+      "v3": {
+        "chapters": 20,
+        "frames": 20,
+        "markers": 20
+      }
+    },
+    "complete_heading_count": 88
+  }
+}

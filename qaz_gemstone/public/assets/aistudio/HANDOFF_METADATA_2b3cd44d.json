@@ -1,0 +1,11 @@
+{
+  "handoff_version": "1.0",
+  "source_project": "QAZ GEMSTONE Android 0.3.2-preview",
+  "source_code_files_exported": 32,
+  "proposed_features": 100,
+  "icons": 20,
+  "wallpapers": 2,
+  "individual_source_markdown_count": 32,
+  "apk_produced_in_source_snapshot": false,
+  "termux_or_tmux_dependency_policy": "PROHIBITED \u2014 no bindings, dependencies, adapters, runtimes or fallbacks"
+}

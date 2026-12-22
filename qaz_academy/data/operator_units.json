@@ -1,0 +1,418 @@
+{
+  "schema": 1,
+  "source": "QAZ 3.0 Master Plan (26-unit computing charter) and QAZ Academy v2.3 source-derived Units 00-16 pack",
+  "note": "Units 00-02 are authored to the 13-part standard as candidates. Units 03-25 are scaffolds with scope, topics, prerequisite edges and safety boundaries; they are not full lesson packs.",
+  "units": [
+    {
+      "id": "QAZ-U00",
+      "order": 0,
+      "title": "Barebones Linux Build & Terminal Literacy",
+      "scope": "Build a minimal Linux system from the terminal and prove you understand every layer you assembled.",
+      "topics": "Linux installation, boot chain, filesystems, package verification, audit configuration, hash-chained evidence, tested recovery.",
+      "status": "full",
+      "hard_prereqs": [],
+      "soft_prereqs": [],
+      "safety_boundary": "Authorized local virtual machine or dedicated lab machine; UEFI Secure Boot must stay on where the workflow supports it.",
+      "standard": "13-part",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U01",
+      "order": 1,
+      "title": "Shell Foundations & System Hardening",
+      "scope": "Use the shell as a language and harden a small Linux host without breaking your own access.",
+      "topics": "Paths and pipelines, permissions and ACLs, users and groups, package trust, firewall and SSH, integrity monitoring, automation, shell scripting.",
+      "status": "full",
+      "hard_prereqs": [
+        "QAZ-U00"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Disposable VM only for permission, user, firewall and SSH experiments; never experiment on system binaries or a remote host you do not own.",
+      "standard": "13-part",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U02",
+      "order": 2,
+      "title": "Reconnaissance, Scanning & Enumeration",
+      "scope": "Profile a system you are authorized to test, passive first and active second, and report meaning rather than port lists.",
+      "topics": "Public records and DNS, certificate transparency, authorized host discovery, service and version detection, fingerprinting, CVE research, written findings.",
+      "status": "full",
+      "hard_prereqs": [
+        "QAZ-U01"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Written authorization only. Active work is limited to lab VMs on a host-only network or explicitly consented public practice hosts; no exploit weaponization.",
+      "standard": "13-part",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U03",
+      "order": 3,
+      "title": "Python Systems & Security Engineering",
+      "scope": "Write, test and package Python tools that inspect files, parse data and speak over local sockets.",
+      "topics": "Python data model, files and safe temporary workspaces, argparse CLIs, structured parsing, unit tests, packaging, socket clients and server contracts.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U01"
+      ],
+      "soft_prereqs": [
+        "QAZ-U02"
+      ],
+      "safety_boundary": "Local lab only; network code targets loopback or lab networks.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U04",
+      "order": 4,
+      "title": "C, C++, Memory & Low-Level Systems",
+      "scope": "Build and debug native programs while making memory ownership and undefined behavior visible.",
+      "topics": "Compilation and linking, types and layout, pointers and lifetime, arrays and bounds, stack and heap, build flags, sanitizers, debugger workflows.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U03"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Authorized local lab; defect demonstrations stay bounded and defensive.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U05",
+      "order": 5,
+      "title": "Shell Scripting Across Platforms",
+      "scope": "Write portable POSIX shell and compare it honestly with PowerShell semantics.",
+      "topics": "Quoting, parameter expansion, exit codes, traps, pipes, process substitution, portability traps, PowerShell objects and pipelines, cross-platform test harnesses.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U01"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Disposable test directories only.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U06",
+      "order": 6,
+      "title": "Networking, Protocols & Packet Analysis",
+      "scope": "Explain what actually crosses the wire and verify it with a deliberate capture.",
+      "topics": "Layered models, Ethernet/IP/TCP/UDP, DNS, HTTP, TLS handshake boundaries, capture filters, flow reconstruction, latency and retransmission evidence.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U03",
+        "QAZ-U05"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Capture only on your own lab network or with explicit written consent.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U07",
+      "order": 7,
+      "title": "Web, API & Application Security",
+      "scope": "Build a small API, find one flaw with a documented method, fix it and prove the fix.",
+      "topics": "HTTP trust boundaries, authentication versus authorization, input validation, output encoding, session handling, OWASP testing methodology, threat-driven reporting.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U03",
+        "QAZ-U06"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Test only applications you own or have explicit written permission to test.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U08",
+      "order": 8,
+      "title": "Reverse Engineering & Binary Analysis",
+      "scope": "Read a binary you built or are authorized to inspect and explain its behavior from evidence.",
+      "topics": "ELF/PE structure, symbols and disassembly, static versus dynamic analysis, debugger tracing, controlled input observation, licensing and authorization boundaries.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U04"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Only binaries you built, public crackmes, or targets with explicit written permission.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U09",
+      "order": 9,
+      "title": "Cryptography & Trust Systems",
+      "scope": "Use vetted cryptographic libraries correctly and reason about trust, keys and protocol failure.",
+      "topics": "Hashing, MACs, authenticated encryption, asymmetric keys, signatures, certificates, TLS, key storage, password hashing, never inventing cryptographic primitives.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U03"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Authorized lab only; no credential cracking against other people's data.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U10",
+      "order": 10,
+      "title": "Windows Internals & PowerShell",
+      "scope": "Inspect Windows processes, services, registry and event logs using defensive administration.",
+      "topics": "Process and service model, registry structure, event logs, PowerShell pipelines, least privilege, Active Directory concepts, hardening baselines.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U01",
+        "QAZ-U05"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Your own Windows VM; no changes to shared or production systems.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U11",
+      "order": 11,
+      "title": "Android, Termux & AOSP Foundations",
+      "scope": "Explain the Android app sandbox and build a rootless local application without claiming desktop parity.",
+      "topics": "Android process and storage model, app lifecycle, intents, scoped storage, Termux boundaries, AOSP layers, rootless constraints, debugging with adb.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U03",
+        "QAZ-U06"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Your own device or emulator; rootless operations only.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U12",
+      "order": 12,
+      "title": "Linux Kernel & OS Internals",
+      "scope": "Connect user-space calls to kernel mechanisms and measure their behavior safely.",
+      "topics": "Syscalls, scheduling, virtual memory, filesystems, modules, boot chain, namespaces and cgroups, tracing tools, controlled fault injection.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U04",
+        "QAZ-U05"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Virtual machine with snapshots only; no kernel experiments on a host you cannot restore.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U13",
+      "order": 13,
+      "title": "Embedded, IoT, RF & Hardware Security",
+      "scope": "Understand firmware and constrained-device interfaces through supervised, low-voltage labs.",
+      "topics": "Microcontroller basics, firmware images, UART/JTAG, CAN, wireless basics, secure boot, hardware trust boundaries, lab instrumentation.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U04",
+        "QAZ-U06"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Supervised low-voltage hardware lab; no interference with public radio spectrum or third-party devices.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U14",
+      "order": 14,
+      "title": "Cloud, Containers & DevSecOps",
+      "scope": "Build a reproducible pipeline locally and explain the isolation boundary of each component.",
+      "topics": "Container images, least-privilege identities, secrets handling, infrastructure as code, CI gates, software supply chain, SBOMs, rollback.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U03",
+        "QAZ-U06"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Local containers or your own sandbox account; no production credentials.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U15",
+      "order": 15,
+      "title": "Digital Forensics & Incident Response",
+      "scope": "Preserve evidence, build a timeline and write findings that separate observation from inference.",
+      "topics": "Chain of custody, disk and memory acquisition, log timelines, triage, artefact hashing, reporting, recovery, containment.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U01",
+        "QAZ-U06"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Practice images and your own systems only.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U16",
+      "order": 16,
+      "title": "Detection Engineering & SIEM",
+      "scope": "Turn telemetry into tested detections and measure their false positives.",
+      "topics": "Telemetry schemas, log pipelines, detection logic, Sigma-style rules, alert triage, tuning, threat hunting hypotheses, coverage maps.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U06",
+        "QAZ-U15"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Lab telemetry and synthetic events clearly labelled as test data.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U17",
+      "order": 17,
+      "title": "Threat Modeling & Secure Architecture",
+      "scope": "Find trust boundaries and abuse cases before implementation.",
+      "topics": "STRIDE, attack trees, data-flow diagrams, trust boundaries, abuse cases, secure design review, risk decisions, architecture records.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U07",
+        "QAZ-U12"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Design review only; no unauthorized testing.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U18",
+      "order": 18,
+      "title": "Malware Analysis & Safe Sandboxing",
+      "scope": "Analyze suspicious behaviour in an isolated environment and document indicators defensively.",
+      "topics": "Static indicators, sandbox isolation, behavioural monitoring, artefact capture, safe handling, indicator quality, defensive reporting.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U04",
+        "QAZ-U08",
+        "QAZ-U15"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Dedicated isolated network and disposable VM; never execute samples on a shared host.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U19",
+      "order": 19,
+      "title": "AI, Machine Learning & AI Security",
+      "scope": "Evaluate models and datasets honestly and treat agents and tools as permission systems.",
+      "topics": "ML fundamentals, baselines and metrics, dataset provenance, evaluation leakage, adversarial robustness, prompt injection, tool permissions, human escalation.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U03",
+        "QAZ-U09"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Local models and approved datasets; no unauthorized scraping or private data.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U20",
+      "order": 20,
+      "title": "Game Engines & Real-Time Systems",
+      "scope": "Build a small loop with fixed timestep, asset pipeline and measured frame budget.",
+      "topics": "Engine loop, rendering pipeline basics, physics stepping, scripting, input, networking models, profiling, frame-time budgets.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U03",
+        "QAZ-U04"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Local projects only.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U21",
+      "order": 21,
+      "title": "RPG Systems, Simulation & Game AI",
+      "scope": "Implement deterministic game state with saves, quests and explainable NPC decisions.",
+      "topics": "Dialogue and state machines, behaviour trees, inventories, quests, save formats, deterministic simulation, testable NPC AI.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U03",
+        "QAZ-U20"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Label simulations as simulations; do not present fixtures as live capabilities.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U22",
+      "order": 22,
+      "title": "Compilers, Programming Languages & DSL Design",
+      "scope": "Build a lexer, parser and interpreter and explain each contract between stages.",
+      "topics": "Lexing, parsing, ASTs, evaluation, type checking basics, bytecode versus tree-walk interpreters, ABI, DSL design, protocol schemas.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U03",
+        "QAZ-U04"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "Local projects only.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U23",
+      "order": 23,
+      "title": "Mathematics & Formal Reasoning",
+      "scope": "Use proof, discrete structures, calculus, linear algebra, probability and numerical methods as engineering tools.",
+      "topics": "Logic and proof, sets and relations, combinatorics, graphs, calculus, linear algebra, probability and statistics, numerical error, optimisation.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U01"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "No physical safety boundary; use reproducible calculations and state assumptions.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U24",
+      "order": 24,
+      "title": "Physics, Chemistry, Biology & Botany for Engineers",
+      "scope": "Apply physical and life-science models to computation, hardware, simulation and research.",
+      "topics": "Mechanics and energy, electricity and signals, chemistry and materials, molecular biology, botany and ecology, measurement uncertainty, model limits.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U04",
+        "QAZ-U06",
+        "QAZ-U23"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "No unsupervised wet-lab or hazardous work; use validated datasets and simulation where appropriate, labelled as such.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    },
+    {
+      "id": "QAZ-U25",
+      "order": 25,
+      "title": "Legacy Capstone & Research Apprenticeship",
+      "scope": "Integrate systems, teaching, documentation and review into one reproducible capstone.",
+      "topics": "Requirements, architecture, implementation, verification, security review, documentation, teaching artefact, archival release, handover.",
+      "status": "scaffold",
+      "hard_prereqs": [
+        "QAZ-U07",
+        "QAZ-U22",
+        "QAZ-U23",
+        "QAZ-U24"
+      ],
+      "soft_prereqs": [],
+      "safety_boundary": "All prior unit safety boundaries remain in force.",
+      "standard": "scaffold",
+      "source": "QAZ 3.0 Master Plan 26-unit computing map in the QAZ charter archive; Units 00-02 rebuilt from the QAZ Academy v2.3 source-derived unit pack."
+    }
+  ]
+}

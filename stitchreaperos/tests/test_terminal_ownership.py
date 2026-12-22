@@ -117,6 +117,12 @@ class TestDetection(unittest.TestCase):
             ),
         )
 
+    def test_separate_qaz_gemstone_product_is_excluded(self) -> None:
+        self.write("qaz_gemstone/app/src/main/cpp/qaz_pty_core.cpp", "int pid = forkpty(&fd, 0, 0, 0);\n")
+        self.write("desktop/host.py", "import pty\n")
+        result = scan(self.root)
+        self.assertEqual([item.path for item in result.violations], ["desktop/host.py"])
+
     def test_frozen_snapshots_are_evidence(self) -> None:
         self.write("v5.2.0/stitchreaperos/terminal/session.py", "import pty\n")
         self.write("v0.4.0/stitchreaperos/terminal/session.py", "import pty\n")

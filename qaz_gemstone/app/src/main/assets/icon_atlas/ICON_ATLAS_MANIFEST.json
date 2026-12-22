@@ -1,0 +1,130 @@
+{
+  "pack": "QAZ GEMSTONE Icon Atlas Pack",
+  "pack_version": "1.0 draft",
+  "canvas_resolution": "3840x1600",
+  "aspect_ratio": "2.4:1 ultra-wide",
+  "image_count": 7,
+  "total_entries": 190,
+  "crop_index_csv": "ICON_LABEL_AND_CROP_INDEX.csv",
+  "important_quality_note": "The atlas canvases are 3840x1600. Some extracted reference artwork originates from smaller images and is upscaled; this does not make each source icon native 4K. Treat the atlases as crop/reference sheets and regenerate any production icon at 512x512 or 1024x1024 from original vector/high-resolution art when needed.",
+  "crop_policy": "The thin red circle is a maximum bubble/crop guide. Include the complete circle with a small safety margin; exclude the independently typeset name label below it.",
+  "atlases": [
+    {
+      "file": "01_QAZ_CORE_LEGACY_AND_CROSS_PLATFORM_45.png",
+      "title": "QAZ GEMSTONE • CORE + LEGACY APP ATLAS",
+      "family": "APP_ROLE_AND_SYSTEM_ICON",
+      "width": 3840,
+      "height": 1600,
+      "aspect_ratio": "2.4:1 ultra-wide",
+      "icon_count": 45,
+      "grid": {
+        "columns": 9,
+        "rows": 5
+      },
+      "sha256": "80708c79ed398b9cfc5c1b43ee50e6b0831fc73af29c3f8f142f3dc781b573a2"
+    },
+    {
+      "file": "02_QAZ_CLASSIC_RETRO_FANTASY_GEARPUNK_25.png",
+      "title": "QAZ GEMSTONE • CLASSIC / RETRO / GEARPUNK",
+      "family": "APP_ROLE_AND_SYSTEM_ICON",
+      "width": 3840,
+      "height": 1600,
+      "aspect_ratio": "2.4:1 ultra-wide",
+      "icon_count": 25,
+      "grid": {
+        "columns": 5,
+        "rows": 5
+      },
+      "sha256": "54280741d60a60e167006b670138a3c7510cebfe254dac43ece457326f12e701"
+    },
+    {
+      "file": "03_QAZ_MODERN_NEON_GLASS_30.png",
+      "title": "QAZ GEMSTONE • MODERN NEON GLASS",
+      "family": "APP_ROLE_AND_SYSTEM_ICON",
+      "width": 3840,
+      "height": 1600,
+      "aspect_ratio": "2.4:1 ultra-wide",
+      "icon_count": 30,
+      "grid": {
+        "columns": 6,
+        "rows": 5
+      },
+      "sha256": "6c74c41d6c514f047dea68d5c9dd51003aec35759a890ec20855f387f9da0e2b"
+    },
+    {
+      "file": "04_QAZ_MASCOT_EXPRESSIONS_25.png",
+      "title": "QAZ COMPANION • EXPRESSION / MOOD ATLAS",
+      "family": "MASCOT_EXPRESSION_MOOD",
+      "width": 3840,
+      "height": 1600,
+      "aspect_ratio": "2.4:1 ultra-wide",
+      "icon_count": 25,
+      "grid": {
+        "columns": 5,
+        "rows": 5
+      },
+      "sha256": "19350ee3fa15458d2fbd2e2a8f81c05cbf82d39a2ed4f4d9bcb95e1cc358d393"
+    },
+    {
+      "file": "05_QAZ_MASCOT_STYLE_VARIANTS_25.png",
+      "title": "QAZ COMPANION • MASCOT STYLE / PIN COLLECTION",
+      "family": "MASCOT_STYLE_APPEARANCE",
+      "width": 3840,
+      "height": 1600,
+      "aspect_ratio": "2.4:1 ultra-wide",
+      "icon_count": 25,
+      "grid": {
+        "columns": 5,
+        "rows": 5
+      },
+      "sha256": "08c02e728c3350187c42e39fbe010a306d5ef13374eb5d706adc2922d56d3488"
+    },
+    {
+      "file": "06_QAZ_BUBBLE_SHIP_TRANSFORMATIONS_20.png",
+      "title": "QAZ COMPANION • BUBBLE SHIP TRANSFORMATIONS",
+      "family": "BUBBLE_SHIP_TRANSFORMATION",
+      "width": 3840,
+      "height": 1600,
+      "aspect_ratio": "2.4:1 ultra-wide",
+      "icon_count": 20,
+      "grid": {
+        "columns": 5,
+        "rows": 4
+      },
+      "sha256": "1f629daefaca46a5fb7e40c2a8f4304b151900c984f1a682b693d3363379f0e8"
+    },
+    {
+      "file": "07_QAZ_LASER_BLAST_IMPACT_EFFECTS_20.png",
+      "title": "QAZ GEMS ARCADE • LASER / IMPACT / DEFENSE FX",
+      "family": "ARCADE_COMBAT_FX",
+      "width": 3840,
+      "height": 1600,
+      "aspect_ratio": "2.4:1 ultra-wide",
+      "icon_count": 20,
+      "grid": {
+        "columns": 5,
+        "rows": 4
+      },
+      "sha256": "f083b100214c21b824f896fc86d88ad715c07a481f713aa6c7a189990f69a954"
+    }
+  ],
+  "asset_policy": {
+    "stable_identity": "Use asset_id as a stable visual asset key; map app behavior separately by application_id/action_id per target platform.",
+    "target_platforms": [
+      "android",
+      "windows",
+      "linux",
+      "chromeos",
+      "web"
+    ],
+    "red_rim": "The red circular outline is a crop boundary guide, not a required production border. Preserve for atlas recognition; remove from runtime art unless explicitly selected as part of the style.",
+    "label": "The label is printed below the crop area. Never include it in the individual icon bitmap.",
+    "apk_badges": "Do not attach APK/package/install-file badges to the upper edge of any application bubble. File-type and package status belong in separate metadata or file-manager UI.",
+    "animation": "Every PNG is a static reference. Build animation as explicit separate frames or native state transitions; do not animate the entire atlas.",
+    "recommended_production_asset_sizes": [
+      "512x512",
+      "1024x1024"
+    ],
+    "source_quality": "3840x1600 describes atlas canvas resolution. Some icon art is upscaled from source references; not every icon is native 4K. Regenerate priority production sprites independently from source art at 512 or 1024 square."
+  }
+}

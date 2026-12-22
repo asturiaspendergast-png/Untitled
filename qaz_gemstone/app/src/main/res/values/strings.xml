@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">QAZ GEMSTONE</string>
+    <string name="terminal_default_hint">qaz-help | vim | python | qaz-pkg</string>
+    <string name="qaz_pro_ime_label">QAZ Pro Hacker Keyboard</string>
+    <string name="qaz_pro_ime_subtype_hacker">English (US) · QAZ Hacker QWERTY</string>
+    <string name="qaz_pro_ime_subtype_terminal">English (US) · QAZ Terminal Pro</string>
+</resources>

@@ -1,0 +1,150 @@
+name: QAZ GEMSTONE CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kotlin_fallback_and_policy:
+    name: Policy, unit tests, lint and debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0"
+      - name: Release preflight and policy fixtures
+        run: |
+          chmod +x gradlew scripts/*.sh
+          bash scripts/release_preflight.sh
+          python3 scripts/validate_beta_release.py
+          bash scripts/test_release_preflight.sh
+      - name: Persona bridge contract tests
+        run: python3 -m unittest discover -s vera_bishop/tests -t . 
+        working-directory: persona
+      - name: Unit tests, shared contracts, desktop host, lint and debug APK
+        run: |
+          ./gradlew :app:testDebugUnitTest :shared-contracts:allTests :desktop-app:test :app:lintDebug :app:assembleDebug --no-daemon --console=plain
+      - name: Verify APK identity and native library inventory
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          test -f "$APK"
+          AAPT2="$ANDROID_SDK_ROOT/build-tools/36.0.0/aapt2"
+          "$AAPT2" dump badging "$APK" | tee /tmp/qaz-badging.txt
+          grep -q "package: name='com.aistudio.qazgemstone.kxmpzq' versionCode='31' versionName='31.0'" /tmp/qaz-badging.txt
+          unzip -l "$APK" > /tmp/qaz-apk-contents.txt
+          grep -E 'lib/.*\.so' /tmp/qaz-apk-contents.txt || true
+      - name: Upload debug evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qaz-ci-debug-evidence
+          if-no-files-found: warn
+          path: |
+            app/build/reports/
+            app/build/test-results/
+            shared-contracts/build/reports/
+            desktop-app/build/reports/
+            app/build/outputs/apk/debug/app-debug.apk
+            /tmp/qaz-badging.txt
+            /tmp/qaz-apk-contents.txt
+
+  native_pty_ndk_lane:
+    name: Native PTY NDK APK lane
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+      - name: Install SDK, NDK and CMake
+        run: sdkmanager "platform-tools" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Build debug APK with native PTY
+        run: ./gradlew :app:assembleDebug --no-daemon --console=plain
+      - name: Verify packaged native PTY libraries
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          unzip -l "$APK" | tee /tmp/qaz-ndk-contents.txt
+          grep -q 'lib/arm64-v8a/libqazpty.so' /tmp/qaz-ndk-contents.txt
+          grep -q 'lib/x86_64/libqazpty.so' /tmp/qaz-ndk-contents.txt
+      - name: Upload NDK evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qaz-ci-ndk-evidence
+          if-no-files-found: warn
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            /tmp/qaz-ndk-contents.txt
+
+  native_cpp_host_and_llama_lane:
+    name: Host C++ smoke and llama pin checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run host C++ smoke targets
+        run: |
+          if [ -f app/src/main/cpp/CMakeLists.txt ]; then
+            cmake -S app/src/main/cpp -B build-host-cpp -DCMAKE_BUILD_TYPE=Release
+            cmake --build build-host-cpp --parallel 2
+            ctest --test-dir build-host-cpp --output-on-failure
+          else
+            echo "No CMakeLists.txt found; host C++ lane skipped."
+          fi
+      - name: Check llama upstream pin rejects moving refs
+        run: |
+          PIN=app/src/main/cpp/llama_upstream_pin.cmake
+          if [ -f "$PIN" ]; then
+            grep -q 'QAZ_LLAMA_UPSTREAM_REV' "$PIN"
+            ! grep -Eq '"(main|master|HEAD)"' "$PIN"
+          else
+            echo "No llama pin file found; pin check skipped."
+          fi
+      - name: Check third-party llama attribution
+        run: grep -qi 'llama' THIRD_PARTY_NOTICES.md
+
+  native_llama_arm64_lane:
+    name: Optional pinned llama.cpp native build
+    if: ${{ vars.QAZ_LLAMA_UPSTREAM_REV != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+      - name: Verify immutable 40-character llama revision
+        env:
+          REV: ${{ vars.QAZ_LLAMA_UPSTREAM_REV }}
+        run: |
+          echo "$REV" | grep -Eq '^[0-9a-f]{40}$'
+      - name: Install SDK, NDK and CMake
+        run: sdkmanager "platform-tools" "platforms;android-36" "platforms;android-36.1" "build-tools;36.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Fetch llama.cpp at pinned commit
+        env:
+          REV: ${{ vars.QAZ_LLAMA_UPSTREAM_REV }}
+        run: |
+          git clone --filter=blob:none https://github.com/ggml-org/llama.cpp.git third_party_llama_cpp
+          git -C third_party_llama_cpp checkout --detach "$REV"
+      - name: Build APK with embedded llama JNI
+        run: ./gradlew :app:assembleDebug --no-daemon --console=plain -Pandroid.injected.cmake.args="-DQAZ_ENABLE_LLAMA_JNI=ON -DQAZ_LLAMA_CPP_DIR=$(pwd)/third_party_llama_cpp"
+      - name: Verify packaged llama and PTY libraries
+        run: |
+          unzip -l app/build/outputs/apk/debug/app-debug.apk | tee /tmp/qaz-llama-contents.txt
+          grep -q 'libqazllama.so' /tmp/qaz-llama-contents.txt
+          grep -q 'libqazpty.so' /tmp/qaz-llama-contents.txt

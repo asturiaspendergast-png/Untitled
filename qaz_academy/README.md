@@ -49,6 +49,17 @@ python -m qaz_academy build
 
 # export the whole academy
 python -m qaz_academy export qaz_academy_export.json
+
+# QAZ 4.0 knowledge architecture (ten catalogs, D00-D15 view, XC links, C0-C5 ledger)
+python -m qaz_academy knowledge --check
+python -m qaz_academy knowledge --domains
+
+# 26-unit operator curriculum (Units 00-02 full 13-part; 03-25 scaffolds)
+python -m qaz_academy operator --check
+python -m qaz_academy operator --unit QAZ-U00 --full
+
+# evidence-backed learning resume from recorded learner state
+python -m qaz_academy resume learner-state.json --format markdown
 ```
 
 Open [`site/index.html`](site/index.html) directly in a browser. It is a single file: curriculum,
@@ -116,6 +127,28 @@ for explicit soft links, and no such links are invented here. `academy.json` rem
 single source of truth; the projection is derived, not a second curriculum. The integrity
 gate rejects duplicate IDs, unresolved references, missing coverage, self-edges and
 prerequisite cycles. Use `--json` when another tool needs the whole projection.
+
+## Operator curriculum, knowledge architecture and resume
+
+Three additions dated 2026-12-22 extend the academy without rewriting the
+5.2.0 catalog or its counts:
+
+- **Operator curriculum** — [`operator/`](operator/) holds QAZ-U00 to QAZ-U25.
+  Units 00–02 are full 13-part packs; Units 03–25 are scaffolds with scope,
+  topics, prerequisite edges and safety boundaries. See
+  [`docs/OPERATOR_CURRICULUM.md`](docs/OPERATOR_CURRICULUM.md).
+- **Knowledge architecture** — `python -m qaz_academy knowledge` projects the
+  ten named catalogs, the D00–D15 view over all 224 live subtopics, typed
+  relationships, XC-01–XC-12 links, legacy pilot IDs and a C0–C5 capability
+  ledger at honest C0. See
+  [`docs/KNOWLEDGE_ARCHITECTURE_ADOPTION.md`](docs/KNOWLEDGE_ARCHITECTURE_ADOPTION.md).
+- **Learning resume** — `python -m qaz_academy resume` exports Markdown or JSON
+  from recorded completion and mastery state. It refuses mastery without a
+  product, verification test, defence and advance decision. See
+  [`docs/RESUME_EXPORT.md`](docs/RESUME_EXPORT.md).
+
+All three remain authored and unreviewed. A validator pass is not a specialist
+review, and none of these commands awards mastery.
 
 ## Assessment, method and domain records
 

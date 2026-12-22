@@ -244,9 +244,11 @@ has a host run, and the Linux gates remain the only executable OS path.
 
 ### 7.1 Project navigation
 
-Linux is first. Windows and Android remain separate and deferred; fusion is
-post-Linux. The project-volume map in [`02_INDEX`](02_INDEX.md) §0 is canonical and
-lists exactly one roadmap per registered project; do not duplicate it here.
+The owner directive of 2026-12-22 sets the work order to **QAZ GEMSTONE Android
+app → StitchReaperOS → Windows**, one stage at a time. Windows and Android remain
+separate tracks; fusion is post-StitchReaperOS. The project-volume map in
+[`02_INDEX`](02_INDEX.md) §0 is canonical and lists exactly one roadmap per
+registered project; do not duplicate it here.
 
 Historical plans are not wrong; they are **dated**. Where they conflict with this
 set, this set wins for sequencing and the older document remains evidence of what
